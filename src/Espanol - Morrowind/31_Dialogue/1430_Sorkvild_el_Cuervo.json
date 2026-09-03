@@ -1,0 +1,484 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Sorkvild el Cuervo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "263604363290811409",
+    "prev_id": "",
+    "next_id": "18164286542712731582",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "radd hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado, pero quizás puedas volver a unirte a la Legión Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18164286542712731582",
+    "prev_id": "263604363290811409",
+    "next_id": "32709198381821212557",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "radd hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te ocupaste de ese nigromante.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Necromancer",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32709198381821212557",
+    "prev_id": "18164286542712731582",
+    "next_id": "3076022391730410549",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "radd hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sorkvild el Cuervo está muerto? Buen trabajo, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sorkvild the raven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Necromancer",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal IL_Necromancer 100\r\nModPCFacRep 5 \"Imperial Legion\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3076022391730410549",
+    "prev_id": "32709198381821212557",
+    "next_id": "2026931390522213661",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "radd hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dunmer desprecian la necromancia. No puedo decir que me guste mucho. Hemos de probar a los Dunmer de Vvardenfell que la Legión Imperial es lo primero para sacar de raíz a los nigromantes dondequiera que traten de esconderse. Encuentra a Sorkvild el Cuervo cerca de Dagon Fel y mátale.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_GiantNetch",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal IL_Necromancer 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2026931390522213661",
+    "prev_id": "3076022391730410549",
+    "next_id": "1362830642182517668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sorkvild the raven",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quien te habla.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1362830642182517668",
+    "prev_id": "2026931390522213661",
+    "next_id": "2883330115149526467",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sarnir the clerk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dudo que muchos lamenten su pérdida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sorkvild the raven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2883330115149526467",
+    "prev_id": "1362830642182517668",
+    "next_id": "1899726248596525602",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sarnir the clerk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es conocido por los lugareños como un nigromante. Su torre está al este de la ciudad. Ha intentado, de cuando en cuando, entablar conmigo conversaciones sobre varios temas, incluyendo Clavicus Vile y su legendario sirviente de la Segunda Era, N'Gasta el Sload. Es encantador y bien parecido, pero no confío en él.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1899726248596525602",
+    "prev_id": "2883330115149526467",
+    "next_id": "579614973213146611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sarnir el Funcionario de Dagon Fel ha hablado de él. Sorkvild el Cuervo ha ocupado una vieja torre de mago en esta zona, y tiene una reputación local como nigromante.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "579614973213146611",
+    "prev_id": "1899726248596525602",
+    "next_id": "1128831029839315191",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por librarte de él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sorkvild the raven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1128831029839315191",
+    "prev_id": "579614973213146611",
+    "next_id": "243229457159297081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tú fuiste quien le mató? Son excelentes noticias. Dejemos que sea un mensaje para todos los que practican las artes oscuras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sorkvild the raven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "243229457159297081",
+    "prev_id": "1128831029839315191",
+    "next_id": "23096107291110732156",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dunmer locales están encantados con tus esfuerzos. Se ha hecho lo mejor para todos nosotros. Gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sorkvild the raven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23096107291110732156",
+    "prev_id": "243229457159297081",
+    "next_id": "15687196642707231692",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 25,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está practicando la necromancia. No debería hacerse en estos lares. Si desea seguir practicándola, debe volver a su nativa Skyrim. Alguien tiene que ocuparse de él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15687196642707231692",
+    "prev_id": "23096107291110732156",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 25,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los elfos oscuros locales no aprueban su necromancia. A mí también me da escalofríos. Encontrarás su torre en la parte este de la ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

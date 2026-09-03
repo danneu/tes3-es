@@ -1,0 +1,198 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "visites un campamento Ashlander",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8216221941621718921",
+    "prev_id": "",
+    "next_id": "6578231932671831",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es seguro caminar por un campamento Ashlander, pero arriesgado hablar con los Ashlanders, especialmente si no conoces sus costumbres, pues pueden ofenderse con tu conversación y desafiarte. Cuando lo visites habla con la gente; no puedes recibir una invitación para entrar en un yurt o tienda sin hablar con un Ashlander. Si un Ashlander te da permiso para entrar al yurt de un khan o mujer sabia, eres bienvenido, pero entra en la tienda de un khan o mujer sabia sin invitación y toda la tribu te atacará.",
+    "filters": [],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6578231932671831",
+    "prev_id": "8216221941621718921",
+    "next_id": "1624636952117613763",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es seguro caminar por un campamento Ashlander, pero arriesgado hablar con los Ashlanders, especialmente si no conoces sus costumbres, pues pueden ofenderse con tu conversación y desafiarte. Cuando lo visites habla con la gente; no puedes recibir una invitación para entrar en un yurt o tienda sin hablar con un Ashlander. Si un Ashlander te da permiso para entrar al yurt de un khan o mujer sabia, eres bienvenido, pero entra en la tienda de un khan o mujer sabia sin invitación y toda la tribu te atacará.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1624636952117613763",
+    "prev_id": "6578231932671831",
+    "next_id": "1884810125204611315",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si un Ashlander te da permiso para entrar al yurt de un khan o mujer sabia, eres bienvenido, pero entra en la tienda de un khan o mujer sabia sin invitación y puede que te ataque toda la tribu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1884810125204611315",
+    "prev_id": "1624636952117613763",
+    "next_id": "22320314842451411860",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando visites un campamento Ashlander, tienes que hablar con la gente, pues no puedes recibir una invitación para entrar en el yurt de un ashkhan o mujer sabia sin hablar con un Ashlander.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22320314842451411860",
+    "prev_id": "1884810125204611315",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es seguro caminar por un campamento Ashlander, pero arriesgado hablar con los Ashlanders, especialmente si no conoces sus costumbres, pues pueden ofenderse con tu conversación y desafiarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  }
+]

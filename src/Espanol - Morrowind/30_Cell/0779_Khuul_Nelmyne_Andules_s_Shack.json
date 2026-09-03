@@ -1,0 +1,958 @@
+[
+  {
+    "type": "Cell",
+    "flags": "DELETED",
+    "name": "Khuul, Nelmyne Andules's Shack",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 113121,
+        "id": "nelmyne andules",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102002,
+        "id": "In_De_Shack_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102003,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102004,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102005,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102006,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102007,
+        "id": "crate_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102008,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102009,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102010,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102011,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102012,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102013,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102014,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102015,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102016,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102017,
+        "id": "com_sack_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102018,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102019,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102020,
+        "id": "light_de_lantern_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102021,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102022,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102023,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102024,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1125515264,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102025,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102026,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102027,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102028,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102029,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102030,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102031,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102032,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102033,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102034,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102035,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102036,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102037,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102038,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102039,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102040,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102041,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102042,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102043,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 102044,
+        "id": "in_de_shack_door",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 303570,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398631,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398632,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398633,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nelmyne andules",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 465840,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      }
+    ]
+  }
+]

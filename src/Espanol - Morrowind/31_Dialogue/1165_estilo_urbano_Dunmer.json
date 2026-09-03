@@ -1,0 +1,151 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "estilo urbano Dunmer",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1784614597407927",
+    "prev_id": "",
+    "next_id": "16269162871052125074",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El complejo del Templo urbano presenta patios exteriores de altos muros, con cobertizos y salas agrupados alrededor del propio Santuario del Templo. Las residencias aristocráticas de las Grandes Casas son similares a los complejos del Templo, con patios exteriores amurallados y dependencias para artesanos y sirvientes, dominados por una suntuosa residencia palaciega en lugar del Santuario del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; ; savant; bard; trader; publican; merchant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16269162871052125074",
+    "prev_id": "1784614597407927",
+    "next_id": "12626227241632719685",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las ciudades Dunmer están típicamente organizadas alrededor de un edificio dominante central, o el Templo o las grandes residencias feudales de los nobles de Gran Casa. Sencillos y típicos edificios públicos y comerciales como tiendas, gremios artesanales y demás son normalmente rectangulares en planta, construidos con materiales locales, presentando curvas orgánicas con exteriores decorados. Modestas residencias privadas más modernas siguen el mismo esquema, pero con menos decoración.",
+    "filters": [],
+    "script_text": "; savant; bard; trader; publican; merchant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12626227241632719685",
+    "prev_id": "16269162871052125074",
+    "next_id": "48820623979623724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El complejo del Templo urbano presenta patios exteriores de altos muros, con cobertizos y salas agrupados alrededor del propio Santuario del Templo. Las residencias aristocráticas de las Grandes Casas son similares a los complejos del Templo, con patios exteriores amurallados y dependencias para artesanos y sirvientes, dominados por una suntuosa residencia palaciega en lugar del Santuario del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; ; savant; bard; trader; publican; merchant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "48820623979623724",
+    "prev_id": "12626227241632719685",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las ciudades Dunmer están típicamente organizadas alrededor de un edificio central dominante, o el Templo o las grandes residencias feudales de los nobles de Gran Casa. Sencillos y típicos edificios públicos y comerciales como tiendas, gremios artesanales y demás son normalmente rectangulares en planta, construidos con materiales locales, presentando curvas orgánicas con exteriores decorados. Modestas residencias privadas más modernas siguen el mismo esquema, pero con menos decoración.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; trader; publican; merchant; \r\nChoice \"Continúa.\" 1"
+  }
+]

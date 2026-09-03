@@ -1,0 +1,329 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Sacerdotes Disidentes",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17568169682769322190",
+    "prev_id": "",
+    "next_id": "90545112261530298",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que nuestras diferencias con la mayoría de la jerarquía del Templo pueden resolverse, ahora que la persecución de los sacerdotes Disidentes ha cesado. Ciertamente el conflicto más difícil, la negación de las profecías Nerevarine, ya no es un problema, ahora que has sido aceptado como Adalid y Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "90545112261530298",
+    "prev_id": "17568169682769322190",
+    "next_id": "654326661407412646",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una parte significativa de la jerarquía del Templo podría estar más inclinada a aceptar y tolerar diferencias de opinión en dogma. Pero otras partes del Templo, en particular los Ordenanzas al mando de Berel Sala, dicen que la amenaza de la Montaña Roja y Dagoth Ur sólo puede resistirse con una unificada y resoluta fe. La gente tiene miedo, pues apoyan la línea dura. Pero si nos mostramos capaces de hacer frente a Dagoth Ur más eficazmente que los Ordenanzas, el Templo y la gente nos apoyará.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; \r\nJournal \"A2_4_MiloGone\" 42"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "654326661407412646",
+    "prev_id": "90545112261530298",
+    "next_id": "308302658830918546",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Monasterio Holamayan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que Lord Vivec ha proclamado el fin de la persecución de los sacerdotes Disidentes, quizás podamos esperar la reconciliación con el Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Holamayan; Holamayan Monastery; Journal \"A2_4_MiloGone\" >= 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "308302658830918546",
+    "prev_id": "654326661407412646",
+    "next_id": "30883148731781118927",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Monasterio Holamayan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos ferozmente leales a las antiguas tradiciones del Templo. Pero nos inquieta que el origen definitivo de la divinidad del Tribunal pudiera ser el mismo que el del malvado poder de Dagoth Ur. El poder de Dagoth Ur parece aumentar en la misma proporción que el poder del Tribunal languidece. Lee 'El Progreso de la Verdad' y otros documentos del Apographa en nuestra biblioteca, y verás por qué estamos preocupados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Holamayan; Holamayan Monastery; Journal \"A2_4_MiloGone\" >= 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30883148731781118927",
+    "prev_id": "308302658830918546",
+    "next_id": "141872093629788086",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias a tí, Vivec ha proclamado el fin de la persecución de los sacerdotes Disidentes. Ahora debemos ser pacientes. Llevará algún tiempo resolver nuestros conflictos con la jerarquía del Templo. El cambio sólo puede llegar con confianza mutua y con un restablecimiento de nuestro propósito común.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "141872093629788086",
+    "prev_id": "30883148731781118927",
+    "next_id": "17859252753236823838",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Sacerdotes Disidentes rebaten la doctrina del Templo y son proscritos y perseguidos por el Templo. Los ordenanzas arrestan a los herejes y el Imperio no interfiere. 'El Progreso de la Verdad' enumera sus creencias. En resumen, retan la pureza y divinidad del Tribunal, sugiriendo que sus poderes son hechicería, no divinos, y quizás similares a los poderes de Dagoth Ur. También condenan el poder arbitrario de los Ordenanzas y acusan a la jerarquía del Templo de interés personal y corrupción.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_10_MehraMilo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17859252753236823838",
+    "prev_id": "141872093629788086",
+    "next_id": "10918318802949715055",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Oíste que tienen a ese tipo de los Sacerdotes Disidentes, Malur Omayn, en el Ministerio de la Verdad? Supongo que los Sacerdotes del Templo y los Ordenanzas se figuran que pueden hacerle cambiar de opinión allí dentro. Apostaría a que pueden.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10918318802949715055",
+    "prev_id": "17859252753236823838",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 2,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé que ha habido un montón de habladurías sobre eso durante largo tiempo, pero ahora los Sacerdotes del Templo y los Ordenanzas están persiguiendo realmente a los herejes, en especial a los Sacerdotes Disidentes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

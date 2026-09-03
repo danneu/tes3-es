@@ -1,0 +1,870 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Uryn Maren",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1090495731944522834",
+    "prev_id": "",
+    "next_id": "8171246292878086",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un ladrón, y evidentemente, también un mentiroso. Oh, no te preocupes. Me ocuparé de esto personalmente. Pero te lo aseguro, yo no tengo nada ver con ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal CO_6 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8171246292878086",
+    "prev_id": "1090495731944522834",
+    "next_id": "14469177891765617505",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has hecho un buen trabajo ayudándole, %PCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6a",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14469177891765617505",
+    "prev_id": "8171246292878086",
+    "next_id": "36202666340073112",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo has conseguido, ¿verdad? Bien hecho. Todavía queda esperanza para ti, %PCRank. Toma esto de momento, y pronto discutiremos tu próxima asignación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6a",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "player->additem \"gold_001\" 1000\r\nJournal CO_6a 60\r\nModPCFacRep 12 \"East Empire Company\"\r\nSet ColonyState to 9"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "36202666340073112",
+    "prev_id": "14469177891765617505",
+    "next_id": "211333191448215333",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesitarás distraer a la guardia para que pueda meterse sigilosamente en el almacén.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_6a",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "211333191448215333",
+    "prev_id": "36202666340073112",
+    "next_id": "21528308381406726192",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes el mineral? Bien. Pero el daño ya está hecho; Falco ha apostado un guardia frente al almacén en la mina. Con ese guardia ahí, Uryn estará obligado a entrar sigilosamente y robar más mineral. Por eso vamos a tener que distraer a la guardia. Reúnete con Uryn en la mina y habla con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6a",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_ebony_01",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"ingred_raw_ebony_01\" 5\r\nJournal CO_6a 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21528308381406726192",
+    "prev_id": "211333191448215333",
+    "next_id": "2206119986301038899",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dices que has vaciado el cofre, pero yo no veo ningún mineral. Traémelo, y después discutiremos el siguiente paso a dar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6a",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_ebony_01",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2206119986301038899",
+    "prev_id": "21528308381406726192",
+    "next_id": "18919283351333021791",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saca el mineral del cofre ese que hay en su casa, %PCRank. Le necesito libre de toda sospecha para que pueda continuar con su trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18919283351333021791",
+    "prev_id": "2206119986301038899",
+    "next_id": "22620309011735818592",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Uryn ha estado robando mineral desde que comenzaron las extracciones, pero Falco empieza a darse cuenta de que algo falla. Por eso, ha estado acumulando el mineral en un cofre en su casa. Creo que Falco sabe lo de este cofre, y por eso necesito que te asegures de que no haya mineral en él. Encuéntralo, saca el mineral, y traémelo. Toma, necesitarás esta llave para entrar en su casa. Hazlo rápido, %PCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal CO_6a 10\r\nplayer->additem \"key_maryn\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22620309011735818592",
+    "prev_id": "18919283351333021791",
+    "next_id": "32205319231247020964",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quién? Me temo que no le conozco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32205319231247020964",
+    "prev_id": "22620309011735818592",
+    "next_id": "877725451222214819",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te han visto, y eso lo estropea todo. Ahora que te ha descubierto, ya no habrá más posibilidades de atraparle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "877725451222214819",
+    "prev_id": "32205319231247020964",
+    "next_id": "7463639462227674",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hay nada más que hacer sobre él, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7463639462227674",
+    "prev_id": "877725451222214819",
+    "next_id": "29937114560429823",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fue encontrado muerto poco después de haber sido encerrado. Desde luego, no tengo pruebas de que haya sido un crimen, y no hay testigos. Estoy seguro de que Carnius tiene algo que ver con ello, pero si no puedes demostrarlo, no me atrevo a acusarle. Al menos, de momento deberían cesar los robos. Has hecho un buen trabajo, %PCName. Gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal CO_6 80\r\nSet ColonyState to 9\r\nModPCFacRep 12 \"East Empire Company\"\r\nPlayer->additem \"gold_001\" 500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29937114560429823",
+    "prev_id": "7463639462227674",
+    "next_id": "295153071310868423",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Carnius tiene algo que decir sobre la explicación de Uryn?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "295153071310868423",
+    "prev_id": "29937114560429823",
+    "next_id": "5182326392356329444",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Justo lo que sospechaba. No quise decir nada entonces, pero estaba relativamente seguro de que Carnius estaba implicado. Bueno, ahora que tenemos un testigo, quizá sea hora de que llevemos esta materia ante los inversores... De momento me las he arreglado para demostrar que Uryn está encerrado en uno de los almacenes de la colonia. Ve a ver qué tiene que decir Carnius a su favor, ¿quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal CO_6 65"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5182326392356329444",
+    "prev_id": "295153071310868423",
+    "next_id": "22121313241050631997",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que le has encontrado dónde? Bueno, ¿por qué no le has preguntado sobre ello?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22121313241050631997",
+    "prev_id": "5182326392356329444",
+    "next_id": "10515140221890110987",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Síguele, %PCName. Supongo que ahora que se cree a salvo, hará algo que pueda implicarle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10515140221890110987",
+    "prev_id": "22121313241050631997",
+    "next_id": "189653128749722069",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? Mi fuente de información era de confianza... puede ser que alguien le haya avisado. No es que yo tenga el monopolio del espionaje aquí en la Roca del Cuervo. Bueno, si no tenemos ninguna prueba, entonces tendremos que cazarle con las manos en la masa. Debe estar en la mina; síguele y mira si hace algo sospechoso. Cuídate de que nadie te vea, ya que le podrían avisar de tu presencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal CO_6 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "189653128749722069",
+    "prev_id": "10515140221890110987",
+    "next_id": "1691556681045331085",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes la llave, %PCName. Encuentra ese cofre, y la prueba que necesitamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1691556681045331085",
+    "prev_id": "189653128749722069",
+    "next_id": "214809897483119958",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No revelaré de dónde procedía la información, pero puedo decirte que creo que está escondiendo el mineral en un cofre en su casa hasta que pueda pasárselo a alguien más. Quiero que encuentres ese cofre y cojas el mineral de su interior. Necesitarás esta llave para entrar en la casa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal CO_6 20\r\nplayer->additem \"key_maryn\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "214809897483119958",
+    "prev_id": "1691556681045331085",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Uryn Maren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ese soy yo.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Nórdico de cabeza de barro",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2391155511273322517",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "high_pockets",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Holmar! Dentro de ese bar. Vine a tomar un trago, sin salirme de mis malditos asuntos, cuando ese borracho amante de guars empezó a desvariar y a reírse a mi costa. Me agarró de la camisa, me arrastró por el bar, y luego me echó a patadas. Estará cantando todos los Sermones de Saryoni en cuanto yo haya tenido mi venganza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_HolyElf",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_HolyElf\" 10"
+  }
+]

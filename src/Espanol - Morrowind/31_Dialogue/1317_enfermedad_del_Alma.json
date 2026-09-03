@@ -1,0 +1,710 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "enfermedad del Alma",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17386185960882720",
+    "prev_id": "",
+    "next_id": "2181636153014429494",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que Dagoth Ur ya no está, esperamos que la enfermedad del alma desaparezca con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2181636153014429494",
+    "prev_id": "17386185960882720",
+    "next_id": "2015574903118112664",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La enfermedad del alma es llamada \"locura\" o \"demencia\" en el Imperio. Sus signos son sueños extraños, impulsos incontrolables y crueles y malvadas acciones. La locura no es una enfermedad, como creen los Occidentales, pues si lo fuese, podría ser curada por bendiciónes o sanadores. La enfermedad del alma es una maldición de Dagoth Ur, que envía oscuros sueños para atacar a los débiles de fe mientras duermen. Los de fe firme pueden resistir; los débiles de fe deben buscar el consejo del Templo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2015574903118112664",
+    "prev_id": "2181636153014429494",
+    "next_id": "157665906528415585",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ese es el término que utiliza el Templo para estar loco. Los Dunmer son unos bastardos sin sentido del humor. No les gustan los comportamientos extraños. Les ponen nerviosos. Lo raro no les hace gracia. Es peligroso. Los nativos son muy insolentes, y tú también lo serás si quieres evitar llamar demasiado la atención.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "157665906528415585",
+    "prev_id": "2015574903118112664",
+    "next_id": "317433278116041054",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que el Demonio Dagoth está muerto, los sueños oscuros deberían cesar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Ahemmusa Camp"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "317433278116041054",
+    "prev_id": "157665906528415585",
+    "next_id": "25623826767188145",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth envía pesadillas en el polvo rojo. La gente no duerme, se vuelve loca. Las tormentas de plaga llegan, y la enfermedad del alma llega, todas juntas. Los hombres no consiguen dormir, se ponen muy enfermos, muy cansados. Ésto es muy malo.",
+    "filters": [],
+    "script_text": ";Ashlander, Ahemmusa Camp"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25623826767188145",
+    "prev_id": "317433278116041054",
+    "next_id": "404511631560710147",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yakum hairshashishi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No más polvo de la Montaña Roja. No más pesadillas. ¿Sí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Yakummu Hairshashishi;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "404511631560710147",
+    "prev_id": "25623826767188145",
+    "next_id": "15299226772113513580",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yakum hairshashishi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay una magia maligna en el polvo de la Montaña Roja. El Sharmat Dagoth Ur envía pesadillas en el polvo. La gente no puede dormir, hacen locuras. Cuando llegan las tormentas de plaga, llega la enfermedad del alma, las dos juntas. Cuando vivía en las ashlands, no conseguía dormir pues tenía pesadillas, estaba todo el tiempo cansado. Ahora que estoy aquí en Pelagiad duermo bien.",
+    "filters": [],
+    "script_text": "; Yakummu Hairshashishi;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15299226772113513580",
+    "prev_id": "404511631560710147",
+    "next_id": "2041312069520521327",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que Dagoth Ur provocaba las pesadillas. Pero has matado a Dagoth Ur, así que los sueños deberían desaparecer. ¿Verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2041312069520521327",
+    "prev_id": "15299226772113513580",
+    "next_id": "23724319211745616292",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te lo estoy diciendo, me está preocupando. Mi vecino estuvo fuera en mitad de la noche, anoche, corriendo por ahí, diciendo tonterías, y por la mañana no recuerda nada. Esos eruditos hablan cosas sobre enfermedades ilusorias y tal. ¿Qué demonios significa éso? ¿Y por qué los sacerdotes no pueden curarla?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23724319211745616292",
+    "prev_id": "2041312069520521327",
+    "next_id": "2341168142324318154",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur está muerto y la Plaga se ha ido. Y, si Dagoth Ur y la Plaga eran el origen de las pesadillas, entonces estas pesadillas deberían desaparecer. ¿No estás de acuerdo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2341168142324318154",
+    "prev_id": "23724319211745616292",
+    "next_id": "45315208240519571",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es extraño, ¿verdad? Un montón de gente que conozco está sufriendo pesadillas. Viendo extrañas visiones. Haciendo cosas raras. El Templo del Tribunal sólo sigue y sigue con el pecado y la maldad, pero son unos fanáticos religiosos. De todas formas es extraño. Me pregunto si tiene algo que ver con todas las tormentas de plaga de este año.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "45315208240519571",
+    "prev_id": "2341168142324318154",
+    "next_id": "26025444235653456",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La locura y las pesadillas eran envíos del Demonio Dagoth Ur. Pero sólo porque el Demonio esté muerto, los sueños y la locura no desaparecerán necesariamente. La gente debe protegerse de los pecados de codicia y maldad por medio de la fe y prestando atención a las enseñanzas del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26025444235653456",
+    "prev_id": "45315208240519571",
+    "next_id": "493419650308115296",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La locura es una afección del alma. Viene de una falta de fe y del amor al pecado. Todas estas habladurías de pesadillas y malos augurios, supersticiones... es sólo un signo de que la gente ha abandonado al  Templo y ha caído en la codicia y la iniquidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "493419650308115296",
+    "prev_id": "26025444235653456",
+    "next_id": "526327191137678285",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que el Demonio está muerto y sus oscuros sueños han desaparecido, todos debemos renovar nuestra fe y hacernos fuertes y virtuosos bajo la guía del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "526327191137678285",
+    "prev_id": "493419650308115296",
+    "next_id": "123692425836628353",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La locura es una afección del alma. Viene de una falta de fe y del amor al pecado. Todas estas habladurías de pesadillas y malos augurios, supersticiones... es sólo un signo de que la gente ha abandonado al  Templo y ha caído en la codicia y la perversidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "123692425836628353",
+    "prev_id": "526327191137678285",
+    "next_id": "26532294224732903",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que los sabios dicen que Dagoth Ur era el origen de las pesadillas y la locura. Ahora que Dagoth Ur está muerto, no debería haber más locura ni pesadillas. Si los sabios están en lo cierto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26532294224732903",
+    "prev_id": "123692425836628353",
+    "next_id": "3170158051694216720",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, el Templo ha dicho siempre que la locura es una enfermedad del alma, y un signo del pecado. Pero en el Imperio, dicen que es sólo otra clase de enfermedad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3170158051694216720",
+    "prev_id": "26532294224732903",
+    "next_id": "2394027416248224871",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé que dicen que Dagoth Ur era el origen de toda la enfermedad del alma y las pesadillas. Y sé que mataste a Dagoth Ur. ¿Pero estás seguro que matar a Dagoth Ur hará que todas las pesadillas y la locura se vayan?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2394027416248224871",
+    "prev_id": "3170158051694216720",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estado oyendo que un montón de gente tiene pesadillas, teniendo malos augurios, cosas de esas. ¿Tú no?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

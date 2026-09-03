@@ -1,0 +1,816 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "aparición de Pasarela",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1456224538238555412",
+    "prev_id": "",
+    "next_id": "2693016410435916237",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, no, no. No sería tan divertido como la primera vez. A menos que hubiese alguna variación inteligente. Y... si pudiera cargar con la responsabilidad a algún OTRO... Deja que lo piense.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 35;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2693016410435916237",
+    "prev_id": "1456224538238555412",
+    "next_id": "46547322305774795",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Ese botarate de Angaredhel se lo está tomando en serio, ¿eh? Ese bufón me llevó ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Pero supongo que tienes razón. La broma está perdiendo la gracia. Y no quiero que nadie resulte herido. Ve a decirle a Angaredhel que la aparición de Pasarela desaparecerá. Pero vas a hacerme un favor, ¿verdad? ¿Le darás estos 'Papeles de Fantasma Libre'?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_sadrith_expert",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "46547322305774795",
+    "prev_id": "2693016410435916237",
+    "next_id": "81583622859120604",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Ese botarate de Angaredhel se lo está tomando en serio, ¿eh? Ese bufón me llevó ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Pero supongo que tienes razón. La broma está perdiendo la gracia. Y no quiero que nadie resulte herido. Ve a decirle a Angaredhel que la aparición de Pasarela desaparecerá. Pero vas a hacerme un favor, ¿verdad? ¿Le darás estos 'Papeles de Fantasma Libre'?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "81583622859120604",
+    "prev_id": "46547322305774795",
+    "next_id": "8450120222510961",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Veamos. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Angaredhel se lo está tomando muy en serio, ¿eh? Me trajo ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Y ésta es mi venganza. Pero ya que eres un miembro del Gremio de Luchadores, a petición tuya, pondré fin a la aparición de Pasarela. Ve y cuéntaselo a Angaredhel. ¿Y podrías, por favor, darle estos 'Papeles de Fantasma Libre' como señal de mi... 'afecto' por él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_sadrith_expert",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8450120222510961",
+    "prev_id": "81583622859120604",
+    "next_id": "5282133811297817924",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Veamos. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Angaredhel se lo está tomando muy en serio, ¿eh? Me trajo ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Y ésta es mi venganza. Pero ya que eres un miembro del Gremio de Luchadores, a petición tuya, pondré fin a la aparición de Pasarela. Ve y cuéntaselo a Angaredhel. ¿Y podrías, por favor, darle estos 'Papeles de Fantasma Libre' como señal de mi... 'afecto' por él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5282133811297817924",
+    "prev_id": "8450120222510961",
+    "next_id": "908521882275713035",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Veamos. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Angaredhel se lo está tomando muy en serio, ¿eh? Me trajo ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Y ésta es mi venganza. Pero ya que eres un miembro de la legión Imperial, a petición tuya, pondré fin a la aparición de Pasarela. Ve y díselo a Angaredhel. ¿Y podrías, por favor, darle estos 'Papeles de Fantasma Libre' como señal de mi... 'afecto' por él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_sadrith_expert",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "908521882275713035",
+    "prev_id": "5282133811297817924",
+    "next_id": "4924132562060415208",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Veamos. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Angaredhel se lo está tomando muy en serio, ¿eh? Me trajo ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Y ésta es mi venganza. Pero ya que eres un miembro de la legión Imperial, a petición tuya, pondré fin a la aparición de Pasarela. Ve y díselo a Angaredhel. ¿Y podrías, por favor, darle estos 'Papeles de Fantasma Libre' como señal de mi... 'afecto' por él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4924132562060415208",
+    "prev_id": "908521882275713035",
+    "next_id": "2868329128261209589",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Cult",
+    "sound_path": "",
+    "text": "Veamos. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Angaredhel se lo está tomando muy en serio, ¿eh? Me trajo ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Y ésta es mi venganza. Pero ya que eres un miembro del culto Imperial, a petición tuya, pondré fin a la aparición de Pasarela. Ve y díselo a Angaredhel. ¿Y podrías, por favor, darle estos 'Papeles de Fantasma Libre' como señal de mi... 'afecto' por él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_sadrith_expert",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2868329128261209589",
+    "prev_id": "4924132562060415208",
+    "next_id": "388917341240124806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Cult",
+    "sound_path": "",
+    "text": "Veamos. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Angaredhel se lo está tomando muy en serio, ¿eh? Me trajo ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Y ésta es mi venganza. Pero ya que eres un miembro del culto Imperial, a petición tuya, pondré fin a la aparición de Pasarela. Ve y díselo a Angaredhel. ¿Y podrías, por favor, darle estos 'Papeles de Fantasma Libre' como señal de mi... 'afecto' por él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "388917341240124806",
+    "prev_id": "2868329128261209589",
+    "next_id": "20679170461445328008",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Veamos, %PCRank %PCName. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Angaredhel se lo está tomando muy en serio, ¿eh? Me trajo ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Y ésta es mi venganza. Pero ya que eres un miembro del Gremio, a petición tuya, pondré fin a la aparición de Pasarela. Ve y díselo a Angaredhel. ¿Y podrías, por favor, darle estos 'Papeles de Fantasma Libre' como señal de mi... 'afecto' por él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_sadrith_expert",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20679170461445328008",
+    "prev_id": "388917341240124806",
+    "next_id": "2576831474302609630",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Veamos, %PCRank %PCName. ¿Sospechas que yo estoy detrás de la aparición de Pasarela? ¡Ja, ja, ja! Angaredhel se lo está tomando muy en serio, ¿eh? Me trajo ante el magistrado la primera vez que vine aquí por no tener los Papeles de Hospitalidad. Y ésta es mi venganza. Pero ya que eres un miembro del Gremio, a petición tuya, pondré fin a la aparición de Pasarela. Ve y díselo a Angaredhel. ¿Y podrías, por favor, darle estos 'Papeles de Fantasma Libre' como señal de mi... 'afecto' por él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\n\"Gateway_haunt\"->disable \r\nplayer->additem \"bk_Uleni's_Papers\" 1\r\nJournal \"town_Sadrith\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2576831474302609630",
+    "prev_id": "20679170461445328008",
+    "next_id": "17710292952002912391",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos. Arara Uvulas cree que un experto en Conjuración está detrás de la aparición de Pasarela, y alguien te dijo que yo soy una experto en Conjuración. Bien, ¿a quién le importa lo que crea Arara Uvulas? Y quizás YO SEA una experto en Conjuración, ¿pero qué prueba eso? Nada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 15; \r\nJournal \"town_Sadrith\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17710292952002912391",
+    "prev_id": "2576831474302609630",
+    "next_id": "220207212153138530",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Eso. Sólo fantasmas. Supongo. No. No se nada de eso. Nada en absoluto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Uleni Heleran; Journal \"town_Sadrith\" >= 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "220207212153138530",
+    "prev_id": "17710292952002912391",
+    "next_id": "21050220211288029122",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "arara uvulas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Inspeccioné las manifestaciones en la habitación del Torreón Sur de la Posada Pasarela. Examiné el lugar a fondo, pero no encontré evidencias de un espíritu inquieto o influencias ancestrales. El fantasma en sí es insignificante y es fácil hacerle desaparecer, pero no sé por qué reaparece, o cómo parar las reapariciones. No puedo estar segura pero mi experiencia e intuición me dicen que un experto en Conjuración está involucrado. Un mago experto en invocar fantasmas. Eso es todo lo que puedo decirte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Arara Uvulas; Journal \"town_Sadrith\" < 50; \r\nJournal \"town_Sadrith\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21050220211288029122",
+    "prev_id": "220207212153138530",
+    "next_id": "28528161891890919905",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El fantasma está en el dormitorio del Torreón Sur si lo quieres buscar. Escaleras arriba, después sigue al sur y arriba a la habitación. No es difícil echarlo, pero siempre vuelve. La Maestra-Maga Arara Uvulas, Vocal del Maestro Neloth, inspeccionó la habitación, pero no pudo decir por qué reaparece o como detenerle. Ve a hablar con ella si lo deseas; siempre está en la Casa del Consejo Telvanni. Cree que puede ser un hechicero pernicioso. Si es cierto, averigua quién es el responsable, ¡y hazle parar!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; Journal \"town_Sadrith\" >= 5; Journal \"town_Sadrith\" < 35; NOT DEAD Uleni Heleran;\r\nJournal \"town_Sadrith\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28528161891890919905",
+    "prev_id": "21050220211288029122",
+    "next_id": "133661835320351425",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Angaredhel mencionó cómo manejaste el asunto de la aparición de Pasarela. Era bastante embarazoso para nuestra casa y estamos agradecidos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora: Telvanni; Journal \"town_Sadrith\" >= 65;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "133661835320351425",
+    "prev_id": "28528161891890919905",
+    "next_id": "1391630205109826304",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Angaredhel mencionó cómo manejaste el asunto de la aparición de Pasarela. Era bastante embarazoso para nuestra casa y estamos agradecidos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora: Telvanni; Journal \"town_Sadrith\" >= 65; \r\nmodDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1391630205109826304",
+    "prev_id": "133661835320351425",
+    "next_id": "11505284042402119848",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Pabellón del Carcayú",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A propósito, oímos cómo manejaste ese asunto con Uleni Heleran y la aparición de Pasarela. A todos nos gusta mucho Uleni, y estamos contentos de que no mencionases su nombre cuando hablaste con Angaredhel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; Wolverine Hall; NOT Uleni Heleran; Journal \"town_Sadrith\" >= 50; Journal \"town_Sadrith\" < 65;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11505284042402119848",
+    "prev_id": "1391630205109826304",
+    "next_id": "2424974441626213490",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Pabellón del Carcayú",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A propósito, oímos cómo manejaste ese asunto con Uleni Heleran y la aparición de Pasarela. A todos nos gusta mucho Uleni, y estamos contentos de que no mencionases su nombre cuando hablaste con Angaredhel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; Wolverine Hall; NOT Uleni Heleran; Journal \"town_Sadrith\" >= 50; Journal \"town_Sadrith\" < 65;\r\nmodDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2424974441626213490",
+    "prev_id": "11505284042402119848",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Posada Pasarela",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo has oído? Yo lo he visto. Abres la puerta de la habitación del Torreón Sur y allí está. Otro tipo fue y le atacó. No le hirió gravemente y no fue difícil ahuyentarlo. Pero un par de hora más tarde, otro subió allí y había vuelto. Y SIGUE volviendo, no importa lo que hagas. La Vocal de Neloth, Arara Uvulas la maga, lo vio, pero no sabe lo que está pasando. La posada Pasarela no puede alquilar la habitación y Angaredhel está muy contrariado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora, Gateway Inn; NOT DEAD Uleni Heleran;"
+  }
+]

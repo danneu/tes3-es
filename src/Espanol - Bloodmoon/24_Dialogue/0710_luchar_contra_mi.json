@@ -1,0 +1,343 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "luchar contra mi",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16298196162078214916",
+    "prev_id": "",
+    "next_id": "388625930193101393",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, ya me has hablado de ello. No hay necesidad de emplear la violencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_7",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "388625930193101393",
+    "prev_id": "16298196162078214916",
+    "next_id": "310231276305037865",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes razón, tienes razón... Sé que tienes razón. Lo siento. Desistiré e intentaré seguir por el lado de la luz a partir de ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal CO_7 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "310231276305037865",
+    "prev_id": "388625930193101393",
+    "next_id": "1090614831740631818",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No lo harás, eh? Bueno, ¡a lo mejor no te dejo elección!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1090614831740631818",
+    "prev_id": "310231276305037865",
+    "next_id": "16695258172180911807",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Supongo que ahora intentarás decirme que mi familia es más importante, ¿verdad? Mira, no quiero que las cosas terminen así, pero no quiero que Dralora tenga que verme echándome a perder frente a ella. No quiero que ella me cuide porque yo sé cuidar de mí mismo. Sólo tienes que matarme, ¿vale? ¡Pon fin a esto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Choice: \"Bien. Lo haré.\" 1 \"No, no lo haré.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16695258172180911807",
+    "prev_id": "1090614831740631818",
+    "next_id": "399625605879114444",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mi esposa? ¿Mu... muerta? Entonces realmente no me queda nada por lo que merezca la pena vivir. Acabemos con esto, %PCName, ¡ahora mismo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dralora Favelnim",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "399625605879114444",
+    "prev_id": "16695258172180911807",
+    "next_id": "28766271391468014408",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi esposa estará mejor sin mí, lo sepa ella o no. Qué, ¿te lo has pensado mejor?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Choice: \"Tienes razón. Lo haré.\" 1 \"Esta no es tu única opción.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28766271391468014408",
+    "prev_id": "399625605879114444",
+    "next_id": "29209107123217424218",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Por qué? Mírame. Soy un viejo. Mi salud comienza a fallar, ya no sirvo para las minas, y soy una carga para mi familia. no quiero echarme a perder en cama; ¿no lo ves? Esa no es forma de morir para un hombre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice: \"Muy bien, haré lo que me pides.\" 1 \"¿Y qué hay de tu mujer?\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29209107123217424218",
+    "prev_id": "28766271391468014408",
+    "next_id": "2145724092203400",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, bueno. Hazlo rápido, ¿quieres? No quiero montones de dolor. Por lo menos lo intentaré y empezaré yo el combate, para que no se te pueda acusar. No se te debería culpar por esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2145724092203400",
+    "prev_id": "29209107123217424218",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy... estoy demasiado cansado. No puedo pelear más... Mátame, ¿quieres? Simplemente diles que no tuviste más opción, que tuviste que defenderte. Yo no quiero vivir así por más tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_7",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice: \"Muy bien, haré lo que me pides.\" 1 \"¿Por qué querrías morir?\" 2"
+  }
+]

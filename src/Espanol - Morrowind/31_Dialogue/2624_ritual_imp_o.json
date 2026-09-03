@@ -1,0 +1,376 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ritual impío",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "251241723426664399",
+    "prev_id": "",
+    "next_id": "23278297041148712701",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sason",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Malexa muerta? ¡No puede ser! ¿Qué haré sin ella?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "malexa",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_CultistVictim\" 110\r\nModPCFacRep 3 \"Redoran\"\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23278297041148712701",
+    "prev_id": "251241723426664399",
+    "next_id": "7964235582404211258",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "malexa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No quiero pensar en lo que tienen planeado para mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7964235582404211258",
+    "prev_id": "23278297041148712701",
+    "next_id": "2905825901273472750",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sason",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ni siquiera quiero pensar en lo que podría estar pasando. Es demasiado horrible.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2905825901273472750",
+    "prev_id": "7964235582404211258",
+    "next_id": "20269221761713214532",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sason",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Gracias! Estoy seguro de que no han ido lejos... aunque estaba incapacitado, no creo que tardaran en cogerla. Probablemente se la hayan llevado a un santuario para realizar el ritual; creo que hay uno al oeste. ¡Es demasiado horrible pensarlo! ¡Por favor, date prisa!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_CultistVictim\" 40\r\nAddTopic \"escapar de los cultistas\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20269221761713214532",
+    "prev_id": "2905825901273472750",
+    "next_id": "556515986173716757",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sason",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? ¡No tienes alma! No olvidaré ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_CultistVictim\" 46\r\nModPCFacRep -5 \"Redoran\"\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "556515986173716757",
+    "prev_id": "20269221761713214532",
+    "next_id": "1107513008174245499",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "malexa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Gracias! Muchísimas gracias. Te seguiré. Creo que está al este de este santuario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_CultistVictim\" 45\r\nJournal \"MV_CultistVictim\" 50\r\n\"Malexa\"->AiFollow Player 0, -57520,125104,1124, 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1107513008174245499",
+    "prev_id": "556515986173716757",
+    "next_id": "1059827279277047471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "malexa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Me dejarás en manos de estos monstruos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_CultistVictim\" 46\r\nModPCFacRep -5 \"Redoran\"\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1059827279277047471",
+    "prev_id": "1107513008174245499",
+    "next_id": "28553310901496231627",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sason",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Estoy seguro! Por favor, ¿no puedes ayudar? Tengo muy poco que ofrecerte a cambio, sólo 200 septims, pero soy un miembro de la Casa Redoran, y me aseguraré de que sepan que me has ayudado. ¿Me ayudarás? ¡Te lo ruego!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_CultistVictim\" 30\r\nChoice \"Puedo ayudar. Trataré de encontrar a Malexa y traértela de vuelta.\" 1 \"Lo siento, no puedo ayudarte.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28553310901496231627",
+    "prev_id": "1059827279277047471",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "malexa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me secuestraron mientras viajaba con mi esposo, Sason. Por favor, tienes que ayudarme a escapar, y llevarme junto a él. ¿No me ayudarás?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_CultistVictim\" 35\r\nChoice \"Sígueme. Te sacaré de aquí.\" 3 \"Lo siento. No deseo verme involucrado en estos asuntos.\" 4"
+  }
+]

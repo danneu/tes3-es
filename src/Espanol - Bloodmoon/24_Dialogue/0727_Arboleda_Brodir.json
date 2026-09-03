@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Arboleda Brodir",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1942945082700022113",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfgar the unending",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Arboleda Brodir es donde Grimkell nos tendió una emboscada. En ese lugar mis amigos fueron convertidos en piedra y ahí siguen, un monumento a la traición. Yo también fui presa del conjuro, pero me libré de sus efectos, o eso creí. Estaba equivocado. En lugar de matarme como con mis amigos, el maná de Grimkell me convirtió en roca viviente. Verás, ese suceso tuvo lugar... hace quinientos años. Aquí he permanecido desde entonces. Y aquí seguiré hasta que finalmente encuentre la entrada a Sovngarde.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BrodirGrove",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

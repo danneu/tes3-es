@@ -1,0 +1,261 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Desconocido, Nivel Inferior",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        2631703,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        35,
+        54,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 57201,
+        "id": "Slaughterfish_Small",
+        "temporary": false,
+        "translation": [
+          4122.793,
+          4306.5303,
+          -1004.072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57202,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          4113.805,
+          3796.412,
+          -946.036
+        ],
+        "rotation": [
+          6.0824723,
+          3.541273,
+          6.2412972
+        ],
+        "destination": {
+          "translation": [
+            4084.7883,
+            3439.8242,
+            -1052.3728
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Naufragio Desconocido, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57203,
+        "id": "com_sack_02_gold_100",
+        "temporary": true,
+        "translation": [
+          4141.047,
+          4855.77,
+          -927.224
+        ],
+        "rotation": [
+          0.30019662,
+          5.784021,
+          4.982915
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57204,
+        "id": "in_de_ship_lowerlevel",
+        "temporary": true,
+        "translation": [
+          4147.488,
+          4462.643,
+          -769.2196
+        ],
+        "rotation": [
+          6.0824723,
+          0.3996804,
+          3.1834805
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57205,
+        "id": "misc_dwrv_coin00",
+        "temporary": true,
+        "translation": [
+          4148.9766,
+          4177.562,
+          -551.13995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57206,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          4192.393,
+          5023.93,
+          -850.825
+        ],
+        "rotation": [
+          0.0,
+          3.4836771,
+          6.0824723
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57207,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          4109.145,
+          4630.5967,
+          -1000.0641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57208,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          4139.2505,
+          4523.5327,
+          -1015.00134
+        ],
+        "rotation": [
+          0.0,
+          5.4831862,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57209,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          4263.908,
+          4348.217,
+          -1000.9117
+        ],
+        "rotation": [
+          0.0,
+          2.1000001,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57210,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          4258.9214,
+          4337.458,
+          -1003.8756
+        ],
+        "rotation": [
+          0.0,
+          5.0663714,
+          4.3831854
+        ],
+        "scale": 1.6100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57211,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          4268.598,
+          4197.577,
+          -1029.3207
+        ],
+        "rotation": [
+          0.0,
+          5.2831864,
+          5.683186
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57212,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4633.727,
+          3868.4902,
+          -969.40314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57213,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          4236.2236,
+          4496.9556,
+          -1027.273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

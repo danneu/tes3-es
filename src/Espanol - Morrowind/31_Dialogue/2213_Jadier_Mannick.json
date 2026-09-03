@@ -1,0 +1,223 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Jadier Mannick",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "82913059060309922",
+    "prev_id": "",
+    "next_id": "1763912569203847298",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya le compraste. Confío en que no hubiese nada incorrecto en la venta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "jadierBought",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1763912569203847298",
+    "prev_id": "82913059060309922",
+    "next_id": "100781054114564566",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una pena. No puedo ofrecértelo. Oí que Jadier Mannick murió hace poco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "jadier mannick",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "100781054114564566",
+    "prev_id": "1763912569203847298",
+    "next_id": "16212155803018311111",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Jadier Mannick ahora es tuyo. Daré las ordenes para que le saquen del foso de esclavos. Puedes encontrarle dentro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "Set jadierBought to 1\r\nPlayer->RemoveItem Gold_001 1000\r\nAddItem Gold_001 1000\r\n\"jadier mannick\"->PositionCell 1030 -2660 180 180 \"Tel Aruhn, Subterráneo\"\r\nSet \"jadier mannick\".slaveStatus to 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16212155803018311111",
+    "prev_id": "100781054114564566",
+    "next_id": "1138218748223143540",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento pero no tienes suficiente oro para comprar mis excelentes esclavos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1138218748223143540",
+    "prev_id": "16212155803018311111",
+    "next_id": "536523139115938165",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve cuando cambies de parecer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "536523139115938165",
+    "prev_id": "1138218748223143540",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás buscando un Breton? Estoy complacido. Pensaba que nunca me desharía de éste. Será un buen esclavo, Estoy seguro. Es sólo que estos Bretones no trabajan tan duro como los Orcos o los Argonianos. Tiene el mismo precio que los demás. 1000 draques.",
+    "filters": [],
+    "script_text": "Choice \"Compro el esclavo.\" 1 \"No me interesa.\" 2"
+  }
+]

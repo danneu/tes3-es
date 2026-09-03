@@ -1,0 +1,560 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ascenso",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1648115369527523337",
+    "prev_id": "",
+    "next_id": "1899720724300908779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te puedo ascender si no haces un trabajo para mí. En realidad es algo muy sencillo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1899720724300908779",
+    "prev_id": "1648115369527523337",
+    "next_id": "21443149292104513597",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Tú eres la marioneta de Falco, no la mía. Suplícale a él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21443149292104513597",
+    "prev_id": "1899720724300908779",
+    "next_id": "2713617674651514865",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "¿Eres idiota? No pienso ascenderte a mi rango, %PCRank. No soy estúpido.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2713617674651514865",
+    "prev_id": "21443149292104513597",
+    "next_id": "2818394611675938",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Ni has demostrado la habilidad necesaria ni has completado suficientes tareas para que ni tan siquiera lo considere, %PCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2818394611675938",
+    "prev_id": "2713617674651514865",
+    "next_id": "20481180853188432083",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Cumples los requisitos, pero no has hecho lo suficientte para demostrarme que tienes la preparación suficiente. Completa alguna asignación más y después hablaremos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20481180853188432083",
+    "prev_id": "2818394611675938",
+    "next_id": "13416321122023822324",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Lo has hecho bastante bien, pero aún no creo que cumplas los requisitos. Trabaja un poco más tus habilidades.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13416321122023822324",
+    "prev_id": "20481180853188432083",
+    "next_id": "168293117125258500",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Ahora eres %PCName, %NextPCRank de la Compañía del Imperio del Este.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"East Empire Company\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "168293117125258500",
+    "prev_id": "13416321122023822324",
+    "next_id": "4246132201301616765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Ya eres el Factor. No hay ningún rango más elevado.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4246132201301616765",
+    "prev_id": "168293117125258500",
+    "next_id": "3156313702283126365",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tendrás que ver a Carnius para ello, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3156313702283126365",
+    "prev_id": "4246132201301616765",
+    "next_id": "18642295231111529689",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te puedo ascender, %PCName. Primero te tendrían que volver a recontratar, y Carnius es el único que puede hacerlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18642295231111529689",
+    "prev_id": "3156313702283126365",
+    "next_id": "283776582178116007",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Por qué iba a hacer yo eso? Estás trabajando para Carnius. Acude a él para que te ascienda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "283776582178116007",
+    "prev_id": "18642295231111529689",
+    "next_id": "2640542424458935",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "No tengo la autoridad para ascenderte más allá de Comisionado, %PCName. No mientras Carnius sea el Factor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_13",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2640542424458935",
+    "prev_id": "283776582178116007",
+    "next_id": "215451337271712595",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Vas a tener que mejorar un poco esas habilidades, y completar alguna asignación más antes de que considere ascenderte, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215451337271712595",
+    "prev_id": "2640542424458935",
+    "next_id": "2890410925300325416",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Ciertamente cumples con los requisitos, pero me gustaría que completaras alguna asignación más antes de discutir una promoción.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2890410925300325416",
+    "prev_id": "215451337271712595",
+    "next_id": "2062139913146924836",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Has hecho un trabajo admirable para la colonia, %PCName, pero deberías perfeccionar tus habilidades antes de llegar más lejos. Trabaja tus habilidades, y lo podremos discutir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2062139913146924836",
+    "prev_id": "2890410925300325416",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Muy bien. Ahora eres %PCName, %NextPCRank de la Compañía del Imperio del Este.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"East Empire Company\""
+  }
+]

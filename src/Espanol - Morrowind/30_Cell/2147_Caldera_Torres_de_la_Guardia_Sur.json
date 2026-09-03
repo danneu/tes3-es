@@ -1,0 +1,1129 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Caldera, Torres de la Guardia Sur",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1321040,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 111421,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -48.0,
+          32.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -9956.033,
+            17304.688,
+            1400.022
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111422,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -48.0,
+          -1248.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -10824.442,
+            17252.047,
+            1365.625
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111423,
+        "id": "light_com_lantern_01",
+        "temporary": true,
+        "translation": [
+          242.853,
+          268.30597,
+          871.7856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "odral helvi",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111424,
+        "id": "light_com_lantern_01",
+        "temporary": true,
+        "translation": [
+          274.1567,
+          97.6544,
+          370.81284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "odral helvi",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111425,
+        "id": "light_com_lantern_01",
+        "temporary": true,
+        "translation": [
+          244.5475,
+          -1453.5072,
+          844.1708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831878
+        ],
+        "owner": "odral helvi",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111426,
+        "id": "light_com_lantern_01",
+        "temporary": true,
+        "translation": [
+          239.8163,
+          -1172.0892,
+          289.0695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "odral helvi",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111427,
+        "id": "in_common_tower_thatch3",
+        "temporary": true,
+        "translation": [
+          48.0,
+          -1232.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111428,
+        "id": "in_c_wall_plain",
+        "temporary": true,
+        "translation": [
+          -80.0,
+          48.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111429,
+        "id": "in_nord_doorf_02",
+        "temporary": true,
+        "translation": [
+          -63.999996,
+          48.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111430,
+        "id": "in_nord_doorf_02",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          -1232.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111431,
+        "id": "in_c_wall_plain",
+        "temporary": true,
+        "translation": [
+          -80.0,
+          -1232.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111432,
+        "id": "furn_com_lantern_hook",
+        "temporary": true,
+        "translation": [
+          236.89041,
+          275.4296,
+          868.0722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.868584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111433,
+        "id": "furn_com_lantern_hook",
+        "temporary": true,
+        "translation": [
+          278.90042,
+          105.10382,
+          367.09946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111434,
+        "id": "furn_com_lantern_hook",
+        "temporary": true,
+        "translation": [
+          241.20518,
+          -1461.8518,
+          840.4574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7685862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111435,
+        "id": "furn_com_lantern_hook",
+        "temporary": true,
+        "translation": [
+          244.99603,
+          -1165.1031,
+          285.61295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.88539815
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111436,
+        "id": "in_c_skywalk",
+        "temporary": true,
+        "translation": [
+          216.0,
+          -848.0,
+          720.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111437,
+        "id": "in_c_skywalk",
+        "temporary": true,
+        "translation": [
+          216.0,
+          -336.0,
+          720.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111438,
+        "id": "in_c_skywalk",
+        "temporary": true,
+        "translation": [
+          216.0,
+          -592.0,
+          720.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111439,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -297.09604,
+          -610.7518,
+          800.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111440,
+        "id": "in_common_tower_thatch2",
+        "temporary": true,
+        "translation": [
+          48.0,
+          48.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111441,
+        "id": "crate_01_iron_weapons",
+        "temporary": true,
+        "translation": [
+          343.73126,
+          -1075.4885,
+          176.00002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "odral helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111442,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          355.22986,
+          -1064.2006,
+          228.57176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.458185
+        ],
+        "owner": "odral helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111443,
+        "id": "crate_01_steel_armor",
+        "temporary": true,
+        "translation": [
+          387.68948,
+          -51.842632,
+          176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999995
+        ],
+        "owner": "odral helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111444,
+        "id": "crate_01_steel_weapons",
+        "temporary": true,
+        "translation": [
+          338.601,
+          -111.91175,
+          176.00002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "odral helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111445,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          254.37267,
+          -180.42924,
+          179.25436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.533185
+        ],
+        "owner": "odral helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111446,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          304.08054,
+          -166.78635,
+          179.25436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "odral helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111447,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          350.04248,
+          -118.97316,
+          230.24307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.433184
+        ],
+        "owner": "odral helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111448,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          288.0583,
+          -135.87662,
+          167.49146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2081857
+        ],
+        "owner": "odral helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111449,
+        "id": "crate_01_imp_weapons",
+        "temporary": true,
+        "translation": [
+          399.854,
+          -1132.186,
+          176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8255407
+        ],
+        "owner": "odral helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111450,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          120.11192,
+          44.417107,
+          140.20174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111451,
+        "id": "furn_com_tapestry_04",
+        "temporary": true,
+        "translation": [
+          104.84655,
+          -331.77026,
+          930.9874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111452,
+        "id": "furn_com_tapestry_04",
+        "temporary": true,
+        "translation": [
+          322.9747,
+          -332.4535,
+          930.9874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111453,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          212.73932,
+          -393.07068,
+          718.1272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111454,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          212.73932,
+          -767.80023,
+          717.29694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111455,
+        "id": "furn_com_tapestry_04",
+        "temporary": true,
+        "translation": [
+          322.9747,
+          -588.2983,
+          930.9874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111456,
+        "id": "furn_com_tapestry_04",
+        "temporary": true,
+        "translation": [
+          104.84655,
+          -589.66473,
+          930.9874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111457,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          213.05206,
+          -589.53375,
+          919.61707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111458,
+        "id": "furn_com_tapestry_04",
+        "temporary": true,
+        "translation": [
+          322.9747,
+          -846.1927,
+          930.9874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111459,
+        "id": "furn_com_tapestry_04",
+        "temporary": true,
+        "translation": [
+          104.84655,
+          -845.50946,
+          930.9874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111460,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          252.3159,
+          -1240.5564,
+          763.04865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6558247
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111461,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          139.61372,
+          -1176.2163,
+          764.07086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6557503
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111462,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          24.708364,
+          -1118.3174,
+          764.07135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5423038
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111463,
+        "id": "Furn_De_Railing_06",
+        "temporary": true,
+        "translation": [
+          -9.275266,
+          -1103.5652,
+          752.3133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.897787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111464,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          123.06342,
+          -1240.8491,
+          140.138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111465,
+        "id": "Furn_De_Railing_06",
+        "temporary": true,
+        "translation": [
+          -13.021228,
+          -73.80344,
+          741.53766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111466,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          19.879042,
+          -63.154762,
+          753.2957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8445165
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111467,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          137.76498,
+          -14.590588,
+          753.2956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6529005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111468,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          245.94316,
+          48.786522,
+          752.273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5580375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111469,
+        "id": "BookSkill_Destruction5",
+        "temporary": true,
+        "translation": [
+          356.71094,
+          -79.246315,
+          160.32999
+        ],
+        "rotation": [
+          4.6223884,
+          0.7853982,
+          6.223185
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Caldera, Torres de la Guardia Sur",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 24
+    },
+    "points": [
+      {
+        "location": [
+          216,
+          -1084,
+          720
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          239,
+          -81,
+          720
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          405,
+          -1286,
+          720
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          233,
+          -1408,
+          681
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          79,
+          -1350,
+          622
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -8,
+          -1193,
+          527
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          166,
+          -1100,
+          434
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          290,
+          -1040,
+          432
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          459,
+          -1263,
+          290
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          342,
+          -1392,
+          227
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          175,
+          -1445,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          108,
+          -1257,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          395,
+          120,
+          729
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          265,
+          233,
+          681
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          89,
+          172,
+          630
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          33,
+          48,
+          527
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          183,
+          -128,
+          434
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          359,
+          -80,
+          377
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          439,
+          65,
+          289
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          343,
+          219,
+          227
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          158,
+          252,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          89,
+          40,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          207,
+          -596,
+          720
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          381,
+          -1144,
+          353
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYNQMApAMuAAAAAgAAABYAAAAMAwQAAAADAAAABQYHFwAAAAkIAAAACgsBAAAADQ4PEBESExQVAAcAAAAIAAAAEwBTyALygcxAFpAPZAaygHyvzL6Q30sWM7NeyQoyA1m85NuZB2ywrHwB"
+  }
+]

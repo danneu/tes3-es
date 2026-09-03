@@ -1,0 +1,453 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Solstheim, Castillo Karstaag, Torre",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        3421214,
+        1056964608
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        35,
+        40,
+        0
+      ],
+      "fog_color": [
+        30,
+        52,
+        52,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 6046,
+        "id": "BM_riekling",
+        "temporary": false,
+        "translation": [
+          -64.85131,
+          29.37554,
+          -318.41742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6047,
+        "id": "BM_KA_door_dark",
+        "temporary": false,
+        "translation": [
+          -84.380844,
+          -447.0904,
+          -275.68896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000004
+        ],
+        "scale": 0.70000005,
+        "destination": {
+          "translation": [
+            -194344.7,
+            219288.61,
+            2647.5972
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.7831857
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6048,
+        "id": "BM_IC_room02_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6049,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -104.04431,
+          38.244102,
+          365.76108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.03362894
+        ],
+        "scale": 1.71
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6050,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          227.1927,
+          -209.80804,
+          -316.58762
+        ],
+        "rotation": [
+          3.0831861,
+          0.0,
+          0.78318655
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6051,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -176.08241,
+          114.67686,
+          -100.26549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6052,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          19.586393,
+          180.22919,
+          -100.26549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6053,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          127.5807,
+          180.63419,
+          -134.88524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2999997
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6054,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          279.18973,
+          -88.30326,
+          -134.88524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5168142
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6055,
+        "id": "BM_IC_room02_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6056,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -162.48932,
+          -250.32928,
+          -200.15956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6057,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -322.5135,
+          -98.43759,
+          -235.4704
+        ],
+        "rotation": [
+          3.0831861,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6058,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -177.4789,
+          183.2163,
+          -235.4704
+        ],
+        "rotation": [
+          3.0831861,
+          0.0,
+          0.6999999
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6059,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          90.378975,
+          191.03503,
+          -353.94153
+        ],
+        "rotation": [
+          3.0831861,
+          0.0,
+          0.6999999
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6060,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          230.40326,
+          116.22136,
+          -353.94153
+        ],
+        "rotation": [
+          3.0831861,
+          0.0,
+          3.6831868
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6061,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -202.24889,
+          -372.52072,
+          -293.75424
+        ],
+        "rotation": [
+          3.2831864,
+          0.3000005,
+          1.3168148
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6062,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -260.71484,
+          -162.214,
+          -90.17367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6063,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          112.56805,
+          -231.45924,
+          -134.88524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.03362894
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6064,
+        "id": "BM_KA_glo1",
+        "temporary": true,
+        "translation": [
+          -12.444105,
+          -91.12372,
+          -215.8103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6065,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          46.53421,
+          -368.62158,
+          -134.88524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.916815
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6066,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          40.44975,
+          -411.429,
+          -194.6337
+        ],
+        "rotation": [
+          3.2831864,
+          5.883186,
+          4.816815
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6067,
+        "id": "daedric_pauldron_right",
+        "temporary": true,
+        "translation": [
+          -8.830789,
+          232.40938,
+          -342.58597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6068,
+        "id": "Terrain_BM_ice_07",
+        "temporary": true,
+        "translation": [
+          -110.94257,
+          -471.33212,
+          98.58922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999999
+        ],
+        "scale": 0.83000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6069,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          603.4613,
+          -283.0218,
+          -224.71423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

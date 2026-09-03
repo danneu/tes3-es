@@ -1,0 +1,1093 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Odirniran",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "237473463721920844",
+    "prev_id": "",
+    "next_id": "170341798426297493",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vedelea othril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, gracias %PCName. Creo que ahora podremos mantener a los Telvanni fuera de Odirniran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "170341798426297493",
+    "prev_id": "237473463721920844",
+    "next_id": "27744434198417870",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vedelea othril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La lucha aquí fue muy mal para nosotros. Llévame de vuelta con mi hermana, Remasa Othril, si puedes.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27744434198417870",
+    "prev_id": "170341798426297493",
+    "next_id": "2436024070536123699",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "remasa othril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Los Telvanni deben irse de Odirniran en paz ahora.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2436024070536123699",
+    "prev_id": "27744434198417870",
+    "next_id": "1845781701148113995",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "remasa othril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Ya nos has ayudado, %PCName. Deberías volver e informar a Edryno Arethi.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1845781701148113995",
+    "prev_id": "2436024070536123699",
+    "next_id": "187673394149301205",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "remasa othril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "¡Mataste a Milyn Faram y encontraste a Vedelea! Gracias, %PCName. Podremos ocuparnos de cualquier cosa que quede aquí en Odirniran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "milyn faram",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal HH_Odirniran 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "187673394149301205",
+    "prev_id": "1845781701148113995",
+    "next_id": "3078311214628326218",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "remasa othril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Siento lo de mi hermana. Tenía que haberlo esperado. Aún así, el nigromante está muerto y ella murió por una buena causa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "milyn faram",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "vedelea othril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_Odirniran 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3078311214628326218",
+    "prev_id": "187673394149301205",
+    "next_id": "796750224436008",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "remasa othril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Mataste al nigromante, ¿pero dónde está Vedelea? ¿Está bien? Escóltala hasta aquí si la encuentras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "milyn faram",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "796750224436008",
+    "prev_id": "3078311214628326218",
+    "next_id": "2816611175996918394",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "remasa othril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "¡Vedelea está sana y salva! Gracias, %PCName. Pero aún hay que matar al nigromante Telvanni.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2816611175996918394",
+    "prev_id": "796750224436008",
+    "next_id": "241883260689551489",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "remasa othril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Sí, hemos tenido problemas con un nigromante Telvanni. Todavía está en algún lugar de Odirniran y ha tomado a mi hermana como rehén. Aún nos estamos recuperando del último asalto, aunque la mayoría de sus siervos están muertos. Mata al nigromante y rescata a mi hermana, Vedelea Othril. Date prisa por favor, %PCName. ¿Quién sabe lo que le está haciendo?",
+    "filters": [],
+    "script_text": "Journal HH_Odirniran 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "241883260689551489",
+    "prev_id": "2816611175996918394",
+    "next_id": "9828261292346324867",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edryno arethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado. No puedo discutir negocios contigo a menos que logres expiar tus culpas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9828261292346324867",
+    "prev_id": "241883260689551489",
+    "next_id": "497913241169721245",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edryno arethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "La amenaza Telvanni en Odirniran ya no existe.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "497913241169721245",
+    "prev_id": "9828261292346324867",
+    "next_id": "2678283224267591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edryno arethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "¿Mataste al Telvanni y rescataste a Vedelea Othril? Éste fue un gran servicio para la Casa Hlaalu. Por favor, toma estos 1000 draques por un trabajo bien hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "milyn faram",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal HH_Odirniran 100\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 20\r\nPlayer->AddItem Gold_001 1000\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2678283224267591",
+    "prev_id": "497913241169721245",
+    "next_id": "436815758175087782",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edryno arethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Me alegro de oír que la amenaza Telvanni en Odirniran se ha acabado. Por favor, toma estos 500 draques por un trabajo bien hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "milyn faram",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal HH_Odirniran 100\r\nModPCFacRep 5 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->AddItem Gold_001 500\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "436815758175087782",
+    "prev_id": "2678283224267591",
+    "next_id": "8317258352062724216",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edryno arethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "¿Ya has matado al Nigromante en Odirniran? Buen trabajo. Toma estos 500 draques por anticiparte a mis necesidades tan bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "milyn faram",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_Odirniran 100\r\nModPCFacRep 5 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->AddItem Gold_001 500\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8317258352062724216",
+    "prev_id": "436815758175087782",
+    "next_id": "2714427483100712578",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edryno arethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Ve a Odirniran, en la costa de Azura, al oeste del santuario de Azura y al sur de las viejas ruinas Dwemer de Nchurdamz. Marcaré estas ruinas en tu mapa. Si hay supervivientes, pregúntales que se ha de hacer. Si no hay supervivientes, véngate de los inmundos Telvanni allí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_EscortMerchant",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HH_Odirniran 10\r\nShowMap \"Nchurdamz\"\r\nStartScript ShishiOdirniranFights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2714427483100712578",
+    "prev_id": "8317258352062724216",
+    "next_id": "1898320144106203",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "Odirniran",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "La Casa Hlaalu será capaz de mantener Odirniran ahora, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1898320144106203",
+    "prev_id": "2714427483100712578",
+    "next_id": "272792969286132687",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "Odirniran",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Sí, ésto es Odirniran. Hemos tenido problemas con un nigromante Telvanni y uno de los nuestros fue capturado. Habla con nuestra líder, Remasa Othril.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "272792969286132687",
+    "prev_id": "1898320144106203",
+    "next_id": "9819186011414313638",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "milyn faram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, suficiente. ¿Por qué no coges una muestra de estos pergaminos nuevos y los examinas tú mismo? Ahora, si me perdonas, realmente tengo que volver al trabajo ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HT_Odirniran 60\r\nPlayer->AddItem sc_summondaedroth_hto 7\r\nModDisposition 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9819186011414313638",
+    "prev_id": "272792969286132687",
+    "next_id": "270801196124933459",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "milyn faram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Los pergaminos de invocación están, sin excepción, basados en la Ley de Similitud como debes saber. Mientras que otros usan partes de la criatura, tales como la piel de Daedra para invocar a los Daedra, yo he desarrollado un nuevo método, basado en una máquina Dwemer recuperada. Mis pergaminos sólo tienen una imagen de los Daedra, que funciona casi tan bien como una piel de Daedra o un corazón... Y por un menor precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice \"Sigues escuchando.\" 1 \"Te vas.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "270801196124933459",
+    "prev_id": "9819186011414313638",
+    "next_id": "2374698062158824386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "milyn faram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "¿No te interesa mi investigación? Bien, entonces. Tengo trabajo importante que hacer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2374698062158824386",
+    "prev_id": "270801196124933459",
+    "next_id": "22684177692838822859",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "milyn faram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "¡Qué felicidad ahora que Remasa Othril está muerta!. Ahora, lárgate. Tengo trabajo que hacer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22684177692838822859",
+    "prev_id": "2374698062158824386",
+    "next_id": "11507187952797017888",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "milyn faram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Remasa Othril está muerta, sí, pero también mataste a su hermana, Vedelea Othril. La estaba... guardando para un experimento mío y ahora lo has arruinado. Vuelve a informar a Aryon que estoy bien. Y no vuelvas más aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "remasa othril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "vedelea othril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_Odirniran 50\r\nModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11507187952797017888",
+    "prev_id": "22684177692838822859",
+    "next_id": "11002209233194124149",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "milyn faram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "¿Remasa Othril está muerta? ¿Lo está? Excelente. Ahora puedo reanudar mis experimentos. Ya que me has ayudado con estos impertinentes Hlaalu, podría compartir contigo los resultados de mi investigación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "remasa othril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_Odirniran 50\r\nModDisposition 10\r\nChoice \"Escuchas lo que tiene que decir.\" 2 \"No te interesa.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11002209233194124149",
+    "prev_id": "11507187952797017888",
+    "next_id": "8472139863010721714",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "milyn faram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, Odirniran es mi hogar. Si deseas ayudarme, por favor, mata a Remasa Othril, la líder de estos Hlaalu que me acosan. Siéntete libre de matar a mis sirvientes. Normalmente puedo volver a levantarlos. También, por favor déjame a mí a Vedelea Othril. No quiero que resulte dañada o alterada de ninguna manera... Al menos no por tí.",
+    "filters": [],
+    "script_text": "Journal HT_Odirniran 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8472139863010721714",
+    "prev_id": "11002209233194124149",
+    "next_id": "12417209471112418206",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "milyn faram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Odirniran es mío. No me lo arrebatarás.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12417209471112418206",
+    "prev_id": "8472139863010721714",
+    "next_id": "619420457326116754",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Te ocupaste de los problemas en Odirniran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "619420457326116754",
+    "prev_id": "12417209471112418206",
+    "next_id": "518916878171920739",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, Milyn Faram me envió un mensajero que habló muy bien de tí. Quizás los Hlaalu no sean tan apresurados para oponerse a nosotros la próxima vez. ¿Por qué no tomas este libro? Muestra uno de los muchos usos de las Ilusiónes. También he estado investigando cómo hacer un Bastón del Hambre. No está lo bastante perfeccionado, pero quizás puedas encontrarlo de alguna utilidad.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Odirniran",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Journal HT_Odirniran 100\r\nPlayer->AddItem bookskill_illusion3 1\r\nPlayer->AddItem \"silver staff of hunger\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 5\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "518916878171920739",
+    "prev_id": "619420457326116754",
+    "next_id": "29703317042670732378",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, a la líder de los Hlaalu en Odirniran la han liquidado... Es una pena que Milyn Faram también esté muerto. Su investigación era inusual, pero prometedora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "remasa othril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "milyn faram",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_Odirniran 100\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 5\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29703317042670732378",
+    "prev_id": "518916878171920739",
+    "next_id": "28906155033167413424",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, a la líder de los Hlaalu en Odirniran la han liquidado... Quizás no se opondrán tan a la ligera a nosotros la próxima vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "remasa othril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_Odirniran 100\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 5\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28906155033167413424",
+    "prev_id": "29703317042670732378",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Está en la costa de Azura, al oeste del santuario de Azura y al sur de las viejas ruinas Dwemer de Nchurdamz. Marcaré estas ruinas en tu mapa. Ve allí y habla con Milyn Faram que está siendo atacado por fuerzas de la Casa Hlaalu. Probablemente sean sus últimos instantes en lo alto de su torre.",
+    "filters": [],
+    "script_text": "Journal HT_Odirniran 10\r\nShowMap \"Nchurdamz\"\r\nStartScript ShishiOdirniranFights"
+  }
+]

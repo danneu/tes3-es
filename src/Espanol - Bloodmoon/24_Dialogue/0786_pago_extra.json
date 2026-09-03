@@ -1,0 +1,566 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pago extra",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3026430384784221322",
+    "prev_id": "",
+    "next_id": "12317231252877614395",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eh, te dije que iría, ¿de acuerdo? Olvídate del dinero. No tiene importancia. Dame un poco de tiempo y me pongo en camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12317231252877614395",
+    "prev_id": "3026430384784221322",
+    "next_id": "1010886632238614765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me gustas. En serio. Pero no me vas a disuadir. Quiero mi dinero, y lo quiero pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1010886632238614765",
+    "prev_id": "12317231252877614395",
+    "next_id": "2575423472598930501",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como le dije a tu jefe, no me iré hasta que consiga una importante suma de dinero de él. Puedo esperar todo el día, ya sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2575423472598930501",
+    "prev_id": "1010886632238614765",
+    "next_id": "279941661901429616",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cierto. ¿Ves ese barco? No irá a ninguna parte hasta que tenga el dinero en mis manos. Tu jefe ya sabe lo que voy buscando, y a menos que estés aquí para dármelo, te sugiero que te largues. De lo contrario podría herirte.",
+    "filters": [],
+    "script_text": "Journal CO_5 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "279941661901429616",
+    "prev_id": "2575423472598930501",
+    "next_id": "255439148259019303",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que lo has matado ya da igual.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "255439148259019303",
+    "prev_id": "279941661901429616",
+    "next_id": "21531511377542244",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te has encargado de eso, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21531511377542244",
+    "prev_id": "255439148259019303",
+    "next_id": "3114732503411923092",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te has encargado de eso por mí, %PCName. Baro no ha supuesto un problema desde entonces.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3114732503411923092",
+    "prev_id": "21531511377542244",
+    "next_id": "274877503137907327",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bien hecho, %PCName, bien hecho! A lo mejor ahora las cosas pueden volver a la normalidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal CO_5 80\r\nModPCFacRep 12 \"East Empire Company\"\r\nPlayer->additem \"gold_001\" 1000\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "274877503137907327",
+    "prev_id": "3114732503411923092",
+    "next_id": "22750742875337716",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bien hecho, %PCName, bien hecho! A lo mejor ahora las cosas pueden volver a la normalidad. Por favor, díselo a Carnius de inmediato, para que no piense que las cosas aquí son un completo desastre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal CO_5 65\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22750742875337716",
+    "prev_id": "274877503137907327",
+    "next_id": "139021902715812474",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo ves? Es completamente irracional. Tiene que haber una forma, %PCName. Habla con Apronia. A lo mejor hay alguna manera de explotar esta conexión con Elberoth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3b",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal CO_5 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "139021902715812474",
+    "prev_id": "22750742875337716",
+    "next_id": "230539769125910771",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo ves? Es completamente irracional. Tiene que haber una forma, %PCName. Tiene que haber algo sobre la conexión con Elberoth. A lo mejor deberías revisar el lugar del naufragio, no vaya a ser que hayas pasado algo por alto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "230539769125910771",
+    "prev_id": "139021902715812474",
+    "next_id": "276731581569030162",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No le pagaré más de lo inicialmente acordado, y es mi última palabra. ¿No lo has resuelto aún?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "276731581569030162",
+    "prev_id": "230539769125910771",
+    "next_id": "293724784928517903",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me reclama una suma de dinero ridícula, ni siquiera la voy a repetir, y si no la recibe se negará a traer el mineral de vuelta a tierra firme. Esto es inaceptable, hay que hacer algo. He intentado razonar con él, pero ha sido inútil; me gustaría que hablaras con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal CO_5 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "293724784928517903",
+    "prev_id": "276731581569030162",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me reclama una suma de dinero ridícula, ni siquiera la voy a repetir, y si no la recibe se negará a traer el mineral de vuelta a tierra firme. Esto es inaceptable, hay que hacer algo. He intentado razonar con él, pero ha sido inútil; me gustaría que hablaras con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal CO_5 20"
+  }
+]

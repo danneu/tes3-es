@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Merc_Calvus",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2298480873050719102",
+    "prev_id": "",
+    "next_id": "183220155172256086",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 1,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He contratado al mercenario Calvus Horatius como guardaespaldas y compañero, firmando un contrato de 30 dias. Me seguirá a donde quiera que vaya, y luchará cuando yo lo haga. Debo mantenerlo a salvo y saludable. Él me seguirá o se quedará según mis órdenes. Si necesito hacer un cambio de planes, entonces deberé hablar con él.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "183220155172256086",
+    "prev_id": "2298480873050719102",
+    "next_id": "18464145472347432644",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El mercenario Calvus Horatius ha completado el período de 30 dias de contrato, y ha partido.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18464145472347432644",
+    "prev_id": "183220155172256086",
+    "next_id": "1843584361655129470",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 11,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He intentado realquilar al mercenario Calvus Horatius como guardaespaldas y compañero por un período de treinta dias de contrato. Los términos son los mismos. Me seguirá a donde vaya y peleará cuando pelee. Debo mantenerlo a salvo y saludable. Me seguirá o se quedará según le ordene. Si quiero hacer un cambio de planes, sólo debo hablar con él.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1843584361655129470",
+    "prev_id": "18464145472347432644",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El mercenario Calvus Horatius ha completado otra vez su contrato de treinta dias y se ha marchado.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Andasreth",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        -9,
+        5
+      ]
+    },
+    "region": "West Gash Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 98066,
+        "id": "in_strong_vaultdoor00",
+        "temporary": false,
+        "translation": [
+          -67555.46,
+          45834.527,
+          2464.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5952309
+        ],
+        "destination": {
+          "translation": [
+            -1403.24,
+            3666.996,
+            -958.426
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Andasreth, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 98068,
+        "id": "in_strong_vaultdoor00",
+        "temporary": false,
+        "translation": [
+          -68416.0,
+          46644.434,
+          1792.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            126.69435,
+            2781.4954,
+            -2224.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Andasreth, Nivel Inferior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 111164,
+        "id": "in_strong_vaultdoor00",
+        "temporary": false,
+        "translation": [
+          -67571.08,
+          47485.457,
+          1791.036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.057595864
+        ],
+        "destination": {
+          "translation": [
+            540.122,
+            629.091,
+            -368.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.6827183
+          ],
+          "cell": "Andasreth, Cámara del Propylon"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,496 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Nerevar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27372153532436318414",
+    "prev_id": "",
+    "next_id": "31650111442429118517",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que los libros te resulten útiles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone_books",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31650111442429118517",
+    "prev_id": "27372153532436318414",
+    "next_id": "49158745923918975",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por cierto, toma unos cuantos libros de nuestra librería que podrían interesarte. Cada uno da una impresión diferente de Nerevar.",
+    "filters": [],
+    "script_text": "Journal A2_4_MiloGone_books 1\r\nplayer->additem bk_RealNerevar 1\r\nplayer->additem bk_NerevarMoonandStar 1\r\nplayer->additem bk_SaintNerevar 1\r\naddtopic \"Luna-y-Estrella\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "49158745923918975",
+    "prev_id": "31650111442429118517",
+    "next_id": "887518327246889287",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sharn gra-muzgob",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nerevar es un héroe del pueblo Dunmer de la Primera Era. Fue un gran general y líder. Ayudó a formar el Primer Consejo, y unió a las Casas Dunmer contra los invasores foráneos ayudado por los traidores de la Casa Dagoth. Triunfó frente a los enemigos de Morrowind en la Montaña Roja, pero cayó en la batalla.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "887518327246889287",
+    "prev_id": "49158745923918975",
+    "next_id": "30106872461394764",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los ejércitos se encontraron en la Montaña Roja, una fortaleza Dwemer. Los Dwemer fueron derrotados y se usaron terribles sortilegios, dando como resultado la exterminación de la Casa Dwemer, la Casa Dagoth y sus aliados. Nerevar murió tras la batalla y su anillo se perdió, aunque la alianza de Nerevar persiste en la institución política gobernante de Morrowind, el Gran Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Telvanni;; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30106872461394764",
+    "prev_id": "887518327246889287",
+    "next_id": "108277139825018460",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El anillo fue llamado Luna-y-Estrella y ayudó a Nerevar a unir a los diversos clanes en el Primer Consejo. Más tarde, sin embargo, disputas sobre religión dividieron al  Consejo, con la Casa Dwemer y la Casa Dagoth de un lado y las demás casas del otro. Dumac y Dagoth invitaron a los clanes Orco y Nórdico como aliados y se mantuvieron en el noroeste de Morrowind mientras que Nerevar reunió a las demás Casas y tribus nómadas y marcharon para encontrarse con las fuerzas Occidentales de los Dwemer-Dagoth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Telvanni;; CHOICE 1; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "108277139825018460",
+    "prev_id": "30106872461394764",
+    "next_id": "3046820477194124551",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando los Dunmer siguieron a Veloth hasta Morrowind, había muchos clanes enfrentados, sin una ley o líder en común. Un caudillo Dunmer, Nerevar, tuvo la ambición de gobernar a todos los Dunmer. En ese tiempo, los de la Casa Dwemer eran grandes encantadores, así que Nerevar fue en secreto a un herrero Dwemer y le pidió un anillo encantado que le ayudase. El anillo daba a su portador grandes poderes de persuasión; por seguridad, fue encantado para matar al instante a quien se lo pusiese, salvo a Nerevar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "therana",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Telvanni; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3046820477194124551",
+    "prev_id": "108277139825018460",
+    "next_id": "1346229569436726904",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aunque muchos Dunmer de Tribu y de Casa murieron en la Montaña Roja, los Dwemer fueron derrotados, sus malvadas magias destruidas y los extranjeros expulsados. Pero tras esta gran victoria los ávidos de poder khanes de las Grandes Casas mataron a Nerevar en secreto, se proclamaron dioses y olvidaron las promesas de Nerevar a las Tribus. Pero Nerevar volverá, derrocará a los falsos dioses y por el poder de su anillo hará buenas sus promesas, honrará a los Espíritus y expulsará a los intrusos de las tierras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Ashlander; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1346229569436726904",
+    "prev_id": "3046820477194124551",
+    "next_id": "1952983194383711",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En los antiguos días los Elfos Profundos y una hueste de extranjeros del Oeste vinieron a saquear la tierra de los Dunmer. Nerevar era el gran khan y jefe de guerra del Pueblo de la Casa, pero él honró a los Antiguos Espíritus y la ley Tribal y se convirtió en uno de nosotros. Cuando Nerevar prometió por su Anillo de los Antepasados, Un-Clan-Bajo-Luna-y-Estrella, honrar los caminos de los Espíritus y derechos de la Tierra, las Tribus se unieron al Pueblo de la Casa en una gran batalla en la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1952983194383711",
+    "prev_id": "1346229569436726904",
+    "next_id": "166029005404325427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nerevar murió no mucho después, pero vivió para ver el nacimiento del Templo, y para bendecir la unidad de los Dunmer bajo la custodia de Almsivi, el Templo y toda su comunión de santos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166029005404325427",
+    "prev_id": "1952983194383711",
+    "next_id": "25713246571771514740",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hace eras, Nerevar era el más grande de los generales Dunmer, Primer Consejero y compañero de Vivec, Almalexia y Sotha Sil, quien, con el poder del gran Anillo de los Antepasados, Un-Clan-Bajo-Luna-y-Estrella, unió las Casas Dunmer para enfrentarse a los malvados Dwemer, la traicionera Casa Dagoth y sus aliados del Oeste en la Montaña Roja. Providencialmente, los desleales Dwemer fueron totalmente destruidos y sus aliados y el traidor Dagoth Ur fueron derrotados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25713246571771514740",
+    "prev_id": "166029005404325427",
+    "next_id": "13394287323155030344",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nerevar murió no mucho después, pero vivió para ver el nacimiento del Templo, y para bendecir la unidad de los Dunmer bajo la custodia de Almsivi, el Templo y toda su comunión de santos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13394287323155030344",
+    "prev_id": "25713246571771514740",
+    "next_id": "1837713970119754289",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hace eras, Nerevar era el más grande de los generales Dunmer, Primer Consejero y compañero de Vivec, Almalexia y Sotha Sil, quien, con el poder del gran Anillo de los Antepasados, Un-Clan-Bajo-Luna-y-Estrella, unió las Casas Dunmer para enfrentarse a los malvados Dwemer, la traicionera Casa Dagoth y sus aliados del Oeste en la Montaña Roja. Providencialmente, los desleales Dwemer fueron totalmente destruidos y sus aliados y el traidor Dagoth Ur fueron derrotados.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1837713970119754289",
+    "prev_id": "13394287323155030344",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nerevar era un general Dunmer legendario que, en la antigüedad, derrotó a los malvados Enanos, Nórdicos, Orcos y traidores Dunmer en la Batalla de la Montaña Roja. Nerevar también fue uno de los fundadores del Primer Consejo de las Grandes Casas y amigo y compañero de Vivec, Almalexia y Sotha Sil, que más tarde se convirtieron en los dioses del Templo del Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,366 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "consejeros Hlaalu",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31249114601316122882",
+    "prev_id": "",
+    "next_id": "819826881243726892",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy seguro que puedes persuadir a Dram Bero para que te respalde como Adalid... si puedes encontrarle. Orvas Dren tiene a Nevena Ules y a Velanda Omani en el bolsillo. Puede que quieras hacer un viajecito a la Plantación Dren antes de hablar con ellos. Y después está Yngling Medio-Troll.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_CurioHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Plantación Dren"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "819826881243726892",
+    "prev_id": "31249114601316122882",
+    "next_id": "178297305545826399",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve a Balmora, la principal ciudad de los Hlaalu. Creo que los consejeros se reúnen allí en una gran casa con muchas habitaciones. Los Hlaalu son blandos y cobardes, astutos y codiciosos. Sus mercaderes son mentirosos y timadores. Saca de las palabras que dicen las verdades que están escondiendo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178297305545826399",
+    "prev_id": "819826881243726892",
+    "next_id": "2527418891213027323",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con el que deberías hablar es con Crassius Curio. Su feudo está en la Plaza Hlaalu de Vivec. De los Consejeros Hlaalu, es uno de los que con mayor probabilidad escuchará tus peticiones, cualesquiera que puedan ser.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal B6_HlaaluBook 30\r\nModDisposition 10\r\nPlayer->RemoveItem Gold_001 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2527418891213027323",
+    "prev_id": "178297305545826399",
+    "next_id": "897679231756326551",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Llena tu bolsillo con algunas monedas y vuelve a verme. De lo contrario, tendré que informar de tu intento de soborno a un miembro de alto rango de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "897679231756326551",
+    "prev_id": "2527418891213027323",
+    "next_id": "12356693050414283",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12356693050414283",
+    "prev_id": "897679231756326551",
+    "next_id": "27380183962209717",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, Crassius Curio es el de mente más abierta de los Consejeros Hlaalu, aunque un tanto excéntrico. Si te pierdes, consulta una edición reciente del Libro Amarillo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluBook",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27380183962209717",
+    "prev_id": "12356693050414283",
+    "next_id": "291762421118566037",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Deberías consultar la edición reciente del Libro Amarillo de la Gran Casa Hlaalu. Enumera los actuales consejeros Hlaalu y sus residencias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluBook",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"La sobornas con 50 draques.\" 1 \"No importa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "291762421118566037",
+    "prev_id": "27380183962209717",
+    "next_id": "28570270291785818555",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes una edición reciente del Libro Amarillo de la Gran Casa Hlaalu. Enumera los actuales consejeros Hlaalu y sus residencias. Podría contarte más a cambio de una pequeña retribución.",
+    "filters": [],
+    "script_text": "Player->AddItem \"bk_YellowBook426\" 1\r\nJournal B6_HlaaluBook 1\r\nStartScript CouncilorTopicsHlaalu\r\nChoice \"La sobornas con 50 draques.\" 1 \"No importa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28570270291785818555",
+    "prev_id": "291762421118566037",
+    "next_id": "20830898023058847",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Deberías consultar la edición reciente del Libro Amarillo de la Gran Casa Hlaalu. Enumera los actuales consejeros Hlaalu y sus residencias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluBook",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20830898023058847",
+    "prev_id": "28570270291785818555",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes una edición reciente del Libro Amarillo de la Gran Casa Hlaalu. Enumera los actuales consejeros Hlaalu y sus residencias.",
+    "filters": [],
+    "script_text": "Player->AddItem \"bk_YellowBook426\" 1\r\nJournal B6_HlaaluBook 1\r\nStartScript CouncilorTopicsHlaalu"
+  }
+]

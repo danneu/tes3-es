@@ -1,0 +1,115 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "venganza personal",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21073274251814412954",
+    "prev_id": "",
+    "next_id": "2056330183302113826",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kurapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, Amigo de la Tribu, por concederme la venganza por el asesinato de mi esposo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "zallay subaddamael",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_Kurapli_Zallay",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2056330183302113826",
+    "prev_id": "21073274251814412954",
+    "next_id": "20821191192233716393",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kurapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has matado al asesino de mi esposo, Airan-Ahhe. Gracias. Eso te honra, Amigo de la Tribu. He conservado mucho tiempo la lanza de Airan-Ahhe. A él ya no le es de ninguna utilidad. Con orgullo te la cedo a tí, y sólo pido que recuerdes su nombre cuando la uses.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "zallay subaddamael",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal A2_1_Kurapli_Zallay 50\r\nplayer->additem \"Airan_Ahhe's_Spirit_Spear_uniq\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20821191192233716393",
+    "prev_id": "2056330183302113826",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kurapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Zallay Subaddamael, un ashlander proscrito, traicionó la hospitalidad Urshilaku y mató a mi esposo. Si pudieses encontrar a Zallay Subaddamael, matarle y hacer justicia con su muerte para mí, puedo prometerte una buena gratificación, la Lanza Espiritual encantada de mi esposo muerto. Es un gran tesoro, aunque estaré encantada si con ella compro la venganza que daría descanso al espíritu de mi esposo. Tráeme noticias de la muerte de Zallay Subaddamael y la Lanza Espiritual es tuya.",
+    "filters": [],
+    "script_text": "Journal \"A2_1_Kurapli_Zallay\" 1"
+  }
+]

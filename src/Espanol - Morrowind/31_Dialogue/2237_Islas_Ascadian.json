@@ -1,0 +1,494 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Islas Ascadian",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "291576907660129823",
+    "prev_id": "",
+    "next_id": "82213225131910383",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una tierra de lagos, granjas y plantaciones. Últimamente se han instalado unos cuantos ranchos de netch. La encontrarás repleta de malvavisco, bulbo de corcho y bayales. También arroz salado. Además puedes encontrar batata de ceniza, antera negra, kanet dorada, liquen verde, brezo, flor de piedra y flor sauce.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC1_marshmerrow",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Synnolian Tunifus; journal IC1_marshmerrow >= 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "82213225131910383",
+    "prev_id": "291576907660129823",
+    "next_id": "6911126342137425494",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Islas Ascadian son el pulmón verde de Vvardenfell, una tierra de lagos y rios, pequeñas granjas y grandes plantaciones. Son las tierras bajas justo al norte de la ciudad de Vivec. Al oeste se encuentra Pelagiad y Balmora, al norte las ashlands de Bal Ur y al este los humos hediondos y pozos de lava de Molag Amur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Suran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6911126342137425494",
+    "prev_id": "82213225131910383",
+    "next_id": "2425981251687011441",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Islas Ascadian son las frondosas, verdes y ricas en agua tierras bajas en el sur donde se encuentra la mayoría de la agricultura de Vvardenfell. El área incluye Pelagiad, Suran, la Ciudad de Vivec y Ald Sotha junto con los lagos y canales interiores de las propias Islas Ascadian. Las zonas urbanas de Vivec y Ebonheart de la costa sur están muy pobladas; el interior de las Islas Ascadian está salpicado de pequeñas granjas y grandes plantaciones. El clima es templado y agradable, con lluvias moderadas.",
+    "filters": [],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2425981251687011441",
+    "prev_id": "6911126342137425494",
+    "next_id": "2182125454316826719",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Islas Ascadian son las frondosas, verdes y ricas en agua tierras bajas en el sur donde se encuentra la mayoría de la agricultura de Vvardenfell. El área engloba a Pelagiad, Suran, la Ciudad de Vivec y Ald Sotha junto con los lagos y canales interiores de las propias Islas Ascadian. Las zonas urbanas de Vivec y Ebonheart de la costa sur están muy pobladas; el interior de las Islas Ascadian está salpicado de pequeñas granjas y grandes plantaciones. El clima es templado y agradable, con lluvias moderadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2182125454316826719",
+    "prev_id": "2425981251687011441",
+    "next_id": "65137721909513968",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El clima de las Islas Ascadian es templado y agradable, con lluvias moderadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "65137721909513968",
+    "prev_id": "2182125454316826719",
+    "next_id": "21583226981209218742",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El clima de las Islas Ascadian es templado y agradable, con lluvias moderadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21583226981209218742",
+    "prev_id": "65137721909513968",
+    "next_id": "12052314942926422050",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las zonas urbanas de Vivec y Ebonheart de la costa sur están muy pobladas; el interior de las Islas Ascadian está salpicado de pequeñas granjas y grandes plantaciones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12052314942926422050",
+    "prev_id": "21583226981209218742",
+    "next_id": "2347512670113354567",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las zonas urbanas de Vivec y Ebonheart de la costa sur están muy pobladas; el interior de las Islas Ascadian está salpicado de pequeñas granjas y grandes plantaciones",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2347512670113354567",
+    "prev_id": "12052314942926422050",
+    "next_id": "683511794224907671",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Islas Ascadian engloban Pelagiad, Suran, la Ciudad de Vivec y Ald Sotha junto con los lagos y canales interiores de las propias Islas Ascadian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "683511794224907671",
+    "prev_id": "2347512670113354567",
+    "next_id": "176422811132185326",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Islas Ascadian engloban Pelagiad, Suran, la Ciudad de Vivec y Ald Sotha junto con los lagos y canales interiores de las propias Islas Ascadian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "176422811132185326",
+    "prev_id": "683511794224907671",
+    "next_id": "1513294591420032208",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Islas Ascadian son las frondosas, verdes y ricas en agua tierras bajas en el sur donde se encuentra la mayoría de la agricultura de Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1513294591420032208",
+    "prev_id": "176422811132185326",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Islas Ascadian son las frondosas, verdes y ricas en agua tierras bajas en el sur donde se encuentra la mayoría de la agricultura de Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  }
+]

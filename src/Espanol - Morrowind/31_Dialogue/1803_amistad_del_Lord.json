@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "amistad del Lord",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "108707789268526921",
+    "prev_id": "",
+    "next_id": "22751258583106521732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth gares",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi Lord Dagoth te propone que vengas a la Montaña Roja. Por la amistad y el honor que una vez compartisteis, te concedería consejo y poder, con sólo que aceptases esa amistad nuevamente. No soy tu Lord Dagoth, no obstante yo, también, te diría... ¿Vienes con armas para acabar conmigo? ¿O dejarás a un lado tu arma y te unirás a mi en amistad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_2_6thHouse\" 49"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22751258583106521732",
+    "prev_id": "108707789268526921",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth gares",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Dagoth me ordenó que te dijese estas palabras, para que puedas reflexionar sobre ellas. 'Una vez fuimos amigos y hermanos, Lord Nerevar, en la paz y en la guerra. A pesar de éso, bajo la Montaña Roja tú me derribaste mientras guardaba y custodiaba el tesoro que me obligaste a jurar que defendería. Pero, rememorando nuestra vieja amistad, te perdonaría y te encumbraría en lo alto de mi servicio'.",
+    "filters": [],
+    "script_text": "Choice \"Continúa.\" 1"
+  }
+]

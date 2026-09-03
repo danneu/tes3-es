@@ -1,0 +1,1822 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sadrith Mora, Anis Seloth: Alquimista",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 42367,
+        "id": "anis seloth",
+        "temporary": false,
+        "translation": [
+          9.789809,
+          160.88936,
+          138.18231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42368,
+        "id": "telvanni guard_stand",
+        "temporary": false,
+        "translation": [
+          -35.731796,
+          -179.12178,
+          136.12383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42369,
+        "id": "crate_01_anis seloth",
+        "temporary": false,
+        "translation": [
+          -0.05,
+          -248.354,
+          392.837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42370,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          352.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            148481.11,
+            40097.855,
+            1384.986
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            6.2412972
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42371,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -189.4637,
+          -50.410553,
+          401.4269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999998
+        ],
+        "owner": "anis seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42372,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          -67.29495,
+          -245.856,
+          442.286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42373,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -95.36765,
+          -249.97499,
+          437.77798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000001
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42374,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -64.3834,
+          -222.19952,
+          422.7175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42375,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -88.12769,
+          -219.09666,
+          422.25558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42376,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -250.1621,
+          -28.453768,
+          410.52228
+        ],
+        "rotation": [
+          6.183187,
+          5.883186,
+          0.3
+        ],
+        "scale": 1.2700001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42377,
+        "id": "de_p_desk_01_pos5",
+        "temporary": true,
+        "translation": [
+          175.34721,
+          -170.98657,
+          413.51978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42378,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          182.25603,
+          -164.76291,
+          434.45908
+        ],
+        "rotation": [
+          5.683186,
+          5.597787,
+          2.3561945
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42379,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          179.98877,
+          -166.46506,
+          431.07217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ],
+        "scale": 1.8500001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42380,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          220.4333,
+          -153.78976,
+          465.727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42381,
+        "id": "apparatus_a_spipe_01",
+        "temporary": true,
+        "translation": [
+          169.53487,
+          -203.85551,
+          465.7524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.48,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42382,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          199.85384,
+          -170.24644,
+          473.96744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42383,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          110.616,
+          16.772,
+          494.816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.399754
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42384,
+        "id": "apparatus_a_mortar_01",
+        "temporary": true,
+        "translation": [
+          204.13177,
+          -136.21146,
+          429.95166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42385,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          51.889187,
+          -155.80664,
+          229.33266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42386,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          50.50026,
+          -181.08263,
+          229.33266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42387,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          31.230663,
+          -166.68887,
+          229.33266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42388,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          77.61577,
+          -138.23595,
+          225.68202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42389,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          87.65272,
+          -152.50964,
+          225.68202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42390,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          72.34187,
+          -150.36977,
+          225.68202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42391,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          112.34243,
+          -118.05437,
+          222.33899
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42392,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          117.29348,
+          -135.32181,
+          222.33899
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42393,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          104.72047,
+          -127.684494,
+          222.33899
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42394,
+        "id": "chest_small_02_Anis_Uni",
+        "temporary": true,
+        "translation": [
+          52.938934,
+          -170.86685,
+          175.217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4993114
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 40
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42395,
+        "id": "chest_small_02_ingfine2",
+        "temporary": true,
+        "translation": [
+          100.18424,
+          -140.3841,
+          176.08801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831854
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 40
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42396,
+        "id": "chest_small_02_ingfine3",
+        "temporary": true,
+        "translation": [
+          146.35614,
+          -98.65125,
+          220.882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831855
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 40
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42397,
+        "id": "chest_small_02_ingfine4",
+        "temporary": true,
+        "translation": [
+          147.52623,
+          -105.90762,
+          176.36655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.483185
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 40
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42398,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          -16.945305,
+          34.67609,
+          161.0232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "anis seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42399,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          40.091957,
+          63.706207,
+          161.0232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.241592
+        ],
+        "owner": "anis seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42400,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          -150.06711,
+          128.60541,
+          161.37079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42401,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -170.32379,
+          81.34307,
+          154.15463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "scale": 1.3100001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42402,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -172.30276,
+          23.564432,
+          134.95877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "scale": 1.3100001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42403,
+        "id": "com_sack_01_moon sugar5",
+        "temporary": true,
+        "translation": [
+          -162.23201,
+          26.161148,
+          147.82707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999998
+        ],
+        "scale": 1.3100001,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42404,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          73.95699,
+          -161.33844,
+          137.81186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.4100001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42405,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          76.16186,
+          -160.54051,
+          154.89053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 1.4100001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42406,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          25.106976,
+          65.2412,
+          196.3993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6100001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42407,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          46.33689,
+          48.622406,
+          195.04268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42408,
+        "id": "ingred_scrib_jerky_01",
+        "temporary": true,
+        "translation": [
+          14.116798,
+          65.33941,
+          195.05261
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42409,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42410,
+        "id": "in_t_housepod_2flr_stair",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42411,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -192.51172,
+          32.654797,
+          385.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42412,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          77.43355,
+          41.89349,
+          392.44995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42413,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -5.6708374,
+          -6.9258404,
+          388.9417
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42414,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -104.545586,
+          -9.252519,
+          385.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42415,
+        "id": "in_t_railing_pole",
+        "temporary": true,
+        "translation": [
+          -285.84134,
+          66.18768,
+          382.7574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42416,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -82.63199,
+          -235.57048,
+          391.86414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42417,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          156.23328,
+          -148.45943,
+          398.15985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42418,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          99.87741,
+          -137.73221,
+          203.54547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42419,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          532.2573,
+          -134.21405,
+          451.23254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42420,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          40.48578,
+          8.594223,
+          126.20443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "scale": 1.2900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42421,
+        "id": "light_de_lantern_02",
+        "temporary": true,
+        "translation": [
+          17.354517,
+          35.403534,
+          221.771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3825955
+        ],
+        "owner": "anis seloth",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42422,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          45.18299,
+          -136.59921,
+          358.19357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42423,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          -69.12711,
+          -290.14264,
+          463.7167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42424,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          173.03357,
+          -156.05719,
+          225.46442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42425,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          88.274,
+          -150.247,
+          270.487
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42426,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          119.375046,
+          -131.82243,
+          271.19647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42427,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          99.27106,
+          -130.192,
+          271.0242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999936
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42428,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          128.91751,
+          -114.494225,
+          272.21613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42429,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          150.86928,
+          -114.125404,
+          272.21613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42430,
+        "id": "misc_flask_01",
+        "temporary": true,
+        "translation": [
+          -1.1208329,
+          53.23439,
+          193.8881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "scale": 1.19,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42431,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          19.765574,
+          65.32596,
+          194.6259
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42432,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          50.871964,
+          65.451935,
+          194.88684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4200001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42433,
+        "id": "ingred_scrib_jerky_01",
+        "temporary": true,
+        "translation": [
+          42.89266,
+          72.71977,
+          194.03174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42434,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -112.286934,
+          -6.6245875,
+          148.63965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6
+        ],
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42435,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -0.32334888,
+          -246.26518,
+          424.71494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ],
+        "scale": 0.73
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42436,
+        "id": "flora_black_anther_01",
+        "temporary": true,
+        "translation": [
+          -2.9815931,
+          -240.08194,
+          475.3788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.61,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42437,
+        "id": "flora_black_anther_01",
+        "temporary": true,
+        "translation": [
+          6.7621627,
+          -238.61533,
+          475.37918
+        ],
+        "rotation": [
+          0.40000004,
+          0.0,
+          2.5831876
+        ],
+        "scale": 0.61,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42438,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          145.13403,
+          -185.22592,
+          437.4075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3999996
+        ],
+        "scale": 1.0500001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42439,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -245.50114,
+          189.24979,
+          519.6643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42440,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          139.2967,
+          105.88141,
+          653.11884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42441,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -110.305984,
+          81.18144,
+          659.21484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831863
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42442,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          121.63603,
+          -42.527863,
+          669.2223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42443,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -40.052162,
+          53.538612,
+          660.5334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42444,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          11.46229,
+          6.5303574,
+          616.49817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42445,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -14.190404,
+          -103.13509,
+          655.0523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.082718
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42446,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          102.447,
+          -35.63854,
+          643.86456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42447,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -46.43471,
+          -34.175087,
+          682.12
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42448,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          60.574734,
+          -125.12488,
+          659.8441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42449,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          122.85156,
+          12.70863,
+          191.0329
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42450,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          115.59065,
+          -147.99799,
+          80.43036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42451,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -214.65298,
+          391.0083,
+          401.40826
+        ],
+        "rotation": [
+          5.4831862,
+          0.0,
+          2.3
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42452,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -149.55513,
+          -111.20716,
+          439.78693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42453,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          219.88245,
+          -178.9034,
+          478.20587
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42454,
+        "id": "chest_01_v_potion_al_04",
+        "temporary": true,
+        "translation": [
+          -91.933,
+          165.299,
+          146.06874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6005406
+        ],
+        "scale": 1.1500001,
+        "owner": "anis seloth",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42455,
+        "id": "apparatus_m_calcinator_01",
+        "temporary": true,
+        "translation": [
+          -29.454258,
+          35.78848,
+          193.9164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000004
+        ],
+        "owner": "anis seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42456,
+        "id": "apparatus_m_retort_01",
+        "temporary": true,
+        "translation": [
+          51.687744,
+          -169.09444,
+          259.73993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42457,
+        "id": "apparatus_m_mortar_01",
+        "temporary": true,
+        "translation": [
+          161.8569,
+          -92.70367,
+          260.4464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "anis seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42458,
+        "id": "apparatus_m_alembic_01",
+        "temporary": true,
+        "translation": [
+          48.62008,
+          77.496315,
+          193.77963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.026991
+        ],
+        "owner": "anis seloth",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sadrith Mora, Anis Seloth: Alquimista",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 10
+    },
+    "points": [
+      {
+        "location": [
+          -19,
+          -142,
+          361
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          214,
+          -11,
+          361
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          153,
+          153,
+          361
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -56,
+          207,
+          279
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -213,
+          63,
+          199
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -117,
+          -124,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          153,
+          49,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          89,
+          -82,
+          362
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          97,
+          136,
+          131
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          40,
+          -59,
+          131
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYXQEA2BIAAAAHAAAAAgEAAAADBAUJAAAACAAGBgAAAAcEBEPJU3dFAXsRM/XKEQ=="
+  }
+]

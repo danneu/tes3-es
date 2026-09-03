@@ -1,0 +1,790 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "compartir un regalo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32626169693218327458",
+    "prev_id": "",
+    "next_id": "16018308101007410374",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí, ya veo! Muy listo es el amigo de Ahnassi, y un guante muy bueno es la Venda Negra de Elvul. A Ahnassi le gusta este guante mucho... pero es un regalo de Ahnassi a su amigo, y su amigo debe quedárselo. Ahnassi es muy feliz de haber compartido contigo tantos regalos. Pero por eso somos amigos, ¿sí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "black_blindfold_glove",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 90;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16018308101007410374",
+    "prev_id": "32626169693218327458",
+    "next_id": "24327213582633913942",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, Ahnassi está muy feliz por haber compartido tantos regalos contigo. Pero por eso somos amigos, ¿sí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 90;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24327213582633913942",
+    "prev_id": "16018308101007410374",
+    "next_id": "144732820620126011",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡¡Pero tan FELIZ!! ¡Lo que supongo! ¡Hay un pasaje secreto, oculto bajo el agua, para entrar furtivamente en la Comisión Imperial! Y todo lo que tienes que hacer es buscar la entrada oculta bajo el agua. ¡Tiene que estar cerca! ¡Muy fácil!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 87
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; Agility >= 90; CHOICE 1; \r\nJournal Romance_Ahnassi 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "144732820620126011",
+    "prev_id": "24327213582633913942",
+    "next_id": "18259244012205711974",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi tiene otra sorpresa. ¿Estás preparado? ¿Has oído de la Venda Negra de Elvul, un guante mágico que ciega y confunde a los arqueros? Ahnassi no sabe nada sobre magia, pero ha oído que este es un guante maravilloso, muy bello, muy valioso. Pero tan triste. Está en la cómoda de Rufinus Alleius en los cuarteles vivienda de la Comisión Imperial de Ebonheart. Muchos miembros de la guardia Imperial. Muy rudos, muy peligrosos. Tan triste...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 87
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; Agility >= 90; \r\nChoice \"Continúa.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18259244012205711974",
+    "prev_id": "144732820620126011",
+    "next_id": "26858293782045022526",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh.... Pero... es demasiado. ¿Para Ahnassi? Ahnassi.... Es tan bello. Pero debes dejar a Ahnassi darte un regalo a cambio. ¿Qué podría posiblemente ser tan raro, tan bueno? Aquí. Ahnassi te da ésto. Son raras y preciadas. Ahnassi nunca podría usarlas. Pero Ahnassi espera que te den suerte en un sitio duro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 85
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "flamemirror robe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; item = Flamemirror Robe;\r\nplayer->removeitem \"flamemirror robe\" 1\r\nplayer->additem \"ebony throwing star\" 20\r\nJournal romance_ahnassi 87"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26858293782045022526",
+    "prev_id": "18259244012205711974",
+    "next_id": "7857295551774327091",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres más que bienvenido. Ahnassi espera que siempre aprecies la túnica.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 85
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "flamemirror robe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; item = Flamemirror Robe;\r\nJournal romance_ahnassi 95"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7857295551774327091",
+    "prev_id": "26858293782045022526",
+    "next_id": "13269293143072630372",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Oh, mira! ¡Una Túnica de Reflejo de Llamas! ¡Qué listo eres! Pero ambos lo sabíamos, ¿verdad? Y mi benevolencia. Tales encantamientos. Y muy, muy bonita...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 85
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "flamemirror robe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; item = Flamemirror Robe;\r\nChoice \"Le das las gracias a Ahnassi por el alago.\" 3 \"Le das a Ahnassi la túnica como obsequio.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13269293143072630372",
+    "prev_id": "7857295551774327091",
+    "next_id": "12064128402121312652",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi no puede esperar a ver esta Túnica de Reflejo de Llamas. Muy valiosa. Muy misteriosa. Ahnassi no puede esperar a ver qué es.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 85
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; item = Flamemirror Robe;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12064128402121312652",
+    "prev_id": "13269293143072630372",
+    "next_id": "1345620136626220872",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ahnassi tiene un secreto! ¿Sabes lo que es una Túnica de Reflejo de Llamas? Bien, Ahnassi no, pero sabe que es MUY valiosa. Y... ¡Un amigo le ha dicho a Ahnassi dónde está! ¡En la Torre Telvanni de Vivec! ¡En el Complejo Telvanni! Este mago, Mavon Drenim, él no se la pone, ¡o sea que la guarda en su armario de ropa! Como eres tan listo, Ahnassi sabe que conseguirás esta Túnica de Reflejo de Llamas. Y tráela para mostrarle a Ahnassi lo inteligente que eres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 83
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 82; Agility >= 85; \r\nJournal Romance_Ahnassi 85"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1345620136626220872",
+    "prev_id": "12064128402121312652",
+    "next_id": "760513461937517880",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me ENCANTA mi preciosa flor de coda. Y me ENCANTA tu bonita kanet dorada también. Así que quédate la kanet dorada, sí, y consérvala siempre. Muchísimas gracias. Gracias, gracias, gracias. ¡Y ahora... puedes pedir a Ahnassi compartir un regalo de nuevo, pues es el turno de Ahnassi! ¿No es divertido?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 82
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_bc_coda_flower",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_gold_kanet_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_bc_coda_flower 1\r\njournal romance_ahnassi 83"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "760513461937517880",
+    "prev_id": "1345620136626220872",
+    "next_id": "2437228437217865212",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dónde están las bonitas flores de Ahnassi? ¿Una preciosa flor de coda para Ahnassi y una bonita kanet dorada para %PCname? Ahnassi no puede ESPERAR para conseguir sus bonitas flores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 82
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2437228437217865212",
+    "prev_id": "760513461937517880",
+    "next_id": "26886322212088215683",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi espera que visites a su amiga Senyndie, y que aprendas muchos trucos buenos. Y ahora es TU turno de dar un regalo a Ahnassi. Y Ahnassi sabe EXACTAMENTE lo que quiere. ¡FLORES! Por supuesto un amigo especial sabe EXACTAMENTE qué flores conseguir. Así que Ahnassi te lo dirá. ¡Sólo dos! Una para tí y otra para mí. Una preciosa flor de coda para Ahnassi, y una bonita kanet dorada para %PCname. Ahnassi no puede ESPERAR para conseguir sus bonitas flores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 81
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 82;\r\njournal romance_ahnassi 82"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26886322212088215683",
+    "prev_id": "2437228437217865212",
+    "next_id": "7985093320464820",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que ve a ver a Senyndie y dile que Ahnassi te envía. Senyndie es amiga de Ahnassi y sé que se alegrará de verte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80; CHOICE 1; \r\nJournal Romance_Ahnassi 81\r\naddtopic ahnassi"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7985093320464820",
+    "prev_id": "26886322212088215683",
+    "next_id": "1516726798376127158",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi ve como su MUY buen amigo siempre está haciendo y aprendiendo nuevos trucos. Así que Ahnassi debe contarte un secreto. Ahnassi tiene una amiga, Senyndie, una fémina Guardia Rojo, que entrena luchadores en el Coliseo de Vivec. Y el secreto que Ahnassi cuenta es que Senyndie es una maestra secreta de la disciplina del gremio llamada 'acrobacias.' ¿Sabes lo que significa? Que no hay nadie en Vvardenfell tan buen acróbata como Senyndie. Y nadie más puede entrenarte tan bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1516726798376127158",
+    "prev_id": "7985093320464820",
+    "next_id": "30744916578855883",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Al amigo de Ahnassi le gustan los regalos que Ahnassi le da? Bien. Entonces quizás Ahnassi piense mucho en otro buen regalo cuando su amigo venga a verle de nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30744916578855883",
+    "prev_id": "1516726798376127158",
+    "next_id": "1264913824304223193",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Y Ahnassi tiene un NUEVO secreto que compartir con su verdadero y buen amigo. ¿Adivina lo que oye Ahnassi? Beldrose Dralor. ¿Lo conoces? ¿El pez más gordo de los Redoran? ¿Adivina quién tiene una llave muy especial para cofres especiales en la Tesorería Redoran del Complejo Redoran en Vivec? ¡LO ADIVINASTE! Beldrose Dralor. ¡Pero no adivinas dónde GUARDA esta llave! ¡No lo creerás! ¡En el BAÚL DE ROPA DE SU ESPOSA! ¡En su feudo del nivel superior! ¿Qué crees? ¿No es un buen regalo el que Ahnassi comparte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Journal Romance_Ahnassi >= 55; Agility >= 75; \r\nJournal Romance_Ahnassi 60\r\nplayer->Additem \"Extravagant_Shirt_02\" 1\r\nplayer->Additem \"Extravagant_Pants_02\" 1\r\nplayer->Additem \"BookSkill_Short Blade5\" 1\r\nJournal Romance_Ahnassi 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1264913824304223193",
+    "prev_id": "30744916578855883",
+    "next_id": "26617211232048212511",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ves lo que encontró Ahnassi? ¿No es bonito? ¡Y es de tu talla! Te verás tan bien, Ahnassi está orgullosa de tener un amigo con tan buen aspecto. ¡Y MIRA! ¡Qué sorpresa! Dentro de estas ropas, no encuentro sino un libro, un libro muy especial, un libro que Ahnassi sabe que le gustará a su amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 45; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26617211232048212511",
+    "prev_id": "1264913824304223193",
+    "next_id": "117971235311411748",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres más que bienvenido. No es nada. Complace a Ahnassi dar a un nuevo amigo tales regalos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 37
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 37"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "117971235311411748",
+    "prev_id": "26617211232048212511",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí. Esto es una tontería que Ahnassi encontró. Un sabroso festín, y útil.",
+    "filters": [],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 30; \r\nPlayer->Additem \"P_Feather_Q\" 1\r\nJournal Romance_Ahnassi 37"
+  }
+]

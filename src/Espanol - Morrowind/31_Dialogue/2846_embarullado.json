@@ -1,0 +1,306 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "embarullado",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "205733683299535436",
+    "prev_id": "",
+    "next_id": "30448140721617019032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, todo fue muy confuso allí durante un tiempo. Has tenido que observar mordisco de pez carnicero tras mordisco. Había oído que pueden provocar enfermedades, pero no sé la gravedad de las mismas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_MonsterDisease",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30448140721617019032",
+    "prev_id": "205733683299535436",
+    "next_id": "19761967213016528",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué es ésto? Yo... yo... gracias. No estoy seguro de lo que pasó. Todo está nebuloso después de ese mordisco de pez carnicero. Muchas gracias por tu ayuda. Me gustaría darte una gratificación por tu generosidad. Tengo muy poco, pero por favor toma este oro. Ni siquiera en el transcurso de todos mis días en la legión había sentido nada tan extraño. Gracias otra vez. Si alguna vez necesitas algo, no dudes en pedírmelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_MonsterDisease",
+        "value": {
+          "type": "Integer",
+          "data": 49
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_MonsterDisease",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MonsterDisease\" 60\r\nRemoveItem \"Gold_001\" 30\r\nPlayer->AddItem \"Gold_001\" 30\r\nModPCFacRep 5 \"Imperial Legion\"\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19761967213016528",
+    "prev_id": "30448140721617019032",
+    "next_id": "9079474731225595",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Embarullado? ¿Dónde? ¡No! No juegues en lo embarullado. Acabarás con la mente sucia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_MonsterDisease",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_MonsterDisease",
+        "value": {
+          "type": "Integer",
+          "data": 49
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9079474731225595",
+    "prev_id": "19761967213016528",
+    "next_id": "3003414966380822615",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, pero todo está mucho más claro ahora. Gracias por traerme aquí. Realmente me gustaría darte una gratificación por tu generosidad. Tengo muy poco, pero por favor, toma este oro. Ni siquiera en el transcurso de todos mis días en la legión había sentido nada tan extraño. Me aseguraré de mencionar a mis amigos de la Legión lo útil que me fuiste. Gracias otra vez. Si alguna vez necesitas algo, no dudes en pedírmelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_MonsterDisease",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MonsterDisease\" 60\r\nRemoveItem \"Gold_001\" 30\r\nPlayer->AddItem \"Gold_001\" 30\r\nModPCFacRep 5 \"Imperial Legion\"\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3003414966380822615",
+    "prev_id": "9079474731225595",
+    "next_id": "2010214589176655611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ir a Gnisis contigo? ¿Un pez carnicero? ¡Ja! Hmmm... quizás debería seguirte. De ese modo puedo tenerte vigilado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MonsterDisease\" 40\r\nAddTopic \"mordisco de pez carnicero\"\r\n\"Din\"->AiFollowCell,Player, \"Gnisis, Templo\", 0, 950, 2168, -638, 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2010214589176655611",
+    "prev_id": "3003414966380822615",
+    "next_id": "2715912549403922083",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un hechizo, ¿uh? Nunca oí de un pez carnicero que pudiese lanzar hechizos. ¡Dale tu mejor disparo! ¡Deja de mirarme!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MonsterDisease\" 46"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2715912549403922083",
+    "prev_id": "2010214589176655611",
+    "next_id": "3838125121486224273",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bien! ¡De todas formas no puedo confiar en tí, pez carnicero! ¿Me estás amenazando? ¡Fuera de mi vista!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MonsterDisease\" 48"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3838125121486224273",
+    "prev_id": "2715912549403922083",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estado teniendo algunos problemas de concentración desde el mordisco de pez carnicero. También he tenido problemas para controlarme. ¿Tienes un problema con eso? ¿Uh? ¿Bien? Lo siento... realmente necesito ayuda. ¿Quizás puedas llevarme a un sanador? Al infierno con los sanadores. ¡No necesito uno! Esa Mehra Drora es una sanadora, pero no me gusta la forma en que me mira. Todo Gnisis es así. ¡No me mires!",
+    "filters": [],
+    "script_text": "Journal \"MV_MonsterDisease\" 30\r\nChoice \"Quizás sería mejor que me siguieras hasta la sanadora de Gnisis. Creo que puede ayudarte.\" 1 \"Quizás pueda lanzar un hechizo para curar tu enfermedad.\" 2 \"Lo siento, no hay nada que pueda hacer para ayudarte.\" 3"
+  }
+]

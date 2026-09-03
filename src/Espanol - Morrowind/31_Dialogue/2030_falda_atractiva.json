@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "falda atractiva",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2703964301551212048",
+    "prev_id": "",
+    "next_id": "3205961913097830456",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ingwold",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno. Me desnudaron. Y me hicieron ponérmela. Y hace viento aquí dentro. Está bastante bien hecha, de veras, y probablemente vale un montón. Y en tí, podría no verse tan ridícula.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3205961913097830456",
+    "prev_id": "2703964301551212048",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ingwold",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno. Me desnudaron. Y me hicieron ponérmela. Y hace viento aquí dentro. Está bastante bien hecha, de veras, y probablemente vale un montón.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,859 @@
+[
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "Expensive_pants_Mournhold",
+    "name": "Pantalones Caros",
+    "script": "",
+    "mesh": "c\\C_M_Pants_Mournhold_GND.NIF",
+    "icon": "c\\Tx_Mournhold_greaves.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_M_Pants_Mournhold_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "C_M_Pants_Mournhold_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "C_M_Pants_Mournhold_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "C_M_Pants_Mournhold_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "C_M_Pants_Mournhold_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "C_M_Pants_Mournhold_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "C_M_Pants_Mournhold_A",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Pants",
+      "weight": 2.0,
+      "value": 15,
+      "enchantment": 75
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "Expensive_shirt_Mournhold",
+    "name": "Camisa Cara",
+    "script": "",
+    "mesh": "c\\C_M_Shirt_Mournhold_GND.NIF",
+    "icon": "c\\Tx_Mournhold_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_M_Shirt_Mournhold_Chest",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "C_M_Shirt_Mournhold_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "C_M_Shirt_Mournhold_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "C_M_Shirt_Mournhold_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "C_M_Shirt_Mournhold_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "C_M_Shirt_Mournhold_W",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "C_M_Shirt_Mournhold_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shirt",
+      "weight": 1.0,
+      "value": 1,
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "Expensive_shoes_Mournhold",
+    "name": "Zapatos Caros",
+    "script": "",
+    "mesh": "c\\C_shoes_Mournhold_GND.NIF",
+    "icon": "c\\Tx_Mournhold_Shoes.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "C_shoes_Mournhold",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "C_shoes_Mournhold",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shoes",
+      "weight": 3.0,
+      "value": 10,
+      "enchantment": 50
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "PERSISTENT",
+    "id": "Helseth's Collar",
+    "name": "Collar de Helseth",
+    "script": "",
+    "mesh": "c\\Amulet_Extravagant_2.NIF",
+    "icon": "c\\tx_amulet_extrav2.tga",
+    "enchanting": "helseth's collar_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Amulet",
+      "weight": 1.0,
+      "value": 120,
+      "enchantment": 600
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "BLOCKED",
+    "id": "Helseth's Ring",
+    "name": "Anillo del Sello Real",
+    "script": "",
+    "mesh": "c\\C_Ring_expensive_1.NIF",
+    "icon": "c\\tx_ring_expensive01.tga",
+    "enchanting": "helseth_ring_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 10000,
+      "enchantment": 150
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "Helseth's Robe",
+    "name": "Túnica Contra el Frío",
+    "script": "",
+    "mesh": "c\\C_M_Helseth_Robe_GND.NIF",
+    "icon": "c\\Tx_robe_Helseth.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_M_Helseth_Robe",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 3.0,
+      "value": 78,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "Variner's Ring",
+    "name": "Anillo de Variner",
+    "script": "",
+    "mesh": "c\\C_Ring_expensive_2.nif",
+    "icon": "c\\tx_ring_expensive02.tga",
+    "enchanting": "love_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 1.0,
+      "value": 100,
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "amulet of verbosity",
+    "name": "Amuleto de la Verbosidad",
+    "script": "",
+    "mesh": "c\\Amulet_Extravagant_1.NIF",
+    "icon": "c\\tx_amulet_extrav1.tga",
+    "enchanting": "am_verbosity_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Amulet",
+      "weight": 1.0,
+      "value": 120,
+      "enchantment": 600
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "amulet_gaenor",
+    "name": "Amuleto de Gaenor",
+    "script": "",
+    "mesh": "c\\Amulet_Extravagant_1.NIF",
+    "icon": "c\\tx_amulet_extrav1.tga",
+    "enchanting": "amulet_gaenor_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Amulet",
+      "weight": 1.0,
+      "value": 2000,
+      "enchantment": 600
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "amulet_salandas",
+    "name": "Amuleto de Suldreni",
+    "script": "",
+    "mesh": "c\\Amulet_Extravagant_2.NIF",
+    "icon": "c\\tx_amulet_extrav2.tga",
+    "enchanting": "amulet_salandas_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Amulet",
+      "weight": 1.0,
+      "value": 130,
+      "enchantment": 600
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "belt_goval",
+    "name": "Cinturón de la Familia Ralen",
+    "script": "",
+    "mesh": "c\\C_belt_Common_2.NIF",
+    "icon": "c\\tx_belt_common02.tga",
+    "enchanting": "belt_goval_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Belt",
+      "weight": 1.0,
+      "value": 200,
+      "enchantment": 60
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_pants_06",
+    "name": "Pantalones Comunes",
+    "script": "",
+    "mesh": "c\\C_M_Pants_Common1_GND.NIF",
+    "icon": "c\\Tx_Common1_greaves.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_M_Pants_Common_6_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "C_M_Pants_Common_6_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "C_M_Pants_Common_6_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "C_M_Pants_Common_6_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "C_M_Pants_Common_6_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "C_M_Pants_Common_6_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "C_M_Pants_Common_6_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Pants",
+      "weight": 2.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_pants_07",
+    "name": "Pantalones Comunes",
+    "script": "",
+    "mesh": "c\\C_M_Pants_Common2_GND.NIF",
+    "icon": "c\\Tx_Common2_greaves.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_M_Pants_Common_7_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "C_M_Pants_Common_7_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "C_M_Pants_Common_7_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "C_M_Pants_Common_7_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "C_M_Pants_Common_7_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "C_M_Pants_Common_7_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "C_M_Pants_Common_7_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Pants",
+      "weight": 2.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_robe_EOT",
+    "name": "túnica Común",
+    "script": "",
+    "mesh": "c\\C_Robe_White_GND.NIF",
+    "icon": "c\\Tx_Robe_White.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "c_m_robe_white_1",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 3.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_shirt_06",
+    "name": "Camisa Común",
+    "script": "",
+    "mesh": "c\\C_M_Shirt_Common1_GND.NIF",
+    "icon": "c\\Tx_Common1_cuirass.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_M_Shirt_Common_6_C",
+        "female_bodypart": "C_F_Shirt_Common6_Skin"
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "C_M_Shirt_Common_6_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "C_M_Shirt_Common_6_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "C_M_Shirt_Common_6_W",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "C_M_Shirt_Common_6_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "C_M_Shirt_Common_6_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "C_M_Shirt_Common_6_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shirt",
+      "weight": 2.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_shirt_07",
+    "name": "Camisa Común",
+    "script": "",
+    "mesh": "c\\C_M_Shirt_Common2_GND.NIF",
+    "icon": "c\\Tx_Common2_cuirass.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_M_Shirt_Common_7_C",
+        "female_bodypart": "C_F_Shirt_Common7_Skin"
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "C_M_Shirt_Common_7_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "C_M_Shirt_Common_7_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "C_M_Shirt_Common_7_W",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "C_M_Shirt_Common_7_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "C_M_Shirt_Common_7_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "C_M_Shirt_Common_7_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shirt",
+      "weight": 2.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_shoes_06",
+    "name": "Zapatos Comunes",
+    "script": "",
+    "mesh": "c\\C_shoes_Common1_GND.NIF",
+    "icon": "c\\Tx_Common1_Shoes.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "C_shoes_Common_6",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "C_shoes_Common_6",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shoes",
+      "weight": 3.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_shoes_07",
+    "name": "Zapatos Comunes",
+    "script": "",
+    "mesh": "c\\C_shoes_Common2_GND.NIF",
+    "icon": "c\\Tx_Common2_Shoes.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "C_shoes_Common_7",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "C_shoes_Common_7",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shoes",
+      "weight": 3.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_skirt_06",
+    "name": "Falda Común",
+    "script": "",
+    "mesh": "c\\C_Skirt_Common1_GND.NIF",
+    "icon": "c\\Tx_Common1_Skirt.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_Skirt_Common_6",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Skirt",
+      "weight": 2.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_skirt_07",
+    "name": "Falda Común",
+    "script": "",
+    "mesh": "c\\C_skirt_Common2_GND.NIF",
+    "icon": "c\\Tx_Common2_Skirt.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_skirt_Common_7",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Skirt",
+      "weight": 2.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "expensive_skirt_04",
+    "name": "Falda Cara",
+    "script": "",
+    "mesh": "c\\C_Skirt_Mournhold.NIF",
+    "icon": "c\\Tx_Mournhold_Skirt.dds",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Skirt",
+      "weight": 2.0,
+      "value": 15,
+      "enchantment": 75
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "expensive_skirt_Mournhold",
+    "name": "Falda Cara",
+    "script": "",
+    "mesh": "c\\C_Skirt_Mournhold_GND.NIF",
+    "icon": "c\\Tx_Mournhold_Skirt.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_Skirt_Mournhold",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Skirt",
+      "weight": 2.0,
+      "value": 15,
+      "enchantment": 75
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "extravagant_robe_02_elanande",
+    "name": "Túnica de Elanande",
+    "script": "",
+    "mesh": "c\\C_M_Robe_Extrav_2_GND.NIF",
+    "icon": "c\\tx_robe_extrav_2.tga",
+    "enchanting": "robe_elanande_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "c_m_robe_extrav_2",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 3.0,
+      "value": 50,
+      "enchantment": 200
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "mazed_band",
+    "name": "Cinta Laberíntica de Barilzar",
+    "script": "mazedbandScript",
+    "mesh": "c\\C_Ring_expensive_3.NIF",
+    "icon": "c\\tx_ring_expensive03.tga",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 30,
+      "enchantment": 150
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "mazed_band_end",
+    "name": "Cinta Laberíntica de Barilzar",
+    "script": "mazedbandEnd_Script",
+    "mesh": "c\\C_Ring_expensive_3.NIF",
+    "icon": "c\\tx_ring_expensive03.tga",
+    "enchanting": "mazedband",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 30,
+      "enchantment": 150
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "PERSISTENT",
+    "id": "ring_phynaster_unique_x",
+    "name": "Anillo de Phynaster",
+    "script": "MuseumRingPhynaster",
+    "mesh": "c\\C_art_Ring_phynaster.NIF",
+    "icon": "c\\C_ring_phynaster.tga",
+    "enchanting": "phynaster's barrier",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 18000,
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "PERSISTENT",
+    "id": "ring_vampiric_unique_x",
+    "name": "Anillo Vampírico",
+    "script": "MuseumRingVampiric",
+    "mesh": "c\\C_art_ring_vampiric.NIF",
+    "icon": "c\\C_ring_vampiric.tga",
+    "enchanting": "vampire's touch",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 32000,
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "PERSISTENT",
+    "id": "ring_warlock_unique_x",
+    "name": "Anillo del Warlock",
+    "script": "MuseumRingWarlock",
+    "mesh": "c\\C_art_ring_warlock.NIF",
+    "icon": "c\\C_ring_warlock.tga",
+    "enchanting": "warlock's sphere",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 22000,
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "robe_lich_unique",
+    "name": "Túnica del Liche",
+    "script": "",
+    "mesh": "c\\C_M_Robe_Liche_GND.NIF",
+    "icon": "c\\Tx_C_Liche_Robe.dds",
+    "enchanting": "robe_lich_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_M_Robe_Liche",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 8.0,
+      "value": 22000,
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "PERSISTENT",
+    "id": "robe_lich_unique_x",
+    "name": "Túnica del Liche",
+    "script": "MuseumRobeLich",
+    "mesh": "c\\C_M_Robe_Liche_GND.NIF",
+    "icon": "c\\Tx_C_Liche_Robe.dds",
+    "enchanting": "robe_lich_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_M_Robe_Liche",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 8.0,
+      "value": 22000,
+      "enchantment": 100
+    }
+  }
+]

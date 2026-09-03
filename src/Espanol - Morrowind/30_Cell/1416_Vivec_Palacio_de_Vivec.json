@@ -1,0 +1,501 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Palacio de Vivec",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1120307,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        51,
+        24,
+        17,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 10232,
+        "id": "vivec_god",
+        "temporary": false,
+        "translation": [
+          0.5461817,
+          14.283627,
+          -391.25192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10233,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -59.955902,
+          -678.687,
+          -385.309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            32862.445,
+            -106875.92,
+            2042.77
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10234,
+        "id": "in_v_palace_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10235,
+        "id": "bk_vivecs_plan",
+        "temporary": true,
+        "translation": [
+          -29.84479,
+          675.424,
+          -283.37335
+        ],
+        "rotation": [
+          5.930629,
+          0.0,
+          3.0353985
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10236,
+        "id": "bk_vivec_no_murder",
+        "temporary": true,
+        "translation": [
+          -7.523221,
+          675.459,
+          -283.48883
+        ],
+        "rotation": [
+          5.930629,
+          0.0,
+          3.1353981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10237,
+        "id": "bk_vivec_murders",
+        "temporary": true,
+        "translation": [
+          37.610542,
+          675.7187,
+          -283.5042
+        ],
+        "rotation": [
+          5.930629,
+          0.0,
+          3.3185837
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10238,
+        "id": "bk_Dagoth_Urs_Plans",
+        "temporary": true,
+        "translation": [
+          14.7763605,
+          676.0019,
+          -283.76346
+        ],
+        "rotation": [
+          5.930629,
+          0.0,
+          3.2185836
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10239,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -468.30554,
+          -1100.2982,
+          -357.70996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10240,
+        "id": "furn_de_lecturn",
+        "temporary": true,
+        "translation": [
+          3.8298774,
+          673.7253,
+          -329.08725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10241,
+        "id": "light_velothi_brazier",
+        "temporary": true,
+        "translation": [
+          765.3107,
+          -2.3634226,
+          -335.16037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10242,
+        "id": "light_velothi_brazier",
+        "temporary": true,
+        "translation": [
+          108.16674,
+          662.97205,
+          -335.16037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10243,
+        "id": "light_velothi_brazier_77",
+        "temporary": true,
+        "translation": [
+          121.403625,
+          89.922554,
+          -423.38034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0471976
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10244,
+        "id": "light_velothi_brazier_77",
+        "temporary": true,
+        "translation": [
+          2.074665,
+          -129.66286,
+          -424.0064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10245,
+        "id": "light_velothi_brazier_77",
+        "temporary": true,
+        "translation": [
+          -116.506294,
+          88.85515,
+          -423.38034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          -1.0471976
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10246,
+        "id": "light_velothi_brazier",
+        "temporary": true,
+        "translation": [
+          -101.94363,
+          662.97205,
+          -335.16037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10247,
+        "id": "light_velothi_brazier",
+        "temporary": true,
+        "translation": [
+          -752.80835,
+          -2.3634226,
+          -335.16037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10248,
+        "id": "light_vivec",
+        "temporary": true,
+        "translation": [
+          0.71184945,
+          -19.666733,
+          -283.47412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Palacio de Vivec",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 18
+    },
+    "points": [
+      {
+        "location": [
+          531,
+          309,
+          -411
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          522,
+          -314,
+          -411
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          14,
+          -493,
+          -411
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -491,
+          -324,
+          -411
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -528,
+          291,
+          -411
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -2,
+          550,
+          -411
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          187,
+          -229,
+          -441
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -170,
+          -234,
+          -441
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          217,
+          203,
+          -461
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -198,
+          196,
+          -461
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -638,
+          -19,
+          -411
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -382,
+          -9,
+          -438
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          409,
+          -5,
+          -438
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          657,
+          -20,
+          -411
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -352,
+          573,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          373,
+          580,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          394,
+          -605,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -348,
+          -606,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYZQQA9ANKAAAABQAAAAgAAAANAAAADAAAAAEAAAAPAAIAAAAGEAMHEQQKAAAACwMJDggOAQIRDwUDCwoNAQQIBgcAAAAfAH8YGZi5K0hszNzaZAZZrmYgqnsvhs3M8jXfEJlvZizrZXMY+QIByLeHzH5mmToQhns7hp04i51Zb2b2VJab+XZmNlQWP412AGM="
+  }
+]

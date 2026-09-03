@@ -1,0 +1,208 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "artesanos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2095015613265423454",
+    "prev_id": "",
+    "next_id": "55518694670915316",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, sí, claro. Te oí la p-p-primera vez.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "55518694670915316",
+    "prev_id": "2095015613265423454",
+    "next_id": "2398924420104631503",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2398924420104631503",
+    "prev_id": "55518694670915316",
+    "next_id": "30270286731312414183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encontrarás alguno de ellos en mí bonita ciudad. Fueron estos artesanos los que construyeron esta ciudad de las ruinas bajo mi tutela. Este glorioso Templo fue erigido por hombres y mer de robusto corazón y fe inquebrantable. Si hay alguien en esta tierra que pueda forjar la esa espada, sin duda esta en mi ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30270286731312414183",
+    "prev_id": "2398924420104631503",
+    "next_id": "17759162262684415998",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagak gro-gluk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Buscas a alguien para que te construya una espada? Puedo hacer cualquier cosa. Dime lo que necesitas, y yo puedo forjar la espada para ti. Soy así de bueno. Te apuesto a que sí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17759162262684415998",
+    "prev_id": "30270286731312414183",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay muchos en la ciudad. Si es una armería lo que te interesa, prueba con Yagak gro-Gluk en el Salón de los Artesanos. Es un tipo agudo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ilnori_faustus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "HH_BuriedTreasure",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "DELETED",
+    "id": "1228027271813227592",
+    "prev_id": "2045064223213027837",
+    "next_id": "1680226948119611407",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "House Hlaalu: Murudius Flaeus's Debt",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2423413073985532585",
+    "prev_id": "1680226948119611407",
+    "next_id": "80161154198418224",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Edryno Arethi me dio las gracias por conseguir los 800 de oro de Murudius Flaeus.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "80161154198418224",
+    "prev_id": "2423413073985532585",
+    "next_id": "1224175482413024237",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 110,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Edryno Arethi me dio las gracias por matar a Murudius Flaeus para que sirva de ejemplo a los demás.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1224175482413024237",
+    "prev_id": "80161154198418224",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Casa Hlaalu: Deuda de Murudius Flaeus",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  }
+]

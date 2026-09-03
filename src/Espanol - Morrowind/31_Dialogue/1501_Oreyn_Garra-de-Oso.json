@@ -1,0 +1,279 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Oreyn Garra-de-Oso",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2861231872911728108",
+    "prev_id": "",
+    "next_id": "278731836101111089",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "farvyn oreyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡El más maravilloso de mis antepasados, padre del padre del padre de mi padre! Inició la tradición Oreyn de ayudar a los desvalidos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Malacath",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "278731836101111089",
+    "prev_id": "2861231872911728108",
+    "next_id": "210293932817210127",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Garra-de-Oso... bah! Era un farsante y su descendiente también. Oí que se pavonea por Vivec como un rey.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Malacath",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "210293932817210127",
+    "prev_id": "278731836101111089",
+    "next_id": "121019393920518024",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Garra-de-Oso... bah! Era un farsante y su descendiente también. No hace nada bueno por la pobre gente de Gnaar Mok. Aunque no es que haga algo por sí mismo nunca. Son esos guardaespaldas suyos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Malacath",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "121019393920518024",
+    "prev_id": "210293932817210127",
+    "next_id": "262414732219459819",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Oh, el maravilloso Oreyn Garra-de-Oso! ¡Y cómo su legado subsiste en Farvyn Oreyn!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Malacath",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "262414732219459819",
+    "prev_id": "121019393920518024",
+    "next_id": "290063544601213334",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Grandes son los relatos de Oreyn Garra-de-Oso! ¡Y su legado continúa! Farvyn Oreyn, el gran mago de combate vive la vida de sus antepasados, protegiendo a todo el pueblo de la región del peligro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Malacath",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"DA_Malacath\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "290063544601213334",
+    "prev_id": "262414732219459819",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maravillosos son los relatos de Oreyn Garra-de-Oso, aniquilador de bestias y protector de hombres y elfos. Creo que tiene parientes todavía vivos en Vivec. Oh, si pudiese conocerles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Malacath",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

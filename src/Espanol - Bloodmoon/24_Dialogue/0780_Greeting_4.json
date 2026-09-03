@@ -1,0 +1,548 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Greeting 4",
+    "dialogue_type": "Greeting"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3137517782452216666",
+    "prev_id": "",
+    "next_id": "64112221151328222",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Tienes el corprus! No hay cura para eso, ¿no?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "64112221151328222",
+    "prev_id": "3137517782452216666",
+    "next_id": "8352326641972922837",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Tienes la enfermedad de Plaga! Haz que te miren eso pronto, %PCName. Eres el único caso que he visto en esta isla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8352326641972922837",
+    "prev_id": "64112221151328222",
+    "next_id": "13274327042421813297",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tienes buena pinta. Si tienes una enfermedad, sería mejor que fueras al Templo Imperial del Fuerte Frostmoth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13274327042421813297",
+    "prev_id": "8352326641972922837",
+    "next_id": "123713295221866961",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Thirsk",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Parece como si te fueras a morir ahora mismo, y yo nunca he visto a nadie con esa clase de enfermedad. No sé lo que es, pero tienes mala pinta. Vete de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "123713295221866961",
+    "prev_id": "13274327042421813297",
+    "next_id": "273883016857314194",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Thirsk",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes una enfermedad, pero nunca antes la había visto. Creo que has debido traerla contigo cuando viniste. Cúratela rápido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "273883016857314194",
+    "prev_id": "123713295221866961",
+    "next_id": "3018246623089423838",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Thirsk",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Apestas a enfermedad. Deberías curarte lo que sea que tienes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3018246623089423838",
+    "prev_id": "273883016857314194",
+    "next_id": "549864071733421954",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes una enfermedad grave, nunca antes la había visto. Tienes que irte de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "549864071733421954",
+    "prev_id": "3018246623089423838",
+    "next_id": "19235219952823510202",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes una enfermedad que no había visto antes. Debéis haberla traído tú o alguno de esos Imperiales. Cúratela. Ya. No queremos esa enfermedad aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19235219952823510202",
+    "prev_id": "549864071733421954",
+    "next_id": "819615761107918288",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estás bien. Deberías curarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "819615761107918288",
+    "prev_id": "19235219952823510202",
+    "next_id": "1034726904914619488",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Tienes el corprus! Aléjate de mí. He oído que no hay remedio para eso. Deberías volver a Vvardenfell. No queremos esa peste en el fuerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1034726904914619488",
+    "prev_id": "819615761107918288",
+    "next_id": "1173287252973024123",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la enfermedad de Plaga, %PCName. Debes haberla cogido en Vvardenfell. Tienes que ponerle remedio rápidamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1173287252973024123",
+    "prev_id": "1034726904914619488",
+    "next_id": "1141851691554626362",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tienes buena pinta. Tienes una enfermedad. Deberías ir al Templo Imperial a que te curen.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1141851691554626362",
+    "prev_id": "1173287252973024123",
+    "next_id": "25061156971599210978",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Pero que...? ¡Tienes una enfermedad, y yo no quiero coger lo que quiera que tengas!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25061156971599210978",
+    "prev_id": "1141851691554626362",
+    "next_id": "2170032630754526042",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la enfermedad de Plaga. Debes haber venido hace poco de la gran isla, %PCRace. Haz que te miren eso. No lo queremos por aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2170032630754526042",
+    "prev_id": "25061156971599210978",
+    "next_id": "2978719872133784745",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes alguna clase de enfermedad, %PCRace. Hay algo que no marcha bien en ti. Y eso no es una buena cosa por aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

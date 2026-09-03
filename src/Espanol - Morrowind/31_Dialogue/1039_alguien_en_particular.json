@@ -1,0 +1,3681 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "alguien en particular",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2963712435680719868",
+    "prev_id": "",
+    "next_id": "273938299215761706",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsiya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres decir con que me estás buscando? No te conozco, ¿verdad? ¿Dices que tienes una nota de Ernil?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_notefromernil",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SkoomaCorpse",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "AddTopic \"Nota de Ernil\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "273938299215761706",
+    "prev_id": "2963712435680719868",
+    "next_id": "51402605238438277",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo me ocupo de mis propios asuntos. ¿Por qué no te ocupas tú de los tuyos, extranjero?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "51402605238438277",
+    "prev_id": "273938299215761706",
+    "next_id": "10065191822045011376",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Angoril de la Guardia Vulkhel es el jefe del Fuerte Pelagiad. Drelasa Ramothran es la cantinera de la Tienda A Medio Camino. No hay nadie importante aparte de ellos. Y si estás buscando a alguien en la cárcel tendrás que mirar en el fuerte. Por supuesto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "angoril",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "drelasa ramothran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pelagiad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10065191822045011376",
+    "prev_id": "51402605238438277",
+    "next_id": "2817565402017320658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Maestro Aryon es nuestro lord-mago y consejero Telvanni. Las Cámaras del Maestro Aryon son una vaina muy alta en la espira-enredadera central. La puerta da al sur. Si quieres hablar con él, necesitas volar; no hay escaleras. Encontrás allí a Turedus Talanian también. Es el jefe de mercenarios de Aryon. Y todo el servicio de la torre está en la Torre de Servicios. ¡Imagínatelo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "milar maryon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "alenus vendu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "andil",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "mirvon andrethi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "turedus talanian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2817565402017320658",
+    "prev_id": "10065191822045011376",
+    "next_id": "13951271023028232135",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maela Kaushad es la cacique del pueblo. Eldrilu Dalen es el sacerdote de la Capilla de Vos. Burcanius Varo y su esposa Ferise Varo llevan la Tienda de Varo. El Maestro Aryon es el lord-mago de Tel Vos, la torre de mago. El Maestro Aryon es un consejero de la Casa Telvanni, una persona muy importante, muy bueno para nosotros, pero un mago muy extraño. Turedus Talanian es el jefe de mercenarios de Lord Aryon.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "maela kaushad",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "eldrilu dalen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "burcanius varo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ferise varo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13951271023028232135",
+    "prev_id": "2817565402017320658",
+    "next_id": "1997316701148224721",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Redoran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Faral Retheran, la tesorera, está en el Banco Redoran. Otros cuantos señores Redoran y partidarios viven aquí en el Complejo Redoran. Los Telvanni viven en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, pero también en el Cantón de San Delyn y el Cantón de San Olms. Los sacerdotes del Templo, clérigos y Ordenanzas están en la Sala de la Sabiduría y la Sala de la Justicia. Algunos luchadores viven y entrenan en el Coliseo. Los miembros de los gremios Imperiales están en el Cuartel Extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1997316701148224721",
+    "prev_id": "13951271023028232135",
+    "next_id": "17390257552385729172",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Hlaalu",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Baren Alen en el Banco Hlaalu es el Tesorero jefe. La casa de Edryno Arethi está en la planta central. Crassius Curio tiene un feudo en la Plaza Hlaalu. Yngling Medio-Troll vive en el Cantón de San Olms. Los sacerdotes del Templo, clérigos y Ordenanzas están en la Sala de la Sabiduría y la Sala de la Justicia. Algunos luchadores viven y entrenan en el Coliseo. Los miembros de los gremios Imperiales están en el Cuartel Extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17390257552385729172",
+    "prev_id": "1997316701148224721",
+    "next_id": "57785304475526395",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos los partidarios y mercenarios Telvanni importantes viven en el Complejo Telvanni. Mavon Drenim, el lord Telvanni de mayor rango aquí en Vivec, vive en la torre. Varios partidarios Hlaalu viven en el Complejo Hlaalu, San Olms y San Delyn. Los Redoran viven en el Complejo Redoran. Los sacerdotes del Templo, clérigos y Ordenanzas están en la Sala de la Sabiduría y la Sala de la Justicia. Luchadores viven y entrenan en el Coliseo. Los miembros de los gremios Imperiales están en el Cuartel Extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "57785304475526395",
+    "prev_id": "17390257552385729172",
+    "next_id": "21339113133132517876",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, San Olms",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo tipo de gente vive aquí en San Olms. Tres lords Hlaalu también viven aquí -- Crassius Curio, Yngling Medio-Troll y Dram Bero. Varios lords y partidarios Hlaalu viven en el Complejo Hlaalu y en San Olms. Los Redoran viven en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los sacerdotes del Templo, clérigos y Ordenanzas están en la Sala de la Sabiduría y la Sala de la Justicia. Los luchadores viven y entrenan en el Coliseo. Miembros de los gremios Imperiales están en el Cuartel Extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21339113133132517876",
+    "prev_id": "57785304475526395",
+    "next_id": "1956418584675720669",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, San Delyn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo tipo de gente vive aquí en San Delyn. Un montón de lords y partidarios Hlaalu viven en el Complejo Hlaalu y en San Delyn. Los Redoran viven en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los sacerdotes del Templo, clérigos y Ordenanzas están en la Sala de la Sabiduría y la Sala de la Justicia. Los luchadores viven y entrenan en el Coliseo. Los miembros de los gremios Imperiales están en el Cuartel Extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1956418584675720669",
+    "prev_id": "21339113133132517876",
+    "next_id": "1741012222282972543",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Coliseo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Algunos luchadores viven y entrenan en el Coliseo. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los sacerdotes del Templo, clérigos y Ordenanzas están en la Sala de la Sabiduría y la Sala de la Justicia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1741012222282972543",
+    "prev_id": "1956418584675720669",
+    "next_id": "12815281301216524465",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Biblioteca de Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las personas más importantes en el Complejo del Templo son el Canónigo Supremo Saryoni en la Gran Catedral, Berel Sala en las Oficinas de Justicia y Elam Andas en la Oficina de los Vigías. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "elam andas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12815281301216524465",
+    "prev_id": "1741012222282972543",
+    "next_id": "174920349203954675",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Oficina de los Vigías",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las personas más importantes en el Complejo del Templo son el Canónigo Supremo Saryoni en la Gran Catedral, Berel Sala en las Oficinas de Justicia y Elam Andas en la Oficina de los Vigías. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "elam andas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "174920349203954675",
+    "prev_id": "12815281301216524465",
+    "next_id": "2272514161227529672",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Oficinas de Justicia",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las personas más importantes en el Complejo del Templo son el Canónigo Supremo Saryoni en la Gran Catedral, Berel Sala en las Oficinas de Justicia y Elam Andas en la Oficina de los Vigías. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "berel sala",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2272514161227529672",
+    "prev_id": "174920349203954675",
+    "next_id": "1474415534200826612",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Gran Catedral",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las personas más importantes en el Complejo del Templo son el Canónigo Supremo Saryoni en la Gran Catedral, Berel Sala en las Oficinas de Justicia y Elam Andas en la Oficina de los Vigías. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "tholer saryoni",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1474415534200826612",
+    "prev_id": "2272514161227529672",
+    "next_id": "11949158781653223000",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Sala de la Sabiduría",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las personas más importantes en el Complejo del Templo son el Canónigo Supremo Saryoni en la Gran Catedral, Berel Sala en las Oficinas de Justicia y Elam Andas en la Oficina de los Vigías. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11949158781653223000",
+    "prev_id": "1474415534200826612",
+    "next_id": "221221427143631835",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Sala de la Justicia",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las personas más importantes en el Complejo del Templo son el Canónigo Supremo Saryoni en la Gran Catedral, Berel Sala en las Oficinas de Justicia y Elam Andas en la Oficina de los Vigías. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "221221427143631835",
+    "prev_id": "11949158781653223000",
+    "next_id": "569020229285356138",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Aposentos del Canónigo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las personas más importantes en el Complejo del Templo son el Canónigo Supremo Saryoni en la Gran Catedral, Berel Sala en las Oficinas de Justicia y Elam Andas en la Oficina de los Vigías. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "569020229285356138",
+    "prev_id": "221221427143631835",
+    "next_id": "28262126892353710386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Oficinas del Canónigo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las personas más importantes en el Complejo del Templo son el Canónigo Supremo Saryoni en la Gran Catedral, Berel Sala en las Oficinas de Justicia y Elam Andas en la Oficina de los Vigías. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28262126892353710386",
+    "prev_id": "569020229285356138",
+    "next_id": "1426926249294284134",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las personas más importantes en el Complejo del Templo son el Canónigo Supremo Saryoni en la Gran Catedral, Berel Sala en las Oficinas de Justicia y Elam Andas en la Oficina de los Vigías. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, aunque también en el Cantón de San Delyn y el Cantón de San Olms. Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1426926249294284134",
+    "prev_id": "28262126892353710386",
+    "next_id": "253229625295328705",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Cuartel Extranjero",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí en el Cuartel Extranjero están los Gremios Imperiales, el Gremio de Luchadores y el Gremio de Magos, y un santuario del culto Imperial en la Planta de Canalización. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, pero también en el Cantón de San Delyn y el Cantón de San Olms. Los sacerdotes del Templo, clérigos y Ordenanzas están en la Sala de la Sabiduría y la Sala de la Justicia. Los luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "253229625295328705",
+    "prev_id": "1426926249294284134",
+    "next_id": "1259110749494026569",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los miembros de los gremios Imperiales están en el Cuartel Extranjero. Los Redoran están en el Complejo Redoran y los Telvanni en el Complejo Telvanni. Los Hlaalu están en el Complejo Hlaalu, pero también en el Cantón de San Delyn y el Cantón de San Olms. Los sacerdotes del Templo, clérigos y Ordenanzas están en la Sala de la Sabiduría y la Sala de la Justicia. Algunos luchadores viven y entrenan en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1259110749494026569",
+    "prev_id": "253229625295328705",
+    "next_id": "98124658712627730",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Maestra Dratha es nuestra patróna y lord-maga Telvanni. Ha sido una consejera Telvanni desde que inventaron la mugre. Y no le gustan los hombres. Thaeril es la cantinera en el Convenio. Y allí está Berwen la mercader, Radras la herrera, Elegnan la ropera y Jolda la apotecaria.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "thaeril",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "berwen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "radras",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "elegnan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "jolda",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Tel Mora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "98124658712627730",
+    "prev_id": "1259110749494026569",
+    "next_id": "1823552023185513431",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Fyr",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Divayth Fyr, el Lord-Mago Telvanni Divayth Fyr, vive en la torre junto con sus cuatro mujeres magas, Alfe Fyr, Beyte Fyr, Delte Fyr y Uupse Fyr. Eso es todo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Fyr;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1823552023185513431",
+    "prev_id": "98124658712627730",
+    "next_id": "207417064473517776",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Branora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el pueblo, Llorayna Sethan regenta la Tienda de Sethan. Galen Berer es un herrero y armero. Fadase Selvayn es un mercader. En la torre, la Maestra Therana es nuestra señora hechicera. Darvasa Vedas es su segunda al mando y el Altmer Mollimo de Cloudrest es el capitán de su guardia. Y Trerayna Dalen, la rival Telvanni de la Maestra Therana, tiene un campamento justo a las afueras del pueblo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "llorayna sethan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "galen berer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "fadase selvayn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "darvasa vedas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "mollimo of cloudrest",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Tel Branora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "207417064473517776",
+    "prev_id": "1823552023185513431",
+    "next_id": "5553705712003887",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Elynu Saren es sacerdotisa del Templo de Suran. Avon Oran del Feudo Oran es Lord de la Casa Hlaalu de Suran. Ashumanu Eraishah atiende en la Tienda de Suran. Helviane Desele es tendera de la Casa de las Delicias Terrenales de Desele. Nevena Ules, la Gran Maestro del Consejo de la Casa Hlaalu, vive en el Feudo Ules al oeste. En las plantaciones al suroeste están Orvas Dren de la Plantación Dren, Rovone Arvel del Feudo Arvel, Direr Arano de la Plantación Arano y Gurak gro-Bagrat de la Plantación gro-Bagrat.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "elynu saren",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "avon oran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ashumanu eraishah",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "helviane desele",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Plantación Dren\r\n;Suran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5553705712003887",
+    "prev_id": "207417064473517776",
+    "next_id": "21348300001135727975",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Altmer Arrille regenta la Tienda de Arrille. Socucius Ergalla es el agente al mando en las oficinas del Censo e Impuestos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "arrille",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "chargen class",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Seyda Neen;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21348300001135727975",
+    "prev_id": "5553705712003887",
+    "next_id": "84486762740312514",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Club de la Sucia Muriel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Vocales Telvanni están por la Sala del Consejo Telvanni. Por el Pabellón del Carcayú, busca a Hrundi el Nórdico, sobrecargo del Gremio de Luchadores; a Procyon Nigilius, sobrecargo del Gremio de Magos; y a Aunius Autrus, sacerdote del culto Imperial. El Consejero Lord-Mago Maestro Neloth vive en Tel Naga, la torre de mago del centro de la ciudad. Helende la Grande, la Jefa del Gremio de Ladrones, mora aquí donde la Sucia Muriel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "big helende",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "84486762740312514",
+    "prev_id": "21348300001135727975",
+    "next_id": "10555270992657418",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el Pabellón del Carcayú, busca a Hrundi el Nórdico, sobrecargo del Gremio de Luchadores; a Procyon Nigilius, sobrecargo del Gremio de Magos; y a Aunius Autrus, sacerdote del culto Imperial. El Consejero Lord-Mago Maestro Neloth vive en Tel Naga, la torre de mago del centro de la ciudad. Helende la Grande, la Jefa del Gremio de Ladrones, reside en el Club de la Sucia Muriel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Pabellón del Carcayú",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Sadrith Mora, Casa del Consejo Telvanni",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Sadrith Mora, Torre Superior Tel Naga",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Sadrith Mora, Posada Pasarela",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10555270992657418",
+    "prev_id": "84486762740312514",
+    "next_id": "31535325142019011858",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si no sóis Telvanni o simpatizantes Telvanni, sólo necesitáis a Angaredhel, Prefecto de Hospitalidad en la posada mercante Pasarela y a Ery, cantinera de Pasarela. De lo contrario, busca en la Sala del Consejo a los Vocales Telvanni, Felisa Ulessen, Galos Mathendis, Arara Uvulas, Mallam Ryon, Raven Omayn, portavoces de sus consejeros lord-magos, y a Dalyne Arvel, funcionaria del Consejo Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Sadrith Mora, Posada Pasarela",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Sadrith Mora, Casa del Consejo Telvanni",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Pabellón del Carcayú",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Sadrith Mora, Torre Superior Tel Naga",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31535325142019011858",
+    "prev_id": "10555270992657418",
+    "next_id": "180921767315613957",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Cuarteles Generales Tel Naga",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ésto es Tel Naga, la torre del Maestro Neloth. Los Vocales de los demás consejeros están en la Sala del Consejo Telvanni. Los imperiales están en el Pabellón del Carcayú. Angaredhel, Prefecto de Hospitalidad, está en la posada mercante Pasarela, junto con Ery, cantinera de Pasarela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "180921767315613957",
+    "prev_id": "31535325142019011858",
+    "next_id": "6318612083747919",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Gran Salón Tel Naga",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ésto es Tel Naga, la torre del Maestro Neloth. Los Vocales de los demás consejeros están en la Sala del Consejo Telvanni. Los imperiales están en el Pabellón del Carcayú. Angaredhel, Prefecto de Hospitalidad, está en la posada mercante Pasarela, junto con Ery, cantinera de Pasarela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6318612083747919",
+    "prev_id": "180921767315613957",
+    "next_id": "8237183032210521611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Salón Superior Tel Naga",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ésto es Tel Naga, la torre del Maestro Neloth. Los Vocales de los demás consejeros están en la Sala del Consejo Telvanni. Los imperiales están en el Pabellón del Carcayú. Angaredhel, Prefecto de Hospitalidad, está en la posada mercante Pasarela, junto con Ery, cantinera de Pasarela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8237183032210521611",
+    "prev_id": "6318612083747919",
+    "next_id": "7534151972155924432",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Torre Superior Tel Naga",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ésto es Tel Naga, la torre del Maestro Neloth. Los Vocales de los demás consejeros están en la Sala del Consejo Telvanni. Los imperiales están en el Pabellón del Carcayú. Angaredhel, Prefecto de Hospitalidad, está en la posada mercante Pasarela, junto con Ery, cantinera de Pasarela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "neloth",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7534151972155924432",
+    "prev_id": "8237183032210521611",
+    "next_id": "762516564401923309",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Posada Pasarela",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Angaredhel es el Prefecto de Hospitalidad aquí en la posada mercante Pasarela, y Ery es la cantinera de Pasarela. Los Vocales Telvanni están por la Sala del Consejo Telvanni. El Consejero Lord-Mago Maestro Neloth vive en Tel Naga, la torre de mago en el centro de la ciudad. En el Pabellón del Carcayú, Hrundi el Nórdico es el sobrecargo del Gremio de Luchadores, Procyon Nigilius es el sobrecargo del Gremio de Magos y Aunius Autrus es el sacerdote del culto Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "angaredhel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ery",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "762516564401923309",
+    "prev_id": "7534151972155924432",
+    "next_id": "3199422242852728142",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Pabellón del Carcayú",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí en el Pabellón del Carcayú, Hrundi el Nórdico es el sobrecargo del Gremio de Luchadores, Procyon Nigilius es el sobrecargo del Gremio de Magos y Aunius Autrus es el sacerdote del culto Imperial. Los Vocales Telvanni están por la Sala del Consejo Telvanni. El Consejero Lord-Mago Maestro Neloth vive en Tel Naga, la torre de mago en el centro de la ciudad. Helende la Grande, la Jefa del Gremio de Ladrones, se encuentra en el Club de la Sucia Muriel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "hrundi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "procyon nigilius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "aunius autrus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3199422242852728142",
+    "prev_id": "762516564401923309",
+    "next_id": "2605812792617620127",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos los Vocales Telvanni y la mayoría de proveedores de servicios están aquí. El Consejero Lord-Mago Maestro Neloth vive en Tel Naga, la torre de mago en el centro de la ciudad. Los líderes del culto y los gremios Imperiales están en el Pabellón del Carcayú. Angaredhel, Prefecto de Hospitalidad, está en la posada mercante Pasarela, junto con Ery, cantinera de Pasarela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2605812792617620127",
+    "prev_id": "3199422242852728142",
+    "next_id": "30243315452336213912",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Birer Indaram es el Vice-Mariscal Boyante Armiger y líder de la guarnición Boyante Armiger de la Fortaleza de Molag Mar. Hakar el Candil es el más alto rango Redoran de la guarnición Redoran. Tharer Rotheloth es el Sobrecargo del Templo para Molag Mar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "birer indaram",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "hakar the candle",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "tharer rotheloth",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Molag Mar;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30243315452336213912",
+    "prev_id": "2605812792617620127",
+    "next_id": "14245092772722720",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Manse Andus es el cantinero de la Tienda Andus, y Miles Gloriosus, famoso espadachín y aniquilador de monstruos, está alojado allí mientras caza las criaturas infestadas con la plaga que asedian el pueblo. Tralas Rendas y Salen Ravel son los sacerdotes del Tribunal en el santuario de la Torre. Alds Baro, el herrero, es el Redoran de mayor rango en el Puesto Avanzado de Maar Gan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "manse andus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "miles gloriosus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "tralas rendas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "salen ravel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "alds baro",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Maar Gan;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14245092772722720",
+    "prev_id": "30243315452336213912",
+    "next_id": "2925480512696031531",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Khuul",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Thongar el Nórdico regenta la Tienda de Thongar, el edificio de estilo Redoran hacia el este. El resto de estas chozas son hogares de pescadores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "thongar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Khuul;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2925480512696031531",
+    "prev_id": "14245092772722720",
+    "next_id": "34622617239783310",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Guardia Rojo Trasteve es el dueño y cantinero de El Apeo de Pierna Gorda, la única tienda. Y Baleni Salavel puede sacarte de aquí en barco y llevarte a Ebonheart o Gnaar Mok. Aparte de esos, no hay nadie importante aquí. Por cierto, está es la patria de la Camonna Tong. Hay algunos de la Camonna Tong por aquí, y no les gustan los fisgones, ni la gente del Gremio de Ladrones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Trasteve",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "baleni salavel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hla Oad;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "34622617239783310",
+    "prev_id": "2925480512696031531",
+    "next_id": "30255278921552014475",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ladia flarugrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Angoril de la Guardia Vulkhel es el jefe arriba en el fuerte. No se me ocurre nadie más que pueda ser importante. Y si estás buscando a alguien en la cárcel, tienes que mirar en el fuerte, por supuesto.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30255278921552014475",
+    "prev_id": "34622617239783310",
+    "next_id": "14719301421719719905",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mehra Drora es la Sacerdotisa del Templo de Gnisis. Cacique Abelmawia es el Cacique de la Villa. El General Darius dirije la guarnición de la Legión Calavera en el Fuerte Darius; Optio Bologra, un Orco, es el Prefecto de Campo de la Legión Calavera. Fenas Madach regenta la Tienda de Madach. Un mago Telvanni renegado, Baladas Demnevanni, vive en Arvs Drelen, la Vieja torre de Veloth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "mehra drora",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "general darius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "fenas madach",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "baladas demnevanni",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "optio bologra",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Gnisis;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14719301421719719905",
+    "prev_id": "30255278921552014475",
+    "next_id": "823616582080721175",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Wadarkhu el Khajiita haraganea por los alrededores del Descanso de Druegh-jigger; él tiene negocios muy serios. Almse Arenim, ella es Hlaalu, del Feudo Arenim; los Arenim son los señores Hlaalu locales. El local de Nadene Rotheran es donde la gente de la Camonna Tong pasa el rato. Mantente alejado de allí, extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "wadarkhu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "almse arenim",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nadene rotheran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Gnaar Mok, Choza de Nadene Rotheran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Gnaar Mok;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "823616582080721175",
+    "prev_id": "14719301421719719905",
+    "next_id": "1148210341123410428",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Magno Comandante Ordenanza Ralyn Othravel está en la Torre del Amanecer. La Gran Mariscal Boyante Armiger Galdal Omayn, el Comandante Caballero Ordenanza Enar Dralor y Anise Romoran, cantinera del hostal Redoran, están en la Torre del Anochecer. Rilvase Avani es el sacerdote del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ralyn othravel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "galdal omayn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "enar dralor",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "anise romoran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "rilvase avani",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1148210341123410428",
+    "prev_id": "823616582080721175",
+    "next_id": "7031195422601117337",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart, Compañía del Imperio del Este, Salón",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si estás buscando al Duque o a un miembro del Gran Consejo, las Cámaras del Gran Consejo están en el castillo al oeste. Si estás buscando a aquellos asociados con la Compañía del Imperio del Este, éstas en el lugar apropiado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7031195422601117337",
+    "prev_id": "1148210341123410428",
+    "next_id": "106481331445629057",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy el Duque Vedam Dren. Los demás miembros del Gran Consejo están conmigo aquí. Rufinus Alleius es el magistrado Imperial. Cavortius Albuttian es el líder de la Guardia Imperial, mi Guardia de palacio. Frald el Blanco, Caballero Licenciado de la Legión Imperial, es el jefe de la Guarnición de la Legión Hawkmoth. Lalatia Varian es la sacerdotisa mayor del santuario del culto Imperial en el castillo. El acaudalado Canctunian Ponius es el factor jefe y banquero de la Compañía del Imperio del Este.",
+    "filters": [],
+    "script_text": ";Ebonheart;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "106481331445629057",
+    "prev_id": "7031195422601117337",
+    "next_id": "291912893974269517",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart, Cámaras del Gran Consejo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Duque y los miembros del Gran Consejo están aquí. Rufinus Alleius es el magistrado Imperial. Cavortius Albuttian es el líder de la Guardia Imperial, la guardia de palacio del Duque Dren. Frald el Blanco, Caballero Licenciado de la Legión Imperial, es el jefe de la Guarnición de la Legión Hawkmoth.  Lalatia Varian es la sacerdotisa mayor del santuario del culto Imperial en el castillo. El acaudalado Canctunian Ponius es el factor jefe y banquero de la Compañía del Imperio del Este.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Vedam Dren",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ebonheart;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "291912893974269517",
+    "prev_id": "106481331445629057",
+    "next_id": "18022142912214214053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart, Cámaras del Gran Consejo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si buscas al Duque o a un miembro del Gran Consejo, este es el lugar donde mirar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Vedam Dren",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18022142912214214053",
+    "prev_id": "291912893974269517",
+    "next_id": "2512597841991329658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cavortius Albuttian es el líder de la Guardia Imperial, la guardia de palacio del Duque Dren. Frald el Blanco, Caballero Licenciado de la Legión Imperial, es el jefe de la Guarnición de la Legión Hawkmoth.  Lalatia Varian es la sacerdotisa mayor del santuario del culto Imperial en el castillo. El acaudalado Canctunian Ponius es el factor jefe y banquero de la Compañía del Imperio del Este.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2512597841991329658",
+    "prev_id": "18022142912214214053",
+    "next_id": "1310417790273571786",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Duque Vedam Dren, Duque de Ebonheart, es el jefe del Gran Consejo y el representante de Uriel VII en Vvardenfell. Los representantes del Gran Consejo son: Llerar Mandas, de la Casa Redoran; Galas Drenim, de la Casa Telvanni; Relen Hlaalu, de la Casa Hlaalu; Llivas Othravel, del Templo del Tribunal; Ruccia Conician, de la Comisión Imperial. Rufinus Alleius es el magistrado Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "llerar mandas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Galas Drenim",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Relam Arinith",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Llivas Othravel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Ruccia Conician",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1310417790273571786",
+    "prev_id": "2512597841991329658",
+    "next_id": "31040289702998226325",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Plantación Dren",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Orvas Dren está en su villa, en la esquina sureste de la plantación. Debería haber guardias fuera de servicio en el cuartel de guardia. Los esclavos, obreros, artesanos e instructores están en el lado oeste del complejo. Los guardias de servicio patrullan las tierras. Así que ten cuidado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Plantación Dren, Villa de Dren",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31040289702998226325",
+    "prev_id": "1310417790273571786",
+    "next_id": "171922882321809063",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fryfnhild es el cantinero y propietario de la tienda el Fin del Mundo. Sarnir el Funcionario es un agente Imperial, que está aquí para investigar la desaparición de un erudito. Un mago Nórdico, Sorkvild el Cuervo, ha ocupado una antigua torre de mago al este de la ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "fryfnhild",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sarnir the clerk",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sorkvild the raven",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagon Fel;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "171922882321809063",
+    "prev_id": "31040289702998226325",
+    "next_id": "1202922409685028075",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Stlennius Vibato, el jefe de la mina, vive en las minas al suroeste. Shenk el Guardia Rojo es el cantinero de la Pala de Shenk, la tienda local. Odral Helvi solía ser el administrador jefe de la ciudad de Caldera, pero ha sido enviado al continente para esperar a ser procesado por cargos de contrabando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "odral helvi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "stlennius vibato",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "shenk",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_EbonyDelivery",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1202922409685028075",
+    "prev_id": "171922882321809063",
+    "next_id": "109715122496224616",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Odral Helvi, en el Pabellón del Gobernador, es el administrador jefe de la ciudad de Caldera. Stlennius Vibato, el jefe de la mina, vive en las minas al suroeste. Shenk el Guardia Rojo es el cantinero de la Pala de Shenk, la tienda local.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "odral helvi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "stlennius vibato",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "shenk",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "109715122496224616",
+    "prev_id": "1202922409685028075",
+    "next_id": "1248469011642291",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los consejeros Redoran, Brara Morvayn, Hlaren Ramoran, Athyn Sarethi, Garisa Llethri, Miner Arobar y Bolvyn Venim viven en el Distrito Feudal. Edwinna Elbert es sobrecargo del Gremio de Magos, Percius Mercius del Gremio de Luchadores. El viejo Methal Seran es un eminente sacerdote del Templo. Raesa Pullia es comandante del Fuerte Buckmoth e Imsin la Soñadora es la sobrecargo. El Guardia Rojo Hean es sacerdote del culto Imperial. Busca a Goren Andarys, sobrecargo de la Morag Tong, en el Distrito Feudal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "edwinna elbert",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "persius mercius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "methal seran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Goren Andarys",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ald'ruhn;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1248469011642291",
+    "prev_id": "109715122496224616",
+    "next_id": "49844641175214412",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Theldyn Virith está al mando en el Puesto Avanzado de Ald Velothi, el edificio de estilo Redoran con la atalaya. También en el puesto están Orero Omothan, un herrero Redoran, y Sedam Omalen, un mercader Redoran. Los demás somos pescadores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "theldyn virith",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "orero omothan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sedam omalen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ald Velothi;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "49844641175214412",
+    "prev_id": "1248469011642291",
+    "next_id": "1947411886858921680",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nileno Dorvayn en la Sala del Consejo es el Hlaalu local de más alto rango. Ninguno de los consejeros Hlaalu vive realmente en Balmora. Ethasi Rilvayn es la sobrecargo de la Morag Tong. Feldrelo Sadri es el sobrecargo del Templo del Tribunal de Balmora. Habasi Labios-de-Azúcar, que debería morir mañana, si hoy no es conveniente, es el jefe local del Gremio de Ladrones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nileno dorvayn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ethasi rilvayn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "feldrelo sadri",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "habasi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ranis athrys",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1947411886858921680",
+    "prev_id": "49844641175214412",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ninguno de los consejeros Hlaalu vive en Balmora. Nileno Dorvayn en la Sala del Consejo es el Hlaalu local de mayor rango. En el Gremio de Luchadores, Eydis Ojo-de-Fuego es la sobrecargo. Ethasi Rilvayn es la sobrecargo de la Morag Tong. Feldrelo Sadri es el sobrecargo del Templo del Tribunal de Balmora. Habasi Labios-de-Azúcar es el jefe local del Gremio de Ladrones. ¿Se me olvida alguien? Ah. El Gremio de Magos. Ranis Athrys es su sobrecargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nileno dorvayn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ethasi rilvayn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "feldrelo sadri",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "habasi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ranis athrys",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Balmora"
+  }
+]

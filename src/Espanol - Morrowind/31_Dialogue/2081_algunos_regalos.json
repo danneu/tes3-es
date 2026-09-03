@@ -1,0 +1,146 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "algunos regalos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "605882651780015993",
+    "prev_id": "",
+    "next_id": "1636083531084332247",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falura llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Oh, sera! ¡Estas ropas! ¡Son divinas! ¡Qué perfume! ¡Sólo los más ricos pueden permitirse esto! Haré todo lo que pueda para complacerte a tí y a mi nuevo señor... eso es, mi cortés lord y futuro esposo. ¡Vamos! ¡Estoy tan excitada que no puedo esperar! Vamos a viajar juntos al campamento Zainab para conocer a este lord Zainab.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "exquisite_shirt_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "exquisite_shoes_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "exquisite_skirt_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 40; Journal \"B3_ZainabBride\" < 45; item \"Potion_T_Bug_musk_01\" = 1; item \"exquisite_shirt_01\" >= 1; item \"exquisite_skirt_01\" >= 1; item \"exquisite_shoes_01\" >= 1; \r\nplayer->removeitem \"exquisite_shirt_01\" 1\r\nplayer->removeitem \"exquisite_skirt_01\" 1\r\nplayer->removeitem \"exquisite_shoes_01\" 1\r\nplayer->removeitem \"Potion_T_Bug_musk_01\" 1\r\nadditem \"exquisite_shirt_01\" 1\r\nadditem \"exquisite_skirt_01\" 1\r\nadditem \"exquisite_shoes_01\" 1\r\nadditem \"Potion_T_Bug_musk_01\" 1\r\nJournal \"B3_ZainabBride\" 45"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1636083531084332247",
+    "prev_id": "605882651780015993",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falura llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy segura de que dijo que tenías algunos regalos para mí. Ella dijo que me los darías antes de partir hacia el campamento Zainab para conocer a mi prometido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 40; Journal \"B3_ZainabBride\" < 45;"
+  }
+]

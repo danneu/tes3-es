@@ -1,0 +1,164 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Divayth Fyr",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "812019992595412324",
+    "prev_id": "",
+    "next_id": "13752119553133027041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uupse fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como sabes, él es probablemente el más viejo y más poderoso mago vivo. Sin contar liches o hechiceros divinos como Vivec, por supuesto. Y puede que haya alguno más viejo en el Oeste, en la Isla Summerset, quizás. Y no creo que haya un mago más amable y generoso vivo. No es que haya mucha competencia en el departamento de magos amables y generosos, te lo garantizo.",
+    "filters": [],
+    "script_text": ";Uupse Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13752119553133027041",
+    "prev_id": "812019992595412324",
+    "next_id": "11812191621321520980",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "delte fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Fyr está en su estudio. Estoy segura de que no le importará que le molestes. Vienen pocos visitantes aquí. PUEDES levitar, ¿verdad? El estudio está en un piso superior, accesible sólo por la claraboya central. Me temo que no estamos para acomodar a bárbaros o campesinos. ¿Entiendes? Sube las rampas hasta el Salón de Fyr, después pasea, mirando arriba, hasta que veas un astil por encima de tí. Entonces levita. Por encima del astil. Después busca a Lord Fyr en su estudio.",
+    "filters": [],
+    "script_text": ";Delte Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11812191621321520980",
+    "prev_id": "13752119553133027041",
+    "next_id": "152832703644445152",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "beyte fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está allá arriba en su estudio. Espero que puedas volar. No podrás llegar allí arriba a menos que puedas volar. O tengas pociones. Lo siento.",
+    "filters": [],
+    "script_text": ";Beyte Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "152832703644445152",
+    "prev_id": "11812191621321520980",
+    "next_id": "60412147127613925",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alfe fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está en su estudio. Está ocupado. Siempre está ocupado.",
+    "filters": [],
+    "script_text": ";Alfe Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60412147127613925",
+    "prev_id": "152832703644445152",
+    "next_id": "2164126887101464726",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Fyr",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Divayth Fyr es uno de los mortales más viejos de Tamriel. Podría ser el Maestro Supremo Telvanni, pero a él no le preocupan esas cosas. Sólo quiere coleccionar artefactos Dwemer, artefactos Daédricos y víctimas de corprus. Da la bienvenida a ladrones y aventureros, dice que pueden llevarse cualquier cosa con la que puedan largarse. Debe tener un gran botín allí, teniendo en cuenta los que entran y no salen.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Fyr;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2164126887101464726",
+    "prev_id": "60412147127613925",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galos mathendis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vive en Tel Fyr. Es uno de los más ancianos y respetados magos de la Casa Telvanni, aunque muestra una desafortunada falta de interés en la política. Para llegar a Tel Fyr, tendrás que nadar o volar hacia el suroeste desde Sadrith Mora. Es un largo viaje. Quizás debería marcar Tel Fyr en tu mapa.",
+    "filters": [],
+    "script_text": "ShowMap \"Tel Fyr\""
+  }
+]

@@ -1,0 +1,800 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Vallado Espiritual",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "271871908958111830",
+    "prev_id": "",
+    "next_id": "1860720015120967606",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur está muerto, Nerevarine. No necesitamos el Vallado Espiritual. Pero sus escuetos pilares permanercerán como un tributo a Almsivi, a todos los Ordenanzas y Boyantes Armiger que murieron, a las víctimas de la Sexta Casa, y a tí, Nerevar-Renacido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1860720015120967606",
+    "prev_id": "271871908958111830",
+    "next_id": "2049620228132307545",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias a tí, Nerevarine, Dagoth Ur está muerto y no necesitamos el Vallado Espiritual.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2049620228132307545",
+    "prev_id": "1860720015120967606",
+    "next_id": "158920295397928396",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias a tí, Nerevarine, Dagoth Ur está muerto y no necesitamos el Vallado Espiritual.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "158920295397928396",
+    "prev_id": "2049620228132307545",
+    "next_id": "93472933015174500",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Ordinator",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias a tí, Nerevarine, Dagoth Ur está muerto y no necesitamos el Vallado Espiritual.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "93472933015174500",
+    "prev_id": "158920295397928396",
+    "next_id": "16497114051641319587",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora no necesitamos este muro mágico, puesto que has matado a Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlanders"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16497114051641319587",
+    "prev_id": "93472933015174500",
+    "next_id": "2587223070235431838",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual es un muro mágico alrededor de la Montaña Roja. Los pueblos sedentarios crearon esta barrera para mantener al Demonio Dagoth Ur y sus bestias y sirvientes atrapados en la Montaña Roja.",
+    "filters": [],
+    "script_text": ";Ashlanders"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2587223070235431838",
+    "prev_id": "16497114051641319587",
+    "next_id": "31815112487065507",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los jefes del pueblo sedentario, Vivec, Almalexia y Sotha Sil, son falsos dioses, pero tienen que ser poderosos hechiceros para crear y alimentar la poderosa magia del Vallado Espiritual.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlanders"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31815112487065507",
+    "prev_id": "2587223070235431838",
+    "next_id": "11041107362415720764",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el pasado, el Vallado Espiritual era completamente eficaz, pero ahora nos llegan informes de encuentros con monstruos infestados en el exterior del vallado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11041107362415720764",
+    "prev_id": "31815112487065507",
+    "next_id": "3311268591835619049",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el pasado, el Vallado Espiritual era completamente eficaz, pero ahora nos llegan informes de encuentros con monstruos infestados en el exterior del vallado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3311268591835619049",
+    "prev_id": "11041107362415720764",
+    "next_id": "5148173132735420448",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el pasado, el Vallado Espiritual era completamente eficaz, pero ahora nos llegan informes de encuentros con monstruos infestados en el exterior del vallado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5148173132735420448",
+    "prev_id": "3311268591835619049",
+    "next_id": "26514159162059231738",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Ordinator",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el pasado, el Vallado Espiritual era completamente eficaz, pero ahora nos llegan informes de encuentros con monstruos infestados en el exterior del vallado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26514159162059231738",
+    "prev_id": "5148173132735420448",
+    "next_id": "110416916205513260",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el pasado, el Vallado Espiritual era completamente eficaz, pero ahora nos llegan informes de encuentros con monstruos infestados en el exterior del vallado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "110416916205513260",
+    "prev_id": "26514159162059231738",
+    "next_id": "327109496593620391",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual fue creado y se mantiene con los poderes divinos de Vivec y el Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "327109496593620391",
+    "prev_id": "110416916205513260",
+    "next_id": "2558053415426802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual fue creado y se mantiene con los poderes divinos de Vivec y el Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2558053415426802",
+    "prev_id": "327109496593620391",
+    "next_id": "28988694686054147",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Ordinator",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual fue creado y se mantiene con los poderes divinos de Vivec y el Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28988694686054147",
+    "prev_id": "2558053415426802",
+    "next_id": "18819248161846526329",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual fue creado y se mantiene con los poderes divinos de Vivec y el Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18819248161846526329",
+    "prev_id": "28988694686054147",
+    "next_id": "31320243831332514159",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual fue creado y se mantiene con los poderes divinos de Vivec y el Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31320243831332514159",
+    "prev_id": "18819248161846526329",
+    "next_id": "5739161111883011145",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual es un muro mágico que rodea por completo la Montaña Roja. La barrera evita que las tormentas de plaga y los monstruos de plaga se extiendan por todo Vvardenfell.",
+    "filters": [],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5739161111883011145",
+    "prev_id": "31320243831332514159",
+    "next_id": "479716640537731739",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Ordinator",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual es un muro mágico que rodea por completo la Montaña Roja. La barrera evita que las tormentas de plaga y los monstruos de plaga se extiendan por todo Vvardenfell.",
+    "filters": [],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "479716640537731739",
+    "prev_id": "5739161111883011145",
+    "next_id": "12791140281371114270",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual es un muro mágico que rodea por completo la Montaña Roja. La barrera evita que las tormentas de plaga y los monstruos de plaga se extiendan por todo Vvardenfell.",
+    "filters": [],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12791140281371114270",
+    "prev_id": "479716640537731739",
+    "next_id": "133921379460281378",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual es un muro mágico que rodea por completo la Montaña Roja. La barrera evita que las tormentas de plaga y los monstruos de plaga se extiendan por todo Vvardenfell.",
+    "filters": [],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "133921379460281378",
+    "prev_id": "12791140281371114270",
+    "next_id": "154813627295426271",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual es un muro mágico que rodea por completo la Montaña Roja. La barrera evita que las tormentas de plaga y los monstruos de plaga se extiendan por todo Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "154813627295426271",
+    "prev_id": "133921379460281378",
+    "next_id": "16969136521728113098",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nada puede pasar a través del Vallado Espiritual salvo por la Puerta Espiritual. La Puerta Espiritual está guardada por Ordenanzas y Boyantes Armiger en la Torre del Amanecer y la Torre del Anochecer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16969136521728113098",
+    "prev_id": "154813627295426271",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Vallado Espiritual es un muro mágico creado por el Tribunal para aprisionar al demonio Dagoth Ur y sus malvados sirvientes en el interior del cráter de la Montaña Roja.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "cruce de caminos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3269829784818543",
+    "prev_id": "",
+    "next_id": "196837169284848811",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que no te arrepientas del camino que has elegido, %PCName. Me temo que no tendrás oportunidad de volver atrás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_Choice",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "196837169284848811",
+    "prev_id": "3269829784818543",
+    "next_id": "90991639962913348",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que has hecho la elección correcta, %PCName. Espero no decepcionarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_Choice",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "90991639962913348",
+    "prev_id": "196837169284848811",
+    "next_id": "1368260771642015250",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya sabes lo que pienso. Espero que decidas si vas a auxiliarme, o te vas a poner de parte de Carnius.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_Choice",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1368260771642015250",
+    "prev_id": "90991639962913348",
+    "next_id": "3025319032891119183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Considerarías auxiliarme, %PCName? Con tu ayuda podría ver todo lo bueno que se ha hecho aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_Choice",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3025319032891119183",
+    "prev_id": "1368260771642015250",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si todavía no lo ha hecho, estoy seguro de que Carnius se te acercará tarde o temprano. Intentará atraerte para sus planes en la colonia, y aunque no sé cuáles son, sé que se llevarán a cabo a costa de la gente trabajadora de esta colonia. Antes de verte caer presa de su avaricia, espero que tengas en consideración el auxiliarme en hacer de la Roca del Cuervo un sitio mejor para todos nosotros.",
+    "filters": [],
+    "script_text": ""
+  }
+]

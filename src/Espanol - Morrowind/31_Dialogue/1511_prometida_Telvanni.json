@@ -1,0 +1,727 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "prometida Telvanni",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18294124081883425261",
+    "prev_id": "",
+    "next_id": "23585283422667725",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En efecto, es encantadora, extranjero. Gracias otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23585283422667725",
+    "prev_id": "18294124081883425261",
+    "next_id": "173684618123225277",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[susurrando] ¡Psst! ¡Extranjero! No pienses que soy un tonto. Claro que advierto que me has engañado. No me importa. De hecho, creo que eres muy listo para embaucar al jefe de los Zainab, y creo que quizás un Nerevarine listo no es tan malo después de todo. Además, ahora estoy MUCHO más feliz con esta joven y bella mujer que lo habría estado con una altanera dama Telvanni. Y aquí tienes un pequeño obsequio. Mío. Quizás cuando la lleves pensarás en Falura Llervu y en mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 55; \r\nJournal \"B3_ZainabBride\" 60\r\nplayer->additem \"Exquisite_Shirt_01_Wedding\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173684618123225277",
+    "prev_id": "23585283422667725",
+    "next_id": "1772430844181427661",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he nombrado Nerevarine Zainab y te he dado el Azote Zainab.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1772430844181427661",
+    "prev_id": "173684618123225277",
+    "next_id": "1357831872547726721",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ésta es mi nueva prometida? Estoy más que encantado con tu regalo, %PCName... aunque no es tan genorosa de caderas como me gustaría. Prometo hacer de ella una prometida feliz y honrarla como una dama Telvanni de alta cuna. Y, como he dicho, ahora te nombraré Nerevarine Zainab, Jefe de Guerra de los Zainab y Protector del Pueblo. También debo darte el Azote Zainab, una reliquia encantada de la tribu, que será una señal para todos los Dunmer de que los Zainab te han nombrado Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 47
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 47; \r\nJournal \"B3_ZainabBride\" 50\r\nModDisposition 20\r\nPlayer->ModReputation 1\r\nPlayer->additem \"Thong\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1357831872547726721",
+    "prev_id": "1772430844181427661",
+    "next_id": "2929320962185013745",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay preparativos que hacer para mi matrimonio, pero todo estará preparado cuando vuelvas con mi prometida Telvanni de alta cuna.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 22"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2929320962185013745",
+    "prev_id": "1357831872547726721",
+    "next_id": "717026031309014817",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éso es precioso, querido, pero creo que no. Tengo mucho por hacer aquí. Además, ya estoy casada. Estoy bastante segura. Avos. O Aven. Creo. Un pequeñuelo. Está por aquí, en algún lado. Algún tipo de cosa mágica. Bastante divertido, realmente. ¿Te lo conté? ¿Lo fácil que es confundir esas coordenanas caretellianas? Oh, querido... realmente irrisorio. Bastante divertido. Sí, en efecto. Ehr.... ¿De qué estabas hablando?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Therana;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "717026031309014817",
+    "prev_id": "2929320962185013745",
+    "next_id": "231186656100951150",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "felisa ulessen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No lo creo. Ni siquiera si fuese en broma. No. Definitivamente. No es divertido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Felisa Ulessen"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "231186656100951150",
+    "prev_id": "717026031309014817",
+    "next_id": "89523009797168803",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No piensas con claridad. O nunca dirías una cosa así. Puedo perdonarte, pero por favor, no saques el tema otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Dratha; PC = female; \r\nmodDisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "89523009797168803",
+    "prev_id": "231186656100951150",
+    "next_id": "22402153241365531136",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. No creo que me diese cuenta, después de una vida larga como la mía, podría incluso haber oído algo tan estúpido y ofensivo como éso. Si lo hice, me hubiese preparado más cuidadosamente, quizás carbonizándote antes de que pudieses hablar. Creo que te irás ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Dratha; PC = Male; \r\nmodDisposition -40\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22402153241365531136",
+    "prev_id": "89523009797168803",
+    "next_id": "1022621123501912804",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo algún consejo para tí. Ni siquiera pienses en mencionar este tema a la Maestra Dratha. No creo que pueda darle la suficiente fuerza. Sí. No.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Raven Omayn"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1022621123501912804",
+    "prev_id": "22402153241365531136",
+    "next_id": "27581296172054727784",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. Bien. Nadie puede decir que eres demasiado convencional. No. Pensándolo cuidadosamente, creo que un matrimonio de una noble Telvanni con un ashkhan Ashlander es imposible por definición. [Risa ahogada.] Lo siento. No pretendía... [Risa ahogada.] Bien... Tienes que admitirlo, esa idea suena bastante tonta, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";aryon"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27581296172054727784",
+    "prev_id": "1022621123501912804",
+    "next_id": "1560681102485914094",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galos mathendis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una idea muy original. No creo que haya ocurrido nunca. Es una idea que debería desaparecer inmediatamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Galos Mathendis;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1560681102485914094",
+    "prev_id": "27581296172054727784",
+    "next_id": "2501518882903012633",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es completamente estúpido. Notablemente estúpido. Deberías mantener la boca cerrada más a menudo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";neloth\r\nmodDisposition 10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2501518882903012633",
+    "prev_id": "1560681102485914094",
+    "next_id": "20430318221345016206",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "arara uvulas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No creo que debieras discutir eso con el Maestro Neloth. En absoluto creo que sea una buena idea.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Arara Uvulas"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20430318221345016206",
+    "prev_id": "2501518882903012633",
+    "next_id": "22186287112069725708",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una noble Telvanni casada con un Ashlander? Si es el principio de una broma no me parece divertida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Gothren;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22186287112069725708",
+    "prev_id": "20430318221345016206",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mallam ryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es absurdo. ¿Una noble Telvanni casada con un Ashlander? Nunca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Mallam Ryon"
+  }
+]

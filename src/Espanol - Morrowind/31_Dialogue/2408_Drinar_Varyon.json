@@ -1,0 +1,640 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Drinar Varyon",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1004011286151823232",
+    "prev_id": "",
+    "next_id": "302724868906427195",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drinar varyon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El único e incomparable.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "302724868906427195",
+    "prev_id": "1004011286151823232",
+    "next_id": "1211832190306292853",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado, pero quizás puedas volver a unirte a la Legión Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1211832190306292853",
+    "prev_id": "302724868906427195",
+    "next_id": "2698723240231396707",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía no he oído nada más, %PCName. Dame tiempo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Smuggler",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2698723240231396707",
+    "prev_id": "1211832190306292853",
+    "next_id": "129963086726015259",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Drinar está muerto y no hay nada más que decir.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Smuggler",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "129963086726015259",
+    "prev_id": "2698723240231396707",
+    "next_id": "32226176311314830510",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Drinar Varyon está muerto? No deseaba su muerte. Estaba esperando poder usarle para averiguar quién estaba detrás de toda la operación. Pero gracias por tu honestidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "drinar varyon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal IL_Smuggler 200\r\nModPCFacRep 5 \"Imperial Legion\"\r\nModDisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32226176311314830510",
+    "prev_id": "129963086726015259",
+    "next_id": "60811821444791118",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ésto junto con la palabra de un miembro de las Legiones debería ser suficiente para convencerle. Cuando lo atrapemos te lo contaré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal IL_Smuggler 100\r\nPlayer->RemoveItem misc_dwrv_artifact_ILS 1\r\nModPCFacRep 5 \"Imperial Legion\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60811821444791118",
+    "prev_id": "32226176311314830510",
+    "next_id": "2620557812221520762",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve a su casa en Ald'ruhn y tráeme todos los artefactos Dwemer que encuentres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2620557812221520762",
+    "prev_id": "60811821444791118",
+    "next_id": "1445911535144414564",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pareces distraído... ¿Realmente tienes pruebas de que Drinar Varyon es un contrabandista?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_artifact_ils",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "IL_Smuggler",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, aquí las tienes.\" 1 \"No, aún no.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1445911535144414564",
+    "prev_id": "2620557812221520762",
+    "next_id": "1276329144286092223",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado alguna evidencia en la casa de Drinar Varyon?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_artifact_ils",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Smuggler",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, aquí está.\" 1 \"No, aún no.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1276329144286092223",
+    "prev_id": "1445911535144414564",
+    "next_id": "12616278852323931077",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Creo que Drinar Varyon es un contrabandista. Odio pedirte que quebrantes la ley, pero necesitamos evidencias para declararle culpable. Ve a su hogar en Ald'Ruhn y tráeme todos los artefactos Dwemer que encuentres en su interior.",
+    "filters": [],
+    "script_text": "Journal IL_Smuggler 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12616278852323931077",
+    "prev_id": "1276329144286092223",
+    "next_id": "92408628291676207",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo has oído? ¡Drinar Varyon fue encontrado muerto en su cabaña!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "drinar varyon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "92408628291676207",
+    "prev_id": "12616278852323931077",
+    "next_id": "995322232068319228",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Drinar Varyon fue arrestado por contrabando. Va de camino a una cárcel del continente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_EbonyDelivery",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "995322232068319228",
+    "prev_id": "92408628291676207",
+    "next_id": "1586720851137931484",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, La Rata En El Puchero",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Baja la voz, es un contrabandista. Trabaja con su hermana, Dovrosi Varyon, en la costa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1586720851137931484",
+    "prev_id": "995322232068319228",
+    "next_id": "2942622304569615876",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, le conozco. Una familia rica. O eso asevera. Su local está en el lado oeste, al otro lado de la Posada Ald Skar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2942622304569615876",
+    "prev_id": "1586720851137931484",
+    "next_id": "14209220633232012956",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Le gustan sus pucheros. Eso es todo lo que puedo decir. Su local está en el lado oeste de la ciudad, al otro lado de la Posada Ald Skar. El que tiene una carreta frente a su parte delantera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14209220633232012956",
+    "prev_id": "2942622304569615876",
+    "next_id": "1735010699284074763",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Le gustan sus pucheros. Eso es todo lo que puedo decir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1735010699284074763",
+    "prev_id": "14209220633232012956",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es nuevo en la ciudad. Afirma estar estudiando la alfarería nativa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

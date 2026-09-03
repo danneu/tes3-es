@@ -1,0 +1,260 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hla Oad",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1835929512180623338",
+    "prev_id": "",
+    "next_id": "19159202821458518964",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hla Oad es un diminuto y aislado pueblo pesquero del oeste de Vvardenfell en la región de la Costa Amarga. Puedes tomar un pasaje hasta Hla Oad desde los muelles de Ebonheart. Habla con Nevosi Hlan, capitán. Su barco es el 'Chun-Ook'.",
+    "filters": [],
+    "script_text": "ShowMap \"Hla Oad\"\r\nShowMap \"Gnaar Mok\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19159202821458518964",
+    "prev_id": "1835929512180623338",
+    "next_id": "7569178393189816245",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éste es un pequeño pueblo pesquero en la Costa Amarga. Un escabroso camino a lo largo del Rio Odai conecta Hla Oad con la ciudad de Balmora a través de las colinas al nordeste. Puedes tomar un barco a Gnaar Mok o Ebonheart. Por lo demás, te espera una caminata muy larga y desagradable a lo largo de la costa sur hasta Seyda Neen, o aún más larga y desagradable hacia el norte, a ninguna parte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7569178393189816245",
+    "prev_id": "19159202821458518964",
+    "next_id": "260498781248678014",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "habasi",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hla Oad es una ciudad apartada de pescadores al suroeste de Balmora. Puedes seguir una vieja senda bajando el Rio Odai para llegar hasta allí.",
+    "filters": [],
+    "script_text": ";scout; savant;\r\nShowMap \"Hla Oad\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "260498781248678014",
+    "prev_id": "7569178393189816245",
+    "next_id": "83065835724512711",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hla Oad es un diminuto y aislado pueblo pesquero del oeste de Vvardenfell en la región de la Costa Amarga. Un camino escarpado a lo largo del Rio Odai conecta Hla Oad con la ciudad de Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Hla Oad\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "83065835724512711",
+    "prev_id": "260498781248678014",
+    "next_id": "3009351692512213667",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hla Oad es un diminuto y aislado pueblo pesquero del oeste de Vvardenfell en la región de la Costa Amarga. Un camino escarpado a lo largo del Rio Odai conecta Hla Oad con Balmora. También hay servicio de zancador de ciénagas desde Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Hla Oad\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3009351692512213667",
+    "prev_id": "83065835724512711",
+    "next_id": "70196662085232421",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hla Oad es un diminuto y aislado pueblo pesquero del oeste de Vvardenfell en la región de la Costa Amarga. Un camino escarpado a lo largo del Rio Odai conecta Hla Oad con la ciudad de Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Hla Oad\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "70196662085232421",
+    "prev_id": "3009351692512213667",
+    "next_id": "15520154313269021423",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hla Oad es un diminuto y aislado pueblo pesquero del oeste de Vvardenfell en la región de la Costa Amarga. Un camino escarpado a lo largo del Rio Odai conecta Hla Oad con la ciudad de Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Hla Oad\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15520154313269021423",
+    "prev_id": "70196662085232421",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hla Oad es un diminuto pueblo pesquero del oeste de Vvardenfell en la región de la Costa Amarga.",
+    "filters": [],
+    "script_text": "ShowMap \"Hla Oad\""
+  }
+]

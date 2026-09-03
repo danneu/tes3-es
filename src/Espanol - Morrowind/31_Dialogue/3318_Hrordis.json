@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hrordis",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2121431585172916953",
+    "prev_id": "",
+    "next_id": "56626315197417434",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrordis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Ese es mi nombre. MÍO. ¿Entiendes? Y no me gusta cuando la gente usa mi nombre sin mi invitación.",
+    "filters": [],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "56626315197417434",
+    "prev_id": "2121431585172916953",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta Hrordis, esta cosa que tiene, es un cinturón muy extraño. Mágico. Muy mágico. Y Ahnassi sabe más, que Hrordis visita Ald Sotha, cerca de la Ciudad de Vivec. Y más, Ahnassi hace sus negocios para saber algunas cosas, y una cosa que ella sabe, esta ruina de Ald Sotha, es donde ellos veneran a Mehrunes Dagon. ¿Crees ésto? A Ahnassi no le importa demasiado, las mercancías son mercancías, pero este Mehrunes Dagon, ¿no es muy cruel? ¿Muy malvado?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "; Ahnassi;"
+  }
+]

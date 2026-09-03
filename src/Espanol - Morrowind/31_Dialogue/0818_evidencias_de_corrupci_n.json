@@ -1,0 +1,524 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "evidencias de corrupción",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "255072069917023540",
+    "prev_id": "",
+    "next_id": "32551142392234030325",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 75,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stlennius vibato",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si buscas una lucha, ve a hablar con Cunius. Es un enclenque. No llegarás a ningún sitio intentando sobornarme o amenazarme.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32551142392234030325",
+    "prev_id": "255072069917023540",
+    "next_id": "730717367700322496",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stlennius vibato",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vete a otro sitio con tus acusaciones.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "730717367700322496",
+    "prev_id": "32551142392234030325",
+    "next_id": "19187219632275020554",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "cunius pelelius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te dí la llave. Estoy arriesgando mi trabajo por ésto, si no mi vida. ¿Qué más quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "givenKey",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19187219632275020554",
+    "prev_id": "730717367700322496",
+    "next_id": "1823730600171989913",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "cunius pelelius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, de acuerdo. Te lo diré porque confío en tí. Toma esta llave. Hay un libro de registros en el baúl de Odral Helvi, en el segundo piso. ¡Que Stendar tenga piedad de mí si alguien se entera de ésto.",
+    "filters": [],
+    "script_text": "Player->AddItem key_odral_helvi 1\r\nSet givenKey to 1\r\nJournal HR_CalderaCorrupt 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1823730600171989913",
+    "prev_id": "19187219632275020554",
+    "next_id": "72501101751926244",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "cunius pelelius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué estás sugiriendo?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72501101751926244",
+    "prev_id": "1823730600171989913",
+    "next_id": "1055416741058315531",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dahleena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué más evidencias necesitas?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaCorrupt",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1055416741058315531",
+    "prev_id": "72501101751926244",
+    "next_id": "1226025419189728982",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dahleena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres evidencias? Dahleena te dice dónde conseguirlas. Odral Helvi tiene un baúl en el segundo piso del Pabellón del Gobernador. Abre el baúl y encontrarás un libro. Un libro de registros. Trae de vuelta este libro a tu amigo y mira sus ojos cuando sonría.",
+    "filters": [],
+    "script_text": "Journal HR_CalderaCorrupt 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1226025419189728982",
+    "prev_id": "1055416741058315531",
+    "next_id": "9857165771098122934",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, encontraste evidencias de que lo estaba buscando.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaCorrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9857165771098122934",
+    "prev_id": "1226025419189728982",
+    "next_id": "2152841992630327083",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Busca diarios o libros de registro. Interroga a los mineros. Estoy seguro de que allí hay corrupción y tengo fe en que tú la encontrarás.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2152841992630327083",
+    "prev_id": "9857165771098122934",
+    "next_id": "2746521757121614543",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "odral helvi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te respeto, %PCName, pero no me sentaré aquí a escuchar tus acusaciones.",
+    "filters": [],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2746521757121614543",
+    "prev_id": "2152841992630327083",
+    "next_id": "3072729673117314254",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "odral helvi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vete a otro sitio con tus acusaciones. No tengo tiempo para ésto. Buen día, %PCRace.",
+    "filters": [],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3072729673117314254",
+    "prev_id": "2746521757121614543",
+    "next_id": "2952311556635128509",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera, Pabellón del Gobernador",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cunius Pelelius y Odral Helvi manejan el cotarro aquí. Si yo fuera tú no me metería en problemas con ellos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2952311556635128509",
+    "prev_id": "3072729673117314254",
+    "next_id": "277352636720417650",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Díselo al jefe.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "277352636720417650",
+    "prev_id": "2952311556635128509",
+    "next_id": "1406841603252715081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Díselo al jefe.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1406841603252715081",
+    "prev_id": "277352636720417650",
+    "next_id": "9582146241951425985",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Consigo mis draques todas las semanas y mantengo mis ojos cerrados. ¿Quieres ver lo que está pasando? Ve a molestar a esos tipos en el Pabellón del Gobernador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9582146241951425985",
+    "prev_id": "1406841603252715081",
+    "next_id": "980930322585931972",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Me estás acusando de algo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "980930322585931972",
+    "prev_id": "9582146241951425985",
+    "next_id": "276861034410525835",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé de qué estás hablando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "276861034410525835",
+    "prev_id": "980930322585931972",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

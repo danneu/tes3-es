@@ -1,0 +1,272 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Tel Mora",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14092225932036413817",
+    "prev_id": "",
+    "next_id": "12071943948709601",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Mora es la torre Telvanni de la Maestra Dratha, una anciana maga del Consejo Telvanni. El pequeño asentamiento incluye unos cuantos artesanos y una tienda. Tel Mora está a una buena distancia al norte siguiendo la costa. Podrías viajar campo a través, pero viajar en barco a Tel Mora es barato y seguro desde los muelles de Tel Aruhn al sur de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Mora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12071943948709601",
+    "prev_id": "14092225932036413817",
+    "next_id": "378431803127468430",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Mora es la torre de mago de la Maestra Dratha, una lord-maga y consejera Telvanni. Lo primero que notarás es que no hay hombres allí. A la Maestra Dratha no le gustan los hombres. Aparte de éso, y del hecho de que se está haciendo vieja y... bueno... un poco loca, es una buena patróna, y Tel Mora es una población de torre, con una tienda, artesanos y mercaderes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Mora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "378431803127468430",
+    "prev_id": "12071943948709601",
+    "next_id": "21977175172589221218",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Mora es una torre de mago y un asentamiento en una isla al norte a lo largo de la costa desde Sadrith Mora. Puedes caminar sobre el agua, pero es un largo camino. O puedes viajar en barco a muy bajo precio desde los muelles, aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Mora\"\r\n;scout, Sadrith Mora,"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21977175172589221218",
+    "prev_id": "378431803127468430",
+    "next_id": "2495522299425721730",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Mora es la torre Telvanni de la Maestra Dratha, una anciana maga del Consejo Telvanni. La pequeña población incluye unos cuantos artesanos y una tienda.",
+    "filters": [],
+    "script_text": "ShowMap \"Tel Mora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2495522299425721730",
+    "prev_id": "21977175172589221218",
+    "next_id": "1042367412072117060",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Mora es la torre Telvanni de la Maestra Dratha, una anciana maga del Consejo Telvanni. La pequeña población incluye unos cuantos artesanos y una tienda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Mora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1042367412072117060",
+    "prev_id": "2495522299425721730",
+    "next_id": "5881207962612732622",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Mora es la torre Telvanni de la Maestra Dratha, una anciana maga del Consejo Telvanni. La pequeña población incluye unos cuantos artesanos y una tienda.",
+    "filters": [],
+    "script_text": "ShowMap \"Tel Mora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5881207962612732622",
+    "prev_id": "1042367412072117060",
+    "next_id": "50103240248045848",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Mora es la torre Telvanni de la Maestra Dratha, una anciana maga del Consejo Telvanni. La pequeña población incluye unos cuantos artesanos y una tienda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Mora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "50103240248045848",
+    "prev_id": "5881207962612732622",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Mora es la torre Telvanni de la Maestra Dratha, una anciana maga del Consejo Telvanni. La pequeña población incluye unos cuantos artesanos y una tienda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Mora\"\r\n;scout; savant;"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Punta Khartag",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        -9,
+        4
+      ]
+    },
+    "region": "Bitter Coast Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 83166,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          -68330.38,
+          34736.453,
+          321.14606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            3968.0,
+            6048.0,
+            1600.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Ilunibi, Carcasa del Santo"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 225431,
+        "id": "Ex_DE_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          -73636.055,
+          39675.28,
+          91.893
+        ],
+        "rotation": [
+          5.4838243,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.01,
+        "destination": {
+          "translation": [
+            4018.5203,
+            4186.739,
+            132.3003
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Naufragio Desmantelado, Camarote"
+        }
+      }
+    ]
+  }
+]

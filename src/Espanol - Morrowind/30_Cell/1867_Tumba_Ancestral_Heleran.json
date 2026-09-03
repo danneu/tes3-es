@@ -1,0 +1,1400 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tumba Ancestral Heleran",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        663080,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "fog_color": [
+        40,
+        30,
+        10,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 71709,
+        "id": "ancestor_guardian_heler",
+        "temporary": false,
+        "translation": [
+          5504.0,
+          3904.0,
+          14496.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71710,
+        "id": "in_com_trapbottom_01",
+        "temporary": false,
+        "translation": [
+          1846.361,
+          3648.0,
+          15369.443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -158.643,
+            -101.131,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Caldera, Casa de Nedhelas"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71711,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          4387.718,
+          3340.545,
+          14511.763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71712,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          4680.135,
+          3391.573,
+          14496.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71713,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          4631.2466,
+          3386.219,
+          14560.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.18539816
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71714,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          4689.856,
+          4069.2883,
+          14513.21
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71715,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          4668.824,
+          4128.2905,
+          14522.297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71716,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          4631.2656,
+          4090.64,
+          14491.4795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.66
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71717,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          4610.624,
+          4156.189,
+          14508.151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71718,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          4699.406,
+          4199.3745,
+          14520.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71719,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          4586.992,
+          3378.5408,
+          14496.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539814
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71720,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          3921.417,
+          3342.2117,
+          14497.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71721,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          4476.353,
+          3390.4084,
+          14497.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71722,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          3781.449,
+          3583.7168,
+          14460.753
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141592
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71723,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          4814.4917,
+          3846.7532,
+          14457.943
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415915
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71724,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          2752.0,
+          3648.0,
+          15104.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5497208e-06
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71725,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          3903.998,
+          3904.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71726,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          3648.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71727,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          3647.9995,
+          3648.0002,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71728,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          3904.0002,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707955
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71729,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4671.9995,
+          3648.0002,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71730,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          3392.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71731,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          3392.0002,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71732,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3392.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71733,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3392.0002,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71734,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4160.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71735,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          4160.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71736,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4415.9995,
+          4160.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71737,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3648.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71738,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          3648.0002,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707955
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71739,
+        "id": "furn_banner_temple_01_indoors",
+        "temporary": true,
+        "translation": [
+          4269.392,
+          4238.0386,
+          14582.334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ],
+        "scale": 1.25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71740,
+        "id": "furn_de_bannerpost_02",
+        "temporary": true,
+        "translation": [
+          4272.6924,
+          4240.7334,
+          14678.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71741,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3904.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707955
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71742,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3904.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71743,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          4927.205,
+          3903.7896,
+          14591.497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71744,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          4160.0,
+          14592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71745,
+        "id": "in_velothilarge_connector_01",
+        "temporary": true,
+        "translation": [
+          5311.205,
+          3903.79,
+          14719.497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707955
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71746,
+        "id": "in_velothilarge_cap_01",
+        "temporary": true,
+        "translation": [
+          5823.205,
+          3903.79,
+          14719.497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71747,
+        "id": "ex_common_trellis",
+        "temporary": true,
+        "translation": [
+          5823.272,
+          3907.2664,
+          14399.497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71748,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          5246.358,
+          4036.556,
+          14468.964
+        ],
+        "rotation": [
+          0.10000038,
+          5.603983,
+          1.5499997
+        ],
+        "scale": 1.7900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71749,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          5248.55,
+          3998.4736,
+          14472.351
+        ],
+        "rotation": [
+          6.133185,
+          3.7252903e-07,
+          3.5876107
+        ],
+        "scale": 1.7900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71750,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5388.751,
+          3730.1685,
+          14467.284
+        ],
+        "rotation": [
+          1.6499997,
+          0.6999979,
+          2.8376126
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71751,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          5375.2046,
+          3839.7896,
+          14471.409
+        ],
+        "rotation": [
+          0.0,
+          6.2331853,
+          3.6376119
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71752,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5338.9595,
+          3781.6636,
+          14468.731
+        ],
+        "rotation": [
+          0.0,
+          4.4831843,
+          0.18761253
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71753,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5233.3735,
+          4007.1392,
+          14466.541
+        ],
+        "rotation": [
+          1.5,
+          2.633184,
+          2.7376113
+        ],
+        "scale": 1.7900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71754,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          5351.286,
+          3773.559,
+          14471.974
+        ],
+        "rotation": [
+          0.0,
+          1.05,
+          1.0876117
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71755,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5391.715,
+          3794.792,
+          14466.324
+        ],
+        "rotation": [
+          1.6499997,
+          5.383184,
+          2.8376126
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71756,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          5350.5674,
+          3754.2158,
+          14473.306
+        ],
+        "rotation": [
+          0.0,
+          1.2707965,
+          2.6000009
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71757,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5267.326,
+          4051.3726,
+          14467.034
+        ],
+        "rotation": [
+          1.4499997,
+          3.2831836,
+          2.437611
+        ],
+        "scale": 1.7900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71758,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          5888.826,
+          4050.1616,
+          14467.86
+        ],
+        "rotation": [
+          4.997788,
+          0.0,
+          1.5707955
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71759,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          5919.2617,
+          4036.8623,
+          14469.428
+        ],
+        "rotation": [
+          6.133185,
+          1.6000005,
+          2.8022141
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71760,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5905.7725,
+          4040.1978,
+          14465.657
+        ],
+        "rotation": [
+          1.5707964,
+          2.3561945,
+          5.4977875
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71761,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5902.787,
+          4046.002,
+          14464.461
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415925
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71762,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5863.665,
+          3764.5437,
+          14465.021
+        ],
+        "rotation": [
+          1.6499997,
+          0.6999979,
+          2.8376126
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71763,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          5849.4575,
+          3877.3171,
+          14470.955
+        ],
+        "rotation": [
+          0.0,
+          6.2331853,
+          3.4376116
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71764,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5810.624,
+          3819.9648,
+          14465.518
+        ],
+        "rotation": [
+          4.783186,
+          4.4831843,
+          0.18761253
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71765,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          5823.537,
+          3810.0674,
+          14470.812
+        ],
+        "rotation": [
+          0.10000001,
+          6.1331854,
+          1.0876117
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71766,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5863.965,
+          3831.3003,
+          14464.356
+        ],
+        "rotation": [
+          1.6499997,
+          5.383184,
+          2.8376126
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71767,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          5824.136,
+          3776.8462,
+          14469.293
+        ],
+        "rotation": [
+          5.683186,
+          1.2707965,
+          2.6000009
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71768,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          6009.4736,
+          3853.8901,
+          14464.086
+        ],
+        "rotation": [
+          1.7499998,
+          0.6999979,
+          2.0522141
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71769,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          5922.382,
+          3921.8267,
+          14471.512
+        ],
+        "rotation": [
+          0.0,
+          1.05,
+          2.8522153
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71770,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5937.853,
+          3855.0962,
+          14463.631
+        ],
+        "rotation": [
+          1.7000002,
+          4.4831843,
+          5.6854
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71771,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          5947.9224,
+          3871.195,
+          14470.532
+        ],
+        "rotation": [
+          5.6831846,
+          4.733186,
+          0.30221415
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71772,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          5965.873,
+          3901.6816,
+          14463.292
+        ],
+        "rotation": [
+          1.7499998,
+          5.383184,
+          2.0522141
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71773,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          5965.4697,
+          3843.895,
+          14467.9375
+        ],
+        "rotation": [
+          4.9831867,
+          1.2707965,
+          1.8146033
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71774,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3775.045,
+          3648.1143,
+          14460.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71775,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          4809.6245,
+          3910.7646,
+          14457.538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71776,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          2240.0,
+          3648.0,
+          15360.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5497208e-06
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71777,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          3264.0,
+          3648.0,
+          14848.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5497208e-06
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71778,
+        "id": "in_velothismall_cap_01",
+        "temporary": true,
+        "translation": [
+          1856.0,
+          3648.0,
+          15360.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71779,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          1752.1611,
+          3804.0454,
+          15281.1045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71780,
+        "id": "in_tomb_skele_lev-2",
+        "temporary": true,
+        "translation": [
+          3894.329,
+          4116.5024,
+          14464.955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71781,
+        "id": "Sound_Spirit_Whisper00",
+        "temporary": true,
+        "translation": [
+          6036.8545,
+          3892.1172,
+          14610.644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71782,
+        "id": "crate_02_torch",
+        "temporary": true,
+        "translation": [
+          4699.2183,
+          3477.2656,
+          14496.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71783,
+        "id": "chest_tomb_large00",
+        "temporary": true,
+        "translation": [
+          5983.1533,
+          3969.7524,
+          14480.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000006
+        ],
+        "lock_level": 10,
+        "trap": "trap_frost00"
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tumba Ancestral Heleran",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 11
+    },
+    "points": [
+      {
+        "location": [
+          2085,
+          3642,
+          15192
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2393,
+          3626,
+          15038
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2732,
+          3640,
+          14861
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3456,
+          3655,
+          14502
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3898,
+          3645,
+          14464
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4772,
+          3911,
+          14464
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4257,
+          4091,
+          14464
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4288,
+          3456,
+          14464
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5507,
+          3910,
+          14470
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5668,
+          3904,
+          14591
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5904,
+          3898,
+          14597
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYzQEA8BoAAAABAAIDBAcAAAAGAAAABQgFBAkKAAAACQAAAAsAR2V5isBR+W5mBrLMJOBmPpAPZPaSxQCK"
+  }
+]

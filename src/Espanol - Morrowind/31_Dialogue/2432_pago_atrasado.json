@@ -1,0 +1,668 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pago atrasado",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1136135072279312389",
+    "prev_id": "",
+    "next_id": "2090314536287661173",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Los objetos deben ser devueltos a los mercaderes de Ald'ruhn con mis disculpas. Gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Aldruhn",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; Journal Town_Ald'ruhn >= 45"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2090314536287661173",
+    "prev_id": "1136135072279312389",
+    "next_id": "32147262272102422806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero no tengo oro que darte, y ya está.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 10; \r\nJournal Town_Aldruhn 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32147262272102422806",
+    "prev_id": "2090314536287661173",
+    "next_id": "1266284481779822971",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Claramente no aprecias los mejores pundonores, extranjero. Ningún auto-respetuoso Dunmer se permitiría ser influenciado por burdas amenazas. Te lo dije. No tengo el dinero ahora, pero espero tenerlo pronto. Éstas son palabras de un caballero. Y un burdo extranjero no pondrá en cuestión mi honor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 6; \r\nJournal Town_Aldruhn 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1266284481779822971",
+    "prev_id": "32147262272102422806",
+    "next_id": "23939876240323066",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora sé qué debo hacer. Debo donar la casa de mis padres al Templo. E ingresaré en el Templo, y veré si puedo hacer algo con mi vida. Gracias, %PCName. Me has enseñado una valiosa lección. De hoy en adelante, me comportaré honestamente e intentaré ser útil a los demás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 9; transfer stuff; \r\nplayer->additem Sarandas_shoes_2 1\r\nremoveitem Sarandas_shoes_2 1\r\nplayer->additem Sarandas_shirt_2 1\r\nremoveitem Sarandas_shirt_2 1\r\nplayer->additem Sarandas_ring_2 1\r\nremoveitem Sarandas_ring_2 1\r\nplayer->additem Sarandas_ring_1 1\r\nremoveitem Sarandas_ring_1 1\r\nplayer->additem Sarandas_pants_2 1\r\nremoveitem Sarandas_pants_2 1\r\nplayer->additem Sarandas_belt 1\r\nremoveitem Sarandas_belt 1\r\nplayer->additem Sarandas_amulet 1\r\nremoveitem Sarandas_amulet 1\r\nmoddisposition 30\r\nplayer->modReputation 1\r\nstartscript movesarandas\r\nJournal Town_Aldruhn 45"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23939876240323066",
+    "prev_id": "1266284481779822971",
+    "next_id": "783494950023670",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí. Toma estos objetos y devuélvelos. Da la camisa bordada y los pantalones de seda a Bivale Teneran. Da el cinturón de cuero de guñazú a Tiras Sadus. Da el anillo de ebano y el anillo de vidrio a Daynes Redothril. Da los zapatos de diseñador a Llether Vari. Da el amuleto de jade de fuego a Bevene Releth. Son todos mercaderes en Ald'ruhn. Devuelve las mercancías con mis disculpas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 7; \r\nChoice \"Continúa.\" 9"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "783494950023670",
+    "prev_id": "23939876240323066",
+    "next_id": "9336988587373",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En efecto, es como dices. '...No me enriqueceré ni robaré, ni me pondré obstáculos con tesoros improductivos, sino que compartiré libremente entre la casa y el hogar.' He olvidado la Gracia de la Generosidad, las palabras de Lord Vivec. Llevas razón al recordarme los Sermones de Saryoni. He sido un bobo. He malgastado la fortuna de mi familia, todo, persiguiendo tesoros improductivos. Debería compartir libremente, mejor que derrochar los grandes obsequios de la casa y el hogar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 5\r\nChoice \"Continúa.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9336988587373",
+    "prev_id": "783494950023670",
+    "next_id": "245011191273177586",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es hora de que afronte los hechos. Y que esté a la altura de las esperanzas que mis pobres y difuntos padres tenían conmigo. Tendré que vender la casa, y encontrar una manera mejor y más honorable de vivir. Es duro. Pero es justo. He aprendido la lección. De hoy en adelante me comportaré honestamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 8; transfer stuff; \r\nplayer->additem Sarandas_shoes_2 1\r\nremoveitem Sarandas_shoes_2 1\r\nplayer->additem Sarandas_shirt_2 1\r\nremoveitem Sarandas_shirt_2 1\r\nplayer->additem Sarandas_ring_2 1\r\nremoveitem Sarandas_ring_2 1\r\nplayer->additem Sarandas_ring_1 1\r\nremoveitem Sarandas_ring_1 1\r\nplayer->additem Sarandas_pants_2 1\r\nremoveitem Sarandas_pants_2 1\r\nplayer->additem Sarandas_belt 1\r\nremoveitem Sarandas_belt 1\r\nplayer->additem Sarandas_amulet 1\r\nremoveitem Sarandas_amulet 1\r\nstartscript movesarandas\r\nJournal Town_Aldruhn 45"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "245011191273177586",
+    "prev_id": "9336988587373",
+    "next_id": "196311919643620715",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí. Toma estos objetos y devuélvelos. Da la camisa bordada y los pantalones de seda a Bivale Teneran. Da el cinturón de cuero de guñazú a Tiras Sadus. Da el anillo de ebano y el anillo de vidrio a Daynes Redothril. Da los zapatos de diseñador a Llether Vari. Da el amuleto de jade de fuego a Bevene Releth. Son todos mercaderes en Ald'ruhn. Devuelve las mercancías con mis disculpas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 7; \r\nChoice \"Continúa.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "196311919643620715",
+    "prev_id": "245011191273177586",
+    "next_id": "4083203743167810288",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Sí. Tienes tanta razón. Has sido muy paciente y razonable, %PCName. Como dices, tengo las mercancías, debo el dinero, y lo honorable sería devolver las mercancías. Es... es... ¡Oh, es muy difícil! He perdido todo lo que mis padres me dejaron y he vendido todos los muebles, sólo para pagar mis deudas de juego. He intentado fingir que todo acabará, pero sólo me estoy engañando a mí mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 4\r\nChoice \"Continúa.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4083203743167810288",
+    "prev_id": "196311919643620715",
+    "next_id": "173882128522232732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. En efecto. Es un BUEN brandy. Gracias, amigo. Es... es... ¡Oh, es muy difícil! He perdido todo lo que mis padres me dejaron y he vendido todos los muebles, sólo para pagar mis deudas de juego. He intentado fingir que todo acabará, pero sólo me estoy engañando a mí mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 3; \r\nChoice \"Continúa.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173882128522232732",
+    "prev_id": "4083203743167810288",
+    "next_id": "26221260442221021900",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. En efecto. Es un BUEN brandy. Gracias, amigo. Es... es... ¡Oh, es muy difícil! He perdido todo lo que mis padres me dejaron y he vendido todos los muebles, sólo para pagar mis deudas de juego. He intentado fingir que todo acabará, pero sólo me estoy engañando a mí mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 2; \r\nChoice \"Continúa.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26221260442221021900",
+    "prev_id": "173882128522232732",
+    "next_id": "755621398870423083",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. En efecto. Es un BUEN whisky. Gracias, amigo. Es... es... ¡Oh, es muy difícil! He sido tan tonto. He perdido todo lo que mis padres me dejaron y he vendido todos los muebles, sólo para pagar mis deudas de juego. He intentado fingir que todo acabará, pero sólo me estoy engañando a mí mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 1; \r\nChoice \"Continúa.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "755621398870423083",
+    "prev_id": "26221260442221021900",
+    "next_id": "143922153952227323",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, tengo algún que otro pago atrasado con los comerciantes locales. Pero me temo que no puedo pagar mis deudas en este momento. Ya ves, estoy un poco tieso en este momento. Pero ciertamente tengo perspectivas muy atractivas en marcha, y estoy seguro de poder pagar muy pronto.",
+    "filters": [],
+    "script_text": ";Ienas Sarandas;  Disposition >= 60 \r\nChoice \"Le escuchas compasivamente y le das un consejo amistoso.\" 5 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "143922153952227323",
+    "prev_id": "755621398870423083",
+    "next_id": "2000627057172059807",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, tengo algún que otro pago atrasado con los comerciantes locales. Pero me temo que no puedo pagar mis deudas en este momento. Ya ves, estoy un poco tieso en este momento. Pero ciertamente tengo perspectivas muy atractivas en marcha, y estoy seguro de poder pagar muy pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas;  PC Speechcraft >= 50; \r\nChoice \"Le escuchas compasivamente y le das un consejo amistoso.\" 5 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2000627057172059807",
+    "prev_id": "143922153952227323",
+    "next_id": "62717177107585185",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, tengo algún que otro pago atrasado con los comerciantes locales. Pero me temo que no puedo pagar mis deudas en este momento. Ya ves, estoy un poco tieso en este momento. Pero ciertamente tengo perspectivas muy atractivas en marcha, y estoy seguro de poder pagar muy pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_SaryonisSermons",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas;  item = bk_SaryonisSermons; \r\nChoice \"Le lees una cita de 'Sermones de Saryoni' y le escuchas compasivamente.\" 4 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "62717177107585185",
+    "prev_id": "2000627057172059807",
+    "next_id": "1642317902423633",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, tengo algún que otro pago atrasado con los comerciantes locales. Pero me temo que no puedo pagar mis deudas en este momento. Ya ves, estoy un poco tieso en este momento. Pero ciertamente tengo perspectivas muy atractivas en marcha, y estoy seguro de poder pagar muy pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_comberry_brandy_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas;  item = Potion_Comberry_Brandy_01; \r\nChoice \"Le ofreces un trago de brandy y le escuchas compasivamente.\" 3 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1642317902423633",
+    "prev_id": "62717177107585185",
+    "next_id": "17770171059525240",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, tengo algún que otro pago atrasado con los comerciantes locales. Pero me temo que no puedo pagar mis deudas en este momento. Ya ves, estoy un poco tieso en este momento. Pero ciertamente tengo perspectivas muy atractivas en marcha, y estoy seguro de poder pagar muy pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_cyro_brandy_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas;  item = Potion_Cyro_Brandy_01; \r\nChoice \"Le ofreces un trago de brandy y le escuchas compasivamente.\" 2 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17770171059525240",
+    "prev_id": "1642317902423633",
+    "next_id": "1794512819309942055",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, tengo algún que otro pago atrasado con los comerciantes locales. Pero me temo que no puedo pagar mis deudas en este momento. Ya ves, estoy un poco tieso en este momento. Pero ciertamente tengo perspectivas muy atractivas en marcha, y estoy seguro de poder pagar muy pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Potion_Cyro_Whiskey_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas;  item = Potion_Cyro_Whiskey_01; \r\nChoice \"Le ofreces un trago de whisky y le escuchas compasivamente.\" 1 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6; \"No tomas acciones inmediatas.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1794512819309942055",
+    "prev_id": "17770171059525240",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, tengo algún que otro pago atrasado con los comerciantes locales. Pero me temo que no puedo pagar mis deudas en este momento. Ya ves, estoy un poco tieso en este momento. Pero ciertamente tengo perspectivas muy atractivas en marcha, y estoy seguro de poder pagar muy pronto.",
+    "filters": [],
+    "script_text": ";Ienas Sarandas;  \r\nChoice \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+  }
+]

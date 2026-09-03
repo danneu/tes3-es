@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Erabenimsun",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17176322441535228241",
+    "prev_id": "",
+    "next_id": "10517133522490326447",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los belicosos Erabenimsun de Molag Mar son mala gente, pésimamente liderados. Los Ashlanders del campamento Erabenimsun son codiciosos y crueles y no respetan la costumbre Ashlander. El ashkhan Ulath-Pal es implacable y arrogante y se rodea de gulakhans como él. La sangre se derramará; no permitas que sea la tuya. Hay un gulakhan de su tribu, Han-Ammu, que podría ser formado como nuevo ashkhan. Es un débil junco, pero su Mujer Sabia, Manirai, es fuerte e ingeniosa. Busca su consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10517133522490326447",
+    "prev_id": "17176322441535228241",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Erabenimsun de Molag Mar se aman a sí mismos y a sus armas por encima de todo lo demás. Su Ashkhan Ulath-Pal es cruel y ambicioso, y sus gulakhans son iguales que él. Su Mujer Sabia, Manirai, es cauta y razonable. Busca su consejo. No te molestes en hablar con los khanes de guerra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "ulath-pal",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  }
+]

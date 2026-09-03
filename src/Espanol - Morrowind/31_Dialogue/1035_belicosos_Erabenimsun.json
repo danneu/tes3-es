@@ -1,0 +1,102 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "belicosos Erabenimsun",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1296029592145023431",
+    "prev_id": "",
+    "next_id": "3044613141139622738",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has derrotado a los belicosos Erabenimsun. Pero ahora no tenemos ashkhan, y me temo que sufriremos los ataques de Ashlanders proscritos. Tienes que persuadir a Han-Ammu para que se convierta en nuestro ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3044613141139622738",
+    "prev_id": "1296029592145023431",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bajo el mando del ashkhan anterior, el padre de Han-Ammu, Airan-Ammu, los Erabenimsun crecieron en osadía y arrogancia, confiados de su fuerza militar. Ahora el Ashkhan Ulath-Pal y sus campeones se han vuelto violentos y crueles, y nuestro pueblo vive atemorizado. Soy de los pacíficos Erabenimsun, y deseo que el hijo de Airan-Ammu, Han Ammu, se convierta en nuestro ashkhan. Pero somos débiles, y Han-Ammu nunca podría desafiar a Ulath-Pal, menos aún a todos sus seguidores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

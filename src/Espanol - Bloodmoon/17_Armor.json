@@ -1,0 +1,2132 @@
+[
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM Bear Helmet",
+    "name": "Yelmo de Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Helmet.NIF",
+    "icon": "A\\Tx_Bear_Helmet.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_Bear_Helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 40,
+      "health": 100,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM Bear Helmet eddard",
+    "name": "Yelmo de Olor de Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Helmet.NIF",
+    "icon": "A\\Tx_Bear_Helmet.dds",
+    "enchanting": "detect animal eddard",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_Bear_Helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 500,
+      "health": 250,
+      "enchantment": 500,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM Bear Helmet_ber",
+    "name": "Yelmo del Hermano Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Helmet.NIF",
+    "icon": "A\\Tx_Bear_Helmet.dds",
+    "enchanting": "bearkind",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_Bear_Helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 40,
+      "health": 100,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM Bear left Pauldron",
+    "name": "Hombrera Izq. de Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Pauldron_GND.NIF",
+    "icon": "A\\Tx_Bear_Pauldron.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "A_bear_Pauldron_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "A_Bear_Pauldron_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 7.0,
+      "value": 60,
+      "health": 100,
+      "enchantment": 16,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM Wolf Helmet",
+    "name": "Yelmo de Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Helmet.NIF",
+    "icon": "A\\Tx_Wolf2_Helmet.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_Wolf2_Helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 40,
+      "health": 100,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "PERSISTENT",
+    "id": "BM Wolf Helmet_heartfang",
+    "name": "Yelmo del Corazón del Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Helmet.NIF",
+    "icon": "A\\Tx_Wolf2_Helmet.dds",
+    "enchanting": "bm_wolfspirit",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_Wolf2_Helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 500,
+      "health": 300,
+      "enchantment": 200,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM Wolf Left Pauldron",
+    "name": "Hombrera Izq. de Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Pauldron_GND.NIF",
+    "icon": "A\\Tx_Wolf2_Pauldron.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "A_Wolf2_Pauldron_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "A_Wolf2_Pauldron_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 2.4,
+      "value": 60,
+      "health": 100,
+      "enchantment": 16,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM Wolf right pauldron",
+    "name": "Hombrera Der. de Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Pauldron_GND.NIF",
+    "icon": "A\\Tx_Wolf2_Pauldron.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "A_Wolf2_Pauldron_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "A_Wolf2_Pauldron_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 2.4,
+      "value": 60,
+      "health": 100,
+      "enchantment": 16,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM bear boots",
+    "name": "Botas de Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Boot_GND.NIF",
+    "icon": "A\\Tx_Bear_Boot.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "A_Bear_Boot_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "A_Bear_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "A_Bear_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "A_Bear_Boot_F",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 14.0,
+      "value": 50,
+      "health": 105,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM bear cuirass",
+    "name": "Coraza de Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Cuirass_GND.NIF",
+    "icon": "A\\Tx_Bear_Cuirass.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "A_Bear_Cuirass",
+        "female_bodypart": "A_Bear_Skin_f"
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 25.0,
+      "value": 150,
+      "health": 325,
+      "enchantment": 60,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM bear greaves",
+    "name": "Canilleras de Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Greaves_GND.NIF",
+    "icon": "A\\Tx_Bear_Greaves.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "A_Bear_Greaves_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "A_Bear_Greaves_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "A_Bear_Greaves_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "A_Bear_Greaves_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "A_Bear_Greaves_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 10.0,
+      "value": 120,
+      "health": 220,
+      "enchantment": 45,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM bear right gauntlet",
+    "name": "Guantelete Der. de Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Gauntlet_GND.NIF",
+    "icon": "A\\Tx_Bear_Gauntlet.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "A_Bear_Gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 4.0,
+      "value": 40,
+      "health": 80,
+      "enchantment": 10,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM bear right pauldron",
+    "name": "Hombrera Der. de Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Pauldron_GND.NIF",
+    "icon": "A\\Tx_Bear_Pauldron.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "A_bear_Pauldron_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "A_Bear_Pauldron_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 7.0,
+      "value": 60,
+      "health": 100,
+      "enchantment": 16,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM bear shield",
+    "name": "Escudo del Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Shield.NIF",
+    "icon": "A\\Tx_Bear_Shield.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "bm_bearshield",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 10.0,
+      "value": 100,
+      "health": 150,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM wolf boots",
+    "name": "Botas de Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Boot_GND.NIF",
+    "icon": "A\\Tx_Wolf2_Boot.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "A_Wolf2_Boot_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "A_Wolf2_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "A_Wolf2_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "A_Wolf2_Boot_F",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 4.0,
+      "value": 50,
+      "health": 105,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM wolf cuirass",
+    "name": "Coraza de Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Cuirass_GND.NIF",
+    "icon": "A\\Tx_Wolf2_Cuirass.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "A_Wolf2_Cuirass",
+        "female_bodypart": "A_Wolf2_Skinf"
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 9.0,
+      "value": 150,
+      "health": 325,
+      "enchantment": 60,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM wolf greaves",
+    "name": "Canilleras de Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Greaves_GND.NIF",
+    "icon": "A\\Tx_Wolf2_Greaves.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "A_Wolf2_Greaves_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "A_Wolf2_Greaves_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "A_Wolf2_Greaves_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "A_Wolf2_Greaves_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "A_Wolf2_Greaves_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 7.0,
+      "value": 120,
+      "health": 220,
+      "enchantment": 45,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM wolf right gauntlet",
+    "name": "Guantelete Der. de Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Gauntlet_GND.NIF",
+    "icon": "A\\Tx_Wolf2_Gauntlet.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "A_Wolf2_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 1.5,
+      "value": 40,
+      "health": 80,
+      "enchantment": 10,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM wolf shield",
+    "name": "Escudo del Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf_Shield.NIF",
+    "icon": "A\\Tx_Wolf_Shield.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "bm_shield_wolf",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 8.0,
+      "value": 100,
+      "health": 100,
+      "enchantment": 50,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Bear_left_Pauldron_snow",
+    "name": "Hombrera Izq: Oso de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Bear2_Pauldron_GND.NIF",
+    "icon": "A\\Tx_Bear2_Pauldron.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "A_Bear2_Pauldron_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "A_Bear2_Pauldron_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 7.0,
+      "value": 2000,
+      "health": 100,
+      "enchantment": 16,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice minion_Shield1",
+    "name": "Escudo Riekling",
+    "script": "",
+    "mesh": "a\\A_Ice minions_Shield1.NIF",
+    "icon": "A\\TX_IceM_Shield1.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "A_Ice minions_Shield1",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 2.0,
+      "value": 50,
+      "health": 200,
+      "enchantment": 80,
+      "armor_rating": 12
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice_Boots",
+    "name": "Botas de Hielo",
+    "script": "",
+    "mesh": "a\\A_Ice_Boot_GND.NIF",
+    "icon": "A\\Ice_Boot.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "A_Ice_M_boots",
+        "female_bodypart": "A_Ice_F_boot"
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "A_Ice_M_boots",
+        "female_bodypart": "A_Ice_F_boot"
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 17.0,
+      "value": 5000,
+      "health": 200,
+      "enchantment": 100,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice_Helmet",
+    "name": "Yelmo de Hielo",
+    "script": "",
+    "mesh": "a\\A_Icel_M_Helmet.NIF",
+    "icon": "A\\Ice_M_Helmet.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_Icel_M_Helmet",
+        "female_bodypart": "A_Icel_F_Helmet"
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 2000,
+      "health": 500,
+      "enchantment": 175,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice_PauldronL",
+    "name": "Hombrera Izq. de Hielo",
+    "script": "",
+    "mesh": "a\\A_Ice_Pauldron_GND.NIF",
+    "icon": "A\\Ice_Pauldron.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "A_Ice_Pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "A_Ice_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "A_Ice_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 8.0,
+      "value": 12000,
+      "health": 550,
+      "enchantment": 18,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice_PauldronR",
+    "name": "Hombrera Der. de Hielo",
+    "script": "",
+    "mesh": "a\\A_Ice_Pauldron_GND.NIF",
+    "icon": "A\\Ice_Pauldron.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "A_Ice_Pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "A_Ice_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "A_Ice_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 8.0,
+      "value": 12000,
+      "health": 550,
+      "enchantment": 18,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice_Shield",
+    "name": "Escudo de Hielo",
+    "script": "",
+    "mesh": "a\\A_Ice_Shield.NIF",
+    "icon": "A\\Ice_shield.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "bm_shield_ice",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.0,
+      "value": 1000,
+      "health": 400,
+      "enchantment": 400,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice_cuirass",
+    "name": "Coraza de Hielo",
+    "script": "",
+    "mesh": "a\\A_Ice_M_Cuirass_GND.NIF",
+    "icon": "A\\Ice_M_Chest.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "A_Ice_M_cuirass",
+        "female_bodypart": "A_Ice_F_Cuirass"
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 27.0,
+      "value": 5000,
+      "health": 1000,
+      "enchantment": 180,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice_gauntletL",
+    "name": "Guantelete Izq. de Hielo",
+    "script": "",
+    "mesh": "a\\A_Ice_Gauntlet_GND.NIF",
+    "icon": "A\\Ice_Grove.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "A_Ice_M_gauntlet",
+        "female_bodypart": "A_Ice_F_gauntlet"
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 4.0,
+      "value": 1000,
+      "health": 300,
+      "enchantment": 100,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice_gauntletR",
+    "name": "Guantelete Der. de Hielo",
+    "script": "",
+    "mesh": "a\\A_Ice_Gauntlet_GND.NIF",
+    "icon": "A\\Ice_Grove.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "A_Ice_M_gauntlet",
+        "female_bodypart": "A_Ice_F_gauntlet"
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 4.0,
+      "value": 1000,
+      "health": 300,
+      "enchantment": 100,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_Ice_greaves",
+    "name": "Canilleras de Hielo",
+    "script": "",
+    "mesh": "a\\A_Ice_Greaves_GND.NIF",
+    "icon": "A\\Ice_Greaves.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "A_Ice_M_Groin",
+        "female_bodypart": "A_Ice_F_Groin"
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "A_Ice_M_UL",
+        "female_bodypart": "A_Ice_F_UL"
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "A_Ice_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "A_Ice_M_UL",
+        "female_bodypart": "A_Ice_F_UL"
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "A_Ice_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 12.0,
+      "value": 1000,
+      "health": 600,
+      "enchantment": 100,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_NordicMail_Boots",
+    "name": "Botas Nórdicas de Malla",
+    "script": "",
+    "mesh": "a\\A_NordicMail_M_Boot_GND.NIF",
+    "icon": "A\\NordicMail_Boot.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "A_NordicMail_M_boots",
+        "female_bodypart": "A_NordicMail_F_boots"
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "A_NordicMail_M_boots",
+        "female_bodypart": "A_NordicMail_F_boots"
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 20.0,
+      "value": 5000,
+      "health": 500,
+      "enchantment": 85,
+      "armor_rating": 66
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_NordicMail_Helmet",
+    "name": "Yelmo de Malla Nórdico",
+    "script": "",
+    "mesh": "a\\A_NordicMail_M_Helmet.NIF",
+    "icon": "A\\NordicMail_Helmet.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_NordicMail_M_Helmet",
+        "female_bodypart": "A_NordicMail_F_Helmet"
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 8.0,
+      "value": 1000,
+      "health": 350,
+      "enchantment": 200,
+      "armor_rating": 66
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_NordicMail_PauldronL",
+    "name": "Hombrera Izq. Nórdica de Malla",
+    "script": "",
+    "mesh": "a\\A_NordicMail_Pauldron_GND.NIF",
+    "icon": "A\\NordicMail_Pauldron.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "A_NordicMail_M_Pauldron",
+        "female_bodypart": "A_NordicMail_F_Pauldron"
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "A_NordicMail_M_UA",
+        "female_bodypart": "A_NordicMail_F_UA"
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "A_NordicMail_M_FA",
+        "female_bodypart": "A_NordicMail_F_FA"
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 10.0,
+      "value": 1000,
+      "health": 100,
+      "enchantment": 100,
+      "armor_rating": 66
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_NordicMail_PauldronR",
+    "name": "Hombrera Der. Nórdica de Malla",
+    "script": "",
+    "mesh": "a\\A_NordicMail_Pauldron_GND.NIF",
+    "icon": "A\\NordicMail_Pauldron.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "A_NordicMail_M_Pauldron",
+        "female_bodypart": "A_NordicMail_F_Pauldron"
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "A_NordicMail_M_UA",
+        "female_bodypart": "A_NordicMail_F_UA"
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "A_NordicMail_M_FA",
+        "female_bodypart": "A_NordicMail_F_FA"
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 10.0,
+      "value": 1000,
+      "health": 100,
+      "enchantment": 100,
+      "armor_rating": 66
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_NordicMail_Shield",
+    "name": "Escudo Nórdico de Malla",
+    "script": "",
+    "mesh": "a\\A_Nord_Shield.NIF",
+    "icon": "A\\Nord_shield.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "bm_shield_nordicmail",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 20.0,
+      "value": 1000,
+      "health": 500,
+      "enchantment": 100,
+      "armor_rating": 66
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_NordicMail_cuirass",
+    "name": "Coraza Nórdica de Malla",
+    "script": "",
+    "mesh": "a\\A_NordicMail_M_C_GND.NIF",
+    "icon": "A\\NordicMail_Chest.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "A_NordicMail_M_C",
+        "female_bodypart": "A_NordicMail_F_C"
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 30.0,
+      "value": 5000,
+      "health": 1000,
+      "enchantment": 300,
+      "armor_rating": 66
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_NordicMail_gauntletL",
+    "name": "Guant. Izq. Nórdico de Malla",
+    "script": "",
+    "mesh": "a\\A_NordicMail_M_Ga_GND.NIF",
+    "icon": "A\\NordicMail_Grove.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "A_NordicMail_M_gauntlet",
+        "female_bodypart": "A_NordicMail_F_gauntlet"
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 8.0,
+      "value": 1000,
+      "health": 100,
+      "enchantment": 100,
+      "armor_rating": 66
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_NordicMail_gauntletR",
+    "name": "Guant. Der. Nórdico de Malla",
+    "script": "",
+    "mesh": "a\\A_NordicMail_M_Ga_GND.NIF",
+    "icon": "A\\NordicMail_Grove.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "A_NordicMail_M_gauntlet",
+        "female_bodypart": "A_NordicMail_F_gauntlet"
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 8.0,
+      "value": 1000,
+      "health": 100,
+      "enchantment": 100,
+      "armor_rating": 66
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_NordicMail_greaves",
+    "name": "Canilleras Nórdicas de Malla",
+    "script": "",
+    "mesh": "a\\A_NordicMail_Greaves_GND.NIF",
+    "icon": "A\\NordicMail_Greaves.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "A_NordicMail_M_Groin",
+        "female_bodypart": "A_NordicMail_F_Groin"
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "A_NordicMail_M_UL",
+        "female_bodypart": "A_NordicMail_F_UL"
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "A_NordicMail_M_K",
+        "female_bodypart": "A_NordicMail_F_K"
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "A_NordicMail_M_UL",
+        "female_bodypart": "A_NordicMail_F_UL"
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "A_NordicMail_M_K",
+        "female_bodypart": "A_NordicMail_F_K"
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 18.0,
+      "value": 2000,
+      "health": 300,
+      "enchantment": 80,
+      "armor_rating": 66
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_bear_boots_snow",
+    "name": "Botas de Oso de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Bear2_Boot_GND.NIF",
+    "icon": "A\\Tx_Bear2_Boot.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "A_Bear2_Boot_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "A_Bear2_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "A_Bear2_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "A_Bear2_Boot_F",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 14.0,
+      "value": 5000,
+      "health": 105,
+      "enchantment": 20,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_bear_cuirass_snow",
+    "name": "Coraza de Oso de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Bear2_Cuirass_GND.NIF",
+    "icon": "A\\Tx_Bear2_Cuirass.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "A_Bear2_cuirass",
+        "female_bodypart": "A_Bear2_skinf"
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 25.0,
+      "value": 10000,
+      "health": 325,
+      "enchantment": 60,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_bear_greaves_snow",
+    "name": "Canilleras de Oso de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Bear2_Greaves_GND.NIF",
+    "icon": "A\\Tx_Bear2_Greaves.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "A_Bear2_Greaves_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "A_Bear2_Greaves_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "A_Bear2_Greaves_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "A_Bear2_Greaves_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "A_Bear2_Greaves_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 10.0,
+      "value": 8500,
+      "health": 220,
+      "enchantment": 45,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_bear_helmet_snow",
+    "name": "Yelmo de Oso de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Bear2_Helmet.NIF",
+    "icon": "A\\Tx_Bear2_Helmet.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_Bear2_Helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 3500,
+      "health": 100,
+      "enchantment": 20,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_bear_left_gauntlet_snow",
+    "name": "Guant. Izq: Oso de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Bear2_Gauntlet_GND.NIF",
+    "icon": "A\\Tx_Bear2_Gauntlet.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "A_Bear2_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 4.0,
+      "value": 2000,
+      "health": 80,
+      "enchantment": 10,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_bear_right_gauntlet_snow",
+    "name": "Guant. Der: Oso de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Bear2_Gauntlet_GND.NIF",
+    "icon": "A\\Tx_Bear2_Gauntlet.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "A_Bear2_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 4.0,
+      "value": 2000,
+      "health": 80,
+      "enchantment": 10,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_bear_right_pauldron_snow",
+    "name": "Hombrera Der: Oso de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Bear2_Pauldron_GND.NIF",
+    "icon": "A\\Tx_Bear2_Pauldron.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "A_Bear2_Pauldron_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "A_Bear2_Pauldron_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 7.0,
+      "value": 2000,
+      "health": 100,
+      "enchantment": 16,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_wolf_boots_snow",
+    "name": "Botas de Lobo de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Wolf_Boot_GND.NIF",
+    "icon": "A\\Tx_Wolf_Boot.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "A_wolf_Boot_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "A_wolf_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "A_wolf_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "A_wolf_Boot_F",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 4.0,
+      "value": 5000,
+      "health": 105,
+      "enchantment": 20,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_wolf_cuirass_snow",
+    "name": "Coraza de Lobo de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Wolf_Cuirass_GND.NIF",
+    "icon": "A\\Tx_Wolf_Cuirass.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "A_wolf_Cuirass",
+        "female_bodypart": "A_Wolf_Skinf"
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 9.0,
+      "value": 10000,
+      "health": 325,
+      "enchantment": 60,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_wolf_greaves_snow",
+    "name": "Canilleras Lobo de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Wolf_Greaves_GND.NIF",
+    "icon": "A\\Tx_Wolf_Greaves.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "A_wolf_Greaves_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "A_wolf_Greaves_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "A_wolf_Greaves_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "A_wolf_Greaves_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "A_wolf_Greaves_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 7.0,
+      "value": 8500,
+      "health": 220,
+      "enchantment": 45,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_wolf_helmet_snow",
+    "name": "Yelmo de Lobo de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Wolf_Helmet.NIF",
+    "icon": "A\\Tx_Wolf_Helmet.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_wolf_Helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 3500,
+      "health": 100,
+      "enchantment": 20,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_wolf_left_gauntlet_snow",
+    "name": "Guant. Izq: Lobo de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Wolf_Gauntlet_GND.NIF",
+    "icon": "A\\Tx_Wolf_Gauntlet.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "A_wolf_Gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 1.5,
+      "value": 2000,
+      "health": 80,
+      "enchantment": 10,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_wolf_left_pauldron_snow",
+    "name": "Hombr. Izq: Lobo de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Wolf_Pauldron_GND.NIF",
+    "icon": "A\\Tx_Wolf_Pauldron.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "A_wolf_Pauldron_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "A_wolf_Pauldron_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 2.4,
+      "value": 2000,
+      "health": 100,
+      "enchantment": 16,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_wolf_right_gauntlet_snow",
+    "name": "Guant. Der: Lobo de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Wolf_Gauntlet_GND.NIF",
+    "icon": "A\\Tx_Wolf_Gauntlet.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "A_wolf_Gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 1.5,
+      "value": 2000,
+      "health": 80,
+      "enchantment": 10,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "BM_wolf_right_pauldron_snow",
+    "name": "Hombr. Der: Lobo de las Nieves",
+    "script": "",
+    "mesh": "a\\A_Wolf_Pauldron_GND.NIF",
+    "icon": "A\\Tx_Wolf_Pauldron.dds",
+    "enchanting": "snow shield",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "A_wolf_Pauldron_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "A_wolf_Pauldron_FA",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 2.4,
+      "value": 2000,
+      "health": 100,
+      "enchantment": 16,
+      "armor_rating": 35
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bm bear left gauntlet",
+    "name": "Guantelete Izq. de Oso",
+    "script": "",
+    "mesh": "a\\A_Bear_Gauntlet_GND.NIF",
+    "icon": "A\\Tx_Bear_Gauntlet.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "A_Bear_Gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 4.0,
+      "value": 40,
+      "health": 80,
+      "enchantment": 10,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bm wolf left gauntlet",
+    "name": "Guantelete Izq. de Lobo",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Gauntlet_GND.NIF",
+    "icon": "A\\Tx_Wolf2_Gauntlet.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "A_Wolf2_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 1.5,
+      "value": 40,
+      "health": 80,
+      "enchantment": 10,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "BLOCKED",
+    "id": "fur_colovian_helm_red",
+    "name": "Yelmo de Piel Rojo Coloviano",
+    "script": "",
+    "mesh": "a\\A_Helm_Colovian.NIF",
+    "icon": "a\\Tx_Fur_Colovian_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_helm_colovian",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 25,
+      "health": 70,
+      "enchantment": 75,
+      "armor_rating": 7
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_colovian_helm_white",
+    "name": "Yelmo de Piel Blanco Coloviano",
+    "script": "",
+    "mesh": "a\\A_Helm_Colovian_W.NIF",
+    "icon": "A\\Tx_ColovianHelm_W.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_Helm_Colovian_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 25,
+      "health": 70,
+      "enchantment": 75,
+      "armor_rating": 7
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_boots_ancient",
+    "name": "Botas Antiguas de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Boots_GND.nif",
+    "icon": "a\\Tx_Steel_boot.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_steel_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_steel_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_steel_boot_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_steel_boot_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 20.0,
+      "value": 40,
+      "health": 75,
+      "enchantment": 88,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_cuirass_ancient",
+    "name": "Coraza Antigua de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Cuirass_GND.nif",
+    "icon": "a\\TX_Steel_curaiss.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_steel_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 30.0,
+      "value": 150,
+      "health": 225,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_gauntlet_left_ancient",
+    "name": "Guant. Izq. Antiguo de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Gauntlet_GND.NIF",
+    "icon": "a\\TX_Steel_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_steel_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 5.0,
+      "value": 28,
+      "health": 37,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_gauntlet_right_ancient",
+    "name": "Guant. Der. Antiguo de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Gauntlet_GND.NIF",
+    "icon": "a\\TX_Steel_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_steel_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 5.0,
+      "value": 28,
+      "health": 37,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_greaves_ancient",
+    "name": "Canilleras Antiguas de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Greaves_GND.nif",
+    "icon": "a\\TX_Steel_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_steel_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_steel_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_steel_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "a_steel_greaves_k",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "a_steel_greaves_k",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 18.0,
+      "value": 88,
+      "health": 75,
+      "enchantment": 25,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_helm_ancient",
+    "name": "Yelmo Antiguo de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Helmet.nif",
+    "icon": "a\\TX_Steel_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_steel_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 60,
+      "health": 75,
+      "enchantment": 250,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_pauldron_left_ancient",
+    "name": "Hombrera Izq. Antigua de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Pauldron_GND.nif",
+    "icon": "a\\TX_Steel_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_steel_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_steel_pauldron_cl",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "a_steel_pauldron_fa",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 10.0,
+      "value": 48,
+      "health": 75,
+      "enchantment": 20,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_pauldron_right_ancient",
+    "name": "Hombrera Der. Antigua de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Pauldron_GND.nif",
+    "icon": "a\\TX_Steel_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_steel_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_steel_pauldron_cl",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "a_steel_pauldron_fa",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 10.0,
+      "value": 48,
+      "health": 75,
+      "enchantment": 20,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_towershield_ancient",
+    "name": "Escudo Torre Antiguo de Acero",
+    "script": "",
+    "mesh": "a\\TowerShield_steel.NIF",
+    "icon": "a\\Tx_towershield_steel.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_steel",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 20.0,
+      "value": 100,
+      "health": 180,
+      "enchantment": 750,
+      "armor_rating": 19
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "wolfwalkers",
+    "name": "Garras del Persiguelobos",
+    "script": "",
+    "mesh": "a\\A_Wolf2_Boot_GND.NIF",
+    "icon": "A\\Tx_Wolf2_Boot.dds",
+    "enchanting": "wolfwalking_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "A_Wolf2_Boot_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "A_Wolf2_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "A_Wolf2_Boot_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "A_Wolf2_Boot_F",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 4.0,
+      "value": 1000,
+      "health": 105,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  }
+]

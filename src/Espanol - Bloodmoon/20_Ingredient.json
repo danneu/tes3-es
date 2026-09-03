@@ -1,0 +1,622 @@
+[
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bear_pelt",
+    "name": "Piel de Oso",
+    "script": "",
+    "mesh": "n\\Ingred_Hide_BrnBear.NIF",
+    "icon": "n\\Tx_ingred_Hide_BrnBear.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 2,
+      "effects": [
+        "DrainFatigue",
+        "FortifyAttribute",
+        "ResistCommonDisease",
+        "NightEye"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Strength",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_belladonna_01",
+    "name": "Bayas de Belladonna Madura",
+    "script": "",
+    "mesh": "n\\Ingred_BM_belladonna_01.NIF",
+    "icon": "n\\Tx_ingred_belladonna_01.dds",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "ResistMagicka",
+        "RestoreMagicka",
+        "FortifyMagicka",
+        "DrainMagicka"
+      ],
+      "skills": [
+        "Block",
+        "None",
+        "Block",
+        "None"
+      ],
+      "attributes": [
+        "Intelligence",
+        "None",
+        "Endurance",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_belladonna_02",
+    "name": "Bayas de Belladonna verde",
+    "script": "",
+    "mesh": "n\\Ingred_BM_belladonna_01.NIF",
+    "icon": "n\\Tx_ingred_belladonna_01.dds",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "ResistMagicka",
+        "RestoreMagicka",
+        "FortifyMagicka",
+        "DrainMagicka"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_blood_innocent_unique",
+    "name": "Sangre de un Inocente",
+    "script": "",
+    "mesh": "n\\Ingred_Red_Lichen_01.nif",
+    "icon": "n\\Tx_red_lichen_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 25,
+      "effects": [
+        "DrainAttribute",
+        "Light",
+        "CureCommonDisease",
+        "DrainMagicka"
+      ],
+      "skills": [
+        "Block",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "Speed",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_boar_leather",
+    "name": "Cuero de Bristleback",
+    "script": "",
+    "mesh": "m\\BoarLeather.NIF",
+    "icon": "m\\Tx_BoarLeather.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 2,
+      "effects": [
+        "Blind",
+        "FrostDamage",
+        "ResistFrost",
+        "Recall"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_emerald_pinetear",
+    "name": "Lágrimapino",
+    "script": "",
+    "mesh": "n\\Ingred_emerald_01.nif",
+    "icon": "n\\Tx_emerald.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 50,
+      "effects": [
+        "FortifyMagicka",
+        "RestoreHealth",
+        "DrainAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "Agility",
+        "Endurance"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_eyeball",
+    "name": "Ojo de Grahl",
+    "script": "",
+    "mesh": "m\\BM_FlamingEyeBall.NIF",
+    "icon": "m\\Tx_FlamingEye.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 15,
+      "effects": [
+        "ResistFrost",
+        "NightEye",
+        "DrainMagicka",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "PERSISTENT",
+    "id": "ingred_eyeball_unique",
+    "name": "Ojo llameante portador de luz",
+    "script": "",
+    "mesh": "m\\BM_FlamingEyeBall.NIF",
+    "icon": "m\\Tx_FlamingEye.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 15,
+      "effects": [
+        "ResistFrost",
+        "NightEye",
+        "DrainMagicka",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_gravetar_01",
+    "name": "Gravetar",
+    "script": "",
+    "mesh": "n\\Ingred_BM_holly_01.NIF",
+    "icon": "n\\Tx_ingred_holly_01.dds",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "ResistFrost",
+        "DrainHealth",
+        "FortifyFatigue",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "Luck"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_heartwood_01",
+    "name": "Corazón de la Madera",
+    "script": "",
+    "mesh": "m\\Heartwood.NIF",
+    "icon": "m\\Tx_Heartwood.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 200,
+      "effects": [
+        "RestoreMagicka",
+        "FortifyAttribute",
+        "DrainAttribute",
+        "WeaknessToFire"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "Block",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Agility",
+        "Strength",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_holly_01",
+    "name": "Bayas",
+    "script": "",
+    "mesh": "n\\Ingred_BM_holly_01.NIF",
+    "icon": "n\\Tx_ingred_holly_01.dds",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "ResistFrost",
+        "FrostShield",
+        "FrostDamage",
+        "WeaknessToFire"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_horker_tusk_01",
+    "name": "Colmillo de Horker",
+    "script": "",
+    "mesh": "m\\HorkerTusk.NIF",
+    "icon": "m\\Tx_HorkerTusk.dds",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "DrainSkill",
+        "FortifyAttribute",
+        "FortifyMagickaMultiplier",
+        "DetectAnimal"
+      ],
+      "skills": [
+        "Alteration",
+        "Block",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "Strength",
+        "Intelligence",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "PERSISTENT",
+    "id": "ingred_innocent_heart",
+    "name": "Corazón del Inocente",
+    "script": "",
+    "mesh": "n\\Ingred_Daedra_heart_01.NIF",
+    "icon": "n\\Tx_daedra_heart_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 10,
+      "effects": [
+        "RestoreMagicka",
+        "FortifyAttribute",
+        "DrainAttribute",
+        "NightEye"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "Block",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Endurance",
+        "Agility",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_raw_Stalhrim_01",
+    "name": "Stalhrim en Bruto",
+    "script": "",
+    "mesh": "n\\Ingred_BM_stalhrim_01.NIF",
+    "icon": "n\\Tx_ingred_stalhrim_01.dds",
+    "data": {
+      "weight": 5.0,
+      "value": 300,
+      "effects": [
+        "ResistFrost",
+        "FrostDamage",
+        "Paralyze",
+        "RestoreHealth"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_snowbear_pelt_unique",
+    "name": "Piel de Oso de las Nieves",
+    "script": "",
+    "mesh": "n\\Ingred_Hide_WhtBear.NIF",
+    "icon": "n\\Tx_ingred_Hide_WhtBear.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 2,
+      "effects": [
+        "DrainFatigue",
+        "FortifyAttribute",
+        "ResistCommonDisease",
+        "NightEye"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Speed",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_snowwolf_pelt_unique",
+    "name": "Piel de Lobo de las Nieves",
+    "script": "",
+    "mesh": "n\\Ingred_Hide_WhtWolf.NIF",
+    "icon": "n\\Tx_ingred_Hide_WhtWolf.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 2,
+      "effects": [
+        "DrainFatigue",
+        "FortifyAttribute",
+        "ResistCommonDisease",
+        "NightEye"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Speed",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "PERSISTENT",
+    "id": "ingred_udyrfrykte_heart",
+    "name": "Corazón del Udyrfrykte",
+    "script": "",
+    "mesh": "n\\Ingred_Daedra_heart_01.NIF",
+    "icon": "n\\Tx_daedra_heart_01.tga",
+    "data": {
+      "weight": 5.0,
+      "value": 300,
+      "effects": [
+        "RestoreMagicka",
+        "FortifyAttribute",
+        "DrainAttribute",
+        "NightEye"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "Block",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Endurance",
+        "Agility",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "PERSISTENT",
+    "id": "ingred_wolf_heart",
+    "name": "Corazón del Lobo",
+    "script": "",
+    "mesh": "n\\Ingred_Daedra_heart_01.NIF",
+    "icon": "n\\Tx_daedra_heart_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 100,
+      "effects": [
+        "RestoreMagicka",
+        "FortifyAttribute",
+        "DrainAttribute",
+        "NightEye"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "Block",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Endurance",
+        "Agility",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_wolf_pelt",
+    "name": "Piel de Lobo",
+    "script": "",
+    "mesh": "n\\Ingred_Hide_GryWolf.NIF",
+    "icon": "n\\Tx_ingred_Hide_GryWolf.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 2,
+      "effects": [
+        "DrainFatigue",
+        "FortifyAttribute",
+        "ResistCommonDisease",
+        "NightEye"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Speed",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_wolfsbane_01",
+    "name": "Pétalos de Perdición de Lobos",
+    "script": "",
+    "mesh": "n\\Ingred_BM_wolfsbane_01.NIF",
+    "icon": "n\\Tx_ingred_wolfsbane_01.dds",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "RestoreAttribute",
+        "Invisibility",
+        "DrainAttribute",
+        "DrainMagicka"
+      ],
+      "skills": [
+        "Block",
+        "None",
+        "Block",
+        "None"
+      ],
+      "attributes": [
+        "Intelligence",
+        "None",
+        "Endurance",
+        "None"
+      ]
+    }
+  }
+]

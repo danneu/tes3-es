@@ -1,0 +1,3414 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Gnisis, Cabaña de Vabdas",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3221536,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        41,
+        50,
+        58,
+        0
+      ],
+      "sunlight_color": [
+        28,
+        45,
+        53,
+        0
+      ],
+      "fog_color": [
+        32,
+        40,
+        49,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 69983,
+        "id": "widow vabdas",
+        "temporary": false,
+        "translation": [
+          223.52919,
+          510.3136,
+          -232.41844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69984,
+        "id": "shullay vabdas",
+        "temporary": false,
+        "translation": [
+          -34.3689,
+          -155.56935,
+          -509.25067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69985,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          128.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -92889.234,
+            91806.57,
+            1115.7366
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.3269906
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69986,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -36.670437,
+          483.22256,
+          -193.15953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69987,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -48.61647,
+          541.73663,
+          -192.2446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69988,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -89.57247,
+          512.91327,
+          -192.50012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69989,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -74.37654,
+          478.12283,
+          -192.2446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69990,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -20.220453,
+          509.55765,
+          -192.24461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69991,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          151.662,
+          293.376,
+          -206.12
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3823745
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69992,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -90.414635,
+          545.5612,
+          -196.38264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69993,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -42.527752,
+          459.47018,
+          -197.58047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69994,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -29.78863,
+          549.6199,
+          -196.07303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69995,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -95.841064,
+          471.5369,
+          -196.71214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69996,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -0.8713729,
+          497.32474,
+          -196.8807
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69997,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -3.7257845,
+          515.0333,
+          -198.86868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831882
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69998,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -21.154861,
+          542.37445,
+          -198.1764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69999,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -103.00972,
+          530.6249,
+          -198.1764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70000,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -81.83085,
+          459.36606,
+          -198.74428
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70001,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -23.817951,
+          466.28055,
+          -198.73468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70002,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -58.768,
+          520.282,
+          -182.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30019662
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70003,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          414.39172,
+          414.04797,
+          -118.12926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70004,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          432.05005,
+          391.1449,
+          -131.0373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70005,
+        "id": "misc_com_iron_ladle",
+        "temporary": true,
+        "translation": [
+          90.967,
+          286.147,
+          -199.783
+        ],
+        "rotation": [
+          4.9968777,
+          4.0613813,
+          2.9880037
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70006,
+        "id": "light_de_paper_lantern_01_200",
+        "temporary": true,
+        "translation": [
+          -53.64723,
+          383.84808,
+          -54.05555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9838252
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70007,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          511.1418,
+          -244.60504,
+          -471.4102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831834
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70008,
+        "id": "de_p_table_01_pos3",
+        "temporary": true,
+        "translation": [
+          2.3553638,
+          -315.33096,
+          -481.376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70009,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          408.25732,
+          41.780697,
+          -223.99998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70010,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          368.18176,
+          -27.263191,
+          -223.99998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70011,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          447.4914,
+          83.89349,
+          -233.60739
+        ],
+        "rotation": [
+          6.182472,
+          0.0005159378,
+          4.883506
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70012,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          340.28528,
+          -85.52327,
+          -229.04543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "scale": 1.47,
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70013,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -136.45534,
+          14.195528,
+          -161.82825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70014,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -148.62074,
+          36.770073,
+          -162.52954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70015,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -134.7245,
+          26.358414,
+          -162.1116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70016,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -148.62318,
+          19.409399,
+          -162.09695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70017,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -138.20341,
+          2.0138366,
+          -161.58508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70018,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -124.27804,
+          12.456659,
+          -161.64603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70019,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -150.91112,
+          30.305494,
+          -122.373856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70020,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          -136.40431,
+          2.2297394,
+          -118.73303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70021,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -172.92805,
+          101.895836,
+          -213.85002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70022,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -188.92493,
+          121.24927,
+          -107.156845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70023,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -165.97769,
+          91.26771,
+          -105.67804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70024,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -174.10733,
+          110.25546,
+          -105.67804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70025,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          -184.83037,
+          115.4784,
+          -167.89172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70026,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          -184.83037,
+          115.4784,
+          -166.37558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70027,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          -184.83037,
+          115.4784,
+          -164.8594
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70028,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          -150.30502,
+          56.94389,
+          -166.469
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70029,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -161.47528,
+          75.18806,
+          -166.81052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70030,
+        "id": "de_drawers_02_fclothes4",
+        "temporary": true,
+        "translation": [
+          582.0928,
+          63.840782,
+          -462.115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70031,
+        "id": "de_p_closet_02_de_mclot",
+        "temporary": true,
+        "translation": [
+          -287.4,
+          -253.126,
+          -432.696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.166101
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70032,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -0.69833964,
+          -326.63876,
+          -448.38635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70033,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -55.84462,
+          -115.31619,
+          -211.22694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999993
+        ],
+        "scale": 1.2700001,
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70034,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          277.23306,
+          606.07874,
+          -217.66484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70035,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          434.87558,
+          409.8721,
+          -249.04121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8999996
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70036,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          411.43265,
+          528.73706,
+          -249.04121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1749998
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70037,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          421.1952,
+          486.77896,
+          -243.01762
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          1.0749998
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70038,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          450.72522,
+          327.52493,
+          -221.408
+        ],
+        "rotation": [
+          0.0,
+          6.0824723,
+          6.1837015
+        ],
+        "scale": 1.3100001,
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70039,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          459.9332,
+          355.95212,
+          -221.40756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 1.3100001,
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70040,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          466.44675,
+          304.03415,
+          -221.40756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 1.3100001,
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70041,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          404.1243,
+          370.68277,
+          -129.1051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70042,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          433.8591,
+          270.49463,
+          -122.81875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4269905
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70043,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          439.9958,
+          282.88306,
+          -130.15047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70044,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          437.4581,
+          295.00418,
+          -130.15047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70045,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          429.45538,
+          320.3256,
+          -130.57893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70046,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          434.76633,
+          311.18942,
+          -130.57893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70047,
+        "id": "Widow Vabdas chest",
+        "temporary": true,
+        "translation": [
+          396.79315,
+          10.651159,
+          -174.524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0001473
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 40,
+        "key": "key_widow_vabdas"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70048,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          -143.05513,
+          24.504267,
+          -211.39516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70049,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          32.832706,
+          -196.3412,
+          -238.20816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70050,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -9.292915,
+          -201.53223,
+          -202.02869
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70051,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          328.4527,
+          603.1118,
+          -217.66484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.233185
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70052,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -98.464836,
+          -62.10343,
+          -220.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3999995
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70053,
+        "id": "bk_gnisiseggmineledger",
+        "temporary": true,
+        "translation": [
+          179.70097,
+          647.57214,
+          -211.70798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70054,
+        "id": "active_de_p_bed_16",
+        "temporary": true,
+        "translation": [
+          134.80235,
+          -253.49995,
+          -479.40564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.750001
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70055,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          98.26,
+          -310.136,
+          -454.51
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8328166
+        ],
+        "scale": 1.12,
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70056,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          167.061,
+          -314.149,
+          -456.592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.633849
+        ],
+        "scale": 1.21,
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70057,
+        "id": "de_p_desk_01_pos",
+        "temporary": true,
+        "translation": [
+          -330.077,
+          245.506,
+          -459.913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70058,
+        "id": "light_de_paper_lantern_01_200",
+        "temporary": true,
+        "translation": [
+          330.48535,
+          380.19193,
+          -54.200798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831114
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70059,
+        "id": "de_p_chest_02_fclothes3",
+        "temporary": true,
+        "translation": [
+          587.2376,
+          191.6195,
+          -494.51242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70060,
+        "id": "de_r_chest_01_fcloth1",
+        "temporary": true,
+        "translation": [
+          -344.186,
+          129.089,
+          -490.007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70061,
+        "id": "misc_de_cloth11",
+        "temporary": true,
+        "translation": [
+          -325.8568,
+          244.07672,
+          -441.86502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70062,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -327.679,
+          286.04248,
+          -427.94897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5999997
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70063,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -337.1155,
+          274.36945,
+          -435.70917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70064,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          581.07275,
+          61.320183,
+          -414.7975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70065,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -96.08534,
+          532.3774,
+          -198.33424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5831889
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70066,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -83.655914,
+          463.42307,
+          -198.33424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70067,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -27.99175,
+          464.9711,
+          -198.33424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70068,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -3.8319743,
+          511.11777,
+          -198.33424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831886
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70069,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -42.892227,
+          558.0405,
+          -198.33424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.283189
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70070,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -16.785717,
+          541.1861,
+          -197.89478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.183189
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70071,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -77.452835,
+          556.66,
+          -197.89478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70072,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -101.085106,
+          487.68112,
+          -197.89478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70073,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -60.260387,
+          457.965,
+          -197.89478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70074,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -7.2312093,
+          485.441,
+          -197.89478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831882
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70075,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          18.974651,
+          -306.02573,
+          -422.696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.482079
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70076,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          358.7593,
+          -37.73861,
+          -163.175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70077,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          -332.17752,
+          210.47224,
+          -424.91928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70078,
+        "id": "in_redoran_hut_topfloor_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70079,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          128.46849,
+          -397.69028,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70080,
+        "id": "in_r_s_int_stairs_06",
+        "temporary": true,
+        "translation": [
+          128.0,
+          128.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70081,
+        "id": "in_r_s_int_center_04",
+        "temporary": true,
+        "translation": [
+          128.0,
+          128.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70082,
+        "id": "in_r_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          128.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70083,
+        "id": "in_r_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          128.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70084,
+        "id": "in_r_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -256.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70085,
+        "id": "in_r_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          128.0,
+          512.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70086,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          512.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70087,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70088,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -256.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70089,
+        "id": "in_r_s_int_column_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          384.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70090,
+        "id": "furn_redoran_hearth_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70091,
+        "id": "furn_redoran_shelf1_01",
+        "temporary": true,
+        "translation": [
+          440.26703,
+          345.6056,
+          -145.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1684613
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70092,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          -44.560707,
+          413.7075,
+          -258.6262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8498769
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70093,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -10.871717,
+          458.6361,
+          26.100712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70094,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -131.43332,
+          316.14996,
+          23.820484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70095,
+        "id": "furn_de_rope1_01",
+        "temporary": true,
+        "translation": [
+          -60.830017,
+          383.3915,
+          5.6405263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70096,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          125.66673,
+          452.46313,
+          -515.2768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.018804643
+        ],
+        "scale": 1.46
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70097,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          -55.78153,
+          506.64993,
+          -227.15204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70098,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -94.8693,
+          558.6603,
+          -223.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.466372
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70099,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -6.042206,
+          566.65356,
+          -223.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70100,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -119.1964,
+          470.30167,
+          -223.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70101,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -208.43211,
+          570.42944,
+          -479.06616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.38318568
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70102,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          25.857178,
+          499.06723,
+          -223.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70103,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -155.36696,
+          57.380634,
+          -180.45448
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70104,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -42.628635,
+          425.8611,
+          -223.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70105,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -324.4393,
+          468.26086,
+          -479.06616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70106,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -258.227,
+          504.56543,
+          -480.93652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70107,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          512.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70108,
+        "id": "furn_de_cushion_square_03",
+        "temporary": true,
+        "translation": [
+          112.45538,
+          640.4814,
+          -215.9771
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          0.0
+        ],
+        "scale": 0.83000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70109,
+        "id": "furn_de_rope1_01",
+        "temporary": true,
+        "translation": [
+          330.60727,
+          388.14978,
+          5.6405263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70110,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          273.02304,
+          466.82825,
+          23.820482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70111,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          398.788,
+          328.91312,
+          26.10071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70112,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -278.7824,
+          231.84529,
+          -492.27618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70113,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -270.54477,
+          -541.25726,
+          -175.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70114,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          413.37854,
+          339.7565,
+          -129.1051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22499993
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70115,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          434.37546,
+          356.92166,
+          -129.1051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70116,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          371.639,
+          579.74554,
+          -214.36427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70117,
+        "id": "in_r_s_int_column_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          -128.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70118,
+        "id": "in_r_s_int_column_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          -128.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70119,
+        "id": "in_r_s_int_column_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          384.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70120,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          123.713715,
+          -126.567535,
+          -515.36224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1519897
+        ],
+        "scale": 1.46
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70121,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          560.7581,
+          -145.06288,
+          -508.99194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.275
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70122,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          584.23035,
+          -134.83377,
+          -495.09894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70123,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          590.4303,
+          -124.02467,
+          -506.75635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0081854
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70124,
+        "id": "p_restore_fatigue_c",
+        "temporary": true,
+        "translation": [
+          603.2709,
+          86.46144,
+          -399.60266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70125,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          141.77707,
+          68.6341,
+          -476.74557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.058185
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70126,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          92.59184,
+          64.56677,
+          -476.74557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7581854
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70127,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          123.61635,
+          36.39201,
+          -491.1771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5000002
+        ],
+        "scale": 0.94000006,
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70128,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          170.96461,
+          47.040134,
+          -489.115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4500001
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70129,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          488.87985,
+          568.3071,
+          -512.08075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70130,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          559.49817,
+          384.07837,
+          -512.08075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70131,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          570.4286,
+          494.40002,
+          -512.08075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70132,
+        "id": "misc_de_drum_01",
+        "temporary": true,
+        "translation": [
+          496.2301,
+          507.28113,
+          -491.89615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0749999
+        ],
+        "scale": 1.3000001,
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70133,
+        "id": "misc_de_drum_01",
+        "temporary": true,
+        "translation": [
+          508.33582,
+          471.20688,
+          -491.89615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001,
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70134,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -334.807,
+          -13.265,
+          -471.105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1330132
+        ],
+        "scale": 1.1600001,
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70135,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -313.1922,
+          -130.46532,
+          -476.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70136,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -329.84006,
+          -74.19237,
+          -471.10492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.44999966
+        ],
+        "scale": 1.1600001,
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70137,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -57.730247,
+          493.07703,
+          -182.24664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70138,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          582.5109,
+          111.039604,
+          -395.0922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70139,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          274.41226,
+          605.16876,
+          -289.77402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70140,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          126.49067,
+          605.16876,
+          -289.77402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70141,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -21.98815,
+          605.16876,
+          -289.77402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70142,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          202.41913,
+          554.0148,
+          -382.2887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70143,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          58.326614,
+          554.0148,
+          -382.2887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70144,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          -155.8482,
+          364.0848,
+          -195.89343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9831871
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70145,
+        "id": "furn_planter_04",
+        "temporary": true,
+        "translation": [
+          -166.23604,
+          331.5153,
+          -255.64702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7707964
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70146,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          -171.42036,
+          295.55557,
+          -195.89343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70147,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          -158.39505,
+          322.24576,
+          -195.89343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383187
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70148,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -157.5779,
+          62.361244,
+          -108.42734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70149,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          297.07147,
+          -131.18521,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70150,
+        "id": "flora_rm_scathecraw_02",
+        "temporary": true,
+        "translation": [
+          294.4018,
+          -124.56031,
+          -207.529
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 0.5,
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70151,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          248.34991,
+          -190.71225,
+          -128.04214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11460125
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70152,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          306.25858,
+          401.27933,
+          -258.6262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.249877
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70153,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          459.1281,
+          -294.88654,
+          -464.51602
+        ],
+        "rotation": [
+          0.3,
+          5.983186,
+          5.683186
+        ],
+        "owner": "widow vabdas",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Gnisis, Cabaña de Vabdas",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 29
+    },
+    "points": [
+      {
+        "location": [
+          -259,
+          21,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -173,
+          457,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          -111,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -13,
+          -51,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -37,
+          19,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -78,
+          144,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -56,
+          202,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2,
+          477,
+          -509
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          135,
+          -166,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          305,
+          -50,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          274,
+          -32,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          299,
+          270,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          49,
+          380,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          291,
+          477,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          481,
+          -53,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          505,
+          259,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          331,
+          163,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          239,
+          385,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -73,
+          310,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          166,
+          529,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          288,
+          529,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          344,
+          316,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          137,
+          20,
+          -261
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          136,
+          260,
+          -500
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -230,
+          331,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -104,
+          -263,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          299,
+          -274,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          135,
+          -56,
+          -511
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          126,
+          477,
+          -511
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYdQQAQocQFVBtzgEwMzMzU80Yw//xcxvHQZVtpF+QectT0pCmHMpS7CU/II5w9eNp8cLd2RFfD2B4e8BMF5xxxc/E0Qc/N28EHgA/k2VF4GD5tmbYz+T/SQZCbJXvqsxAlp98F87sq5GPyXc1sy0YAfmeZjZEfmNkuUO+fvL/4cxL5TuaeQjETmXuqXyBEQxADA=="
+  }
+]

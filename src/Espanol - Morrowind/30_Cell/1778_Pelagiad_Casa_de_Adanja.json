@@ -1,0 +1,2551 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Pelagiad, Casa de Adanja",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 59092,
+        "id": "adanja",
+        "temporary": false,
+        "translation": [
+          142.4816,
+          -12.329096,
+          1.8091908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1515503
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59093,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -6.97,
+          -136.838,
+          109.203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            2239.897,
+            -58714.406,
+            1300.786
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59094,
+        "id": "in_com_traptop_01",
+        "temporary": false,
+        "translation": [
+          159.807,
+          127.166,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            115.598656,
+            25.774328,
+            -167.44237
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Pelagiad, Casa de Adanja"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59095,
+        "id": "in_com_trapbottom_01",
+        "temporary": false,
+        "translation": [
+          162.915,
+          127.044,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            105.6525,
+            71.238106,
+            128.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.9269907
+          ],
+          "cell": "Pelagiad, Casa de Adanja"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59096,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -32.561535,
+          213.19547,
+          106.22724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59097,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -62.692085,
+          209.15268,
+          106.22724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59098,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -48.05768,
+          205.43828,
+          106.22724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59099,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -57.08171,
+          197.55159,
+          106.22724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59100,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -39.845215,
+          198.1296,
+          106.22724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59101,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -5.668836,
+          152.48624,
+          75.09559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4250491
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59102,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          1.8529426,
+          181.43399,
+          81.7658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8752718
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59103,
+        "id": "misc_com_iron_ladle",
+        "temporary": true,
+        "translation": [
+          -190.492,
+          16.651476,
+          35.766434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59104,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -48.44,
+          201.992,
+          151.698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.24958208
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59105,
+        "id": "light_com_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -220.53387,
+          158.0426,
+          139.75127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5003201
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59106,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          209.5483,
+          103.72275,
+          -220.74554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.412388
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59107,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -100.4917,
+          183.12355,
+          40.680016
+        ],
+        "rotation": [
+          3.926991,
+          3.3415926,
+          3.0561938
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59108,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          31.282322,
+          155.82,
+          76.89233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.925001
+        ],
+        "scale": 0.78000003,
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59109,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -18.830633,
+          130.09947,
+          68.4668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5963144
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59110,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -49.929783,
+          130.69632,
+          68.748436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5963144
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59111,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -23.596197,
+          130.93884,
+          68.30896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.795282
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59112,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -193.32831,
+          136.6368,
+          19.246935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5999994
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59113,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -106.977684,
+          184.58821,
+          21.80644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59114,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -161.95792,
+          181.89072,
+          6.6061745
+        ],
+        "rotation": [
+          6.1976643,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59115,
+        "id": "light_com_candle_04_64",
+        "temporary": true,
+        "translation": [
+          228.0,
+          -165.0,
+          -77.55584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59116,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          24.698532,
+          196.0272,
+          102.27268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59117,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          -9.735369,
+          200.86249,
+          105.44354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59118,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          40.238487,
+          203.88359,
+          105.62652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59119,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          17.699951,
+          209.06708,
+          105.62652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59120,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          28.201508,
+          214.5615,
+          105.62652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59121,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          46.25655,
+          214.72823,
+          105.62661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59122,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -43.337536,
+          187.24979,
+          69.28347
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.100001
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59123,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -159.68706,
+          227.68405,
+          -117.14783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.35
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59124,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -140.76521,
+          234.08061,
+          -128.58633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.875
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59125,
+        "id": "active_com_bed_03",
+        "temporary": true,
+        "translation": [
+          -122.16882,
+          -83.899925,
+          -228.89734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1581874
+        ],
+        "owner": "adanja",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59126,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -153.90604,
+          -177.6696,
+          -216.07458
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59127,
+        "id": "chest_small_02_gold_05",
+        "temporary": true,
+        "translation": [
+          229.807,
+          -88.711,
+          -92.907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59128,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -249.96274,
+          -80.271706,
+          166.55315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831867
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59129,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -232.67656,
+          -103.898575,
+          166.86176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59130,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -241.56155,
+          -117.71664,
+          166.86176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59131,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          -4.0218425,
+          34.472862,
+          231.15674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59132,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          52.64402,
+          207.39934,
+          148.53015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.44999886
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59133,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          38.64962,
+          211.76788,
+          148.53015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331845
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59134,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          4.671569,
+          204.369,
+          162.14421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.825
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59135,
+        "id": "com_chest_01_pos",
+        "temporary": true,
+        "translation": [
+          -210.87071,
+          -182.09436,
+          -238.75784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7000017
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59136,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          216.83069,
+          -31.710184,
+          35.65715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.18739
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59137,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          209.05475,
+          -82.38642,
+          35.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.512266
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59138,
+        "id": "Com_Sack_02_Gold_05",
+        "temporary": true,
+        "translation": [
+          212.8573,
+          -78.94444,
+          -233.28127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59139,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          216.72664,
+          -6.2787113,
+          -228.70493
+        ],
+        "rotation": [
+          0.0,
+          6.058185,
+          4.733185
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59140,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          220.61052,
+          -135.29362,
+          -82.941696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59141,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          230.30092,
+          -120.9843,
+          -82.941696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59142,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          -202.64949,
+          57.89065,
+          -229.17253
+        ],
+        "rotation": [
+          4.7263517,
+          6.1837015,
+          4.665265
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59143,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -111.23097,
+          206.86469,
+          -223.99992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59144,
+        "id": "in_nord_house_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          254.22662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59145,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -216.99045,
+          33.222916,
+          274.13727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59146,
+        "id": "in_nord_doorf_01",
+        "temporary": true,
+        "translation": [
+          -14.869285,
+          -149.99673,
+          105.178116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59147,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          128.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59148,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          128.0,
+          128.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59149,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -128.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59150,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          -128.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59151,
+        "id": "ex_nord_win_02",
+        "temporary": true,
+        "translation": [
+          -174.5655,
+          -167.03702,
+          121.35357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59152,
+        "id": "furn_com_cauldron_02",
+        "temporary": true,
+        "translation": [
+          -189.33592,
+          26.76623,
+          39.127098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59153,
+        "id": "furn_com_p_table_01",
+        "temporary": true,
+        "translation": [
+          -2.4670997,
+          159.04306,
+          35.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59154,
+        "id": "furn_com_pm_stool_02",
+        "temporary": true,
+        "translation": [
+          35.712677,
+          99.982,
+          20.175207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59155,
+        "id": "furn_com_p_shelf_03",
+        "temporary": true,
+        "translation": [
+          -241.11266,
+          -89.1639,
+          135.34805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59156,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -169.11523,
+          1.9914474,
+          -125.14863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59157,
+        "id": "furn_com_p_shelf_04",
+        "temporary": true,
+        "translation": [
+          228.18466,
+          -123.205246,
+          -114.1468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59158,
+        "id": "furn_com_p_shelf_04",
+        "temporary": true,
+        "translation": [
+          -128.54182,
+          227.67517,
+          -148.77454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59159,
+        "id": "furn_com_pm_stool_02",
+        "temporary": true,
+        "translation": [
+          -158.75598,
+          -181.27354,
+          -238.54784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59160,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          148.40309,
+          -125.40946,
+          21.651236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59161,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          165.28235,
+          -185.57364,
+          -239.40414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59162,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          202.0498,
+          -125.4513,
+          -239.40414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59163,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          -160.83852,
+          212.66382,
+          234.751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59164,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -434.0499,
+          498.45987,
+          79.85486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59165,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          -36.186756,
+          132.99442,
+          68.74585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1250002
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59166,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -249.25323,
+          -105.196556,
+          166.55315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59167,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -241.5407,
+          -91.27493,
+          168.75858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59168,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -247.31378,
+          -53.86889,
+          166.73427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59169,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -242.3444,
+          -69.54928,
+          168.75858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59170,
+        "id": "furn_com_p_shelf_04",
+        "temporary": true,
+        "translation": [
+          -4.247848,
+          207.06482,
+          128.00336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59171,
+        "id": "furn_com_p_shelf_04",
+        "temporary": true,
+        "translation": [
+          -4.247848,
+          207.06482,
+          84.093735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59172,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -16.318958,
+          207.74431,
+          162.14421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59173,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          20.524784,
+          198.63881,
+          148.53015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331845
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59174,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          27.465294,
+          210.26012,
+          148.53015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331845
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59175,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          31.709103,
+          200.14658,
+          148.53015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331845
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59176,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          43.877357,
+          199.88072,
+          148.53015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.44999886
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59177,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -17.905737,
+          188.91714,
+          69.28347
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1250002
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59178,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -161.68924,
+          204.62408,
+          26.448708
+        ],
+        "rotation": [
+          0.4644787,
+          0.0,
+          3.1250002
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59179,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -162.77599,
+          187.67654,
+          18.08883
+        ],
+        "rotation": [
+          6.1976643,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59180,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -187.42339,
+          -83.4479,
+          -203.87172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.13,
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59181,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          7.5502667,
+          -6.837886,
+          -257.07715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5750003
+        ],
+        "scale": 1.5400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59182,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -1.8217874,
+          30.293705,
+          -0.8438658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5750003
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59183,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          205.94196,
+          -6.9697075,
+          -249.04114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.733185
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59184,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          209.8356,
+          -6.2648015,
+          -238.11063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.733185
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59185,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          205.36086,
+          51.281067,
+          -220.74554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4123883
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59186,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          128.68665,
+          -240.64766,
+          -49.50726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59187,
+        "id": "light_com_candle_05_64",
+        "temporary": true,
+        "translation": [
+          -210.81042,
+          -169.40172,
+          -215.84016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831846
+        ],
+        "owner": "adanja",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59188,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -115.10296,
+          218.95177,
+          -128.58633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59189,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -111.55594,
+          231.99458,
+          -128.58633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59190,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -125.203094,
+          233.10417,
+          -128.58633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59191,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -131.47511,
+          222.93634,
+          -128.58633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.875
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59192,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -91.87726,
+          225.40439,
+          -116.444595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59193,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -206.58507,
+          136.68161,
+          -199.34924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59194,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -156.57564,
+          100.087585,
+          -214.3642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331856
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59195,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -176.70003,
+          206.28986,
+          -223.99992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59196,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -175.89366,
+          215.63063,
+          -176.14902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331856
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59197,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -159.25885,
+          223.5446,
+          -174.12471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59198,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -128.84856,
+          226.9642,
+          -174.12471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59199,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -111.318886,
+          223.92268,
+          -176.14902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483185
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59200,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -159.53123,
+          208.90088,
+          -174.12471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59201,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -123.97552,
+          209.85995,
+          -174.12471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59202,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -195.2629,
+          227.04175,
+          -174.12471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59203,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -92.92022,
+          226.26476,
+          -175.09886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1581855
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59204,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -190.44598,
+          211.51418,
+          -175.09886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59205,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -111.82727,
+          209.74844,
+          -175.09886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1581855
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59206,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -53.060757,
+          216.81363,
+          -227.83377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.75
+        ],
+        "scale": 1.2600001,
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59207,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -155.15419,
+          59.52854,
+          -230.60825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.125
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59208,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -163.18448,
+          146.37805,
+          -227.83377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8249999
+        ],
+        "scale": 1.2600001,
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59209,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          155.7484,
+          211.94238,
+          234.78593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59210,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -234.83966,
+          -82.07114,
+          35.1092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.275
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59211,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -235.34232,
+          -132.94931,
+          35.1092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59212,
+        "id": "furn_com_pm_stool_02",
+        "temporary": true,
+        "translation": [
+          -31.088923,
+          95.8679,
+          20.175207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59213,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -208.169,
+          -105.135,
+          22.597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.150172
+        ],
+        "owner": "adanja",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59214,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          -239.49783,
+          -129.477,
+          -49.50726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59215,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          -118.79581,
+          -240.89426,
+          -48.75527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59216,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          -239.69685,
+          127.005745,
+          -48.75527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59217,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          131.60345,
+          240.51265,
+          -48.75527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59218,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          240.32701,
+          128.23984,
+          -48.75527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59219,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          148.88771,
+          -155.32884,
+          234.78593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59220,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          243.493,
+          -57.892204,
+          234.751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59221,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          243.1494,
+          107.12325,
+          234.78593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59222,
+        "id": "light_com_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -125.13926,
+          146.30132,
+          -115.62676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59223,
+        "id": "bk_poisonsong5",
+        "temporary": true,
+        "translation": [
+          -117.13402,
+          -82.01173,
+          -205.61049
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.023184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59224,
+        "id": "bk_poisonsong6",
+        "temporary": true,
+        "translation": [
+          -117.13402,
+          -82.01173,
+          -199.61047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.603183
+        ],
+        "owner": "adanja",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Pelagiad, Casa de Adanja",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          -107,
+          44,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          165,
+          103,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -11,
+          -65,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          93,
+          78,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -56,
+          97,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          90,
+          -131,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYDQEAyAgAAAACAQAAAAQAAAAFAAAAAwAAAAMAAAACACCAM6cF"
+  }
+]

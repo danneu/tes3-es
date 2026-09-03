@@ -1,0 +1,258 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "jalea de scrib",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2485732163286322874",
+    "prev_id": "",
+    "next_id": "1539433321411228868",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dinok",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te di toda la que tengo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC4_scrib_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "journal IC4_scrib_A 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1539433321411228868",
+    "prev_id": "2485732163286322874",
+    "next_id": "2190216439103128843",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dinok",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres jalea de scrib para el culto Imperial? Para pociones de curar veneno, supongo. Aquí. Me queda un poco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC4_scrib",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC4_scrib",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "player->additem ingred_scrib_jelly_01 1\r\njournal IC4_scrib_A 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2190216439103128843",
+    "prev_id": "1539433321411228868",
+    "next_id": "2006718089303436331",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "findulain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás buscando jalea de scrib? La Mina de Huevos de Shulk está repleta de scribs. Sírvete tú mismo. La colmena los reemplaza en poco tiempo. Y mira fuera. Los scribs deambulan por los exteriores de las minas. Estoy seguro de que ví uno aquí fuera hace un rato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC4_scrib",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC4_scrib",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2006718089303436331",
+    "prev_id": "2190216439103128843",
+    "next_id": "103208332180972772",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "findulain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los scribs son crías de kwama. Les quitamos los caparazones y aplastamos la carne obteniendo una jalea. No sabe mal. Y llena. Aunque lleva un tiempo acostumbrarse a la textura.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "103208332180972772",
+    "prev_id": "2006718089303436331",
+    "next_id": "3135289841504518178",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los scribs son una forma larval del kwama. Los scribs aplastados producen una nutritiva gelatina de sabor agrio con modestas propiedades mágicas que los nativos comen con gusto.",
+    "filters": [],
+    "script_text": ";alchemist"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3135289841504518178",
+    "prev_id": "103208332180972772",
+    "next_id": "31294228192733412809",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los scribs son una forma larval del kwama. Los scribs aplastados producen una nutritiva gelatina de sabor agrio con modestas propiedades mágicas que los nativos comen con gusto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31294228192733412809",
+    "prev_id": "3135289841504518178",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los scribs son una forma larval del kwama. Los scribs aplastados producen una nutritiva gelatina de sabor agrio con modestas propiedades mágicas que los nativos comen con gusto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  }
+]

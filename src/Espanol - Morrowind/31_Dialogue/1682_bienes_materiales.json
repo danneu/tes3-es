@@ -1,0 +1,163 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "bienes materiales",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2072520057149632826",
+    "prev_id": "",
+    "next_id": "173629641422024622",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Irarak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que ya hemos dicho suficiente sobre ese tema.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173629641422024622",
+    "prev_id": "2072520057149632826",
+    "next_id": "135302427017235630",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Irarak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Yo morir? Creo que no, vampiro. ¡A mí mis siervos! ¡Aniquilad a este falso dios! ¡¡¡Quiere matarme!!!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCult\" 90\r\nStartCombat Player\r\nModDisposition -50\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135302427017235630",
+    "prev_id": "173629641422024622",
+    "next_id": "1243815991029010317",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Irarak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Parece un buen pacto, pero habría sido mejor si nunca hubieses vuelto aquí. Toma ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCult\" 90\r\nPlayer->AddItem Gold_001 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1243815991029010317",
+    "prev_id": "135302427017235630",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Irarak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, bien... están esos beneficios también. Mira, estoy empezando a comprender tu punto de vista aquí. Estoy haciendo algo bueno y no quiero que se eche a perder. Te pagaré bien si nos dejas en paz aquí, amigo vampiro. Les diré que eres mi Amigo-de-Sangre que camina arriba, extendiendo nuestra palabra a otros. También te pagaré bien. ¿Qué dices?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCult\" 80\r\nChoice \"Te dejaré vivir, por un precio.\" 1 \"Eres un bufón. Debes morir.\" 2"
+  }
+]

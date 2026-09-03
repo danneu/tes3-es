@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "secuestrada por cultistas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "52151192467184041",
+    "prev_id": "",
+    "next_id": "12283819899019726",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sason",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gente horrible, esos cultistas. Un día conseguiré vengarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12283819899019726",
+    "prev_id": "52151192467184041",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sason",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, estoy seguro de quién fue. Viajábamos para visitar a unos amigos cerca de Ald Velothi, cuando algunos hombres nos sorprendieron. ¡Me lanzaron un sueño embrujador y cuando desperté Malexa no estaba! Probablemente se la han llevado para realizar algún tipo de ritual impío con ella.",
+    "filters": [],
+    "script_text": "Journal \"MV_CultistVictim\" 20"
+  }
+]

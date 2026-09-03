@@ -1,0 +1,1466 @@
+[
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Act_Rockslide01",
+    "name": "",
+    "script": "rockslide",
+    "mesh": "i\\Act_rockslide01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Active_De_Bar_Door",
+    "name": "Puerta de la Taberna",
+    "script": "BarDoor",
+    "mesh": "f\\Active_De_Bar_Door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Column_Cast",
+    "name": "",
+    "script": "SpellCast",
+    "mesh": "i\\in_m_sewer_column_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Column_Cast2",
+    "name": "",
+    "script": "SpellCast",
+    "mesh": "i\\in_m_sewer_column_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Column_Cast3",
+    "name": "",
+    "script": "SpellCast",
+    "mesh": "i\\in_m_sewer_column_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Column_Cast4",
+    "name": "",
+    "script": "SpellCast",
+    "mesh": "i\\in_m_sewer_column_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Column_Cast5",
+    "name": "",
+    "script": "SpellCast",
+    "mesh": "i\\in_m_sewer_column_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "EditorMarker_box_02",
+    "name": "",
+    "script": "ExitBlockMessage",
+    "mesh": "x\\EditorMarker_box_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Almalexia_Statue",
+    "name": "Almalexia y Mehrunes Dagon",
+    "script": "fab_attack_disable",
+    "mesh": "x\\Ex_MH_Almalexia_Whole.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_01",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_02",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_03",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_04",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_MH_Pav_BStatue_04.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_05",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_05.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_06",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_06.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_07",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_07.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_08",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_MH_Pav_BStatue_08.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_09",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_09.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_10",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_10.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_11",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_11.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_12",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_12.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_13",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_13.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_14",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_14.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_BStatue_15",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_BStatue_15.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_Crack",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_Crack.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_Rubble_01",
+    "name": "",
+    "script": "fab_attack_enable",
+    "mesh": "x\\Ex_MH_Pav_Rubble_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_Top",
+    "name": "",
+    "script": "fab_attack_disable",
+    "mesh": "x\\Ex_MH_Pav_Top.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_Pav_Water_Spray",
+    "name": "",
+    "script": "fab_attack_disable",
+    "mesh": "x\\Ex_MH_Pav_Water_Spray.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_MH_city_gate",
+    "name": "Puertas de Mournhold",
+    "script": "MHCityGates",
+    "mesh": "x\\Ex_MH_Palace_gate.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Ex_gg_particles_01_bbot1",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_gg_particles_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Ex_gg_particles_01_bbot2",
+    "name": "",
+    "script": "gateSound",
+    "mesh": "x\\Ex_gg_particles_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_waterfall_mist_s_01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_waterfall_mist_s_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Furn_De_Bar_01",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Furn_De_Bar_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Furn_De_Bar_03",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Furn_De_Bar_03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Furn_De_Bar_04",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Furn_De_Bar_04.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "In_OM_waterfall",
+    "name": "",
+    "script": "Sound_Water_Spout",
+    "mesh": "i\\In_OM_waterfall.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "In_OM_waterfall_small",
+    "name": "",
+    "script": "Sound_Water_Spout",
+    "mesh": "i\\In_OM_waterfall_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "In_moldboulder00_UNI",
+    "name": "",
+    "script": "cryptboulderScript",
+    "mesh": "i\\in_moldboulder00.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "In_moldboulder01_UNI",
+    "name": "",
+    "script": "cryptboulderScript",
+    "mesh": "i\\in_moldboulder00.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "In_moldrock05_UNI",
+    "name": "",
+    "script": "cryptboulderScript",
+    "mesh": "i\\in_mold_rock_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "In_moldrock06_UNI",
+    "name": "",
+    "script": "cryptboulderScript",
+    "mesh": "i\\in_mold_rock_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Inviso_wall",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_1",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_10",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_2",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_3",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_4",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_5",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_6",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_7",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_8",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Inviso_wall_9",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker_box_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Script_IgnBBot2",
+    "name": "Script_IgnBBot2",
+    "script": "IgnatiusBBot2Script",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Script_PlayScript",
+    "name": "Script_PlayScript",
+    "script": "playScript",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Script_Taren_Enable",
+    "name": "Script_Taren_Enable",
+    "script": "tarenEnableScript",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Shrine Cleanse",
+    "name": "",
+    "script": "",
+    "mesh": "In_OM_shrineFX.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Sotha Alma Appear Effect",
+    "name": "",
+    "script": "",
+    "mesh": "Amalexia_summon.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Bubbles00",
+    "name": "Sound_Bubbles",
+    "script": "Sound_Bubbles",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_MournEnv1",
+    "name": "Sound_MournEnv1",
+    "script": "Sound_MournEnv",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_MournSpray",
+    "name": "Sound_MournSpray",
+    "script": "Sound_MournFount",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Power_Hum",
+    "name": "Sound_Power_Hum",
+    "script": "Sound_Power_Thrum",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Rocks00",
+    "name": "Sound_Rocks",
+    "script": "Sound_Rock_Crumble",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Sotha_Amb",
+    "name": "Sound_Sotha_Amb",
+    "script": "Sound_SothaAmbient",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Sotha_Gears",
+    "name": "",
+    "script": "Sound_SothaGears",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Sotha_Lab",
+    "name": "Sound_Sotha_Lab",
+    "script": "Sound_SothaLab",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Sotha_Roll",
+    "name": "Sound_Sotha_Roll",
+    "script": "Sound_SothaRoll",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Sotha_Sparks",
+    "name": "",
+    "script": "Sound_Dwemer_Ambient",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Temple",
+    "name": "Sound_Temple",
+    "script": "Sound_MournTempleAm",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_Waterfall00",
+    "name": "Sound_Waterfall00",
+    "script": "Sound_Water_Spout",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_pipebreak",
+    "name": "Sound_Waterfall00",
+    "script": "Sound_Water_Spout",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_black_load00",
+    "name": "Grieta Oscura",
+    "script": "",
+    "mesh": "i\\In_Lava_Blacksquare.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_black_load01",
+    "name": "Grieta Oscura",
+    "script": "",
+    "mesh": "i\\In_Lava_Blacksquare.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_black_load02",
+    "name": "Grieta Oscura",
+    "script": "",
+    "mesh": "i\\In_Lava_Blacksquare.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_black_load03",
+    "name": "Grieta Oscura",
+    "script": "passageScript",
+    "mesh": "i\\In_Lava_Blacksquare.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_black_load04",
+    "name": "Grieta Oscura",
+    "script": "",
+    "mesh": "i\\In_Lava_Blacksquare.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_dwe_cavein00",
+    "name": "Rocas Colapsadas",
+    "script": "cavein_script",
+    "mesh": "i\\act_dwe_cavein00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_dwe_fan00",
+    "name": "",
+    "script": "Sound_Dwemer_Fan",
+    "mesh": "i\\act_dwe_fan00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_dwe_gyro00",
+    "name": "",
+    "script": "Sound_Power_Thrum",
+    "mesh": "i\\act_dwe_gyro00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_dwe_lever_a",
+    "name": "Palanca Dwemer",
+    "script": "tr_weathlev1",
+    "mesh": "i\\act_dwe_lever00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_dwe_lever_b",
+    "name": "Palanca Dwemer",
+    "script": "tr_weathlev1",
+    "mesh": "i\\act_dwe_lever00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_dwe_lever_c",
+    "name": "Palanca Dwemer",
+    "script": "tr_weathlev1",
+    "mesh": "i\\act_dwe_lever00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_dwe_powerbox00",
+    "name": "Caja de Juntas Dwemer",
+    "script": "powerboxScript",
+    "mesh": "i\\act_dwe_powerbox00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_dwe_weather00",
+    "name": "",
+    "script": "tr_weathmachine",
+    "mesh": "i\\act_dwe_weather00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_flora_tree_MH_01",
+    "name": "",
+    "script": "treeliveScript",
+    "mesh": "f\\flora_tree_MH_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_flora_tree_MH_02",
+    "name": "",
+    "script": "treeliveScript",
+    "mesh": "f\\flora_tree_MH_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_flora_treedead_MH_01",
+    "name": "",
+    "script": "treedeadScript",
+    "mesh": "f\\flora_treedead_MH_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_flora_treedead_MH_02",
+    "name": "",
+    "script": "treedeadScript",
+    "mesh": "f\\flora_treedead_MH_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_h20crank_-550_400",
+    "name": "Manivela",
+    "script": "changeWater_-550_400",
+    "mesh": "f\\Act_m_sewer_crank_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_hot_oil_512",
+    "name": "",
+    "script": "SothaHotOil",
+    "mesh": "i\\act_hot_oil_512.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_plague_rock1",
+    "name": "",
+    "script": "PlagueRock1",
+    "mesh": "i\\in_mold_rock_07.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_plague_rock2",
+    "name": "",
+    "script": "PlagueRock2",
+    "mesh": "i\\in_mold_rock_07.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_plague_rock3",
+    "name": "",
+    "script": "PlagueRock3",
+    "mesh": "i\\in_mold_rock_04.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_plague_starter",
+    "name": "",
+    "script": "PlagueWarning",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_clockwork",
+    "name": "",
+    "script": "Sound_SothaGears",
+    "mesh": "i\\act_sotha_clockwork.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_collide",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_collide00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_dicer",
+    "name": "",
+    "script": "Collide_damage_kill",
+    "mesh": "i\\act_sotha_dicer.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_door10",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_door3",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_door9",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_fabsteam",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_fabsteam.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_gear00",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_gear00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_gear01",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_gear01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_gear02",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_gear02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_gear03",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_gear03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_green00",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_green.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_green10",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_green.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever10a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever10",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever10b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever10",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever11a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever11",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever11b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever11",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever1a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever1",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever1b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever1",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever2a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever2",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever2b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever2",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever3a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever3",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever3b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever3",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever4a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever4",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever4b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever4",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever5a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever5",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever5b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever5",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever6a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever6",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever6b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever6",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever8a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever8",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever8b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever8",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever9a",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever9",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever9b",
+    "name": "Palanca Oxidada",
+    "script": "SothaLever9",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_lever_bridge",
+    "name": "Palanca Oxidada",
+    "script": "SothaOilLever",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_long_gear00",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_long_gear00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_long_gear01",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_long_gear01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_long_gear02",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_long_gear02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_long_gear03",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_long_gear03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_mach_door",
+    "name": "Puertas Pesadas de Metal",
+    "script": "",
+    "mesh": "i\\act_sotha_mach_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_mach_door1",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_mach_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_mach_door2",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_mach_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_monster1",
+    "name": "Palanca Oxidada",
+    "script": "sotha_machine1",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_monster2",
+    "name": "Palanca Oxidada",
+    "script": "sotha_machine2",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_monster3",
+    "name": "Palanca Oxidada",
+    "script": "",
+    "mesh": "i\\act_sotha_lever.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_oilbridge",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_oilbridge.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_powertubes",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_powertubes.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_pre_door1",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_pre_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_pre_door2",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_pre_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_pre_door3",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_pre_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_pre_door4",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_pre_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_pre_door5",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_pre_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_pre_door6",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_pre_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_pre_door7",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_pre_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_pre_door8",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_pre_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_pre_door9",
+    "name": "",
+    "script": "LocalState",
+    "mesh": "i\\act_sotha_pre_door.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_red00",
+    "name": "",
+    "script": "sothalightScript",
+    "mesh": "i\\act_sotha_red.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_red10",
+    "name": "",
+    "script": "",
+    "mesh": "i\\act_sotha_red.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_spikes",
+    "name": "",
+    "script": "Collide_damage_100",
+    "mesh": "i\\act_sotha_spikes.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_steam00",
+    "name": "",
+    "script": "sothasteam1Script",
+    "mesh": "i\\act_sotha_steam00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_sotha_steam10",
+    "name": "",
+    "script": "sothasteam2Script",
+    "mesh": "i\\act_sotha_steam00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_sotha_tenderizer",
+    "name": "",
+    "script": "Collide_damage_kill",
+    "mesh": "i\\act_sotha_tenderizer.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_torch_lever_UNI",
+    "name": "Palanca Antorcha",
+    "script": "torch_lever",
+    "mesh": "i\\act_torch_lever.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_waterlevel_changer",
+    "name": "",
+    "script": "fluctuateWaterLevel",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_assassin_unique",
+    "name": "",
+    "script": "barAssScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_chimney_smoke02_ovis1",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_chimney_smoke02_ovis2",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_dbhideout",
+    "name": "",
+    "script": "dbHideoutScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "active_de_r_bed_18",
+    "name": "Cama",
+    "script": "Bed_Standard",
+    "mesh": "f\\Active_De_Bed_18.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "active_tikitorch_UNI",
+    "name": "Antorcha Quemada",
+    "script": "waterstate_torchenable",
+    "mesh": "x\\Furn_tikitorch_out.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "alma talker",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Furn_banner_hlaalu_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "azura spirit_trib",
+    "name": "",
+    "script": "TribEnd",
+    "mesh": "r\\Azura.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "chimney_smoke_green_uni1",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_green.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "chimney_smoke_green_uni2",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_green.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "chimney_smoke_small_velas1",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "chimney_smoke_small_velas2",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "chimney_smoke_small_velas3",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "chimney_smoke_small_velas4",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "chimney_smoke_small_velas5",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "chimney_smoke_small_velas6",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "ex_vivec_waterfall_01",
+    "name": "",
+    "script": "Sound_Water_Spout",
+    "mesh": "x\\Ex_Vivec_waterfall_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "fab_cent_fight_watcher",
+    "name": "",
+    "script": "fab_cent_fight_watch",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "furn_de_bar_02",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Furn_De_Bar_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "in_m_sewer_drain_UNI",
+    "name": "Desague",
+    "script": "drowned",
+    "mesh": "i\\in_m_sewer_drain_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "in_sotha_door_broke",
+    "name": "Puerta Rota",
+    "script": "",
+    "mesh": "i\\in_sotha_door_broke.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "in_sotha_sil00",
+    "name": "Sotha Sil",
+    "script": "Sotha_SothaSil",
+    "mesh": "i\\in_sotha_sil00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "misc_dwrv_prox_mine",
+    "name": "Aparato Extraño",
+    "script": "proximityMine",
+    "mesh": "m\\misc_dwrv_artifact50.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "prox_proj_mine",
+    "name": "Mina de Proyectiles de Cercanía",
+    "script": "projectileMine",
+    "mesh": "m\\misc_dwrv_artifact00.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "shrine_trigger",
+    "name": "",
+    "script": "trigger_spells",
+    "mesh": "x\\Ex_T_rock_coastal_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "teleport_enabler",
+    "name": "",
+    "script": "enable_teleport",
+    "mesh": "box.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "trapProjectile",
+    "name": "",
+    "script": "trapProjScript",
+    "mesh": "w\\magic_target_dst.NIF"
+  }
+]

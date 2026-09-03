@@ -1,0 +1,621 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Grytewake, Nivel Inferior",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        1776404,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        29,
+        54,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        12,
+        15,
+        16,
+        0
+      ],
+      "fog_color": [
+        20,
+        27,
+        27,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 70495,
+        "id": "hefadmir",
+        "temporary": false,
+        "translation": [
+          69.15688,
+          129.1692,
+          -225.04831
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70496,
+        "id": "in_de_shipdoor_toplevel",
+        "temporary": false,
+        "translation": [
+          17.54,
+          687.058,
+          -34.535
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            109.479385,
+            590.4406,
+            63.079
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.0839968
+          ],
+          "cell": "Grytewake, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70497,
+        "id": "in_de_ship_lowerlevel",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -8.0,
+          -8.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70498,
+        "id": "barrel_01_Ingredients_F",
+        "temporary": true,
+        "translation": [
+          -4.74023,
+          688.04126,
+          -207.1646
+        ],
+        "rotation": [
+          0.0,
+          1.5000002,
+          0.0
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70499,
+        "id": "barrel_02",
+        "temporary": true,
+        "translation": [
+          143.51872,
+          -483.35358,
+          -167.18288
+        ],
+        "rotation": [
+          4.883187,
+          3.2000005,
+          4.2831864
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70500,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          -46.868942,
+          -562.2882,
+          -178.46484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70501,
+        "id": "crate_01_ebony",
+        "temporary": true,
+        "translation": [
+          19.720419,
+          -555.9972,
+          -136.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70502,
+        "id": "Light_De_Lantern_06A",
+        "temporary": true,
+        "translation": [
+          27.892025,
+          7.8280454,
+          -107.00391
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70503,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          103.037704,
+          -74.6577,
+          -210.61914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70504,
+        "id": "light_com_candle_04",
+        "temporary": true,
+        "translation": [
+          -43.17714,
+          -570.6054,
+          -139.44922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70505,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -62.71524,
+          -400.04337,
+          -235.52544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831859
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70506,
+        "id": "crate_01",
+        "temporary": true,
+        "translation": [
+          174.3086,
+          -67.32086,
+          -174.28317
+        ],
+        "rotation": [
+          0.034906585,
+          5.4454274,
+          0.0
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70507,
+        "id": "light_com_lantern_01",
+        "temporary": true,
+        "translation": [
+          141.59038,
+          575.2023,
+          -104.93035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70508,
+        "id": "furn_de_p_bench_03",
+        "temporary": true,
+        "translation": [
+          -81.48255,
+          -395.44565,
+          -219.8789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70509,
+        "id": "barrel_01",
+        "temporary": true,
+        "translation": [
+          14.141165,
+          741.1422,
+          -186.23746
+        ],
+        "rotation": [
+          1.5707964,
+          4.7831864,
+          4.9831867
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70510,
+        "id": "barrel_01",
+        "temporary": true,
+        "translation": [
+          92.833565,
+          -288.023,
+          -201.1385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70511,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          77.565186,
+          -198.1875,
+          -237.48926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70512,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          106.83203,
+          -208.90332,
+          -237.95996
+        ],
+        "rotation": [
+          0.0,
+          4.6831846,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70513,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          111.618164,
+          -181.3916,
+          -239.94043
+        ],
+        "rotation": [
+          0.0,
+          1.8000002,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70514,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          96.97949,
+          -213.31885,
+          -240.87793
+        ],
+        "rotation": [
+          4.683186,
+          0.0,
+          3.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70515,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          -90.74352,
+          -250.30264,
+          -225.77168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70516,
+        "id": "furn_com_pm_stool_02",
+        "temporary": true,
+        "translation": [
+          -90.87938,
+          384.95526,
+          -224.76108
+        ],
+        "rotation": [
+          6.2663727,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70517,
+        "id": "crate_Smuggler_01",
+        "temporary": true,
+        "translation": [
+          168.25034,
+          -357.18314,
+          -159.84196
+        ],
+        "rotation": [
+          0.0,
+          5.4831862,
+          0.0
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70518,
+        "id": "crate_01_ebony",
+        "temporary": true,
+        "translation": [
+          100.18001,
+          -355.79465,
+          -203.67432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70519,
+        "id": "crate_01_ebony",
+        "temporary": true,
+        "translation": [
+          19.893648,
+          -568.09705,
+          -208.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70520,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          77.738045,
+          -497.42688,
+          -200.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70521,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -72.48091,
+          -202.04802,
+          -162.6183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70522,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          98.77563,
+          -442.62723,
+          -238.44537
+        ],
+        "rotation": [
+          4.8831854,
+          2.8500001,
+          5.833184
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70523,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          72.3175,
+          -446.6145,
+          -229.48734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "owner": "hefadmir",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Grytewake, Nivel Inferior",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          33,
+          445,
+          -243
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          80,
+          122,
+          -246
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -69,
+          180,
+          -241
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -23,
+          -193,
+          -249
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -72,
+          -47,
+          -239
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY3QAAmAgAAAABAAAAAgAEAgAAAAMAAAACALssNoAE"
+  }
+]

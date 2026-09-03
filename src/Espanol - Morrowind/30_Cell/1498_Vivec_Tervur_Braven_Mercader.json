@@ -1,0 +1,2592 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Tervur Braven: Mercader",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 22204,
+        "id": "tervur braven",
+        "temporary": false,
+        "translation": [
+          127.2368,
+          139.9377,
+          -102.87979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4081862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22205,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          64.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -458.96194,
+            -862.3632,
+            -1741.2046
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Vivec, Plaza de San Delyn"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22206,
+        "id": "in_v_s_trapdoor_01",
+        "temporary": false,
+        "translation": [
+          256.0,
+          256.0,
+          -130.05763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            4939.5356,
+            107.30938,
+            -43.630074
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.2915928
+          ],
+          "cell": "Vivec, Tervur Braven: Mercader"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22207,
+        "id": "in_v_s_trapdoor_02",
+        "temporary": false,
+        "translation": [
+          4956.7227,
+          182.65869,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            150.45699,
+            205.83974,
+            -12.559762
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.2123895
+          ],
+          "cell": "Vivec, Tervur Braven: Mercader"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22208,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -284.94623,
+          19.0812,
+          -49.679874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22209,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          308.70572,
+          116.665405,
+          5.97876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.633185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22210,
+        "id": "active_de_p_bed_14",
+        "temporary": true,
+        "translation": [
+          4683.9224,
+          143.23003,
+          -96.278595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7331862
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22211,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          4993.186,
+          -43.18518,
+          -96.56773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22212,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          4995.34,
+          -114.895325,
+          -96.732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22213,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          4992.8525,
+          -75.59073,
+          -31.312916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831857
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22214,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4689.8047,
+          217.63315,
+          -69.16992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.733186
+        ],
+        "scale": 1.1700001,
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22215,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          4715.443,
+          -115.821014,
+          -65.17118
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.483186
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22216,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          4714.46,
+          -99.92905,
+          -65.70622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22217,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          4716.8,
+          -131.81303,
+          -65.98786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.166371
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22218,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          4737.353,
+          -132.27318,
+          -64.01061
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831856
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22219,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          4729.05,
+          -91.2845,
+          -50.67586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831864
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22220,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          4746.703,
+          -108.23782,
+          -46.079666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22221,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -4.5612326,
+          303.28998,
+          -32.63767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831857
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22222,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -4.3190928,
+          303.75732,
+          -37.175293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4168149
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22223,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -4.3190928,
+          303.75732,
+          -35.535667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.066371
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22224,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -4.2698417,
+          304.10684,
+          -33.89604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22225,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          26.788557,
+          305.6191,
+          -32.341694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6831856
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22226,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          26.596445,
+          305.64618,
+          -37.387115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22227,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          26.788557,
+          305.6191,
+          -35.705307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.083185695
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22228,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          26.788557,
+          305.6191,
+          -34.0235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.566371
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22229,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          39.14353,
+          315.68143,
+          10.427971
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22230,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          144.68768,
+          78.692314,
+          -56.4057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22231,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          28.369911,
+          315.7749,
+          10.50251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22232,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          28.414394,
+          304.00443,
+          10.501503
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22233,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -56.13592,
+          316.09113,
+          -110.20815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22234,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -32.06774,
+          328.2235,
+          -79.33508
+        ],
+        "rotation": [
+          0.5,
+          6.183186,
+          6.0831857
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22235,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -5.0894947,
+          319.3632,
+          -69.89547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22236,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -5.964933,
+          301.191,
+          -69.89547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831853
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22237,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          118.69155,
+          308.76862,
+          -70.33806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22238,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          118.73194,
+          304.62427,
+          -80.05524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22239,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          50.805,
+          309.624,
+          -70.145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1837015
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22240,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          46.931656,
+          305.67755,
+          -80.33384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22241,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          260.53232,
+          153.7146,
+          -110.773445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883185
+        ],
+        "scale": 1.35,
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22242,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          261.13464,
+          151.21231,
+          -122.62233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883185
+        ],
+        "scale": 1.35,
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22243,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          304.32587,
+          171.19565,
+          -103.39573
+        ],
+        "rotation": [
+          0.0,
+          0.7853982,
+          3.1415927
+        ],
+        "scale": 1.35,
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22244,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          132.17572,
+          305.65726,
+          10.334656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081857
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22245,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          67.50597,
+          301.66907,
+          -32.869324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831858
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22246,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          68.14401,
+          315.80463,
+          -32.869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22247,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          55.51934,
+          316.7523,
+          -32.869324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22248,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          54.481014,
+          301.9644,
+          -32.869324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000003
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22249,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          63.465202,
+          305.49362,
+          10.335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22250,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22251,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4956.7227,
+          -73.341324,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22252,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22253,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22254,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22255,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22256,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22257,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22258,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4700.722,
+          -73.341324,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22259,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4956.7227,
+          182.65869,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22260,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4700.722,
+          182.65869,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22261,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          63.146744,
+          310.13745,
+          -51.20651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22262,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          292.79483,
+          -58.203094,
+          -90.67724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22263,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -290.95416,
+          10.674675,
+          -96.97296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22264,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          -294.70007,
+          -56.337166,
+          -88.10192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5415924
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22265,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          -259.6642,
+          85.66332,
+          -90.677216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22266,
+        "id": "furn_de_rug_01",
+        "temporary": true,
+        "translation": [
+          -0.9702604,
+          -64.18633,
+          -127.406456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.00840807
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22267,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          4728.3228,
+          -113.7666,
+          -97.71771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22268,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          4663.1074,
+          -133.21893,
+          -95.06618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4081855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22269,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          863.37134,
+          112.42712,
+          119.661934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22270,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          5052.723,
+          -41.88475,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22271,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          224.0,
+          64.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22272,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          160.0,
+          64.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22273,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          288.0,
+          64.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22274,
+        "id": "furn_de_bar_06",
+        "temporary": true,
+        "translation": [
+          32.0,
+          64.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22275,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          96.0,
+          64.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22276,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          32.0,
+          128.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22277,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          61.01347,
+          82.58075,
+          -34.151344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "tervur braven",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22278,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -306.4788,
+          129.07639,
+          5.97876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22279,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          223.705,
+          -93.595184,
+          95.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22280,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -354.14975,
+          225.8742,
+          95.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22281,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -257.94406,
+          350.6594,
+          95.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22282,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          76.16876,
+          350.6594,
+          95.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22283,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          242.39275,
+          350.6594,
+          95.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22284,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          -315.66925,
+          303.41138,
+          -71.34931
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.608186
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22285,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -314.6469,
+          249.43565,
+          -78.79026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0249999
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22286,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          -267.56998,
+          310.32483,
+          -83.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999999
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22287,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -216.47379,
+          307.82013,
+          -78.790276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.908185
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22288,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          -265.33917,
+          265.5679,
+          -86.364265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22289,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -273.06577,
+          220.96097,
+          -101.84532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6750002
+        ],
+        "scale": 1.23,
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22290,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -174.54785,
+          314.21515,
+          -105.395874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5581849
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22291,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          -181.46278,
+          134.50542,
+          -132.29402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500001
+        ],
+        "scale": 1.3700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22292,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          353.17902,
+          228.75087,
+          95.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22293,
+        "id": "p_restore_health_c",
+        "temporary": true,
+        "translation": [
+          99.80231,
+          321.61707,
+          -26.619331
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ],
+        "scale": 0.86,
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22294,
+        "id": "p_restore_health_c",
+        "temporary": true,
+        "translation": [
+          84.890495,
+          316.78226,
+          -26.619331
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "scale": 0.86,
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22295,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          135.16267,
+          318.03796,
+          -29.050764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0331855
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22296,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          97.33927,
+          302.87375,
+          -29.050764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22297,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          116.721115,
+          323.00296,
+          -29.050764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22298,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          120.98087,
+          305.9813,
+          -29.050764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22299,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          98.41778,
+          302.3941,
+          10.334656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22300,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          127.267075,
+          75.76677,
+          -64.088425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.175
+        ],
+        "scale": 1.11,
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22301,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          119.52697,
+          69.75597,
+          -64.088425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0081854
+        ],
+        "scale": 1.2,
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22302,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          38.531887,
+          304.02374,
+          10.411972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22303,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          156.26656,
+          78.06117,
+          -46.998398
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8749998
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22304,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          116.17215,
+          87.27344,
+          -62.955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.250688
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22305,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          121.34854,
+          85.29737,
+          -62.95519
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.05
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22306,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          95.35685,
+          89.966415,
+          -62.978573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.625
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22307,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          111.58522,
+          84.58761,
+          -62.978573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22308,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          108.50198,
+          87.809875,
+          -62.978573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22309,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          103.23487,
+          86.6114,
+          -62.978573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.175
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22310,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          120.95198,
+          90.83255,
+          -62.978573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.175
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22311,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          107.588486,
+          82.37075,
+          -62.978573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.625
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22312,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          4920.5894,
+          -168.25787,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22313,
+        "id": "light_de_lamp_03_77",
+        "temporary": true,
+        "translation": [
+          4943.067,
+          -76.6867,
+          5.715378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22314,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          4858.76,
+          55.290108,
+          -132.20845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.833185
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22315,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          5052.723,
+          161.24373,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22316,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          4932.9,
+          276.4833,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22317,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          4729.847,
+          276.483,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22318,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          4684.6553,
+          12.402668,
+          -110.512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator stationary",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22319,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4936.1997,
+          -125.67174,
+          -101.55439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 1.23,
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22320,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          -183.67577,
+          -91.23344,
+          33.48092
+        ],
+        "rotation": [
+          0.47499967,
+          0.0,
+          1.5623888
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22321,
+        "id": "com_chest_02_v_trader02",
+        "temporary": true,
+        "translation": [
+          -114.423,
+          311.933,
+          -106.913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22322,
+        "id": "chest_small_02_gold_25",
+        "temporary": true,
+        "translation": [
+          39.238,
+          119.437,
+          -56.677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4269905
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22323,
+        "id": "p_drain_agility_q",
+        "temporary": true,
+        "translation": [
+          243.78975,
+          77.70267,
+          -50.088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22324,
+        "id": "p_drain_luck_q",
+        "temporary": true,
+        "translation": [
+          256.45306,
+          65.93721,
+          -50.088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1707963
+        ],
+        "owner": "tervur braven",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22325,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4772.703,
+          234.331,
+          -93.623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8328905
+        ],
+        "owner": "tervur braven",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22326,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          353.17902,
+          36.571934,
+          95.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22327,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -89.08623,
+          350.6594,
+          95.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22328,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -354.14975,
+          26.725212,
+          95.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22329,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          4735.064,
+          -168.25787,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22330,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          4606.2393,
+          147.63022,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22331,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          4606.2393,
+          -55.423386,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22332,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          4828.439,
+          -115.84229,
+          -127.99996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 0.57000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22333,
+        "id": "flora_bc_fern_04",
+        "temporary": true,
+        "translation": [
+          4984.937,
+          52.092587,
+          -61.75054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.897787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22334,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          4985.2124,
+          53.297745,
+          -127.99996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 0.57000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22335,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          4828.9854,
+          -112.15769,
+          -74.22655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22336,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          4828.9854,
+          -112.15769,
+          -76.51637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22337,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          4829.554,
+          233.0232,
+          5.715378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22338,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          4.774817,
+          308.2656,
+          21.563036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Tervur Braven: Mercader",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 12
+    },
+    "points": [
+      {
+        "location": [
+          198,
+          -25,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -170,
+          -8,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -177,
+          226,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          121,
+          226,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          260,
+          271,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          126,
+          144,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -17,
+          226,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -88,
+          104,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4,
+          -35,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4811,
+          140,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4956,
+          188,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4820,
+          -8,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYFQIAlAIaAAAACAAAAAIAAAAHAQAAAAYEAAAABQMCBwIACgAAAAsAAAAJCgAAAAkAK+Zm5psqs6eyrOTbZQbym5nfZ+UL"
+  }
+]

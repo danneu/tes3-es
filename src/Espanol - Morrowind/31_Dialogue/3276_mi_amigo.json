@@ -1,0 +1,1001 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mi amigo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31321322362777327434",
+    "prev_id": "",
+    "next_id": "1209127929138019572",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thoronor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¿Edras no lo logró? Oh, dios mío. Yo, Yo... yo no sé qué decir. Amaba el aire libre, no obstante, y parecía que sólo podría encontrar su final aquí. Un alma tan gentil y afable no tendría que encontrar un final tan amargo. Haré una gran despedida a mi amigo. Bien, %PCName, gracias por tu tiempo, aunque no haya valido para mucho. Por favor, toma ésto. Era... de Edras. Ahora debo irme... simplemente carece de sentido continuar mi viaje sin mi querido amigo. Adiós.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "edras oril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 110\r\nPlayer->AddItem \"BookSkill_Speechcraft3\" 1\r\nRemoveItem \"BookSkill_Speechcraft3\" 1\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1209127929138019572",
+    "prev_id": "31321322362777327434",
+    "next_id": "2338596852561320415",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thoronor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muchísimas gracias. No puedo decirte cuánto significa ésto para mí. Me temo que no tengo mucho para darte como gratificación, pero este amuleto puede ayudarte en tus viajes. Nos ayudó a ambos en varias ocasiones. ¡Ten cuidado!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "edras oril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 100\r\nPlayer->AddItem \"Amulet of Slowfalling\" 1\r\nRemoveItem \"Amulet of Slowfalling\" 1\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2338596852561320415",
+    "prev_id": "1209127929138019572",
+    "next_id": "289536152443426838",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thoronor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi amigo, Edras Oril, se ha perdido, y temo que tenga problemas. Tiene tendencia a deambular. Es bastante erudito, pero no tan diestro en lo mundano como yo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "289536152443426838",
+    "prev_id": "2338596852561320415",
+    "next_id": "299135174570124598",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thoronor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Gracias! Oh, gracias. De verdad, temo por su vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "299135174570124598",
+    "prev_id": "289536152443426838",
+    "next_id": "16937111981711427434",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thoronor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Bien, seguro que eres una persona muy ocupada. Él estará bien, sin duda... como yo. Seguro que lograré encontrarle. O él volverá aquí. Oh, querido... ¡temo no volver a verle nunca! Bien, gracias por tu tiempo. No te preocupes por mí...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 21"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16937111981711427434",
+    "prev_id": "299135174570124598",
+    "next_id": "28756282991358614509",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thoronor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, mi amigo Edras Oril y yo viajábamos a Vivec, y oyó un sonido animal extraño. Es un naturalista aficionado y se sintió obligado a averiguar qué estaba haciendo los ruidos. Éso fue hace horas, y temo que algo terrible le haya ocurrido. Si pudieras encontrarle y traerle de vuelta sano y salvo, realmente lo apreciaría. Iría yo mismo, pero realmente soy más un erudito, como él. Por eso es por lo que viajábamos juntos; un poco de seguridad en grupo, ya sabes. ¿Puedes ayudar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 10\r\nChoice \"Intentaré encontrar a tu amigo.\" 1 \"No tengo tiempo para eso ahora.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28756282991358614509",
+    "prev_id": "16937111981711427434",
+    "next_id": "3178719032449412014",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Thoronor está muerto? ¡No puede ser! Bueno, no tengo razón para continuar. Buen día.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "thoronor",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MV_StrayedPilgrim 115\r\nAiWander 128 0 0 0 0 0 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3178719032449412014",
+    "prev_id": "28756282991358614509",
+    "next_id": "1499628033784910528",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has conseguido librarte de ellos? ¡Excelente! Bien, reunámonos con Thoronor entonces, ¿vale?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "kagouti_mating",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 48
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 30\r\n\"Edras Oril\"->AiFollow Player 0 0 0 0 0 0 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1499628033784910528",
+    "prev_id": "3178719032449412014",
+    "next_id": "535518496471122057",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ah... te encontraste con Thoronor! Sí, él y yo nos separamos cuando salí a investigar unos sonidos que oí. Por supuesto, resultó ser un grupo de kagoutis que me atraparon aquí. Pero, veo que te has librado de ellos. ¿Notaste los sonidos distintivos que pueden haber hecho cuando estabas luchando con ellos? Tienen las vocalizaciones más fascinantes. Pero, por ahora es suficiente. ¿Volveremos a reunirnos con Thoronor?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "kagouti_mating",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 30\r\n\"Edras Oril\"->AiFollow Player 0 0 0 0 0 0 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "535518496471122057",
+    "prev_id": "1499628033784910528",
+    "next_id": "295288997707431674",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te librarás de ellos? ¡Excelente! Aunque, son bestias maravillosas. Muy interesantes, ya sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 25\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "295288997707431674",
+    "prev_id": "535518496471122057",
+    "next_id": "7136147272822017942",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Fantástico! Vamos. ¿Notaste algo interesante en los kagoutis mientras les eliminabas? ¿Alguna coloración... reclamo de apareamiento? ¿No? Ah, bien...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 45\r\n\"Edras Oril\"->AiFollow Player 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7136147272822017942",
+    "prev_id": "295288997707431674",
+    "next_id": "224272097152391867",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Bien. Um... Supongo que encontraré una salida. Mientras tanto, sólo puedo tomar notas de sus comportamientos. Fascinante. Espero publicar un volumen cuando lo haya acabado. Bien, suponiendo que salga de aquí. No importa. ¡Buena suerte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 29\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "224272097152391867",
+    "prev_id": "7136147272822017942",
+    "next_id": "79046832460917711",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Bien. Um... Supongo que encontraré una salida. Mientras tanto, sólo puedo tomar notas de sus comportamientos. Fascinante. Espero publicar un volumen cuando lo haya acabado. Bien, suponiendo que salga de aquí. No importa. ¡Buena suerte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 26\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "79046832460917711",
+    "prev_id": "224272097152391867",
+    "next_id": "275292650848561429",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Gracias! Si puedes hacer eso, quizás seré capaz de ocultarme. Y, si estoy suficientemente cerca, realmente tendría la oportunidad de examinar las distintivas marcas sobre las bestias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "275292650848561429",
+    "prev_id": "79046832460917711",
+    "next_id": "1144016090711112952",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te librarás de ellos? ¡Excelente! Aunque, son unas bestias tan maravillosas. Muy interesantes, tú sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 25\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1144016090711112952",
+    "prev_id": "275292650848561429",
+    "next_id": "135131621158403060",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Bien. Um... Supongo que encontraré una salida. Mientras tanto, sólo puedo tomar notas de sus comportamientos. Fascinante. Espero publicar un volumen cuando lo haya acabado. Bien, suponiendo que salga de aquí. No importa. ¡Buena suerte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 26\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135131621158403060",
+    "prev_id": "1144016090711112952",
+    "next_id": "31925154032203339",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, no se me ocurre nada ahora mismo... Esperaba que tuvieses una manera de... Sólo temo que esos kagoutis me vuelvan a atacar si me ven.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Choice \"Quizás pueda lanzar un hechizo sobre tí para que no puedan verte.\" 7 \"No se me ocurre nada. Intentaré librarme de los kagouti por tí.\" 8 \"Lo siento. No puedo ayudarte.\" 9"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31925154032203339",
+    "prev_id": "135131621158403060",
+    "next_id": "7822251157217262",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, volvamos con él tan pronto como podamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7822251157217262",
+    "prev_id": "31925154032203339",
+    "next_id": "1785523218103341654",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, volvamos con él tan pronto como podamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 28
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1785523218103341654",
+    "prev_id": "7822251157217262",
+    "next_id": "5607194882299732557",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te has encontrado con Thoronor entonces? No me atrevo a intentar volver mientras sigan merodeando por los alrededores. Quizás puedas librarte de ellos, o encontrar otra manera de que volvamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Less",
+        "id": "kagouti_mating",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 40\r\nChoice \"Me libraré de los kagoutis.\" 3 \"No tengo tiempo para ésto. Estás solo.\" 4 \"¿Otra manera? ¿Como cuál?\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5607194882299732557",
+    "prev_id": "1785523218103341654",
+    "next_id": "309281444390279649",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, me separé de mi amigo Thoronor cuando fui a investigar algunos sonidos que oí. Resultó ser un grupo de kagoutis salvajes cercano, y me atraparon aquí. Dado que no pueden verme en este momento, ¿podrías llevarme de vuelta con Thoronor?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 24
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "inviso",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 24\r\nChoice \"No tengo tiempo para ésto. Estás sólo.\" 11 \"Sígueme.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309281444390279649",
+    "prev_id": "5607194882299732557",
+    "next_id": "288441615265463765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, me separé de mi amigo Thoronor cuando fui a investigar algunos sonidos que oí. Resultó ser un grupo de kagoutis salvajes cercano, y me atraparon aquí. ¿Los has matado? ¡Excelente! ¿Puedes llevarme de vuelta con Thoronor?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 24
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "kagouti_mating",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 24\r\nChoice \"No tengo tiempo para ésto. Estás sólo.\" 4 \"Sígueme.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "288441615265463765",
+    "prev_id": "309281444390279649",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edras oril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, me separé de mi amigo Thoronor cuando fui a investigar algunos sonidos que oí. Resultó ser un grupo de kagoutis salvajes cercano, y me atraparon aquí. ¿No los has visto? Oh, querido, no me atrevo a volver mientras todavía estén rondando por la zona. Quizás puedas librarte de ellos, o encontrar otra forma de que volvamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_StrayedPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 24
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Less",
+        "id": "kagouti_mating",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_StrayedPilgrim\" 24\r\nChoice \"Me ocuparé de los kagoutis.\" 3 \"No tengo tiempo para ésto. Estás sólo.\" 4 \"¿Otra forma? ¿Como cuál?\" 5"
+  }
+]

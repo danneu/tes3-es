@@ -1,0 +1,55 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hasphat Antabolis",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2229819456779925303",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es Instructor del Gremio de Luchadores de Balmora. Ha vivido en Morrowind toda su vida, conoce a los nativos, y habla mucho con mercenarios de regiones poco habitadas. Se considera a sí mismo un erudito y está interesado particularmente en los artefactos y ruinas Dwemer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

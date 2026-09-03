@@ -1,0 +1,128 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "HR_GuardGuarHerds",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10500306252164315455",
+    "prev_id": "",
+    "next_id": "762978442549427799",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Neminda me pidió que hablase otra vez con Drulene Falen. Los pastores de guars están teniendo un problema con bandidos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "762978442549427799",
+    "prev_id": "10500306252164315455",
+    "next_id": "15357532143827686",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Drulene Falen me dijo que los bandidos la atacan a menudo, a Endrone Thirendas o a Drovone Famori. Drulene dice que los bandidos normalmente vienen del sur.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15357532143827686",
+    "prev_id": "762978442549427799",
+    "next_id": "1419610573166017625",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Drulene Falen me dio las gracias por ocuparme de los bandidos. Debo volver e informar a Neminda.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1419610573166017625",
+    "prev_id": "15357532143827686",
+    "next_id": "203830509140322090",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Neminda me dio las gracias por ocuparme de los bandidos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "203830509140322090",
+    "prev_id": "1419610573166017625",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 200,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Neminda me acusó de matar a Drulene Falen. He sido expulsado de la Casa Redoran, y Neminda no me dará más tareas.",
+    "filters": [],
+    "script_text": ""
+  }
+]

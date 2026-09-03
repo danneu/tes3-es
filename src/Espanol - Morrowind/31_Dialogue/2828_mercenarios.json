@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mercenarios",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1652214684948825418",
+    "prev_id": "",
+    "next_id": "20391136261965627596",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Grandes Casas requieren lealtad de sus mercenarios; rara vez contratan a aquellos que sirven a otras casas, y sólo para pequeñas labores sin importancia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Fighters Guild;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20391136261965627596",
+    "prev_id": "1652214684948825418",
+    "next_id": "13649156241132928225",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Grandes Casas Dunmer también contratan mercenarios, y aunque son más meticulosos a la hora de contratar a uno, la gratificación es considerable, tanto en monedas como en acceso a entrenamiento y otros servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Fighters Guild;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13649156241132928225",
+    "prev_id": "20391136261965627596",
+    "next_id": "1881129449264458309",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El trabajo de mercenario está siempre disponible en el Gremio de Magos y el de Luchadores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Fighters Guild;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1881129449264458309",
+    "prev_id": "13649156241132928225",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mercenarios de todo tipo encuentran empleo fácilmente en Morrowind.",
+    "filters": [],
+    "script_text": ";Fighters Guild;"
+  }
+]

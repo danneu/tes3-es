@@ -1,0 +1,747 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "unirte al Gremio de Ladrones",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5275104151157219106",
+    "prev_id": "",
+    "next_id": "292531804432634565",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres una %PCRank del Gremio de Ladrones. Bienvenida, hermana %PCName. Habla conmigo cuando quieras algunos trabajos peculiares y cuando creas que estás preparada para tu ascenso. Si ponen precio a tu cabeza, están esos con los que también puedes hablar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Thieves Guild\"\r\nModDisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "292531804432634565",
+    "prev_id": "5275104151157219106",
+    "next_id": "2498952861388531122",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres un %PCRank en el Gremio de Ladrones. Bienvenido, hermano %PCName. Habla conmigo cuando quieras algunos trabajos peculiares y cuando creas que estás preparado para tu ascenso. Si ponen precio a tu cabeza, están esos con los que también puedes hablar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Thieves Guild\"\r\nModDisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2498952861388531122",
+    "prev_id": "292531804432634565",
+    "next_id": "2255723662294042287",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo recuerda que *existe* el honor entre ladrones. No robes a un hermano ladrón. Roba si quieres, y puedes, a cualquier otro. No ataques a un hermano ladrón. Haz lo que quieras a los demás. Si ponen precio a tu cabeza, tenemos medios para ocuparnos de eso. Si rompes estas reglas, tienes que hablar con uno de los Cerebros aquí en Vvardenfell para recuperar tu buena posición. ¿Crees que puedes manejarlo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí.\" 1 \"No, no me interesa.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2255723662294042287",
+    "prev_id": "2498952861388531122",
+    "next_id": "2082524636989628815",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmmm. Lo que tú digas, camarada. Pero te tendremos vigilado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2082524636989628815",
+    "prev_id": "2255723662294042287",
+    "next_id": "2791429210669120524",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes algún amigo aquí? Creo que no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ExpThievesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -20\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2791429210669120524",
+    "prev_id": "2082524636989628815",
+    "next_id": "3222514357912418028",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta vez si que la has liado, pero quizás pueda mover algunos hilos... Si vas a expiar tus culpas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3222514357912418028",
+    "prev_id": "2791429210669120524",
+    "next_id": "2739375643256517662",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya eres un %PCRank en el Gremio de Ladrones, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2739375643256517662",
+    "prev_id": "3222514357912418028",
+    "next_id": "87143819197936888",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pareces tener algo de habilidad... ¿Quieres unirte? O quizás quieras saber cómo somos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, sí, déjame entrar.\" 1 \"Quiero oír las reglas.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "87143819197936888",
+    "prev_id": "2739375643256517662",
+    "next_id": "1207973371095927775",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos nuestros estándares, %PCRace, y tú no los satisfaces.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1207973371095927775",
+    "prev_id": "87143819197936888",
+    "next_id": "190293224615110637",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No perteneces ya, hermana %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "190293224615110637",
+    "prev_id": "1207973371095927775",
+    "next_id": "28722210552542225114",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No perteneces ya, hermano %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28722210552542225114",
+    "prev_id": "190293224615110637",
+    "next_id": "1012427822486532450",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Club de la Sucia Muriel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buscas a Helende la Grande. Ella regenta este lugar. Es imposible que no la encuentres.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1012427822486532450",
+    "prev_id": "28722210552542225114",
+    "next_id": "14086255392457720151",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, debes ir donde la Sucia Muriel y hablar con Helende la Grande. Ella te dirá lo que has de hacer.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14086255392457720151",
+    "prev_id": "1012427822486532450",
+    "next_id": "2809290792622916185",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, La Rata En El Puchero",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aengoth el Joyero es el mer que buscas.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2809290792622916185",
+    "prev_id": "14086255392457720151",
+    "next_id": "1513217763048120821",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, no hay Gremio de Ladrones aquí en Ald'ruhn, no ser. Pero quizás deberías probar tú mismo en la Rata en el Puchero.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1513217763048120821",
+    "prev_id": "2809290792622916185",
+    "next_id": "1537992043127627951",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora, Club del Muro Sur",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla con Labios-de-Azúcar.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1537992043127627951",
+    "prev_id": "1513217763048120821",
+    "next_id": "29105304272092326474",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Pelagiad, Taberna A Medio Camino",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que te cuente qué? ¿Por qué no visitas el Club del Muro Sur en Balmora? Pasa un tiempo allí, haz preguntas. Si a la gente le gusta lo que ve, quizás aprendas algo.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29105304272092326474",
+    "prev_id": "1537992043127627951",
+    "next_id": "21008195143051312326",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hm. Quizás podríamos usarte. ¿Por qué no visitas el Club del Muro Sur? Pasa un tiempo allí, haz preguntas. Quizás aprendas algo.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21008195143051312326",
+    "prev_id": "29105304272092326474",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quizás podamos usarte. Habla con el Gentilhombre Jim Stacey en la tienda de Simine Fralinie.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

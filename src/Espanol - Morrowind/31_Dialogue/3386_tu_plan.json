@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "tu plan",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1041431077247231444",
+    "prev_id": "",
+    "next_id": "2246248841493426053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ordinator_high fane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos leales al canónigo supremo. No te preocupes. No te atacaremos puesto que no hiciste nada para provocarnos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "; Ordinator_High_Fane; Journal \"B8_MeetVivec\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2246248841493426053",
+    "prev_id": "1041431077247231444",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ordinator_high fane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conocemos tu plan de encontrarte con el canónigo supremo en sus aposentos privados, extranjero. Te estaremos vigilando de cerca. No quebrantes la ley o actuaremos con rapidez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "; Ordinator_High_Fane; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; \r\nJournal \"B8_MeetVivec\" 20"
+  }
+]

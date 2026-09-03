@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "preguntas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11288457349239882",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres curioso... ¿qué ocurrió realmente en la Montaña Roja? ¿Qué les pasó realmente a los Dwemer? ¿Cuál fue el pecado de los Dwemer? ¿Qué es ser un dios? ¿Recuerdo ser mortal? ¿Qué siento por la gente de Morrowind?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50;"
+  }
+]

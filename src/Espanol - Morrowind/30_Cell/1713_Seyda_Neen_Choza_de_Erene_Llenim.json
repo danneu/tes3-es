@@ -1,0 +1,785 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Seyda Neen, Choza de Erene Llenim",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 50705,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          173.9572,
+          -160.05717,
+          95.891754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -13488.265,
+            -72070.914,
+            164.6741
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.8000002
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50706,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          -74.3199,
+          -144.36847,
+          78.429794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9417646
+        ],
+        "owner": "erene llenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50707,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -104.27125,
+          -100.78306,
+          20.03001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8247786
+        ],
+        "scale": 1.2800001,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50708,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -134.90125,
+          -98.101746,
+          25.779432
+        ],
+        "rotation": [
+          0.0,
+          0.5,
+          1.6247777
+        ],
+        "scale": 1.19,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50709,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -62.18025,
+          -159.56363,
+          19.066769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3247774
+        ],
+        "scale": 1.25,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50710,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -145.06499,
+          57.46843,
+          70.2336
+        ],
+        "rotation": [
+          1.6000003,
+          3.5,
+          4.3834305
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50711,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          139.52628,
+          68.24516,
+          38.853172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3100001,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50712,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          117.810005,
+          -3.431186,
+          19.233727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "scale": 1.3700001,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50713,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          105.4286,
+          6.9223814,
+          34.569763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "scale": 1.22,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50714,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          160.90588,
+          7.596055,
+          48.29975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.33,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50715,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -117.18917,
+          5.315841,
+          66.45859
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 1.5000001,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50716,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          -133.30475,
+          -23.623875,
+          78.29215
+        ],
+        "rotation": [
+          0.0,
+          0.29999992,
+          4.583187
+        ],
+        "scale": 1.08,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50717,
+        "id": "light_de_lantern_03",
+        "temporary": true,
+        "translation": [
+          145.14578,
+          -32.785572,
+          161.38237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50718,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -171.098,
+          -29.77233,
+          43.54308
+        ],
+        "rotation": [
+          0.0,
+          6.083185,
+          3.341593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50719,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          10.882771,
+          -270.2371,
+          43.140736
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          0.6415937
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50720,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          89.608604,
+          178.30852,
+          79.08647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50721,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          153.41328,
+          -29.439037,
+          174.73895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50722,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -121.21546,
+          42.33764,
+          34.79609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50723,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -82.80094,
+          44.132412,
+          24.799427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50724,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          -124.329,
+          -223.121,
+          42.837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50725,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          -133.14471,
+          83.331345,
+          73.978874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "erene llenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50726,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          -107.07235,
+          42.50547,
+          66.71019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50727,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -127.173134,
+          32.99816,
+          72.319626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50728,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -123.066,
+          59.318,
+          68.801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0995574
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50729,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -141.75262,
+          3.361305,
+          82.994835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50730,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -144.47203,
+          19.554522,
+          82.44291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90024465
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50731,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -103.59005,
+          58.76393,
+          66.973114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999999
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50732,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -106.1363,
+          26.699293,
+          66.892426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.983186
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50733,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          -57.75752,
+          224.10701,
+          43.372704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50734,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          -92.165,
+          230.637,
+          109.011
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50735,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          -122.78976,
+          217.05421,
+          42.484146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50736,
+        "id": "crate_01_gavin",
+        "temporary": true,
+        "translation": [
+          -130.91052,
+          143.64018,
+          40.275356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099999905
+        ],
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50737,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -135.069,
+          151.687,
+          87.22
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283038
+        ],
+        "scale": 0.84000003,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50738,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -33.855278,
+          -481.03754,
+          104.01993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50739,
+        "id": "in_de_shack_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50740,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          161.39331,
+          62.953117,
+          65.22554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50741,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -123.592,
+          -226.722,
+          99.215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ],
+        "owner": "erene llenim",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50742,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          86.917,
+          73.257,
+          34.939
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "scale": 1.1400001,
+        "owner": "erene llenim",
+        "health_left": 1,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Seyda Neen, Choza de Erene Llenim",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 2
+    },
+    "points": [
+      {
+        "location": [
+          90,
+          -161,
+          12
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -12,
+          88,
+          13
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYYQAAAgAAAAEAAAAAAAAA"
+  }
+]

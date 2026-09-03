@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "coprinus violeta",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "73262719677512693",
+    "prev_id": "",
+    "next_id": "9490324292894410623",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El coprinus proviene de hongos de tronco alto que relucen con una luz azulada por la noche.",
+    "filters": [],
+    "script_text": ";alchemist"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9490324292894410623",
+    "prev_id": "73262719677512693",
+    "next_id": "1848818200299598557",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El coprinus violeta es un hongo de tronco alto y delgado de color verde iluminado de la región de la Costa Amarga con modestas propiedades mágicas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1848818200299598557",
+    "prev_id": "9490324292894410623",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El coprinus violeta es un hongo de tronco alto y delgado de color verde iluminado de la región de la Costa Amarga con modestas propiedades mágicas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  }
+]

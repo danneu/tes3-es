@@ -1,0 +1,52 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vemynal",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        0,
+        10
+      ]
+    },
+    "region": "Red Mountain Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 248708,
+        "id": "door_dwrv_load00",
+        "temporary": false,
+        "translation": [
+          3411.734,
+          87635.31,
+          9369.77
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3492131
+        ],
+        "destination": {
+          "translation": [
+            3.682039,
+            -43.407124,
+            84.0881
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vemynal, Fortaleza Exterior"
+        }
+      }
+    ]
+  }
+]

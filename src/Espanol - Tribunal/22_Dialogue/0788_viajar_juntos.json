@@ -1,0 +1,127 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "viajar juntos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1091824956254829141",
+    "prev_id": "",
+    "next_id": "3073628996201182210",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urvel dulni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿De verdad? ¡Excelente! Quiero decir... No me gustaría entrometerme. Ya me entiendes. Te escoltaré de vuelta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "\"urvel dulni\"->AIWander 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3073628996201182210",
+    "prev_id": "1091824956254829141",
+    "next_id": "5544426010557317",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urvel dulni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh... si insistes. Quiero decir, si tienes la completa seguridad...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "\"urvel dulni\"->AIFollow Player 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5544426010557317",
+    "prev_id": "3073628996201182210",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urvel dulni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres que me quede contigo? Me encantaría esperar aquí. Q-quiero decir, tu dirás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_ShrineDead",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_ShrineDead",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice \"Permanece conmigo.\" 1 \"Espera aquí.\" 2"
+  }
+]

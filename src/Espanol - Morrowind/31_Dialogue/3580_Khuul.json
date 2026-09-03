@@ -1,0 +1,236 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Khuul",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3269812507128722743",
+    "prev_id": "",
+    "next_id": "1118213657263763003",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Khuul es un pequeño pueblo en la corta noroeste de Vvardenfell. El zancador de ciénagas puede llevarte tan lejos como a Gnisis. Después tendrás que viajar hacia el norte a pie, campo a través. Las únicos hitos ciertos en la región son el pueblo de Khuul, las ruinas Daédricas de Ashalmawia al suroeste de Khuul y el pueblo de Ald Velothi, en la costa al oeste de Ashalmawia y Khuul.",
+    "filters": [],
+    "script_text": "ShowMap Khuul\r\nShowMap Ashalmawia\r\nShowMap \"Ald Velothi\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1118213657263763003",
+    "prev_id": "3269812507128722743",
+    "next_id": "708089671467320062",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Khuul",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Khuul es sólo un pueblo pesquero. No hay mucho más aquí. Puedes alquilar una cama en la Tienda de Thongar. Pero salvo las ruinas Daédricas al suroeste, no hay mucho en los alrededores que merezca la pena ver.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Khuul"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "708089671467320062",
+    "prev_id": "1118213657263763003",
+    "next_id": "32321102822364525493",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Khuul es un diminuto pueblo pesquero en la costa norte de la Cuchilla del Oeste.",
+    "filters": [],
+    "script_text": "ShowMap Khuul\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32321102822364525493",
+    "prev_id": "708089671467320062",
+    "next_id": "2018422940391619608",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Khuul es un diminuto pueblo pesquero en la costa norte de la Cuchilla del Oeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Khuul\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2018422940391619608",
+    "prev_id": "32321102822364525493",
+    "next_id": "5907193292263612329",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Khuul es un diminuto pueblo pesquero en la costa norte de la Cuchilla del Oeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Khuul\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5907193292263612329",
+    "prev_id": "2018422940391619608",
+    "next_id": "305725429198077162",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Khuul es un diminuto pueblo pesquero en la costa norte de la Cuchilla del Oeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Khuul\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305725429198077162",
+    "prev_id": "5907193292263612329",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Khuul es un diminuto pueblo pesquero en la costa norte de la Cuchilla del Oeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Khuul\r\n;scout; savant;"
+  }
+]

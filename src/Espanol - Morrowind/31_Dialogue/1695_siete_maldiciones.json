@@ -1,0 +1,55 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "siete maldiciones",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19585277631266715339",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es otra profecía Ashlander del Nerevarine. Se llama \"Las Siete Maldiciones del Sharmat.\" Pero no me la sé ni conozco a nadie que se la sepa. Puede haberse perdido. Esas cosas ocurren. Una mujer sabia muere, o olvida, o un clan es destruido. Quizás alguien la sepa, pero la mantiene en secreto. Quizás es uno de los muchos libros de tus pueblos sedentarios. He oído que los sacerdotes Disidentes del Templo puede que tengan tales libros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

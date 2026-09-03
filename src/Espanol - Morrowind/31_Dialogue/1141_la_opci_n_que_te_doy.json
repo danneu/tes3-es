@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "la opción que te doy",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "196461299188713836",
+    "prev_id": "",
+    "next_id": "1222775192271831727",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sabia elección, %PCRace. Ahora vete. Déjame a mí a éste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 70\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1222775192271831727",
+    "prev_id": "196461299188713836",
+    "next_id": "1305721498373519320",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como desees. La mano de la Camonna Tong acelerará tu descanso final.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "StartCombat Player\r\nSterdecan->StartCombat Tul"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1305721498373519320",
+    "prev_id": "1222775192271831727",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La única opción. Ahora vete y olvídate de todo ésto. O muere aquí mismo. A mí me da igual.",
+    "filters": [],
+    "script_text": "Choice \"No puedo dejar que mates a este hombre.\" 1 \"No deseo interferir.\" 2"
+  }
+]

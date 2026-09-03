@@ -1,0 +1,4695 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Uvirith, Altos de la Torre",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3815977,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        20,
+        20,
+        25,
+        0
+      ],
+      "sunlight_color": [
+        47,
+        56,
+        60,
+        0
+      ],
+      "fog_color": [
+        41,
+        58,
+        58,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 31946,
+        "id": "in_t_door_small",
+        "temporary": false,
+        "translation": [
+          1216.0,
+          384.0,
+          -7.69
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            1265.322,
+            -20.545479,
+            -33.79541
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1831868
+          ],
+          "cell": "Tel Uvirith, Bajos de la Torre"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31947,
+        "id": "ex_t_door_01",
+        "temporary": false,
+        "translation": [
+          528.0,
+          0.0,
+          1368.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            88604.06,
+            9489.35,
+            4161.329
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.099631
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31948,
+        "id": "in_t_s_shaft_6way",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          1280.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31949,
+        "id": "in_t_s_turret_03",
+        "temporary": true,
+        "translation": [
+          768.0,
+          512.0,
+          1024.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31950,
+        "id": "in_t_s_hall_endcap_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          1280.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31951,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          256.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31952,
+        "id": "in_t_l_room_highentry",
+        "temporary": true,
+        "translation": [
+          768.0,
+          256.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31953,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31954,
+        "id": "in_t_l_room_side",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          0.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31955,
+        "id": "in_t_s_shaft_vconnect",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          1024.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31956,
+        "id": "in_t_s_shaft_6way",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          1024.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31957,
+        "id": "in_t_s_turret_03",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -512.0,
+          1024.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31958,
+        "id": "in_t_s_shaft_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31959,
+        "id": "in_t_l_room_highentry",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31960,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          -256.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31961,
+        "id": "in_t_l_room_highentry",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -256.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31962,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31963,
+        "id": "in_t_l_room_ceiling",
+        "temporary": true,
+        "translation": [
+          768.0,
+          0.0,
+          768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31964,
+        "id": "in_t_s_shaft_elbow_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31965,
+        "id": "in_t_edge_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -128.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31966,
+        "id": "in_t_edge_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          0.0,
+          512.0
+        ],
+        "rotation": [
+          6.2831855,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31967,
+        "id": "in_t_edge_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          136.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31968,
+        "id": "in_t_edge_01",
+        "temporary": true,
+        "translation": [
+          632.0,
+          0.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31969,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          -256.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31970,
+        "id": "in_t_stairs_wiz_01",
+        "temporary": true,
+        "translation": [
+          746.19336,
+          -23.557617,
+          235.22438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31971,
+        "id": "in_t_l_room_side",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -512.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31972,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31973,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          256.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31974,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31975,
+        "id": "in_t_l_room_side",
+        "temporary": true,
+        "translation": [
+          768.0,
+          512.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31976,
+        "id": "in_t_s_hall_ramp_01",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31977,
+        "id": "in_t_s_hall_small_corner",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31978,
+        "id": "in_t_s_hall_ramp_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31979,
+        "id": "in_t_s_hall_small_corner",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31980,
+        "id": "in_t_s_hall_small_corner",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31981,
+        "id": "in_t_l_room_highentry",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31982,
+        "id": "in_t_l_room_entry",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          0.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31983,
+        "id": "in_t_l_room_floor",
+        "temporary": true,
+        "translation": [
+          768.0,
+          0.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31984,
+        "id": "in_t_s_hallshaft_cap",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          1280.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31985,
+        "id": "in_t_housepod_djamb_exit",
+        "temporary": true,
+        "translation": [
+          576.0,
+          0.0,
+          1264.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31986,
+        "id": "in_t_s_plain_hall_plug",
+        "temporary": true,
+        "translation": [
+          112.0,
+          0.0,
+          1400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31987,
+        "id": "in_t_s_plain_hall_plug",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -144.0,
+          1144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31988,
+        "id": "in_t_s_plain_hall_plug",
+        "temporary": true,
+        "translation": [
+          256.0,
+          144.0,
+          1136.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31989,
+        "id": "in_t_s_plain_hall_plug",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -144.0,
+          1392.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31990,
+        "id": "in_t_s_plain_hall_plug",
+        "temporary": true,
+        "translation": [
+          112.0,
+          0.0,
+          1144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31991,
+        "id": "in_t_s_plain_hall_plug",
+        "temporary": true,
+        "translation": [
+          256.0,
+          144.0,
+          1392.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31992,
+        "id": "in_t_s_pillar_02",
+        "temporary": true,
+        "translation": [
+          880.0,
+          112.0,
+          736.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31993,
+        "id": "in_t_platform_02",
+        "temporary": true,
+        "translation": [
+          888.0,
+          128.0,
+          728.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31994,
+        "id": "in_t_s_pillar_02",
+        "temporary": true,
+        "translation": [
+          888.0,
+          -120.0,
+          736.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31995,
+        "id": "in_t_platform_02",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -128.0,
+          728.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31996,
+        "id": "in_t_platform_02",
+        "temporary": true,
+        "translation": [
+          640.0,
+          136.0,
+          720.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31997,
+        "id": "in_t_s_pillar_02",
+        "temporary": true,
+        "translation": [
+          656.0,
+          128.0,
+          728.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31998,
+        "id": "in_t_platform_02",
+        "temporary": true,
+        "translation": [
+          640.0,
+          -120.0,
+          728.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31999,
+        "id": "in_t_s_pillar_02",
+        "temporary": true,
+        "translation": [
+          648.0,
+          -103.999985,
+          736.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269912
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32000,
+        "id": "in_t_doorjamb_hall_small",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          384.0,
+          -8.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32001,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          766.84894,
+          7.0086365,
+          1260.5701
+        ],
+        "rotation": [
+          3.1499996,
+          0.0,
+          0.0
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32002,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          750.0779,
+          117.40251,
+          1087.2573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5500016
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32003,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          735.8575,
+          119.8577,
+          955.90704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.350001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32004,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          874.35486,
+          -7.0433893,
+          916.2574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11681518
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32005,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          877.1018,
+          2.7726412,
+          823.14185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32006,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          774.22754,
+          -137.22087,
+          873.88324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1668149
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32007,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          766.80237,
+          -134.69972,
+          965.5416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5668148
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32008,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          1277.9358,
+          474.68048,
+          198.63022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.233182
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32009,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          1184.8152,
+          0.884664,
+          434.632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55000055
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32010,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          1011.1186,
+          -2.4653397,
+          563.1155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831837
+        ],
+        "scale": 0.68
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32011,
+        "id": "light_de_lamp_02_blue_128",
+        "temporary": true,
+        "translation": [
+          423.34402,
+          345.2365,
+          413.4146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32012,
+        "id": "light_de_lamp_02_blue_128",
+        "temporary": true,
+        "translation": [
+          422.02176,
+          -347.5678,
+          413.4146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32013,
+        "id": "light_de_lamp_02_blue_128",
+        "temporary": true,
+        "translation": [
+          1116.9424,
+          -348.07394,
+          409.45966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32014,
+        "id": "light_de_lamp_02_blue_128",
+        "temporary": true,
+        "translation": [
+          1114.356,
+          346.1149,
+          413.64136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32015,
+        "id": "in_t_gatesymbol",
+        "temporary": true,
+        "translation": [
+          458.07346,
+          -8.605128,
+          1103.3904
+        ],
+        "rotation": [
+          3.0831857,
+          0.0,
+          4.733184
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32016,
+        "id": "flora_bc_vine_02",
+        "temporary": true,
+        "translation": [
+          870.3997,
+          104.94251,
+          567.8874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0438061
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32017,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          862.43414,
+          -48.32589,
+          856.5501
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5762534
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32018,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          627.70807,
+          -62.52489,
+          549.9266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32019,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          664.61444,
+          -99.71002,
+          601.03534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32020,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          700.9146,
+          -117.57926,
+          548.92456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1999986
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32021,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          660.49646,
+          -155.96072,
+          641.7078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1005151
+        ],
+        "scale": 0.68
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32022,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          946.7203,
+          96.46337,
+          639.23615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5005152
+        ],
+        "scale": 0.68
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32023,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          880.676,
+          74.55804,
+          598.56366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999992
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32024,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          958.4066,
+          150.96288,
+          546.4529
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999992
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32025,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          866.9007,
+          155.06564,
+          547.4549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32026,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          639.50024,
+          168.44019,
+          641.7078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5005159
+        ],
+        "scale": 0.68
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32027,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          686.9028,
+          117.50224,
+          601.03534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32028,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          619.43,
+          71.473595,
+          549.9266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32029,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          585.08075,
+          156.38707,
+          548.92456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32030,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          666.07214,
+          33.319668,
+          811.38513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3001225
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32031,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          661.28925,
+          29.270388,
+          726.0459
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.876254
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32032,
+        "id": "in_t_gatesymbol",
+        "temporary": true,
+        "translation": [
+          1104.258,
+          -1.3634665,
+          343.03708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.96000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32033,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          705.146,
+          1050.6965,
+          1448.794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.48761
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32034,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          793.5261,
+          1000.9551,
+          1721.2053
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          3.0
+        ],
+        "scale": 0.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32035,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          893.4934,
+          1045.1722,
+          1526.8159
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7376146
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32036,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          846.3193,
+          945.41156,
+          1357.911
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7876114
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32037,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          166.79556,
+          -0.97502524,
+          1400.1202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32038,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          163.39807,
+          -8.04219,
+          1491.7786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11681518
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32039,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          161.46819,
+          0.63702923,
+          1144.0557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.949998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32040,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          158.4282,
+          -6.591145,
+          1235.7141
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.06681377
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32041,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          798.8625,
+          -877.2791,
+          1305.3441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9376144
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32042,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          847.35645,
+          -1035.0217,
+          1554.192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7044232
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32043,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          832.545,
+          -1010.3826,
+          1354.5696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7876114
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32044,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          779.7519,
+          -954.83905,
+          1717.8639
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          3.0
+        ],
+        "scale": 0.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32045,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          512.65845,
+          257.6411,
+          892.4007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32046,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          1047.4954,
+          265.90463,
+          928.70734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1500001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32047,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          1056.247,
+          -312.0059,
+          911.00916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32048,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          482.50626,
+          -277.53824,
+          892.0022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6499982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32049,
+        "id": "Act_Crystal_02_Pulse",
+        "temporary": true,
+        "translation": [
+          1094.539,
+          -334.22443,
+          882.3017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3999988
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32050,
+        "id": "Act_Crystal_02_Pulse",
+        "temporary": true,
+        "translation": [
+          460.94308,
+          -316.24127,
+          856.0608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.91681784
+        ],
+        "scale": 0.5,
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32051,
+        "id": "Act_Crystal_02_Pulse",
+        "temporary": true,
+        "translation": [
+          469.84805,
+          304.44302,
+          846.3513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "scale": 0.5,
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32052,
+        "id": "Act_Crystal_02_Pulse",
+        "temporary": true,
+        "translation": [
+          1095.4038,
+          319.4911,
+          865.5794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831843
+        ],
+        "scale": 0.5,
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32053,
+        "id": "active_de_r_bed_06",
+        "temporary": true,
+        "translation": [
+          774.1655,
+          -822.4437,
+          1054.9408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32054,
+        "id": "de_p_closet_02_gavin",
+        "temporary": true,
+        "translation": [
+          616.674,
+          -650.0677,
+          1103.3038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32055,
+        "id": "light_de_paper_lantern_01_200",
+        "temporary": true,
+        "translation": [
+          791.14966,
+          -871.8791,
+          1211.2437
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32056,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          736.56946,
+          -891.03424,
+          1081.2913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1600001,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32057,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          806.98004,
+          -891.027,
+          1081.2913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4707963
+        ],
+        "scale": 1.25,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32058,
+        "id": "de_p_desk_01_gavin",
+        "temporary": true,
+        "translation": [
+          923.28784,
+          -575.1035,
+          1076.6827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32059,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          925.90967,
+          -527.9815,
+          1128.5405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32060,
+        "id": "ingred_fire_petal_01",
+        "temporary": true,
+        "translation": [
+          910.98737,
+          -527.6558,
+          1093.5177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999995
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32061,
+        "id": "ingred_stoneflower_petals_01",
+        "temporary": true,
+        "translation": [
+          916.1303,
+          -560.23315,
+          1093.3292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683187
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32062,
+        "id": "ingred_stoneflower_petals_01",
+        "temporary": true,
+        "translation": [
+          910.91235,
+          -556.52704,
+          1093.3292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32063,
+        "id": "ingred_stoneflower_petals_01",
+        "temporary": true,
+        "translation": [
+          909.8185,
+          -551.329,
+          1093.0302
+        ],
+        "rotation": [
+          0.70000005,
+          6.0831857,
+          5.1831865
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32064,
+        "id": "ingred_fire_petal_01",
+        "temporary": true,
+        "translation": [
+          913.9771,
+          -534.8854,
+          1093.0095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000003
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32065,
+        "id": "bk_BlueBookOfRiddles",
+        "temporary": true,
+        "translation": [
+          741.02924,
+          72.13566,
+          332.93158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "scale": 1.2,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32066,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          933.889,
+          -615.9905,
+          1111.3217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32067,
+        "id": "light_de_candle_blue_01_64",
+        "temporary": true,
+        "translation": [
+          960.4371,
+          -621.7423,
+          1137.7137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32068,
+        "id": "bone charm",
+        "temporary": true,
+        "translation": [
+          758.35474,
+          -761.0216,
+          1076.3518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "charge_left": 1128464384,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32069,
+        "id": "expensive_pants_02",
+        "temporary": true,
+        "translation": [
+          810.1222,
+          -784.2502,
+          1076.0055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32070,
+        "id": "expensive_shirt_02",
+        "temporary": true,
+        "translation": [
+          785.2984,
+          -769.24664,
+          1075.2426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32071,
+        "id": "chitin_shield",
+        "temporary": true,
+        "translation": [
+          631.16736,
+          -705.6255,
+          1180.2981
+        ],
+        "rotation": [
+          3.1831884,
+          3.3831882,
+          2.7
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32072,
+        "id": "dreugh_shield",
+        "temporary": true,
+        "translation": [
+          611.5423,
+          -552.0684,
+          1045.1681
+        ],
+        "rotation": [
+          0.79999995,
+          5.9999986,
+          3.5000002
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32073,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          759.1173,
+          747.1478,
+          1053.1744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32074,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          819.46173,
+          772.40295,
+          1058.8729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5827928
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32075,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          699.44354,
+          777.1006,
+          1058.8729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.882793
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32076,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          699.4553,
+          720.44666,
+          1058.8729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.582793
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32077,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          820.8566,
+          710.7964,
+          1058.8729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7827928
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32078,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          901.4085,
+          549.6612,
+          1055.072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32079,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          883.1386,
+          495.03833,
+          1061.3228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32080,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          924.8457,
+          595.9067,
+          1061.3228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32081,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          787.3102,
+          787.244,
+          1083.9694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32082,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          786.4331,
+          693.99115,
+          1083.9694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32083,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          734.41754,
+          703.223,
+          1083.9694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32084,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          736.4027,
+          780.7088,
+          1083.9694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32085,
+        "id": "light_de_candle_blue_01_64",
+        "temporary": true,
+        "translation": [
+          890.5434,
+          553.10754,
+          1095.1302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32086,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          909.1871,
+          532.29095,
+          1104.0107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32087,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          899.09326,
+          569.4038,
+          1091.5607
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32088,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          735.6001,
+          718.1166,
+          1082.8738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32089,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          737.17377,
+          689.89594,
+          1082.7361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32090,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          735.73047,
+          685.00323,
+          1083.0791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32091,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          741.6386,
+          762.8922,
+          1083.0791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32092,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          740.76953,
+          767.3919,
+          1082.7361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32093,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          739.19586,
+          795.61255,
+          1082.8738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32094,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          783.04553,
+          805.15497,
+          1083.0791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000001
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32095,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          781.6767,
+          801.05444,
+          1082.7361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7000003
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32096,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          784.4225,
+          772.92365,
+          1082.8738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999996
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32097,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          785.6334,
+          711.97125,
+          1083.0791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32098,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          784.2646,
+          707.8707,
+          1082.7361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32099,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          787.0104,
+          679.7399,
+          1082.8738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32100,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          812.5027,
+          710.7146,
+          1054.0468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.72,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32101,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          740.1787,
+          674.43225,
+          1082.3489
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.72,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32102,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          773.79675,
+          808.3793,
+          1082.3489
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.6,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32103,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          755.52814,
+          762.48566,
+          1082.3489
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.6,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32104,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          751.3854,
+          716.44794,
+          1088.3696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32105,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          768.3092,
+          768.3274,
+          1088.3696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.100000046
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32106,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          763.2322,
+          807.75977,
+          1088.3696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7000001
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32107,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          768.44965,
+          679.26355,
+          1088.3696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32108,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          756.03143,
+          735.2894,
+          1095.4362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32109,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          773.0844,
+          748.9653,
+          1096.2649
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32110,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          122.8344,
+          533.7666,
+          1155.4602
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32111,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          1562.2762,
+          537.18225,
+          194.35753
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.233182
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32112,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          1595.5443,
+          -59.412563,
+          302.1153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55000055
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32113,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          428.98212,
+          2.601587,
+          1473.8934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32114,
+        "id": "Flora_tree_AC_04",
+        "temporary": true,
+        "translation": [
+          739.6398,
+          1048.7288,
+          1194.5242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ],
+        "scale": 0.66
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32115,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          775.21783,
+          1050.2693,
+          1021.9294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "scale": 1.6800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32116,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          653.13684,
+          979.4695,
+          1095.5251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831874
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32117,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          646.7514,
+          980.803,
+          1031.9255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "scale": 1.2600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32118,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          885.3455,
+          967.5051,
+          1024.4695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32119,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          880.2937,
+          965.43384,
+          1095.5251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1663723
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32120,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          938.88995,
+          1095.6042,
+          979.36505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32121,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          887.1985,
+          568.7203,
+          1247.6504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32122,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          807.4791,
+          711.2986,
+          943.6297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32123,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          610.4775,
+          1017.9863,
+          1570.2734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831859
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32124,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          673.1698,
+          -1013.01,
+          1089.3855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8999999
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32125,
+        "id": "flora_tree_ai_03",
+        "temporary": true,
+        "translation": [
+          632.6011,
+          -939.34204,
+          1273.1782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32126,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          764.3329,
+          -1011.834,
+          1012.9821
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32127,
+        "id": "flora_tree_ai_03",
+        "temporary": true,
+        "translation": [
+          770.10876,
+          -1014.1621,
+          1312.9443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.89975387
+        ],
+        "scale": 0.56
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32128,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          641.76514,
+          -942.0183,
+          1023.9306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "scale": 1.7400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32129,
+        "id": "flora_tree_ai_03",
+        "temporary": true,
+        "translation": [
+          899.5995,
+          -941.5178,
+          1273.1782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32130,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          859.88776,
+          -1031.2772,
+          1089.3855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32131,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          942.6844,
+          -882.07355,
+          1089.3855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32132,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          898.15216,
+          -954.5525,
+          1025.2017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "scale": 1.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32133,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          946.19904,
+          -888.9886,
+          1040.7302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32134,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          859.11597,
+          -1023.25885,
+          1040.9058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32135,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          673.04553,
+          -1023.013,
+          1039.2095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32136,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          898.73944,
+          -984.7956,
+          1114.1936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4168139
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32137,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          867.86194,
+          -965.8191,
+          1117.0051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32138,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          799.2691,
+          -1022.5892,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7000008
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32139,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          885.30695,
+          -919.3022,
+          1117.0051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9000013
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32140,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          920.4554,
+          -931.0786,
+          1114.1936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32141,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          927.37885,
+          -965.9053,
+          1114.1936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6168125
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32142,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          866.5167,
+          -934.76685,
+          1120.0415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32143,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          779.9291,
+          -978.7192,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32144,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          659.6317,
+          -972.01587,
+          1120.0183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.383188
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32145,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          726.65765,
+          -1001.3867,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1000004
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32146,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          735.77844,
+          -1039.6525,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.700001
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32147,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          764.95294,
+          -1050.8447,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8999997
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32148,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          748.3558,
+          -973.23755,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7000012
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32149,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          673.7791,
+          -933.7942,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.300001
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32150,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          650.83075,
+          -910.133,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8999997
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32151,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          620.1518,
+          -913.8859,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999981
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32152,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          604.2617,
+          -943.73804,
+          1117.5122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999998
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32153,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          617.22296,
+          -968.9348,
+          1120.9155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32154,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          690.42596,
+          -1033.7045,
+          1449.8796
+        ],
+        "rotation": [
+          4.683187,
+          5.4831853,
+          2.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32155,
+        "id": "dark_256",
+        "temporary": true,
+        "translation": [
+          787.42596,
+          -1117.6915,
+          1185.5688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32156,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          598.6363,
+          -875.4002,
+          1089.3855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5000012
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32157,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          595.9426,
+          -875.6247,
+          1021.4267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831864
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32158,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          866.48553,
+          -639.38947,
+          1289.9631
+        ],
+        "rotation": [
+          0.0,
+          0.40000027,
+          0.29999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32159,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          945.4819,
+          -414.16458,
+          763.26166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32160,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          740.94714,
+          -755.54285,
+          925.7491
+        ],
+        "rotation": [
+          0.5,
+          5.883186,
+          1.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32161,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          672.4925,
+          -660.4655,
+          1005.8873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32162,
+        "id": "light_de_candle_blue_01_64",
+        "temporary": true,
+        "translation": [
+          758.0041,
+          698.5409,
+          1091.0741
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32163,
+        "id": "light_de_candle_blue_01_64",
+        "temporary": true,
+        "translation": [
+          761.4903,
+          788.8234,
+          1091.0741
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32164,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          822.6212,
+          988.30225,
+          1159.8314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32165,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          713.44916,
+          985.19714,
+          1159.8314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32166,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          759.77344,
+          666.0567,
+          1018.7217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.57
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32167,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          775.97906,
+          -685.45135,
+          1019.07416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.57
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32168,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          723.48096,
+          56.5523,
+          251.72453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.7700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32169,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          718.0964,
+          64.42219,
+          294.065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32170,
+        "id": "flora_tree_ai_03",
+        "temporary": true,
+        "translation": [
+          591.7559,
+          183.017,
+          468.08893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32171,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          592.8656,
+          172.3797,
+          254.86307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "scale": 1.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32172,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          593.4529,
+          142.1366,
+          343.85498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4168139
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32173,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          622.0922,
+          161.02692,
+          343.85498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6168125
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32174,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          615.16876,
+          195.85358,
+          343.85498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32175,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          580.0204,
+          207.62997,
+          346.6665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9000013
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32176,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          561.23016,
+          192.16534,
+          349.70288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32177,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          562.5754,
+          161.1131,
+          346.6665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32178,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          698.5912,
+          248.46646,
+          326.5538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831865
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32179,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          693.27576,
+          247.218,
+          255.49817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8999996
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32180,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          553.10406,
+          70.57321,
+          325.24786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2393808
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32181,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          547.7271,
+          69.625275,
+          254.19223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9561945
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32182,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          699.4783,
+          41.2485,
+          343.23795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32183,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          704.7646,
+          23.967463,
+          335.9062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32184,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          711.9526,
+          49.97317,
+          335.9062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 4294967295,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32185,
+        "id": "BookSkill_Mysticism5",
+        "temporary": true,
+        "translation": [
+          920.08386,
+          -590.6553,
+          1096.9269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000012
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32186,
+        "id": "bk_guide_to_vvardenfell",
+        "temporary": true,
+        "translation": [
+          737.11896,
+          74.71209,
+          336.53964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 0.85,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32187,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          376.60266,
+          2.5344741,
+          688.49506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32188,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          656.7388,
+          17.346167,
+          338.33246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32189,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          728.49493,
+          26.617254,
+          338.33246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32190,
+        "id": "light_de_lamp_01_256",
+        "temporary": true,
+        "translation": [
+          628.1214,
+          100.007706,
+          386.5623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32191,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          510.48502,
+          -20.342197,
+          255.78595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.070796
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32192,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          514.1726,
+          -20.177181,
+          335.4241
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7876089
+        ],
+        "scale": 1.6700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32193,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          499.3763,
+          -115.15656,
+          335.4241
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6168125
+        ],
+        "scale": 1.6700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32194,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          501.5947,
+          -118.10692,
+          255.78595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8999996
+        ],
+        "scale": 1.2800001
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Uvirith, Altos de la Torre",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 33
+    },
+    "points": [
+      {
+        "location": [
+          763,
+          -226,
+          774
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          985,
+          -219,
+          768
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          992,
+          9,
+          774
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          983,
+          211,
+          768
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          769,
+          222,
+          773
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          561,
+          218,
+          768
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          543,
+          1,
+          775
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          557,
+          -211,
+          768
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1275,
+          508,
+          1
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1521,
+          519,
+          1
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1542,
+          253,
+          60
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1547,
+          3,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1268,
+          -1,
+          196
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1010,
+          0,
+          256
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          973,
+          206,
+          256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          907,
+          -195,
+          314
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          840,
+          218,
+          258
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          780,
+          -69,
+          256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          695,
+          -241,
+          404
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          563,
+          -113,
+          477
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          525,
+          -5,
+          513
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          278,
+          4,
+          541
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          767,
+          349,
+          1024
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          750,
+          525,
+          1029
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          908,
+          704,
+          1024
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          602,
+          751,
+          1024
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          870,
+          841,
+          1024
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          653,
+          863,
+          1024
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          763,
+          918,
+          1024
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          769,
+          -345,
+          1024
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          773,
+          -632,
+          1025
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          836,
+          599,
+          1025
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          626,
+          611,
+          1025
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYlQMAIgYPFRDRnAMAAAAAeKgiomanIgYFhqChFHdtccZzV7wl3h1v/HCEoXB2wpdigwu+rgKACLrz5ykxi5JsjvwRFwCrLIaQ9WdmK1nOzCLIC/L1kn/FsJuZAA7szA8yA1lAvl7yT0UC5AOZgSwv+WZmNoAu"
+  }
+]

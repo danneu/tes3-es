@@ -1,0 +1,914 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Crónicas de Nchuleft",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7600226825306505",
+    "prev_id": "",
+    "next_id": "250603092653151409",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dorisa darvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, podría tener uno que podría venderte. He estado tratando de hacer copias de este raro libro. Si no tengo uno en este momento, prueba en los Libros Raros de Jobasha, en Vivec.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "250603092653151409",
+    "prev_id": "7600226825306505",
+    "next_id": "2951510500150015041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Ya me trajiste una copia de Crónicas de Nchuleft.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_ChroniclesNchuleft",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2951510500150015041",
+    "prev_id": "250603092653151409",
+    "next_id": "66238650311922029",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Bien. No olvidaré ésto, %PCName. Me has traído los tres libros. Por favor, acepta estas baratijas mías. Ya no son útiles para mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_ChroniclesNchuleft",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "givenReward",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_DwemerLaw",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_FireAndFaith",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HT_ChroniclesNchuleft 100\r\nPlayer->RemoveItem \"bk_ChroniclesNchuleft\" 1\r\nAddItem \"bk_ChroniclesNchuleft\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 10\r\nSet givenReward to 1\r\nPlayer->AddItem \"ondusi's key\" 1\r\nPlayer->AddItem \"amulet of admonition\" 1\r\nPlayer->AddItem \"second barrier belt\" 1\r\nPlayer->AddItem \"common_shoes_02_surefeet\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "66238650311922029",
+    "prev_id": "2951510500150015041",
+    "next_id": "17883164021678426602",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Bien. No olvidaré ésto, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_ChroniclesNchuleft",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HT_ChroniclesNchuleft 100\r\nPlayer->RemoveItem \"bk_ChroniclesNchuleft\" 1\r\nAddItem \"bk_ChroniclesNchuleft\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17883164021678426602",
+    "prev_id": "66238650311922029",
+    "next_id": "2338627563162067478",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "No quiero jugar contigo, %PCName. Trae una copia de Crónicas de Nchuleft. No trates de engañarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2338627563162067478",
+    "prev_id": "17883164021678426602",
+    "next_id": "21657126292392918147",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sé que quizás sea complicado encontrar este libro. Podrías intentarlo en la misma ruina de los Dwemer de Nchuleft, que se supone que está en algún lugar entre Vos y el Vallado Espiritual.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21657126292392918147",
+    "prev_id": "2338627563162067478",
+    "next_id": "289922690152114837",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "¿Has encontrado una copia de Crónicas de Nchuleft?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_DwemerLaw",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, aquí está\" 1 \"No, aún no\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "289922690152114837",
+    "prev_id": "21657126292392918147",
+    "next_id": "2077122939923615",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "El libro \"Crónicas de Nchuleft\" es muy raro. Probablemente aún queden copias del libro en la ruina de los Dwemer de Nchuleft. En caso contrario, podrías intentarlo preguntando a los libreros dónde podrías encontrar una copia.",
+    "filters": [],
+    "script_text": "Journal HT_DwemerLaw 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2077122939923615",
+    "prev_id": "289922690152114837",
+    "next_id": "21549239941139516581",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Todavía eres un miembro del gremio? Una vez Trebonius de la autorización, podremos discutir asuntos del gremio de nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21549239941139516581",
+    "prev_id": "2077122939923615",
+    "next_id": "8829232071668230231",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Fuistes expulsado? ¿O ya aclarastes éso? Debes expiar tus culpas con el Maestro del Gremio Trebonius sólo para estar seguro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8829232071668230231",
+    "prev_id": "21549239941139516581",
+    "next_id": "21806256833173112664",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado, %PCName. Si quieres expiar tus culpas debes hablar con el Maestro del Gremio Trebonius.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21806256833173112664",
+    "prev_id": "8829232071668230231",
+    "next_id": "2641885042222313163",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "El libro Crónicas de Nchuleft ha sido imprescindible en mi investigación.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_NchuleftBook",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2641885042222313163",
+    "prev_id": "21806256833173112664",
+    "next_id": "5202153131904230638",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Estoy impresionada, %PCRank. Espero que siempre seas así de eficiente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal MG_NchuleftBook 100\r\nPlayer->RemoveItem \"bk_ChroniclesNchuleft\" 1\r\nModPCFacRep 5 \"Mages Guild\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5202153131904230638",
+    "prev_id": "2641885042222313163",
+    "next_id": "681413927109812574",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Creí que teníamos un acuerdo, %PCName. Por lo que parece tu palabra no sirve para nada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "681413927109812574",
+    "prev_id": "5202153131904230638",
+    "next_id": "946247231264014642",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Qué? ¿Ya tienes una copia de Crónicas de Nchuleft? Estoy impresionada con tu erudición, %PCName. ¿Estás dispuesto a renunciar al libro?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_ChroniclesNchuleft",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MG_NchuleftBook",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das a ella el libro.\" 3 \"Te quedas con el libro.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "946247231264014642",
+    "prev_id": "681413927109812574",
+    "next_id": "16493505187536318",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Realmente encontraste una copia? Excelente, ahora dame el libro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_ChroniclesNchuleft",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das el libro.\" 3 \"Te quedas el libro.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16493505187536318",
+    "prev_id": "946247231264014642",
+    "next_id": "1786816122756313471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Simplemente *tengo* que tener este libro para mi investigación. Usa el oro que te dí para encontrar una copia. Quizás uno de los libreros tenga una.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_NchuleftBook",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1786816122756313471",
+    "prev_id": "16493505187536318",
+    "next_id": "30876280701898211538",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Aquí tienes 250 septims para cubrir tus gastos. El tiempo es esencial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Player->AddItem Gold_001 250\r\nJournal MG_NchuleftBook 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30876280701898211538",
+    "prev_id": "1786816122756313471",
+    "next_id": "2946918012419552",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Supongo que tendré que conseguir que Bribanne Erien lo haga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2946918012419552",
+    "prev_id": "30876280701898211538",
+    "next_id": "26081231041180118731",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Es un raro tomo Enano. Ninguna de las sucursales del Gremio de Magos tiene una copia, y es simplemente *esencial* para mi investigación. ¿Estarías dispuesto a encontrar una copia para mí?",
+    "filters": [],
+    "script_text": "Choice \"Sí.\" 1 \"No.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26081231041180118731",
+    "prev_id": "2946918012419552",
+    "next_id": "221858775371129315",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "jobasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, Jobasha conoce el Crónicas de Nchuleft. Quizás Jobasha tenga una copia...",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "221858775371129315",
+    "prev_id": "26081231041180118731",
+    "next_id": "183046666343215",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Bookseller",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%Name no posee copias del Crónicas de Nchuleft. Habla con Jobasha en Vivec. Jobasha tiene muchos libros raros.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "183046666343215",
+    "prev_id": "221858775371129315",
+    "next_id": "113033264784513703",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Bookseller",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Prueba en los Libros Raros de Jobasha, en el Cantón del Mercado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "113033264784513703",
+    "prev_id": "183046666343215",
+    "next_id": "2861191472954228655",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Gremio de Magos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Prueba en los Libros Raros de Jobasha, en el Cantón del Mercado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2861191472954228655",
+    "prev_id": "113033264784513703",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Bookseller",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿El Crónicas de Nchuleft? Es un libro muy raro, pero podrías encontrar una copia en Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

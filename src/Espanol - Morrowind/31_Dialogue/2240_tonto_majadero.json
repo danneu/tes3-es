@@ -1,0 +1,282 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "tonto majadero",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18986276261249519220",
+    "prev_id": "",
+    "next_id": "13367950927332461",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya no volverá a ser un problema nunca más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "EB_Actor",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13367950927332461",
+    "prev_id": "18986276261249519220",
+    "next_id": "29324731118607449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Lo has hecho! Admiro tu poder de persuasión, amigo. Gracias por tu ayuda. Permíteme que te dé ésto como símbolo de mi aprecio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "EB_Actor",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Actor\" 80\r\nModDisposition 15\r\nRemoveItem \"Iron Shardskewer\" 1\r\nPlayer->AddItem \"Iron Shardskewer\" 1\r\n\"marcel maurard\"->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29324731118607449",
+    "prev_id": "13367950927332461",
+    "next_id": "20433326242228211354",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Le mataste? Bien, supongo que hay una manera de afrontar ese problema. Pero ahora tendré a los guardias por aquí haciendo preguntas, acosando a mis clientes. No necesito eso en absoluto. Aprecio que te librases de él, pero tenía que haber sido de otra manera. De todas formas, toma ésto. Y yo no te lo dí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "EB_Actor",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "marcel maurard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Actor\" 90\r\nModDisposition 5\r\nRemoveItem \"Gold_001\" 250\r\nPlayer->AddItem \"Gold_001\" 250"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20433326242228211354",
+    "prev_id": "29324731118607449",
+    "next_id": "1734227218211531010",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Oh, cómo detesto a ese ridículo hombre!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "EB_Actor",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "EB_Actor",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1734227218211531010",
+    "prev_id": "20433326242228211354",
+    "next_id": "974713722577228386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Crees que puedes? Éso me gustaría. ¡Haz que se vaya y tendré alguna gratificación para tí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Actor\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "974713722577228386",
+    "prev_id": "1734227218211531010",
+    "next_id": "2952574911355713556",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Quizás no tengas la habilidad suficiente. Comprendo. Quizás él tendrá una muerte horrible y todo estará bien hecho. Es posible, ya sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Actor\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2952574911355713556",
+    "prev_id": "974713722577228386",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No le vistes cuando entrastes? Es ese Marcel Maurard. Está todo el día fuera de mi tienda, vendiendo cosas ridículas. Me gustaría librarme de él, pero la ley dice que tiene sus derechos. ¿Quizás podrías encontrar una forma de echarle?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "EB_Actor",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Actor\" 20\r\nChoice \"Trataré de hacer que se vaya.\" 1 \"No puedo hacer nada por tí.\" 2"
+  }
+]

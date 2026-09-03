@@ -1,0 +1,386 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "entregar a este esclavo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16698213032559025308",
+    "prev_id": "",
+    "next_id": "185298859198819009",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vorar está muerto, eh? Bien, no es problema mío, en realidad. Sólo significa que mi deuda está perdonada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "vorar helas",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185298859198819009",
+    "prev_id": "16698213032559025308",
+    "next_id": "1009816624940419026",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Mataste a mi esclavo! ¡La necesitaba para los negocios!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Rabinna",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "StartCombat Player\r\nSetFight 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1009816624940419026",
+    "prev_id": "185298859198819009",
+    "next_id": "4298256092639324742",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que la vieja gatita estaba muerta. Ciertamente espero que te ocupases de las cosas con Vorar Helas. Él sabe que tú eres el responsable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Rabinna",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 108
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4298256092639324742",
+    "prev_id": "1009816624940419026",
+    "next_id": "41043841529232122",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que llevaste a aquella esclavo a unos abolicionistas. Eso me costará un montón de dinero, idiota. No puedo permitir que te vayas tan fácilmente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 114
+        }
+      }
+    ],
+    "script_text": "StartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "41043841529232122",
+    "prev_id": "4298256092639324742",
+    "next_id": "18926178251516316180",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que te ocupaste de eso por mí. Gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 108
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 109
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18926178251516316180",
+    "prev_id": "41043841529232122",
+    "next_id": "398516357382115214",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, consigue llevar a esa Khajiita a Balmora, de una manera u otra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "398516357382115214",
+    "prev_id": "18926178251516316180",
+    "next_id": "1882929519273112565",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Encontrarás a Helas en Balmora, en la parte este de la ciudad. Sólo dile que Relam Arinith te envió. Ten cuidado con esta esclavo, amigo. Vale más de lo que puedes imaginar. Esta Rabinna podría no parecer mucho, pero lo que cuenta es lo que lleva dentro. ¿Sabes lo que quiero decir?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SlaveMule\" 30\r\nAddTopic \"Relam Arinith\"\r\n\"Rabinna\"->AiFollowCell Player \"Balmora, Casa de Vorar Helas\" 0, 22, 19, 5, 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1882929519273112565",
+    "prev_id": "398516357382115214",
+    "next_id": "208023411785713753",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Muy mal. Eso significa que yo mismo tendré que llevarla allí. Tú te lo pierdes, amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SlaveMule\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208023411785713753",
+    "prev_id": "1882929519273112565",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, sólo un pequeño negocio sin terminar entre Vorar Helas y yo. Le debo mucho por un trato que hicimos hace mucho. Rabinna aquí debe servir como pago de la deuda, y más. Hay un montón de dinero en algunos de estos esclavos. ¿Estás interesado en el trabajo?",
+    "filters": [],
+    "script_text": "Journal \"MV_SlaveMule\" 20\r\nChoice \"Le entregaré a la esclavo por tí.\" 1 \"Lo siento, no me interesa.\" 2"
+  }
+]

@@ -1,0 +1,930 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ordenes selladas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20034229462474820018",
+    "prev_id": "",
+    "next_id": "149376357307638799",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rovone arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te estoy agradecido por advertirme de las decepciones de Odral Helvi.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "givenOrders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "149376357307638799",
+    "prev_id": "20034229462474820018",
+    "next_id": "296202473253148930",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rovone arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que Odral Helvi quiere apropiarse de mis tierras por medio de la falsificación dado que ha fracasado por la fuerza... Toma estos 500 draques por informarme de este asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HH_BankFraud 65\r\nPlayer->RemoveItem \"bk_TreasuryOrders\" 1\r\nAddItem bk_TreasuryOrders 1\r\nPlayer->AddItem Gold_001 500\r\nModDisposition 20\r\nSet givenOrders to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "296202473253148930",
+    "prev_id": "149376357307638799",
+    "next_id": "180998021140214117",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rovone arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entonces por qué dijiste que tenías unas ordenes selladas para mí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "180998021140214117",
+    "prev_id": "296202473253148930",
+    "next_id": "1688298001994222040",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rovone arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Odral Helvi quería entregar unas ordenes selladas a la Tesorería? Bien, dámelas entonces.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_treasuryorders",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Aquí están.\" 1 \"No es nada.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1688298001994222040",
+    "prev_id": "180998021140214117",
+    "next_id": "271409436291014541",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baren alen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya me diste las ordenes. No te preocupes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "givenOrders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "271409436291014541",
+    "prev_id": "1688298001994222040",
+    "next_id": "281932122229887588",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baren alen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estas ordenes están dirigidas a Diez... Hmm... Sí, ésto es muy interesante, %PCName. Aquí, toma estos 500 draques y olvídate de este asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HH_BankFraud 60\r\nPlayer->RemoveItem \"bk_TreasuryOrders\" 1\r\nAddItem bk_TreasuryOrders 1\r\nPlayer->AddItem Gold_001 500\r\nModDisposition 10\r\nSet givenOrders to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "281932122229887588",
+    "prev_id": "271409436291014541",
+    "next_id": "242225785832711663",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baren alen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pensé que dijiste que tenías unas ordenes selladas para mí... Obviamente estaba equivocado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "242225785832711663",
+    "prev_id": "281932122229887588",
+    "next_id": "1921831447147899575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baren alen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ordenes selladas? ¿De Odral Helvi? Bien, dámelas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_treasuryorders",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Aquí las tienes.\" 1 \"No es nada.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1921831447147899575",
+    "prev_id": "242225785832711663",
+    "next_id": "2750146521155725690",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has quebrantado las reglas de la Casa Hlaalu, dulzura. Brotan lágrimas de mis ojos cuando pienso en tu deslealtad. Quizás puedas expiar tus culpas y hacerlo todo mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2750146521155725690",
+    "prev_id": "1921831447147899575",
+    "next_id": "2125013205946413017",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya me has dado las ordenes, bola de carne.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "givenOrders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2125013205946413017",
+    "prev_id": "2750146521155725690",
+    "next_id": "2739311365729922850",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, bueno. Ahora tenemos algunas pruebas de la corrupción de Odral, pero lleva tiempo a los engranajes de la ley ponerse en marcha. Me aseguraré de que estas ordenes sean... editadas, selladas y entregadas a Tenisi Lladri. Por ser tan bueno y mantenerme informado, ¿por qué no aceptas este obsequio de 500 draques? Cómprate algo bonito por el Tío Crassius.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HH_BankFraud 55\r\nPlayer->RemoveItem \"bk_TreasuryOrders\" 1\r\nAddItem bk_TreasuryOrders 1\r\nPlayer->AddItem Gold_001 500\r\nModDisposition 15\r\nSet givenOrders to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2739311365729922850",
+    "prev_id": "2125013205946413017",
+    "next_id": "135999282311726679",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, yo no aconsejaría dárselas a Tenisi Lladri. No sabes en qué lío podrías meterte. No querría que te ocurriese nada, bola de carne.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135999282311726679",
+    "prev_id": "2739311365729922850",
+    "next_id": "2246649313111212287",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Así que te pidió que entregases las ordenes a Tenisi Lladri en vez de a Baren Alen, el funcionario de la Tesorería? Ésto es interesante. Dame a mí las ordenes a cambio, bola de carne, y yo me ocuparé de todo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_treasuryorders",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Aquí las tienes.\" 1 \"No me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2246649313111212287",
+    "prev_id": "135999282311726679",
+    "next_id": "22375172162712311",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tenisi lladri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya me diste las ordenes selladas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "givenOrders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22375172162712311",
+    "prev_id": "2246649313111212287",
+    "next_id": "16583268241678221964",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tenisi lladri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estas ordenes ya no están selladas. No es correcto leer los papeles privados de tu patrono. Me aseguraré de que Odral Helvi oye ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "UnsealedOdral1",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HH_BankFraud 50\r\nPlayer->RemoveItem \"bk_TreasuryOrders\" 1\r\nAddItem bk_TreasuryOrders 1\r\nModDisposition -10\r\nSet givenOrders to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16583268241678221964",
+    "prev_id": "22375172162712311",
+    "next_id": "30066127203142116381",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tenisi lladri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, bien. Aquí, toma estos 100 draques por hacer de mensajero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HH_BankFraud 50\r\nPlayer->RemoveItem \"bk_TreasuryOrders\" 1\r\nAddItem bk_TreasuryOrders 1\r\nPlayer->AddItem Gold_001 100\r\nModDisposition 10\r\nSet givenOrders to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30066127203142116381",
+    "prev_id": "16583268241678221964",
+    "next_id": "9502859172581137",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tenisi lladri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entonces por qué viniste aquí? ¿Estás bien? Hay un Templo aquí en Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9502859172581137",
+    "prev_id": "30066127203142116381",
+    "next_id": "2481256501198818341",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tenisi lladri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ordenes selladas? Bien, también podrías dármelas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_treasuryorders",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Aquí las tienes.\" 1 \"No es nada.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2481256501198818341",
+    "prev_id": "9502859172581137",
+    "next_id": "12738288473276418800",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "odral helvi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que no. Has sido expulsado. Hasta que no logres expiar tus culpas no tengo por qué discutir negocios contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12738288473276418800",
+    "prev_id": "2481256501198818341",
+    "next_id": "288462305170711990",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "odral helvi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo más ordenes selladas para que entregues.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_BankFraud",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "288462305170711990",
+    "prev_id": "12738288473276418800",
+    "next_id": "25341164732839914687",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "odral helvi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las entregaste a la persona equivocada. Se suponía que entregarías las ordenes selladas a Tenisi Lladri. No estoy seguro de confiarte más negocios.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_BankFraud",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Journal HH_BankFraud 110\r\nModPCFacRep 5 \"Hlaalu\"\r\nModDisposition -30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25341164732839914687",
+    "prev_id": "288462305170711990",
+    "next_id": "25400190621218821537",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "odral helvi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No debiste haber abierto las ordenes, %PCName, pero al menos las entregaste a la persona correcta. Podría tener más negocios que discutir contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "UnsealedOdral1",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HH_BankFraud",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal HH_BankFraud 100\r\nModPCFacRep 5 \"Hlaalu\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25400190621218821537",
+    "prev_id": "25341164732839914687",
+    "next_id": "2062734593918822",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "odral helvi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entregaste las ordenes? Bien. Tengo más negocios que discutir contigo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_BankFraud",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal HH_BankFraud 100\r\nModPCFacRep 5 \"Hlaalu\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2062734593918822",
+    "prev_id": "25400190621218821537",
+    "next_id": "1410730205592218439",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 4
+    },
+    "speaker_id": "odral helvi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Ya te he dado las ordenes. Llévaselas a Tenisi Lladri en la Tesorería Hlaalu de Vivec.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_BankFraud",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1410730205592218439",
+    "prev_id": "2062734593918822",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 4
+    },
+    "speaker_id": "odral helvi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Lleva estas ordenes selladas a la Tesorería Hlaalu de Vivec. Entrégaselas a Tenisi Lladri, la funcionaria ayudante. Hagas lo que hagas, NO se las entregues al jefe de la tesorería, Baren Alen. Ni a ningún otro. Éste es... un asunto trivial, y no tienes que importunar a nadie más que a la funcionaria ayudante.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_BankFraud",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal HH_BankFraud 10\r\nPlayer->AddItem \"bk_TreasuryOrders\" 1"
+  }
+]

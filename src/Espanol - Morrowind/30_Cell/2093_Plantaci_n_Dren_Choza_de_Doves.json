@@ -1,0 +1,986 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Plantación Dren, Choza de Doves",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3289650,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        100,
+        100,
+        100,
+        0
+      ],
+      "fog_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 104343,
+        "id": "Suvryn Doves",
+        "temporary": false,
+        "translation": [
+          3771.9783,
+          4509.1226,
+          14447.869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104344,
+        "id": "Arabhi",
+        "temporary": false,
+        "translation": [
+          3633.7546,
+          4281.2227,
+          14449.341
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8999976
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104345,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          3850.149,
+          4268.729,
+          14531.698
+        ],
+        "rotation": [
+          0.0,
+          0.20071286,
+          1.600467
+        ],
+        "destination": {
+          "translation": [
+            18639.309,
+            -53193.797,
+            728.287
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1834805
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104346,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3557.1104,
+          4540.4707,
+          14518.847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831872
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104347,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          3546.9436,
+          4529.878,
+          14511.682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104348,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          3599.438,
+          4539.815,
+          14525.587
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.182743
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104349,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          3553.6555,
+          4327.9233,
+          14536.992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831863
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104350,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          3569.9343,
+          4312.7075,
+          14537.302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104351,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          3556.1497,
+          4316.471,
+          14537.184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383186
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104352,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          3556.029,
+          4301.602,
+          14531.364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.133185
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104353,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          3566.9668,
+          4293.4854,
+          14531.593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.024998974
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104354,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          3556.9297,
+          4355.247,
+          14531.062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4838243
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104355,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          3584.619,
+          4171.8345,
+          14510.114
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          0.0
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104356,
+        "id": "ingred_netch_leather_01",
+        "temporary": true,
+        "translation": [
+          3562.217,
+          4335.1494,
+          14487.085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104357,
+        "id": "ingred_netch_leather_01",
+        "temporary": true,
+        "translation": [
+          3566.056,
+          4356.289,
+          14486.878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104358,
+        "id": "ingred_scales_01",
+        "temporary": true,
+        "translation": [
+          3561.578,
+          4299.4,
+          14486.812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831875
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104359,
+        "id": "ingred_scales_01",
+        "temporary": true,
+        "translation": [
+          3569.716,
+          4314.797,
+          14486.981
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104360,
+        "id": "chest_small_01_gold_50",
+        "temporary": true,
+        "translation": [
+          3558.4697,
+          4242.9165,
+          14492.222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104361,
+        "id": "chest_small_02_ingredie",
+        "temporary": true,
+        "translation": [
+          3557.8047,
+          4235.0938,
+          14539.024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104362,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3593.1567,
+          4229.123,
+          14466.624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104363,
+        "id": "light_de_lamp_04_128",
+        "temporary": true,
+        "translation": [
+          3636.4937,
+          4205.05,
+          14583.199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583308
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104364,
+        "id": "In_De_Shack_04",
+        "temporary": true,
+        "translation": [
+          3683.034,
+          4430.898,
+          14563.696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104365,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          3614.5767,
+          4532.123,
+          14478.295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104366,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3575.9412,
+          4447.2695,
+          14465.795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104367,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3619.5708,
+          4596.727,
+          14465.795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104368,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          3558.9143,
+          4291.391,
+          14520.538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104369,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3491.0186,
+          4862.0337,
+          14528.279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104370,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3637.5293,
+          4524.247,
+          14519.071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583308
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104371,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3664.8801,
+          4552.1406,
+          14519.071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831872
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104372,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3626.735,
+          4550.433,
+          14511.407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104373,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3565.7974,
+          4279.6196,
+          14487.571
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104374,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3619.5266,
+          4513.707,
+          14511.407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104375,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          3546.3594,
+          4266.32,
+          14548.097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.522787
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104376,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          3562.0278,
+          4276.1177,
+          14548.155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104377,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          3549.8943,
+          4286.532,
+          14547.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.87500006
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104378,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          3547.0452,
+          4298.202,
+          14547.221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104379,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          3544.1865,
+          4310.921,
+          14546.873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8331857
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104380,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          3721.4265,
+          4668.2715,
+          14483.366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999998
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104381,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          3771.9626,
+          4672.5874,
+          14483.366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.54999995
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104382,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          3564.6365,
+          4324.0854,
+          14536.982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831863
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104383,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3556.979,
+          4310.43,
+          14591.576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4748032
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104384,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3557.2212,
+          4345.8193,
+          14582.576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500002
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104385,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3555.816,
+          4273.791,
+          14582.576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500002
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104386,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3591.992,
+          4358.868,
+          14466.913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.975
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104387,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          3583.0925,
+          4516.2817,
+          14527.953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104388,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3544.4602,
+          4551.1553,
+          14518.235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Suvryn Doves",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104389,
+        "id": "light_de_lantern_08_177_01",
+        "temporary": true,
+        "translation": [
+          3587.006,
+          4614.255,
+          14609.28
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104390,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3589.785,
+          4613.8306,
+          14628.519
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Plantación Dren, Choza de Doves",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          3778,
+          4588,
+          14447
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3782,
+          4418,
+          14447
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3774,
+          4250,
+          14447
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3660,
+          4291,
+          14448
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3670,
+          4420,
+          14449
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYDQEAqA4AAAABAAMAAAACAAAABAMCAwAAAAQAoMuLuTfzGUAR"
+  }
+]

@@ -1,0 +1,1964 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Camonna Tong",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13737223031182340",
+    "prev_id": "",
+    "next_id": "1354715659174455717",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos un trato, amigo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1354715659174455717",
+    "prev_id": "13737223031182340",
+    "next_id": "1943525069197767313",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya hemos llegado a un acuerdo... ¿O has olvidado cuando accedí a respaldarte para Adalid?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_DrenHortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1943525069197767313",
+    "prev_id": "1354715659174455717",
+    "next_id": "1222913419505804",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Claro que he oído hablar de tí. Creo que podríamos trabajar juntos. Sí, cuanto más considero las posibilidades más creo que seríamos excelentes socios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 50\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1222913419505804",
+    "prev_id": "1943525069197767313",
+    "next_id": "24671539512724365",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes un buen argumento, pero la verdad es que ni me gustas ni confío en tí. ¿Cómo podría saber que entiendes cómo funciona nuestro negocio? ¿O que trabajas para un Morrowind libre del gobierno Imperial?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24671539512724365",
+    "prev_id": "1222913419505804",
+    "next_id": "19390208362503518031",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve cuando estés preparado para hacer una oferta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19390208362503518031",
+    "prev_id": "24671539512724365",
+    "next_id": "26616123212947528298",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, veo lo que quieres decir. Respeto tus métodos, %PCRace. Hasta que aprenda algo igualmente interesante sobre tí, estaría dispuesto a que trabajásemos juntos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 50\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26616123212947528298",
+    "prev_id": "19390208362503518031",
+    "next_id": "9116128841980112945",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si no tienes nada, no eres nada. Fuera de mi vista, n'wah.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9116128841980112945",
+    "prev_id": "26616123212947528298",
+    "next_id": "21867086260516458",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces has venido a hacer un trato, ¿verdad? ¿Qué tienes?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_drenblackmail",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Juntos la Casa Hlaalu y la Camonna Tong prosperarán.\" 1 \"Tengo unos papeles que creo que deberías ver.\" 3 \"Nada... todavía.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21867086260516458",
+    "prev_id": "9116128841980112945",
+    "next_id": "27594247512263210936",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces has venido a hacer un trato, ¿verdad? ¿Qué tienes?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Juntos la Casa Hlaalu y la Camonna Tong prosperarán.\" 1 \"Nada... todavía.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27594247512263210936",
+    "prev_id": "21867086260516458",
+    "next_id": "2909926877150216860",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué pena!, parece que has sido expulsado de la Casa Hlaalu. Cuando logres expiar tus culpas, vuelve a hablar conmigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2909926877150216860",
+    "prev_id": "27594247512263210936",
+    "next_id": "834312189174612450",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Usa tu rango e influencia para ayudar al pueblo de Vvardenfell.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "834312189174612450",
+    "prev_id": "2909926877150216860",
+    "next_id": "7188160771830629224",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Iba a pedirte que hablases con mi hermano, Orvas Dren, pero ahora me traes las noticias de su muerte. Si realmente está muerto, no hay nada que me detenga a la hora de nombrarte como el siguiente Gran Maestro de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Orvas Dren Druglord",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 110\r\nPCRaiseRank \"Hlaalu\"\r\nPCRaiseRank \"Hlaalu\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7188160771830629224",
+    "prev_id": "834312189174612450",
+    "next_id": "14807917288444646",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, oí que eres el Adalid de la Casa Hlaalu. No podrías ostentar ese rango si Orvas Dren no lo deseara. Puesto que ya tienes algún acuerdo con Orvas Dren, te nombraré nuevo Gran Maestro de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 110\r\nPCRaiseRank \"Hlaalu\"\r\nPCRaiseRank \"Hlaalu\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14807917288444646",
+    "prev_id": "7188160771830629224",
+    "next_id": "22583368082715200",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te has ganado el respaldo de mi hermano. No deseo saber cómo lo has hecho. Sólo espero que uses la Casa Hlaalu y tus conexiones en la Camonna Tong con sabiduría y un poco de compasión. Te nombraré nuevo Gran Maestro de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 100\r\nPCRaiseRank \"Hlaalu\"\r\nPCRaiseRank \"Hlaalu\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22583368082715200",
+    "prev_id": "14807917288444646",
+    "next_id": "2452743022597673",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, si quieres ser Gran Maestro de la Casa Hlaalu en algo más que el nombre, debes alcanzar un acuerdo con mi hermano, Orvas Dren.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2452743022597673",
+    "prev_id": "22583368082715200",
+    "next_id": "22726317182703524416",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el Gremio de Ladrones tradicional de Morrowind. Antecede al Gremio de Ladrones del Imperio, pero es más brutal y aprovecha cualquier oportunidad para interferir con el Imperio. Si vas a ser el Gran Maestro de la Casa Hlaalu en algo más que el nombre, debes alcanzar un acuerdo con mi hermano, Orvas Dren, que lidera la Camonna Tong. No le mates si puedes.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22726317182703524416",
+    "prev_id": "2452743022597673",
+    "next_id": "1257229501185421585",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el sindicato criminal nativo de Morrowind. Son toscos e implacables, y tienen conexiones en los altos rangos de la Casa Hlaalu. La Camonna Tong compite directamente con el Gremio de Ladrones por el control del comercio ilegal, y la Camonna Tong no tolerará la competencia. Comparado con la Camonna Tong, el Gremio de Ladrones es relativamente decente y honorable, ciertamente menos brutal. No aceptan a extranjeros como miembros. Ólvidate de eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1257229501185421585",
+    "prev_id": "22726317182703524416",
+    "next_id": "1104969302050528718",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dicen que alguien propinó un duro golpe a la Camonna Tong en el Club del Consejo. Nadie parece saber qué ocurrió. Probablemente fue el Gremio de Ladrones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Balmora; Journal town_balmora >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1104969302050528718",
+    "prev_id": "1257229501185421585",
+    "next_id": "1385713072441928090",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el viejo sindicato criminal aquí en Morrowind. Y, como todo el mundo por aquí sabe, hay una guerra de bandas entre el Gremio de Ladrones y la Camonna Tong. En Balmora, la Camonna Tong se encuentra en el club llamado Club del Consejo. Cuídate si vas allí. No son una gente muy agradable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Balmora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1385713072441928090",
+    "prev_id": "1104969302050528718",
+    "next_id": "14312423936408737",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dicen que alguien golpeó a la Camonna Tong en el Club del Consejo. Duro. Y los guardias DICEN que están muy preocupados y que siguen todas las pistas... Pero de alguna manera no parecen muy sinceros. ¿Y Larrius Varro? ¿Campeón del Fuerte Moonmoth? Ha estado diciendo: 'Hice un juramento para parar la corrupción, pero parece que los dioses decidieron cumplirlo por mí.' ¿Y sabes lo que es divertido? Alguien dijo que TE vio hablando con Larrius Varro varias veces últimamente. ¿Una coincidencia? No lo creo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Thieves Guild; PC Thieves Guild; Journal town_balmora >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14312423936408737",
+    "prev_id": "1385713072441928090",
+    "next_id": "239288811463417269",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dicen que alguien golpeó a la Camonna Tong en el Club del Consejo. Duro. Y los guardias DICEN que están muy preocupados y que siguen todas las pistas... Pero de alguna manera no parecen muy sinceros. ¿Y Larrius Varro? ¿Campeón del Fuerte Moonmoth? Ha estado diciendo: 'Hice un juramento para parar la corrupción, pero parece que los dioses decidieron cumplirlo por mí.' ¿Y sabes lo que es divertido? Alguien dijo que TE vio hablando con Larrius Varro varias veces últimamente. ¿Una coincidencia? No lo creo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Thieves Guild; PC Thieves Guild; Journal town_balmora >= 30\r\nModDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "239288811463417269",
+    "prev_id": "14312423936408737",
+    "next_id": "216095021620120358",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como probablemente sepas, la Camonna Tong es el viejo sindicato criminal en Morrowind. Y, como TODOS saben por aquí, el Gremio de Ladrones está en guerra con la Camonna Tong. Somos la nueva banda en la ciudad, y la Camonna Tong quiere que seamos la banda muerta y desaparecida. Si estás buscando a la Camonna Tong, su guarida de Balmora es el club llamado Club del Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Thieves Guild; PC Thieves Guild; Journal town_balmora >= 20; \r\nJournal town_balmora 27"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "216095021620120358",
+    "prev_id": "239288811463417269",
+    "next_id": "24012156903174214081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el viejo sindicato criminal en Morrowind. Y, como TODOS saben por aquí, el Gremio de Ladrones está en guerra con la Camonna Tong. Somos la nueva banda en la ciudad, y la Camonna Tong quiere que seamos la banda muerta y desaparecida. Si estás buscando a la Camonna Tong, su guarida de Balmora es el club llamado Club del Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Thieves Guild; Journal town_balmora >= 20; \r\nJournal town_balmora 27"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24012156903174214081",
+    "prev_id": "216095021620120358",
+    "next_id": "185852436823019760",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el viejo sindicato criminal aquí, en Morrowind.. No son una gente muy agradable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Thieves Guild; Journal town_balmora >= 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185852436823019760",
+    "prev_id": "24012156903174214081",
+    "next_id": "3760199492699529688",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora, Club del Consejo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo somos una sociedad de hombres de negocios. Somos Dunmer, y estamos orgullosos de ello. Estamos cansados de ver Morrowind plagado de forasteros que no entienden nada de Morrowind. Y estamos cansados de tratar de explicar ésto, una y otra y otra vez, a extranjeros ignorantes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3760199492699529688",
+    "prev_id": "185852436823019760",
+    "next_id": "17026168722497010402",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora, Club del Consejo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo somos una sociedad de hombres de negocios. Somos Dunmer, y estamos orgullosos de ello. Estamos cansados de ver Morrowind plagado de forasteros que no entienden nada de Morrowind. Y estamos cansados de tratar de explicar ésto, una y otra y otra vez, a extranjeros ignorantes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17026168722497010402",
+    "prev_id": "3760199492699529688",
+    "next_id": "3259215565324102821",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo somos nativos que intentan llevarse bien. No es fácil con todos los forasteros ignorantes metiendo las narices donde no les incumbe. ¿Puedo decírtelo más claro, extranjero?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3259215565324102821",
+    "prev_id": "17026168722497010402",
+    "next_id": "1319117628142329591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos Dunmer y estamos orgullosos. Estamos cansados de ver Morrowind gobernado por foráneos que no entienden nada sobre Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1319117628142329591",
+    "prev_id": "3259215565324102821",
+    "next_id": "19171205961958032069",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo somos una sociedad de hombres de negocios. No es que sea asunto tuyo, extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19171205961958032069",
+    "prev_id": "1319117628142329591",
+    "next_id": "296021768956978305",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo somos una sociedad de hombres de negocios. Somos Dunmer, y estamos orgullosos de ello. Estamos cansados de ver Morrowind plagado de forasteros que no entienden nada de Morrowind. Y estamos cansados de tratar de explicar ésto, una y otra y otra vez, a extranjeros ignorantes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "296021768956978305",
+    "prev_id": "19171205961958032069",
+    "next_id": "58886059356326117",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es conocida por su brutal desprecio por la vida humana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "58886059356326117",
+    "prev_id": "296021768956978305",
+    "next_id": "20589279011394316407",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es conocida por su brutal desprecio por la vida humana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20589279011394316407",
+    "prev_id": "58886059356326117",
+    "next_id": "1227712016142353514",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es conocida por su brutal desprecio por la vida humana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1227712016142353514",
+    "prev_id": "20589279011394316407",
+    "next_id": "20180233892533732018",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong está en competencia directa con el Gremio de Ladrones por el control del comercio ilegal, y han jurado exterminar a los advenedizos recién llegados extranjeros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20180233892533732018",
+    "prev_id": "1227712016142353514",
+    "next_id": "6795106412993330954",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong está en competencia directa con el Gremio de Ladrones por el control del comercio ilegal, y han jurado exterminar a los advenedizos recién llegados extranjeros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6795106412993330954",
+    "prev_id": "20180233892533732018",
+    "next_id": "1546726685274118388",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong está en competencia directa con el Gremio de Ladrones por el control del comercio ilegal, y han jurado exterminar a los advenedizos recién llegados extranjeros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1546726685274118388",
+    "prev_id": "6795106412993330954",
+    "next_id": "26147238052882116039",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong ha crecido en poder y crueldad desde la ocupación Imperial, y tienen gran influencia en los altos rangos de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26147238052882116039",
+    "prev_id": "1546726685274118388",
+    "next_id": "21539123011796521191",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong ha crecido en poder y crueldad desde la ocupación Imperial, y tienen gran influencia en los altos rangos de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21539123011796521191",
+    "prev_id": "26147238052882116039",
+    "next_id": "15706170801568314814",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong ha crecido en poder y crueldad desde la ocupación Imperial, y tienen gran influencia en los altos rangos de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15706170801568314814",
+    "prev_id": "21539123011796521191",
+    "next_id": "17918230441145421827",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el sindicato criminal nativo de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17918230441145421827",
+    "prev_id": "15706170801568314814",
+    "next_id": "270621619140704473",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el sindicato criminal nativo de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "270621619140704473",
+    "prev_id": "17918230441145421827",
+    "next_id": "678349172275314556",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el sindicato criminal nativo de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "678349172275314556",
+    "prev_id": "270621619140704473",
+    "next_id": "23552160212753218805",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el sindicato criminal nativo de Morrowind. Han crecido en poder y crueldad desde la ocupación Imperial y tienen gran influencia en los altos rangos de la Casa Hlaalu. La Camonna Tong está en competencia directa con el Gremio de Ladrones por el control del comercio ilegal, y han jurado exterminar a los advenedizos recién llegados extranjeros. La Camonna Tong es conocida por su brutal desprecio por la vida humana.",
+    "filters": [],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23552160212753218805",
+    "prev_id": "678349172275314556",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el sindicato criminal nativo de Morrowind. Han crecido en poder y crueldad desde la ocupación Imperial y tienen gran influencia en los altos rangos de la Casa Hlaalu. La Camonna Tong está en competencia directa con el Gremio de Ladrones por el control del comercio ilegal, y han jurado exterminar a los advenedizos recién llegados extranjeros. La Camonna Tong es conocida por su brutal desprecio por la vida humana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Less",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; thieves; rogues; acrobats;"
+  }
+]

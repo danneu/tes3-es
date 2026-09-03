@@ -1,0 +1,55 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "convencido a mi hijo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2644813540383817125",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathasa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Excelente! Se oía como una pelea, y por tu aspecto parece que te has llevado la peor parte. No importa. Te doy las gracias por tus esfuerzos. Aquí, toma ésto. Creo que será útil incluso para tí, vampiro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "VA_VampRich",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampRich\" 80\r\nplayer->additem \"ring_fathasa_unique\" 1"
+  }
+]

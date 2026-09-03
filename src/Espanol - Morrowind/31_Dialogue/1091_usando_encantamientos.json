@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "usando encantamientos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26013205492634623851",
+    "prev_id": "",
+    "next_id": "173387992191823361",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los objetos encantados son totalmente fiables. Siempre funcionan. Pero cuanto más hábil es el encantador más eficientemente usa el objeto la carga mágica de su gema de alma inherente. Los encantadores póco hábiles rápidamente agotan el poder de los objetos que usan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173387992191823361",
+    "prev_id": "26013205492634623851",
+    "next_id": "5407210102090225657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los objetos encantados son totalmente fiables. Siempre funcionan. Pero cuanto más hábil es el encantador más eficientemente usa el objeto la carga mágica de su gema de alma inherente. Los encantadores póco hábiles rápidamente agotan el poder de los objetos que usan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5407210102090225657",
+    "prev_id": "173387992191823361",
+    "next_id": "48812294432311440",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los objetos encantados son totalmente fiables. Siempre funcionan. Pero cuanto más hábil es el encantador más eficientemente usa el objeto la carga mágica de su gema de alma inherente. Los encantadores póco hábiles rápidamente agotan el poder de los objetos que usan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "48812294432311440",
+    "prev_id": "5407210102090225657",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los objetos encantados son totalmente fiables. Siempre funcionan. Pero cuanto más hábil es el encantador más eficientemente usa el objeto la carga mágica de su gema de alma inherente. Los encantadores póco hábiles rápidamente agotan el poder de los objetos que usan.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  }
+]

@@ -1,0 +1,2170 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Mournhold, Casa de Geon Auline",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        86,
+        66,
+        58,
+        0
+      ],
+      "sunlight_color": [
+        26,
+        23,
+        21,
+        0
+      ],
+      "fog_color": [
+        36,
+        47,
+        49,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 2930,
+        "id": "Geon Auline",
+        "temporary": false,
+        "translation": [
+          68.06905,
+          394.48685,
+          -114.85388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2931,
+        "id": "In_MH_door_01",
+        "temporary": false,
+        "translation": [
+          127.993935,
+          -143.57684,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -492.84912,
+            1020.8186,
+            284.4471
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5000001
+          ],
+          "cell": "Mournhold, Barrio Paraíso"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2932,
+        "id": "silver dagger_droth_unique_a",
+        "temporary": false,
+        "translation": [
+          37.152344,
+          274.91373,
+          -66.78757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2933,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2934,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2935,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2936,
+        "id": "in_MH_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2937,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2938,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2939,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2940,
+        "id": "in_MH_int_stairs_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2941,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          128.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2942,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2943,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2944,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2945,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2946,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2947,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2948,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2949,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2950,
+        "id": "in_MH_int_rail_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2951,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          -98.8304,
+          -95.354355,
+          -11.864189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2952,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          -222.41042,
+          255.07819,
+          -5.347158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2953,
+        "id": "active_de_r_bed_06",
+        "temporary": true,
+        "translation": [
+          -115.055534,
+          260.089,
+          -353.0592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.11239
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2954,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          10.792296,
+          248.55324,
+          -383.91605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2955,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -187.43785,
+          545.2986,
+          5.9787674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2956,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -62.037796,
+          343.18695,
+          -80.85131
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.658186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2957,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -98.356705,
+          598.5338,
+          -6.0543838
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2123876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2958,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -61.685055,
+          595.9298,
+          -2.9837654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8853977
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2959,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -95.36816,
+          593.92773,
+          -10.315548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2960,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -104.74294,
+          600.80945,
+          -10.315548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2961,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -118.3434,
+          600.6776,
+          -10.315548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2962,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -135.7422,
+          593.5759,
+          0.975829
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2963,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -80.50823,
+          598.9562,
+          -16.899841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2964,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -204.30556,
+          261.77994,
+          -105.60252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2965,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          126.280594,
+          592.6294,
+          -365.37274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2966,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          124.3877,
+          517.3598,
+          -47.41205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2967,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          69.56111,
+          319.3325,
+          -80.84784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2968,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -8.7054,
+          268.9149,
+          -96.10152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2969,
+        "id": "Furn_De_r_Table_09",
+        "temporary": true,
+        "translation": [
+          -165.23154,
+          125.67769,
+          -359.39856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "scale": 0.85
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2970,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -1.8366438,
+          11.588327,
+          -127.55555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2971,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -18.163055,
+          281.07733,
+          -130.53326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2972,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          427.23462,
+          -50.336655,
+          5.97876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2973,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -7.0118594,
+          522.6044,
+          -383.45004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2974,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          150.65857,
+          78.74656,
+          -383.45
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2975,
+        "id": "chest_small_01_gold_50",
+        "temporary": true,
+        "translation": [
+          -172.13728,
+          518.2555,
+          -281.93427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "scale": 0.75000006,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2976,
+        "id": "chest_small_01_ingred10",
+        "temporary": true,
+        "translation": [
+          78.88802,
+          548.5427,
+          -93.54998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2977,
+        "id": "chest_small_02_silverwa",
+        "temporary": true,
+        "translation": [
+          170.11795,
+          480.9987,
+          -45.51291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2978,
+        "id": "de_r_closet_01_fcloth01",
+        "temporary": true,
+        "translation": [
+          183.0429,
+          262.60632,
+          -304.22415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2979,
+        "id": "de_r_drawers_01_fcloth",
+        "temporary": true,
+        "translation": [
+          -142.06082,
+          529.09247,
+          -335.32962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2980,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          24.459389,
+          539.6236,
+          -250.02122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2981,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -2.9349685,
+          257.0459,
+          -48.86988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3269916
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2982,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -184.76917,
+          287.27765,
+          -326.66342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05000066
+        ],
+        "scale": 1.0300001,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2983,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -183.06647,
+          222.0187,
+          -325.62857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331863
+        ],
+        "scale": 0.98,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2984,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -169.28137,
+          154.78943,
+          -316.3544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.826991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2985,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          -77.43823,
+          -80.975426,
+          -261.84384
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2986,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -66.60578,
+          -73.99522,
+          -281.34702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2987,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          -83.87173,
+          -79.3077,
+          -262.84378
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          6.2831855
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2988,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          -90.049934,
+          -79.96761,
+          -264.3439
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          1.5707964
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2989,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -95.580666,
+          -79.86349,
+          -264.34378
+        ],
+        "rotation": [
+          6.2831855,
+          4.712389,
+          1.5707964
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2990,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -101.320045,
+          -78.00692,
+          -262.84378
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          6.2831855
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2991,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -108.05362,
+          -79.47408,
+          -262.84378
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2992,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -118.80208,
+          -70.87559,
+          -281.34702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2993,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -91.84063,
+          -83.70835,
+          -270.70007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2994,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          -130.73042,
+          565.9478,
+          -127.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2995,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          122.836426,
+          508.83798,
+          -50.243942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.88000005,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2996,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          -149.63855,
+          530.76447,
+          -267.86545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2997,
+        "id": "furn_de_tapestry_01",
+        "temporary": true,
+        "translation": [
+          361.46176,
+          -106.4061,
+          67.007996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.79
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2998,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -233.7805,
+          477.86258,
+          58.833397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2999,
+        "id": "flora_plant_04",
+        "temporary": true,
+        "translation": [
+          -129.88788,
+          570.76733,
+          -83.186386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3000,
+        "id": "flora_plant_02",
+        "temporary": true,
+        "translation": [
+          415.36078,
+          562.3775,
+          -344.4007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.83000004,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3001,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -237.57516,
+          250.33401,
+          -192.17644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3002,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          419.07367,
+          562.62964,
+          -384.1421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.85
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3003,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -161.75601,
+          -42.807194,
+          -340.4088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0581875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3004,
+        "id": "de_r_chest_01_drink01",
+        "temporary": true,
+        "translation": [
+          334.52057,
+          69.87547,
+          -361.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5134296e-07
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3005,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          450.1206,
+          64.223045,
+          -348.67004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4499996
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3006,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          448.56882,
+          2.3908195,
+          -348.67004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3007,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          418.0918,
+          -42.931133,
+          -348.67004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2499998
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3008,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -14.46185,
+          288.69724,
+          -62.09885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.533185
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3009,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -15.447385,
+          289.16464,
+          -61.298668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22500001
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3010,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -13.947625,
+          284.32794,
+          -60.235035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ],
+        "scale": 0.79,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3011,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          10.721359,
+          275.63617,
+          -61.291893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3012,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -37.85366,
+          -17.074776,
+          -83.84889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3581853
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3013,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -67.8504,
+          -56.70015,
+          -102.877556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8581853
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3014,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -121.86477,
+          -51.616333,
+          -92.67005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8249998
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3015,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -140.83931,
+          -14.618002,
+          -101.8453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.06681347
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3016,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          142.07747,
+          501.8137,
+          7.103591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.74,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3017,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -21.96259,
+          261.57144,
+          -51.64283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3018,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          191.88664,
+          482.57675,
+          5.0622506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3019,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          119.18715,
+          522.79846,
+          -1.5220836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "scale": 1.19,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3020,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          89.064514,
+          535.8781,
+          -45.798954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6674289
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3021,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -191.15019,
+          9.7705,
+          -93.21946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8081865
+        ],
+        "scale": 1.34,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3022,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -188.4432,
+          10.247212,
+          -105.82688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7581863
+        ],
+        "scale": 1.34,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3023,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -186.68414,
+          8.99316,
+          -118.81219
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8081865
+        ],
+        "scale": 1.34,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3024,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -192.3493,
+          81.728935,
+          -88.718864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3331861
+        ],
+        "scale": 1.3000001,
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3025,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -45.666832,
+          276.57126,
+          -53.39656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000737
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3026,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          99.42318,
+          533.2444,
+          14.4563055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7000003
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3027,
+        "id": "Expensive_shirt_Mournhold",
+        "temporary": true,
+        "translation": [
+          -114.69427,
+          552.7722,
+          -286.6334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3028,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -161.21454,
+          127.74804,
+          -331.78912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3029,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -206.35481,
+          216.18056,
+          -74.38338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3030,
+        "id": "bk_ArkayTheEnemy",
+        "temporary": true,
+        "translation": [
+          -204.40594,
+          216.79828,
+          -80.37696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831864
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3031,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -207.26118,
+          253.78256,
+          -150.17584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2123892
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3032,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -210.37535,
+          250.26248,
+          -169.14908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6391277e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3033,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -4.8994956,
+          382.99185,
+          111.472855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6391277e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3034,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -3.9461865,
+          127.511055,
+          110.88513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6391277e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3035,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -3.7927454,
+          -68.17897,
+          -191.5279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6391277e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3036,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          128.1847,
+          -295.1885,
+          70.717896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3037,
+        "id": "silver dagger_iryon_unique",
+        "temporary": true,
+        "translation": [
+          36.69583,
+          266.62625,
+          -66.964134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "Geon Auline",
+        "health_left": 500,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3038,
+        "id": "silver dagger_othril_unique",
+        "temporary": true,
+        "translation": [
+          35.734726,
+          250.69359,
+          -66.78757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "Geon Auline",
+        "health_left": 500,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3039,
+        "id": "silver dagger_rathalas_unique",
+        "temporary": true,
+        "translation": [
+          36.15075,
+          258.52203,
+          -66.78757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "Geon Auline",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Mournhold, Casa de Geon Auline",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 17
+    },
+    "points": [
+      {
+        "location": [
+          130,
+          -66,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          256,
+          -5,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          385,
+          113,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          110,
+          138,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -131,
+          187,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -93,
+          59,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          168,
+          317,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          25,
+          487,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -156,
+          473,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          386,
+          401,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          254,
+          527,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          58,
+          399,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          19,
+          117,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -107,
+          428,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          18,
+          -13,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -107,
+          45,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          344,
+          -14,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYpQIA9AIlAAAAAQAAAAMAAgkEAAAABgUAAAAIAwcHCgsMAAAADQ8AAAAODBAOAAAADgAAAA8AL1lm5vuS9cysL5lBliPkAyRW8u3M7GZ+Q+UHsszMdwBI"
+  }
+]

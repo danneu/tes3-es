@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Retorta",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2721162422103420538",
+    "prev_id": "",
+    "next_id": "82092542548841264",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una retorta es un recipiente con un capuchón en forma de pico usada en proceso alquímicos para transformar, purificar o refinar materias primas y convertirlas en las sustancias sublimes usadas en las preparaciones alquímicas.",
+    "filters": [],
+    "script_text": ";alchemist"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "82092542548841264",
+    "prev_id": "2721162422103420538",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una retorta es un recipiente con un capuchón en forma de pico usada en proceso alquímicos para transformar, purificar o refinar materias primas y convertirlas en las sustancias sublimes usadas en las preparaciones alquímicas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  }
+]

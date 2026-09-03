@@ -1,0 +1,572 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Barenziah",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15721143111880630211",
+    "prev_id": "",
+    "next_id": "1407611073062124071",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, sí, claro. Te oí la p-p-primera vez.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1407611073062124071",
+    "prev_id": "15721143111880630211",
+    "next_id": "31797312402003819100",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31797312402003819100",
+    "prev_id": "1407611073062124071",
+    "next_id": "2827023796230924877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El cuerpo de nuestra Madre ha sido encontrado muerto. Descubriremos al culpable y será castigado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "barenziah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2827023796230924877",
+    "prev_id": "31797312402003819100",
+    "next_id": "1136312021023616700",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ella es la Reina Madre de Mournhold, Nuestra Madre Real.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1136312021023616700",
+    "prev_id": "2827023796230924877",
+    "next_id": "1186326851656115360",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí... la madre del joven rey Helseth. He oído que ha fallecido. Es lo que tiene ser mortal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "barenziah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1186326851656115360",
+    "prev_id": "1136312021023616700",
+    "next_id": "22259772022263795",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí... la madre del joven rey Helseth. Una mujer fascinante. Mortal, pero fascinante.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22259772022263795",
+    "prev_id": "1186326851656115360",
+    "next_id": "28528325502552915720",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy Barenziah. ¿Te ha creado confusión?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28528325502552915720",
+    "prev_id": "22259772022263795",
+    "next_id": "1236120674119920",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmpf... esa tiene oídos en todas partes. La gente la adora. Siempre lo ha hecho. Y aparentemente se ha mantenido alejada de la política desde su regreso a Mournhold. Pero no te confundas: sabe lo esencial sobre este pueblo. Sin duda una mujer muy experimentada.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1236120674119920",
+    "prev_id": "28528325502552915720",
+    "next_id": "111501171790810307",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me agrada su compañía. Quizá sea uno de los pocos. Diré esto: es una persona muy querida por la gente de la ciudad. Deberían recordar quien merece verdaderamente su amor y admiración. Alabada sea nuestra Señora de la Misericordia.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "111501171790810307",
+    "prev_id": "1236120674119920",
+    "next_id": "3394269483246932210",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El cuerpo de Barenziah fue encontrado muerto. El asesino será llevado ante la justicia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "barenziah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3394269483246932210",
+    "prev_id": "111501171790810307",
+    "next_id": "8255178241471527339",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, la Reina Madre. ¿Has hablado con ella? Normalmente la encontrarás en sus aposentos aquí en palacio. Una mujer interesante. Tiene el mismo agudo intelecto que su hijo, el rey.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8255178241471527339",
+    "prev_id": "3394269483246932210",
+    "next_id": "3168113153385613401",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me han dicho que la gran señora ha sido asesinada. Esto es una pérdida para todo Morrowind. No tengo palabras para expresar mi tristeza hacia este suceso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "barenziah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3168113153385613401",
+    "prev_id": "8255178241471527339",
+    "next_id": "556722800107945429",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahh... la Señora Barenziah. Bueno, una excelente mujer. Ha sido un placer para mí haberla conocido durante tanto tiempo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "556722800107945429",
+    "prev_id": "3168113153385613401",
+    "next_id": "450300232628024133",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡He oído que ha sido asesinada! Triste, tristes noticias. Todo Mournhold llora por ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "barenziah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "450300232628024133",
+    "prev_id": "556722800107945429",
+    "next_id": "18427971232014231",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos estábamos muy excitados cuando la Señora Barenziah regresó a Mournhold. Por supuesto, trajo a su hijo con ella. Es maravilloso tener de nuevo a una mujer con tanto encanto y gracia en Palacio.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18427971232014231",
+    "prev_id": "450300232628024133",
+    "next_id": "9406622106025659",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Es genial tener a la Señora viviendo de nuevo entre nosotros! Siempre a sido una mujer para el pueblo, y nunca ha tenido esos aires de realeza.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9406622106025659",
+    "prev_id": "18427971232014231",
+    "next_id": "1944113034632710210",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Es genial tener a la Señora viviendo de nuevo entre nosotros! Todos los Dunmer parecen quererla de verdad, y veo por qué. Es una mujer sagaz.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1944113034632710210",
+    "prev_id": "9406622106025659",
+    "next_id": "14764289002944928090",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una excelente mujer. Somos afortunados de tenerla de vuelta en Mournhold. Sé que se ha escrito mucho sobre ella, pero no te creas todo lo que leas. La belleza de esa mujer sólo es igualada por su gracia y sabiduría. Una pena que no le transmitiera eso a su hijo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14764289002944928090",
+    "prev_id": "1944113034632710210",
+    "next_id": "2225719176108157211",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, sin duda es bueno que esté de nuevo de vuelta entre nuestra gente. Mournhold ha pasado demasiado tiempo sin ella.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2225719176108157211",
+    "prev_id": "14764289002944928090",
+    "next_id": "127372562627617141",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, aquí, todos los Dunmer parecen felices de que esté de vuelta. Supongo que veo por qué. Una mujer lista, que no ha sido arruinada por su realeza. ¿Sabes lo que quiero decir?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "127372562627617141",
+    "prev_id": "2225719176108157211",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "effe_tei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ella es la Reina Madre -- madre del rey Hlaalu Helseth. También es la viuda del General Symmachus, el gran héroe Dunmer, y antigua reina por pleno derecho en Wayrest. Hace muchos años abdicó y se retiró de la vida pública a este lugar con su hijo. Ahora que su hijo se ha convertido en rey, sería de esperar que respetara su consejo y experiencia... o no. Yo no hago caso a MI madre.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,4834 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Suran, Ranosa Gilvayn: Camisero",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 54496,
+        "id": "ranosa gilvayn",
+        "temporary": false,
+        "translation": [
+          -580.1582,
+          161.65044,
+          138.97069
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54497,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -384.0,
+          512.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            54434.766,
+            -50157.906,
+            285.08163
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54498,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -384.0,
+          512.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            54502.18,
+            -50155.445,
+            565.688
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54499,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -649.22266,
+          231.65506,
+          165.97667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54500,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -393.22256,
+          231.65506,
+          165.97667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54501,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -457.22256,
+          231.65506,
+          165.97668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54502,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -521.2226,
+          231.65506,
+          165.977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54503,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -585.22266,
+          231.65506,
+          165.97665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54504,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          -713.22266,
+          231.65506,
+          166.03638
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54505,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          -713.22266,
+          167.65508,
+          166.02313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54506,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          -329.22256,
+          231.65506,
+          166.02309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54507,
+        "id": "p_detect_creatures_s",
+        "temporary": true,
+        "translation": [
+          -318.2659,
+          222.6414,
+          215.22356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54508,
+        "id": "p_disease_resistance_c",
+        "temporary": true,
+        "translation": [
+          -335.0422,
+          229.40019,
+          215.22356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54509,
+        "id": "p_disease_resistance_c",
+        "temporary": true,
+        "translation": [
+          -320.0627,
+          248.24214,
+          215.22356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54510,
+        "id": "p_cure_common_s",
+        "temporary": true,
+        "translation": [
+          -342.506,
+          249.11,
+          215.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54511,
+        "id": "p_fortify_fatigue_b",
+        "temporary": true,
+        "translation": [
+          -348.20374,
+          218.58664,
+          213.40956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54512,
+        "id": "p_restore_fatigue_b",
+        "temporary": true,
+        "translation": [
+          -366.09503,
+          243.84625,
+          213.40956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54513,
+        "id": "p_restore_health_c",
+        "temporary": true,
+        "translation": [
+          -353.36258,
+          234.05984,
+          215.22356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54514,
+        "id": "p_restore_health_c",
+        "temporary": true,
+        "translation": [
+          -366.96216,
+          218.9039,
+          215.22356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54515,
+        "id": "potion_t_bug_musk_01",
+        "temporary": true,
+        "translation": [
+          -404.99966,
+          219.63965,
+          208.54324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54516,
+        "id": "potion_t_bug_musk_01",
+        "temporary": true,
+        "translation": [
+          -394.53635,
+          220.0145,
+          208.54324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54517,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          -388.07462,
+          241.99925,
+          207.1175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54518,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -408.7636,
+          244.13065,
+          210.79512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54519,
+        "id": "iron longsword",
+        "temporary": true,
+        "translation": [
+          -437.756,
+          258.1049,
+          199.18748
+        ],
+        "rotation": [
+          0.0,
+          0.014601603,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54520,
+        "id": "steel mace",
+        "temporary": true,
+        "translation": [
+          -451.2355,
+          252.06151,
+          200.20883
+        ],
+        "rotation": [
+          0.031415924,
+          6.0213857,
+          3.3004177
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54521,
+        "id": "steel tanto",
+        "temporary": true,
+        "translation": [
+          -470.966,
+          243.84592,
+          199.7839
+        ],
+        "rotation": [
+          6.265732,
+          0.119320385,
+          3.0997047
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54522,
+        "id": "steel longbow",
+        "temporary": true,
+        "translation": [
+          -488.39954,
+          229.85701,
+          200.34364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54523,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          -521.03876,
+          201.66232,
+          199.55591
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54524,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          -504.9812,
+          204.01855,
+          199.55591
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54525,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          -509.95898,
+          201.38412,
+          199.55591
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54526,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          -512.17883,
+          204.68323,
+          199.55591
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54527,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          -516.45325,
+          204.39458,
+          199.55591
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54528,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          -502.35406,
+          204.80533,
+          199.55591
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54529,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          -514.4879,
+          204.17914,
+          199.55591
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54530,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          -519.18646,
+          206.08318,
+          199.55591
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54531,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          -507.0294,
+          201.6529,
+          199.55591
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54532,
+        "id": "chitin short bow",
+        "temporary": true,
+        "translation": [
+          -530.5806,
+          234.80228,
+          201.10382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54533,
+        "id": "chitin arrow",
+        "temporary": true,
+        "translation": [
+          -562.2398,
+          205.86008,
+          199.50238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54534,
+        "id": "chitin arrow",
+        "temporary": true,
+        "translation": [
+          -549.7418,
+          205.16393,
+          199.50238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54535,
+        "id": "chitin arrow",
+        "temporary": true,
+        "translation": [
+          -546.8475,
+          202.74796,
+          199.50238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54536,
+        "id": "chitin arrow",
+        "temporary": true,
+        "translation": [
+          -544.0149,
+          206.05635,
+          199.50238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54537,
+        "id": "chitin arrow",
+        "temporary": true,
+        "translation": [
+          -552.12476,
+          207.58337,
+          199.50238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54538,
+        "id": "chitin arrow",
+        "temporary": true,
+        "translation": [
+          -554.50037,
+          204.72029,
+          199.50238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54539,
+        "id": "chitin arrow",
+        "temporary": true,
+        "translation": [
+          -556.5986,
+          208.35124,
+          199.50238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54540,
+        "id": "chitin arrow",
+        "temporary": true,
+        "translation": [
+          -559.0025,
+          207.11453,
+          199.50238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54541,
+        "id": "steel crossbow",
+        "temporary": true,
+        "translation": [
+          -579.0766,
+          226.13377,
+          201.20349
+        ],
+        "rotation": [
+          0.3281219,
+          1.6009831,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54542,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -602.4449,
+          218.71307,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54543,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -604.5362,
+          207.30151,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54544,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -605.0703,
+          209.41734,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54545,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -606.4066,
+          211.01164,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54546,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -602.92285,
+          213.17159,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54547,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -606.1301,
+          214.37508,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54548,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -603.7791,
+          215.53578,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54549,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -606.01385,
+          232.55826,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54550,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -605.861,
+          216.91132,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54551,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -605.45245,
+          220.05994,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54552,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -603.60754,
+          221.50688,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54553,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -603.48834,
+          223.22551,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54554,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -603.8341,
+          224.77849,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54555,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -605.2775,
+          226.46861,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54556,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -603.02686,
+          227.56319,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54557,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -602.0585,
+          229.39864,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54558,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -604.4215,
+          230.87436,
+          199.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54559,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -621.84863,
+          210.61102,
+          199.04
+        ],
+        "rotation": [
+          0.0,
+          1.2007865,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54560,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -627.353,
+          233.6019,
+          199.04015
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54561,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -630.3808,
+          236.18326,
+          199.04015
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54562,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -624.4528,
+          236.63095,
+          199.04015
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54563,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -621.299,
+          235.37274,
+          199.04
+        ],
+        "rotation": [
+          0.0,
+          1.2007865,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54564,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -630.6127,
+          214.88637,
+          199.04
+        ],
+        "rotation": [
+          0.0,
+          1.2007865,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54565,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -624.9431,
+          216.36057,
+          199.04
+        ],
+        "rotation": [
+          0.0,
+          1.2007865,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54566,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -618.71014,
+          215.50673,
+          199.04
+        ],
+        "rotation": [
+          0.0,
+          1.2007865,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54567,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -634.4494,
+          209.15819,
+          199.04
+        ],
+        "rotation": [
+          0.0,
+          1.2007865,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54568,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -627.8954,
+          210.46854,
+          199.04
+        ],
+        "rotation": [
+          0.0,
+          1.2007865,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54569,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -617.6497,
+          237.80827,
+          199.04
+        ],
+        "rotation": [
+          0.0,
+          1.2007865,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54570,
+        "id": "silver dart",
+        "temporary": true,
+        "translation": [
+          -634.29193,
+          236.62811,
+          199.04
+        ],
+        "rotation": [
+          0.0,
+          1.2007865,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 24,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54571,
+        "id": "common_pants_01",
+        "temporary": true,
+        "translation": [
+          -648.4887,
+          217.1597,
+          198.9841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54572,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          -668.0175,
+          247.02477,
+          198.59137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54573,
+        "id": "common_pants_03",
+        "temporary": true,
+        "translation": [
+          -680.34,
+          246.85439,
+          198.2846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54574,
+        "id": "common_pants_04",
+        "temporary": true,
+        "translation": [
+          -670.3594,
+          218.27484,
+          198.59137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54575,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          -696.80804,
+          228.4716,
+          198.65111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54576,
+        "id": "common_shirt_02",
+        "temporary": true,
+        "translation": [
+          -694.6835,
+          199.26181,
+          198.6511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54577,
+        "id": "common_shirt_03",
+        "temporary": true,
+        "translation": [
+          -724.16516,
+          230.6818,
+          197.95161
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54578,
+        "id": "common_shirt_04",
+        "temporary": true,
+        "translation": [
+          -726.18713,
+          202.34282,
+          198.65111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54579,
+        "id": "common_shoes_02",
+        "temporary": true,
+        "translation": [
+          -697.38654,
+          176.76324,
+          199.05878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000007
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54580,
+        "id": "common_shoes_03",
+        "temporary": true,
+        "translation": [
+          -703.9003,
+          150.87468,
+          199.11928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54581,
+        "id": "common_shoes_04",
+        "temporary": true,
+        "translation": [
+          -727.13885,
+          172.6836,
+          198.9084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000004
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54582,
+        "id": "common_shoes_05",
+        "temporary": true,
+        "translation": [
+          -729.2896,
+          145.39859,
+          199.23572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54583,
+        "id": "pick_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -948.1584,
+          78.701454,
+          221.04582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54584,
+        "id": "pick_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -950.13904,
+          74.67385,
+          221.04582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54585,
+        "id": "pick_apprentice_01",
+        "temporary": true,
+        "translation": [
+          -950.5996,
+          87.1138,
+          220.97324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831875
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54586,
+        "id": "pick_apprentice_01",
+        "temporary": true,
+        "translation": [
+          -949.9909,
+          83.476166,
+          221.07294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831875
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54587,
+        "id": "pick_master",
+        "temporary": true,
+        "translation": [
+          -947.3074,
+          66.70681,
+          220.75925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54588,
+        "id": "pick_master",
+        "temporary": true,
+        "translation": [
+          -948.58545,
+          70.18192,
+          220.75925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54589,
+        "id": "probe_apprentice_01",
+        "temporary": true,
+        "translation": [
+          -946.7037,
+          106.400444,
+          220.58427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54590,
+        "id": "probe_apprentice_01",
+        "temporary": true,
+        "translation": [
+          -944.9729,
+          101.28665,
+          220.58427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831875
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54591,
+        "id": "probe_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -947.1536,
+          117.91559,
+          220.15149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54592,
+        "id": "probe_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -945.4006,
+          112.40914,
+          220.15149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54593,
+        "id": "probe_master",
+        "temporary": true,
+        "translation": [
+          -947.5245,
+          123.26768,
+          220.02072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831854
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54594,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          -952.2552,
+          156.06755,
+          219.40555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54595,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          -963.26965,
+          143.57959,
+          219.63979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54596,
+        "id": "repair_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -949.20636,
+          186.9092,
+          219.01651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54597,
+        "id": "repair_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -961.1887,
+          172.68271,
+          218.97734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54598,
+        "id": "repair_master_01",
+        "temporary": true,
+        "translation": [
+          -956.0104,
+          202.60036,
+          219.31155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54599,
+        "id": "repair_prongs",
+        "temporary": true,
+        "translation": [
+          -949.75946,
+          215.70282,
+          219.53195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54600,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -956.69324,
+          76.0815,
+          179.37105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54601,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -948.344,
+          73.05336,
+          184.23706
+        ],
+        "rotation": [
+          4.283185,
+          5.9831867,
+          3.8999996
+        ],
+        "scale": 0.5,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54602,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -954.0556,
+          81.82225,
+          182.24223
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          4.0999994
+        ],
+        "scale": 0.6,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54603,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -960.64404,
+          73.03113,
+          183.44232
+        ],
+        "rotation": [
+          5.6831856,
+          2.2000008,
+          3.9999995
+        ],
+        "scale": 0.71000004,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54604,
+        "id": "chitin boots",
+        "temporary": true,
+        "translation": [
+          -954.3272,
+          116.22637,
+          174.38948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831853
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54605,
+        "id": "chitin_mask_helm",
+        "temporary": true,
+        "translation": [
+          -948.0137,
+          153.4271,
+          180.14484
+        ],
+        "rotation": [
+          4.349561,
+          5.8831863,
+          5.0831857
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54606,
+        "id": "chitin_shield",
+        "temporary": true,
+        "translation": [
+          -961.1471,
+          190.71999,
+          177.39626
+        ],
+        "rotation": [
+          1.4901161e-08,
+          6.0831857,
+          2.883187
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54607,
+        "id": "netch_leather_helm",
+        "temporary": true,
+        "translation": [
+          -965.6184,
+          94.870056,
+          226.5802
+        ],
+        "rotation": [
+          5.883186,
+          0.20000008,
+          3.8831868
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54608,
+        "id": "netch_leather_gauntlet_right",
+        "temporary": true,
+        "translation": [
+          -955.61444,
+          113.48913,
+          263.5729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999995
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54609,
+        "id": "netch_leather_gauntlet_left",
+        "temporary": true,
+        "translation": [
+          -958.5538,
+          126.02547,
+          263.6613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54610,
+        "id": "newtscale_cuirass",
+        "temporary": true,
+        "translation": [
+          -961.37354,
+          152.69545,
+          265.66043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831866
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54611,
+        "id": "iron_cuirass",
+        "temporary": true,
+        "translation": [
+          -954.69293,
+          200.02065,
+          265.70154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983184
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 2000,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54612,
+        "id": "de_p_desk_01_gavin",
+        "temporary": true,
+        "translation": [
+          -73.273544,
+          384.0,
+          441.6027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54613,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -78.84605,
+          415.89514,
+          460.84793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4853982
+        ],
+        "scale": 0.8,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54614,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          -77.804306,
+          373.47037,
+          462.50613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "scale": 0.88000005,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54615,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -650.8771,
+          155.22578,
+          447.83475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "scale": 1.21,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54616,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -608.19183,
+          97.39846,
+          447.1659
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.2600001,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54617,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -675.52423,
+          142.75793,
+          453.23163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.71239
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54618,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -630.134,
+          117.70902,
+          453.23163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54619,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -677.4722,
+          72.384415,
+          459.46643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000048
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54620,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -644.79767,
+          67.27794,
+          462.23874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000087
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54621,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -629.17584,
+          72.0387,
+          461.01883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54622,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -413.02673,
+          67.561775,
+          431.3086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.33,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54623,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -474.48468,
+          65.267944,
+          431.3086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3100001,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54624,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -444.31146,
+          77.686844,
+          431.3086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3100001,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54625,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -351.34082,
+          58.79464,
+          448.0218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54626,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -346.90552,
+          78.00258,
+          449.04645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54627,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -379.54105,
+          63.860363,
+          448.0218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54628,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -363.173,
+          66.694,
+          449.046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8834314
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54629,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -470.73807,
+          64.496704,
+          484.69772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.512388
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54630,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -457.97302,
+          77.1165,
+          484.69772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1123887
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54631,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -482.9314,
+          76.840225,
+          484.69772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54632,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -394.3384,
+          75.74622,
+          481.591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54633,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -417.57077,
+          79.46464,
+          482.22937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54634,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -406.32916,
+          68.03114,
+          481.84244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54635,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          -469.42343,
+          75.95601,
+          520.1439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54636,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          -451.0963,
+          65.428604,
+          520.1439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54637,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -432.2712,
+          65.934875,
+          519.7179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54638,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -415.82758,
+          75.39917,
+          519.95667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0977893
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54639,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -386.91544,
+          69.82281,
+          520.96716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54640,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -348.9104,
+          70.21485,
+          475.65332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "scale": 0.87000006,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54641,
+        "id": "crate_01_de_weapons",
+        "temporary": true,
+        "translation": [
+          -330.83347,
+          82.59895,
+          164.99988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54642,
+        "id": "crate_01_de_mclothes",
+        "temporary": true,
+        "translation": [
+          -406.75464,
+          79.366745,
+          164.99988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54643,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -337.01596,
+          77.19523,
+          203.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0835047
+        ],
+        "scale": 1.2600001,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54644,
+        "id": "com_sack_02_gold_100",
+        "temporary": true,
+        "translation": [
+          -404.66107,
+          78.129265,
+          217.92694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54645,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -334.7879,
+          127.84301,
+          167.50685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4992378
+        ],
+        "scale": 1.22,
+        "owner": "ranosa gilvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54646,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          384.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54647,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -896.0,
+          384.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54648,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          128.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54649,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -896.0,
+          128.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54650,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          128.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54651,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -959.0197,
+          138.03313,
+          208.46552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54652,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          384.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54653,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          128.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54654,
+        "id": "in_hlaalu_room_door1",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          128.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54655,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          384.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54656,
+        "id": "in_hlaalu_hall_rail",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          256.0,
+          511.86575
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54657,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -132.80305,
+          395.5097,
+          422.0525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54658,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          -655.32794,
+          106.07845,
+          417.76794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6123896
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54659,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -655.911,
+          181.19363,
+          422.0525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.012389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54660,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -583.4515,
+          94.818436,
+          422.0525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7292039
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54661,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -408.80573,
+          70.82741,
+          464.61615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099999905
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54662,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          512.0,
+          255.98022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54663,
+        "id": "In_Hlaalu_Room_Door4",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          384.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54664,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          512.0,
+          511.98022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54665,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -32.0,
+          704.0,
+          480.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54666,
+        "id": "light_com_lantern_02_Off",
+        "temporary": true,
+        "translation": [
+          -926.818,
+          422.049,
+          231.9
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3825955
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1130102784,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54667,
+        "id": "crate_02_bottle05_5",
+        "temporary": true,
+        "translation": [
+          -937.5828,
+          432.38113,
+          164.92001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54668,
+        "id": "crate_01_steel_armor",
+        "temporary": true,
+        "translation": [
+          -937.64197,
+          360.88992,
+          161.08003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "scale": 0.88000005,
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54669,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -354.2316,
+          136.25797,
+          167.50685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9992377
+        ],
+        "scale": 1.22,
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54670,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -337.01596,
+          77.19523,
+          217.39128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.100319
+        ],
+        "scale": 1.2600001,
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54671,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -652.0607,
+          154.39886,
+          448.3937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54672,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -607.5765,
+          114.75,
+          446.14096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54673,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -634.5603,
+          148.06946,
+          446.81528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831857
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54674,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -610.5866,
+          79.75151,
+          446.08325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831856
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54675,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          -699.00256,
+          102.18186,
+          451.7055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54676,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -656.3511,
+          120.0258,
+          466.57172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.300001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54677,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -848.31976,
+          253.24283,
+          131.4045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.2900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54678,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          -525.4407,
+          240.85979,
+          385.2547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.48
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54679,
+        "id": "active_de_p_bed_14",
+        "temporary": true,
+        "translation": [
+          -616.46924,
+          412.91296,
+          420.64108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54680,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -689.8016,
+          414.12332,
+          448.0736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.19,
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54681,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -85.25455,
+          336.506,
+          476.145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4993114
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54682,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -433.79178,
+          75.868835,
+          482.62128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7002704
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54683,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -444.72946,
+          71.884895,
+          484.69772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3955746
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54684,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -190.92307,
+          383.91052,
+          388.9199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54685,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -526.88354,
+          366.1663,
+          131.4021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54686,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -537.56067,
+          125.636566,
+          131.4021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54687,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          127.26696,
+          255.43892,
+          131.4021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54688,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -127.92681,
+          384.3084,
+          131.4021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54689,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -333.0046,
+          80.22315,
+          520.8957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54690,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -357.38214,
+          80.82547,
+          520.8957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54691,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -346.1882,
+          65.834724,
+          520.8957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54692,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          125.19181,
+          209.80782,
+          367.15488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 1.13
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54693,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          -141.13794,
+          135.31177,
+          597.9506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.997788
+        ],
+        "scale": 1.13
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54694,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -139.18385,
+          139.46036,
+          617.3718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.997788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54695,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -642.036,
+          434.486,
+          634.712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54696,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -691.4365,
+          250.25978,
+          388.92004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54697,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -688.9851,
+          251.94946,
+          437.8556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54698,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -687.69525,
+          252.80742,
+          443.2902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54699,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          166.51419,
+          413.98218,
+          181.81393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54700,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          167.80405,
+          414.84015,
+          187.24858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54701,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          164.06277,
+          412.29248,
+          132.87845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54702,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          162.50697,
+          90.613266,
+          181.32224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.114601
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54703,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          163.76088,
+          89.70353,
+          186.75684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2146022
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54704,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          162.55867,
+          89.83137,
+          132.38669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2146022
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54705,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -940.2593,
+          284.84003,
+          181.50253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54706,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -938.9694,
+          285.698,
+          186.93712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54707,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -942.7107,
+          283.15033,
+          132.56699
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54708,
+        "id": "Light_De_Lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -931.39545,
+          362.4097,
+          225.20802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54709,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -965.556,
+          77.039,
+          284.69
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4993114
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54710,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          -643.52246,
+          433.24936,
+          616.01544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 1.13
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54711,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          -378.86786,
+          66.31592,
+          483.10855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54712,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          124.10227,
+          216.16263,
+          369.46964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54713,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -133.29636,
+          265.4874,
+          269.54294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54714,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          -468.18274,
+          123.71017,
+          367.15488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 1.13
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54715,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -468.65402,
+          129.63792,
+          369.63446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54716,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          -164.2558,
+          264.0867,
+          242.64586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54717,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -648.93726,
+          249.15639,
+          215.2
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.082399
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54718,
+        "id": "furn_de_p_bench_04",
+        "temporary": true,
+        "translation": [
+          -335.1412,
+          172.235,
+          151.71584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54719,
+        "id": "bookskill_marksman3",
+        "temporary": true,
+        "translation": [
+          -187.7314,
+          255.59714,
+          267.70947
+        ],
+        "rotation": [
+          1.0707963,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.55,
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54720,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -21.257875,
+          135.33037,
+          622.35767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54721,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -384.18158,
+          20.423042,
+          622.35767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54722,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -634.56244,
+          20.423042,
+          622.35767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54723,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -745.91504,
+          132.34583,
+          622.35767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54724,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -745.91504,
+          379.95065,
+          622.35767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54725,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -134.92233,
+          492.54697,
+          622.35767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54726,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -21.257875,
+          380.39798,
+          622.35767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54727,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -134.5567,
+          20.423042,
+          622.35767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54728,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          124.27773,
+          19.288477,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54729,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          235.66927,
+          134.11499,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54730,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          235.66927,
+          380.27823,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54731,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          119.541626,
+          491.4595,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54732,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -643.11444,
+          491.4595,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54733,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -895.36993,
+          491.4595,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54734,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -1006.1024,
+          377.67194,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54735,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -1006.1024,
+          133.28032,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54736,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -888.685,
+          18.01092,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54737,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -636.85754,
+          18.01092,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54738,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -379.1388,
+          18.01092,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54739,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          -128.70639,
+          502.35544,
+          244.5748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54740,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          -636.8741,
+          501.84216,
+          498.25504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54741,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          -387.051,
+          56.092,
+          430.859
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54742,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -390.97516,
+          60.987732,
+          430.88004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54743,
+        "id": "chest_small_02_rndgold",
+        "temporary": true,
+        "translation": [
+          -340.907,
+          175.109,
+          176.585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 30
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54744,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          384.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54745,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          128.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54746,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          384.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54747,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          128.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54748,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -275.00217,
+          132.02774,
+          364.37012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54749,
+        "id": "In_Hlaalu_Room_Door3",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          384.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54750,
+        "id": "light_com_lantern_01_Off",
+        "temporary": true,
+        "translation": [
+          -925.52637,
+          448.7612,
+          232.80263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.000221
+        ],
+        "owner": "ranosa gilvayn",
+        "health_left": 1123024896,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Suran, Ranosa Gilvayn: Camisero",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 13
+    },
+    "points": [
+      {
+        "location": [
+          -807,
+          93,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -813,
+          360,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -568,
+          373,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -257,
+          387,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          97,
+          346,
+          146
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          87,
+          177,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -108,
+          123,
+          229
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -255,
+          142,
+          372
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -414,
+          155,
+          390
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -608,
+          275,
+          389
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -419,
+          317,
+          389
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -231,
+          382,
+          389
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -530,
+          93,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYvQEA4BoAAAABAAAADAACAwQFBgcICgAAAAkICwAAAAAMACDLzDxgw8ysIDOQBeQDmYEsL/lmZjaALg=="
+  }
+]

@@ -1,0 +1,1065 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "algo especial",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "104481231387131116",
+    "prev_id": "",
+    "next_id": "204186042278416672",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Falura Llervu es tuya ahora. Haz lo que quieras con ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 600; CHOICE 6;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "204186042278416672",
+    "prev_id": "104481231387131116",
+    "next_id": "15517172812159024624",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por la dulce Alma. Espero no encontrarme con otro mercader tan perspicaz como tú, o acabaré pagándote por MIS mercancías. Aunque aceptaré tú oferta y te doy las gracias por tu compra. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado deberías hablar con Falura Llervu, dale los regalos: las ropas exquisitas y el almizcle de insectos Telvanni, y explícale que ha de seguirte al campamento Zainab para conocer a su futuro esposo, el Ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 600; CHOICE 6; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\naddtopic \"Falura Llervu\"\r\nplayer->removeitem \"gold_001\" 600\r\nadditem \"gold_001\" 600\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15517172812159024624",
+    "prev_id": "204186042278416672",
+    "next_id": "2491289151521720320",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sabes regatear. Pero me gusta ver un cliente feliz. Aceptaré tu oferta y gracias por tu compra. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado deberías hablar con Falura Llervu y explicarle que tiene que seguirte al campamento Zainab para conocer a su futuro esposo, el Ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 800
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 800; CHOICE 5; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\naddtopic \"Falura Llervu\"\r\nplayer->removeitem \"gold_001\" 800\r\nadditem \"gold_001\" 800\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2491289151521720320",
+    "prev_id": "15517172812159024624",
+    "next_id": "13343197331608628177",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Sí. Creo que es un precio justo. Gracias por tu compra y vuelve pronto. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado debes hablar con Falura Llervu, darle los regalos: las ropas exquisitas y el almizcle de insectos Telvanni, y explicarle que ha de seguirte hasta el campamento Zainab para conocer a su futuro esposo, el Ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1000; CHOICE 4; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\naddtopic \"Falura Llervu\"\r\nplayer->removeitem \"gold_001\" 1000\r\nadditem \"gold_001\" 1000\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13343197331608628177",
+    "prev_id": "2491289151521720320",
+    "next_id": "2649923720198211995",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por supuesto, por supuesto. Pero no tardes mucho. Estoy seguro de que podría venderla por el doble a otro cliente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; CHOICE 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2649923720198211995",
+    "prev_id": "13343197331608628177",
+    "next_id": "3109297432254624828",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien... Como me gustas, aceptaré 1100 draques. Gracias por tu compra y vuelve pronto. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado debes hablar con Falura Llervu, darle los regalos: las ropas exquisitas y el almizcle de insectos Telvanni, y explicarle que ha de seguirte hasta el campamento Zainab para conocer a su futuro esposo, el Ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1200
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1200; CHOICE 2; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\nplayer->removeitem \"gold_001\" 1100\r\nadditem \"gold_001\" 1100\r\naddtopic \"Falura Llervu\"\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3109297432254624828",
+    "prev_id": "2649923720198211995",
+    "next_id": "2577918821384810419",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Gracias por tu compra y vuelve pronto. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado debes hablar con Falura Llervu, darle los regalos: las ropas exquisitas y el almizcle de insectos Telvanni, y explicarle que ha de seguirte hasta el campamento Zainab para conocer a su futuro esposo, el Ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1200
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1200; CHOICE 2; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\nplayer->removeitem \"gold_001\" 1200\r\nadditem \"gold_001\" 1200\r\naddtopic \"Falura Llervu\"\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2577918821384810419",
+    "prev_id": "3109297432254624828",
+    "next_id": "23488311441865222646",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy seguro de que no tardarás mucho en aumentar los fondos. Estaremos aquí, esperando, hasta que vuelvas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23488311441865222646",
+    "prev_id": "2577918821384810419",
+    "next_id": "61482966266706458",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes el Almizcle de Insectos Telvanni? Excelente. No, no me lo des. Se lo darás a ella cuando la hayas comprado. Ahora. Deja que te dé mi precio. Por este soberbio espécimen, diestramente entrenado para desempeñar su papel en tu pequeña treta, estoy encantada de aceptar de tí la modesta suma de 1200 draques. Y sólo te ofrezco este precio especial por mi amistad con Sonummu Zabamat.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcMercantile",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 600; PC Mercantile >= 80; \r\nChoice \"Permite que considere tu oferta.\" 3 \"Te daré 600 draques.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "61482966266706458",
+    "prev_id": "23488311441865222646",
+    "next_id": "6143165652095425846",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes el Almizcle de Insectos Telvanni? Excelente. No, no me lo des. Se lo darás a ella cuando la hayas comprado. Ahora. Deja que te dé mi precio. Por este soberbio espécimen, diestramente entrenado para desempeñar su papel en tu pequeña treta, estoy encantada de aceptar de tí la modesta suma de 1200 draques. Y sólo te ofrezco este precio especial por mi amistad con Sonummu Zabamat.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 800
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcMercantile",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 800; PC Mercantile >= 60;\r\nChoice \"Permite que considere tu oferta.\" 3 \"Te daré 800 draques.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6143165652095425846",
+    "prev_id": "61482966266706458",
+    "next_id": "726713543322634580",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes el Almizcle de Insectos Telvanni? Excelente. No, no me lo des. Se lo darás a ella cuando la hayas comprado. Ahora. Deja que te dé mi precio. Por este soberbio espécimen, diestramente entrenado para desempeñar su papel en tu pequeña treta, estoy encantada de aceptar de tí la modesta suma de 1200 draques. Y sólo te ofrezco este precio especial por mi amistad con Sonummu Zabamat.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1200
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcMercantile",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1200; PC Mercantile >= 40;  \r\nChoice \"Permite que considere tu oferta.\" 3 \"Te daré 1000 draques.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "726713543322634580",
+    "prev_id": "6143165652095425846",
+    "next_id": "2820723446314879775",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes el Almizcle de Insectos Telvanni? Excelente. No, no me lo des. Se lo darás a ella cuando la hayas comprado. Ahora. Deja que te dé mi precio. Por este soberbio espécimen, diestramente entrenado para desempeñar su papel en tu pequeña treta, estoy encantada de aceptar de tí la modesta suma de 1200 draques. Y sólo te ofrezco este precio especial por mi amistad con Sonummu Zabamat.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1200
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1200; \r\nChoice \"La compraré por 1200 draques.\" 2 \"¿Aceptarás 1100 draques?\" 7 \"Permite que considere tu oferta.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2820723446314879775",
+    "prev_id": "726713543322634580",
+    "next_id": "1676112532884610181",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes el Almizcle de Insectos Telvanni? Excelente. No, no me lo des. Se lo darás a ella cuando la hayas comprado. Ahora. Deja que te dé mi precio. Por este soberbio espécimen, diestramente entrenado para desempeñar su papel en tu pequeña treta, estoy encantada de aceptar de tí la modesta suma de 1200 draques. Y sólo te ofrezco este precio especial por mi amistad con Sonummu Zabamat.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1200
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1200; \r\nChoice \"La compraré por 1200 draques.\" 2 \"Permite que considere tu oferta.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1676112532884610181",
+    "prev_id": "2820723446314879775",
+    "next_id": "208061514417349254",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes el Almizcle de Insectos Telvanni? Excelente. No, no me lo des. Se lo darás a ella cuando la hayas comprado. Ahora. Deja que te dé mi precio. Por este soberbio espécimen, diestramente entrenado para desempeñar su papel en tu pequeña treta, estoy encantada de aceptar de tí la modesta suma de 1200 draques. Y sólo te ofrezco este precio especial por mi amistad con Sonummu Zabamat.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1200
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_001\" < 1200; \r\nChoice \"No tengo tanto. \"1 \"Permite que considere tu oferta.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208061514417349254",
+    "prev_id": "1676112532884610181",
+    "next_id": "2835389051537227090",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Esto no funcionará a no ser que lo hagamos a mi manera. No puedes hacer que cambie de parecer. Cuando me hayas traído el perfume de Almizcle de Insectos Telvanni que te pedí, entonces Falura Llervu estará preparada, y entonces, y sólo entonces, discutiremos su precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2835389051537227090",
+    "prev_id": "208061514417349254",
+    "next_id": "145446561201129080",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Estas ropas son perfectas. Quédatelas. Se las darás a ella cuando la hayas comprado. Pero necesito un poco más de tiempo para adiestrar a Falura Llervu para que haga las funciones de una dama Telvanni de alta cuna. ¡Sé justo lo que necesitamos! ¡Vete y consigue una botella de perfume de almizcle de insectos Telvanni! Prueba con Bildren Areleth el Apotecario, aquí en Tel Aruhn o Jolda la Apotecaria, en Tel Mora. ¡Eso hará a Falura Llervu completamente irresistible! ¡Vete! ¡Deprisa!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "exquisite_shirt_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "exquisite_skirt_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "exquisite_shoes_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 30; item \"exquisite_shirt_01\" >= 1; item \"exquisite_skirt_01\" >= 1; item \"exquisite_shoes_01\" >= 1; \r\nJournal \"B3_ZainabBride\" 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "145446561201129080",
+    "prev_id": "2835389051537227090",
+    "next_id": "17711726492724879",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Esto no funcionará a no ser que lo hagamos a mi manera. No puedes hacer que cambie de parecer. Cuando tengas una camisa exquisita, una falda exquisita y unos zapatos exquisitos para vestir a Falura Llervu, entonces discutiremos su precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17711726492724879",
+    "prev_id": "145446561201129080",
+    "next_id": "1568529021376323888",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Necesitas que una esclavo se haga pasar por una dama Telvanni de alta cuna? Por la dulce Alma, que Sonummu Zabamat y sus astutos planes... Tengo la esclava que quieres, Falura Llervu, una bonita chica Dunmer. Pero antes debes conseguir una camisa exquisita, una falda exquisita y unos zapatos exquisitos para vestirla. Ve a conseguir estas ropas exquisitas y tráelas, y entonces discutiremos un precio por ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 25; \r\nJournal \"B3_ZainabBride\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1568529021376323888",
+    "prev_id": "17711726492724879",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero todo lo que tenemos en este momento son esclavos caseros comunes. ¿Te gustaría que te hablase de ellos?",
+    "filters": [],
+    "script_text": "; Savile Imayn ;"
+  }
+]

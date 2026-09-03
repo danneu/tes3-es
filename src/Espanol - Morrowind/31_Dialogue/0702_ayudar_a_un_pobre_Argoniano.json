@@ -1,0 +1,351 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ayudar a un pobre Argoniano",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "84092785070793714",
+    "prev_id": "",
+    "next_id": "654225224257706600",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo lo que deseo es encontrar a la gente que quiera ayudarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_FakeSlave",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_FakeSlave",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "654225224257706600",
+    "prev_id": "84092785070793714",
+    "next_id": "2428720341764014777",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, gracias, gracias. Eres muy amable con Tul. No como los guardias de la Plantación Dren, y el cruel, el cruel Orvas Dren, el poderoso señor allí. Y los malvados hermanos Ienith, tan crueles, tan crueles. Gracias por ayudarme a huir de ellos.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 40\r\nAddTopic \"Lámparas Gemelas\"\r\nAiFollow Player 0,35350,-37899,-673,0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2428720341764014777",
+    "prev_id": "654225224257706600",
+    "next_id": "1200857251798013404",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, gracias, gracias. Eres muy amable con Tul. No como los guardias de la Plantación Dren, y el cruel, el cruel Orvas Dren, el poderoso señor allí. Y los malvados hermanos Ienith, tan crueles, tan crueles. Gracias por ayudarme a huir de ellos.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps3",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 40\r\nAddTopic \"Lámparas Gemelas\"\r\nAiFollow Player 0,35350,-37899,-673,0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1200857251798013404",
+    "prev_id": "2428720341764014777",
+    "next_id": "1230317812860918762",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, gracias, gracias. Eres muy amable con Tul. No como los guardias de la Plantación Dren, y el cruel, el cruel Orvas Dren, el poderoso señor allí. Y los malvados hermanos Ienith, tan crueles, tan crueles. Gracias por ayudarme a huir de ellos.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 45\r\nAiFollow Player 0,35350,-37899,-673,0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1230317812860918762",
+    "prev_id": "1200857251798013404",
+    "next_id": "5596160032549621512",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bah... ¡No necesito tu ayuda! ¡Fuera de mi vista, entrometido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 50\r\nModDisposition -20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5596160032549621512",
+    "prev_id": "1230317812860918762",
+    "next_id": "310921095314676837",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ser amable y magno, acabo de escapar de la Plantación Dren. Muy crueles fueron conmigo allí. Por favor, gran amigo, ¿no podrás ayudarme? He oído que hay un lugar cerca de aquí que ayuda a los de mi condición, oh ser amable y magno. Te lo ruego.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps3",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_FakeSlave",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 20\r\nChoice \"Te ayudaré a llegar a ese lugar. Es la Granja de Sterdecan, no muy lejos de aquí.\" 1 \"Lo siento. No deseo involucrarme en ésto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "310921095314676837",
+    "prev_id": "5596160032549621512",
+    "next_id": "30831231841368617250",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ser amable y magno, acabo de escapar de la Plantación Dren. Muy crueles fueron conmigo allí. Por favor, gran amigo, ¿no podrás ayudarme? He oído que hay un lugar cerca de aquí que ayuda a los de mi condición, oh ser amable y magno. Te lo ruego.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_FakeSlave",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 20\r\nChoice \"Te ayudaré a llegar a ese lugar. Es la Granja de Sterdecan, no muy lejos de aquí.\" 1 \"Lo siento. No deseo involucrarme en ésto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30831231841368617250",
+    "prev_id": "310921095314676837",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ser amable y magno, acabo de escapar de la Plantación Dren. Muy crueles fueron conmigo allí. Por favor, gran amigo, ¿no podrás ayudarme? He oído que hay un lugar cerca de aquí que ayuda a los de mi condición, oh ser amable y magno. Te lo ruego. Un bondadoso Guardia Rojo que nos ayuda es lo que he oído.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_FakeSlave",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 25\r\nChoice \"Te ayudaré si puedo, aunque no estoy seguro de dónde se encuentra ese lugar.\" 2 \"Lo siento. No deseo involucrarme en ésto.\" 3"
+  }
+]

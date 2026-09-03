@@ -1,0 +1,81 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "town_sadrith_expert",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20839209251587028932",
+    "prev_id": "",
+    "next_id": "22121105652409914400",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 1,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me han dicho que el Maestro Neloth de Tel Naga es un poderoso mago, aunque la Conjuración no es su especialidad. Uleni Heleran en el Gremio de Magos, no obstante, enseña Conjuración.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22121105652409914400",
+    "prev_id": "20839209251587028932",
+    "next_id": "26425282292576729137",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espectro en Pasarela",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "DELETED",
+    "id": "26425282292576729137",
+    "prev_id": "22121105652409914400",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Entrada Fantasma",
+    "filters": [],
+    "script_text": ""
+  }
+]

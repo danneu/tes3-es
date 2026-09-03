@@ -1,0 +1,688 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "espía Telvanni",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "179287683539217233",
+    "prev_id": "",
+    "next_id": "11442133941023827714",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Espías Telvanni? Sí, Sospecho que hay al menos uno. No sé quién o dónde está. Aunque Sadrith Mora puede ser el lugar obvio, yo buscaría en Vivec. Allí es donde se toman realmente las decisiones del Gremio.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11442133941023827714",
+    "prev_id": "179287683539217233",
+    "next_id": "5756250402517129741",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Porque soy el Mago Supremo de Vvardenfell, por supuesto. Si hubiese un espía en mi gremio lo sabría.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "tiram gadar",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5756250402517129741",
+    "prev_id": "11442133941023827714",
+    "next_id": "115163031731528582",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡¿Qué?! Francamente, no te creo. Tiram Gadar es mi asesor de más confianza. Y te he dado sus impecables credenciales. Ranis Athrys podría creer tales acusaciones sin fundamento, pero yo soy mucho más culto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "115163031731528582",
+    "prev_id": "5756250402517129741",
+    "next_id": "311632119734017396",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? Pensé que ella odiaba a los Telvanni después de lo que le hicieron a sus padres... Pero he oído que intentaba de intimidar a unos pícaros Telvanni para unirse al Gremio. Tiram Gadar mencionó que los Dunmer están bastante molestos con algunas de sus acciones. Haré que la expulsen inmediatamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal MG_SpyCatch 110\r\n\"ranis athrys\"->Disable\r\nModPCFacRep 5 \"Mages Guild\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "311632119734017396",
+    "prev_id": "115163031731528582",
+    "next_id": "224147073209767754",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Parece que encontraste al espía, %PCRank.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_SpyCatch",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "224147073209767754",
+    "prev_id": "311632119734017396",
+    "next_id": "2898730559460948",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Por qué?, no, %PCName. No hay espías Telvanni aquí. Y si los hubiese yo lo sabría.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "itermerel",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "tashpi ashibael",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_SpyCatch",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": "Choice \"Dices la verdad: Tiram Gadar es un espía Telvanni.\" 1 \"Mientes: Ranis Athrys es una espía Telvanni.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2898730559460948",
+    "prev_id": "224147073209767754",
+    "next_id": "1610102231687517643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Por qué?, no, %PCName. No hay espías Telvanni aquí. Y si los hubiese yo lo sabría. Después de todo soy el Mago Supremo. Tiram Gadar, mi asesor Dunmer, esta alerta en cuanto a espías y ese tipo de cosas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1610102231687517643",
+    "prev_id": "2898730559460948",
+    "next_id": "1714319054833723876",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiram gadar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Espía Telvanni? No que yo sepa. Soy un asesor especial del Mago Supremo Trebonius en Cuestiones Dunmer. Puedes comprobar mis credenciales con el mismo Trebonius.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1714319054833723876",
+    "prev_id": "1610102231687517643",
+    "next_id": "7229659289087195",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "movis darys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, no soy un espía Telvanni. A menos que tengas pruebas, no deberías hacer tales acusaciones.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7229659289087195",
+    "prev_id": "1714319054833723876",
+    "next_id": "209038287244027155",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me han comunicado que estés en buena posición de nuevo. Si persistes en este comportamiento, me veré forzado a hacer una queja formal al Mago Supremo Trebonius.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "209038287244027155",
+    "prev_id": "7229659289087195",
+    "next_id": "2002727492209428797",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fuiste expulsado hace un tiempo. No esperes que te ayude ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2002727492209428797",
+    "prev_id": "209038287244027155",
+    "next_id": "720014160313315302",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado. No puedo decir que me sorprenda. Hay muy pocos realmente dedicados a nuestra causa aquí en Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "720014160313315302",
+    "prev_id": "2002727492209428797",
+    "next_id": "325873048222706211",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo la situación bajo control, %PCRank.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_SpyCatch",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "325873048222706211",
+    "prev_id": "720014160313315302",
+    "next_id": "2172128038153332370",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, esta es exactamente la clase de prueba que estaba buscando. Excelente trabajo, %PCName. Es una lástima que el gremio sea regido por un cabeza de chorlito sin sentido ni ambición como Trebonius. Estas credenciales son la peor falsificación que he visto en años. Incluso el nombre de Ocato está mal escrito. Por favor toma estos pergaminos y esta daga por ayudar al gremio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_tiramgadarscredentials",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_SpyCatch",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_SpyCatch 100\r\nPlayer->RemoveItem \"bk_tiramgadarscredentials\" 1\r\nPlayer->AddItem \"sc_summongoldensaint\" 2\r\nPlayer->AddItem \"daedric dagger_soultrap\" 1\r\nModPCFacRep 5 \"Mages Guild\"\r\nModDisposition 15\r\n\"tiram gadar\"->disable\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2172128038153332370",
+    "prev_id": "325873048222706211",
+    "next_id": "6641320912711730266",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Busca un espía en los Gremio de Magos de Ald'ruhn, Vivec y Sadrith Mora. Cuando encuentres a un espía, vuelve a informarme. No es necesario que emprendas ninguna acción contra el espía.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_SpyCatch",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6641320912711730266",
+    "prev_id": "2172128038153332370",
+    "next_id": "78089826767330390",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve a las sucursales del Gremio en Ald'ruhn, Vivec y Sadrith Mora. Estoy seguro de que hay un espía. Cuando encuentres al espía, no hagas nada. Sólo vuelve a informarme.",
+    "filters": [],
+    "script_text": "Journal MG_SpyCatch 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "78089826767330390",
+    "prev_id": "6641320912711730266",
+    "next_id": "44072507191333341",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "Vivec, Gremio de Magos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla con el Mago Supremo Trebonius.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "44072507191333341",
+    "prev_id": "78089826767330390",
+    "next_id": "27666319671180113291",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ranis tiene razón acerca de éste. Los espías Telvanni están en todas partes.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27666319671180113291",
+    "prev_id": "44072507191333341",
+    "next_id": "3249931226303674502",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Battlemage",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cómo sabría yo quién es el espía Telvanni? ¿Qué estás sugiriendo?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3249931226303674502",
+    "prev_id": "27666319671180113291",
+    "next_id": "3091115675227713991",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Magos es muy estricto con sus reglas de admisión. Nunca aceptaríamos a un espía Telvanni.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3091115675227713991",
+    "prev_id": "3249931226303674502",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No conozco espías en el Gremio de Magos.",
+    "filters": [],
+    "script_text": ""
+  }
+]

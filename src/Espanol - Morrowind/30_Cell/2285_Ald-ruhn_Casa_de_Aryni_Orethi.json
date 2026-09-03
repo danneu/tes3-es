@@ -1,0 +1,2240 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Casa de Aryni Orethi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1321040,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 133191,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -12682.0,
+            54457.0,
+            2450.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.3002703
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133192,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          292.0,
+          354.0,
+          -201.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.886922
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133193,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          297.0,
+          367.0,
+          -201.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.689773
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133194,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -4.0,
+          515.0,
+          -211.0
+        ],
+        "rotation": [
+          6.213372,
+          0.0,
+          6.1959186
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133195,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          304.0,
+          358.0,
+          -201.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5061455
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133196,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          279.53836,
+          430.32797,
+          -194.38307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.689773
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133197,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          276.82407,
+          419.5362,
+          -194.38307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.689773
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133198,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          55.0,
+          524.0,
+          -210.0
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133199,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          -20.796234,
+          531.7416,
+          -212.88603
+        ],
+        "rotation": [
+          6.2308254,
+          0.0,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133200,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          264.87512,
+          -70.946106,
+          -192.68553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.293185
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133201,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          313.3448,
+          295.34256,
+          -205.98123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9282939
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133202,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          316.5126,
+          268.84793,
+          -205.98123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.63158756
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133203,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -63.155727,
+          523.3408,
+          -216.0
+        ],
+        "rotation": [
+          6.213372,
+          0.0,
+          0.10471976
+        ],
+        "scale": 1.24,
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133204,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -13.0,
+          501.0,
+          -216.6
+        ],
+        "rotation": [
+          6.2308254,
+          0.0,
+          4.6425757
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133205,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -20.0,
+          500.0,
+          -216.6
+        ],
+        "rotation": [
+          6.1959186,
+          0.0,
+          4.677482
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133206,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          261.27408,
+          -42.03295,
+          -188.94505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.707789
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133207,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          32.740723,
+          525.0247,
+          -211.0
+        ],
+        "rotation": [
+          6.213372,
+          0.0,
+          6.091199
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133208,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          326.63333,
+          282.0605,
+          -205.98123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133209,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          283.5266,
+          404.5767,
+          -188.66524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2863812
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133210,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          19.0,
+          164.0,
+          -203.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133211,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          304.0,
+          391.0,
+          -249.5
+        ],
+        "rotation": [
+          5.916666,
+          0.80285144,
+          0.17453292
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133212,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          15.0,
+          532.0,
+          -203.0
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133213,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          323.0,
+          341.0,
+          -249.0
+        ],
+        "rotation": [
+          0.0,
+          0.8901179,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133214,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          290.07645,
+          382.51254,
+          -189.61884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.730334
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133215,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          323.0,
+          228.0,
+          -205.91888
+        ],
+        "rotation": [
+          0.0,
+          0.02617994,
+          6.265732
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133216,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          324.0,
+          234.0,
+          -205.91713
+        ],
+        "rotation": [
+          0.0,
+          0.02617994,
+          6.1784654
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133217,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          326.0,
+          218.0,
+          -205.0332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10471976
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133218,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          324.0,
+          223.0,
+          -205.0332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133219,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          43.0,
+          156.0,
+          -202.30553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133220,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          240.0,
+          459.0,
+          -246.0
+        ],
+        "rotation": [
+          5.951573,
+          0.0,
+          0.10471976
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133221,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          210.5,
+          452.5,
+          -247.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5830872
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133222,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          248.0,
+          440.0,
+          -243.5
+        ],
+        "rotation": [
+          0.2617994,
+          0.2617994,
+          5.4454274
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133223,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          225.0,
+          462.0,
+          -247.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.281219
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133224,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          227.3,
+          443.4,
+          -247.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1693705
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133225,
+        "id": "active_de_p_bed_05",
+        "temporary": true,
+        "translation": [
+          -193.69254,
+          354.69415,
+          -223.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9104227
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133226,
+        "id": "de_drawers_02_fclothes4",
+        "temporary": true,
+        "translation": [
+          -213.0,
+          -202.0,
+          -206.11488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.08407
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133227,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          317.0,
+          257.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133228,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          317.034,
+          256.741,
+          -249.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.520403
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133229,
+        "id": "common_shirt_02",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -162.0,
+          -158.5
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          4.08407
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133230,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          -237.0,
+          -189.0,
+          -160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.276057
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133231,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          320.02777,
+          249.75705,
+          -206.13672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133232,
+        "id": "light_de_paper_lantern_01",
+        "temporary": true,
+        "translation": [
+          216.0,
+          378.0,
+          -90.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5934119
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133233,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -139.82819,
+          403.97525,
+          -199.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8057029
+        ],
+        "scale": 1.08,
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133234,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -204.13484,
+          427.13004,
+          -199.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9976891
+        ],
+        "scale": 1.08,
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133235,
+        "id": "de_p_chest_02_arynioret",
+        "temporary": true,
+        "translation": [
+          -233.72,
+          218.391,
+          -239.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19547687
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 40,
+        "key": "key_chest_aryniorethi_01"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133236,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -322.0,
+          -29.0,
+          -203.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7925267
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133237,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -307.0,
+          -58.4,
+          -186.452
+        ],
+        "rotation": [
+          1.5707964,
+          3.4906585,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133238,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -301.0,
+          -63.0,
+          -189.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.4906585,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133239,
+        "id": "bk_istunondescosmology",
+        "temporary": true,
+        "translation": [
+          -303.0,
+          -70.0,
+          -190.12508
+        ],
+        "rotation": [
+          1.5707964,
+          3.4906585,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133240,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -306.0,
+          -52.0,
+          -189.34889
+        ],
+        "rotation": [
+          1.5707964,
+          3.4906585,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133241,
+        "id": "bk_wildelves",
+        "temporary": true,
+        "translation": [
+          -297.0,
+          -75.0,
+          -181.585
+        ],
+        "rotation": [
+          1.6755161,
+          3.4906585,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133242,
+        "id": "bookskill_acrobatics1",
+        "temporary": true,
+        "translation": [
+          -93.819,
+          298.737,
+          -249.051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.41015238
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133243,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          277.38733,
+          -71.4427,
+          -193.25255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133244,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          263.10025,
+          -23.271658,
+          -193.25255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133245,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          282.85455,
+          -68.82887,
+          -193.41039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133246,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          266.45483,
+          -28.19132,
+          -193.41039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999998
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133247,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          290.79556,
+          -38.00428,
+          -192.97092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1831872
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133248,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          250.50969,
+          -61.489147,
+          -192.97092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133249,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          222.89871,
+          -196.24092,
+          -206.79028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133250,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          177.16116,
+          -207.93394,
+          -211.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133251,
+        "id": "bk_AlchemistsFormulary",
+        "temporary": true,
+        "translation": [
+          -80.693,
+          368.52,
+          -248.10762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.88852
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133252,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          284.0,
+          363.0,
+          -201.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.689773
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133253,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          7.9994655,
+          495.99985,
+          -216.0
+        ],
+        "rotation": [
+          6.213372,
+          0.0,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133254,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          279.47614,
+          -29.342928,
+          -192.68553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133255,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          273.8176,
+          -52.780533,
+          -189.13942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.689773
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133256,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133257,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133258,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133259,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -325.52283,
+          -57.555885,
+          -213.14977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7567601
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133260,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          90.0,
+          163.0,
+          -240.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3212872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133261,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          97.05009,
+          167.61928,
+          -249.70001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3212862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133262,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          83.80734,
+          162.45897,
+          -250.4
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3212862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133263,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          75.805046,
+          152.82635,
+          -249.4
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3212862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133264,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          80.17601,
+          156.31128,
+          -238.9
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          5.4628797
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133265,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          297.47534,
+          395.51917,
+          -214.50839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.980261
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133266,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          227.0,
+          451.0,
+          -248.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19198622
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133267,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          337.4334,
+          258.20712,
+          -214.77939
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.151968
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133268,
+        "id": "furn_de_cushion_square_06",
+        "temporary": true,
+        "translation": [
+          137.3865,
+          377.6064,
+          -252.22644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47357452
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133269,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          270.6743,
+          -49.201977,
+          -225.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39341193
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133270,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          266.5028,
+          -104.12555,
+          -219.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4826448
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133271,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          310.53888,
+          5.8145256,
+          -219.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.88210404
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133272,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          226.0,
+          391.0,
+          -63.0
+        ],
+        "rotation": [
+          5.934119,
+          0.0,
+          2.2340214
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133273,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -8.0,
+          109.0,
+          -179.89323
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          0.07969454
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133274,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          3.346137,
+          105.46237,
+          -180.99324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2212865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133275,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          11.34692,
+          102.81119,
+          -190.69325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2212856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133276,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          -0.9270592,
+          109.97696,
+          -191.39323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2212856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133277,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -13.446896,
+          110.25763,
+          -190.39323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2212856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133278,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          52.961445,
+          296.4249,
+          -258.70135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.46
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133279,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          222.48186,
+          -153.97015,
+          -235.75183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "scale": 0.87000006,
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133280,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          256.5968,
+          -171.79092,
+          -232.65906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331854
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133281,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          182.50485,
+          -255.78502,
+          -206.71391
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "scale": 0.87000006,
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133282,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          155.25967,
+          -302.3656,
+          -227.44405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5581856
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133283,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          149.92836,
+          -294.79877,
+          -249.04121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331855
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133284,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          151.67488,
+          -302.36075,
+          -238.32599
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831853
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133285,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -209.41005,
+          -208.52966,
+          -160.10774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331856
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133286,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -223.36852,
+          -205.44072,
+          -159.92473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331857
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133287,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -219.34787,
+          -220.9464,
+          -160.10774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.558185
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133288,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -191.079,
+          -235.256,
+          -159.064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0824723
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133289,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          31.021387,
+          26.758978,
+          -180.3425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.65
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133290,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          47.399456,
+          23.46336,
+          -179.69751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133291,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          62.74884,
+          18.82532,
+          -180.3425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.725
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133292,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          19.36395,
+          30.26498,
+          -177.68475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000002
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133293,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          1.0343666,
+          29.38522,
+          -179.69951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133294,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -47.719387,
+          17.681166,
+          -188.96107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1081853
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133295,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -16.712215,
+          23.532593,
+          -188.96107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6750001
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133296,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -28.292545,
+          23.801712,
+          -188.96107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.12500007
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133297,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -38.220608,
+          23.008022,
+          -188.96107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1081853
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133298,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -325.06927,
+          221.34038,
+          -236.9949
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.175
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133299,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -314.5087,
+          257.33862,
+          -236.10788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84999985
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133300,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -320.0987,
+          145.29874,
+          -220.74562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.25
+        ],
+        "owner": "aryni orethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133301,
+        "id": "in_redoran_window2_01",
+        "temporary": true,
+        "translation": [
+          191.142,
+          -275.095,
+          -116.507
+        ],
+        "rotation": [
+          0.073303826,
+          0.075049154,
+          3.9584067
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133302,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          346.0873,
+          -550.33527,
+          -176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133303,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -207.63316,
+          -185.03586,
+          -140.60081
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133304,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -291.9307,
+          -88.442764,
+          -187.48143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133305,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          291.32578,
+          -57.016968,
+          -177.00099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133306,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -38.812317,
+          513.8153,
+          -199.42609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Casa de Aryni Orethi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          -4,
+          -289,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          176,
+          -75,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -160,
+          -71,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -140,
+          163,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          13,
+          370,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          207,
+          212,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYZQEA8A4AAAABAAAAAgACAAAABQABAAAAAwQBAAAABAAAAAUAIMBLvj+zBqMMAAk="
+  }
+]

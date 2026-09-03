@@ -1,0 +1,1865 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Aruhn, Maren Uvaren: Encantador",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2961975,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 27028,
+        "id": "maren uvaren",
+        "temporary": false,
+        "translation": [
+          -3.4574394,
+          30.498753,
+          135.63817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27029,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          344.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            125152.0,
+            46160.0,
+            1744.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.3707963
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27030,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          -101.935234,
+          160.58531,
+          260.16602
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27031,
+        "id": "Misc_SoulGem_Common",
+        "temporary": true,
+        "translation": [
+          -126.81844,
+          124.697334,
+          256.6925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27032,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          -124.743614,
+          137.27945,
+          256.3186
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          0.8000001
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27033,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          -112.95453,
+          132.09589,
+          255.57597
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          0.0
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27034,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          -110.693085,
+          143.46194,
+          255.63872
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          1.6000001
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27035,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          20.991499,
+          -221.68207,
+          442.1344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27036,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          19.46012,
+          -235.83327,
+          450.7039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27037,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          0.6647758,
+          -203.48068,
+          435.03696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 1.3900001,
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27038,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          118.23944,
+          -198.76184,
+          434.14255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "scale": 1.21,
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27039,
+        "id": "de_r_closet_01_maren",
+        "temporary": true,
+        "translation": [
+          162.77844,
+          148.15927,
+          456.6129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80058986
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 70
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27040,
+        "id": "amulet of frost",
+        "temporary": true,
+        "translation": [
+          -185.44672,
+          33.265526,
+          254.32393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "maren uvaren",
+        "charge_left": 1097859072,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27041,
+        "id": "amulet of opening",
+        "temporary": true,
+        "translation": [
+          -174.31012,
+          37.92302,
+          254.28654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "owner": "maren uvaren",
+        "charge_left": 1106247680,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27042,
+        "id": "chest_small_01_maren",
+        "temporary": true,
+        "translation": [
+          -111.693,
+          146.814,
+          210.238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831116
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 80
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27043,
+        "id": "chest_small_02_ingfine2",
+        "temporary": true,
+        "translation": [
+          -143.227,
+          97.043,
+          210.238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831116
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27044,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -171.34267,
+          47.099216,
+          206.94574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27045,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          -175.88902,
+          52.951897,
+          212.9504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27046,
+        "id": "bookskill_enchant4",
+        "temporary": true,
+        "translation": [
+          52.84147,
+          -220.14984,
+          437.16202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000004
+        ],
+        "scale": 0.81000006,
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27047,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -106.96159,
+          157.96692,
+          155.9006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27048,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -136.99934,
+          99.55468,
+          155.9006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27049,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -139.46883,
+          120.09427,
+          155.9006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27050,
+        "id": "chest_small_02_gold_25",
+        "temporary": true,
+        "translation": [
+          -165.666,
+          51.865,
+          162.201
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1836276
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 60
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27051,
+        "id": "crate_01_moonsugar",
+        "temporary": true,
+        "translation": [
+          -80.79168,
+          -154.59024,
+          161.966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27052,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -92.44294,
+          -150.13474,
+          202.17737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "scale": 1.1800001,
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27053,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -177.65804,
+          -80.74525,
+          149.99254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27054,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -177.92545,
+          -46.021507,
+          149.26508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27055,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -211.80017,
+          -48.40828,
+          156.07484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9996806
+        ],
+        "scale": 1.2700001,
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27056,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -119.11422,
+          122.32978,
+          155.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maren uvaren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27057,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27058,
+        "id": "in_t_housepod_2flr_stair",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          368.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27059,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -30.191452,
+          -186.78247,
+          379.02365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27060,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -44.86631,
+          87.761475,
+          382.5709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27061,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          7.2015705,
+          0.37744677,
+          382.5709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27062,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          14.154809,
+          -98.3415,
+          379.02365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27063,
+        "id": "in_t_railing_pole",
+        "temporary": true,
+        "translation": [
+          -61.05407,
+          -279.6007,
+          376.80182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27064,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -140.71677,
+          99.21723,
+          208.33853
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27065,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          139.9887,
+          -48.61889,
+          374.687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.899361
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27066,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -334.57642,
+          -248.78867,
+          105.75416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27067,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -37.44999,
+          171.51216,
+          495.8858
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27068,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          425.58624,
+          309.54758,
+          457.76785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27069,
+        "id": "Furn_De_r_Table_09",
+        "temporary": true,
+        "translation": [
+          22.347586,
+          -232.34503,
+          405.78268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27070,
+        "id": "de_r_chest_01_fcloth2",
+        "temporary": true,
+        "translation": [
+          266.00513,
+          1.1759055,
+          399.45016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999992
+        ],
+        "owner": "maren uvaren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27071,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          164.88533,
+          -148.45291,
+          407.77786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000004
+        ],
+        "owner": "maren uvaren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27072,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -16.166,
+          -236.771,
+          451.433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3825216
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27073,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -13.054947,
+          253.45096,
+          376.8371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "scale": 0.98
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27074,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          43.601566,
+          -253.42656,
+          461.18826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27075,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          43.601566,
+          -253.42656,
+          464.62463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27076,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          7.8235435,
+          -238.59216,
+          451.62656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "maren uvaren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27077,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          -1.8829054,
+          59.289062,
+          123.39696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27078,
+        "id": "silver flamesword",
+        "temporary": true,
+        "translation": [
+          -163.08899,
+          62.38393,
+          254.85057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.56897736
+        ],
+        "owner": "maren uvaren",
+        "charge_left": 1101004800,
+        "health_left": 640,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27079,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          249.44589,
+          -116.524086,
+          461.64935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27080,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          -14.360111,
+          258.64795,
+          420.40576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.983187
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27081,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          224.21971,
+          -118.423706,
+          116.92099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5999985
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27082,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          263.17386,
+          -151.77693,
+          103.1598
+        ],
+        "rotation": [
+          0.39999893,
+          5.983185,
+          0.56258583
+        ],
+        "scale": 0.99000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27083,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -6.8260517,
+          59.402466,
+          178.76697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27084,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -169.73297,
+          140.42479,
+          18.61908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27085,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          78.54186,
+          43.690125,
+          663.67523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27086,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -112.849045,
+          43.749912,
+          669.7713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4999986
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27087,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          27.799435,
+          67.38752,
+          679.77875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.599999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27088,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -43.569706,
+          15.700027,
+          671.0898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.016811848
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27089,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          11.89098,
+          -42.71501,
+          627.0545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0999975
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27090,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -0.32671928,
+          -117.978134,
+          665.6088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.89953
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27091,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          113.19938,
+          -92.540184,
+          654.4211
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.499998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27092,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -8.912441,
+          23.558325,
+          692.6767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9008594
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27093,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          51.589977,
+          -190.46259,
+          628.97235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.29968
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27094,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          4.9754257,
+          -97.615105,
+          670.55975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.616813
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27095,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          205.6358,
+          92.1537,
+          676.6557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7999983
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27096,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -77.22696,
+          19.128084,
+          686.66315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.099997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27097,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          202.47453,
+          -23.20477,
+          677.9743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5168118
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27098,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          123.43016,
+          57.179394,
+          633.9389
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3168123
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27099,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -25.972092,
+          163.80496,
+          672.4931
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1163442
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27100,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -47.472744,
+          31.671244,
+          661.30536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.71681094
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27101,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          98.68947,
+          154.28908,
+          699.561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3168123
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27102,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -79.905975,
+          113.12623,
+          677.285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5168113
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27103,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          -141.23314,
+          184.73523,
+          322.56586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.23
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27104,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          155.86685,
+          -124.82357,
+          563.71545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.23
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27105,
+        "id": "light_de_lantern_09",
+        "temporary": true,
+        "translation": [
+          -101.113,
+          -34.899,
+          474.393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27106,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          -267.43277,
+          16.929897,
+          524.29486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27107,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          7.703375,
+          89.58009,
+          640.197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27108,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          -187.63463,
+          -105.275154,
+          179.01447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27109,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          -18.80191,
+          -218.3875,
+          133.07524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27110,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          -96.63448,
+          -35.356224,
+          585.1905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.13
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27111,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -136.81055,
+          180.26427,
+          350.07062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.7
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27112,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -36.04,
+          213.383,
+          -282.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4625859
+        ],
+        "scale": 0.99000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27113,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          165.02888,
+          -118.19359,
+          583.6713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27114,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          135.30342,
+          72.008224,
+          517.4822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27115,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          368.85284,
+          -133.51445,
+          204.00441
+        ],
+        "rotation": [
+          0.29999942,
+          0.0,
+          0.86258584
+        ],
+        "scale": 0.99000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27116,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          244.20604,
+          -135.28107,
+          472.29636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27117,
+        "id": "bk_VagariesOfMagica",
+        "temporary": true,
+        "translation": [
+          234.35817,
+          -147.49042,
+          465.70688
+        ],
+        "rotation": [
+          3.2415934,
+          0.1,
+          5.7831855
+        ],
+        "scale": 0.72,
+        "owner": "maren uvaren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27118,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          42.475,
+          -255.706,
+          434.725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27119,
+        "id": "flora_gold_kanet_01",
+        "temporary": true,
+        "translation": [
+          251.99896,
+          -117.381645,
+          491.66376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383187
+        ],
+        "scale": 0.5,
+        "owner": "maren uvaren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27120,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -250.575,
+          -145.00354,
+          560.62537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000013
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27121,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          114.01252,
+          -238.73787,
+          355.0609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27122,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          144.14262,
+          173.14105,
+          355.32266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27123,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -131.8897,
+          198.41933,
+          356.8316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27124,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          218.855,
+          -169.371,
+          463.695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "scale": 0.68,
+        "owner": "maren uvaren",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Aruhn, Maren Uvaren: Encantador",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 12
+    },
+    "points": [
+      {
+        "location": [
+          177,
+          -11,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -86,
+          20,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          17,
+          -213,
+          183
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -150,
+          -179,
+          247
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -204,
+          27,
+          327
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -135,
+          182,
+          377
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4,
+          176,
+          378
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          85,
+          63,
+          378
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          88,
+          -57,
+          378
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          13,
+          -47,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          104,
+          114,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -5,
+          137,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYBQIAZAIgAAAAAQAAAAIAAAAJAAAACwAAAAoAAwQFBgcIAAsJAAAACgAAAAoArypfcAccA06AO+DYi5Ol3JuJggE0AQ=="
+  }
+]

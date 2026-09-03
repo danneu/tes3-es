@@ -1,0 +1,1208 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "conocer a alguien nuevo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "439227372898011223",
+    "prev_id": "",
+    "next_id": "14867154041174921765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. No merece la pena. Es sólo que me siento como si me hubieras hecho perder el tiempo, %PCName. No importa. No quiero hablar de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14867154041174921765",
+    "prev_id": "439227372898011223",
+    "next_id": "3175933911167217938",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No voy a enfadarme. No merece la pena. Es solo que me siento como si me hubieras hecho perder el tiempo, %PCName. No importa. No quiero hablar de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3175933911167217938",
+    "prev_id": "14867154041174921765",
+    "next_id": "8613731785119979",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No voy a enfadarme. No merece la pena. Es solo que me siento como si me hubieras hecho perder el tiempo, %PCName. No importa. No quiero hablar de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8613731785119979",
+    "prev_id": "3175933911167217938",
+    "next_id": "296402165617239294",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, %PCName. No hay por qué preocuparse de ello de momento. ¡Dudo que alguna vez necesite pensar en tal cosa de nuevo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "296402165617239294",
+    "prev_id": "8613731785119979",
+    "next_id": "1597320063712729648",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, %PCName. No hay por qué preocuparse de ello de momento. ¡Dudo que alguna vez necesite pensar en tal cosa de nuevo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1597320063712729648",
+    "prev_id": "296402165617239294",
+    "next_id": "2185123041718011769",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, %PCName. No hay por qué preocuparse de ello de momento. ¡Dudo que alguna vez necesite pensar en tal cosa de nuevo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2185123041718011769",
+    "prev_id": "1597320063712729648",
+    "next_id": "101035821727669",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, %PCName. No hay por qué preocuparse de ello de momento. ¡Dudo que alguna vez necesite pensar en tal cosa de nuevo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "101035821727669",
+    "prev_id": "2185123041718011769",
+    "next_id": "1452066611978514229",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, %PCName. No hay por qué preocuparse de ello de momento. ¡Dudo que vaya a necesitar pensar en tal cosa!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1452066611978514229",
+    "prev_id": "101035821727669",
+    "next_id": "28445162021966410654",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, %PCName. No hay por qué preocuparse de ello de momento. ¡Dudo que vaya a necesitar pensar en tal cosa!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28445162021966410654",
+    "prev_id": "1452066611978514229",
+    "next_id": "1957031127904322697",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, %PCName. No hay por qué preocuparse de ello de momento. ¡Dudo que vaya a necesitar pensar en tal cosa!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1957031127904322697",
+    "prev_id": "28445162021966410654",
+    "next_id": "20202199777992147",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, en realidad es por mi culpa. Crecí en un pueblo pequeño al sur de Morrowind. Cuidaron mucho de mí, y sólo querían lo mejor para mí. Pero cuando dispusieron mi matrimonio con un noble rico, no pude soportarlo.  Era un tipo repugnante, y yo no quería tener nada que ver con él. Así que salí huyendo y acabé aquí, en Mournhold. Estaba convencida de que terminaría encontrando al hombre de mis sueños. Pero no ha sido así.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice: \"Continúa...\" 3 \"Vaya una niña tonta. No tengo tiempo para estas estupideces.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20202199777992147",
+    "prev_id": "1957031127904322697",
+    "next_id": "26351642233924839",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mejor así. Hay mucho por hacer. Por favor, discúlpame.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26351642233924839",
+    "prev_id": "20202199777992147",
+    "next_id": "12185154813148015457",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Actué estúpidamente, hablando claro. Nunca pensé que necesitaría dinero para sobrevivir por mí misma. A pesar de ello, estaba decidida a no regresar arrastrándome al pueblo e implorar el perdón de mis padres y de aquel abominable hombre. Me las apañaría yo misma, y sólo entonces permitiría que mis padres supieran dónde me encontraba. Así que empecé a trabajar... y ahora es lo único que hago. Nunca tengo tiempo de conocer a nadie. *suspiro* Si conoces a algún buen hombre soltero, dímelo. ¿Lo harás?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12185154813148015457",
+    "prev_id": "26351642233924839",
+    "next_id": "11463822192532853",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bien entonces! Si eso es todo lo que crees que soy, entonces está claro que no tenemos nada más que decirnos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "ModDisposition -40\r\nJournal MS_Matchmaker 200\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11463822192532853",
+    "prev_id": "12185154813148015457",
+    "next_id": "6121229182081032369",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, %PCName. ¿Cómo se llama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice: \"Fons Beren.\" 9 \"Sunel Hlas.\" 10 \"Goval Ralen.\" 11 \"No importa.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6121229182081032369",
+    "prev_id": "11463822192532853",
+    "next_id": "166437421824990",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, %PCName. ¿Cómo se llama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice: \"Fons Beren.\" 9 \"Goval Ralen.\" 11 \"No importa.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166437421824990",
+    "prev_id": "6121229182081032369",
+    "next_id": "29304173341784620558",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, %PCName. ¿Cómo se llama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice: \"Fons Beren.\" 9 \"Sunel Hlas.\" 10 \"No importa.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29304173341784620558",
+    "prev_id": "166437421824990",
+    "next_id": "3086244651458413489",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, %PCName. ¿Cómo se llama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice:  \"Sunel Hlas.\" 10 \"Goval Ralen\" 11 \"No importa.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3086244651458413489",
+    "prev_id": "29304173341784620558",
+    "next_id": "29786274363106914873",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "ODe acuerdo, %PCName. ¿Cómo se llama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice: \"Fons Beren.\" 9  \"No importa.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29786274363106914873",
+    "prev_id": "3086244651458413489",
+    "next_id": "1234712248253188127",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, %PCName. ¿Cómo se llama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice: \"Goval Ralen.\" 11  \"No importa.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1234712248253188127",
+    "prev_id": "29786274363106914873",
+    "next_id": "106502126286256102",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, %PCName. ¿Cómo se llama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice: \"Sunel Hlas.\" 10  \"No importa.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "106502126286256102",
+    "prev_id": "1234712248253188127",
+    "next_id": "2761520154235717887",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy de broma, %PCName. Por favor, no te burles. Si conoces a alguien dímelo, ¿vale?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2761520154235717887",
+    "prev_id": "106502126286256102",
+    "next_id": "6324233052866530446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, muy bien. Volveré al trabajo, y tú vuelve cuando tengas la seguridad de haber encontrado a uno bueno. ¡Je, je, je! Ha sonado como si te estuviera enviando a ir de pesca; ¿no he parecido una tonta?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6324233052866530446",
+    "prev_id": "2761520154235717887",
+    "next_id": "14720144833263913324",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es divertido, %PCName. Creí por un segundo que dijiste Fons Beren. Espera...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 60\r\nSet MatchMakeFons to 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14720144833263913324",
+    "prev_id": "6324233052866530446",
+    "next_id": "13853634718639940",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has dicho Sunel Hlas? Hmmm... Creo que he oído ese nombre antes, pero no recuerdo dónde. Oh. Bien, voy a fiarme de tu juicio, %PCName. Dile que se encuentre conmigo en el Guar Alado dentro de dos días. Espero que sea un tipo estupendo...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 70\r\nset MatchMakeSunel to 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13853634718639940",
+    "prev_id": "14720144833263913324",
+    "next_id": "32902883713427491",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Goval Ralen? Nunca he oído de él. Espero que sea encantador. Y un hombre de mundo... alguien emocionante. Bueno, si tienes la seguridad de que merece la pena, %PCName, me fiaré de ti. Dile que se encuentre conmigo en el Guar Alado dentro de dos días.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 80\r\nset MatchMakeGoval to 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32902883713427491",
+    "prev_id": "13853634718639940",
+    "next_id": "1016816776193641731",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy emocionada, y también nerviosa. Espero que tengas razón sobre él, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1016816776193641731",
+    "prev_id": "32902883713427491",
+    "next_id": "273599333127946504",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, he tomado mi decisión. ¿Ya has hablado con él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "273599333127946504",
+    "prev_id": "1016816776193641731",
+    "next_id": "2262490791080829381",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Oh? ¿Has encontrado a alguien, %PCName? Debo decirte antes que nada que estoy un poco temerosa ante todo esto. Me estoy arriesgando mucho, por no mencionar que tendré que abandonar mi trabajo durante un rato. Así que será mejor que tengas razón en todo esto. Si hubieras encontrado a alguien equivocado, simplemente nunca te perdonaría. ¿Tienes la seguridad de que quieres hacerlo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "Choice: \"Sí, tengo plena seguridad.\" 7 \"No, lo siento.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2262490791080829381",
+    "prev_id": "273599333127946504",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, así está bien. Lo creas o no, no tenía intención de encontrar trabajo aquí, cuando vine a Mournhold. Es una historia casi como para ponerse a llorar; ¿tienes la seguridad de que quieres oirla?",
+    "filters": [],
+    "script_text": "Choice: \"Por favor, adelante.\" 1 \"Ahora mismo no me interesa.\" 2"
+  }
+]

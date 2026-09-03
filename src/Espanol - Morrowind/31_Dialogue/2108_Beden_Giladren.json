@@ -1,0 +1,750 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Beden Giladren",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2075029345277211314",
+    "prev_id": "",
+    "next_id": "2443424536883314001",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "beden giladren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, %PCName. Este peregrinaje me ha enseñado una lección de humildad. Reflexionaré sobre esta lección un tiempo y después continuaré el peregrinaje.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2443424536883314001",
+    "prev_id": "2075029345277211314",
+    "next_id": "31249156902947329432",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "beden giladren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pensaba que los Ashlanders no dudarían en matarme, así que les dije que era un famoso noble. Sabía que no estaba bien, ¿pero qué otra cosa podía hacer?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal HR_FindGiladren 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31249156902947329432",
+    "prev_id": "2443424536883314001",
+    "next_id": "1116555001993319447",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "beden giladren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, soy Beden Giladren. Estos ashlanders me tienen aquí atrapado. ¿Puedes sacarme?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1116555001993319447",
+    "prev_id": "31249156902947329432",
+    "next_id": "1070828590963220854",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El famoso noble ya no disfruta más de nuestra hospitalidad.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1070828590963220854",
+    "prev_id": "1116555001993319447",
+    "next_id": "25753238636428",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es libre de irse.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25753238636428",
+    "prev_id": "1070828590963220854",
+    "next_id": "276295148148942754",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Beden Giladren es libre de irse y podremos comerciar con vosotros, extranjeros, con comida este invierno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HR_FindGiladren 75\r\nPlayer->RemoveItem Gold_001 5000\r\nAddItem Gold_001 5000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "276295148148942754",
+    "prev_id": "25753238636428",
+    "next_id": "21279210302246322895",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve cuando estés preparado para pagar el rescate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21279210302246322895",
+    "prev_id": "276295148148942754",
+    "next_id": "1271227115311616258",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres decir? ¿No has oído hablar del famoso noble Redoran Beden Giladren?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Choice \"No me importa.\" 2 \"Él no es famoso.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1271227115311616258",
+    "prev_id": "21279210302246322895",
+    "next_id": "25261123842098811934",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me contó que era un famoso noble de la Casa Redoran. Quizás deberías hablar con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal HR_FindGiladren 55"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25261123842098811934",
+    "prev_id": "1271227115311616258",
+    "next_id": "1313229475796214858",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Él es libre de irse.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal HR_FindGiladren 70\r\nPlayer->RemoveItem Gold_001 5\r\nAddItem Gold_001 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1313229475796214858",
+    "prev_id": "25261123842098811934",
+    "next_id": "19961202701946116490",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces este \"famoso noble\" es un mentiroso y un cobarde. Muy bien, puede ser tuyo por cinco draques.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Choice \"No me interesa.\" 2 \"Toma 5 draques.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19961202701946116490",
+    "prev_id": "1313229475796214858",
+    "next_id": "22794228241231620251",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces este \"famoso noble\" es un mentiroso y un cobarde. Muy bien, puede ser tuyo por cinco draques.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22794228241231620251",
+    "prev_id": "19961202701946116490",
+    "next_id": "2017414809104011237",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, oíste bien. Tengo al famoso noble Beden Giladren. Reclamo quinientos draques de rescate. ¿Pagarás?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5000
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí.\" 1 \"No.\" 2 \"¿Quién?\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2017414809104011237",
+    "prev_id": "22794228241231620251",
+    "next_id": "11290774166475888",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, oíste bien. Tengo al famoso noble Beden Giladren. Reclamo quinientos draques de rescate.",
+    "filters": [],
+    "script_text": "Choice \"No me importa.\" 2 \"¿Quién?\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11290774166475888",
+    "prev_id": "2017414809104011237",
+    "next_id": "1682274202920515962",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tralas rendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que rescataste al peregrino. Supongo que el Ashlander que vino aquí reclamando el pago de un rescate por un famoso noble estaba confundido.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1682274202920515962",
+    "prev_id": "11290774166475888",
+    "next_id": "1120711509191134305",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tralas rendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, quizás. Un Ashlander vino aquí el otro día reclamando dinero por el admirado noble \"Bindin Gildaran\" o algo así. No conocía a ningún noble Redoran con ese nombre, así que archivé el informe. El Ashlander dijo que fuese al oeste saliendo de Maar Gan siguiendo el camino hacia las montañas y después me dirigiese al sur junto a las montañas para llegar a su campamento.",
+    "filters": [],
+    "script_text": "Journal HR_FindGiladren 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1120711509191134305",
+    "prev_id": "1682274202920515962",
+    "next_id": "6251132076901714",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Beden Giladren está muerto. Has fallado a  la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "beden giladren",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6251132076901714",
+    "prev_id": "1120711509191134305",
+    "next_id": "157197251675131892",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me pregunto si Beden Giladren ha finalizado las peregrinaciones.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "157197251675131892",
+    "prev_id": "6251132076901714",
+    "next_id": "5005491322187239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, oí que rescataste a Beden Giladren del campamento Ashlander. Me aseguraré de que tus hazañas lleguen a oídos de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal HR_FindGiladren 100\r\nModPCFacRep 5 \"Redoran\"\r\nModDisposition 10\r\n\"Beden Giladren\"->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5005491322187239",
+    "prev_id": "157197251675131892",
+    "next_id": "1734124558584232417",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Beden Giladren iba de viaje de Ald'ruhn a Maar Gan. No sé qué le ocurrió. Ve a Maar Gan a ver si puedes encontrarle.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindTharen",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HR_FindGiladren 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1734124558584232417",
+    "prev_id": "5005491322187239",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Un peregrino desaparecido? Tralas Rendas en el santuario podría saber algo sobre eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_FindGiladren",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

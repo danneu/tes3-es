@@ -1,0 +1,200 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Bastón de Plata de la Deshonra",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "278802641380024991",
+    "prev_id": "",
+    "next_id": "85961970541747507",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que recuperaste el bastón. Doy gracias a los Nueve por sus ofrendas a la vista de todos, y espero que encuentres el Bastón de Plata de la Deshonra útil en tu servicio al culto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC18_Silver_Staff",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "85961970541747507",
+    "prev_id": "278802641380024991",
+    "next_id": "2532420928530429622",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que recuperaste el bastón. Doy gracias a los Nueve por sus ofrendas a la vista de todos, y te doy las gracias por tu coraje y resolución a la hora de recuperar el bastón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC18_Silver_Staff",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2532420928530429622",
+    "prev_id": "85961970541747507",
+    "next_id": "157327556251929618",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como le dije a Kaye, creo que el Bastón de Plata de la Deshonra, y los restos de Linus Iulus, se encontrarán en la sombra del Monte Kand. No creo que la hora del día sea importante. Creo que la sombra es simbólica, representando la sombra de la muerte que ha caído sobre Linus Iulus. Espero que recuperes el bastón. Y espero que encuentres otros de sus efectos personales para que podamos honrarlos en señal del que ha caído en acto de servicio.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "157327556251929618",
+    "prev_id": "2532420928530429622",
+    "next_id": "2077023999852731612",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me complace que recuperases el bastón, y espero que hagas un buen uso de él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC18_Silver_Staff",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2077023999852731612",
+    "prev_id": "157327556251929618",
+    "next_id": "567632522863720191",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por recuperar el bastón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC18_Silver_Staff",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "567632522863720191",
+    "prev_id": "2077023999852731612",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lalatia Varian, nuestro oráculo, dice que en un sueño ha visto el Bastón de Plata de la Deshonra en la tierra de roca ardiente, bajo la sombra de la Montaña del Miedo. No entiendo de la interpretación de sueños, pero ella me dice que un viejo nombre del Monte Kand es Montaña del Miedo. Según interpreta su sueño, ella cree que el bastón se encontrará al este o el oeste de la montaña, en la sombra de la salida o puesta de sol. El anillo de Detectar Encantamiento debería ayudarte a encontrar el bastón.",
+    "filters": [],
+    "script_text": "Journal IC18_Silver_Staff 2"
+  }
+]

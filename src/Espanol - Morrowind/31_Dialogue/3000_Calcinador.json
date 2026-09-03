@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Calcinador",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3106227561971518459",
+    "prev_id": "",
+    "next_id": "658722882131225161",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un calcinador es un hornillo o crisol que reduce metales y sustancias a ceniza de manera que sus arcanas propiedades puedan ser separadas de la escoria. Deben ser fabricados de porcelana o hierro para soportar las altas temperaturas necesarias para reducir ciertas sustancias a ceniza.",
+    "filters": [],
+    "script_text": ";alchemist"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "658722882131225161",
+    "prev_id": "3106227561971518459",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un calcinador es un hornillo o crisol que reduce metales y sustancias a ceniza de manera que sus arcanas propiedades puedan ser separadas de la escoria. Deben ser fabricados de porcelana o hierro para soportar las altas temperaturas necesarias para reducir ciertas sustancias a ceniza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  }
+]

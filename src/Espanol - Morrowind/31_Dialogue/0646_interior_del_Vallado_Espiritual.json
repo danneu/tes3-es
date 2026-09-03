@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "interior del Vallado Espiritual",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1915457372872124847",
+    "prev_id": "",
+    "next_id": "19737113301854929492",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestro servicio de inteligencia está anticuado. Nadie se ha aventurado muy adentro del vallado desde hace años. Las criaturas de la Sexta Casa se han hecho más numerosas y poderosas, y los más poderosos pueden conjurar poderosos daedra. Hasta hace poco hemos podido despejar rutas y mantenerlas con incursiones, pero ya no. No hay refugios seguros ni servicios dentro del vallado; tienes que volver aquí para descansar y curarte. Lo siento. Eso es todo lo que puedo decirte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C0_Act_C_Expo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";buoyant armigers; ghostfence; Journal C0_Act_C_Expo >= 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19737113301854929492",
+    "prev_id": "1915457372872124847",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestro servicio de inteligencia está anticuado. Nadie se ha aventurado muy adentro del vallado desde hace años. Este mapa muestra la localización de las ciudadelas de los vampiro de ceniza. Las criaturas de la Sexta Casa se han hecho más numerosas y fuertes, y las más poderosas pueden conjurar potentes daedra. Hasta hace poco, hemos sido capaces de despejar rutas y mantenerlas, pero ya no. No hay refugios seguros ni servicios en el interior del vallado; debes volver aquí para descansar y curarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";buoyant armigers; ghostfence; Journal B8_MeetVivec >= 50; \r\nplayer->additem \"bk_red_mountain_map\" 1\r\nJournal C0_Act_C_Expo 1"
+  }
+]

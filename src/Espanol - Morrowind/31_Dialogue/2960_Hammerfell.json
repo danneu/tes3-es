@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hammerfell",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "121451538031367428",
+    "prev_id": "",
+    "next_id": "58699390227037081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hammerfell es principalmente una provincia urbana y marítima, con la mayor parte de su población confinada en el gran puerto y ciudades comerciales. El interior está escasamente poblado con pequeñas granjas humildes y rebaños de bestias. Los Guardia Rojo aman viajar, la aventura, y los grandes mares les han dispersado como marineros, mercenarios y aventureros por los puertos de todo el Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "58699390227037081",
+    "prev_id": "121451538031367428",
+    "next_id": "20683102553056023873",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hammerfell es principalmente una provincia urbana y marítima, con la mayor parte de su población confinada en el gran puerto y ciudades comerciales. El interior está escasamente poblado con pequeñas granjas humildes y rebaños de bestias. Los Guardia Rojo aman viajar, la aventura, y los grandes mares les han dispersado como marineros, mercenarios y aventureros por los puertos de todo el Imperio.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20683102553056023873",
+    "prev_id": "58699390227037081",
+    "next_id": "197319461368631848",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hammerfell es principalmente una provincia urbana y marítima, con la mayor parte de su población confinada en el gran puerto y ciudades comerciales. El interior está escasamente poblado con pequeñas granjas humildes y rebaños de bestias. Los Guardia Rojo aman viajar, la aventura, y los grandes mares les han dispersado como marineros, mercenarios y aventureros por los puertos de todo el Imperio.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "197319461368631848",
+    "prev_id": "20683102553056023873",
+    "next_id": "19297185132454422333",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hammerfell es principalmente una provincia urbana y marítima, con la mayor parte de su población confinada en el gran puerto y ciudades comerciales. El interior está escasamente poblado con pequeñas granjas humildes y rebaños de bestias. Los Guardia Rojo aman viajar, la aventura, y los grandes mares les han dispersado como marineros, mercenarios y aventureros por los puertos de todo el Imperio.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19297185132454422333",
+    "prev_id": "197319461368631848",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hammerfell es principalmente una provincia urbana y marítima, con la mayor parte de su población confinada en el gran puerto y ciudades comerciales. El interior está escasamente poblado con pequeñas granjas humildes y rebaños de bestias. Los Guardia Rojo aman viajar, la aventura, y los grandes mares les han dispersado como marineros, mercenarios y aventureros por los puertos de todo el Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  }
+]

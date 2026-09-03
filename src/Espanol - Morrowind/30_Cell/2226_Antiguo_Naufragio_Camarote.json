@@ -1,0 +1,287 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Antiguo Naufragio, Camarote",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        2631703,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        12,
+        33,
+        31,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 123333,
+        "id": "in_de_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          3837.0774,
+          4211.321,
+          27.351671
+        ],
+        "rotation": [
+          0.31415927,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            73583.56,
+            170609.81,
+            585.6729
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.5570545
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123334,
+        "id": "com_sack_01_moon sugar5",
+        "temporary": true,
+        "translation": [
+          3912.834,
+          4092.6377,
+          10.995526
+        ],
+        "rotation": [
+          0.0,
+          0.17453292,
+          0.59813166
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123335,
+        "id": "com_sack_01_moon sugar5",
+        "temporary": true,
+        "translation": [
+          3905.9604,
+          4079.08,
+          26.405245
+        ],
+        "rotation": [
+          3.0141563,
+          3.0,
+          4.5577188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123336,
+        "id": "In_DE_shipcabin",
+        "temporary": true,
+        "translation": [
+          4186.53,
+          4121.263,
+          178.015
+        ],
+        "rotation": [
+          0.31415927,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123337,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3991.034,
+          4020.8757,
+          47.10389
+        ],
+        "rotation": [
+          4.3869224,
+          4.4161253,
+          3.8288589
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123338,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          4126.744,
+          4015.9788,
+          61.824486
+        ],
+        "rotation": [
+          0.31415927,
+          0.0,
+          2.4241393
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123339,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          4184.9727,
+          4194.3174,
+          -20.890804
+        ],
+        "rotation": [
+          0.0,
+          4.583186,
+          2.9999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123340,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          4159.7363,
+          4228.8374,
+          -39.305367
+        ],
+        "rotation": [
+          0.19198622,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123341,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3502.1755,
+          4247.6636,
+          -54.890564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123342,
+        "id": "com_sack_gold_05",
+        "temporary": true,
+        "translation": [
+          3926.2073,
+          3939.2534,
+          72.5338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123343,
+        "id": "com_sack_gold_05",
+        "temporary": true,
+        "translation": [
+          3910.3467,
+          3992.4717,
+          66.59624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123344,
+        "id": "contain_corpse10_water",
+        "temporary": true,
+        "translation": [
+          4155.7183,
+          4028.151,
+          46.585495
+        ],
+        "rotation": [
+          0.2617994,
+          0.10471976,
+          0.017453292
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Antiguo Naufragio, Camarote",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          4130,
+          4178,
+          -24
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3937,
+          4204,
+          -5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4079,
+          3979,
+          41
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYoQAABAAAAAEAAAAAAAAAAgAAAAEAAAA="
+  }
+]

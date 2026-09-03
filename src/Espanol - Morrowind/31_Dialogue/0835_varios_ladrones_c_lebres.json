@@ -1,0 +1,163 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "varios ladrones célebres",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1559631362757128817",
+    "prev_id": "",
+    "next_id": "165673581115367045",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aeta wave-breaker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía tienen mis joyas. Quizás algún día las recupere.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_BanditVictim",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_BanditVictim",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "165673581115367045",
+    "prev_id": "1559631362757128817",
+    "next_id": "1995922121184619591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aeta wave-breaker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo harás? Excelente. Creo que su escondite está en algún lugar al este de Caldera, aunque ninguna de las autoridades locales ha sido capaz de encontrarles. No es que me sorprenda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BanditVictim\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1995922121184619591",
+    "prev_id": "165673581115367045",
+    "next_id": "23322234183080623390",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aeta wave-breaker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bien! Siento que estés demasiado ocupado para ayudar a alguien necesitado. ¡Adiós, entonces!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BanditVictim\" 40\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23322234183080623390",
+    "prev_id": "1995922121184619591",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aeta wave-breaker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, hace apenas unas horas que me robaron. Estoy segura de que era un grupo liderado por el Khajiita Dro'zhirr. Robaron todas mis joyas, pero lo peor es que se llevaron dos reliquias familiares mías. Han estado en mi familia durante años. Si pudieses devolvérmelas gustosamente te pagaría su peso en oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_BanditVictim",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BanditVictim\" 20\r\nChoice \"Recuperaré tus joyas.\" 1 \"No tengo tiempo de hacer recados para tí ahora.\" 2"
+  }
+]

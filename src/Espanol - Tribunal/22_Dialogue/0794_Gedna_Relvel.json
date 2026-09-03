@@ -1,0 +1,248 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Gedna Relvel",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "97479321293336398",
+    "prev_id": "",
+    "next_id": "22085548745848909",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es bueno que te hayas encargado de ella antes de que llegara a extender esa pestilencia por toda nuestra ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 170
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22085548745848909",
+    "prev_id": "97479321293336398",
+    "next_id": "1352109022775416257",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los planes de la vieja hechicera han sido frustrados. Ella ya no nos molestará más gracias a ti, %PCName. Y con la propagación de la enfermedad remitiendo, creo que finalmente puedo tomarme un respiro en este trabajo. No hay mucho que pueda ofrecerte, %PCName, pero te entregaré una pequeña cantidad de poder curativo. Espero que no encuentres la ocasión en que tengas que utilizarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 150
+        }
+      }
+    ],
+    "script_text": "player->addspell \"grace of almsivi\"\r\nJournal MS_CrimsonPlague 170"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1352109022775416257",
+    "prev_id": "22085548745848909",
+    "next_id": "2443018671281705114",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído lo suficiente sobre ella para estar asustado. Una poderosa hechicera, condenada por estudiar y practicar magias prohibidas. Sabía que estuvo descansando en el algún lugar de Mournhold hace muchos años, ¡pero no creo que nadie supiera que tenía el poder para burlar a la mismísima muerte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2443018671281705114",
+    "prev_id": "1352109022775416257",
+    "next_id": "1286566482956031220",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Shunari Eye-Fly",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Gedna Relvel está muerta esta vez, verdad? ¿Y no hay más tesoros que encontrar? Entonces Shunari no tiene ninguna razón para quedarse. %PCName debería decirle a Nerile Andaren que el liche se ha ido. Shunari no olvidará lo que %PCName ha hecho, aunque su camino nunca se vuelva a cruzar con el de %PCName. Adiós.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 150
+        }
+      }
+    ],
+    "script_text": "Journal MS_CrimsonPlague 160\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1286566482956031220",
+    "prev_id": "2443018671281705114",
+    "next_id": "2927739391859813349",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Shunari Eye-Fly",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Shunari no ha visto a nadie abandonar la tumba desde que %PCName llegó. Shunari cree que Gedna Relvel todavía debe estar ahí. Shunari también cree que %PCName debería estar buscándola, en lugar de estar charlando aquí fuera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 130
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2927739391859813349",
+    "prev_id": "1286566482956031220",
+    "next_id": "226671492878046162",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Shunari Eye-Fly",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Shunari se ha asustado porque ha cogido la enfermedad mala, y sólo quiere alejarse del malvado liche. Shunari no sabe cómo funciona el pasaje secreto de la tumba. Pero Shunari le dirá a %PCName lo que ella ha visto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "226671492878046162",
+    "prev_id": "2927739391859813349",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Shunari Eye-Fly",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Shunari dice que ha visto cómo %PCName abría la tumba. Shunari a menudo se pregunta qué tesoros hay allí, pero la puerta es demasiado pesada. Shunari no puede abrirla. Así que cuando %PCName se marcha, Shunari entra a echar un vistazo. Ella encuentra un cadáver en un ataúd, ¡pero el cadáver se levanta y ataca! La pobre Shunari no puede hacer nada. Dice que es Gedna Relvel, y que ha venido a extender la Plaga Carmesí en Mournhold. Y aunque Shunari está mareada, ¡viene en busca de %PCName para que la ayude!",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pociones de detección",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30852111901584429406",
+    "prev_id": "",
+    "next_id": "124140733236917912",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nalion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de detección proporcionan medios mágicos para percibir cierto tipo de cosas en el espacio. Las pociones de detección incluyen: detectar llave, detectar criaturas y detectar encantamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "124140733236917912",
+    "prev_id": "30852111901584429406",
+    "next_id": "2242215538617320948",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de detección proporcionan medios mágicos para percibir cierto tipo de cosas en el espacio. Las pociones de detección incluyen: detectar llave, detectar criaturas y detectar encantamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2242215538617320948",
+    "prev_id": "124140733236917912",
+    "next_id": "1687412729006948",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de detección proporcionan medios mágicos para percibir cierto tipo de cosas en el espacio. Las pociones de detección incluyen: detectar llave, detectar criaturas y detectar encantamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1687412729006948",
+    "prev_id": "2242215538617320948",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de detección proporcionan medios mágicos para percibir cierto tipo de cosas en el espacio. Las pociones de detección incluyen: detectar llave, detectar criaturas y detectar encantamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  }
+]

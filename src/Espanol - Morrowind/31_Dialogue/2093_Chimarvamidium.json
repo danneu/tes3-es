@@ -1,0 +1,774 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Chimarvamidium",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20608132533194415424",
+    "prev_id": "",
+    "next_id": "10816281271963926775",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Todavía eres un miembro del gremio? Una vez Trebonius de la autorización, podremos discutir asuntos del gremio de nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10816281271963926775",
+    "prev_id": "20608132533194415424",
+    "next_id": "301628958197732380",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Fuistes expulsado? ¿O ya lo aclarastes? Tienes que expiar tus culpas con el Maestro del Gremio Trebonius sólo para estar seguro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "301628958197732380",
+    "prev_id": "10816281271963926775",
+    "next_id": "2562925961188227134",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado, %PCName. Si quieres expiar tus culpas debes hablar con el Maestro del Gremio Trebonius.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2562925961188227134",
+    "prev_id": "301628958197732380",
+    "next_id": "7967257031745615915",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Aunque el Chimarvamidium no fue tan útil como habría esperado, aprecio tus esfuerzos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_ReturnBook",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7967257031745615915",
+    "prev_id": "2562925961188227134",
+    "next_id": "9005325072360828695",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿El libro ha sido devuelto? Buen trabajo, %PCRank. Una vez conozca la localización de algunas ruinas Dwemer, te pediré que viajes a algunos lugares peligrosos. Estos amuletos te ayudarán a volver sano y salvo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_ReturnBook",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal MG_ReturnBook 100\r\nPlayer->AddItem \"amulet of almsivi intervention\" 1\r\nPlayer->AddItem \"amulet of divine intervention\" 1\r\nModDisposition 10\r\nModPCFacRep 5 \"Mages Guild\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9005325072360828695",
+    "prev_id": "7967257031745615915",
+    "next_id": "3116585172347815368",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿El libro ha sido devuelto? Buen trabajo, %PCRank. Una vez conozca la localización de algunas ruinas Dwemer, te pediré que viajes a algunos lugares peligrosos. Estos amuletos te ayudarán a volver sano y salvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "bookInBox",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_ReturnBook",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_ReturnBook 100\r\nPlayer->AddItem \"amulet of almsivi intervention\" 1\r\nPlayer->AddItem \"amulet of divine intervention\" 1\r\nModDisposition 10\r\nModPCFacRep 5 \"Mages Guild\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3116585172347815368",
+    "prev_id": "9005325072360828695",
+    "next_id": "3226130213217323029",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Como dije, lleva el Chimarvamidium de vuelta al Gremio de Magos de Vivec. Asegúrate de ponerlo exactamente donde lo encontrastes.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_ReturnBook",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3226130213217323029",
+    "prev_id": "3116585172347815368",
+    "next_id": "3142786131015527436",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Puedes creer que no habla de una construcción Dwemer en absoluto? Este libro no me sirvió para nada. De todos modos, necesito que devuelvas el libro antes de que Sirilonwe sospeche algo. Devuelve el libro dondequiera que lo encontrases.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Apprentice",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"BookSkill_Heavy Armor3\" 1\r\nJournal MG_ReturnBook 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3142786131015527436",
+    "prev_id": "3226130213217323029",
+    "next_id": "5490629691824586",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "No he tenido oportunidad de estudiar el libro. Ten paciencia, %PCRank.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_StealBook",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5490629691824586",
+    "prev_id": "3142786131015527436",
+    "next_id": "19536233231307613985",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Gracias, %PCName. Te devolveré pronto el libro, pero mientras tanto, tengo más tareas para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"BookSkill_Heavy Armor3\" 1\r\nSet bookInBox to 0\r\nJournal MG_StealBook 100\r\nModPCFacRep 5 \"Mages Guild\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19536233231307613985",
+    "prev_id": "5490629691824586",
+    "next_id": "9879185852540730290",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Eso es muy decepcionante, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9879185852540730290",
+    "prev_id": "19536233231307613985",
+    "next_id": "5804296551948310830",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Tienes una copia del Chimarvamidium? ¿Me prestarás el libro?",
+    "filters": [
+      {
+        "index": 4,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "BookSkill_Heavy Armor3",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das el libro.\" 1 \"Te quedas el libro.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5804296551948310830",
+    "prev_id": "9879185852540730290",
+    "next_id": "31812295352530630784",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Simplemente ve al Gremio de Magos de Vivec, encuentra el libro Chimarvamidium, y tráemelo. Estoy segura de que Sirilonwe tiene una copia, aunque puede que te diga lo contrario.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_StealBook",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31812295352530630784",
+    "prev_id": "5804296551948310830",
+    "next_id": "1652913482890628649",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, %PCName. Sirilonwe probablemente guarda el libro cerca suyo en el Gremio de Magos de Vivec. Haz lo sea para conseguir el libro y tráemelo. Si te cogen robando, por supuesto, es un crimen contra el gremio, así que ten cuidado. Y toma estos pergaminos por si acaso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal MG_StealBook 10\r\nPlayer->AddItem sc_ondusisunhinging 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1652913482890628649",
+    "prev_id": "31812295352530630784",
+    "next_id": "1856324162712123337",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No pienses que ésto es una ruptura de tu juramento al Gremio, %PCName. Es sólo un pequeño favor. Por el progreso del arte y la ciencia mágica. Si te cogen, por supuesto, tendrás que asumir las consecuencias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1856324162712123337",
+    "prev_id": "1652913482890628649",
+    "next_id": "4493228852761410466",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Es el sexto volumen de \"Antiguos Relatos de los Dwemer\" de Marobar Sul. La mayoría de los \"Antiguos Relatos\" no son realmente Dwemer en su origen, pero este puede ser una excepción. Trata de algún tipo de golem o centurión. ¿Estarías dispuesto a \"tomar prestado\" este libro para mí?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Potion",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí.\" 3 \"No.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4493228852761410466",
+    "prev_id": "1856324162712123337",
+    "next_id": "22591291781434814289",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sirilonwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Gracias. No olvidaré ésto. Sólo una sugerencia... Mantén en silencio lo de este libro, %PCName. Algunos miembros del Gremio de Magos pueden ser muy envidiosos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_ReturnBook",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"BookSkill_Heavy Armor3\" 1\r\nAddItem \"BookSkill_Heavy Armor3\" 1\r\nJournal MG_ReturnBook 30\r\nModDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22591291781434814289",
+    "prev_id": "4493228852761410466",
+    "next_id": "123721910514845403",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sirilonwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Gracias. No olvidaré ésto. Sólo una sugerencia... Mantén en silencio lo de este libro, %PCName. Algunos miembros del Gremio de Magos pueden ser muy envidiosos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"BookSkill_Heavy Armor3\" 1\r\nAddItem \"BookSkill_Heavy Armor3\" 1\r\nModDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "123721910514845403",
+    "prev_id": "22591291781434814289",
+    "next_id": "436019758954820477",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sirilonwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Vaya, %PCRank. Pensé que estarías dispuesto a ayudar a un compañero miembro del Gremio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "436019758954820477",
+    "prev_id": "123721910514845403",
+    "next_id": "85223887638232106",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sirilonwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Cómo... quiero decir, ¿dónde conseguiste una copia del libro Chimarvamidium? He estado buscando este libro. ¿Estarías dispuesto por un casual a renunciar a él?",
+    "filters": [
+      {
+        "index": 4,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "BookSkill_Heavy Armor3",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das el libro.\" 1 \"Te quedas el libro.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "85223887638232106",
+    "prev_id": "436019758954820477",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sirilonwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Por qué?, nunca he oído hablar de tal libro...",
+    "filters": [],
+    "script_text": ""
+  }
+]

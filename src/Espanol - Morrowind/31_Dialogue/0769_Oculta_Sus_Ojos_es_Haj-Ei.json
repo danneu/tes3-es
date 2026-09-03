@@ -1,0 +1,235 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Oculta Sus Ojos es Haj-Ei",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31243247571916132474",
+    "prev_id": "",
+    "next_id": "626856532363514661",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daric bielle",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Claro que lo es! Lo sabía. Necesitas otra copa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_BountyHunter",
+        "value": {
+          "type": "Integer",
+          "data": 140
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "626856532363514661",
+    "prev_id": "31243247571916132474",
+    "next_id": "83652556926559507",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daric bielle",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, ¿no lo mezcla todo? ¿Qué piensas de éso? Quizás has estado malgastando un poco de tiempo con la botella también, ¿eh, amigo? Pshhh... vale, vale. Aquí está tu gratificación. No era mucho de todas formas. Además, tengo buen crédito en este sitio. ¡Camarero, otra copita!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_BountyHunter",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_BountyHunter",
+        "value": {
+          "type": "Integer",
+          "data": 140
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BountyHunter\" 140\r\nRemoveItem \"Gold_001\" 150\r\nPlayer->AddItem \"Gold_001\" 150\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "83652556926559507",
+    "prev_id": "626856532363514661",
+    "next_id": "810575671423331853",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hides_his_eyes",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Le contaste mi secreto a ese idiota! ¡Bastardo! ¡Nunca volveré!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_BountyHunter",
+        "value": {
+          "type": "Integer",
+          "data": 140
+        }
+      }
+    ],
+    "script_text": "StartCombat Player\r\nSetFight 100\r\nSetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "810575671423331853",
+    "prev_id": "83652556926559507",
+    "next_id": "18532298121074631179",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hides_his_eyes",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un buen amigo. Gracias. Le diré a todo el mundo lo que has hecho por mí hoy.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BountyHunter\" 120\r\nModPCFacRep 5 \"Twin Lamps\" \r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18532298121074631179",
+    "prev_id": "810575671423331853",
+    "next_id": "7783853278979516",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hides_his_eyes",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Se lo contarías a ese idiota? No volveré. ¡Nunca volveré!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BountyHunter\" 130\r\nStartCombat Player\r\nModPCFacRep -5 \"Twin Lamps\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7783853278979516",
+    "prev_id": "18532298121074631179",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hides_his_eyes",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sabes mi secreto, ¿verdad? No trataré de ocultártelo. Soy el que busca el caza-recompensas. ¿Por qué? Él podría llevarme de vuelta con los esclavistas. Eso no es para mí. Así que le hice ir de aquí para allá por tierras salvajes durante un tiempo...¿por qué? ¿Es que no se lo merece ese estúpido borracho? ¡Y él me pagó bien! Así que, sabes mi secreto. ¿Qué harás ahora? No se lo contarás, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_BountyHunter",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BountyHunter\" 110\r\nChoice \"Tu secreto está a salvo conmigo, amigo.\" 1 \"Estoy obligado por honor a contarle a Bielle lo que sé.\" 2"
+  }
+]

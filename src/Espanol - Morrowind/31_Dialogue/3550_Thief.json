@@ -1,0 +1,3403 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Thief",
+    "dialogue_type": "Voice"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "147592630412284609",
+    "prev_id": "2749959601208931994",
+    "next_id": "14710129093168028157",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Thf_AM005.mp3",
+    "text": "¡Te veo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14710129093168028157",
+    "prev_id": "147592630412284609",
+    "next_id": "15174110392023912291",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Thf_AM004.mp3",
+    "text": "¡Devuelve éso!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15174110392023912291",
+    "prev_id": "14710129093168028157",
+    "next_id": "9437273431614430582",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Thf_AM003.mp3",
+    "text": "¡No es tuyo, es mío!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9437273431614430582",
+    "prev_id": "15174110392023912291",
+    "next_id": "16180280051619832485",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Thf_AM002.mp3",
+    "text": "Ponlo donde estaba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16180280051619832485",
+    "prev_id": "9437273431614430582",
+    "next_id": "125241251691619648",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Thf_AM001.mp3",
+    "text": "Granuja.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "125241251691619648",
+    "prev_id": "16180280051619832485",
+    "next_id": "18007666813711969",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Thf_RF004.mp3",
+    "text": "¡Aquí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18007666813711969",
+    "prev_id": "125241251691619648",
+    "next_id": "26314219442078410126",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Thf_RF003.mp3",
+    "text": "¡Pagarás por éso!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26314219442078410126",
+    "prev_id": "18007666813711969",
+    "next_id": "17085288923275816810",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Thf_RF002.mp3",
+    "text": "¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17085288923275816810",
+    "prev_id": "26314219442078410126",
+    "next_id": "1402610641264063872",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Thf_RF001.mp3",
+    "text": "No en mi presencia, ladrón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1402610641264063872",
+    "prev_id": "17085288923275816810",
+    "next_id": "6005192853035913112",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Thf_RF005.mp3",
+    "text": "¡No me robará un tonto!",
+    "filters": [],
+    "script_text": ";Random100>=80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6005192853035913112",
+    "prev_id": "1402610641264063872",
+    "next_id": "24356166302064019396",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Thf_KF004.mp3",
+    "text": "¡No puedes escapar!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Random100>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24356166302064019396",
+    "prev_id": "6005192853035913112",
+    "next_id": "10487154143231426845",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Thf_KF003.mp3",
+    "text": "¿¡Por qué tú!?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10487154143231426845",
+    "prev_id": "24356166302064019396",
+    "next_id": "113287352823227293",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Thf_KF002.mp3",
+    "text": "¡Detente! ¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "113287352823227293",
+    "prev_id": "10487154143231426845",
+    "next_id": "211512880786837995",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Thf_KF001.mp3",
+    "text": "Ladrón. ¡No! ¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "211512880786837995",
+    "prev_id": "113287352823227293",
+    "next_id": "2025716050787117946",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Thf_KF005.mp3",
+    "text": "¡No puedes escapar!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2025716050787117946",
+    "prev_id": "211512880786837995",
+    "next_id": "8933203521217116273",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Thf_KM004.mp3",
+    "text": "No puedes escapar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8933203521217116273",
+    "prev_id": "2025716050787117946",
+    "next_id": "4159133881836110154",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Thf_KM003.mp3",
+    "text": "¿¡Por qué tú!?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4159133881836110154",
+    "prev_id": "8933203521217116273",
+    "next_id": "3618238991354861",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Thf_KM002.mp3",
+    "text": "¡Detente! ¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Random100>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3618238991354861",
+    "prev_id": "4159133881836110154",
+    "next_id": "10106382161517197",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Thf_KM001.mp3",
+    "text": "Ladrón. ¡No! ¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10106382161517197",
+    "prev_id": "3618238991354861",
+    "next_id": "1016732334818416219",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Thf_KM005.mp3",
+    "text": "¡No puedes escapar!",
+    "filters": [],
+    "script_text": ";Random100>=80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1016732334818416219",
+    "prev_id": "10106382161517197",
+    "next_id": "2937053331801429242",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\f\\Thf_IF003.mp3",
+    "text": "¡Has cometido tu último error! ¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2937053331801429242",
+    "prev_id": "1016732334818416219",
+    "next_id": "140702321059695555",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\f\\Thf_IF002.mp3",
+    "text": "¡Has robado por última vez!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "140702321059695555",
+    "prev_id": "2937053331801429242",
+    "next_id": "1409136512275820334",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\f\\Thf_IF001.mp3",
+    "text": "¡Socorro! ¡Guardias! ¡Un ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1409136512275820334",
+    "prev_id": "140702321059695555",
+    "next_id": "1011229148589113508",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\f\\Thf_IF004.mp3",
+    "text": "¡Cogedle!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1011229148589113508",
+    "prev_id": "1409136512275820334",
+    "next_id": "185101813371865",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\f\\Thf_IF005.mp3",
+    "text": "¡Cogedla!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185101813371865",
+    "prev_id": "1011229148589113508",
+    "next_id": "1764356932880522407",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Thf_RM003.mp3",
+    "text": "¡Pagarás por ésto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Random100>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1764356932880522407",
+    "prev_id": "185101813371865",
+    "next_id": "187071505283934757",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Thf_RM004.mp3",
+    "text": "¡Aquí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Random100>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "187071505283934757",
+    "prev_id": "1764356932880522407",
+    "next_id": "146068606795121771",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Thf_RM002.mp3",
+    "text": "¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "146068606795121771",
+    "prev_id": "187071505283934757",
+    "next_id": "825741921049017298",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Thf_RM001.mp3",
+    "text": "No en mi presencia, ladrón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "825741921049017298",
+    "prev_id": "146068606795121771",
+    "next_id": "28580154452822114480",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Thf_RM005.mp3",
+    "text": "¡No me robará un tonto!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28580154452822114480",
+    "prev_id": "825741921049017298",
+    "next_id": "1170682722952412553",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Thf_OM004.mp3",
+    "text": "¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1170682722952412553",
+    "prev_id": "28580154452822114480",
+    "next_id": "3166995342896026520",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Thf_OM003.mp3",
+    "text": "¡Cobarde!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3166995342896026520",
+    "prev_id": "1170682722952412553",
+    "next_id": "154162964839616213",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Thf_OM002.mp3",
+    "text": "¡Ríndete! ¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "154162964839616213",
+    "prev_id": "3166995342896026520",
+    "next_id": "1575213324967731779",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Thf_OM001.mp3",
+    "text": "¿Me tomas por tonto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1575213324967731779",
+    "prev_id": "154162964839616213",
+    "next_id": "7717231281582427516",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Thf_OM005.mp3",
+    "text": "¡No puedes escapar!",
+    "filters": [],
+    "script_text": ";Replace asset with dialog [Placeholder]."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7717231281582427516",
+    "prev_id": "1575213324967731779",
+    "next_id": "2921899332154219332",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Thf_OF004.mp3",
+    "text": "¡Ríndete, ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2921899332154219332",
+    "prev_id": "7717231281582427516",
+    "next_id": "20039323266725704",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Thf_OF003.mp3",
+    "text": "¡Quieto, ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20039323266725704",
+    "prev_id": "2921899332154219332",
+    "next_id": "236525222512116669",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Thf_OF002.mp3",
+    "text": "¡Guardias! ¡Un ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "236525222512116669",
+    "prev_id": "20039323266725704",
+    "next_id": "118258642054619141",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Thf_OF001.mp3",
+    "text": "¿Crees que soy tonta? ¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "118258642054619141",
+    "prev_id": "236525222512116669",
+    "next_id": "231511527298652979",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Thf_OF005.mp3",
+    "text": "No puedes esconderte, ¡ladrón!",
+    "filters": [],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "231511527298652979",
+    "prev_id": "118258642054619141",
+    "next_id": "3251413082970814218",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Thf_NF004.mp3",
+    "text": "¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3251413082970814218",
+    "prev_id": "231511527298652979",
+    "next_id": "609119514250171384",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Thf_NF003.mp3",
+    "text": "¡Matad al ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "609119514250171384",
+    "prev_id": "3251413082970814218",
+    "next_id": "30574481017472787",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Thf_NF002.mp3",
+    "text": "¡Rápido, aquí! ¡Un ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30574481017472787",
+    "prev_id": "609119514250171384",
+    "next_id": "178830953123721880",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Thf_NF001.mp3",
+    "text": "¡Detened a ese ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178830953123721880",
+    "prev_id": "30574481017472787",
+    "next_id": "31720300371177622304",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Thf_NF005.mp3",
+    "text": "¡No te muevas!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31720300371177622304",
+    "prev_id": "178830953123721880",
+    "next_id": "1853255142486131232",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Thf_NM004.mp3",
+    "text": "¡Hay un ladrón aquí! ¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1853255142486131232",
+    "prev_id": "31720300371177622304",
+    "next_id": "1100683671690523952",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Thf_NM003.mp3",
+    "text": "¡Matad al ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1100683671690523952",
+    "prev_id": "1853255142486131232",
+    "next_id": "262773302221830218",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Thf_NM002.mp3",
+    "text": "Hoy no, ¡ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "262773302221830218",
+    "prev_id": "1100683671690523952",
+    "next_id": "1369762292311520782",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Thf_NM001.mp3",
+    "text": "¡Este es tu final, ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1369762292311520782",
+    "prev_id": "262773302221830218",
+    "next_id": "2968517341260345072",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Thf_NM005.mp3",
+    "text": "¡No te muevas de ahí, ladrón!",
+    "filters": [],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2968517341260345072",
+    "prev_id": "1369762292311520782",
+    "next_id": "1333897801304429683",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\Thf_IM001.mp3",
+    "text": "¡Socorro! ¡Guardias! ¡Un ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1333897801304429683",
+    "prev_id": "2968517341260345072",
+    "next_id": "2079411029939910790",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\Thf_IM002.mp3",
+    "text": "¡Has robado por última vez!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2079411029939910790",
+    "prev_id": "1333897801304429683",
+    "next_id": "1489225438254308379",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\Thf_IM003.mp3",
+    "text": "¡Has cometido tu último error, ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1489225438254308379",
+    "prev_id": "2079411029939910790",
+    "next_id": "1085114211637625589",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\Thf_IM004.mp3",
+    "text": "¡Cogedle!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1085114211637625589",
+    "prev_id": "1489225438254308379",
+    "next_id": "208254963257421323",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\Thf_IM005.mp3",
+    "text": "¡Cogedla!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208254963257421323",
+    "prev_id": "1085114211637625589",
+    "next_id": "163698041529213324",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\m\\Thf_HM004.mp3",
+    "text": "¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "163698041529213324",
+    "prev_id": "208254963257421323",
+    "next_id": "2863722546722110052",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\m\\Thf_HM003.mp3",
+    "text": "¡Conseguirás más de lo que me has regateado, ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2863722546722110052",
+    "prev_id": "163698041529213324",
+    "next_id": "5880175652597712004",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\m\\Thf_HM002.mp3",
+    "text": "¡El robo es una seria ofensa! ¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5880175652597712004",
+    "prev_id": "2863722546722110052",
+    "next_id": "268608994117225540",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\m\\Thf_HM001.mp3",
+    "text": "¿Me tomas por tonto? ¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "268608994117225540",
+    "prev_id": "5880175652597712004",
+    "next_id": "2863129913603620918",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\m\\Thf_HM005.mp3",
+    "text": "¡No puedes escapar!",
+    "filters": [],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2863129913603620918",
+    "prev_id": "268608994117225540",
+    "next_id": "327594582401328384",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Thf_HF004.mp3",
+    "text": "¡Tú, granuja! ¡No te largarás con ésto! ¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "327594582401328384",
+    "prev_id": "2863129913603620918",
+    "next_id": "825513311934212978",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Thf_HF003.mp3",
+    "text": "¡Socorro! ¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "825513311934212978",
+    "prev_id": "327594582401328384",
+    "next_id": "30503258701299723731",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Thf_HF002.mp3",
+    "text": "¡Te hemos pillado! ¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30503258701299723731",
+    "prev_id": "825513311934212978",
+    "next_id": "3161919944775010281",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Thf_HF001.mp3",
+    "text": "¿Por qué?, ¡tú ladronzuelo! ¡Vuelve!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3161919944775010281",
+    "prev_id": "30503258701299723731",
+    "next_id": "188122352300623914",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Thf_HF005.mp3",
+    "text": "¡No puedes escapar!",
+    "filters": [],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188122352300623914",
+    "prev_id": "3161919944775010281",
+    "next_id": "11856209471280716543",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\f\\Hlo_DF027.mp3",
+    "text": "¡Asqueroso villano!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11856209471280716543",
+    "prev_id": "188122352300623914",
+    "next_id": "2671412565237926589",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\f\\Thf_DF003.mp3",
+    "text": "¡Socorro!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2671412565237926589",
+    "prev_id": "11856209471280716543",
+    "next_id": "5492101050206524",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\f\\OP_DF001.mp3",
+    "text": "¡Cogedla!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5492101050206524",
+    "prev_id": "2671412565237926589",
+    "next_id": "2992730408848915825",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\f\\OP_DF002.mp3",
+    "text": "¡Cogedle!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2992730408848915825",
+    "prev_id": "5492101050206524",
+    "next_id": "7832103221311512038",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\f\\Hlo_DF027.mp3",
+    "text": "¡Asqueroso villano!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7832103221311512038",
+    "prev_id": "2992730408848915825",
+    "next_id": "3211723823187893392",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Thf_DM004.mp3",
+    "text": "¡Ya es suficiente ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3211723823187893392",
+    "prev_id": "7832103221311512038",
+    "next_id": "189539317100891637",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Thf_DM003.mp3",
+    "text": "¡Has acabado!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "189539317100891637",
+    "prev_id": "3211723823187893392",
+    "next_id": "8368220235831838",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Thf_DM002.mp3",
+    "text": "¡Miserable ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8368220235831838",
+    "prev_id": "189539317100891637",
+    "next_id": "23380148681021327412",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Thf_DM001.mp3",
+    "text": "¡Me encargaré de tí, ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23380148681021327412",
+    "prev_id": "8368220235831838",
+    "next_id": "9452159451755120838",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Thf_DM005.mp3",
+    "text": "¡Socorro, guardias!",
+    "filters": [],
+    "script_text": ";Random100>=80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9452159451755120838",
+    "prev_id": "23380148681021327412",
+    "next_id": "1374145122508730304",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\f\\Thf_BF004.mp3",
+    "text": "¡Ponlo donde estaba!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1374145122508730304",
+    "prev_id": "9452159451755120838",
+    "next_id": "3252789912734516148",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\f\\Thf_BF003.mp3",
+    "text": "¡Eso lo ví!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3252789912734516148",
+    "prev_id": "1374145122508730304",
+    "next_id": "4501137391426014125",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\f\\Thf_BF002.mp3",
+    "text": "Esto es ultrajante. ¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4501137391426014125",
+    "prev_id": "3252789912734516148",
+    "next_id": "1300479463085919774",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\f\\Thf_BF001.mp3",
+    "text": "¡Tú, sabandija!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1300479463085919774",
+    "prev_id": "4501137391426014125",
+    "next_id": "2046123233289325377",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\f\\Thf_BF005.mp3",
+    "text": "¡Me tomas por tonta!",
+    "filters": [],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2046123233289325377",
+    "prev_id": "1300479463085919774",
+    "next_id": "7750180291704115862",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Thf_BM004.mp3",
+    "text": "¡¿Qué crees que estás haciendo?!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7750180291704115862",
+    "prev_id": "2046123233289325377",
+    "next_id": "16382120443263716505",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Thf_BM003.mp3",
+    "text": "¡Tú, ladrón cobarde!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16382120443263716505",
+    "prev_id": "7750180291704115862",
+    "next_id": "590823082156729994",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Thf_BM002.mp3",
+    "text": "¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "590823082156729994",
+    "prev_id": "16382120443263716505",
+    "next_id": "23264163831392521379",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Thf_BM001.mp3",
+    "text": "¡Tú, ahí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23264163831392521379",
+    "prev_id": "590823082156729994",
+    "next_id": "701185955646384",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Thf_BM005.mp3",
+    "text": "¡Me tomas por tonto!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "701185955646384",
+    "prev_id": "23264163831392521379",
+    "next_id": "21993284072203629939",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Thf_WM004.mp3",
+    "text": "¡Has robado por última vez, ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21993284072203629939",
+    "prev_id": "701185955646384",
+    "next_id": "753838751046529591",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Thf_WM003.mp3",
+    "text": "¡Aquí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "753838751046529591",
+    "prev_id": "21993284072203629939",
+    "next_id": "15079138691131926339",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Thf_WM002.mp3",
+    "text": "¡Ultrajante!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15079138691131926339",
+    "prev_id": "753838751046529591",
+    "next_id": "19274234911630010714",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Thf_WM001.mp3",
+    "text": "¡No! ¡Dentente!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19274234911630010714",
+    "prev_id": "15079138691131926339",
+    "next_id": "3704272232177520349",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Thf_WM005.mp3",
+    "text": "¿Qué pasa? ¡Ladrón!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3704272232177520349",
+    "prev_id": "19274234911630010714",
+    "next_id": "2211382833189414648",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Thf_WF004.mp3",
+    "text": "¡Recibirás lo tuyo, ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2211382833189414648",
+    "prev_id": "3704272232177520349",
+    "next_id": "166471770226635747",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Thf_WF003.mp3",
+    "text": "¡Aquí! ¡Un ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166471770226635747",
+    "prev_id": "2211382833189414648",
+    "next_id": "2280770961518626872",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Thf_WF002.mp3",
+    "text": "¡¿Qué estás haciendo?!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2280770961518626872",
+    "prev_id": "166471770226635747",
+    "next_id": "767315867445013399",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Thf_WF001.mp3",
+    "text": "¡Eh!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "767315867445013399",
+    "prev_id": "2280770961518626872",
+    "next_id": "171766217116632376",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Thf_WF005.mp3",
+    "text": "¡Aquí! ¡Ladrón!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "171766217116632376",
+    "prev_id": "767315867445013399",
+    "next_id": "2663815586615112910",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Thf_AF004.mp3",
+    "text": "Sisssisiss.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2663815586615112910",
+    "prev_id": "171766217116632376",
+    "next_id": "18172981795129365",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Thf_AF003.mp3",
+    "text": "¡Detente!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18172981795129365",
+    "prev_id": "2663815586615112910",
+    "next_id": "7371321956014225",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Thf_AF002.mp3",
+    "text": "¡No! ¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7371321956014225",
+    "prev_id": "18172981795129365",
+    "next_id": "1986486412901227809",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Thf_AF001.mp3",
+    "text": "¡Detened al ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1986486412901227809",
+    "prev_id": "7371321956014225",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Thf_AF005.mp3",
+    "text": "¡Vuelve con eso!",
+    "filters": [],
+    "script_text": ";Replace asset"
+  }
+]

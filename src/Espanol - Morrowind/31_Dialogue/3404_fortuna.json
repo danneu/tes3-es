@@ -1,0 +1,536 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "fortuna",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25968245652130820878",
+    "prev_id": "",
+    "next_id": "2062547582497313090",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sacar provecho del comercio y el interés roba la riqueza de los que se lo merecen y la pone en manos de ladrones y extorsionistas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2062547582497313090",
+    "prev_id": "25968245652130820878",
+    "next_id": "205001129342892474",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sacar provecho del comercio y el interés roba la riqueza de los que se lo merecen y la pone en manos de ladrones y extorsionistas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "205001129342892474",
+    "prev_id": "2062547582497313090",
+    "next_id": "1721393272919629315",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sacar provecho del comercio y el interés roba la riqueza de los que se lo merecen y la pone en manos de ladrones y extorsionistas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1721393272919629315",
+    "prev_id": "205001129342892474",
+    "next_id": "850623462200427021",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sacar provecho del comercio y el interés roba la riqueza de los que se lo merecen y la pone en manos de ladrones y extorsionistas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "850623462200427021",
+    "prev_id": "1721393272919629315",
+    "next_id": "25995252272311723701",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los adoradores de la Fortuna desprecian la Ley del Templo de Justo Precio y Trabajo Justo, y defienden que el Poder otorga el Derecho para cuantificar el precio y el trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25995252272311723701",
+    "prev_id": "850623462200427021",
+    "next_id": "2577639453203219461",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los adoradores de la Fortuna desprecian la Ley del Templo de Justo Precio y Trabajo Justo, y defienden que el Poder otorga el Derecho para cuantificar el precio y el trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2577639453203219461",
+    "prev_id": "25995252272311723701",
+    "next_id": "1861826719458211672",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los adoradores de la Fortuna desprecian la Ley del Templo de Justo Precio y Trabajo Justo, y defienden que el Poder otorga el Derecho para cuantificar el precio y el trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1861826719458211672",
+    "prev_id": "2577639453203219461",
+    "next_id": "3052427832334926656",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los adoradores de la Fortuna desprecian la Ley del Templo de Justo Precio y Trabajo Justo, y defienden que el Poder otorga el Derecho para cuantificar el precio y el trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3052427832334926656",
+    "prev_id": "1861826719458211672",
+    "next_id": "11003313231353712386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En muchos lugares el espíritu de la Fortuna es adorado sin ningún nombre en concreto, salvo en su encarnación mortal, la Moneda Todopoderosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11003313231353712386",
+    "prev_id": "3052427832334926656",
+    "next_id": "7094317131957129426",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En muchos lugares el espíritu de la Fortuna es adorado sin ningún nombre en concreto, salvo en su encarnación mortal, la Moneda Todopoderosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7094317131957129426",
+    "prev_id": "11003313231353712386",
+    "next_id": "2076358813142715966",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En muchos lugares el espíritu de la Fortuna es adorado sin ningún nombre en concreto, salvo en su encarnación mortal, la Moneda Todopoderosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2076358813142715966",
+    "prev_id": "7094317131957129426",
+    "next_id": "12038103953100829767",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En muchos lugares el espíritu de la Fortuna es adorado sin ningún nombre en concreto, salvo en su encarnación mortal, la Moneda Todopoderosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12038103953100829767",
+    "prev_id": "2076358813142715966",
+    "next_id": "5387166741538010780",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Fortuna es el espíritu corrupto del comercio, el lucro y la usura. Es adorado bajo el nombre de Zenithar en el Imperio.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5387166741538010780",
+    "prev_id": "12038103953100829767",
+    "next_id": "31809187021912018735",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Fortuna es el espíritu corrupto del comercio, el lucro y la usura. Es adorado bajo el nombre de Zenithar en el Imperio.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31809187021912018735",
+    "prev_id": "5387166741538010780",
+    "next_id": "32639292372714820515",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Fortuna es el espíritu corrupto del comercio, el lucro y la usura. Es adorado bajo el nombre de Zenithar en el Imperio.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32639292372714820515",
+    "prev_id": "31809187021912018735",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Fortuna es el espíritu corrupto del comercio, el lucro y la usura. Es adorado bajo el nombre de Zenithar en el Imperio.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  }
+]

@@ -1,0 +1,370 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "devolverte el favor",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12429283541209626294",
+    "prev_id": "",
+    "next_id": "90379251001624293",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chaplain ogrul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. ¿No querrás que piense que eres ambicioso, eh? Un truco es todo lo que conseguirás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "; Chaplain Ogrul; Journal IC2_muck >= 15;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "90379251001624293",
+    "prev_id": "12429283541209626294",
+    "next_id": "11534295138828240",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chaplain ogrul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como desees. Ahora, si me perdonas, debo volver a mis tareas. Adiós y lleva mis saludos a Synnolian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "; Chaplain Ogrul; Journal IC2_muck >= 10; Journal IC2_muck >= 50; CHOICE 5; \r\nJournal IC2_muck 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11534295138828240",
+    "prev_id": "90379251001624293",
+    "next_id": "2197335622848132383",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chaplain ogrul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como desees. [El Capellán Ogrul te enseña su versión del hechizo de Restaurar Suerte.] Ya está. Espero que lo encuentres útil. Ahora, si me disculpas, debo volver a mis tareas. Adiós y lleva mis saludos a Synnolian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "; Chaplain Ogrul; Journal IC2_muck >= 10; Journal IC2_muck >= 50; CHOICE 4; \r\nplayer->addspell \"Ogrul's_Lucky_Again\"\r\nJournal IC2_muck 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2197335622848132383",
+    "prev_id": "11534295138828240",
+    "next_id": "19036125621059723103",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chaplain ogrul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como desees. [El Capellán Ogrul te enseña su versión del hechizo de Restaurar Velocidad.] Ya está. Espero que lo encuentres útil. Ahora, si me disculpas, debo volver a mis tareas. Adiós y lleva mis saludos a Synnolian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "; Chaplain Ogrul; Journal IC2_muck >= 10; Journal IC2_muck >= 50; CHOICE 3; \r\nplayer->addspell \"Ogrul's_Quick_Again\"\r\nJournal IC2_muck 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19036125621059723103",
+    "prev_id": "2197335622848132383",
+    "next_id": "117626231348325405",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chaplain ogrul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como desees. [El Capellán Ogrul te enseña su versión del hechizo de Restaurar Fuerza de Voluntad.] Ya está. Espero que lo encuentres útil. Ahora, si me disculpas, debo volver a mis tareas. Adiós y da mis saludos a Synnolian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Chaplain Ogrul; Journal IC2_muck >= 10; Journal IC2_muck >= 50; CHOICE 2; \r\nplayer->addspell \"Ogrul's_Staunch_Again\"\r\nJournal IC2_muck 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "117626231348325405",
+    "prev_id": "19036125621059723103",
+    "next_id": "29834119271760117125",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chaplain ogrul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como desees. [El Capellán Ogrul te enseña su versión del hechizo de Restaurar Fuerza.] Ya está. Espero que lo encuentres útil. Ahora, si me disculpas, debo volver a mis tareas. Adiós y lleva mis saludos a Synnolian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Chaplain Ogrul; Journal IC2_muck >= 10; Journal IC2_muck >= 50; CHOICE 1; \r\nplayer->addspell \"Ogrul's_Strong_Again\"\r\nJournal IC2_muck 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29834119271760117125",
+    "prev_id": "117626231348325405",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chaplain ogrul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que Synnolian sugirió que podría enseñarte un truquito, ¿eh? Bien, yo también podría. De hecho, dejaré que elijas. ¿Qué preferirías aprender? ¿Un hechizo de restablecer fuerza? ¿Un hechizo de restablecer fuerza de voluntad? ¿Un hechizo de restablecer velocidad? ¿O un hechizo de restablecer suerte?",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC2_Muck",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Chaplain Ogrul; Journal IC2_muck >= 10; Journal IC2_muck >= 50; \r\nChoice \"Restablecer fuerza, por favor.\" 1 \"Restablecer fuerza de voluntad, por favor.\" 2 \"Restablecer velocidad, por favor.\" 3 \"Restablecer suerte, por favor.\" 4 \"No quiero ningún hechizo, gracias.\" 5"
+  }
+]

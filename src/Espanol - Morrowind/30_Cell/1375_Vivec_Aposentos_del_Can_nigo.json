@@ -1,0 +1,2626 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Aposentos del Canónigo",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1975353,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        56,
+        50,
+        44,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        57,
+        36,
+        30,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 2089,
+        "id": "garyne uvenim",
+        "temporary": false,
+        "translation": [
+          78.192184,
+          436.61258,
+          -109.700836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2090,
+        "id": "nevil malvayn",
+        "temporary": false,
+        "translation": [
+          176.98848,
+          173.39282,
+          -360.59134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2091,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -128.0,
+          -64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            5241.471,
+            3002.816,
+            13024.826
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Vivec, Sala de la Sabiduría"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2092,
+        "id": "active_de_pr_bed_21",
+        "temporary": true,
+        "translation": [
+          29.20238,
+          210.02257,
+          -338.45374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2093,
+        "id": "active_de_pr_bed_08",
+        "temporary": true,
+        "translation": [
+          131.03287,
+          721.551,
+          -82.45371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2094,
+        "id": "de_drawers_02_mclothes4",
+        "temporary": true,
+        "translation": [
+          311.57782,
+          84.03141,
+          -334.1149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2095,
+        "id": "de_p_closet_02_de_fclot",
+        "temporary": true,
+        "translation": [
+          297.1532,
+          386.21338,
+          -48.696167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2096,
+        "id": "de_p_desk_01_pos",
+        "temporary": true,
+        "translation": [
+          18.649885,
+          -54.571682,
+          -331.3173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2097,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          294.28134,
+          -544.34576,
+          -121.98082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.458185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2098,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          260.0957,
+          804.84064,
+          6.0191994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2099,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          187.43565,
+          302.37396,
+          -248.53317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.508185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2100,
+        "id": "light_de_lantern_06",
+        "temporary": true,
+        "translation": [
+          54.695133,
+          -41.554413,
+          -286.219
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2101,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          -0.698,
+          806.54,
+          6.019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2102,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          99.28872,
+          787.1509,
+          -73.90843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.11,
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2103,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          165.135,
+          786.642,
+          -73.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6702801
+        ],
+        "scale": 1.09,
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2104,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          29.293474,
+          275.87152,
+          -330.90543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.2600001,
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2105,
+        "id": "chest_small_02_gold_05",
+        "temporary": true,
+        "translation": [
+          -14.836465,
+          -76.63136,
+          -273.3032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2106,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          150.25165,
+          251.18181,
+          -64.66463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2107,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          207.53082,
+          227.24141,
+          -64.66463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2108,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          129.72633,
+          253.0014,
+          -69.872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2109,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          225.96127,
+          219.2659,
+          -69.87234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2110,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          190.57607,
+          245.31213,
+          -55.663757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2111,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          158.20715,
+          230.80511,
+          -68.634346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2112,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          218.00745,
+          203.12518,
+          -70.05449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831856
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2113,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          139.06355,
+          265.62247,
+          -70.05449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2114,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          228.98236,
+          232.73839,
+          -70.35716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483186
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2115,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          123.31113,
+          252.00159,
+          -68.9285
+        ],
+        "rotation": [
+          0.0,
+          5.983186,
+          2.0831861
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2116,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          -55.07313,
+          450.25983,
+          -38.239616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.258186
+        ],
+        "scale": 0.8,
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2117,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -55.33454,
+          456.7039,
+          -31.534626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7581863
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2118,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -60.393,
+          345.516,
+          -87.272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.784021
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2119,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -43.368317,
+          450.10574,
+          -86.18317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37500003
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2120,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -59.80583,
+          432.45572,
+          -86.18317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2500001
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2121,
+        "id": "Light_De_Lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -46.2753,
+          479.93896,
+          39.62384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583185
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2122,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -62.71572,
+          352.988,
+          -23.031054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4413705
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2123,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -50.65092,
+          395.7783,
+          -25.246817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2124,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -64.835815,
+          379.61514,
+          -23.549173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2125,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -61.914856,
+          407.44556,
+          -25.314566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999998
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2126,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2127,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2128,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2129,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -0.00022888184,
+          255.99994,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2130,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.00003,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2131,
+        "id": "in_velothismall_room_02",
+        "temporary": true,
+        "translation": [
+          128.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2132,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -128.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2133,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2134,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2135,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2136,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2137,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          180.96011,
+          244.06833,
+          -99.15198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9269911
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2138,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          128.79254,
+          251.59071,
+          -90.67724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2139,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          231.93007,
+          231.6178,
+          -90.67724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9561948
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2140,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -49.61085,
+          403.5362,
+          -52.4545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2141,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          7.639136,
+          1.8704737,
+          -351.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2142,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2143,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2144,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          163.05522,
+          124.2268,
+          -386.87692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.3900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2145,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          787.4241,
+          369.31628,
+          45.44874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2146,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          5.834126,
+          -46.111233,
+          -313.63248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "scale": 1.5100001,
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2147,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          125.91858,
+          403.20023,
+          -130.09222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.5500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2148,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -94.67983,
+          745.7422,
+          96.78735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2149,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          225.43309,
+          161.74928,
+          94.88697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2150,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          29.694002,
+          862.5404,
+          98.17744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2151,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          228.65099,
+          863.19,
+          98.17513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2152,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          350.30112,
+          764.0431,
+          96.754036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2153,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          351.84357,
+          597.94006,
+          97.04326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2154,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -57.74276,
+          472.40134,
+          -86.18317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2155,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -47.039955,
+          482.27426,
+          -86.18317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2156,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -56.881393,
+          456.72272,
+          -86.18317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37500003
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2157,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -43.30616,
+          461.98944,
+          -86.18317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37500003
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2158,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -55.766193,
+          444.97427,
+          -86.18317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2500001
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2159,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -38.79237,
+          425.31375,
+          -85.78511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2160,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -42.084534,
+          378.24365,
+          -86.505684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2161,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -57.31914,
+          402.48798,
+          -86.56804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2162,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -53.959988,
+          329.41852,
+          -23.031054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1663704
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2163,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -47.366318,
+          343.70453,
+          -25.314566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2164,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -52.511948,
+          367.28043,
+          -25.314566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2165,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -42.670494,
+          432.3888,
+          15.447092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.733185
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2166,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -57.08402,
+          448.46497,
+          15.56003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.733185
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2167,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          -45.525692,
+          417.46756,
+          11.364076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500001
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2168,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          -55.260056,
+          425.37402,
+          11.364076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37500003
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2169,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -57.08402,
+          398.11768,
+          8.670631
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.72499996
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2170,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -48.63592,
+          391.2096,
+          8.670631
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2171,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -42.87751,
+          402.09164,
+          8.670631
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.72499996
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2172,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -54.21201,
+          409.11847,
+          8.670631
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2173,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          201.19876,
+          274.28668,
+          -107.497314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0330863
+        ],
+        "scale": 0.77000004,
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2174,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -51.943157,
+          352.48416,
+          8.482235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5250001
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2175,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -48.985046,
+          353.65396,
+          -121.23071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.45
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2176,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -51.60658,
+          426.3131,
+          -121.23071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5250001
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2177,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -49.486374,
+          380.84955,
+          -111.51545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5250001
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2178,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -55.53181,
+          574.72845,
+          -92.74561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2179,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -53.054863,
+          521.76544,
+          -92.74561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999995
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2180,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -54.82388,
+          286.2659,
+          -99.84168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8000002
+        ],
+        "scale": 1.3000001,
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2181,
+        "id": "de_r_chest_01_gold1",
+        "temporary": true,
+        "translation": [
+          305.26645,
+          603.2867,
+          -105.312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2182,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -54.687714,
+          615.8735,
+          -100.80341
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9249998
+        ],
+        "scale": 1.1700001,
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2183,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          295.69894,
+          376.99677,
+          35.267876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 1.09,
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2184,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          293.85812,
+          445.31323,
+          34.52378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2185,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          295.6226,
+          411.67615,
+          35.267876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "scale": 1.09,
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2186,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          239.72296,
+          -609.3914,
+          -32.335728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2187,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          28.970676,
+          -609.3914,
+          -32.335728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2188,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          206.0174,
+          349.38333,
+          -158.65991
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2189,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          26.388933,
+          350.77377,
+          -158.38242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2190,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -94.34503,
+          205.58578,
+          -159.01494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2191,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -94.64306,
+          37.690033,
+          -159.56125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2192,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          320.32468,
+          190.69008,
+          -348.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7081857
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2193,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          317.83762,
+          244.09528,
+          -349.76416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.858185
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2194,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          322.91156,
+          -12.634219,
+          -360.58893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.258185
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2195,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          291.7866,
+          217.39104,
+          -362.51816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.033185
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2196,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          327.3007,
+          136.87721,
+          -269.68814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2197,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          323.1773,
+          120.63114,
+          -271.87143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2250001
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2198,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          332.66818,
+          106.73575,
+          -271.88828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.933185
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2199,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          319.7119,
+          100.62954,
+          -287.54865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2200,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          314.24005,
+          106.59277,
+          -287.34924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2201,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          310.12015,
+          95.96263,
+          -287.158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2334065
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2202,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          312.47467,
+          100.826546,
+          -287.15833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2203,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          307.3857,
+          105.39581,
+          -287.158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2752213
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2204,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          306.6006,
+          100.258095,
+          -287.158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3002212
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2205,
+        "id": "common_ring_01",
+        "temporary": true,
+        "translation": [
+          298.7401,
+          104.37075,
+          -286.63205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.125
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2206,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          310.71637,
+          69.779274,
+          -287.64044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3500001
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2207,
+        "id": "common_shoes_01",
+        "temporary": true,
+        "translation": [
+          290.05093,
+          34.088734,
+          -384.13794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.483186
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2208,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          119.91732,
+          315.84085,
+          -326.19357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9250002
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2209,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          298.14752,
+          239.57515,
+          -128.01143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.87453294
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2210,
+        "id": "flora_black_anther_02",
+        "temporary": true,
+        "translation": [
+          271.177,
+          269.19833,
+          -335.91367
+        ],
+        "rotation": [
+          6.158185,
+          0.40000004,
+          3.175
+        ],
+        "scale": 0.85,
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2211,
+        "id": "flora_black_anther_01",
+        "temporary": true,
+        "translation": [
+          272.4779,
+          295.66608,
+          -294.38727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "scale": 0.94000006,
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2212,
+        "id": "flora_black_anther_02",
+        "temporary": true,
+        "translation": [
+          274.07684,
+          308.7105,
+          -335.91367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garyne uvenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2213,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          283.5662,
+          292.70926,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2214,
+        "id": "flora_bc_fern_03",
+        "temporary": true,
+        "translation": [
+          297.55695,
+          241.20981,
+          -64.0986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.199999
+        ],
+        "scale": 1.11
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2215,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          288.5733,
+          522.854,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.175
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2216,
+        "id": "flora_bc_fern_03",
+        "temporary": true,
+        "translation": [
+          287.02264,
+          523.9513,
+          -65.29168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999998
+        ],
+        "scale": 1.11
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2217,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          -30.985384,
+          -549.4503,
+          -121.71744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.458185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2218,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -96.034546,
+          576.96313,
+          94.88697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2219,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -4.135254,
+          10.113946,
+          88.33725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2220,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -6.4571066,
+          7.5871844,
+          107.74932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2221,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          252.1567,
+          -213.07767,
+          -91.35677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2222,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          252.01183,
+          -209.6492,
+          -110.76885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2223,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          180.7024,
+          215.6885,
+          -51.711525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2224,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -96.034546,
+          402.73886,
+          94.88697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Aposentos del Canónigo",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 15
+    },
+    "points": [
+      {
+        "location": [
+          -4,
+          -98,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -4,
+          129,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          10,
+          -284,
+          -205
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          9,
+          -456,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          147,
+          -531,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          268,
+          -440,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          263,
+          -257,
+          -309
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          260,
+          -95,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          113,
+          34,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          223,
+          13,
+          -382
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          183,
+          199,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          38,
+          280,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          198,
+          402,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          196,
+          537,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          34,
+          533,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYfQIAxAImAAAAAgAAAAEACwADBAUGBwkAAAAICggIAQAAAA0AAAAMAAAADg0MDQAAAA8AoMvLXGvIvzMzkAXkARtmZgWZgSwg30tmO7MAAw8ACQ=="
+  }
+]

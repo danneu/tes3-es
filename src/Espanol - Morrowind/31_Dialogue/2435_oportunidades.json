@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "oportunidades",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "249153941714521322",
+    "prev_id": "",
+    "next_id": "2979119156146233738",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las mejores oportunidades de Vvardenfell están en su riqueza no explotada, sus ricas minas y antiguos tesoros, sus inexploradas tierras no reclamadas. E incluso sus amenazas representan una ilimitada oportunidad para cualquier osado aventurero lo bastante resuelto como para luchar y urdir su camino a la distinción, ganándose la atención de los grandes lords y magos de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant;;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2979119156146233738",
+    "prev_id": "249153941714521322",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las mejores oportunidades de Vvardenfell están en su riqueza no explotada, sus ricas minas y antiguos tesoros, sus inexploradas tierras no reclamadas. E incluso sus amenazas representan una ilimitada oportunidad para cualquier osado aventurero lo bastante resuelto como para luchar y urdir su camino a la distinción, ganándose la atención de los grandes lords y magos de Morrowind.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant;;"
+  }
+]

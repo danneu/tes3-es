@@ -1,0 +1,259 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Dilborn",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22935285051102919033",
+    "prev_id": "",
+    "next_id": "3181823687238116822",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thrud",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ayudas a Thrud a liberar Dilborn, y hacer triste a la gente malvada. Thrud feliz, feliz, feliz -- ¡como cerdo en lodo!  Ahora Dilborn lee muchos libros a Thrud, para hacer Thrud listo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BarbarianBook",
+        "value": {
+          "type": "Integer",
+          "data": 160
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3181823687238116822",
+    "prev_id": "22935285051102919033",
+    "next_id": "26168303952191121965",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thrud",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Intentas ayudar a Thrud a liberar a Dilborn. Pero Dilborn se ha ido. Thrud triste. Ahora Thrud tiene libros, pero no tiene a Dilborn. Thrud se queda aquí ahora y reza a espíritus de los libros para que Dilborn no esté solo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BarbarianBook",
+        "value": {
+          "type": "Integer",
+          "data": 150
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26168303952191121965",
+    "prev_id": "3181823687238116822",
+    "next_id": "25769127661071629949",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thrud",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ayudas a Thrud a liberar Dilborn. Thrud feliz, feliz, feliz -- ¡como cerdo en lodo! Ahora Dilborn lee muchos libros a Thrud, para hacer Thrud listo. Tú ayudas a Thrud a liberar a Dilborn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BarbarianBook",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25769127661071629949",
+    "prev_id": "26168303952191121965",
+    "next_id": "680331054211436846",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thrud",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve a alcantarillas, %PCName. Thrud ve a Dilborn ir a alcantarillas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BarbarianBook",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MS_BarbarianBook",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "680331054211436846",
+    "prev_id": "25769127661071629949",
+    "next_id": "14173265921352611430",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thrud",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Thrud feliz, feliz, %PCRace. Encuentra a Dilborn ahora, ¿sí? Thrud ve a Dilborn ir a alcantarillas cerca de aquí. Dilborn va a alcantarillas mucho, para encontrarse con amigos, eso dice Dilborn. Mayoría de veces, Dilborn vuelve pronto, y feliz, feliz. Pero Dilborn no vuelve pronto ahora. ¡Vamos a alcantarillas, encontrar Dilborn!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_BarbarianBook\" 20\r\nthrud->AiFollow Player 0,0,0,0,0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14173265921352611430",
+    "prev_id": "680331054211436846",
+    "next_id": "1074712006559130422",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thrud",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Thrud triste. Thrud quiere que Dilborn vuelva pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_BarbarianBook\" 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1074712006559130422",
+    "prev_id": "14173265921352611430",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thrud",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dilborn grande y poderoso mago. Dilborn lee libros a Thrud... todas las palabras, grandes palabras, dos, quizá tres veces. Ahora Dilborn se ha marchado, nadie lee libros a Thrud. Thrud triste. Thrud hecha de menos a amigo Dilborn. ¿Ayuda a Thrud a encontrar Dilborn?",
+    "filters": [],
+    "script_text": "Choice \"De acuerdo, te ayudaré.\" 1 \"No, gracias. No tengo tiempo.\" 2"
+  }
+]

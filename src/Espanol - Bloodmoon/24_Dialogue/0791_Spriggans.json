@@ -1,0 +1,353 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Spriggans",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8486301667096882",
+    "prev_id": "",
+    "next_id": "8275164912909724930",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te has ocupado de ello, ¿verdad? Entonces centrémonos en asuntos más imporantes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_10",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8275164912909724930",
+    "prev_id": "8486301667096882",
+    "next_id": "3126634002263314275",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando te hayas ocupado de todos ellos deberías decírselo a Unel Lloran. Deja que él se ocupe de los detalles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_10",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3126634002263314275",
+    "prev_id": "8275164912909724930",
+    "next_id": "258421520285965498",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Han estado causando algunos alborotos últimamente. No hay ninguna explicación para ello. Los colonos están asustados, así que tendrás que ocuparte de ellos. Unel Lloran es el hombre encargado de la situación; una vez los Spriggans hayan desaparecido, imagino que se atreverá a salir del bar donde se esconde, según tengo entendido. Ponte en marcha.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_9a",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal CO_10 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "258421520285965498",
+    "prev_id": "3126634002263314275",
+    "next_id": "2619026513373417769",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te ocupaste de todos ellos, ¿verdad? Bueno, quizás eso tranquilice las cosas de momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_10",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2619026513373417769",
+    "prev_id": "258421520285965498",
+    "next_id": "16103114481709126798",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una vez les hayas dado una paliza, encuentra a Unel Lloran y díselo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_10",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16103114481709126798",
+    "prev_id": "2619026513373417769",
+    "next_id": "186513222060208398",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Parecen venir en oleadas. Creo que hay al menos uno de ellos por ahí fuera, y seguramente pronto habrá más. Cuando creas que les has dado una paliza a todos, encuentra a Unel Lloran. Lo más probable es que esté en el bar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_9",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal CO_10 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "186513222060208398",
+    "prev_id": "16103114481709126798",
+    "next_id": "249965212307453364",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cosas feas. Como si fueran árboles, excepto que los árboles normales no intentan matarte.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "249965212307453364",
+    "prev_id": "186513222060208398",
+    "next_id": "2236024432371717481",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los espíritus de los árboles de esta isla. Cuando el Creador insufló la vida en las criaturas de la tierra, su Aliento se dejó notar también a través de los árboles. Algunos de estos árboles retuvieron algo de esta vida, y estos son los spriggans que ahora ves.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2236024432371717481",
+    "prev_id": "249965212307453364",
+    "next_id": "26873227783093720913",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído hablar de los árboles andantes. Parece que esta isla guarda muchos secretos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26873227783093720913",
+    "prev_id": "2236024432371717481",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si alguna vez sales a pasear, admiras a los árboles y los estos comienzan a perseguirte... bueno, ¡probablemente sean spriggans!",
+    "filters": [],
+    "script_text": ""
+  }
+]

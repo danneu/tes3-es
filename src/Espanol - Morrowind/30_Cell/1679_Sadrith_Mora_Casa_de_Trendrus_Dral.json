@@ -1,0 +1,1551 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sadrith Mora, Casa de Trendrus Dral",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 45540,
+        "id": "trendrus drals",
+        "temporary": false,
+        "translation": [
+          159.43561,
+          15.166202,
+          136.69783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45541,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          416.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            149493.55,
+            32154.883,
+            886.1287
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.283185
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45542,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -95.12803,
+          4.619891,
+          184.32317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831867
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45543,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -38.440285,
+          37.983467,
+          184.32317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45544,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -47.81727,
+          63.307926,
+          179.31082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831867
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45545,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -99.52668,
+          39.547073,
+          193.76591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45546,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -51.070137,
+          17.784414,
+          193.58482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831865
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45547,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -87.3274,
+          -14.168062,
+          178.86304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831875
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45548,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -52.954575,
+          -0.5708914,
+          178.42355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383187
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45549,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -56.989487,
+          -5.5380206,
+          178.58139
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45550,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -70.75932,
+          -9.8216095,
+          179.39807
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50000095
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45551,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          61.9368,
+          221.25052,
+          195.6102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "trendrus drals",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45552,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -0.11919077,
+          217.11761,
+          174.94943
+        ],
+        "rotation": [
+          6.0831857,
+          5.883186,
+          4.7831864
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45553,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          108.13168,
+          -187.64673,
+          259.16742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8331857
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45554,
+        "id": "light_de_candle_09",
+        "temporary": true,
+        "translation": [
+          142.84874,
+          -178.53815,
+          272.1422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.283186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45555,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          87.578804,
+          -186.03271,
+          209.33276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831863
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45556,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          103.87334,
+          -179.06668,
+          209.09937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45557,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          131.51572,
+          -194.75848,
+          209.70677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831858
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45558,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          107.73399,
+          -196.4665,
+          209.12862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45559,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          27.75594,
+          -200.98512,
+          215.32184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45560,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          39.874153,
+          -190.31972,
+          215.32166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45561,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          25.03137,
+          -182.83429,
+          215.32166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45562,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          15.187741,
+          -193.05026,
+          215.32166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45563,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          144.06917,
+          -175.23822,
+          210.09534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8581858
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45564,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          160.52519,
+          -170.1442,
+          210.00183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8581858
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45565,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          77.853966,
+          -202.0888,
+          209.72284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45566,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          160.66196,
+          -176.78261,
+          177.58372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3831866
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45567,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          54.103153,
+          -206.26138,
+          182.23584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45568,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          12.64761,
+          -194.19058,
+          181.4007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45569,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          35.04772,
+          -197.97614,
+          181.4007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45570,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          21.687677,
+          -205.86606,
+          181.4007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45571,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          131.20877,
+          -183.83319,
+          165.22774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831862
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45572,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          156.9088,
+          -190.88106,
+          210.33057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8581858
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45573,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          45.002556,
+          -207.40443,
+          209.72284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831867
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45574,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          59.44781,
+          -190.23067,
+          209.72284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45575,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          65.30906,
+          -191.64029,
+          182.23584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45576,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          119.30202,
+          -196.50049,
+          209.43242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831859
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45577,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          120.65715,
+          -176.23335,
+          209.56583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45578,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -112.5172,
+          -80.12097,
+          142.4798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7750003
+        ],
+        "scale": 0.96000004,
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45579,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          72.80222,
+          -196.97307,
+          138.77158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9749994
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45580,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -59.614,
+          -182.368,
+          139.55191
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.72431165
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45581,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -68.15336,
+          -189.16693,
+          149.23242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45582,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          198.11398,
+          -163.24738,
+          158.07237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45583,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          236.54428,
+          -131.33575,
+          158.072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783112
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45584,
+        "id": "in_t_housepod_02",
+        "temporary": true,
+        "translation": [
+          64.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45585,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -138.45163,
+          52.41239,
+          153.69164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2101774
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45586,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          -72.8787,
+          38.104084,
+          149.60576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45587,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -75.807915,
+          104.72048,
+          155.91272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.026991151
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45588,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -73.58048,
+          -24.027224,
+          153.6916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.797789
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45589,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -12.967613,
+          48.159973,
+          155.91272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6269927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45590,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -79.706116,
+          220.6756,
+          159.09888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45591,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          203.93016,
+          222.52592,
+          159.09888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45592,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -22.688454,
+          149.78607,
+          252.79784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45593,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          85.24592,
+          -190.7534,
+          197.91734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45594,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          93.64722,
+          86.920944,
+          169.07303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45595,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          456.79214,
+          346.14764,
+          217.5957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45596,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          57.65383,
+          -11.230278,
+          119.37685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45597,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          93.532906,
+          -193.29796,
+          165.22774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831862
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45598,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -55.323486,
+          -176.63466,
+          129.7768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45599,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          38.028255,
+          -203.77278,
+          129.58728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45600,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          110.03119,
+          -191.96358,
+          129.58728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.133186
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45601,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          53.539066,
+          -195.77432,
+          261.10486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8331857
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45602,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          82.424255,
+          -199.71848,
+          259.91074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8331857
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45603,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -149.20036,
+          -63.507977,
+          163.5275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "trendrus drals",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45604,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -104.63432,
+          -147.94823,
+          145.40797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1581855
+        ],
+        "scale": 1.1,
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45605,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -153.44925,
+          -21.170795,
+          145.40797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500002
+        ],
+        "scale": 1.1,
+        "owner": "trendrus drals",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45606,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          21.826965,
+          169.2884,
+          139.71907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.533185
+        ],
+        "owner": "trendrus drals",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45607,
+        "id": "p_restore_health_q",
+        "temporary": true,
+        "translation": [
+          17.488764,
+          157.40215,
+          135.70663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "trendrus drals",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45608,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          156.78372,
+          212.7623,
+          143.563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2081842
+        ],
+        "owner": "trendrus drals",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45609,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          184.75687,
+          186.43233,
+          147.47063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.358185
+        ],
+        "owner": "trendrus drals",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45610,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -70.22458,
+          65.99556,
+          205.3019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "trendrus drals",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45611,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          0.78320575,
+          183.81076,
+          415.95584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45612,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -117.49561,
+          149.49692,
+          318.34146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.82500005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45613,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          53.34801,
+          85.49257,
+          422.21
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45614,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -127.548,
+          -112.409,
+          179.469
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3002703
+        ],
+        "owner": "trendrus drals",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45615,
+        "id": "light_de_paper_lantern_01_200",
+        "temporary": true,
+        "translation": [
+          54.76698,
+          214.30965,
+          310.97748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45616,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          45.31583,
+          206.01906,
+          454.4227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.525
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45617,
+        "id": "bk_poisonsong2",
+        "temporary": true,
+        "translation": [
+          13.258801,
+          -197.45207,
+          257.84668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9699996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45618,
+        "id": "bk_poisonsong5",
+        "temporary": true,
+        "translation": [
+          14.350555,
+          -198.45416,
+          263.84747
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0899994
+        ],
+        "owner": "trendrus drals",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sadrith Mora, Casa de Trendrus Dral",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          247,
+          2,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3,
+          -104,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          90,
+          98,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          125,
+          -94,
+          124
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          60,
+          -6,
+          124
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYFQEAkBAAAAACAAAAAwAAAAQBAwAAAAYAMxEslQds3CQAAZhRvg=="
+  }
+]

@@ -1,0 +1,615 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "asuntos del Salón del Aguamiel",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15452262863272822623",
+    "prev_id": "",
+    "next_id": "1659117961205521937",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Aguamiel ya ha llegado. Está arriba, en tu alojamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MeadHall_b",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1659117961205521937",
+    "prev_id": "15452262863272822623",
+    "next_id": "2312327736169003702",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ha llegado el Aguamiel! Ahora tenemos mucho para vender. Oh, y he visto que tres cajas del mejor vino de miel de Skyrim han sido llevadas arriba, a tu alojamiento, mi señor. ¡Bebe y sé feliz!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_MeadHall_b",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "Journal BM_MeadHall_b 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2312327736169003702",
+    "prev_id": "1659117961205521937",
+    "next_id": "2944332169207456641",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Aguamiel ha sido pedido, estupendo %PCName, pero todavía no ha llegado desde Skyrim. Como dije antes, pasarán unos siete días hasta que el Aguamiel llegue aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_MeadHall_b",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2944332169207456641",
+    "prev_id": "2312327736169003702",
+    "next_id": "17777281493097120032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya has recogido los beneficios de esta semana, %PCName. Vuelve a hablar conmigo cuando hayan pasado siete días, y te daré el oro que haya recaudado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MeadHall_b",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17777281493097120032",
+    "prev_id": "2944332169207456641",
+    "next_id": "35532296727765577",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos mucho Aguamiel almacenado, %PCName, y tú puedes pasar a recoger los beneficios semanalmente. Aquí está el oro que hemos ganado esta semana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MeadHall_b",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "player->additem \"gold_001\" 50\r\nset LocalDaysPassed to 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "35532296727765577",
+    "prev_id": "17777281493097120032",
+    "next_id": "2274431484114577910",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gran líder de Thirsk, me temo que vas a ser incapaz de recoger beneficios por la venta del Aguamiel. Nos queda poco néctar dulce, y no tenemos suficiente para obtener beneficios. Si me ordenas pedir más a Skyrim, estaré encantado de hacerlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_MeadHall_b",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2274431484114577910",
+    "prev_id": "35532296727765577",
+    "next_id": "17202201501848429139",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, líder. Formalizaré el pedido de Aguamiel. Debería llegar de Skyrim en una semana aproximadamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_MeadHall_b",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal BM_MeadHall_b 10\r\nset LocalDaysPassed to 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17202201501848429139",
+    "prev_id": "2274431484114577910",
+    "next_id": "28032323242497214550",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los cazadores ya han regresado, líder, y se te han entregado las pieles de los osos de las nieves y los lobos de las nieves. Mataron tantas criaturas como les fue posible, y me aseguraron que no hará falta hacer otra batida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MeadHall_c",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28032323242497214550",
+    "prev_id": "17202201501848429139",
+    "next_id": "24230310401350118095",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los cazadores todavía están fuera en la espesura, %PCName. Recuerda, tanto osos de las nieves como lobos de la nieve son criaturas escurridizas, y puede llevar tiempo encontrarlos y matarlos. Vuelve dentro de unos días.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_MeadHall_c",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24230310401350118095",
+    "prev_id": "28032323242497214550",
+    "next_id": "20915275291313010050",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los cazadores han regresado, %PCName. Aquí están las pieles de los osos de las nieves y los lobos de las nieves que pudieron obtener. Las cabezas de estas criaturas han sido montadas y colgadas en las paredes del piso de arriba, oh gran líder.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_MeadHall_c",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "player->additem \"ingred_snowbear_pelt_unique\" 5\r\nplayer->additem \"ingred_snowwolf_pelt_unique\" 5\r\njournal BM_MeadHall_c 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20915275291313010050",
+    "prev_id": "24230310401350118095",
+    "next_id": "11010316351626518049",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, mi líder. Enviaré a los cazadores. Ellos matarán tantos osos de las nieves y lobos de la nieve como sean capaces, y traerán sus pieles. Brynjolfr el herrero podrá usar esas pieles para fabricar una armadura a medida. De todos modos, estas criaturas son escurridizas y puede que pase algún tiempo antes de que regresen los cazadores. Vuelve dentro de unos días.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_MeadHall_c",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "journal BM_MeadHall_c 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11010316351626518049",
+    "prev_id": "20915275291313010050",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como líder de Thirsk, hay ciertas cosas que puedes ordenar a tu clan. Como tu segundo a cargo, me aseguraré de que tus órdenes sean cumplidas. Así pues, ¿qué ordenas, mi señoría?",
+    "filters": [],
+    "script_text": "Choice \"Pide Aguamiel a Skyrim.\" 1  \"Recauda los beneficios del Salón del Aguamiel.\" 2 \"Envía cazadores a cazar lobos de las nieves y osos de las nieves, y que me traigan sus pieles.\" 3"
+  }
+]

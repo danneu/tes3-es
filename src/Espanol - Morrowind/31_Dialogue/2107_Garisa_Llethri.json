@@ -1,0 +1,210 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Garisa Llethri",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9862245462853627603",
+    "prev_id": "",
+    "next_id": "842920493251635073",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran ha ganado mucho honor cerrando las minas de ebano de la Casa Hlaalu en Caldera.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaDisrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_ArobarKidnap",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MudcrabNest",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "842920493251635073",
+    "prev_id": "9862245462853627603",
+    "next_id": "17572217452422622245",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te has ganado el respaldo de Garisa Llethri. También has ganado honor para  la Casa Redoran al cerrar las minas de ébano de Caldera. También debes ganarte el respaldo de Miner Arobar y guarnecer tu fortaleza.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaDisrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17572217452422622245",
+    "prev_id": "842920493251635073",
+    "next_id": "920223126917723793",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te has ganado el respaldo de Garisa Llethri como Adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_LlethriHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "920223126917723793",
+    "prev_id": "17572217452422622245",
+    "next_id": "222319617173419479",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Garisa Llethri estará en el Feudo Llethri, el último feudo a tu izquierda conforme entras en Skar, entre la Sala del Consejo Redoran y mi propia casa. Puede resultar difícil ganarte su respaldo, pero tendrás que hablar con él y averiguar qué pide a cambio.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "222319617173419479",
+    "prev_id": "920223126917723793",
+    "next_id": "8734106333268627524",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Entrada al Feudo Llethri",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Garisa Llethri está en sus aposentos privados. Ve por la puerta y cruza la entrada, entonces gira a la derecha y toma la primera puerta que veas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8734106333268627524",
+    "prev_id": "222319617173419479",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Dormitorios del Feudo Llethri",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por la primera puerta justo al bajar los escalones.",
+    "filters": [],
+    "script_text": ""
+  }
+]

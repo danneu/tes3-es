@@ -1,0 +1,196 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "palabras de despedida",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1242484951770522450",
+    "prev_id": "",
+    "next_id": "2038308431655529886",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo se decidirá aquí. Creo que prevaleceré. Aunque no puedo estar seguro y soy lo bastante engreído como para que, si cayese, sea recordado por mis propias palabras. Así que, si tienes preguntas finales que desees hacer, hazlas ahora. Yo tengo preguntas finales que quisiera hacerte, si estás dispuesto a contestar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur; has tools; CHOICE 2;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2038308431655529886",
+    "prev_id": "1242484951770522450",
+    "next_id": "299342755425514106",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pero me he ganado este lugar y el poder por derecho de conquista. Por derecho de audacia e iniciativa. No lo arriesgaré con astucias y engaños. No te ofrezco ningún trato. Si eres mi enemigo no puedo confiar en tí. Y aunque no seas mi enemigo, no puedo dejarte vivir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur; has tools; CHOICE 1; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "299342755425514106",
+    "prev_id": "2038308431655529886",
+    "next_id": "872112015739415948",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que has venido a mí aquí, no puede darse más que un resultado. Muchas veces he ensayado discursos ofreciendo compartir este lugar contigo. 'Si te atreves a desafiar a los dioses, toma mi mano.' 'Para sellar nuestro juramento de alianza, tendrás que darme el Guardamano Espectral.' 'Tienes habilidad. Dones especiales que no entiendes. Dedícate a servirme y podré ayudarte a dominar esos dones.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "wraithguard_jury_rig",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sunder",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "keening",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur; has tools; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "872112015739415948",
+    "prev_id": "299342755425514106",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que has venido a mí aquí, no puede darse más que un resultado. Muchas veces he considerado ofrecerte compartir este lugar conmigo. Consideré ofrecerte aceptar tu juramento de servicio. Podrías tratar de comprar mi confianza dándome el Guardamano Espectral, la Lamento y el Divisor. Pensé que podrías volver a ser amigos... compañeros... camaradas de armas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "wraithguard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sunder",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "keening",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur; has tools; \r\nChoice \"Continúa.\" 1"
+  }
+]

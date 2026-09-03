@@ -1,0 +1,412 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Reynel Uvirith",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "266561672256245168",
+    "prev_id": "",
+    "next_id": "2197103111653825211",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has quebrantado las reglas de la Casa Hlaalu, dulzura. Brotan lágrimas de mis ojos cuando pienso en tu deslealtad. Quizás puedas expiar tus culpas y hacerlo todo mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2197103111653825211",
+    "prev_id": "266561672256245168",
+    "next_id": "1297652841365019667",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora son menos los problemas para la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_DestroyTelUvirith",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1297652841365019667",
+    "prev_id": "2197103111653825211",
+    "next_id": "24478263372015328779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si ya matastes a Reynel Uvirith, estás aprendiendo a anticiparte a mis necesidades, bola de carne. Aquí tienes 1000 draques de la Casa Hlaalu. Cómprale algo bonito al Tío Crassius.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "reynel uvirith",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HH_DestroyTelUvirith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_DestroyTelUvirith 100\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 10\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24478263372015328779",
+    "prev_id": "1297652841365019667",
+    "next_id": "1304331594307123541",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que Reynel Uvirith estaba muerto. Estoy tan orgulloso de tí, bola de carne. Por favor toma otro millar de draques de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "reynel uvirith",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_DestroyTelUvirith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal HH_DestroyTelUvirith 100\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 10\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1304331594307123541",
+    "prev_id": "24478263372015328779",
+    "next_id": "2381106252700324344",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Fortaleza Telvanni de Tel Uvirith está construida sobre el Sepulcro de Uvirith justo al oeste de Tel Fyr y al noroeste del campamento Erabenimsun. Los marcaré en tu mapa. No seas sutil, dulzura. Asegúrate de que la Casa Telvanni reciba el mensaje.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_BeroSupport",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HH_DestroyTelUvirith 10\r\nShowMap \"Tel Fyr\"\r\nShowMap \"Sepulcro de Uvirith\"\r\nShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2381106252700324344",
+    "prev_id": "1304331594307123541",
+    "next_id": "3641191622702416576",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faral retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado de la Casa Redoran. Trata de expiar tus culpas si puedes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3641191622702416576",
+    "prev_id": "2381106252700324344",
+    "next_id": "256493383420023212",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faral retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Reynel Uvirith está muerto. Tel Uvirith ya no será una amenaza a menos que algún otro Telvanni se mude allí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_AttackUvirith",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "256493383420023212",
+    "prev_id": "3641191622702416576",
+    "next_id": "293218665326541429",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faral retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "¿Reynel Uvirith ya está muerto? Entiendes bien la política de la situación, %PCName. Quizás hasta los Telvanni se lo piensen dos veces antes de expandirse ilegalmente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "reynel uvirith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HR_AttackUvirith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HR_AttackUvirith 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 10\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "293218665326541429",
+    "prev_id": "256493383420023212",
+    "next_id": "1952022849918511967",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faral retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Sí, Reynel Uvirith está muerto. A ver si esos Telvanni captan el mensaje.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "reynel uvirith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_AttackUvirith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal HR_AttackUvirith 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 10\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1952022849918511967",
+    "prev_id": "293218665326541429",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faral retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "La llamada \"Tel Uvirith\" está construida sonbre el sepulcro de Uvirith, que puedes encontrar al oeste de Tel Fyr y al noroeste del campamento Erabenimsun. Ve allí y asegúrate de que los Telvanni entiendan que no toleraremos esta expansión ilegal.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_DagothTanis",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HR_AttackUvirith 10\r\nShowMap \"Sepulcro de Uvirith\""
+  }
+]

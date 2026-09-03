@@ -1,0 +1,498 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Morrowind",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28785323361515721907",
+    "prev_id": "",
+    "next_id": "114261397685929617",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es una peculiar mezcla de tradición Dunmer y modernismo Imperial. El sistema de gobierno de consejo va bien y el Templo proporciona refugio, educación y salud para todos. A su vez, las Legiones y magistrados garantizan la ley y la justicia y el comercio libre nos hace prósperos. Debemos vencer los viejos resentimientos involucrando a las Grandes Casas en la creación de un nuevo Morrowind arraigado en la tradición Dunmer pero incorporando los mejores aspectos de la sociedad civil Imperial.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "114261397685929617",
+    "prev_id": "28785323361515721907",
+    "next_id": "25831327092555921805",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind era una gran nación cuando el Imperio no era más que un grupo de salvajes corriendo de aquí para allá vestidos con pieles y caparazones de almejas atados a palos. Y Morrowind sigue siendo una gran nación, y los Dunmer un gran pueblo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25831327092555921805",
+    "prev_id": "114261397685929617",
+    "next_id": "1692926208291287990",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es la antigua tierra natal del pueblo Dunmer. Una vez, hace mucho tiempo, ésta era nuestra tierra, pero ahora las criaturas del Oeste han llegado, y la Casa Dunmer se ha sometido dócilmente a su control. Ahora, en todas las tierras de Morrowind, sólo los Ashlanders conservan las libres y reverentes vidas de honor de los antiguos Dunmer.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1692926208291287990",
+    "prev_id": "25831327092555921805",
+    "next_id": "998611728392218862",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Dreamers",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es la antigua tierra natal del pueblo Dunmer. Una vez, hace mucho, cuando los Dunmer nos gobernábamos en nuestra propia tierra, este lugar era llamado Resdayn. Ahora somos débiles, no más que esclavos, gobernados por forasteros que sirven a los falsos dioses. Pero ahora Lord Dagoth, Dagoth Ur, Señor de la Sexta Casa, ha despertado. Ahora los faltos de paz despertarán de su sueño y ésta será una vez más la tierra de los libres y orgullosos Dunmer.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "998611728392218862",
+    "prev_id": "1692926208291287990",
+    "next_id": "3253423749290424070",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Esto es Morrowind. Estás en las Oficinas del Censo e Impuestos, en el puerto de Seyda Neen, en el Distrito de Vvardenfell de la provincia de Morrowind.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3253423749290424070",
+    "prev_id": "998611728392218862",
+    "next_id": "15971144572905822936",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen captain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Estás en Morrowind. No sé por qué estás aquí. O por qué fuiste liberado de prisión y te hicieron desembarcar aquí. Pero tu autorización viene directamente del mismísimo Emperador Uriel Septim VII. Y no necesito saber más que eso. Cuando salgas de esta oficina, serás un hombre libre. Pero antes de irte, tengo instrucciones sobre tus tareas. Instrucciones del Emperador. Así que presta mucha atención.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15971144572905822936",
+    "prev_id": "3253423749290424070",
+    "next_id": "8636254842213730093",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es la provincia más al nordeste del  Imperio Tamriélico, limitando al norte y al este con el océano, al oeste con Skyrim, al suroeste con Cyrodiil, también conocida como la Provincia Imperial y al sur con el Pantano Negro, también conocido como Argonia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8636254842213730093",
+    "prev_id": "15971144572905822936",
+    "next_id": "1595419676277511071",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Recientemente abierta a la colonización y el comercio, la mayoría de la población de la isla está confinada en la relativamente acogedora costa oeste y suroeste, centrada alrededor de la antigua ciudad de Vivec y los viejos centros de distrito de Gran Casa en Balmora, Ald'ruhn y Sadrith Mora. El resto de la isla está cubierta por hostiles y desiertos yermos, áridos pastizales y páramos volcánicos, y apenas poblados por las tribus nómadas Ashlander.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; ;scout; savant;CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1595419676277511071",
+    "prev_id": "8636254842213730093",
+    "next_id": "27534250582270713188",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es la provincia más al nordeste del  Imperio Tamriélico, limitando al norte y al este con el océano, al oeste con Skyrim, al suroeste con Cyrodiil, también conocida como la Provincia Imperial y al sur con el Pantano Negro, también conocido como Argonia. El Distrito de Vvardenfell comprende la isla de Vvardenfell, rodeada por el Mar Interior y dominada por el titánico volcán de la Montaña Roja y sus colindantes páramos de ceniza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";;scout; savant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27534250582270713188",
+    "prev_id": "1595419676277511071",
+    "next_id": "31955135431556021582",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "jobasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cómo te gusta aquí?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31955135431556021582",
+    "prev_id": "27534250582270713188",
+    "next_id": "10810221091046128251",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind, patria de los Dunmer, es la provincia más al nordeste del  Imperio Tamriélico. La mayoría de la población está agrupada en las altas mesetas y fértiles valles de rio del Morrowind central, especialmente alrededor del Mar Interior. La isla, Vvardenfel, está rodeada por el Mar Interior y está dominada por el titánico volcán de la Montaña Roja y sus eriales de ceniza colindantes; la mayoría de la población de la isla está confinada en las relativamente acogedoras costas del oeste y suroeste.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10810221091046128251",
+    "prev_id": "31955135431556021582",
+    "next_id": "219685084866713461",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind, patria de los Dunmer, es la provincia más al nordeste del  Imperio Tamriélico. La mayoría de la población está agrupada en las altas mesetas y fértiles valles de rio del Morrowind central, especialmente alrededor del Mar Interior. La isla, Vvardenfel, está rodeada por el Mar Interior y está dominada por el titánico volcán de la Montaña Roja y sus eriales de ceniza colindantes; la mayoría de la población de la isla está confinada en las relativamente acogedoras costas del oeste y suroeste.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "219685084866713461",
+    "prev_id": "10810221091046128251",
+    "next_id": "28808202713101558",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind, patria de los Dunmer, es la provincia más al nordeste del  Imperio Tamriélico. La mayoría de la población está agrupada en las altas mesetas y fértiles valles de rio del Morrowind central, especialmente alrededor del Mar Interior. La isla, Vvardenfel, está rodeada por el Mar Interior y está dominada por el titánico volcán de la Montaña Roja y sus eriales de ceniza colindantes; la mayoría de la población de la isla está confinada en las relativamente acogedoras costas del oeste y suroeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28808202713101558",
+    "prev_id": "219685084866713461",
+    "next_id": "26653148642147220888",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es una de las más antiguas civilizaciones de Tamriel. Una vez fuimos una nación de Dunmer, con nuestro propio gobierno, religión y cultura Dunmer. Ahora formamos parte del Imperio, y ciudadanos de todas las razas viven aquí, pero debido al Tratado del Armisticio y porque sólo Morrowind no fue nunca conquistada por las legiones de Tiber Septim, de todas las provincias conquistadas de Tamriel, Morrowind es la que mejor ha preservado su ancestral cultura y tradiciones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26653148642147220888",
+    "prev_id": "28808202713101558",
+    "next_id": "1816415572264858065",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es una peculiar mezcla de tradición Dunmer y modernismo Imperial. El sistema de gobierno de consejo va bien y el Templo proporciona refugio, educación y salud para todos. A su vez, las Legiones y magistrados garantizan la ley y la justicia y el comercio libre nos ha hecho a todos prósperos en Vvardenfell. Aunque aún hay un montón de odio racial y la esclavitud ha de ser ilegalizada, a pesar de las 'sagradas costumbres Dunmer.' Y los orgullosos Dunmer siempre serán reticentes a la Ocupación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1816415572264858065",
+    "prev_id": "26653148642147220888",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caverna del Encarnado",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La oscuridad se cierne sobre la región y sólo tú puedes traer la luz.",
+    "filters": [],
+    "script_text": ""
+  }
+]

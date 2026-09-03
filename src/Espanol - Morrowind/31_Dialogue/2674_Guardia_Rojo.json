@@ -1,0 +1,199 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Guardia Rojo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19107196321272228935",
+    "prev_id": "",
+    "next_id": "322293460239558043",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Guardia Rojo son extranjeros, forasteros, Occidentales. No pertenecen aquí. Deben volverse adonde vinieron.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Ashlander"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322293460239558043",
+    "prev_id": "19107196321272228935",
+    "next_id": "169154938234599827",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Guardia Rojo son ruidosos, rústicos y bravucones. Con educación y disciplina pueden ser mercenarios aceptables. Son tercos y sanguinarios, pero valerosos y bragados. Tienen pocas aptitudes para las artes arcanas, pero son lo bastante rápidos como para ser buenos arqueros y escaramuzadores. Tienen poco respeto por la ley o la tradición y a menudo hacen fortuna como contrabandistas y bandidos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "NotEqual",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Dunmer; not Redguard"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "169154938234599827",
+    "prev_id": "322293460239558043",
+    "next_id": "23457279292836128573",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos guerreros por naturaleza, rápidos a pie y de constitución robusta. Somos buenos con las armas y armaduras. Búscanos en el fragor de la batalla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redguards"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23457279292836128573",
+    "prev_id": "169154938234599827",
+    "next_id": "1272727758269268618",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Guardia Rojo se consideran los más dotados guerreros de Tamriel. El pueblo de piel oscura y pelo tieso de Hammerfell nace para la batalla, aunque su orgullo y espíritu independiente les hace mejores exploradores o pendencieros, o héroes sin rango y aventureros, que soldados rasos. Son rápidos de piernas y robustos de constitución, y rápidamente asimilan nuevos estilos de armadura y armas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redguards"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1272727758269268618",
+    "prev_id": "23457279292836128573",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Guardia Rojo se consideran los más dotados guerreros de Tamriel. El pueblo de piel oscura y pelo tieso de Hammerfell nace para la batalla, aunque su orgullo y espíritu independiente les hace mejores exploradores o pendencieros, o héroes sin rango y aventureros, que soldados rasos. Son rápidos de piernas y robustos de constitución, y rápidamente asimilan nuevos estilos de armadura y armas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redguards"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "base de la Sexta Casa",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9240151851750911432",
+    "prev_id": "",
+    "next_id": "14693212602900226839",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raesa pullia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este Dagoth Gares aniquiló al resto de la patrulla, pero tuvo piedad de un soldado. Le dijo al soldado que tendría piedad con él, de manera que pudiera contarle a los demás que \"El Durmiente Despierta\", y \"La Sexta Casa ha Emergido\", y \"Dagoth Ur es el Lord, y yo soy su Sacerdote\", y \"Todo será Uno con Él en Carne y Hueso.\" El soldado se despertó a la salida de las cuevas y volvió aquí. No lo reconocimos y no respondía a nuestras preguntas... no dejó de delirar como un loco hasta que murió.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_2_6thHouse\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14693212602900226839",
+    "prev_id": "9240151851750911432",
+    "next_id": "883622486114287813",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raesa pullia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo volvió un soldado. Murió poco después, horriblemente desfigurado por la enfermedad de corprus, y fuera de juicio. En sus delirios, habló de una caverna en la costa; la llamó \"Ilunibi.\" No está en nuestros mapas; intenta preguntar a los lugareños en Gnaar Mok. Ellos lucharon con cultistas y desfigurados hombres-bestia. Monstruos corprus, creo. Huyeron de los agresores y se perdieron en las cuevas. Entonces se toparon con una criatura medio humana llamado Dagoth Gares.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "883622486114287813",
+    "prev_id": "14693212602900226839",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Campeona Raesa Pullia en el Fuerte Buckmoth dice que una patrulla encontró una base de la Sexta Casa en una cueva que los lugareños llaman Ilunibi. Sin embargo, el único soldado que logró escapar para informar ha muerto de la enfermedad de corprus. Antes de morir, el soldado informó de la lucha contra monstruos y cultistas, y algo sobre un poderoso sacerdote de la Sexta Casa llamado Dagoth Gares. Pero ve a hablar con Raesa Pullia en el Fuerte Buckmoth. Ella te dará todos los detalles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_2_6thHouse\" 7"
+  }
+]

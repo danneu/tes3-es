@@ -1,0 +1,341 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Galom Daeus",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7666164872754228936",
+    "prev_id": "",
+    "next_id": "180694396889728168",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que afirmas ser el Encarnado. No sé la verdad acerca del asunto, pero por ahora no te asignaré tareas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "180694396889728168",
+    "prev_id": "7666164872754228936",
+    "next_id": "3068428102672472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3068428102672472",
+    "prev_id": "180694396889728168",
+    "next_id": "2863029731126512228",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has aniquilado a Raxle Berne. Galom Daeus ya no es una peste esperando para extenderse sobre la tierra.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_GalomDeus",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2863029731126512228",
+    "prev_id": "3068428102672472",
+    "next_id": "1785191852189913577",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Raxle Berne está muerto. No volverá a asediar las tierras de Vvardenfell. Te has ganado un gran honor en el Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "raxle berne",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_GalomDeus",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TT_GalomDeus 100\r\nModPCFacRep 10 \"Temple\"\r\nModDisposition 20\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1785191852189913577",
+    "prev_id": "2863029731126512228",
+    "next_id": "2497822719503815954",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Raxle Berne ya está muerto? ¿Con tus propias manos? Entonces eres digno del atuendo tradicional de los cazavampiros del Templo. Te saludo, %PCRank %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "raxle berne",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TT_GalomDeus",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_GalomDeus 100\r\nPlayer->AddItem \"Warden's Ring\" 1\r\nPlayer->AddItem \"Saint's Shield\" 1\r\nPlayer->AddItem \"daedric warhammer_ttgd\" 1\r\nModPCFacRep 10 \"Temple\"\r\nModDisposition 20\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2497822719503815954",
+    "prev_id": "1785191852189913577",
+    "next_id": "188544289117314102",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he dado el atuendo de uno de los cazavampiros del Templo. Cuando estés preparado, elimina a Raxle Berne en la fortaleza Dunmer de Galom Daeus.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_GalomDeus",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188544289117314102",
+    "prev_id": "2497822719503815954",
+    "next_id": "67671964516100523",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor toma los sagrados utensilios de los mejores cazavampiros del Templo. Cuando estés preparado, el anciano vampiro Raxle Berne se oculta de la luz en la ruina de los Dwemer de Galom Daeus. Marcaré el Sepulcro de Uvirith en tu mapa. Desde allí ve al sur hasta que llegues a un rio de lava. Sigue ese rio hacia el oeste hasta que acabe. Galom Daeus se sitúa delante tuyo al otro lado de otro estanque de lava.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "Journal TT_GalomDeus 10\r\nPlayer->AddItem \"Warden's Ring\" 1\r\nPlayer->AddItem \"daedric warhammer_ttgd\" 1\r\nPlayer->AddItem \"belt of balyna's soothing balm\" 1\r\nShowMap \"Sepulcro de Uvirith\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "67671964516100523",
+    "prev_id": "188544289117314102",
+    "next_id": "1178218661898227202",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor toma los sagrados utensilios de los mejores cazavampiros del Templo. Podrías querer luchar contra algunos de los males menores de Vvardenfell antes de afrontar este reto, pero hasta ahora lo has hecho bien en el Templo. Cuando te sientas preparado, el anciano vampiro Raxle Berne se oculta de la luz en la ruina de los Dwemer de Galom Daeus. Marcaré el Sepulcro de Uvirith en tu mapa . Desde allí ve al sur hasta un rio de lava. Síguelo hacia el oeste hasta que acabe. Galom Daeus está delante tuyo.",
+    "filters": [],
+    "script_text": "Journal TT_GalomDeus 10\r\nPlayer->AddItem \"Warden's Ring\" 1\r\nPlayer->AddItem \"daedric warhammer_ttgd\" 1\r\nPlayer->AddItem \"belt of balyna's soothing balm\" 1\r\nShowMap \"Sepulcro de Uvirith\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1178218661898227202",
+    "prev_id": "67671964516100523",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para llegar a Galom Daeus, ve al sur desde tu fortaleza hasta que llegues a un rio de lava. Sigue ese rio hacia el oeste hasta que acabe. Verás otro estanque de lava delante tuyo. Galom Daeus está más allá de ese estanque.",
+    "filters": [],
+    "script_text": ""
+  }
+]

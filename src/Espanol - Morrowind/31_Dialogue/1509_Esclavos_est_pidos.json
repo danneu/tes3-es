@@ -1,0 +1,245 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Esclavos estúpidos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17019239961378926490",
+    "prev_id": "",
+    "next_id": "16386309963060430424",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daric bielle",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, les odio. Esclavos estúpidos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_BountyHunter",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16386309963060430424",
+    "prev_id": "17019239961378926490",
+    "next_id": "19913142052362123455",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daric bielle",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ja! Claro, sigue buscando. Será divertido para tí, supongo. Adelante, mira si me importa. ¡Diablos!, puedes conseguir la mitad de la gratificación por el esclavo estúpido si le encuentras. O le matas. Cualquiera de las dos cosas me viene bien. ¡Camarero!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcIntelligence",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BountyHunter\" 90\r\nAddTopic \"Oculta Sus Ojos es Haj-Ei\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19913142052362123455",
+    "prev_id": "16386309963060430424",
+    "next_id": "17556321133049020413",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daric bielle",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ja! Claro, sigue buscando. Será divertido para tí, supongo. Adelante, mira si me importa. ¡Diablos!, puedes conseguir la mitad de la gratificación por el esclavo estúpido si le encuentras. O le matas. Cualquiera de las dos cosas me viene bien. ¡Camarero!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcIntelligence",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BountyHunter\" 100\r\nAddTopic \"Oculta Sus Ojos es Haj-Ei\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17556321133049020413",
+    "prev_id": "19913142052362123455",
+    "next_id": "15470315913196615548",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daric bielle",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ja! Claro, sigue buscando. Será divertido para tí, supongo. Adelante, mira si me importa. ¡Diablos!, puedes conseguir la mitad de la gratificación por el esclavo estúpido si le encuentras. O le matas. Cualquiera de las dos cosas me viene bien. ¡Camarero!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BountyHunter\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15470315913196615548",
+    "prev_id": "17556321133049020413",
+    "next_id": "68263808293265924",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daric bielle",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bah!, ¿por qué querrías buscar a ese esclavo de todas formas? Ni siquiera creo que esté realmente ahí fuera... sólo un fragmento de mi imaginación. Me tomaré otra copa y esperaré a que entre aquí y me pida que le lleve de vuelta a sus dueños. ¡Camarero!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BountyHunter\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "68263808293265924",
+    "prev_id": "15470315913196615548",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daric bielle",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bah! Les odio. 'Especialmente a los que no puedo encontrar. ¿Sabes a lo que me refiero? Claro que sí. Llevo meses buscando a éste, Haj-Ei y no soy capaz de encontrarle. Siempre corriendo y escondiéndose. ¿Cómo se supone que un hombre puede ganarse su sustento? ¡Te diré cómo! Corriendo y buscando, así. Incluso conseguí un guía, lo hice. El bueno de Oculta Sus Ojos. Un nombre estúpido si me lo preguntas. De todos modos, ha estado llevándome por aquí desde hace dos semanas. Ha hecho mucho por mí.",
+    "filters": [],
+    "script_text": "Journal \"MV_BountyHunter\" 20\r\nChoice \"Puedo encontrar al esclavo que estás buscando.\" 1 \"No voy a buscar al esclavo por tí.\" 2"
+  }
+]

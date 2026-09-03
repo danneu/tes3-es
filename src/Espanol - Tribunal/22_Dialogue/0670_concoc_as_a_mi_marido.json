@@ -1,0 +1,332 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "concocías a mi marido",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "196763507810317063",
+    "prev_id": "",
+    "next_id": "3204924222912420814",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eso ya no importa. Ya no está, y tengo que intentar seguir adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3204924222912420814",
+    "prev_id": "196763507810317063",
+    "next_id": "291730220420217534",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy tan contenta de haber conocido a alguien que también conoció a Sandas. Estos son unos momentos tan difíciles, y el consuelo de mis amigos es todo lo que tengo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "291730220420217534",
+    "prev_id": "3204924222912420814",
+    "next_id": "8829110201184430637",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, lo siento... no lo sabía. Sandas hablaba siempre tan cariñosamente de su tiempo en la Legión. Estoy segura de que debes de echarlo mucho de menos, como yo.  Puesto que erais tan íntimos, ¿a lo mejor hay algún objeto en particular con el que te gustaría recordarlo? Puedo permitirme desprenderme de algo antes de la venta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_EstateSale 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8829110201184430637",
+    "prev_id": "291730220420217534",
+    "next_id": "2665831041211816564",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ya lo has mencionado. Como dije, no recuerdo que él hablara nunca de ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2665831041211816564",
+    "prev_id": "8829110201184430637",
+    "next_id": "130202385011002347",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm.  Me temo que Sandas nunca habló de ti, y eso que hablaba mucho de su tiempo en la Legión. Bueno, si realmente estás aquí para presentarle sus respetos, entonces te lo agradezco. Si no es el caso, en verdad tengo que volver a encargarme de sus efectos personales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "130202385011002347",
+    "prev_id": "2665831041211816564",
+    "next_id": "1063618331214026914",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi marido nunca trabajó para el Gremio de Luchadores... ¿qué es ésto, algún tipo de fraude? ¡Cómo te atreves a mentir a una mujer acerca de su marido fallecido! ¡No tengo nada que tratar contigo! ¡Márchate!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -50\r\nJournal MS_EstateSale 25\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1063618331214026914",
+    "prev_id": "130202385011002347",
+    "next_id": "1028618649215864948",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una pena que no lo conocieras. Era un hombre tan bueno... pero, si no lo conociste, ¿por qué estás aquí exactamente? ¿Es por algo relacionado con la Venta de la Propiedad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal MS_EstateSale 23"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1028618649215864948",
+    "prev_id": "1063618331214026914",
+    "next_id": "1486109921599927976",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, es una pena que no lo conocieras. Todo el mundo le tenía mucho aprecio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 23
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1486109921599927976",
+    "prev_id": "1028618649215864948",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Eras un conocido de mi marido?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice: \"[Miente] Sí, servimos juntos en la Legión Imperial.\" 1 \"[Miente] Sí, trabajamos juntos en el Gremio de Luchadores.\" 2 \"No, no lo conocí.\" 3"
+  }
+]

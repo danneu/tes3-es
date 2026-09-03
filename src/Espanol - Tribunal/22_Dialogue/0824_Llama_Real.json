@@ -1,0 +1,116 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Llama Real",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20162266491474320895",
+    "prev_id": "",
+    "next_id": "300018969212765327",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡La hoja de la espada brilla de nuevo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "300018969212765327",
+    "prev_id": "20162266491474320895",
+    "next_id": "137055940968322175",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Oh, como ardía de poder! Debes encontrar las piezas y forjar la espada una vez más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "137055940968322175",
+    "prev_id": "300018969212765327",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Sable de Nerevar. En la batalla de la Montaña Roja, la Llama Real fue rota, su llama se extinguió y en la confusión sus piezas se perdieron. Es el momento de que rehagas la espada y tomes tu lugar a mí lado una vez más. Tengo la única pieza encontrada, que ahora te entrego. Por medio de mi magia, he sido capaz de determinar que las otras piezas de la espada están cerca. Encuentra las otras dos piezas de la espada, y encárgate de forjar la espada nuevamente. Sólo tú puedes lograrlo, Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal TR_Blade 20\r\nplayer->AddItem \"bladepiece_02\" 1"
+  }
+]

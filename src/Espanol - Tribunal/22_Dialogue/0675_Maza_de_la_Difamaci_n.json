@@ -1,0 +1,376 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Maza de la Difamación",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14267272072359516930",
+    "prev_id": "",
+    "next_id": "2492728387733712981",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¿Cómo es que tienes ésto? ¡Eso forma parte de la collección del museo! ¡GUARDIAS!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "maceslurring",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "Mace of Slurring",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "SetPCCrimeLevel 10000\r\nSet PCThief to 1\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2492728387733712981",
+    "prev_id": "14267272072359516930",
+    "next_id": "148320982935414301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, gracias por dejar que la agreguemos a nuestra colección.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "maceslurring",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "148320982935414301",
+    "prev_id": "2492728387733712981",
+    "next_id": "94743980139344170",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como quieras, %PCName. Ten cuidado de no golpearte accidentalmente con ella, para que seamos capaces de mantener conversaciones en el futuro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "94743980139344170",
+    "prev_id": "148320982935414301",
+    "next_id": "16281173722898925662",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, %PCName. Ocupará un, err, lugar especial en nuestro museo. Algún lugar en el piso de arriba, quizá. Un lugar oscuro también.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "Mace of Slurring",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "set maceslurring to 2\r\nplayer->removeitem \"mace of slurring\" 1\r\nset MuseumDonations to MuseumDonations + 1\r\n\"mace of slurring_x\"->enable\r\nmoddisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16281173722898925662",
+    "prev_id": "94743980139344170",
+    "next_id": "869287433085618457",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, %PCName. Ocupará un, err, lugar especial en nuestro museo. Algún lugar en el piso de arriba, quizá. Un lugar oscuro también.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "Mace of Slurring",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "set maceslurring to 2\r\nplayer->removeitem \"mace of slurring\" 1\r\nplayer->additem \"gold_001\" 10000\r\n\"mace of slurring_x\"->enable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "869287433085618457",
+    "prev_id": "16281173722898925662",
+    "next_id": "224519950317747974",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No tienes las Maza de la Difamación contigo? Bueno, tráela aquí y podremos cumplir con el trato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "224519950317747974",
+    "prev_id": "869287433085618457",
+    "next_id": "31425879468922726",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No tienes las Maza de la Difamación contigo? Bueno, tráela aquí y podremos cumplir con el trato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31425879468922726",
+    "prev_id": "224519950317747974",
+    "next_id": "29603132872383220764",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, es una pieza bastante... rara. Por la información que he reunido, fue construida por Kyanka cerca del final de la segunda era, un herrero y encantador Altmer un poco desquiciado. Tenía un humor bastante retorcido, y aparentemente se deleitaba pensando en reducir a sus oponentes a un desecho tartamudeante antes de aplastarlos hasta la muerte. La maza no ha sido muy utilizada. ¿Quieres separarte de ella? Puedo ofrecerte 10000 piezas de oro por ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "maceslurring",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "Choice: \"Vende el objeto.\" 1 \"Quédate con el objeto.\" 2 \"Dona el objeto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29603132872383220764",
+    "prev_id": "31425879468922726",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, es una pieza bastante... rara. Por la información que he reunido, fue construida por Kyanka cerca del final de la segunda era, un herrero y encantador Altmer un poco desquiciado. Tenía un humor bastante retorcido, y aparentemente se deleitaba pensando en reducir a sus oponentes a un desecho tartamudeante antes de aplastarlos hasta la muerte. La maza no ha sido muy utilizada. ¿Quieres separarte de ella? Puedo ofrecerte 10000 piezas de oro por ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "maceslurring",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice: \"Vende el objeto.\" 1 \"Quédate con el objeto.\" 2"
+  }
+]

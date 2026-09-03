@@ -1,0 +1,198 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "anillo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12942106023022017709",
+    "prev_id": "",
+    "next_id": "156171272864323892",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fargoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí, gracias por encontrarlo! Ten cuidado con esos guardias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "state",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "156171272864323892",
+    "prev_id": "12942106023022017709",
+    "next_id": "158791326429969956",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fargoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya. Bien, si lo ves házmelo saber. Es un Anillo Grabado de Curación. Sé que está en algún lugar ahí adentro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "158791326429969956",
+    "prev_id": "156171272864323892",
+    "next_id": "3245423813243151497",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fargoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ese no es! No te burles de mí, no me gusta eso. Si realmente lo encuentras, házmelo saber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "ring_keley",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3245423813243151497",
+    "prev_id": "158791326429969956",
+    "next_id": "2507536232473510507",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fargoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Lo encontraste! ¡Asombroso! ¡Gracias, gracias! Tú eres ahora mi mejor amigo. Me aseguraré de contárselo a los demás, en especial a mi amigo Arrille que regenta la tienda aquí. ¡Ve a verle, estará encantado de verte ahora!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "ring_keley",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MS_FargothRing 100\r\nadditem \"ring_keley\" 1\r\nplayer->removeitem \"ring_keley\" 1\r\nset state to -1\r\nmoddisposition 50\r\n\"arrille\"->moddisposition 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2507536232473510507",
+    "prev_id": "3245423813243151497",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fargoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Juro que uno de los Guardias lo tiene. Lo tenía la semana pasada antes de su ritual semanal \"Sacudamos a Fargoth\". Un anillo grabado de curación, reliquia de mi familia. ¿No lo has visto? ¿Lo tienes?",
+    "filters": [],
+    "script_text": "Journal MS_FargothRing 10\r\nchoice \"Uhhh. No, lo siento. No tengo tu anillo.\" 1 \"¡Sí, lo encontré! Aquí lo tienes.\" 2"
+  }
+]

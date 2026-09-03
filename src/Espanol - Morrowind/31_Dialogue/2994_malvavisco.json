@@ -1,0 +1,116 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "malvavisco",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "134996802208485268",
+    "prev_id": "",
+    "next_id": "45566106121197279",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un tallo alto con triples hojas radiantes en intervalos a lo largo del tallo. El malvavisco es bueno para pociones de restaurar salud. Se mezcla con el bulbo de corcho. Y lo que la mayoría de gente no sabe es que las lágrimas corprus también tienen propiedades curativas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC1_marshmerrow",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Synnolian Tunifus; journal IC1_marshmerrow >= 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "45566106121197279",
+    "prev_id": "134996802208485268",
+    "next_id": "4616112373112222365",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La dulce pulpa de las cañas de malvavisco es una comida deliciosa, y cuando se come fresco o preparado, tiene modestas propiedades curativas. El malvavisco es un económicamente importante cultivo de las granjas y plantaciones de las Islas Ascadian, aunque también crece salvaje en las Grazelands y en la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4616112373112222365",
+    "prev_id": "45566106121197279",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La dulce pulpa de las cañas de malvavisco es una comida deliciosa, y cuando se come fresco o preparado, tiene modestas propiedades curativas. El malvavisco es un económicamente importante cultivo de las granjas y plantaciones de las Islas Ascadian, aunque también crece salvaje en las Grazelands y en la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  }
+]

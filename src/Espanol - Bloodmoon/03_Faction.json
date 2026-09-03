@@ -1,0 +1,301 @@
+[
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "East Empire Company",
+    "name": "Compañía del Imperio del Este",
+    "rank_names": [
+      "Peón",
+      "Escribano",
+      "Mayordomo",
+      "Arreglador",
+      "Agente",
+      "Negociador",
+      "Oficial",
+      "Comisionado",
+      "Factor"
+    ],
+    "reactions": [
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -2
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -1
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -1
+      },
+      {
+        "faction": "East Empire Company",
+        "reaction": 3
+      },
+      {
+        "faction": "Redoran",
+        "reaction": 1
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Blades",
+        "reaction": 2
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": 2
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": 2
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": 2
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Personality",
+        "Willpower"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 40
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 50
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 70
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        }
+      ],
+      "favored_skills": [
+        "Speechcraft",
+        "Mercantile",
+        "Security",
+        "LongBlade",
+        "MediumArmor",
+        "None",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Skaal",
+    "name": "Skaal",
+    "rank_names": [],
+    "reactions": [],
+    "data": {
+      "favored_attributes": [
+        "Strength",
+        "Willpower"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        }
+      ],
+      "favored_skills": [
+        "Conjuration",
+        "Athletics",
+        "Axe",
+        "HeavyArmor",
+        "Block",
+        "None",
+        "None"
+      ],
+      "flags": "HIDDEN_FROM_PC"
+    }
+  }
+]

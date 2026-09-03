@@ -1,0 +1,185 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "guar blanco",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "817314171107463",
+    "prev_id": "",
+    "next_id": "309961482111576904",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urshamusa rapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ví al guar blanco en mis visiones. Tiene que ser encontrado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309961482111576904",
+    "prev_id": "817314171107463",
+    "next_id": "3188417923451722673",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urshamusa rapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo has visto? ¿No lo seguiste? Tienes que seguir al guar blanco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3188417923451722673",
+    "prev_id": "309961482111576904",
+    "next_id": "2840286572377417556",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urshamusa rapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He visto tu viaje en una visión. Aunque no seguiste al guar blanco, parece que los dioses te han llevado donde te necesitaban. En mi visión, ví que fuiste guiado hasta el cadáver de Ashamanu. Ella era una sanadora hace muchos, muchos años. Dio su propia vida para salvar las vidas de los demás. Se dice que dará su vida una y otra vez, para que la gente pueda vivir a través de su sacrificio. Has presenciado un milagro, hijo mío; ahora posees el Amuleto de Ashamanu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "amulet of ashamanu (unique)",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "\"Ashamanu\"->Disable\r\n\"Guar_White_UNIQUE\"->Disable\r\nJournal \"MS_WhiteGuar\" 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2840286572377417556",
+    "prev_id": "3188417923451722673",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urshamusa rapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He visto tu viaje en una visión. Sé adónde te guió el guar blanco y sé quién era ella. En mi visión, ví que fuiste guiado hasta el cadáver de Ashamanu. Ella era una sanadora hace muchos, muchos años. Dio su propia vida para salvar las vidas de los demás. Se dice que dará su vida una y otra vez, para que la gente pueda vivir a través de su sacrificio. Has presenciado un milagro, hijo mío; ahora posees el Amuleto de Ashamanu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "amulet of ashamanu (unique)",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "\"Ashamanu\"->Disable\r\n\"Guar_White_UNIQUE\"->Disable\r\nJournal \"MS_WhiteGuar\" 70"
+  }
+]

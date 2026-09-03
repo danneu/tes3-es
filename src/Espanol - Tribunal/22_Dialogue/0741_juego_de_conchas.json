@@ -1,0 +1,782 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "juego de conchas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32218323421982720748",
+    "prev_id": "",
+    "next_id": "14892142301498921342",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Guau, tuviste suerte esta vez %PCRace. Aquí está tu dinero. Hazme saber si quieres probar tu suerte en otro juego de conchas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "known",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "gamble",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCBet",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "player->AddItem \"Gold_001\" 2000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14892142301498921342",
+    "prev_id": "32218323421982720748",
+    "next_id": "8086198031651720636",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "\"Guau, tuviste suerte esta vez %PCRace. Aquí está tu dinero. Hazme saber si quieres probar tu suerte en otro juego de conchas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "known",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "gamble",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCBet",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      }
+    ],
+    "script_text": "player->AddItem \"Gold_001\" 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8086198031651720636",
+    "prev_id": "14892142301498921342",
+    "next_id": "2008260602080810844",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "\"Guau, tuviste suerte esta vez %PCRace. Aquí está tu dinero. Hazme saber si quieres probar tu suerte en otro juego de conchas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "known",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "gamble",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCBet",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "player->AddItem \"Gold_001\" 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2008260602080810844",
+    "prev_id": "8086198031651720636",
+    "next_id": "407016172065431206",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, una pena, %PCRace. Tú no eres el elegido. Lo siento, mejor suerte la próxima vez. Hazme saber si quieres probar tu suerte en otro juego de conchas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "known",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "gamble",
+        "value": {
+          "type": "Integer",
+          "data": 34
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "407016172065431206",
+    "prev_id": "2008260602080810844",
+    "next_id": "1257928804686718624",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, una pena, %PCRace. Tú no eres el elegido. Lo siento, mejor suerte la próxima vez. Hazme saber si quieres probar tu suerte en otro juego de conchas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "known",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1257928804686718624",
+    "prev_id": "407016172065431206",
+    "next_id": "21467347248618811",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Genial, cogeré esto.  Vale, aquí va. ¡Manten tu ojo en la moneda!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "set \"galms seles\".PCBet to 1000\r\nplayer->RemoveItem \"Gold_001\" 1000\r\nAddItem \"Gold_001\" 1000\r\nChoice \"Continue\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21467347248618811",
+    "prev_id": "1257928804686718624",
+    "next_id": "1408578293022615551",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No tienes el dinero, %PCRace?. Vuelve cuando lo tengas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1408578293022615551",
+    "prev_id": "21467347248618811",
+    "next_id": "18744323562853928307",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Genial, te lo cogeré.  Vale, aquí va. ¡Manten tu ojo en la moneda!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      }
+    ],
+    "script_text": "set \"galms seles\".PCBet to 500\r\nplayer->RemoveItem \"Gold_001\" 500\r\nAddItem \"Gold_001\" 500\r\nChoice \"Continue\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18744323562853928307",
+    "prev_id": "1408578293022615551",
+    "next_id": "20205218511017130705",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No tienes el dinero, %PCRace?. Vuelve cuando lo consigas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20205218511017130705",
+    "prev_id": "18744323562853928307",
+    "next_id": "29174139771982212424",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Genial, cogeré ésto.  Vale, aquí va. ¡Manten tu ojo en la moneda!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "set \"galms seles\".PCBet to 100\r\nplayer->RemoveItem \"Gold_001\" 100\r\nAddItem \"Gold_001\" 100\r\nChoice \"Continue\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29174139771982212424",
+    "prev_id": "20205218511017130705",
+    "next_id": "5693128532095431954",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No tienes el dinero, %PCRace?. Vuelve cuando lo consigas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5693128532095431954",
+    "prev_id": "29174139771982212424",
+    "next_id": "4032322352203425689",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, ¿cuánto quieres apostar? Si ganas, recibirás el doble de tu dinero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice \"100 gold\" 4 \"500 gold\" 5 \"1000 gold\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4032322352203425689",
+    "prev_id": "5693128532095431954",
+    "next_id": "557913319151817236",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Maldición! ¿Quién te lo dijo? Vamos, amigo, no seas tan duro conmigo, sólo estoy intentando conseguir algo de oro extra. Mira, si dejas que me quede, te prometo que daré a todos las ventajas justas. Soy bueno para eso. Si alguien se queja de mi haciendo trampas, pueden decirselo a Hession y estaré fuera al instante. Gracias, %PCName. Te lo debo. Si quieres jugar un juego de conchas, hazmelo saber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "set \"galms seles\".known to 2\r\nJournal \"MS_Bouncer_Galms\" 50\r\nset hession.HessKnown to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "557913319151817236",
+    "prev_id": "4032322352203425689",
+    "next_id": "395829840473829223",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una lástima. Vuelve cuando quieras. Podrías ganar mucho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "395829840473829223",
+    "prev_id": "557913319151817236",
+    "next_id": "5472298792643917162",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conchas, sí. Pondré esta moneda debajo de una de una de estas conchas de cangrejo del fango que tengo aquí, y entonces las mezclaré. Todo lo que tienes que hacer es decirme donde está la moneda cuando yo haya acabado, y ganarás el doble de tu dinero. ¿Qué dices?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "NotEqual",
+        "id": "known",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"De acuerdo, cuenta conmigo\" 2 \"No gracias. Yo no apuesto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5472298792643917162",
+    "prev_id": "395829840473829223",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conchas, sí. Pondré esta moneda debajo de una de una de estas conchas de cangrejo del fango que tengo aquí, y entonces las mezclaré. Todo lo que tienes que hacer es decirme donde está la moneda cuando yo haya acabado, y ganarás el doble de tu dinero. ¿Qué dices?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "known",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Vas a tener que dejarlo, Galms. Sé que estás timando a la gente.\" 1 \"De acuerdo, jugaré.\" 2"
+  }
+]

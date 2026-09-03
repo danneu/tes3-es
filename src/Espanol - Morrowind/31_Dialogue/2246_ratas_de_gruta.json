@@ -1,0 +1,486 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ratas de gruta",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11147124732626816250",
+    "prev_id": "",
+    "next_id": "173076926231895779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drarayne thelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las ratas aún no han vuelto, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173076926231895779",
+    "prev_id": "11147124732626816250",
+    "next_id": "2355541851345424085",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hay nada más que hablar sobre eso.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2355541851345424085",
+    "prev_id": "173076926231895779",
+    "next_id": "1373217258705328919",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, el primer trabajo es un regalo, %PCName. He sabido que algo desafortunado le pasó a Drarayne Thelas. ¿Estás preparado para más ordenes?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "drarayne thelas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "Journal FG_RatHunt 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1373217258705328919",
+    "prev_id": "2355541851345424085",
+    "next_id": "5260646322063696",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drarayne thelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me creeré que las ratas de gruta están muertas. Aquí, toma estos 100 septims. Es lo que acordé pagar con el Gremio de Luchadores.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "rat_cave_fgrh",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal FG_RatHunt 100\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 20\r\nPlayer->AddItem Gold_001 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5260646322063696",
+    "prev_id": "1373217258705328919",
+    "next_id": "60812724252421585",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drarayne thelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mataste a las ratas de gruta? Bien. ¿Por qué no lo has dicho entonces? Aquí están los 100 septims, que es lo que dije que pagaría al  Gremio de Luchadores.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "rat_cave_fgrh",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal FG_RatHunt 100\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 20\r\nPlayer->AddItem Gold_001 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60812724252421585",
+    "prev_id": "5260646322063696",
+    "next_id": "19239116422101919048",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drarayne thelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vas a matar a esas ratas de gruta por mí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19239116422101919048",
+    "prev_id": "60812724252421585",
+    "next_id": "133589265499213026",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drarayne thelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Estas ratas son tal fastidio! Me preocupa que lleguen a comerse todas mis almohadas. Te gustan las almohadas, ¿verdad, %PCName? De todas formas, tengo una atrapada en mi dormitorio, aquí, y las otras dos están en mi zona de almacenaje, escaleras arriba. Ratas, éso es... no almohadas. Toma la llave de esa puerta. Son las tres últimas de estas bestias. Espero que no se hayan hecho con mis buenas almohadas...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal FG_RatHunt 50\r\nRemoveItem \"key_drarayne_thelas\" 1\r\nPlayer->AddItem \"key_drarayne_thelas\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "133589265499213026",
+    "prev_id": "19239116422101919048",
+    "next_id": "689727192777426648",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drarayne thelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo una plaga de ratas de gruta, y los del Gremio de Luchadores me juraron que se ocuparían de ellas. Si tardan mucho más me preocupa que todas mis almohadas acaben destruidas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "689727192777426648",
+    "prev_id": "133589265499213026",
+    "next_id": "298932640111666",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado del Gremio de Luchadores. Mientras no logres expiar tus culpas no puedo discutir contratos contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "298932640111666",
+    "prev_id": "689727192777426648",
+    "next_id": "234178531192911823",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entonces mataste las ratas, %PCName? No está mal... para ser tú. ¿Preparado para más ordenes?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal FG_RatHunt 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234178531192911823",
+    "prev_id": "298932640111666",
+    "next_id": "235269291210662028",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve a la casa de Drarayne Thelas. Está aquí en Balmora, junto al río, en la parte este. Pregúntale de dónde están viniendo las ratas. Mata las ratas y consigue tu paga de Drarayne Thelas. Vuelve a informarme una vez te hayas ocupado de ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal FG_RatHunt 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "235269291210662028",
+    "prev_id": "234178531192911823",
+    "next_id": "1342125536122627750",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las ratas de gruta son una variedad subterránea del robusto y abundante predador carroñero. La carne de rata es dura y grasienta, de olor y sabor desagradables. No obstante, es barata, abundante y nutritiva, y sabrosa cuando se cocina en un estofado y se disimula con fuertes e intensas especias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1342125536122627750",
+    "prev_id": "235269291210662028",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Barbarian",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las ratas de gruta son una variedad subterránea del robusto y abundante predador carroñero. La carne de rata es dura y grasienta, de olor y sabor desagradables. No obstante, es barata, abundante y nutritiva, y sabrosa cuando se cocina en un estofado y se disimula con fuertes e intensas especias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

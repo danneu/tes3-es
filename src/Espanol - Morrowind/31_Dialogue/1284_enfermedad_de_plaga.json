@@ -1,0 +1,498 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "enfermedad de plaga",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17481279481519214044",
+    "prev_id": "",
+    "next_id": "32507101472165631161",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Dreamers",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Dagoth ha enviado la plaga para destruir a los forasteros y para castigar a aquellos Dunmer que ceden ante la voluntad foránea. Aquellos que se opongan a Lord Dagoth se marchitarán y morirán mientras que aquellos que se unan a Lord Dagoth serán curados y fortalecidos, imbuidos del poder y la gloria de la Montaña Roja e inspirados por los sueños de Dagoth Ur.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32507101472165631161",
+    "prev_id": "17481279481519214044",
+    "next_id": "2046811183206471931",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Librar a una colonia de la plaga es costoso y peligroso, debido a los feroces ataques del guerrero y explorador kwama, y el riesgo de extender la enfermedad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2046811183206471931",
+    "prev_id": "32507101472165631161",
+    "next_id": "231392116229697378",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una mina de kwama infectada es una gran adversidad para toda la comunidad minera. Los huevos infestados no son comestibles y los mineros cogen enfermedades de plaga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "231392116229697378",
+    "prev_id": "2046811183206471931",
+    "next_id": "238915587141058997",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo los mineros de huevos se preocupan por esa clase de cosas. Nosotros no. La roca no se infecta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "238915587141058997",
+    "prev_id": "231392116229697378",
+    "next_id": "295418564892614189",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Cavernas Mausur",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo los mineros de huevos se preocupan por esa clase de cosas. Nosotros no. La roca no se infecta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "295418564892614189",
+    "prev_id": "238915587141058997",
+    "next_id": "1140225164115291869",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Elith-Pal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo los mineros de huevos se preocupan por esa clase de cosas. Nosotros no. La roca no se infecta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1140225164115291869",
+    "prev_id": "295418564892614189",
+    "next_id": "6462231923016830188",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Yanemus",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo los mineros de huevos se preocupan por esa clase de cosas. Nosotros no. La roca no se infecta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6462231923016830188",
+    "prev_id": "1140225164115291869",
+    "next_id": "23812067210210007",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina Sudanit",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo los mineros de huevos se preocupan por esa clase de cosas. Nosotros no. La roca no se infecta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23812067210210007",
+    "prev_id": "6462231923016830188",
+    "next_id": "30075315553227320780",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El explorador kwama se aleja de su hogar, en el interior de las ashlands, hasta el Vallado Espiritual. Los exploradores sorprendidos por las tormentas de plaga se infectan y vuelven e infectan a su reina y a toda la colonia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30075315553227320780",
+    "prev_id": "23812067210210007",
+    "next_id": "6521250561546629096",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El explorador kwama se aleja de su colonia, a las ashlands hasta el Vallado Espiritual. Los exploradores expuestos a tormentas de plaga pueden infectarse y volver e infectar a su reina y la colonia. Una mina de kwama infestada es una adversidad para la comunidad minera; los huevos infestados no son comestibles y los mineros cogen enfermedades de plaga. Eliminar la plaga de una colonia es caro y peligroso, debido a la agresividad del guerrero y explorador kwama enfermo y el riesgo de extender la enfermedad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6521250561546629096",
+    "prev_id": "30075315553227320780",
+    "next_id": "335020285802520647",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maela kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cuatro enfermedades de plaga son chancro de ceniza, chanthrax, corazón-negro y mal de ceniza. Se contagian al tocar criaturas infestadas o al sufrir tormentas de plaga. A menos que andes por los alrededores de la Montaña Roja, no tienes necesidad de temer las tormentas de plaga. Si vas allí tendrás necesidad de tener resistencia mágica a enfermedad de plaga.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "335020285802520647",
+    "prev_id": "6521250561546629096",
+    "next_id": "12339143542799718097",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vala catraso",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cuatro enfermedades de plaga que he visto aquí en Vvardenfell son chancro de ceniza, chanthrax, corazón-negro y mal de ceniza. Todas ellas son contagiadas por criaturas infestadas o por la exposición a tormentas de plaga. No tienes que preocuparte de las tormentas de plaga a menos que vayas a ir a la región de la Montaña Roja. Tendrás necesidad de contar con protecciones de resistencia a enfermedad de plaga para ir allí.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12339143542799718097",
+    "prev_id": "335020285802520647",
+    "next_id": "85414668276222414",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cuatro enfermedades de plaga que he visto aquí en Vvardenfell son chancro de ceniza, chanthrax, corazón-negro y mal de ceniza. Todas ellas son contagiadas por criaturas infestadas o por la exposición a tormentas de plaga. No tienes que preocuparte de las tormentas de plaga a menos que vayas a ir a la región de la Montaña Roja. Tendrás necesidad de contar con protecciones de resistencia a enfermedad de plaga para ir allí.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "85414668276222414",
+    "prev_id": "12339143542799718097",
+    "next_id": "12111205822234216830",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cuatro enfermedades de plaga que he visto aquí en Vvardenfell son chancro de ceniza, chanthrax, corazón-negro y mal de ceniza. Todas ellas son contagiadas por criaturas infestadas o por la exposición a tormentas de plaga. No tienes que preocuparte de las tormentas de plaga a menos que vayas a ir a la región de la Montaña Roja. Tendrás necesidad de contar con protecciones de resistencia a enfermedad de plaga para ir allí.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12111205822234216830",
+    "prev_id": "85414668276222414",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cuatro enfermedades de plaga que he visto aquí en Vvardenfell son chancro de ceniza, chanthrax, corazón-negro y mal de ceniza. Todas ellas son contagiadas por criaturas infestadas o por la exposición a tormentas de plaga. No tienes que preocuparte de las tormentas de plaga a menos que vayas a ir a la región de la Montaña Roja. Tendrás necesidad de contar con protecciones de resistencia a enfermedad de plaga para ir allí.",
+    "filters": [],
+    "script_text": ""
+  }
+]

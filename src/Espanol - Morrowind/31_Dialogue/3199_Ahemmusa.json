@@ -1,0 +1,92 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ahemmusa",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "123342378321175833",
+    "prev_id": "",
+    "next_id": "16059155581486712484",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ahemmusa de las Grazelands son apacibles y pacíficos. La mujer sabia de los Ahemmusa, Sinnammu Mirpal, es también su ashkhan.",
+    "filters": [],
+    "script_text": ";Sul-Matuul; Journal \"A2_6_Incarnate\" >= 50;\r\nShowMap \"campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16059155581486712484",
+    "prev_id": "123342378321175833",
+    "next_id": "228968142111024818",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los dóciles Ahemmusa de las Grazelands son débiles con las armas, y de una forma terrible, sacados de sus mejores campos de pastos, y asediados por monstruos en el campamento Ahemmusa en el lejano nordeste. La mujer sabia de los Ahemmusa, Sinnammu Mirpal, es también su ashkhan. Si puedes ayudarles con fuerza de armas, deberían darte la bienvenida con los brazos abiertos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "228968142111024818",
+    "prev_id": "16059155581486712484",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "El campamento Ahemmusa está en la parte más al nordeste de Vvardenfell. Toma un barco a Tel Vos y sube hacia el norte cerca de la costa. Si llegas al mar, tendrás que volver atrás.",
+    "filters": [],
+    "script_text": ""
+  }
+]

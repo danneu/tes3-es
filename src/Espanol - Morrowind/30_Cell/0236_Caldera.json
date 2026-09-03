@@ -1,0 +1,788 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Caldera",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        -2,
+        2
+      ]
+    },
+    "region": "West Gash Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 132593,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -13248.114,
+          20743.543,
+          1650.782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7187557
+        ],
+        "destination": {
+          "translation": [
+            -12.808976,
+            -30.428015,
+            6.18684
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Caldera, Casa de Dro'Shavir"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132606,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -12472.0,
+          20680.0,
+          1652.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.010471975
+        ],
+        "owner": "keel_raniur",
+        "health_left": 1,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -77.477,
+            -16.745,
+            -26.765
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Caldera, Casa de Keel-Raniur"
+        },
+        "lock_level": 30,
+        "key": "key_keelraniur"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132647,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          -12680.136,
+          19568.873,
+          1631.0596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2026792
+        ],
+        "destination": {
+          "translation": [
+            -32.35524,
+            239.97777,
+            221.80882
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Caldera, Falanaamo: Ropero"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132654,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -9776.959,
+          17879.889,
+          1348.573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2811453
+        ],
+        "owner": "nedhelas",
+        "health_left": 1,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            128.0,
+            -224.0,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Caldera, Casa de Nedhelas"
+        },
+        "lock_level": 30,
+        "key": "key_nedhelas"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132659,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -9888.0,
+          18736.0,
+          1471.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0052359877
+        ],
+        "destination": {
+          "translation": [
+            -464.0,
+            -12.0,
+            224.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Caldera, Feudo Ghorak"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132662,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -9113.873,
+          19139.59,
+          1272.168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.717625
+        ],
+        "destination": {
+          "translation": [
+            -275.35892,
+            -987.3073,
+            218.31644
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Caldera, Feudo Ghorak"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132665,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -11775.806,
+          19238.307,
+          1455.442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7559733
+        ],
+        "destination": {
+          "translation": [
+            -117.46772,
+            67.524796,
+            -36.723557
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.600467
+          ],
+          "cell": "Caldera, Casa de Odairan Ashummi-Ammus"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132672,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -10329.949,
+          19960.645,
+          1465.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0017453292
+        ],
+        "destination": {
+          "translation": [
+            144.59561,
+            -221.79036,
+            -45.782043
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Caldera, Casa de Bashuk gra-Bat"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132684,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          -11605.211,
+          19121.326,
+          1440.6064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1665928
+        ],
+        "scale": 0.98,
+        "destination": {
+          "translation": [
+            503.78802,
+            473.00687,
+            -13.377
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.4331837
+          ],
+          "cell": "Caldera, Irgola: Prestamista"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132690,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -9945.6,
+          17151.562,
+          1352.145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1258848
+        ],
+        "destination": {
+          "translation": [
+            92.29446,
+            40.3103,
+            248.57042
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.6000003
+          ],
+          "cell": "Caldera, Torres de la Guardia Sur"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132705,
+        "id": "ex_nord_door_02",
+        "temporary": false,
+        "translation": [
+          -11621.729,
+          18256.871,
+          1347.139
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6513023
+        ],
+        "destination": {
+          "translation": [
+            68.022095,
+            -34.141544,
+            -44.835083
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Caldera, Casa de Canodia Felannus"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132713,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          -13284.491,
+          19945.357,
+          1642.428
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.743805
+        ],
+        "destination": {
+          "translation": [
+            4266.2876,
+            3846.2825,
+            15509.953
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Caldera, Casa de Valvius Mevureius"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132723,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          -10704.979,
+          18841.436,
+          1458.33
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.729842
+        ],
+        "destination": {
+          "translation": [
+            -122.44266,
+            345.74777,
+            208.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.6061947
+          ],
+          "cell": "Caldera, Verick Gemain: Mercader"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132732,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -11173.354,
+          17663.037,
+          1355.547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5236725
+        ],
+        "destination": {
+          "translation": [
+            238.75084,
+            519.50555,
+            213.5526
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Caldera, Pala de Shenk"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 132734,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          -10693.456,
+          17990.041,
+          1394.768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7211156
+        ],
+        "destination": {
+          "translation": [
+            -36.481133,
+            -13.788498,
+            210.43814
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Caldera, Pala de Shenk"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140655,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          -11917.43,
+          20520.543,
+          1565.6061
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.029670596
+        ],
+        "destination": {
+          "translation": [
+            86.683,
+            9.035,
+            218.219
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.3840461
+          ],
+          "cell": "Caldera, Casa de Surane Leoriane"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140661,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -10807.743,
+          17137.932,
+          1364.681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1258848
+        ],
+        "destination": {
+          "translation": [
+            91.445,
+            -1246.4,
+            232.367
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.600467
+          ],
+          "cell": "Caldera, Torres de la Guardia Sur"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140663,
+        "id": "ex_common_door_balcony",
+        "temporary": false,
+        "translation": [
+          -9558.401,
+          18638.283,
+          1882.274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -772.0,
+            -276.0,
+            476.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Caldera, Feudo Ghorak"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140694,
+        "id": "ex_imp_loaddoor_03",
+        "temporary": false,
+        "translation": [
+          -9902.688,
+          22495.4,
+          2214.672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "destination": {
+          "translation": [
+            4.0,
+            -104.0,
+            -68.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Caldera, Pabellón del Gobernador"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140711,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -13239.811,
+          21234.115,
+          1661.778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.482079
+        ],
+        "destination": {
+          "translation": [
+            -47.254593,
+            1159.5143,
+            221.042
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.4992378
+          ],
+          "cell": "Caldera, Torres de la Guardia Norte"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140712,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -12635.799,
+          21860.812,
+          1676.185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.501278
+        ],
+        "destination": {
+          "translation": [
+            -46.080154,
+            -117.94478,
+            227.59743
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.7
+          ],
+          "cell": "Caldera, Torres de la Guardia Norte"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140735,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -9246.183,
+          19988.422,
+          1235.171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.689134
+        ],
+        "destination": {
+          "translation": [
+            30.249182,
+            -200.56902,
+            209.84
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Caldera, Hodlismod: Armero"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140744,
+        "id": "Ex_imp_loaddoor_02",
+        "temporary": false,
+        "translation": [
+          -10289.647,
+          22497.963,
+          2160.026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "destination": {
+          "translation": [
+            -544.0,
+            -696.0,
+            -40.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Caldera, Pabellón del Gobernador"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140745,
+        "id": "Ex_imp_loaddoor_02",
+        "temporary": false,
+        "translation": [
+          -9902.499,
+          22116.457,
+          2162.969
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "destination": {
+          "translation": [
+            524.0,
+            -680.0,
+            -36.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Caldera, Pabellón del Gobernador"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 140783,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -13284.448,
+          19563.803,
+          1673.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9618974
+        ],
+        "destination": {
+          "translation": [
+            923.5973,
+            785.0801,
+            240.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Caldera, Gremio de Magos"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 324164,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -9795.633,
+          20214.775,
+          1377.863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5812683
+        ],
+        "destination": {
+          "translation": [
+            252.44266,
+            -508.63937,
+            221.32472
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Caldera, Casa de Elmussa Damori"
+        }
+      }
+    ]
+  }
+]

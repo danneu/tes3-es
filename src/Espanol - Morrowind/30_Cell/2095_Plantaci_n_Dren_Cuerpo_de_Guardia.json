@@ -1,0 +1,2601 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Plantación Dren, Cuerpo de Guardia",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3229534,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        94,
+        71,
+        49,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 104671,
+        "id": "Virene Mene",
+        "temporary": false,
+        "translation": [
+          4259.4507,
+          3745.2092,
+          15303.743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104672,
+        "id": "Gathal Llethri",
+        "temporary": false,
+        "translation": [
+          4192.5513,
+          3393.2046,
+          14791.386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104673,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          3816.0,
+          2688.0002,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            22760.0,
+            -54584.0,
+            1016.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104674,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          4224.0,
+          2816.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            23248.0,
+            -54528.0,
+            1272.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104675,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          4224.0,
+          4112.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            23232.0,
+            -53432.0,
+            1104.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104676,
+        "id": "active_de_p_bed_03",
+        "temporary": true,
+        "translation": [
+          4204.0,
+          3426.0,
+          15364.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104677,
+        "id": "active_de_p_bed_03",
+        "temporary": true,
+        "translation": [
+          4192.0,
+          3944.0,
+          15364.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104678,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          4273.9087,
+          3521.3313,
+          15318.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6415932
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104679,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          4189.0483,
+          3811.9048,
+          15318.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2539816
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104680,
+        "id": "Light_De_Lantern_01_128",
+        "temporary": true,
+        "translation": [
+          4176.3306,
+          3811.402,
+          15370.298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104681,
+        "id": "Light_De_Lantern_01_128",
+        "temporary": true,
+        "translation": [
+          4202.5825,
+          3546.3628,
+          14940.038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104682,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          3882.358,
+          3703.6792,
+          15427.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831862
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104683,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          3885.6348,
+          3690.8086,
+          15427.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104684,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          3875.6274,
+          3695.2095,
+          15427.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104685,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          3882.8137,
+          3724.8408,
+          15421.353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104686,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          3884.0354,
+          3753.1626,
+          15434.439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104687,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          4158.324,
+          3504.7556,
+          14862.521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104688,
+        "id": "apparatus_a_mortar_01",
+        "temporary": true,
+        "translation": [
+          4192.16,
+          3480.313,
+          14859.47
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104689,
+        "id": "apparatus_g_mortar_01",
+        "temporary": true,
+        "translation": [
+          4278.3726,
+          3506.358,
+          14859.491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104690,
+        "id": "apparatus_j_calcinator_01",
+        "temporary": true,
+        "translation": [
+          4187.562,
+          3472.255,
+          14788.977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104691,
+        "id": "apparatus_m_retort_01",
+        "temporary": true,
+        "translation": [
+          4245.028,
+          3520.84,
+          14859.592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104692,
+        "id": "ingred_moon_sugar_01",
+        "temporary": true,
+        "translation": [
+          4195.7676,
+          3511.6082,
+          14859.555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104693,
+        "id": "ingred_chokeweed_01",
+        "temporary": true,
+        "translation": [
+          4260.816,
+          3484.0613,
+          14859.538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104694,
+        "id": "ingred_resin_01",
+        "temporary": true,
+        "translation": [
+          4219.13,
+          3493.2837,
+          14859.418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104695,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          4112.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104696,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          3712.0,
+          2688.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104697,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3712.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104698,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          3200.0,
+          14912.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104699,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3456.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104700,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3456.0,
+          14912.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104701,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          3456.0,
+          15040.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104702,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3200.0,
+          14912.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104703,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          2944.0,
+          15040.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104704,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3968.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104705,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3200.0,
+          15296.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104706,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          3712.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104707,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          2944.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104708,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3712.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104709,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          3200.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104710,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          2688.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104711,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          3712.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104712,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          3456.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104713,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          4224.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104714,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          2944.0,
+          14912.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104715,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3200.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104716,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          2944.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104717,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          2816.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104718,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          4219.4854,
+          3551.1414,
+          14914.718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104719,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          3876.0,
+          3710.0,
+          15432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104720,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          4205.849,
+          3497.4575,
+          14824.257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104721,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          4288.3325,
+          3417.9214,
+          14807.627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.537389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104722,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          3824.0,
+          2688.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104723,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          2944.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104724,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4657.683,
+          3457.5662,
+          15381.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104725,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4191.6646,
+          4012.1355,
+          15431.712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6250001
+        ],
+        "scale": 1.1400001,
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104726,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4191.34,
+          4007.495,
+          15351.3
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6250001
+        ],
+        "scale": 1.13,
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104727,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4270.5605,
+          3429.8264,
+          15351.09
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2250004
+        ],
+        "scale": 1.08,
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104728,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4272.384,
+          3428.6697,
+          15431.584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0500004
+        ],
+        "scale": 1.08,
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104729,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3979.2449,
+          2839.025,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104730,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3978.6301,
+          3817.9414,
+          15505.579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104731,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4328.3726,
+          3461.7473,
+          15249.962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104732,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4330.2124,
+          2948.3657,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104733,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3984.4229,
+          3093.6348,
+          14995.237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104734,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3861.2996,
+          3447.4832,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104735,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4222.261,
+          3348.1384,
+          15507.253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104736,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4328.3726,
+          3717.787,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104737,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          4284.96,
+          3500.165,
+          15350.309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104738,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          4284.642,
+          3515.7979,
+          15350.181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.875
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104739,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4266.5376,
+          3510.864,
+          15351.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104740,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          4210.3447,
+          3822.6199,
+          15341.739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.275
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104741,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          4277.218,
+          3536.6023,
+          15341.739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104742,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          4269.17,
+          3547.5916,
+          15341.739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.775
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104743,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          4194.0737,
+          3821.7944,
+          15341.739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.775
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104744,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          4207.1177,
+          3805.536,
+          15350.309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104745,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3915.7434,
+          2892.911,
+          15429.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104746,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3982.151,
+          3769.641,
+          15429.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104747,
+        "id": "de_p_chest_02_pos3",
+        "temporary": true,
+        "translation": [
+          3904.9766,
+          3704.0044,
+          15318.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081842
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104748,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3900.7686,
+          3686.4995,
+          15352.402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999999
+        ],
+        "scale": 0.82000005,
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104749,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3899.6162,
+          3648.6252,
+          15322.079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104750,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3941.8396,
+          3778.127,
+          15336.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104751,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3892.4573,
+          3768.5386,
+          15336.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104752,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3976.6948,
+          3815.734,
+          15250.526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104753,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3899.227,
+          3702.6567,
+          15172.94
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104754,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          4113.046,
+          3395.932,
+          14824.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.25
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104755,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          4117.864,
+          3445.6833,
+          14824.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999996
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104756,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4143.9272,
+          3419.2905,
+          14812.864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.55
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104757,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          4256.2485,
+          3507.227,
+          14810.381
+        ],
+        "rotation": [
+          0.0,
+          6.2081857,
+          1.4750001
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104758,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          4249.093,
+          3502.1394,
+          14794.364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4750001
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104759,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          4251.2505,
+          3505.6409,
+          14802.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4750001
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104760,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4212.625,
+          3306.9817,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104761,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4329.38,
+          3451.257,
+          14995.237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104762,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3984.3572,
+          3129.906,
+          14916.643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500015
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104763,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4292.438,
+          2704.4287,
+          15172.233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4873896
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104764,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3968.5908,
+          2795.1626,
+          15258.258
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104765,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          4328.3726,
+          3931.3926,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104766,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4118.917,
+          3966.8818,
+          15261.171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104767,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4328.3726,
+          3714.1658,
+          15249.962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104768,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4328.3726,
+          3967.7927,
+          15260.909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104769,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4269.829,
+          3497.9314,
+          15334.3545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104770,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          4265.3833,
+          3494.6506,
+          15334.353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104771,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          4258.4243,
+          3506.0757,
+          15334.329
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Gathal Llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104772,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          2688.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104773,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3968.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104774,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4331.9053,
+          3946.8242,
+          15512.865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104775,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4220.743,
+          4072.3047,
+          15506.142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104776,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4117.1323,
+          3947.1304,
+          15514.266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104777,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4328.3726,
+          3466.9763,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104778,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3861.2996,
+          2948.3655,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104779,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3861.2996,
+          3194.3755,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104780,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4330.2124,
+          3194.3757,
+          15504.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104781,
+        "id": "in_hlaalu_hall_rail",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3200.0,
+          15424.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104782,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3456.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104783,
+        "id": "in_hlaalu_hall_rail",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3456.0,
+          15168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104784,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3978.018,
+          3350.885,
+          15249.093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104785,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4333.4043,
+          2936.7402,
+          15250.434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104786,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4107.6406,
+          2941.0808,
+          15283.92
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104787,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4215.817,
+          3049.3462,
+          15250.434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104788,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4328.7095,
+          2704.4941,
+          15250.828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104789,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4221.2817,
+          2579.2456,
+          15252.01
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104790,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3968.5908,
+          2580.7432,
+          15258.258
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.0200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104791,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3863.5825,
+          3697.7498,
+          15249.093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104792,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3863.5825,
+          3456.8142,
+          15249.093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104793,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3863.6587,
+          3210.76,
+          14995.237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104794,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4329.38,
+          3202.6804,
+          14995.237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104795,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          4261.1035,
+          3484.4648,
+          14859.914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104796,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          4196.8384,
+          3512.6323,
+          14859.914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104797,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          4219.216,
+          3493.3242,
+          14859.914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104798,
+        "id": "light_de_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          4251.4395,
+          2867.4504,
+          15548.935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104799,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          4256.4917,
+          4000.1052,
+          15548.935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104800,
+        "id": "light_de_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          3928.4326,
+          3197.0693,
+          15548.935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104801,
+        "id": "light_de_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          3876.0332,
+          2663.1814,
+          15292.035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104802,
+        "id": "light_de_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          4206.445,
+          3393.4946,
+          15292.035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104803,
+        "id": "light_de_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          4188.5195,
+          4036.6855,
+          15292.035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104804,
+        "id": "light_de_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          4182.32,
+          3417.5269,
+          15548.935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104805,
+        "id": "light_de_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          4250.863,
+          3146.57,
+          15548.935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104806,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          3882.7314,
+          3667.361,
+          15438.026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104807,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3906.2764,
+          3447.69,
+          15429.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Plantación Dren, Cuerpo de Guardia",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 18
+    },
+    "points": [
+      {
+        "location": [
+          4211,
+          3709,
+          15301
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3988,
+          3674,
+          15301
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3985,
+          2960,
+          15301
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4223,
+          2957,
+          15301
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4224,
+          3345,
+          15045
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4214,
+          3707,
+          15045
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4224,
+          3999,
+          15045
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3983,
+          3698,
+          15045
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3976,
+          3217,
+          14789
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4219,
+          3195,
+          14789
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4210,
+          3348,
+          14789
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4235,
+          2807,
+          15045
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4192,
+          2691,
+          15045
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3978,
+          2677,
+          15045
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3980,
+          3504,
+          15301
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3983,
+          3212,
+          15301
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3973,
+          3464,
+          14917
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4225,
+          2938,
+          14917
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY1QIAxAMiAAAAAQAOAAAAAwAAAA8AAAACAAAABAUGAAAABwUAAAAQAAAACQgAAAAKAAAAEQwLAAAADQEOCAsAAAALAFOzPJHvC4bNzO8li5v5rOQzM+tLZmdmMAA4"
+  }
+]

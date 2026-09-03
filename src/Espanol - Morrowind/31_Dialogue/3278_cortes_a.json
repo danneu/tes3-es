@@ -1,0 +1,476 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "cortesía",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16690167762175227621",
+    "prev_id": "",
+    "next_id": "91727091217833183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ashlanders pueden desafiar a un extraño que entra en su yurt sin invitación. Las costumbres difieren según las diferentes tribus, pero vete cuando te lo pidan y quizás seas perdonado. Sé particularmente cuidadoso con los ashkhans - jefes tribales - y las mujeres sabias - videntes y consejeras tribales. Algunos son amables y otros hostiles. Sé cortés, y vete si te lo piden. Si les ofendes, pueden atacar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "91727091217833183",
+    "prev_id": "16690167762175227621",
+    "next_id": "31977268512746114953",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado, pero quizás puedas volver a unirte a la Legión Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31977268512746114953",
+    "prev_id": "91727091217833183",
+    "next_id": "244132092153395350",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Perdiste el desafío, pero al menos tuviste el coraje de intentarlo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "244132092153395350",
+    "prev_id": "31977268512746114953",
+    "next_id": "27451116663095514262",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ganaste el duelo de cortesía. Quizás los Armigers no nos juzguen tan precipitadamente de ahora en adelante.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27451116663095514262",
+    "prev_id": "244132092153395350",
+    "next_id": "1953354682713416801",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Mataste a Salyn Sarethi. Ahora los Armigers nunca nos aceptarán como a iguales. No puedo expulsarte por ésto, pero todavía puedo darte ordenes: Vete de Ebonheart ahora y no vuelvas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "salyn sarethi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -25\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1953354682713416801",
+    "prev_id": "27451116663095514262",
+    "next_id": "526323690307305232",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, lo he oído. Perdistes el concurso con Salyn Sarethi. Pero no estés avergonzado. Aceptaste el desafío y te igualaste en ingenio con el mejor de los Boyantes Armiger.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal IL_Courtesy 110\r\nModPCFacRep 5 \"Imperial Legion\"\r\nModDisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "526323690307305232",
+    "prev_id": "1953354682713416801",
+    "next_id": "64156531260844632",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, lo he oído. Ganaste un concurso acertijos poéticos contra Salyn Sarethi, el mejor de los Boyantes Armiger. Qué no daría yo por estar en la Torre del Anochecer ahora mismo... Ah, pero ya que no eres un simple guerrero, quizás apreciarías este libro.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal IL_Courtesy 100\r\nPlayer->AddItem BookSkill_Speechcraft3 1\r\nModPCFacRep 10 \"Imperial Legion\"\r\nModDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "64156531260844632",
+    "prev_id": "526323690307305232",
+    "next_id": "387128214255514101",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Salyn Sarethi, un Boyante Armiger en la Torre del Anochecer, en la Puerta Espiritual, afirma que no tenemos cortesía. Véncele en un duelo de ingenio y poesía. Antes podrías querer encontrar el Libro Rojo de las Adivinanzas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcIntelligence",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal IL_Courtesy 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "387128214255514101",
+    "prev_id": "64156531260844632",
+    "next_id": "183254484480519478",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Salyn Sarethi, un Boyante Armiger en la Torre del Anochecer, en la Puerta Espiritual, afirma que no tenemos cortesía. Véncele en un duelo de ingenio y poesía.",
+    "filters": [],
+    "script_text": "Journal IL_Courtesy 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "183254484480519478",
+    "prev_id": "387128214255514101",
+    "next_id": "179545473233801801",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La competición se ha acabado. Y todavía digo que la Legión no tiene cortesía.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "179545473233801801",
+    "prev_id": "183254484480519478",
+    "next_id": "31350207652475428208",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La competición se ha acabado. Admito que estaba equivocado.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31350207652475428208",
+    "prev_id": "179545473233801801",
+    "next_id": "5005129522656816624",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Justo lo que esperaba. Has probado que la Legión no tiene cortesía.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5005129522656816624",
+    "prev_id": "31350207652475428208",
+    "next_id": "53513050644325473",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, admito que estaba equivocado. Me has probado que la Legión tiene cortesía.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53513050644325473",
+    "prev_id": "5005129522656816624",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, dije que la Legión no tiene cortesía, ingenio, poesía o honor. Admitiré que teneis ingenio y poesía si logras ganarme en una competición de acertijos.",
+    "filters": [],
+    "script_text": ""
+  }
+]

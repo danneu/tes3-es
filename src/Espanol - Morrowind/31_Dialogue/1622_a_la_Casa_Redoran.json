@@ -1,0 +1,367 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "a la Casa Redoran",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "301206470309124948",
+    "prev_id": "",
+    "next_id": "2463537441079428065",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran no tolera a los traidores. Consigue expiar tus culpas, %PCName, si aún puedes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2463537441079428065",
+    "prev_id": "301206470309124948",
+    "next_id": "9950264823186126056",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya has sido adoptado por la Casa Redoran, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9950264823186126056",
+    "prev_id": "2463537441079428065",
+    "next_id": "2250155891410418152",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un fraude. Te escondes detrás de las falsas profecías del 'Encarnado' y el 'Nerevarine,' pero Berel Sala, Capitán de los Vigías, dice que eres un agente pagado por el Servicio de Inteligencia Imperial. Eres un forajido sin honor, y no esperes ser admitido en la Casa Redoran. ¡Lárgate!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2250155891410418152",
+    "prev_id": "9950264823186126056",
+    "next_id": "2416015606243707519",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Ya has sido adoptado por la Casa Hlaalu. No podemos aceptar miembros de otras Grandes Casas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2416015606243707519",
+    "prev_id": "2250155891410418152",
+    "next_id": "254380901708629639",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Ya has sido adoptado por la Casa Telvanni. No podemos aceptar miembros de otras Grandes Casas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "254380901708629639",
+    "prev_id": "2416015606243707519",
+    "next_id": "2867339301622328493",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran sólo acepta a los mejores y más honorables guerreros. Desafortunadamente, no reúnes nuestros requisitos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2867339301622328493",
+    "prev_id": "254380901708629639",
+    "next_id": "11940141231877526804",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No robes a los tuyos, ni ataques a los tuyos sin motivo, ni mates a los tuyos. No rompas tu palabra. Honra a tus superiores y cumple con tu deber para con tu Casa. Respeta las enseñanzas del Tribunal. Defiende tu Casa, a tu Gente y tu Honor. Si fracasas en estas cosas, serás expulsado. Si fracasas por segunda vez, serás expulsado sin posibilidades de restablecer tu honor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Me uno a la Casa Redoran.\" 2 \"No me interesa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11940141231877526804",
+    "prev_id": "2867339301622328493",
+    "next_id": "26999160593007611872",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Que así sea!. Ahora eres %PCName, %NextPCRank de la Casa Redoran. Informaré a nuestros instructores. Haz uso de ellos. Si realmente deseas servir a  la Casa Redoran, puedo asignarte tareas a desempeñar. También puedes consultarme sobre tu ascenso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Redoran\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26999160593007611872",
+    "prev_id": "11940141231877526804",
+    "next_id": "571631012022329261",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entonces qué puedo hacer por tí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "571631012022329261",
+    "prev_id": "26999160593007611872",
+    "next_id": "173316557168907346",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás seguro de que quieres unirte a la Casa Redoran? Recuerda que no puedes unirte a ninguna otra Gran Casa una vez hayas hecho tu juramento a nosotros.",
+    "filters": [],
+    "script_text": "Choice \"Sí, quiero unirme.\" 2 \"Dime las reglas de la Casa Redoran.\" 1 \"No me interesa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173316557168907346",
+    "prev_id": "571631012022329261",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran es la más grande de las Grandes Casas. Somos auténticos guerreros nobles, los defensores de Morrowind por herencia. ¿Estás seguro de querer convertirte en miembro? ¿O te gustaría escuchar nuestras reglas?",
+    "filters": [],
+    "script_text": "Choice \"Me uno a la Casa Redoran.\" 4 \"Escucho las reglas de la Casa Redoran.\" 1 \"No me interesa.\" 3"
+  }
+]

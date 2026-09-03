@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Segunda prueba",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16134375928093760",
+    "prev_id": "",
+    "next_id": "1411928015578223556",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El que hayas superado la Maldición-de-Carne es un milagro suficiente, pero que deba protegerte de la plaga y la edad es una creencia del pasado. Ahora las señales de mis sueños están claras. Tú satisfaces la segunda prueba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1411928015578223556",
+    "prev_id": "16134375928093760",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy segura de lo que esto significa. ¿Vendrá el Nerevarine como un espíritu que al que no le afecta la plaga o la edad? No lo sé. Pero creo que Maldición-de-Carne se refiere a la enfermedad de plaga corprus, que provoca terribles y deformes bultos en sus víctimas. Quizás el Nerevarine pueda sanar esta enfermedad. Quizás eso será un signo del Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

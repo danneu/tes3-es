@@ -1,0 +1,941 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Seyda Neen, Casa de Fargoth",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 50743,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          16.0,
+          -144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -11868.37,
+            -67878.69,
+            436.05386
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.9000001
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50744,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          22.727299,
+          218.40356,
+          41.068333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50745,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -23.676695,
+          218.41986,
+          41.068333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50746,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -12.389042,
+          218.19954,
+          41.068333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50747,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -102.19032,
+          116.73138,
+          -43.22896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50748,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -63.933,
+          103.463,
+          -41.205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.099631
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50749,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -101.57822,
+          107.14147,
+          -121.187325
+        ],
+        "rotation": [
+          1.5707964,
+          5.212389,
+          4.712389
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50750,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -95.58751,
+          92.208176,
+          -43.101467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50751,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -45.57408,
+          86.49593,
+          -54.960793
+        ],
+        "rotation": [
+          4.712389,
+          0.70000005,
+          2.5123892
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50752,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -217.378,
+          -107.269,
+          -108.021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.612758
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50753,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -112.99033,
+          218.50722,
+          41.39504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3831848
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50754,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -241.64195,
+          68.70787,
+          26.776524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977882
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50755,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -248.6135,
+          86.69585,
+          26.776524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50756,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -243.14856,
+          -3.5254467,
+          24.879702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183187
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50757,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -248.32509,
+          -16.478666,
+          24.879702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50758,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -241.27925,
+          31.293333,
+          -121.413734
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50759,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -251.54626,
+          15.663203,
+          24.879698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50760,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          173.781,
+          163.693,
+          -69.308
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.912389
+        ],
+        "scale": 1.2,
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50761,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          205.15567,
+          -55.86539,
+          -100.35659
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 1.13,
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50762,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          177.57108,
+          10.833302,
+          -118.85293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8834314
+        ],
+        "scale": 1.1600001,
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50763,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          161.77174,
+          -59.652527,
+          -101.73348
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50764,
+        "id": "light_com_candle_07",
+        "temporary": true,
+        "translation": [
+          199.56657,
+          -111.28629,
+          -42.7713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50765,
+        "id": "com_cupboard_01_glasses",
+        "temporary": true,
+        "translation": [
+          6.7426424,
+          236.23532,
+          7.3604445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50766,
+        "id": "com_cupboard_01_booze",
+        "temporary": true,
+        "translation": [
+          -123.602,
+          235.363,
+          7.192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50767,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -206.56757,
+          183.19768,
+          -77.16214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "scale": 1.3800001,
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50768,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -254.83018,
+          6.5010905,
+          24.8797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50769,
+        "id": "in_nord_house_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50770,
+        "id": "in_nord_doorf_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -160.0,
+          -16.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50771,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -156.47157,
+          -166.74615,
+          35.420933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50772,
+        "id": "furn_com_p_shelf_04",
+        "temporary": true,
+        "translation": [
+          -248.54794,
+          38.674595,
+          -6.633996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50773,
+        "id": "active_com_bed_05",
+        "temporary": true,
+        "translation": [
+          167.89627,
+          103.45024,
+          -97.02432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ],
+        "owner": "fargoth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50774,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          142.98782,
+          -109.1894,
+          -92.4424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50775,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          199.86601,
+          -107.980255,
+          -92.44237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50776,
+        "id": "furn_com_p_table_01",
+        "temporary": true,
+        "translation": [
+          -87.02794,
+          90.90104,
+          -91.88026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50777,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -180.44217,
+          -90.92418,
+          -120.97914
+        ],
+        "rotation": [
+          4.7831855,
+          2.1707964,
+          1.0
+        ],
+        "scale": 1.2600001,
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50778,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -216.41457,
+          116.24794,
+          -83.15538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831867
+        ],
+        "scale": 1.21,
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50779,
+        "id": "Light_Com_Candle_12",
+        "temporary": true,
+        "translation": [
+          -123.112335,
+          106.56061,
+          -51.313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fargoth",
+        "health_left": 1119092736,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50780,
+        "id": "Blue Candle Bulb",
+        "temporary": true,
+        "translation": [
+          -182.37782,
+          176.05675,
+          -43.72912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50781,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -111.91206,
+          87.48416,
+          -51.986973
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831851
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50782,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -152.23097,
+          219.11449,
+          41.39504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.283185
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50783,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -138.51979,
+          219.51106,
+          41.39504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.583185
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50784,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          -107.34273,
+          29.463821,
+          -107.70345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50785,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          12.539457,
+          216.27982,
+          40.4676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50786,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          3.6861272,
+          218.12245,
+          40.4676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fargoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50787,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          140.90968,
+          -472.16666,
+          -45.813156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3831859
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50788,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          229.56621,
+          222.30157,
+          -150.47606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Seyda Neen, Casa de Fargoth",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          -188,
+          -40,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          35,
+          -58,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          67,
+          155,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYoQAABAAAAAEAAAAAAAAAAgAAAAEAAAA="
+  }
+]

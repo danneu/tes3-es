@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "HH_BuriedTreasure",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2045064223213027837",
+    "prev_id": "",
+    "next_id": "1680226948119611407",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Edryno Arethi me contó que Murudius Flaeus debe a un noble Hlaalu alrededor de 800 de oro. Tengo que conseguir los 800 de oro de Murudius Flaeus en Hla Oad y devolvérselos a Edryno Arethi.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1680226948119611407",
+    "prev_id": "2045064223213027837",
+    "next_id": "2423413073985532585",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Murudius Flaeus me dijo que guarda el dinero en un cofre bajo la casa de Fadila. Me dio la llave del cofre.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2423413073985532585",
+    "prev_id": "1680226948119611407",
+    "next_id": "80161154198418224",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Edryno Arethi me dio las gracias por conseguir los 800 de oro de Murudius Flaeus.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "80161154198418224",
+    "prev_id": "2423413073985532585",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 110,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Edryno Arethi me dio las gracias por matar a Murudius Flaeus para que sirva de ejemplo a los demás.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,284 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Gnisis",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "103857971936326361",
+    "prev_id": "",
+    "next_id": "7962504431205856",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo el mundo aquí me deja en paz. Así es como me gusta.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7962504431205856",
+    "prev_id": "103857971936326361",
+    "next_id": "12129268512344217887",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mallam ryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una ciudad suficientemente grande, %PCName. Tienes que saber dónde está, aunque seas un extranjero. Si quieres, puedes hacer que el Gremio de Magos te teletransporte a Ald'ruhn y desde allí puedes coger un zancador de ciénagas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12129268512344217887",
+    "prev_id": "7962504431205856",
+    "next_id": "1206330399117963474",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gnisis es un pueblecito comercial y de extracción de huevos en la ruta del zancador de ciénagas entre Ald'ruhn y la punta noroeste de Vvardenfell. Es el más grande de la Cuchilla del Oeste, con el Fuerte Darius, un Templo del Tribunal y una tienda. Gnisis está en la cara norte del barranco Ouada Samsi; el Samsi va de Gnisis hacia el oeste todo el camino hasta el Mar Interior. Para llegar a Gnisis, coge el zancador desde Vivec o Seyda Neen y haz transbordo en Balmora y Ald'ruhn hasta el puerto de Gnisis.",
+    "filters": [],
+    "script_text": "ShowMap Gnisis\r\n; Synnolian Tunifus; journal IC2_muck >= 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1206330399117963474",
+    "prev_id": "12129268512344217887",
+    "next_id": "219751194254898858",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gnisis es una pequeña villa agrícola sobre el Ouada Samsi, con una pequeña y próspera mina de huevos. Estamos en la ruta caravanera a Ald'ruhn, con un servicio de zancador de ciénagas. Los mercaderes vienen por aquí a menudo. Como cualquier pueblecito caravanero, tiene un mercado, el Templo de Gnisis y una tienda, la Tienda de Madach. A diferencia de la mayoría de pueblos foráneos, hay una guanición de la Legión Calavera en Gnisis, y los peregrinos vienen a ver la Máscara de Vivec en el Templo de Gnisis.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Gnisis"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "219751194254898858",
+    "prev_id": "1206330399117963474",
+    "next_id": "10128251633150831696",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gnisis es un pueblecito minero y comercial en la ruta caravanera del zancador de ciénagas entre la Cuchilla del Oeste, en el noroeste, y Ald'ruhn.",
+    "filters": [],
+    "script_text": "ShowMap Gnisis\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10128251633150831696",
+    "prev_id": "219751194254898858",
+    "next_id": "2042728196142448732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gnisis es un pueblecito minero y comercial en la ruta caravanera del zancador de ciénagas entre la Cuchilla del Oeste, en el noroeste, y Ald'ruhn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Gnisis\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2042728196142448732",
+    "prev_id": "10128251633150831696",
+    "next_id": "2285544111895832488",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gnisis es un pueblecito minero y comercial en la ruta caravanera del zancador de ciénagas entre la Cuchilla del Oeste, en el noroeste, y Ald'ruhn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Gnisis\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2285544111895832488",
+    "prev_id": "2042728196142448732",
+    "next_id": "11413102252590024032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gnisis es un pueblecito minero y comercial en la ruta caravanera del zancador de ciénagas entre la Cuchilla del Oeste, en el noroeste, y Ald'ruhn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Gnisis\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11413102252590024032",
+    "prev_id": "2285544111895832488",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gnisis es un pueblecito minero y comercial en la ruta caravanera del zancador de ciénagas entre la Cuchilla del Oeste, en el noroeste, y Ald'ruhn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Gnisis\r\n;scout; savant;"
+  }
+]

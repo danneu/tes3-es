@@ -1,0 +1,428 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ojo de la aguja",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "514147192365320330",
+    "prev_id": "",
+    "next_id": "1092131472382624301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este símbolo de nuestra tribu, el Cinturón de Malipu-Ataman, es la prueba de la bendición de Sul-Matuul. Déjame pensar.... ¿Te refieres a la Aguja? Es una alta columna rocosa en el Valle del Viento. He dormido debajo de ella una o dos veces. El Valle del Viento es un valle situado en las laderas nordeste de la Montaña Roja. La entrada del valle está marcada por los Dientes de Airan, dos rocas altas en punta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1092131472382624301",
+    "prev_id": "514147192365320330",
+    "next_id": "159012171483981129",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este símbolo de nuestra tribu, el Cinturón de Malipu-Ataman, es la prueba de la bendición de Sul-Matuul. Déjame pensar.... ¿Te refieres a la Aguja? Es una alta columna rocosa en el Valle del Viento. He dormido debajo de ella una o dos veces. El Valle del Viento es un valle situado en las laderas nordeste de la Montaña Roja. La entrada del valle está marcada por los Dientes de Airan, dos rocas altas en punta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 20\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "159012171483981129",
+    "prev_id": "1092131472382624301",
+    "next_id": "21640811704831032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este símbolo de nuestra tribu, el Cinturón de Malipu-Ataman, es la prueba de la bendición de Sul-Matuul. Déjame pensar.... ¿Te refieres a la Aguja? Es una alta columna rocosa en el Valle del Viento. He dormido debajo de ella una o dos veces. El Valle del Viento es un valle situado en las laderas nordeste de la Montaña Roja. La entrada del valle está marcada por los Dientes de Airan, dos rocas altas en punta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21640811704831032",
+    "prev_id": "159012171483981129",
+    "next_id": "3038178802244931309",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este símbolo de nuestra tribu, el Cinturón de Malipu-Ataman, es la prueba de la bendición de Sul-Matuul. Déjame pensar.... ¿Te refieres a la Aguja? Es una alta columna rocosa en el Valle del Viento. He dormido debajo de ella una o dos veces. El Valle del Viento es un valle situado en las laderas nordeste de la Montaña Roja. La entrada del valle está marcada por los Dientes de Airan, dos rocas altas en punta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 20\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3038178802244931309",
+    "prev_id": "21640811704831032",
+    "next_id": "5283292022459314386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quizás te refieres a la Aguja? Es una alta columna rocosa en el Valle del Viento. He dormido debajo de ella una o dos veces. El Valle del Viento es un valle situado en las laderas nordeste de la Montaña Roja. La entrada del valle está marcada por los Dientes de Airan, dos rocas altas en punta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5283292022459314386",
+    "prev_id": "3038178802244931309",
+    "next_id": "148391852657134916",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quizás te refieres a la Aguja? Es una alta columna rocosa en el Valle del Viento. He dormido debajo de ella una o dos veces. El Valle del Viento es un valle situado en las laderas nordeste de la Montaña Roja. La entrada del valle está marcada por los Dientes de Airan, dos rocas altas en punta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "148391852657134916",
+    "prev_id": "5283292022459314386",
+    "next_id": "128821953270822940",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quizás te refieres a la Aguja? Es una alta columna rocosa en el Valle del Viento. He dormido debajo de ella una o dos veces. El Valle del Viento es un valle situado en las laderas nordeste de la Montaña Roja. La entrada del valle está marcada por los Dientes de Airan, dos rocas altas en punta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "128821953270822940",
+    "prev_id": "148391852657134916",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quizás te refieres a la Aguja? Es una alta columna rocosa en el Valle del Viento. He dormido debajo de ella una o dos veces. El Valle del Viento es un valle situado en las laderas nordeste de la Montaña Roja. La entrada del valle está marcada por los Dientes de Airan, dos rocas altas en punta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 20"
+  }
+]

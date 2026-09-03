@@ -1,0 +1,246 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Sargon",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21375104401520320939",
+    "prev_id": "",
+    "next_id": "1510463241152012269",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lamentablemente, rompiste las reglas del Gremio de Luchadores y has sido expulsado. Primero has de limpiar tu nombre y después podré volver a hablar contigo de eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1510463241152012269",
+    "prev_id": "21375104401520320939",
+    "next_id": "22856209292233315718",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy seguro que ni un marinero Nórdico que viaje a lo largo de la costa norte de Vvardenfell no te estará agradecido, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_BeneranBounty",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22856209292233315718",
+    "prev_id": "1510463241152012269",
+    "next_id": "29089101551222532221",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puede que quieras preguntar por Maar Gan. He oído que este refugio de forajidos está en una isla bien escondida.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_BeneranBounty",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29089101551222532221",
+    "prev_id": "22856209292233315718",
+    "next_id": "24441161152667522631",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está justo casi al norte de aquí, pero necesitarás una manera de cruzar el mar. Está en una isla y hay un largo camino y después un largo trecho a nado. ¿Sabes dónde está Vas? Bien, está un poco al suroeste de allí. Como dije, está bastante lejos. Supongo que podrías viajar al oeste desde Dagon Fel pero desde allí también te espera un largo viaje.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_BeneranBounty",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal FG_BeneranBounty 50\r\nShowMap Vas"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24441161152667522631",
+    "prev_id": "29089101551222532221",
+    "next_id": "1162966682928225468",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No se me ocurre por qué querrías ir a ese lugar. No estoy seguro de dónde está, pero prueba con Bugdurash gra-Gashel o Nuleno Tedas. Ambos conocen la región circundante bien. Estarán en el puesto avanzado, o quizás en la tienda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_BeneranBounty",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1162966682928225468",
+    "prev_id": "24441161152667522631",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Porqué querrías ir allí? Bueno, es asunto tuyo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_BeneranBounty",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

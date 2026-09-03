@@ -1,0 +1,872 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Greeting 9",
+    "dialogue_type": "Greeting"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "224675091152379296",
+    "prev_id": "",
+    "next_id": "2038858512663100",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Salón de los Artesanos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mataste a Trels Varis? Él era el único con el coraje suficiente para decir la verdad. Vete. No quiero tener nada que ver contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2038858512663100",
+    "prev_id": "224675091152379296",
+    "next_id": "2332722652251524419",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Salón de los Artesanos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mataste a Trels Varis? Él era el único con el coraje suficiente para decir la verdad. No entiendo como es que has podido hacer tal cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2332722652251524419",
+    "prev_id": "2038858512663100",
+    "next_id": "12131319582389432117",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Salón de los Artesanos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mataste a Trels Varis? Él era el único con el coraje suficiente para decir la verdad. Vete. No quiero tener nada que ver contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18705125102254928778",
+    "prev_id": "12131319582389432117",
+    "next_id": "2404871663096914660",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Salón de los Artesanos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mataste a Trels Varis? Él era el único con el coraje suficiente para decir la verdad. No entiendo como es que has podido hacer tal cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1596188822912215628",
+    "prev_id": "940215053234113895",
+    "next_id": "31462210503013219696",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tiempo para hablar? Tengo unos minutos...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31462210503013219696",
+    "prev_id": "1596188822912215628",
+    "next_id": "282526135538415897",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Feliz de poder ayudar. ¿Cuál es el problema?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "282526135538415897",
+    "prev_id": "31462210503013219696",
+    "next_id": "12823128073151218114",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh... eres tú. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12823128073151218114",
+    "prev_id": "282526135538415897",
+    "next_id": "2768620617112638509",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo que sea... siempre y cuando sea racional, claro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2768620617112638509",
+    "prev_id": "12823128073151218114",
+    "next_id": "787517053529513972",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si unas pocas palabras pueden ayudar, estaré feliz de hablar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "787517053529513972",
+    "prev_id": "2768620617112638509",
+    "next_id": "16872155632489423663",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16872155632489423663",
+    "prev_id": "787517053529513972",
+    "next_id": "541617766345710808",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien por mí. Adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "541617766345710808",
+    "prev_id": "16872155632489423663",
+    "next_id": "1361320662556410622",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Adelante. Estoy esperando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1361320662556410622",
+    "prev_id": "541617766345710808",
+    "next_id": "95726442415226007",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Discúlpame. ¿Has dicho algo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "95726442415226007",
+    "prev_id": "1361320662556410622",
+    "next_id": "51198588301109071",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Discúlpame. Sólo estoy pensando...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "51198588301109071",
+    "prev_id": "95726442415226007",
+    "next_id": "199643402277169004",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué tal estas hoy?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199643402277169004",
+    "prev_id": "51198588301109071",
+    "next_id": "458814286315335768",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy escuchando.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "458814286315335768",
+    "prev_id": "199643402277169004",
+    "next_id": "1595822720222939348",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ahora qué?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1595822720222939348",
+    "prev_id": "458814286315335768",
+    "next_id": "18132131711616627074",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla de una vez si vas a hablar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18132131711616627074",
+    "prev_id": "1595822720222939348",
+    "next_id": "105597203225004805",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te llevará mucho tiempo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "105597203225004805",
+    "prev_id": "18132131711616627074",
+    "next_id": "2179114062765630293",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hablar es barato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2179114062765630293",
+    "prev_id": "105597203225004805",
+    "next_id": "1008518901217112068",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y? ¿Quieres algo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1008518901217112068",
+    "prev_id": "2179114062765630293",
+    "next_id": "20061171291459330897",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y bien?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20061171291459330897",
+    "prev_id": "1008518901217112068",
+    "next_id": "86952829776707818",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Continúa. No puedo detenerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "86952829776707818",
+    "prev_id": "20061171291459330897",
+    "next_id": "688666531463814199",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si insistes...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "159632969214530224",
+    "prev_id": "688666531463814199",
+    "next_id": "65247375109195555",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy ocupado ahora. ¿Qué necesitas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

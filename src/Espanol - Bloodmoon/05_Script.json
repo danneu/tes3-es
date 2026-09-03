@@ -1,0 +1,797 @@
+[
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "BloodmoonMain",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 138,
+      "variables_length": 22
+    },
+    "variables": "KLUv/QBY0QAAFgAAAGRpc2FibGVzdGF0ZQBuZXdzdGF0ZQA=",
+    "bytecode": "KLUv/QBYzQMAIkcaI6ApHauqqmpjoQpGBHyE2RqR047dWQhtCKNwuPX/k5Rb2k4pttuq08vNQRYJo7jIMqnKN2XWqvwrvM4LFDM3t6b5e2fAOEUp8QihB0aIHxzQojFlJCkIz93AucFmdQHnC2DGXFWlV9tHBABSiU/TdExd9z5TUA==",
+    "text": "Begin BloodmoonMain\r\n\r\nshort disablestate\r\nshort newstate\r\n\r\n;by default, enable teleport and levitate\r\nset newstate to 0\r\n\r\n;only need to check cells in interiors\r\nif ( GetInterior )\r\n\tif ( GetPCCell \"Solstheim, Glaciar Mortrag\" == 1 )\r\n\t\t;disable teleport and levitate here\r\n\t\tset newstate to 1\r\n\tendif\r\nendif\r\n\r\n;if state should change\r\nif ( disablestate != newstate )\r\n\tif ( newstate == 1 )\r\n\t\tDisableTeleporting\r\n\t\tDisableLevitation\r\n\telseif ( newstate == 0 )\r\n\t\tEnableTeleporting\r\n\t\tEnableLevitation\r\n\tendif\r\n\tset disablestate to newstate\r\nendif\r\n\r\nEnd BloodmoonMain\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ColonyAssassin",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 3192,
+      "variables_length": 29
+    },
+    "variables": "KLUv/QBYCQEAHQAAAGZhbGNvZ3VhcmQAaW5pdGlhbGl6ZWQAdGltZXIA",
+    "bytecode": "KLUv/QBYPSUAFjW3SfCSOAfU6bWLbeDWN5/TimHHoTsOwgylPoOkHHAH/i/QKL9ctJdtiQOga37lgU8w7D8LAvjvo6qqLhJrgNGmtb2Ac4Q0FLYlSQaiAKkApABlmXfG4GtMyvAOT1g4HkzQwAV+OzAA4Yd0LnENhz+x3jgMrXQsOIJSmBkLLzEpLF5oICfG7Xjn/fft/MI2/M/m1XvUjxvPYKxz5nLhssLv/FKBzL9FxFfpeHW60Rtk9YJSGBA6RDEpI3rQwAEQbuec6Vzi8E1XiSsE8I7k/Zd6XPJYGcA6/r0hfui9kv77nm7nWxavbt2A99/398W37pXSDkSzzdJ79mK5cMg7z+P9RrfTObcbr0QmIi5AIBpwwGwoceByWOdXqXpManPHVCUoWJMYHpePH494yzQFlhEUKWTQKAVXkHhxuRkZucnwNUmDw+5EgYECO2aIULGaAePHg8udM1LjneHPmSZbeIPJyL26/Tw+PjH4DsyanWfgl3l87DI1JKCUUtCuCJGhQvLRAG1ILued96jXeEZm7tzhNx7JsATFYV34IicDfuNDfMvx+vJyUVxcfKTBX5BIQv3lXOlRT/31Hvd6OlHyWh71MnX/dfFD7jXF4U4wuvsQo4KgBk21snBvPilGJpKp1mp0hVJKP/SO7uiO7mj/R0Z8UPVa+u8zXZTLYzTLE6+qd6un9DKYoILS+6DElWo1Kro2vP++jV0sG7MF02b5Zc6yU4D5HxTiE9haiG87XncOgctY/YTEt9VrKYQ2S9PFggXubt26nOMAjlfOa8sIh3LO7dzpv1RNPQdq2bnEHX7nFg0Jmnh3eZAxU+a1KSNjGPx4d/KcfqNu8rg1/Ua95CvbDprqgvWcA1W33ubV9KmOe2o1KuI+E69u/XSO9Bv1F2dj7o13jpE1nzc5mlC3MVs/liZN1mbrc3NUkseBSPx823klnVyT54nPUwWW3BQJI+n0KBDHq3eHiBFGItwEgMaoIUFHSGgkEJGRJoUMY1ACIVNUZhsSoECpKAhDGEIMOaQIHWmSOmk/A5toacg69xV9BorR3kTgoXSlXyWXo2zeKLRJqG+lYoPoKQ7PxH5o1Jl1/JK3DmFUhvrZJctmtRZVdglAfuoFii2U5ilPxcKQ9HFhVe3Qha8KsTI/k7LvACAKd3yFahIWxImPNZUB6CBgn82n7vMPea1+As/jgQBzMHkssRpk0P+2s+JqutehE4/Q74FbcIzE7+lB4Ww4TOdyF2+zAYDc5aUMFAXm9dKIRX5E+YtD4InCvahgeLwld7JMqpcCoMDKTxidBmjJ3XGHscyCKxdEIEssA19YNwgjTBXgVUYfHPhXksCp58nkyqHn+S5i9s5j4h/L+t6bkMmVaCAub2pBaWE23bAm2UQ8V7hxM3NwpziKG+dPQcHm1CU6v5XsBjZAlPu0YXU0A9BzUApuzxGJ8h1wkHXQPx8TQ1ApliYJvfI3n+reRHQHGLvmam+S85db3WKLuF0vgpf239b1d/8MMXcct3XOblyNWWI2vXA+OgZpwRvJtiQ0lvLk4WXySq5ATUYuODg5j0eOx/wlxS1LWeWj/fQCFOQFRnEroF4F",
+    "text": "Begin ColonyAssassin\r\n\r\n\r\n;controls NPC actions and Journal Updates for quest CO_12a\r\n;controls NPC actions, timer, and Journal Updates for quest CO_12\r\n\r\n\r\n\r\nshort falcoguard\r\nshort initialized\r\nfloat timer\r\n\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( initialized == 0 )\r\n\tif ( GetJournalIndex \"CO_12a\" >= 10 )\r\n\t\t\"Falco Galenus\"->Position -199788.719 160287.656 995.345 90\r\n\t\t\"Falco Galenus\"->AiWander 0 0 0 0 0 0\r\n\t\tif ( GetDeadCount \"Afer Flaccus_guard\" < 1 )\r\n\t\t\tif ( aferguard == 1 )\r\n\t\t\t\t\"Afer Flaccus_guard\"->Position -199694.875 160428.859 929.144 270\r\n\t\t\t\t\"Afer Flaccus_guard\"->AIWander 0 0 0 0 0 0\r\n\t\t\tendif\r\n\t\tendif\r\n\t\tif ( GetDeadCount \"Garnas Uvalen_guard\" < 1 )\r\n\t\t\tif ( garnasguard == 1 )\r\n\t\t\t\t\"Garnas Uvalen_guard\"->Position -199844.016 160130.328 929.144 270\r\n\t\t\t\t\"Garnas Uvalen_guard\"->AiWander 0 0 0 0 0 0\r\n\t\t\tendif\r\n\t\tendif\r\n\t\tif ( GetDeadCount \"Gratian Caerellius_guar\" < 1 )\r\n\t\t\tif ( gratianguard == 1 )\t\r\n\t\t\t\t\"Gratian Caerellius_guar\"->AiWander 0 0 0 0 0 0\r\n\t\t\tendif\r\n\t\tendif\r\n\t\tif ( GetDeadCount \"Gidar Verothan\" < 1 )\r\n\t\t\t\"Gidar Verothan\"->PositionCell -195.465 -9.815 137.121 0 \"Roca del Cuervo, Casa de Gidar Verothan\"\r\n\t\tendif\r\n\t\tif ( GetDeadCount \"Sabinus Oranius\" < 1 )\r\n\t\t\t\"Sabinus Oranius\"->PositionCell -91.973 -66.313 164.140 0 \"Roca del Cuervo, Casa de Sabinus Oranius\"\r\n\t\tendif\r\n\t\tif ( GetDeadCount \"Gamin Girith\" < 1 )\r\n\t\t\t\"Gamin Girith\"->PositionCell 327.068 -25 135.6 0 \"Roca del Cuervo, Entrada a la Mina\"\r\n\t\tendif\r\n\t\tif ( GetDeadCount \"Apronia Alfena\" < 1 )\r\n\t\t\t\"Apronia Alfena\"->PositionCell 846.221 486.647 179.991 0 \"Roca del Cuervo, Bar\"\r\n\t\tendif\r\n\t\tset initialized to 1\r\n\tendif\r\nendif\r\nif ( initialized == 1 )\r\n\tif ( \"ac_furn_rug_colony2\"->GetStandingPC == 1 )\r\n\t\tif ( player->GetWeaponDrawn == 1 )\r\n\t\t\tif (  player->HasItemEquipped \"steel longbow_carnius\" == 1 )\r\n\t\t\t\tJournal CO_12a 20\r\n\t\t\t\tset initialized to 2\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( initialized == 2 )\r\n\t\"Falco Galenus\"->setagility 5\r\n\t\"Falco Galenus\"->setwillpower 40\r\n\t\"Baslod\"->Enable\r\n\t\"Baslod\"->StartCombat \"Falco Galenus\"\r\n\tset initialized to 3\r\nendif\r\n\r\nif ( GetJournalIndex \"CO_12a\" == 20 )\r\n\tif ( \"Falco Galenus\"->GetTarget \"Baslod\" == 1 )\r\n\t\t\"Falco Galenus\"->StopCombat\r\n\t\t\"Afer Flaccus_guard\"->StopCombat\r\n\t\t\"Garnas Uvalen_guard\"->StopCombat\r\n\t\t\"Gratian Caerellius_guar\"->StopCombat\r\n\t\t\"Falco Galenus\"->SetFight 0\r\n\t\tJournal CO_12a 30\r\n\tendif\r\nendif \r\n\r\nif ( GetJournalIndex \"CO_12a\" == 30 )\r\n\tif ( initialized == 3 )\r\n\t\t\"Baslod\"->StopCombat\r\n\t\t\"Baslod\"->ForceRun\r\n\t\t\"Baslod\"->AiTravel -197897.141 160923.078 952.194 0\r\n\r\n\t\tset initialized to 4\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex \"CO_12a\" == 30 )\r\n\tif ( initialized >= 3 )\r\n\t\tif ( \"Falco Galenus\"->GetDistance Player < 512 )\r\n\t\t\tJournal CO_12a 150\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( initialized == 4 )\r\n\tif ( timer < 2 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\telse\r\n\t\tset initialized to 6\r\n\tendif\r\nendif\r\n\r\nif ( initialized ==  6 )\r\n\t\"Garnas Uvalen_guard\"->StartCombat \"Baslod\"\r\n\t\"Afer Flaccus_guard\"->StartCombat \"Baslod\"\r\n\t\"Gratian Caerellius_guar\"->StartCombat \"Baslod\"\r\n\tset initialized to 7\r\nendif\r\n\r\nif ( initialized == 7 )\r\n\tif ( \"Baslod\"->OnDeath == 1 )\r\n\t\t\"Afer Flaccus_guard\"->AiTravel -199694.875 160428.859 929.144 0\r\n\t\t\"Garnas Uvalen_guard\"->AiTravel -199844.016 160130.328 929.144 0\r\n\t\tset initialized to 8\r\n\tendif\r\nendif\r\n\r\nif ( initialized == 8 )\r\n\tif ( \"Afer Flaccus_guard\"->GetAiPackageDone == 1 )\r\n\t\tif ( GetJournalIndex \"CO_12a\" < 40 )\r\n\t\t\tJournal CO_12a 100\r\n\t\t\tset initialized to 9\r\n\t\t\tStopScript ColonyAssassin\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex \"CO_12a\" == 40 )\r\n\tStopScript ColonyAssassin\r\nendif\r\n\r\n;The following covers quest CO_12\r\n\r\n\r\n\r\nif ( falcoguard == 0 )\r\n\tif ( GetJournalIndex \"CO_12\" >= 10 )\r\n\t\tif ( timer < 10 )\r\n\t\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\telse\r\n\t\t\t\"Baslod\"->Enable\r\n\t\t\t\"Baslod\"->additem \"bonemold long bow\" 1\r\n\t\t\t\"Baslod\"->additem \"dire viperarrow\" 5\r\n\t\t\t\"Baslod\"->StartCombat \"Falco Galenus\"\r\n\t\t\tset timer to 0\r\n\t\t\tset falcoguard to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex \"CO_12\" == 10 )\r\n\tif ( \"Falco Galenus\"->GetTarget \"Baslod\" == 1 )\r\n\t\t\"Falco Galenus\"->StopCombat\r\n\t\t\"Afer Flaccus_guard\"->StopCombat\r\n\t\t\"Garnas Uvalen_guard\"->StopCombat\r\n\t\t\"Gratian Caerellius_guar\"->StopCombat\r\n\t\t\"Falco Galenus\"->SetFight 0\r\n\t\tJournal CO_12 20\r\n\telseif ( timer > 3 )\r\n\t\tif ( falcoguard == 1 )\r\n\t\t\tJournal CO_12 20\r\n\t\t\tset timer to 0\r\n\t\tendif\r\n\telse\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\tendif\r\nendif \r\n\t\t\r\nif ( GetJournalIndex \"CO_12\" == 20 )\r\n\tif ( falcoguard == 1 )\r\n\t\t\"Baslod\"->StopCombat\r\n\t\t\"Baslod\"->ForceRun\r\n\t\t\"Baslod\"->AiTravel -197936.141 161803.359 952.194 0\r\n\t\tset falcoguard to 2\r\n\tendif\r\nendif\r\n\r\nif ( falcoguard == 2 )\r\n\tif ( timer < 2 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\telse\r\n\t\tset falcoguard to 3\r\n\tendif\r\nelseif ( falcoguard ==  3 )\r\n\t\"Garnas Uvalen_guard\"->StartCombat \"Baslod\"\r\n\t\"Afer Flaccus_guard\"->StartCombat \"Baslod\"\r\n\t\"Gratian Caerellius_guar\"->StartCombat \"Baslod\"\r\n\tset falcoguard to 4\r\nelseif ( falcoguard == 4 )\r\n\t\"Capiton Popillius\"->Enable\r\n\t\"Capiton Popillius\"->StartCombat \"Falco Galenus\"\r\n\t\"Cimber Valerius\"->Enable\r\n\t\"Cimber Valerius\"->StartCombat \"Falco Galenus\"\r\n\tset falcoguard to 5\r\nendif\r\n\r\nif ( GetJournalIndex \"CO_12\" >= 20 )\r\n\tif ( falcoguard >= 4 )\r\n\t\tif ( \"Baslod\"->OnDeath == 1 )\r\n\t\t\tset \"Falco Galenus\".guarded to 10\r\n\t\t\t\"Garnas Uvalen_guard\"->AiWander 0 0 0 0 0 0\r\n\t\t\t\"Afer Flaccus_guard\"->AiWander 0 0 0 0 0 0\r\n\t\t\t\"Gratian Caerellius_guar\"->AiWander 0 0 0 0 0 0\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\nif ( falcoguard == 5 )\r\n\tif ( GetDeadCount \"Capiton Popillius\" == 1 )\r\n\t\tif ( GetDeadCount \"Cimber Valerius\" == 1 )\r\n\t\t\tJournal CO_12 100\r\n\t\t\tset falcoguard to 6\r\n\t\t\tStopScript ColonyAssassin\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd\r\n\t"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ColonyEstateTimer",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 821,
+      "variables_length": 33
+    },
+    "variables": "KLUv/QBYKQEAIQAAAGRvbmUAY3VycmVudGRheQBkYXlzcGFzc2VkAHRpbWVyAA==",
+    "bytecode": "KLUv/QBYzQgAQg0wMIA56TMwQzIDMzADAI+WPEPW47c2x+tHFgsKxoBzYWt7OzQw/RRWM9KOKzmbkL2TDLafnx+ClMTHopUKCQdUEMlkNtJLuqoDxUP0oIuIfJvzF2ggO/mQUkYpY4xQvtFLuiIwloqqIoCJHdjUepks1KIMr0gTtcCwPlBZWPQSnaLTJUoF0aDc8Zg4QYAdfFztQOKngp/fweE0+LL6BrOLT3gaOz94tq3a2cVIDc3kz7Jqp9U/Zgf5nF/XP4bdbpMEJSDQQirrATGFdwDK8oSmqlwDtA9CjxnjDlzlGlWPsaB6LEYnrHTeWGKB2n3JGL4e6xF4172B+L3SJCN0Y8v8xsRRhMQ6O5OzBUEohwADWE6B/DpgEGM=",
+    "text": "Begin ColonyEstateTimer\r\n\r\n;controls updates for ColonyState var. relating to values for Factor's Estate Construction\r\n\r\nshort done\r\nshort currentday\r\nshort dayspassed\r\nfloat timer\r\n\r\n\r\nif ( done == 0 )\r\n\tif ( dayspassed == 0 )\r\n\t\tset currentday to day\r\n\t\tset dayspassed to 1\r\n\tendif\r\n\tif ( dayspassed < 2 )\r\n\t\tif ( currentday != day )\r\n\t\t\tset dayspassed to dayspassed + 1 \r\n\t\t\tset currentday to day\r\n\t\tendif\r\n\tendif\r\n\tif ( dayspassed >= 2 )\r\n\t\tset dayspassed to 0\r\n\t\tset done to 1\r\n\tendif\r\nelseif ( done == 1 )\r\n\tif ( GetPCCell \"Roca del Cuervo\" == 0 )\r\n\t\tif ( \"Aldam Berendus\".factorestate == 1 )\t\t\r\n\t\t\tset ColonyState to 31\r\n\t\t\tset done to 2\r\n\t\tendif\r\n\t\tif ( \"Aldam Berendus\".factorestate == 2 )\r\n\t\t\tset ColonyState to 32\r\n\t\t\tset done to 2\r\n\t\tendif\r\n\t\tif ( \"Aldam Berendus\".factorestate == 3 )\r\n\t\t\tset ColonyState to 33\r\n\t\t\tset done to 2\r\n\t\tendif\r\n\tendif\r\nelseif ( done == 2 )\r\n\tif ( dayspassed == 0 )\r\n\t\tset currentday to day\r\n\t\tset dayspassed to 1\r\n\tendif\r\n\tif ( dayspassed < 3 )\r\n\t\tif ( currentday != day )\r\n\t\t\tset dayspassed to dayspassed + 1\r\n\t\t\tset currentday to day\r\n\t\tendif\r\n\tendif\r\n\tif ( dayspassed >= 3 )\r\n\t\tset dayspassed to 0\r\n\t\tset done to 3\r\n\tendif\r\nelseif ( done == 3 )\r\n\tif ( GetPCCell \"Roca del Cuervo\" == 0 )\r\n\t\tif ( ColonyState == 31 )\r\n\t\t\tset ColonyState to 34\r\n\t\t\tJournal CO_Estate 50\r\n\t\t\tset done to 4\r\n\t\t\tStopScript ColonyEstateTimer\r\n\t\telseif ( ColonyState == 32 )\r\n\t\t\tset ColonyState to 35\r\n\t\t\tJournal CO_Estate 50\r\n\t\t\tset done to 4\r\n\t\t\tStopScript ColonyEstateTimer\r\n\t\telseif ( ColonyState == 33 )\r\n\t\t\tset ColonyState to 36\r\n\t\t\tJournal CO_Estate 50\r\n\t\t\tset done to 4\r\n\t\t\tStopScript ColonyEstateTimer\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\nEnd ColonyEstateTimer"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ColonyMineDoor",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 292,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYdQYAogwsLHBL0wF2EmD1/////0ugzUWdyvuKDPLF8IP/3KV2k9rNLyp+GUb2n/9+Y2kHtpubM3hMYua2liNSOj3aR0jSrSZiFHnGpPaOpaSEjOgX2mp6lK5TbjVdJ7WwHLeUg+fNZgrMcth8ISSVE/KNmJcKRVE2NOSdnyMkZo954wLMnnLofHlweABAdxXPCQQslkOnYTPFzc1dKG++UyeEQopRfAwwvMBm7xDeYTxvidlaTggJAHEcWGXQIB9uTNADkrlgnLw1lWnQ6TJOlQE=",
+    "text": "Begin ColonyMineDoor\r\n\r\n;enables door and controls entry to mine during quest CO_2\r\n\r\n\r\nif ( GetDisabled == 0 )\r\n\tif ( ColonyState < 1 )\r\n\t\tDisable\r\n\tendif\r\nendif\r\n\r\nif ( GetDisabled == 1 )\r\n\tif ( ColonyState >= 2 )\r\n\t\tEnable\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex CO_2 >= 10 )\r\n\tif ( GetJournalIndex CO_2 < 50 )\r\n\t\tif ( GetDistance \"Hroldar the Strange\" <= 256 )\r\n\t\t\tIf ( OnActivate == 1 )\r\n\t\t\t\tMessageBox \"Esta puerta no puede abrirse. Hroldar está bloqueando el paso.\"\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex CO_2 >= 50 )\r\n\tif ( OnActivate == 1 )\r\n\t\tActivate\r\n\tendif\r\nendif\r\n\r\nEnd ColonyDoorMine"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ColonyReportTimer",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 4,
+      "bytecode_length": 916,
+      "variables_length": 51
+    },
+    "variables": "KLUv/QBYuQEAMwAAAGluaXRpYWxpemVkAHN0YXJ0aG91cgBjdXJyZW50aG91cgB0aW1lcGFzc2VkAHRpbWVyAA==",
+    "bytecode": "KLUv/QBY9Q4A1hpiQkBtmwMP5oiODrx1rKLv6Bryxe1w9QwhRMJMdgjyf2V2n7vo2NMQpC4OVdEh1lzErhHxMng4DCwbqYbRo4W87NqdUk4AVwBLABs00CmPdoQL+QBe+cppRucrPPfLow0xp1E2Pvm8vALM49u9n+6y8Xi3CnIbavOVds8n6/oM8w0sSNCk7qmJzlssXFqfZd+efwpw2T3pEKHNIJ+r9diQ+yYU6O7WQj6c2DKkA6ABGimwkZDjxIzt9nXEkG/mIkOiW0MBgrMloAxAIiEWXBS23cWZ57r63Qv4wW+AtpKI+bsUCHR3QygJXWwaHixAWNK6rs+ySnKJSacsq+MzDADJ5eVp1fmWvKe05Pnk0ycWCnVHS1gc70EjlxyP+Z54T0kuEXTkPaUnXhRFkefTVTnl8/qoPfvkE1frBe4Tl1bHZ9nk0qdPn7iCliPi+6kiJeH9rmahGB9ncf2AIH/Fb9T+q93f7wNWzm9cNBlGRPjgYMDBRwURTSJeUMwXa76KuI4a6nlL1XmMyAMgIKDCGqsbqQEk9gUpxClHcnkAh4wDGgUCSSH8RVM4GhhYUOBCMj/TlsPmZUhjwGAy7YpBde7Ur8aWXJh/3Vgnt65TWLqhLQAuj9a2EcImCGKdAQ==",
+    "text": "Begin ColonyReportTimer\r\n\r\n; handles the timing for quest CO_9 - returns journal entry failing quest after 10 minutes pass\r\n; also randomly determines location of NPC for finishing quest and handles returning him to original location if quest is failed\r\n\r\n\r\nfloat starthour\r\nfloat currenthour\r\nfloat timepassed\r\nfloat timer\r\n\r\nshort initialized\r\n\r\n\r\n\r\nif ( initialized == 0 )\r\n\tif ( GetJournalIndex \"CO_9\" >= 10 )\r\n\t\tset starthour to GameHour\r\n\t\tif ( starthour < 10 )\r\n\t\t\tset starthour to ( starthour + 24 )\r\n\t\tendif\r\n\t\tset Carniusloc to Random 3 \r\n\t\tif ( Carniusloc == 0 )\r\n\t\t\t\"Carnius Magius\"->PositionCell -182810.047 170592.203 999.986 0 \"Solstheim, Arboleda Brodir\"\r\n\t\telseif ( Carniusloc == 1 )\r\n\t\t\t\"Carnius Magius\"->PositionCell -215704.859 178240.875 455.276 90 \"Solstheim, Bosque Hirstaang\"\r\n\t\telseif ( Carniusloc == 2 )\r\n\t\t\t\"Carnius Magius\"->PositionCell -151707.906 164880.609 205.601 0 \"Solstheim, Planicies Isinfier\"\r\n\t\tendif\r\n\t\tset initialized to 1\r\n\tendif\r\nelseif ( initialized == 1 )\r\n\tset currenthour to GameHour\r\n\tif ( currenthour < 10 )\r\n\t\tset currenthour to ( currenthour + 24 )\r\n\tendif\r\n\tset timepassed to ( currenthour - starthour )\r\n\tif ( timepassed > 5 )\r\n\t\tif ( GetJournalIndex \"CO_9\" < 50 )\r\n\t\t\tJournal CO_9 100\r\n\t\t\tset initialized to 2\r\n\t\tendif\r\n\tendif\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer >= 600 )\r\n\t\tif ( GetJournalIndex \"CO_9\" < 50 )\r\n\t\t\tJournal CO_9 100\r\n\t\t\tset initialized to 2\r\n\t\tendif\r\n\tendif\r\nelseif ( initialized == 2 )\r\n\tif ( GetJournalIndex \"CO_9\" == 110 )\r\n\t\tif ( GetPCCell \"Fuerte Frostmoth\" == 0 )\r\n\t\t\t\"Carnius Magius\"->PositionCell 3514.625 4643.781 16470.652 0 \"Fuerte Frostmoth, Templo del Culto Imperial\"\r\n\t\t\tStopScript ColonyReportTimer\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex \"CO_9\" == 60 )\r\n\tif ( GetPCCell \"Fuerte Frostmoth\" == 0 )\r\n\t\t\"Carnius Magius\"->PositionCell 3514.625 4643.781 16470.652 0 \"Fuerte Frostmoth, Templo del Culto Imperial\"\r\n\t\tset initialized to 2\r\n\t\tStopScript ColonyReportTimer\r\n\tendif\r\nendif\r\n\r\n\t\t\r\n\r\n\r\nEnd ColonyReportTimer"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ColonySeler",
+    "header": {
+      "num_shorts": 5,
+      "num_longs": 0,
+      "num_floats": 4,
+      "bytecode_length": 567,
+      "variables_length": 73
+    },
+    "variables": "KLUv/QBYTQIA1ANJAAAAZG9vbmNlAGNvbWJhdABub2xvcmUAdGlyZWQAcGxhY2VzdGFydGZhdABjdXJyZW50YXJnZWltZXIAAwAto7lcZWgVGQ==",
+    "bytecode": "KLUv/QBY5QkAhpE7NGBVkw6gAQCAIIVUEARBgAhANFj0QgHUToQPwEmgNRSLIjq02TMfeuy6GRoGtEx/udvuJAMsAC4ALQDOmgyXGY3MzEYuc+/w8gpFBGZZfAFEj9jqDuGTSW8Pq5sV3iH8PnqzNVNVAh1OBwPZhGlKzXaEojdldQ+37LK6vau0ZLYg5ya33LP5VHAk1PN1dANlXZbetAVPFQ9Rq3prVZLZHiycQmlwT8dD8hHNcjmis3Q0w1ATOIdDuJT0pp4NZzPxuQi2mxvDtyDKFc3sgHeVSzJzk8PLc8UP2MreEliQxKkCTFNKIEKZkVyEzEe8JR4A+gxH/b6KHWIhxEFjQRN5hmTANj5s2mb9aHJDdkpw9kVxRyPZp6VTmfbAuUAo22aAxQsnEw1ohonDZY4+jMHZA38BaV3d1xZAAQ==",
+    "text": "Begin ColonySeler\r\n\r\n\r\n;controls NPC actions during quest CO_7\r\n\r\n\r\nfloat startfat\r\nfloat currentfat\r\nfloat targetfat\r\nfloat timer\r\n\r\nshort doonce\r\nshort combat\r\nshort nolore\r\nshort tired\r\nshort placeonce\r\n\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\n\r\nif ( placeonce == 0 )\r\n\tif ( GetJournalIndex \"CO_7\" >= 10 )\r\n\t\tPositionCell \"Roca del Cuervo, Bar\" 4480.000 3968.000 15820.000 0\r\n\tendif\r\nendif\r\n\r\nif ( doonce == 0 )\r\n\tif ( GetJournalIndex \"CO_7\" >= 10 )\r\n\t\tif ( GetDistance Player < 300 )\r\n\t\t\tForceGreeting\r\n\t\t\tset doonce to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nif ( GetJournalIndex \"CO_7\" >= 10 )\r\n\tif ( GetJournalIndex \"CO_7\" < 80 )\r\n\t\tif ( OnDeath == 1 )\r\n\t\t\tJournal CO_7 70\r\n\t\t\tStopScript ColonySeler\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( combat == 0 )\r\n\tif ( GetJournalIndex CO_7 == 40 )\r\n\t\tset startfat to ( player->GetFatigue )\r\n\t\tset targetfat to ( startfat * 0.66 )\r\n\t\tStartCombat Player\r\n\t\tset combat to 1\r\n\tendif\r\nendif\r\n\r\nif ( combat == 1 )\r\n\tset currentfat to ( player->GetFatigue )\r\n\tif ( currentfat < targetfat )\r\n\t\tStopCombat\r\n\t\tSetFight 30\r\n\t\tJournal CO_7 50\r\n\t\tAIWander 0 0 0 0 0 0\r\n\t\tset combat to 2\r\n\t\tForceGreeting\r\n\telseif ( tired == 1 )\r\n\t\tStopCombat\r\n\t\tSetFight 30\r\n\t\tJournal CO_7 50\r\n\t\tAIWander 0 0 0 0 0 0\r\n\t\tset combat to 2\r\n\t\tForceGreeting\r\n\tendif\r\nendif\r\n\r\nif ( combat == 1 )\r\n\tif ( timer >= 30 )\r\n\t\tset tired to 1\r\n\telse\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\tendif\r\nendif\r\n\r\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ColonyStalhrim",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 207,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYtQUAUkspLoBL0gEmMkIJwgzMwEwGJfdp2/9z38tN0DoigjpDe7KAnJ+GsBWHv7Yj2cQTKQO7q1apIsBI9h9shxQQP3ZjyTny5JJdZNmt3yVHr50Fx9iSS4Yu+7WLDiHasHSXWbWaXWZOdZaFQFmAOdVZGKtJUDhj54WJiAdH5CvjeYGy6XHG8IrmJN5cJELIIRwG4NfG8wO1KfYFQ5O0AY8z9mXwXAlsUlWNBQAgiFELwN6jBkszzDM=",
+    "text": "Begin ColonyStalhrim\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( player->GetItemCount \"BM Nordic Pick\" >= 1 )\r\n\t\tif ( GetJournalIndex \"CO_8a\" == 30 )\r\n\t\t\tActivate\r\n\t\t\tJournal CO_8a 40\r\n\t\telseif ( GetJournalIndex \"CO_8\" == 30 )\r\n\t\t\tActivate\r\n\t\t\tJournal CO_8 40\r\n\t\telse\r\n\t\t\tActivate\r\n\t\tendif\r\n\telse\r\n\t\tMessageBox \"No tienes las herramientas necesarias para hacer algo con esto.\"\r\n\tendif\r\nendif\r\n\r\n\r\n\t\r\n\r\nend ColonyStalhrim"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ColonyTimer",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 2928,
+      "variables_length": 32
+    },
+    "variables": "KLUv/QBYIQEAIAAAAGN1cnJlbnRkYXkAZGF5c3Bhc3NlZABnaWRhcm1vdmUA",
+    "bytecode": "KLUv/QBYvR0ABi2iR+DWVgcogDEMUO6teArSzZggXGDCGjgqDBYp15pNZcnCX85bBW2RC4DKWKSBUeBX5ZAXsfvpx5t+LLmwZxZfDqAwUYXekpQCjACJAJUAMetHZHRBqEqaON88qpqkB4wj+op0o0K8cJIy9cixfqYLFwQiJTMZvknu4FBz7epSl3qlQRPdVwoooRvFowMjZbJRYv2cLLkgE4NIzzxy+IxFMmxx7RSRRxX8chQfr04NotWPXHL+AAC3/UE/y9xu782wuPVs+8ux03vejylOcXjMszxBlvBJ7rabhRVdt5VguO0/l1sOxG1b6cactv9QQDBBgqjV6tLnROG9medUNyBI/Dsk50cit1yr1aExxSJLVQW4QjYI78E8j4lZOyf4YyZZOzWforiGlP5Iy/l3t1z3M5iD31Y8mG9HX3S57d6TAbm9UMe6eTAKFP5KO+rYhX52eSO3nnnWH9QxsEM3qgWPM/WSJJlnGX+ljsoNMIoGIigcFwwuhs1Rp6R5TJpnZtG0FMAmmeFx+fixiHNq1iQAEEOGj7UbrLECx8UIxCxQ0PMjBY3vhw4oEC5mwN169qP4GMXgP2iQIZji4yXkAQFHhC62vcyff6vkfAEXSZxQ+C6aW7/6SvlwdKNIGCmlTCqarOCBCBeEquZY4vDPVYltArh24khuOwEB7jYqikwjZcpH1s8LcjGyLMc8YvBNTKY4hwRQ3d2oEyx2pEw2mKyegc0cSyxiw6PYzDgkudYjRUnqRUGvFZ70XEzMWP2gQtXVCpc2n0cdGhfXVBiYpEwuZqwWkEy5GKqK5pjH73ewWNK0uHbq/hPqugFuPduwlVarZTZwE97zHnOb6ga0pI9bLuNOnAC3nnEeeagRPWUQkplARChoCpI8gAIRqaPNAxJoAxmKIQxCMRwLMmOMjIgEEyOBRBKY5QaNs3prjWldlfnGoNaazbdts0ObDxCk8okZUEKqjRmctCoxkavYNbDF53RQFhIkePp/Su6Ko0VPMmBbVtIkj/39pNcd0UFIqjNNbF75F5Io/PAQpj+QSbb3VDG1UeusoUMkGKNHBsH3iPlzTYsbFO2GI5WTU8oPZXGhxBVQq/dRrA4SNe5abaosvST2gRJKmRIKp0EsETMLcqP+VBzSvIR+5Fjfjxfassc4SJyswmeLGY65n7RgU/npgVEEKHUysH8Into01oag4q36zJKJBdNflyXeCobRuINY2+BQpcKjcNKEPC1wdHoS9VERsb9qjhCZ8SiF97e/nbl6Z35p",
+    "text": "Begin ColonyTimer\r\n\r\nshort currentday\r\nshort dayspassed\r\nshort gidarmove\r\n\r\n\r\nif ( ColonyState == 0 )\r\n\tset ColonyState to 1\r\nendif\r\n\r\nif ( ColonyState >= 1 )\r\n\tif ( gidarmove == 0 )\r\n\t\tif ( GetPCCell \"Roca del Cuervo\" == 0 )\r\n\t\t\t\"Gidar Verothan\"->Position -199611.578 160405.984 997.603 180\r\n\t\t\t\"Gidar Verothan\"->AiWander 256 0 0 40 20 20 0 0 0 0 0 0\r\n\t\t\t\"Gamin Girith\"->Position -198769.141 160514.844 966.327 105\r\n\t\t\t\"Gamin Girith\"->AiWander 256 0 0 40 20 20 0 0 0 0 0 0\r\n\t\t\t\"Sabinus Oranius\"->Position -199492.266 161656.625 1133.826 224\r\n\t\t\t\"Sabinus Oranius\"->AiWander 256 0 0 40 20 20 0 0 0 0 0 0\r\n\t\t\tset gidarmove to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nif ( ColonyState == 1 )\r\n\tif ( dayspassed == 0 )\r\n\t\tset currentday to day\r\n\t\tset dayspassed to 1\r\n\tendif\r\n\tif ( dayspassed <= 3 )\r\n\t\tif ( currentday != day )\r\n\t\t\tset dayspassed to dayspassed + 1 \r\n\t\t\tset currentday to day\r\n\t\tendif\r\n\tendif\r\n\tif ( dayspassed > 3 )\r\n\t\tset dayspassed to 0\r\n\t\tset ColonyState to 2\r\n\t\tif ( GetPCRank \"East Empire Company\" != -1 )\r\n\t\t\tJournal Colony_update 10\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( ColonyState == 2 )\r\n\tif ( GetJournalIndex CO_2 >= 90 )\r\n\t\tif ( dayspassed == 0 )\r\n\t\t\tset currentday to day\r\n\t\t\tset dayspassed to 1\r\n\t\tendif\r\n\t\tif ( dayspassed <= 3 )\r\n\t\t\tif ( currentday != day )\r\n\t\t\t\tset dayspassed to dayspassed + 1\r\n\t\t\t\tset currentday to day\r\n\t\t\tendif\r\n\t\tendif\r\n\t\tif ( dayspassed > 3 )\r\n\t\t\tJournal Colony_update 20\r\n\t\t\tset ColonyState to 3\r\n\t\t\tset dayspassed to 0\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( ColonyState == 4 )\r\n\tif ( dayspassed == 0 )\r\n\t\tset currentday to day\r\n\t\tset dayspassed to 1\r\n\tendif\r\n\tif ( dayspassed <= 3 )\r\n\t\tif ( currentday != day )\r\n\t\t\tset dayspassed to dayspassed + 1 \r\n\t\t\tset currentday to day\r\n\t\tendif\r\n\tendif\r\n\tif ( dayspassed > 3 )\r\n\t\tset dayspassed to 0\r\n\t\tset ColonyState to 5\r\n\t\tJournal Colony_update 30\r\n\tendif\r\nendif\r\n\r\n\r\nif ( ColonyState == 9 )\r\n\tif ( dayspassed == 0 )\r\n\t\tset currentday to day\r\n\t\tset dayspassed to 1\r\n\tendif\r\n\tif ( dayspassed <= 3 )\r\n\t\tif ( currentday != day )\r\n\t\t\tset dayspassed to dayspassed + 1 \r\n\t\t\tset currentday to day\r\n\t\tendif\r\n\tendif\r\n\tif ( dayspassed > 3 )\r\n\t\tset dayspassed to 0\r\n\t\tset ColonyState to 10\r\n\t\tJournal Colony_update 40\r\n\tendif\r\nendif\r\n\r\n\r\nif ( ColonyState == 11 )\r\n\tif ( dayspassed == 0 )\r\n\t\tset currentday to day\r\n\t\tset dayspassed to 1\r\n\tendif\r\n\tif ( dayspassed <= 2 )\r\n\t\tif ( currentday != day )\r\n\t\t\tset dayspassed to dayspassed + 1 \r\n\t\t\tset currentday to day\r\n\t\tendif\r\n\tendif\r\n\tif ( dayspassed > 2 )\r\n\t\tif ( GetPCCell \"Roca del Cuervo\" == 0 )\r\n\t\t\tset dayspassed to 0\r\n\t\t\tset ColonyState to 12\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( ColonyState == 13 )\r\n\tif ( dayspassed == 0 )\r\n\t\tset currentday to day\r\n\t\tset dayspassed to 1\r\n\tendif\r\n\tif ( dayspassed <= 3 )\r\n\t\tif ( currentday != day )\r\n\t\t\tset dayspassed to dayspassed + 1 \r\n\t\t\tset currentday to day\r\n\t\tendif\r\n\tendif\r\n\tif ( dayspassed > 3 )\r\n\t\tif ( GetPCCell \"Roca del Cuervo\" == 0 )\r\n\t\t\tset dayspassed to 0\r\n\t\t\tset ColonyState to 20\r\n\t\t\t\"Falco Galenus\"->Position -199788.719 160287.656 995.345 90\r\n\t\t\t\"Falco Galenus\"->AiWander 0 0 0 0 0 0\r\n\t\t\tif ( ColonySide == 1 )\r\n\t\t\t\tif ( GetDeadCount \"Gidar Verothan\" < 1 )\r\n\t\t\t\t\t\"Gidar Verothan\"->PositionCell -195.465 -9.815 137.121 0 \"Roca del Cuervo, Casa de Gidar Verothan\"\r\n\t\t\t\tendif\r\n\t\t\t\tif ( GetDeadCount \"Sabinus Oranius\" < 1 )\r\n\t\t\t\t\t\"Sabinus Oranius\"->PositionCell -91.973 -66.313 164.140 0 \"Roca del Cuervo, Casa de Sabinus Oranius\"\r\n\t\t\t\tendif\r\n\t\t\t\tif ( GetDeadCount \"Gamin Girith\" < 1 )\r\n\t\t\t\t\t\"Gamin Girith\"->PositionCell 327.068 -25 135.6 0 \"Roca del Cuervo, Entrada a la Mina\"\r\n\t\t\t\tendif\r\n\t\t\t\tif ( GetDeadCount \"Apronia Alfena\" < 1 )\r\n\t\t\t\t\t\"Apronia Alfena\"->PositionCell 846.221 486.647 179.991 0 \"Roca del Cuervo, Bar\"\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t\tJournal Colony_update 50\r\n\t\tendif\t\r\n\tendif\r\nendif\r\n\r\nif ( ColonyState == 20 )\r\n\tif ( dayspassed == 0 )\r\n\t\tset currentday to day\r\n\t\tset dayspassed to 1\r\n\tendif\r\n\tif ( dayspassed <= 2 )\r\n\t\tif ( currentday != day )\r\n\t\t\tset dayspassed to dayspassed + 1 \r\n\t\t\tset currentday to day\r\n\t\tendif\r\n\tendif\r\n\tif ( dayspassed > 2 )\r\n\t\tif ( GetJournalIndex \"CO_12a\" == 50 )\r\n\t\t\tset dayspassed to 0\r\n\t\t\tset ColonyState to 21\r\n\t\t\tJournal Colony_Update 60\r\n\t\telseif ( GetJournalIndex \"CO_12\" == 110 )\r\n\t\t\tset dayspassed to 0\r\n\t\t\tset ColonyState to 21\r\n\t\t\tJournal Colony_Update 60\r\n\t\tendif\r\n\tendif\r\nendif\r\nendif\r\n\r\n\r\nif ( ColonyState == 23 )\r\n\tif ( dayspassed == 0 )\r\n\t\tset currentday to day\r\n\t\tset dayspassed to 1\r\n\tendif\r\n\tif ( dayspassed <= 3 )\r\n\t\tif ( currentday != day )\r\n\t\t\tset dayspassed to dayspassed + 1 \r\n\t\t\tset currentday to day\r\n\t\tendif\r\n\tendif\r\n\tif ( dayspassed > 3 )\r\n\t\tset dayspassed to 0\r\n\t\tset ColonyState to 30\r\n\t\t\"Aldam Berendus\"->PositionCell -197491.906 160314.453 893.186 180.000 \"Roca del Cuervo\"\r\n\t\t\"Afer Flaccus_guard\"->PositionCell -191427.359 160908.000 1727.809 180.000 \"Roca del Cuervo\"\r\n\t\t\"Afer Flaccus_guard\"->AiWander 0 0 0 0 0 0\r\n\t\t\"Garnas Uvalen_guard\"->PositionCell -193640.766 160407.609 1036.335 0 \"Roca del Cuervo\"\r\n\t\t\"Garnas Uvalen_guard\"->AiWander 512 0 0 0 0 0\r\n\t\t\"Gratian Caerellius_guar\"->PositionCell -198903.063 160203.422 1043.582 0 \"Roca del Cuervo\"\r\n\t\t\"Gratian Caerellius_guar\"->AiWander 512 0 0 0 0 0 \r\n\t\tJournal Colony_update 70\r\n\tendif\r\nendif\r\n\r\nEnd ColonyTimer"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "Colony_Door_Uryn",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 135,
+      "variables_length": 7
+    },
+    "variables": "KLUv/QBYWQAABwAAAGRvb25jZQA=",
+    "bytecode": "KLUv/QBYdQMAUsYXIaApHcMAAIDTOYbTdv8mN8TNjSYr2Ho2DWr/fwyk7baTDLbV6p7QkAPoMKW573IlcWCU8wVpzpKzoaGrirzvQrDTWa1L8l74IlJECEfjYTyMwPCBne27X5PmCnAi4iMEACCUpjINOl3GqTI=",
+    "text": "Begin Colony_Door_Uryn\r\n\r\nshort doonce\r\n\r\nif ( GetDisabled == 0 )\r\n\tif ( ColonyState < 3 )\r\n\t\tDisable\r\n\tendif\r\nendif\r\n\r\nif ( GetDisabled == 1 )\r\n\tif ( ColonyState >= 3 )\r\n\t\t;if ( GetPCCell \"Roca del Cuervo\" == 0 )\r\n\t\t\tEnable\r\n\t\t;endif\r\n\tendif\r\nendif\r\n\r\nif ( doonce == 0 )\r\n\tif ( GetJournalIndex \"CO_6\" >= 10 )\r\n\t\tLock 100\r\n\t\tset doonce to 1\r\n\tendif\r\nendif\r\n\r\n\r\nEnd\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "Colony_E_1_F",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 85,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYRQIA5ANVAAAABgEDCSBY3BAgPT0gMAYBARIgRwtDb2xvbnlTdGF0ZSA8IDPbEAkBCQExBgEBEz49IDPaEAkBCQEBAQIAoNNlnCoD",
+    "text": "Begin Colony_E_1_F\r\n\r\nif ( GetDisabled == 0 )\r\n\tif ( ColonyState < 3 )\r\n\t\tDisable\r\n\tendif\r\nendif\r\n\r\nif ( GetDisabled == 1 )\r\n\tif ( ColonyState >= 3 )\r\n\t\t;if ( GetPCCell \"Roca del Cuervo\" == 0 )\r\n\t\t\tEnable\r\n\t\t;endif\r\n\tendif\r\nendif\r\n\r\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "Colony_E_1_I",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 85,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYRQIA5ANVAAAABgEDCSBY3BAgPT0gMAYBARIgRwtDb2xvbnlTdGF0ZSA8IDHbEAkBCQExBgEBEz49IDHaEAkBCQEBAQIAoNNlnCoD",
+    "text": "Begin Colony_E_1_I\r\n\r\nif ( GetDisabled == 0 )\r\n\tif ( ColonyState < 1 )\r\n\t\tDisable\r\n\tendif\r\nendif\r\n\r\nif ( GetDisabled == 1 )\r\n\tif ( ColonyState >= 1 )\r\n\t\t;if ( GetPCCell \"Roca del Cuervo\" == 0 )\r\n\t\t\tEnable\r\n\t\t;endif\r\n\tendif\r\nendif\r\n\r\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "GlenmorilCaveTeleport",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 115,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYuQMAcwAAAAYBAQkgWCAQID09IDEkAQkBAhAPY29uanVyYXRpb24gaGl0DAEGcGxheWVyBRAAAAFDAGChRAAALcMAACVDGlNvbHN0aGVpbSwgQ3VldmEgQnJpbGxhbnRlHBAVR2xlbm1vcmlsQ2F2ZVRlbGVwb3J0AQE=",
+    "text": "Begin GlenmorilCaveTeleport\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nplaysound \"conjuration hit\"\r\nPlayer->PositionCell 129 1291 -173 165 \"Solstheim, Cueva Brillante\"\r\n \r\n\r\nStopscript GlenmorilCaveTeleport\r\n\r\nEnd GlenmorilCaveTeleport"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "GlenmorilRitual",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 248,
+      "variables_length": 17
+    },
+    "variables": "KLUv/QBYqQAAEQAAAGdyZWV0b25jZQBub2xvcmUA",
+    "bytecode": "KLUv/QBYzQUAwkooL4BL0gHzQADCM5iBGZhdyLTzRPFpY9zfMTwio6dlkXNi7H8I4xpyGOhTZCxrYtMOtte7KpGGNCUTj9FnhCIb3mRMooQySUmCsXiBAbyCrcy1P+iBWbwLb28MH1CeLLBAmHN/z2fkiMgInW+W4Q8AlKdvgJX9va8P+FWrd1WYg2Cr17s8mGt/bGXOH/QZNyYYF1KiqIBwIIi+OuATFqtSKiQHAMuDFHAJkBhrwGWYGW6UUgk+RQY=",
+    "text": "Begin GlenmorilRitual \r\n\r\nshort greetonce\r\nshort nolore\r\n\r\nif ( GetJournalIndex \"BM_Wolfgiver\" >= 80 )\r\n\tif ( GetJournalIndex \"BM_Wolfgiver\" < 120 )\r\n\t\t Enable\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex \"BM_Wolfgiver\" < 80 )\r\n\t\t Disable\r\nendif\r\n\r\nif ( GetDisabled == 0 )\r\n\tif ( greetonce == 0 )\r\n\t\tif ( GetDistance, Player <= 220 )\r\n\t\t\tForceGreeting\r\n\t\t\tset greetonce to -1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_WolfGiver >= 120 )\r\n\tif ( GetPCCell \"Solstheim, Altar de Thrond\" == 0 )\r\n\t\tDisable\r\n\tendif\r\nendif\r\n\r\n\r\nEnd Glenmoril Ritual"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "HrothmundAxe",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 551,
+      "variables_length": 11
+    },
+    "variables": "KLUv/QBYeQAACwAAAGF4ZWdyYWJiZXIA",
+    "bytecode": "KLUv/QBY3QgAJtA5NHDFSQccOv0/xICqqnpQvQaC7KvsbkN0LZWbiAuSbmTPEuCFDCQdHTjDrwMKioIo1oC+3AEsAC0AKADLHNCbgsed+1p6gydyySmKJ4+bUkGBOHh3AEBX2GXbLEO7c3cOvdllawU0BJPE0yPPypk67YqMWBjOmo1haoJVIqS0qegvVpapyjklICw8rV0ysOyJ3D04WK/o+b0rxIJOOFG8ZyTpJ89+kHq/xwBQil0jfFVPGUqxinJejpm83zm7FzJWZz2t3Qk0mm0c3t4eJ1hLt5HJLAknYy1IJOeFudKuUUqXFinBFzsKEgBAy9JmsLYEM9pMDGgGLIBsy0gW65imLfh9WYUSIBjYVxXwh+YBJlLgoanKCESmoA==",
+    "text": "Begin HrothmundAxe\r\nShort axegrabber\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_MeadHall < 40 )\r\n\treturn\r\nendif\r\n\r\nif ( axegrabber == -1 )\r\n\treturn\r\nendif\r\n\r\n\r\n;if ( GetJournalIndex BM_MeadHall = 70 )\r\n\t;return\r\n;endif\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( GetJournalIndex BM_MeadHall >= 40 )\r\n\t\tif ( GetJournalIndex BM_MeadHall < 110 )\r\n\t\t\tCast \"hrothmund blessing\" Player\r\n\t\t\tMessageBox \"Coges la gran hacha de Hrothmund y pronuncias tu intención de liderar sobre Thirsk. Hrothmund te da su bendición como contestación de aprobación.\"\r\n\t\t\tJournal BM_MeadHall 70\r\n\t\t\tset axegrabber to -1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( GetJournalIndex BM_MeadHall = 110 )\r\n\t\tMessageBox \"Coges la gran hacha de Hrothmund y pronuncias tu intención de liderar sobre Thirsk. Hrothmund no te da su bendición.\"\r\n\t\tJournal BM_MeadHall 120\r\n\t\tset axegrabber to -1\r\n\tendif\r\nendif\r\n\r\n\r\nEnd HrothmundAxe"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MirisaFollow",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 576,
+      "variables_length": 37
+    },
+    "variables": "KLUv/QBYSQEAJQAAAG5vTG9yZQBmb2xsb3dOb3cAZGlzdGFuY2VDaGVjawB0aW1lcgA=",
+    "bytecode": "KLUv/QBYnQsAZpRKPEBLnA7//1kVRW3iVRRFUZSFhSdgfXKh/btXbDW56AZ6HDFyiyAWvymKyDYG+FwaWv/AAl08JzZG+99SBjkAOAA+ADFyaqKr2PH7uILEMOd0qjua0ysF99iLw2X3ZpQMpQGE5jIDPQBFRx/6CHXUsQlMr6rL08fuiBkuCN1WJbzABI/bvMtZ69WztWM5sEsM+gSQ45JBH7g3DRk4de7NF7AjZmYpTocMb0OQDfRR4hV1eYE+9AMYfJil+LhXhl12wgtItz0ic1qWDAXNwlgYC4a7NKQAkBvc4AVLLDBLDfP7WKNdma3dBuGcp3Uk16rmnBbdHbsdOk4C6nbZ2t0HHA9MVtxHCDvOQ1bchuZEENEdccU4l3czBxXLuIukEkFOTt1Wz6VVInvZARsAZSMFCelgsYZxAbZmli6AdX0oxQKSuTTgEM8RYFmeDQPR7IVwGJ2Ye7rXNE13iHpH0Y8IMwGC21qDGQRzlWwSlHrQMJ0=",
+    "text": "Begin MirisaFollow\r\n\r\nshort noLore\r\nshort followNow\r\nshort distanceCheck\r\nfloat timer\r\n;global NPCVoiceDistance\r\n\r\nif ( MenuMode == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( OnDeath == 1 ) \r\n\tif ( GetJournalIndex BM_Missionary >= 10 )\r\n\t\tif ( GetJournalIndex BM_Missionary < 100 )\r\n\t\t\tJournal BM_Missionary 120\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_Missionary = 100 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex \"BM_Missionary\" < 60 )\r\n\tReturn\r\nendif\r\n \r\n\r\nif ( GetHealth <= 0 )\r\n\treturn\r\nendif\r\n\r\nif ( GetCurrentAiPackage == 3 )\r\n;if follow is the current package, set followNow and continue...\r\n\r\n\tset followNow to 1\r\n\tSetHello 0\r\n\r\n\tif ( timer < 2 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\treturn\r\n\tendif\r\n\r\n\tif ( GetPCCell \"Fuerte Frostmoth, Templo del Culto Imperial\" == 1 )\r\n\t\tJournal BM_Missionary 100\r\n\t\tset followNow to 0\r\n\t\tAiWander 256 0 0 40 20 20 0 0 0 0 0 0\r\n\t\tSay \"Vo\\R\\F\\Flw_RF006.mp3\" \"Gracias.\"\r\n\t\tSetHello 30\r\n\tendif\r\n\r\n\tif ( GetDistance Player < NPCVoiceDistance )\r\n\t\tif ( GetDistance Player < 500 )\r\n\t\t\tset distanceCheck to 0\r\n\t\tendif\r\n\t\tset timer to 0\r\n\t\treturn\r\n\tendif\r\n\r\n\tif ( distanceCheck == 0 )\r\n\t\tSay \"Vo\\R\\F\\Flw_RF004.mp3\" \"Esperame!\"\r\n\t\tset distanceCheck to 1\r\n\tendif\r\n\r\nelse\r\n\t;if follow is NOT the current package, make sure followNow is zero\r\n\tset followNow to 0\r\nendif\r\n\r\nEnd MirisaFollow\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MirisaTeleport",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 153,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYVQQAtAeZAAAABgEEGSBYzRAgZA1CTV9NaXNzaW9uYXJ5IDwgNjAMAQZtaXJpc2EGAQIIIFiMECA+IAUQAEBjRABAskQAAJrCAAC0QxNTb2xzdGhlaW0sIFNvbHZqb3Jk+RAAAABEAAgAFAAUAAIJAQkBHBAOTVRlbGVwb3J0AQEEAGwQDuCluFwKt7kH",
+    "text": "Begin MirisaTeleport\r\n\r\nif ( GetJournalIndex \"BM_Missionary\" < 60 )\r\n\tif ( \"mirisa\"->GetHealth > 0 )\r\n\t\t\"mirisa\"->PositionCell, 909, 1426, -77, 360, \"Solstheim, Solvjord\"\r\n\t\tAiWander 512 0 0 40 20 20 0 0 0 0 0 0\r\n\tendif\r\nendif\r\n\r\nStopScript MirisaTeleport\r\n\r\nEnd MirisaTeleport\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ThormoorTeleport",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 123,
+      "variables_length": 7
+    },
+    "variables": "KLUv/QBYWQAABwAAAG5vbG9yZQA=",
+    "bytecode": "KLUv/QBYfQMAdAZ7AAAABgEBHCBYzRAgZBBCTV9DdXJzZWRDYXB0YWluIDwgNTDaEAkBBgEDHT49IDUwBgEBKiBYEhEgYx5Tb2xzdGhlaW0sIE1pcmFkb3IgZGUgVGhvcm1vb3IgPT0gMNsQCQEJAQEBAQA8oCoD",
+    "text": "Begin ThormoorTeleport\r\n\r\nshort nolore\r\n\r\n; Disables Thormoor at the coast after the player leaves -- another version gets reenabled at Thirsk\r\n\r\nif ( GetJournalIndex \"BM_CursedCaptain\" < 50 )\r\n\t\tEnable\r\nendif\r\n\r\nif ( GetJournalIndex BM_CursedCaptain >= 50 )\r\n\tif ( GetPCCell \"Solstheim, Mirador de Thormoor\" == 0 )\r\n\t\tDisable\r\n\tendif\r\nendif\r\n\r\nEnd ThormoorTeleport\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "WereChange2Script",
+    "header": {
+      "num_shorts": 5,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 2301,
+      "variables_length": 65
+    },
+    "variables": "KLUv/QBYKQIAQQAAAG1ha2V3b2xmAGZhZGVjb250cm9sAGZpcnN0ZHJlYW0AZHJlYW1jb3VudABzbGVlcGluZwB0aW1lcgB0aW1lcjIA",
+    "bytecode": "KLUv/QBY9RwANiuURRBxmw4KAACllDICGpCdPh4GAEQoAAAAlJz5t1uzlJI2+9uh++cToZVw3Dw1D3rvPbbLXzZfsqFwBtVEWgIixrbfjnanHXwAhACLANRiuXg9L5cVRq/nBgZNRT4dmkZpeFFX8fJT0xFedApSniXNDmsflm93RzebBlgl+YLAtg7yH7UjvHeKIqgdISX6Omi5ZSXfUVci3XxNlDtVe5OgrROfnhyXF7zXU6rYtJXi0/OXn8/Y3iRo0YZNN18NKRk6Oi3ySwirGwEysuvhrWXkHzRGdzvgjHEGGmHY52WMA+jDBXGhAv/AtM7n4YwB5OGAZE2AmtfXlUgZu6GvK6lk7HIEXC5rtb2hcADz6vP6MbYj5PBOnU6wg7posZfLahulLxAd5m6+KSAP5yNr+uLTBjAcXk+SS3vhle0IL96pDOMtBGKZnIMWemBBXCjYt/J1JVK2aaYAlATLsPx1F3rCCMtfxp7OmNaCbZ1uwGmX9HkbXlGQAgFCFjAq20KKsLFCUyEEpUa+rqSSbZoGkIfjkXUXxGKpFYG8POkwp8McV1oBcSHLKjmdYHZRlxeA0wlml+akL99W8piwLYV2TlVNbzYjl1cHLpfW49XnyejzcBaBuJCIxUID/+cztsp8xmPqvPz8pDNojerVvEdHjDCKTl1WCRMTG3JpHRNjFHVVa7wcufy0lvaH0rALLiM0hRAGl/ZqlM4lrHI5rFN1mjq4zFQ6wzt1WerVMzXC6J36pDV+jIUREFq2Wig6rHmahw6xSkgsEibm51UlkMRXz0D4coCKqCG1gmhKRhSkIAVJhjFwwhm6ogcSoCBxGqhK5IwiIjIViMiIQa3CxhigTCMzaIehuodAL1k43RJV3bAZordqruwpeJy1AOlXGgxbPF0NjZ2EXrFa+Ai7eZb4+I6wkoJpIAT9P2gSEM9l7huH0M81OVqW86nx0EbZ9w+S3XCScFlP4TMpRoptrkaP5YbapnuWPdDjDmU/gBHkFIjWaiD5un3rER4oCHv2DcjymVJOD7cGT0ilgOkt6PqAMM8yiQHKz6goMSQahPrMDrm+Ag5XEPqtClXrPu/gJnVpEEC7FgMEnC0pMp4NN9ehh2x0ghJOQqvIzq9RFHQw9f/gmslW/++/wfPpB40C20BdC2GLgRF1AN0pumL0VOJBA/7ca+Eu0osf7EyG3xQaV4BNgZA5petN6IlMkTe5uV2XwfsRQfnivDrLoAHKKDU=",
+    "text": "Begin WereChange2Script\r\n\r\n;THIS SCRIPT WILL CHECK THE TIME OF DAY FOR WEREWOLF PLAYERS, CHANGE THEM INTO WOLF FORM, AND CHANGE THEM BACK\r\n;AT LEAST IN THEORY\r\n\r\n\r\nshort makewolf\r\nshort fadecontrol\r\nshort firstdream\r\nfloat timer\r\nfloat timer2\r\nshort dreamcount\r\nshort sleeping\r\n\r\nif ( PCWerewolf != 1 ) ;DON'T RUN IF PLAYER ISN'T WEREWOLF\r\n\treturn\r\nendif\r\n\r\nif ( GetPCinJail == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetPCTraveling == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( makewolf == 2 )\r\n\tif ( GetWerewolfKills != 0 )\r\n\t\tset werehungerScript.reset to 0\r\n\t\tStopScript werehungerScript      ;REMOVE THE BLOODLUST ONCE AN NPC IS KILLED\r\n\t\tset makewolf to 0\r\n\t\tPlayer->AddSpell \"werewolf regeneration\"\r\n\tendif\r\nendif\r\n\r\nif ( makewolf == 1 ) \r\n\tif ( sleeping == 1 )\r\n\t\tset timer to 5\r\n\tendif\r\n\tif ( timer < 5 )\r\n\t\t;MessageBox \"INCREMENTING TIMER\"\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\treturn\r\n\tendif\r\n\r\n\tif ( fadecontrol == 0 ) \t\t\t\t\t;FADE THE PLAYER BACK IN, MAKE WOLF\r\n\t\tif ( firstdream == 0 )\r\n\t\t\tPlayBink \"bm_werewolf1.bik\" 1\t;PLAY FIRST WEREWOLF CHANGE DREAM\r\n\t\t\t;MessageBox \"SHOULD NOW PLAY FIRST CHANGE DREAM BINK\"\r\n\t\t\tPlayer->RemoveSpell \"werewolf blood\"\r\n\t\t\tset firstdream to 1\r\n\t\telseif ( firstdream == 1 )\r\n\t\t\tif ( dreamcount == 0 )\r\n\t\t\t\tif ( GetJournalIndex BM_Ceremony2 < 10 )\r\n\t\t\t\t\tif ( GetJournalIndex BM_Ceremony1 == 0 )\r\n\t\t\t\t\t\t;MessageBox \"SHOULD PLAY FIRST QUEST DREAM\"\r\n\t\t\t\t\t\tPlayBink \"bm_ceremony1.bik\" 1\r\n\t\t\t\t\t\tJournal BM_Ceremony2 10\r\n\t\t\t\t\t\tset dreamcount to 1\r\n\t\t\t\t\telse\r\n\t\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK1\"\t\r\n\t\t\t\t\tendif\r\n\t\t\t\telseif ( GetJournalIndex BM_Ceremony1 >= 100 )\r\n\t\t\t\t\tif ( BM_BearHunt1 == 0 )\r\n\t\t\t\t\t\t;MessageBox \"SHOULD PLAY SECOND QUEST DREAM\"\r\n\t\t\t\t\t\tPlayBink \"bm_bearhunt1.bik\" 1\r\n\t\t\t\t\t\tJournal BM_BearHunt2 10\r\n\t\t\t\t\t\tset dreamcount to 2\t\r\n\t\t\t\t\telse\r\n\t\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK2\"\t\r\n\t\t\t\t\tendif\r\n\t\t\t\telseif ( GetJournalIndex BM_BearHunt1 >= 100 )\r\n\t\t\t\t\tif ( BM_FrostGiant1 == 0 )\r\n\t\t\t\t\t\t;MessageBox \"SHOULD PLAY THIRD QUEST DREAM\"\r\n\t\t\t\t\t\tbm_ex_karstaag_dooropen->Enable\r\n\t\t\t\t\t\tbm_ex_karstaag_doorclosed->Disable\r\n\t\t\t\t\t\tPlayBink \"bm_frostgiant1.bik\" 1\r\n\t\t\t\t\t\tJournal BM_FrostGiant2 10\r\n\t\t\t\t\t\tset dreamcount to 3\r\n\t\t\t\t\telse\r\n\t\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK3\"\t\r\n\t\t\t\t\tendif\r\n\t\t\t\tendif\r\n\t\t\telseif ( dreamcount == 1 )\r\n\t\t\t\tif ( GetJournalIndex BM_Ceremony2 >= 100 )\r\n\t\t\t\t\t;MessageBox \"SHOULD PLAY SECOND QUEST DREAM\"\r\n\t\t\t\t\tPlayBink \"bm_bearhunt1.bik\" 1\r\n\t\t\t\t\tJournal BM_BearHunt2 10\r\n\t\t\t\t\tset dreamcount to 2\r\n\t\t\t\telseif ( GetJournalIndex BM_Ceremony2 == 50 )\r\n\t\t\t\t\t;MessageBox \"SHOULD PLAY FIRST DREAM RESOLUTION\"\r\n\t\t\t\t\tset werewolfclawmult to 35\r\n\t\t\t\t\tPlayBink \"bm_ceremony2.bik\" 1\r\n\t\t\t\t\tJournal BM_Ceremony2 100\r\n\t\t\t\telse\r\n\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK4\"\r\n\t\t\t\tendif\r\n\t\t\telseif ( dreamcount == 2 )\r\n\t\t\t\t;MessageBox \"CHECKED BEARHUNT JOURNAL\"\r\n\t\t\t\tif ( GetJournalIndex BM_BearHunt2 >= 100 )\r\n\t\t\t\t\t;MessageBox \"SHOULD PLAY THIRD QUEST DREAM\"\r\n\t\t\t\t\tbm_ex_karstaag_dooropen->Enable\r\n\t\t\t\t\tbm_ex_karstaag_doorclosed->Disable\r\n\t\t\t\t\tPlayBink \"bm_frostgiant1.bik\" 1\r\n\t\t\t\t\tJournal BM_FrostGiant2 10\r\n\t\t\t\t\tset dreamcount to 3\r\n\t\t\t\telseif ( GetJournalIndex BM_BearHunt2 == 50 )\r\n\t\t\t\t\t;MessageBox \"SHOULD PLAY SECOND DREAM RESOLUTION\"\r\n\t\t\t\t\tPlayBink \"bm_bearhunt2.bik\" 1\r\n\t\t\t\t\tJournal BM_BearHunt2 100\r\n\t\t\t\t\tPlayer->AddSpell bm_SummonBonewolf\r\n\t\t\t\telse\r\n\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK5\"\r\n\t\t\t\tendif\r\n\t\t\telseif ( dreamcount == 3 )\r\n\t\t\t\tif ( GetJournalIndex BM_FrostGiant2 == 100 )\r\n\t\t\t\t\t;MessageBox \"SHOULD PLAY PRE-ENDGAME DREAM\"\r\n\t\t\t\t\tPlayBink \"bm_wereend.bik\" 1\r\n\t\t\t\t\tJournal BM_WildHunt 25\r\n\t\t\t\t\tPlayer->PositionCell -11.328 -134.609 -107.016 180 \"Solstheim, Glaciar Mortrag: Entrada\"\r\n\t\t\t\t\tStartScript wildhuntStartScript\r\n\t\t\t\t\tset dreamcount to 4\r\n\t\t\t\t\treturn\r\n\t\t\t\telseif ( GetJournalIndex BM_FrostGiant2 == 70 )\r\n\t\t\t\t\t;MessageBox \"SHOULD PLAY THIRD DREAM RESOLUTION\"\r\n\t\t\t\t\tPlayBink \"bm_frostgiant2.bik\" 1\r\n\t\t\t\t\tJournal BM_FrostGiant2 100\r\n\t\t\t\telse\r\n\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK6\"\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\tendif\r\n\t\tif ( Player->IsWerewolf == 0 )\r\n\t\t\tPlayer->BecomeWereWolf\r\n\t\t\tStartScript werehungerScript\r\n\t\t\tPlayer->AddSpell \"werewolf vision\"\r\n\t\t\tPlayer->SetWereWolfAcrobatics\r\n\t\tendif\r\n\t\tif ( sleeping == 0 )\r\n\t\t\tFadeIn 5\r\n\t\telse\r\n\t\t\tWakeUpPC\r\n\t\tendif\r\n\t\tset fadecontrol to 1\r\n\t\tset timer to 0\r\n\t\treturn\r\n\telseif ( fadecontrol == 1 ) ; GIVE CONTROLS AFTER FADE IN, ADD BLOODLUST\r\n\t\tset makewolf to 2\r\n\t\tset sleeping to 0\r\n\t\tEnablePlayerControls\t\r\n\t\tset fadecontrol to 0\r\n\t\treturn\r\n\tendif\r\n\t;MessageBox \"MAKEWOLF IS ONE NOW AND IT JUST RAN THROUGH THAT PART\"\r\nendif\r\n\t\t\r\n;MessageBox \"SHOULD BE CHECKING TIME OF DAY NOW\"\r\n\r\nif ( GameHour < 21 ) ;CHECK THAT IT'S NIGHT\r\n\tif ( GameHour > 6 )\r\n\t\tif ( Player->IsWerewolf == 1 )\t;CHANGE PLAYER BACK WHEN IT'S DAYTIME\r\n\t\t\t;MessageBox \"PLAYER SHOULD CHANGE BACK FOR DAYTIME NOW\"\r\n\t\t\tDisablePlayerControls\r\n\t\t\tif ( MenuMode == 1 )\r\n\t\t\t\tset sleeping to 1\r\n\t\t\tendif\r\n\t\t\tif ( sleeping == 0 )\r\n\t\t\t\tif ( fadecontrol == 0 )\r\n\t\t\t\t\tFadeOut 5\r\n\t\t\t\t\tset fadecontrol to 1\r\n\t\t\t\tendif\r\n\t\t\t\tif ( timer2 < 5 )\r\n\t\t\t\t\tset timer2 to ( timer2 + GetSecondsPassed )\r\n\t\t\t\telse\r\n\t\t\t\t\tif ( fadecontrol == 1 )\t\r\n\t\t\t\t\t\tPlayer->RemoveSpell \"werewolf vision\"\r\n\t\t\t\t\t\tPlayer->RemoveSpell \"werewolf regeneration\"\r\n\t\t\t\t\t\tPlayer->UndoWerewolf\r\n\t\t\t\t\t\tset makewolf to 0\r\n\t\t\t\t\t\tset fadecontrol to 2\r\n\t\t\t\t\t\tset timer2 to 0\r\n\t\t\t\t\t\tFadeIn 5\r\n\t\t\t\t\t\tif ( fadecontrol == 2 )\r\n\t\t\t\t\t\t\twhile ( timer2 < 5 )\r\n\t\t\t\t\t\t\t\tset timer2 to ( timer2 + GetSecondsPassed )\r\n\t\t\t\t\t\t\tendwhile\r\n\t\t\t\t\t\t\tEnablePlayerControls\r\n\t\t\t\t\t\t\tset fadecontrol to 0\r\n\t\t\t\t\t\t\tset timer2 to 0\r\n\t\t\t\t\t\tendif\r\n\t\t\t\t\tendif\r\n\t\t\t\tendif\r\n\t\t\telseif ( sleeping == 1 )\r\n\t\t\t\tPlayer->RemoveSpell \"werewolf vision\"\r\n\t\t\t\tPlayer->RemoveSpell \"werewolf regeneration\"\r\n\t\t\t\tPlayer->UndoWerewolf\r\n\t\t\t\tset makewolf to 0\r\n\t\t\t\tset timer to 0\r\n\t\t\t\tset timer2 to 0\t\r\n\t\t\t\tWakeUpPC\r\n\t\t\t\t;while ( timer\t2 < 5 )\r\n\t\t\t\t\t;set timer2 to ( timer2 + GetSecondsPassed )\r\n\t\t\t\t;endwhile\r\n\t\t\t\tEnablePlayerControls\t\t\r\n\t\t\tendif\r\n\t\tendif\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\nif ( Player->IsWerewolf == 0 )\t\t;CHECK THAT PLAYER ISN'T ALREADY WERE-FORM\t\r\n\tset makewolf to 1\r\n\t;MessageBox \"MAKEWOLF IS 1. PLAYER SHOULD LOSE CONTROL AND FADE\"\r\n\tDisablePlayerControls ;TAKE PLAYER CONTROL, FADE OUT\r\n\tif ( MenuMode == 1 )\t\r\n\t\tset sleeping to 1\r\n\telse\r\n\t\tset sleeping to 0\r\n\t\tFadeOut 5\r\n\tendif\r\n\treturn\r\nelseif ( Player->IsWereWolf == 1 )\r\n\treturn\r\nendif\r\n\t\r\nEnd WereChange2Script\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "WereChangeScript",
+    "header": {
+      "num_shorts": 7,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 3381,
+      "variables_length": 80
+    },
+    "variables": "KLUv/QBYLQIAkoQOE7CnDX1Nlq2QtT27KUlHIk0SBykG9HhrPd76oCqycxbMEX85XlMkMdK19uiZS+qaJC8yW0njA6HtIAIAWIYxV3kC",
+    "bytecode": "KLUv/QBYxSMABjazRSCPmwMADChg6QMAAmTQVUwCoUIDEAKQODC/JXlEwnFr1mQt+e0O7oQVvL3sxwH9rfHXfrp3Jf0A+i3nuYG0biEmi5skGZwAngCoAKYBWUi+LRZkmZ5xS0oFtyQS8du8xbfZsry2G/IdRy961ntb+rvf6ptZftx/vb+ZhK1+C37LX5yt6G0FGQGTGEiGz4qyRpR0vVm+LErJl4TH0s3XhIVuac+NfCYC9FTD5yZdP+UooclIgJ46rU+5ta++FzKeF+A+63McNomYQscCh+cJVD6duqY+N/IjUDTdfDF0LGA83+E+pdTYBFgL72oRFHl4BmOBL4uYRdHrSNZune1Kp+F2YYiAZ7TnuK8b28+ztZgnGLB8alp97uTrxiNKtpfTfTgZAzRDP/3wqZE8d/IrIrs3BNDalZTuw9nwHlMB+g8Un7WCX/UpWWm3PFEEQxuZiK98IQW1C0NYplLpp5VPTVL6qUXwWAcIs3mTlz76i/LpdONWtfRT91mz3vrTGBa/bfPFl3RzO2XjseSBnykA9mE9mzeW8A1INu8sfj7bT2RBzycIv1vaGhRTDnRKpDyx4qooZocYJjYOOGCWx8Yjigd+GLoPB4CH70amomkg0yfJBhY5WAzDMaULQ1kWcjpJb9s0TifpbRuSrzY4fkwW7GAet7TNc5xH5VflswLwy2kV1Tf5rcA2lrK9oQJVCxbDm2/n4pfTzf1C8pTM0G6dThKzYSlIW4t51IWhjkwl7k5dUy+N08ovjtFsMDr8qlsGQkREJPMZwC8UVad2SwPRJvYg7EVl4LOBT6o9pWEuNn9yVT6p0WMkNXJrmz7lRT+9FvwJh/us25t8HkWUG1rP5Xmsujh1jeZisz038u5Tu7XVi1+u0ShJabecYjDcLw88SJlVLRuhvwzPkYXUj+xDCNBTyyctcQ9/pnw3HktdGNLYNAbPcV/55ZqSnW2AuqgBQcQQKhERkSQFSaExgMIZKqMHEqBgYRwGYswJmBERoWAkME1RnVodIN7siqxS5GfTXshQFeAv9ha1iNxuJLMHvPZxVhT7lEg0Zje3GgkgXrwt23tal7SvJZ3oFuXlNnbnlQuFd6de5MDmDQC7dRIMkJTxhcpwq/DabVbEyY6TFlCi5duYz1Zuz3CEo63RWMbR5P5UkKM28xrDQns5LfIpzW0XXXYRJHOkNfXXHvF3+9Zswf9xJX0pWskS4kcCNZdeJ34fCOGM93IHjoqovMJbxP9y3DCE6b0I7Uwl7NsAgrcOJEO4vw4IA8/mSvFIlnSN6H6RnzMTnrCtohAW6dHzA0FxieNy+EEoO3WIZ6vURUCHMqXAzhrUcS5Yds4nPrQG4jV4EEjYac4yDGH9mE3xcqTVJTuGZMVAyXmXW7hrmfBgcVN6HGNUqdpFbZPwcDbpnPq8Jlr7fwyVZk/PUf+n/Iw31la+58g+0Nysw/0GIkmI+JzJ7MfIlevuqh8RZ61dLqpRK+BihXsl4OPEAgoKguKuf1mKKHTffkNPIF71Z/QoT3E0ag==",
+    "text": "Begin WereChangeScript\r\n\r\n;THIS SCRIPT WILL CHECK THE TIME OF DAY FOR WEREWOLF PLAYERS, CHANGE THEM INTO WOLF FORM, AND CHANGE THEM BACK\r\n;AT LEAST IN THEORY\r\n\r\n\r\nshort makewolf\r\nshort fadecontrol\r\nshort firstdream\r\nfloat timer\r\nfloat timer2\r\nshort dreamcount\r\nshort sleeping\r\nshort isfading\r\nshort isday\r\n\r\n\r\nif ( PCWerewolf != 1 ) ;DON'T RUN IF PLAYER ISN'T WEREWOLF\r\n\treturn\r\nendif\r\n\r\n;for Werewolf handling\r\nif ( PCKnownWerewolf == 1 )\r\n\tif ( PCKnownReset != 1 )\r\n\t\tset PCKnownReset to 1\r\n\tendif\r\nendif\r\n\r\nif ( GetPCinJail == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetPCTraveling == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( makewolf == 2 )\r\n\tif ( GetWerewolfKills != 0 )\r\n\t\tset werehungerScript.imawere to 0\r\n\t\tset werehungerScript.reset to 0\r\n\t\tset werehungerScript.nexthour to 0\r\n\t\tset werehungerScript.curhour to 0\r\n\t\tset werehungerScript.realtime to 0\r\n\t\tset werehungerScript.curhealth to 0\r\n\t\tset werehungerScript.newhealth to 0\r\n\t\tStopScript werehungerScript\r\n\t\tMessageBox \"La carne y la sangre de tu presa te ha dado fuerzas para otra noche.\"\r\n\t\tStopScript werehungerScript      ;REMOVE THE BLOODLUST ONCE AN NPC IS KILLED\r\n\t\tset makewolf to 0\r\n\t\tPlayer->AddSpell \"werewolf regeneration\"\r\n\t\tPlayer->AddSpell \"werewolf resists\"\r\n\tendif\r\nendif\r\n\r\nif ( makewolf == 1 ) \r\n\tif ( sleeping == 1 )\r\n\t\tset timer to 5\r\n\tendif\r\n\tif ( timer < 5 )\r\n\t\t;MessageBox \"INCREMENTING TIMER\"\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\treturn\r\n\tendif\r\n\r\n\tif ( fadecontrol == 0 ) \t\t\t\t\t;FADE THE PLAYER BACK IN, MAKE WOLF\r\n\t\tif ( firstdream == 0 )\r\n\t\t\tPlayBink \"bm_werewolf1.bik\" 1\t;PLAY FIRST WEREWOLF CHANGE DREAM\r\n\t\t\t;MessageBox \"SHOULD NOW PLAY FIRST CHANGE DREAM BINK\"\r\n\t\t\tPlayer->RemoveSpell \"werewolf blood\"\r\n\t\t\tset firstdream to 1\r\n\t\telseif ( firstdream == 1 )\r\n\t\t\tif ( GetJournalIndex BM_SkaalAttack >= 30 )\r\n\t\t\t\tif ( dreamcount == 0 )\r\n\t\t\t\t\tif ( GetJournalIndex BM_BearHunt1 >= 100 )\r\n\t\t\t\t\t\tif ( GetJournalIndex BM_FrostGiant1 == 0 )\r\n\t\t\t\t\t\t\t;MessageBox \"SHOULD PLAY THIRD QUEST DREAM\"\r\n\t\t\t\t\t\t\tbm_ex_karstaag_dooropen->Enable\r\n\t\t\t\t\t\t\tbm_ex_karstaag_doorclosed->Disable\r\n\t\t\t\t\t\t\tPlayBink \"bm_frostgiant1.bik\" 1\r\n\t\t\t\t\t\t\tJournal BM_FrostGiant2 10\r\n\t\t\t\t\t\t\tset dreamcount to 3\r\n\t\t\t\t\t\telse\r\n\t\t\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK3\"\t\r\n\t\t\t\t\t\tendif\r\n\t\t\t\t\telseif ( GetJournalIndex BM_Ceremony1 >= 100 )\r\n\t\t\t\t\t\tif ( GetJournalIndex BM_BearHunt1 == 0 )\r\n\t\t\t\t\t\t\t;MessageBox \"SHOULD PLAY SECOND QUEST DREAM\"\r\n\t\t\t\t\t\t\tPlayBink \"bm_bearhunt1.bik\" 1\r\n\t\t\t\t\t\t\tJournal BM_BearHunt2 10\r\n\t\t\t\t\t\t\tset dreamcount to 2\t\r\n\t\t\t\t\t\telse\r\n\t\t\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK2\"\t\r\n\t\t\t\t\t\tendif\r\n\t\t\t\t\telseif ( GetJournalIndex BM_Ceremony2 < 10 )\r\n\t\t\t\t\t\tif ( GetJournalIndex BM_Ceremony1 == 0 )\r\n\t\t\t\t\t\t\t;MessageBox \"SHOULD PLAY FIRST QUEST DREAM\"\r\n\t\t\t\t\t\t\tPlayBink \"bm_ceremony1.bik\" 1\r\n\t\t\t\t\t\t\tJournal BM_Ceremony2 10\r\n\t\t\t\t\t\t\tset dreamcount to 1\r\n\t\t\t\t\t\telse\r\n\t\t\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK1\"\t\r\n\t\t\t\t\t\tendif\r\n\t\t\t\t\tendif\r\n\t\t\t\telseif ( dreamcount == 1 )\r\n\t\t\t\t\tif ( GetJournalIndex BM_Ceremony2 >= 100 )\r\n\t\t\t\t\t\t;MessageBox \"SHOULD PLAY SECOND QUEST DREAM\"\r\n\t\t\t\t\t\tPlayBink \"bm_bearhunt1.bik\" 1\r\n\t\t\t\t\t\tJournal BM_BearHunt2 10\r\n\t\t\t\t\t\tset dreamcount to 2\r\n\t\t\t\t\telseif ( GetJournalIndex BM_Ceremony2 == 50 )\r\n\t\t\t\t\t\t;MessageBox \"SHOULD PLAY FIRST DREAM RESOLUTION\"\r\n\t\t\t\t\t\tset werewolfclawmult to 35\r\n\t\t\t\t\t\tPlayBink \"bm_ceremony2.bik\" 1\r\n\t\t\t\t\t\tJournal BM_Ceremony2 100\r\n\t\t\t\t\telse\r\n\t\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK4\"\r\n\t\t\t\t\tendif\r\n\t\t\t\telseif ( dreamcount == 2 )\r\n\t\t\t\t\t;MessageBox \"CHECKED BEARHUNT JOURNAL\"\r\n\t\t\t\t\tif ( GetJournalIndex BM_BearHunt2 >= 100 )\r\n\t\t\t\t\t\t;MessageBox \"SHOULD PLAY THIRD QUEST DREAM\"\r\n\t\t\t\t\t\tbm_ex_karstaag_dooropen->Enable\r\n\t\t\t\t\t\tbm_ex_karstaag_doorclosed->Disable\r\n\t\t\t\t\t\tPlayBink \"bm_frostgiant1.bik\" 1\r\n\t\t\t\t\t\tJournal BM_FrostGiant2 10\r\n\t\t\t\t\t\tset dreamcount to 3\r\n\t\t\t\t\telseif ( GetJournalIndex BM_BearHunt2 == 50 )\r\n\t\t\t\t\t\t;MessageBox \"SHOULD PLAY SECOND DREAM RESOLUTION\"\r\n\t\t\t\t\t\tPlayBink \"bm_bearhunt2.bik\" 1\r\n\t\t\t\t\t\tJournal BM_BearHunt2 100\r\n\t\t\t\t\t\tPlayer->AddSpell bm_SummonBonewolf\r\n\t\t\t\t\telse\r\n\t\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK5\"\r\n\t\t\t\t\tendif\r\n\t\t\t\telseif ( dreamcount == 3 )\r\n\t\t\t\t\tif ( GetJournalIndex BM_FrostGiant2 == 100 )\r\n\t\t\t\t\t\t;MessageBox \"SHOULD PLAY PRE-ENDGAME DREAM\"\r\n\t\t\t\t\t\tPlayBink \"bm_wereend.bik\" 1\r\n\t\t\t\t\t\tJournal BM_WildHunt 25\r\n\t\t\t\t\t\tPlayer->PositionCell -11.328 -134.609 -107.016 180 \"Solstheim, Glaciar Mortrag: Entrada\"\r\n\t\t\t\t\t\tStartScript wildhuntStartScript\r\n\t\t\t\t\t\tset dreamcount to 4\r\n\t\t\t\t\t\treturn\r\n\t\t\t\t\telseif ( GetJournalIndex BM_FrostGiant2 == 70 )\r\n\t\t\t\t\t\t;MessageBox \"SHOULD PLAY THIRD DREAM RESOLUTION\"\r\n\t\t\t\t\t\tPlayBink \"bm_frostgiant2.bik\" 1\r\n\t\t\t\t\t\tJournal BM_FrostGiant2 100\r\n\t\t\t\t\t\tPlayer->AddSpell bm_hunterwind\r\n\t\t\t\t\telse\r\n\t\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\t\t\t;MessageBox \"SHOULD NOW PLAY SHORTER CHANGE DREAM BINK6\"\r\n\t\t\t\t\tendif\r\n\t\t\t\telseif ( dreamcount == 4 )\r\n\t\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\t\tendif\t\t\t\t\r\n\t\t\telse\r\n\t\t\t\tPlayBink \"bm_werewolf2.bik\" 1\t;PLAY SHORTER WEREWOLF CHANGE DREAM\r\n\t\t\tendif\r\n\t\tendif\r\n\t\tif ( Player->IsWerewolf == 0 )\r\n\t\t\tPlayer->BecomeWereWolf\r\n\t\t\tStartScript werehungerScript\r\n\t\t\tset werehungerScript.imawere to 1\r\n\t\t\tPlayer->AddSpell \"werewolf vision\"\r\n\t\t\tPlayer->SetWereWolfAcrobatics\r\n\t\tendif\r\n\t\tif ( sleeping == 0 )\r\n\t\t\tFadeIn 5\r\n\t\telse\r\n\t\t\tWakeUpPC\r\n\t\tendif\r\n\t\tset fadecontrol to 1\r\n\t\tset timer to 0\r\n\t\treturn\r\n\telseif ( fadecontrol == 1 ) ; GIVE CONTROLS AFTER FADE IN, ADD BLOODLUST\r\n\t\tset makewolf to 2\r\n\t\tset sleeping to 0\r\n\t\tif ( GetJournalIndex BM_WildHunt != 25 )  ;SO PLAYER DOESN'T GET CONTROL AT ENDGAME\r\n\t\t\tEnablePlayerControls\t\r\n\t\tendif\r\n\t\tset fadecontrol to 0\r\n\t\treturn\r\n\tendif\r\n\t;MessageBox \"MAKEWOLF IS ONE NOW AND IT JUST RAN THROUGH THAT PART\"\r\nendif\r\n\t\t\r\nset isday to 0\r\nif ( GameHour < 21 ) ;CHECK THAT IT'S NIGHT\r\n\tif ( GameHour > 6 )\r\n\t\tset isday to 1\r\n\tendif\r\nendif\r\n\r\nif ( isday == 1 )\r\n\tif ( fadecontrol == 2 )\r\n\t\tset timer2 to ( timer2 + GetSecondsPassed )\t\t\t\r\n\t\tif ( timer2 > 5 )\t\t\t\t\r\n\t\t\tEnablePlayerControls\r\n\t\t\tset fadecontrol to 0\r\n\t\t\tset timer2 to 0\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( isday == 1 )\r\n\tif ( Player->IsWerewolf == 1 )\t;CHANGE PLAYER BACK WHEN IT'S DAYTIME\r\n\t\tDisablePlayerControls\r\n\t\tif ( MenuMode == 1 )\r\n\t\t\tif ( isfading == 0 )\r\n\t\t\t\tset sleeping to 1\r\n\t\t\tendif\r\n\t\tendif\r\n\t\tif ( sleeping == 0 )\r\n\t\t\tif ( fadecontrol == 0 )\r\n\t\t\t\tFadeOut 5\r\n\t\t\t\tset isfading to 1\r\n\t\t\t\tset fadecontrol to 1\r\n\t\t\tendif\r\n\t\t\tif ( timer2 < 5 )\r\n\t\t\t\tset timer2 to ( timer2 + GetSecondsPassed )\r\n\t\t\telse\r\n\t\t\t\tif ( fadecontrol == 1 )\t\r\n\t\t\t\t\tPlayer->RemoveSpell \"werewolf vision\"\r\n\t\t\t\t\tPlayer->RemoveSpell \"werewolf regeneration\"\r\n\t\t\t\t\tPlayer->RemoveSpell \"werewolf resists\"\r\n\t\t\t\t\tPlayer->UndoWerewolf\r\n\t\t\t\t\tset werehungerScript.imawere to 0\r\n\t\t\t\t\tset werehungerScript.reset to 0\r\n\t\t\t\t\tset werehungerScript.nexthour to 0\r\n\t\t\t\t\tset werehungerScript.curhour to 0\r\n\t\t\t\t\tset werehungerScript.realtime to 0\r\n\t\t\t\t\tset werehungerScript.curhealth to 0\r\n\t\t\t\t\tset werehungerScript.newhealth to 0\r\n\t\t\t\t\tStopScript werehungerScript\r\n\t\t\t\t\tset makewolf to 0\r\n\t\t\t\t\tset fadecontrol to 2\r\n\t\t\t\t\tset timer2 to 0\r\n\t\t\t\t\tFadeIn 5\r\n\t\t\t\t\tset isfading to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\telseif ( sleeping == 1 )\r\n\t\t\tPlayer->RemoveSpell \"werewolf vision\"\r\n\t\t\tPlayer->RemoveSpell \"werewolf regeneration\"\r\n\t\t\tPlayer->RemoveSpell \"werewolf resists\"\r\n\t\t\tPlayer->UndoWerewolf\r\n\t\t\tset werehungerScript.imawere to 0\r\n\t\t\tset werehungerScript.reset to 0\r\n\t\t\tset werehungerScript.nexthour to 0\r\n\t\t\tset werehungerScript.curhour to 0\r\n\t\t\tset werehungerScript.realtime to 0\r\n\t\t\tset werehungerScript.curhealth to 0\r\n\t\t\tset werehungerScript.newhealth to 0\r\n\t\t\tStopScript werehungerScript\r\n\t\t\tset makewolf to 0\r\n\t\t\tset timer to 0\r\n\t\t\tset timer2 to 0\t\r\n\t\t\tWakeUpPC\r\n\t\t\tset fadecontrol to 2\r\n\t\t\treturn\t\r\n\t\tendif\r\n\tendif\r\n\treturn\r\nendif\r\n\r\nif ( Player->IsWerewolf == 0 )\t\t;CHECK THAT PLAYER ISN'T ALREADY WERE-FORM\t\r\n\tset makewolf to 1\r\n\t;MessageBox \"MAKEWOLF IS 1. PLAYER SHOULD LOSE CONTROL AND FADE\"\r\n\tDisablePlayerControls ;TAKE PLAYER CONTROL, FADE OUT\r\n\tif ( MenuMode == 1 )\t\r\n\t\tset sleeping to 1\r\n\telse\r\n\t\tset sleeping to 0\r\n\t\tset timer to 0\r\n\t\tFadeOut 5\r\n\tendif\r\n\treturn\r\nelseif ( Player->IsWereWolf == 1 )\r\n\treturn\r\nendif\r\n\t\r\nEnd WereChangeScript\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "WolfDoorScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 1198,
+      "variables_length": 24
+    },
+    "variables": "KLUv/QBY4QAAGAAAAGNvbnRyb2x2YXIAYnV0dG9uAHRpbWVyAA==",
+    "bytecode": "KLUv/QBYLRYANi+OPVBtkg6E8nksVtWURWTZQczMTAQv1DaRuzUpN//dNqQk5QAtCx5ObQQYvhTxf6lFBWK4ecCHLeLvNvuzv3d2AHgAiQBHFu1bdp2zPkoNv+8OJc5r6uucG0pfn+es4famL+EOh3BNXrvmcbWp9JIrJ+JFlipd863TKssvR/fIfRJnYhdyzS8Ki1g6FTm2L0rY2lV6875No7AiXNTHM5mr1bcAWBkHRm7RWBnLshhgnsn88pFb1spQ6qJErRHLs4YOpZLEObFPyIbSDZLkbqgozcVcbeQQQCU3TTNXcmEDQ014O3kWTBxS15GU9R07p9FPHKY+z3Fy+jrHxKacs2lVQl0U5/Q4tU7LFr6g0USfh7kvLm7O+5Xeusqe5/o8jjv3SEynn2M7y7NTERKH1Gkk3jMp+tx0gKNDKYjbk1Z4eMNp9dgaQw7xRh/Jm56z5MyJWL4xRHkuCsRysSqLAcaBRX9jrQx1UTByDGXRCwMz4APkGQnHEB3GaccohMhQQUD+gmLkCJblYgBzCZW1KphbqNULA9o8/OpN+HPcD6rAg44EOeYU0XgEiKiZBII/BDg6FNRIog2v00uOiftrLcuypKSojQbHHOPgGu+GIhAktqb9E4dT6ze6mtdW0XgPTjatSk47KlJF1OeiLpbGB8fy8kffOpxWp2XvE5cscsixSPMpnuetGuzzMg12hMd9bwyHOBs5nNg0yHkj56xBbS4KgkUlJUURuJwAmSJ1jqNzslzutLoEDzoSFDUgMEJiiCB3kDpehI4cfhGlJdDFORh4c8Y2CbjlaSBXLHxNN9Fj9G3y/AzVNySeLteQqvSsm8eKIyDe/mc8bvIETgDUaoXPkCTAdxMmXDJjBLJxMu1fWBMv87GBOWQu7+bFDm+rifgL3/B/ETMwY/2DmbePRXO3wc5qVQLa5cRuOrU8Ead8HGgoeQ==",
+    "text": "Begin WolfDoorScript\r\n\r\nShort controlvar\r\nShort button\r\nFloat timer\r\n\r\nIf ( MenuMode == 1 )\r\n\tReturn\r\nEndif\r\n\r\nIf ( OnActivate == 1 )\r\n\tIf ( controlvar == 0)\r\n\t\tMessageBox \"Algunos me llaman la Perdición de Hrothmund, con dientes de medianoche y melena de luz de luna. Soy el lobo que sólo puede domar un alma si pronuncia mi nombre. ¡Pero di la verdad, porque quienes mienten no ganan riquezas! Contesta erróneamente y mi helada puerta quedará cerrada por siempre. ¿Cuál es mi nombre?\", \"Dyrisblod\", \"Rasendande\", \"Ondjage\", \"Hvitdomme\", \"No dices nada y te alejas.\"\r\n\t\tSay \"vo\\misc\\wolfdoor.mp3\",\"Una voz en auge llama.\"  \r\n\t\tSet controlvar to 1\r\n\telseif  controlvar > 1\r\n\t\tactivate\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_Airship_a >= 20 ) \r\n\tReturn\r\nEndif\r\n\r\nif (controlvar == 1)\r\n\tset button to GetButtonPressed\r\n\tif ( button == -1 )\r\n\t\treturn\r\n\telseif ( button == 2)\t\r\n\t\tMessageBox \"Has dicho la verdad y ganado el juego, porque Ondjage es mi nombre. Has ganado la entrada al Túmulo de Hrothmund.\"\r\n\t\tSay \"vo\\misc\\wolfdoortrue.mp3\",\"Has respondido correctamente.\"  \r\n\t\tset controlvar to 2\r\n\t\tJournal BM_Airship_a 20\r\n\telseIf ( button == 4)\r\n\t\tMessageBox \"No has hablado y te has alejado. Es una acción sabia si no sabes qué decir. Podrás intentarlo de nuevo.\"\r\n\t\tSay \"vo\\misc\\wolfdoornone.mp3\",\"No has respondido\"  \r\n\t\tset controlvar to 0\r\n\telse\r\n\t\tMessageBox \"Pedí la verdad pero has mentido, así que la entrada se te ha denegado. Túmulo de Hrothmund estará por siempre sellado.\"\r\n\t\tSay \"vo\\misc\\wolfdoorfalse.mp3\",\"No has respondido correctamente.\"  \r\n\t\tset controlvar to -1\r\n\t\tJournal BM_Airship_a 10\r\n\tEndif\r\nEndif\r\n\r\nEnd WolfDoorScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "bloodmoonScript",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 192,
+      "variables_length": 7
+    },
+    "variables": "KLUv/QBYWQAABwAAAGRvT25jZQA=",
+    "bytecode": "KLUv/QBY/QMA5AbAAAAABgEEGyBYzRAgZA5CTV9Gcm9zdEdpYW50MSA+PSA3MAYBAgkgcwEAID09IDC3EQUBcwEAAiAxCQEJATIFGQtCTV9XaWxkSHVudCA+PSAxMDG4MgkBHBAPYmxvb2Rtb29uU2NyaXB0CQEBAQUAQGB1OAEMDSCFd1BBAQ==",
+    "text": "Begin bloodmoonScript\r\n\r\nshort doOnce\r\n\r\nif ( GetJournalIndex BM_FrostGiant1 >= 70 )\r\n\tif ( doOnce == 0 )\r\n\t\tTurnMoonRed\r\n\t\tset doOnce to 1\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_FrostGiant2 >= 70 )\r\n\tif ( doOnce == 0 )\r\n\t\tTurnMoonRed\r\n\t\tset doOnce to 1\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_WildHunt >= 100 )\r\n\tif ( doOnce == 1 )\r\n\t\tTurnMoonWhite\r\n\t\tset doOnce to 2\r\n\tendif\r\n\tStopScript bloodmoonScript\r\nendif\r\n\r\n\r\n\r\n\r\nEnd bloodmoonScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "dbFixScript",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 195,
+      "variables_length": 6
+    },
+    "variables": "KLUv/QBYUQAABgAAAGRibmV3AA==",
+    "bytecode": "KLUv/QBY1QQAogggJ3BV0wF8rv7////LE7QAUWvJ5fFt7tnHxiYvN/MMGraj3zT0u4GdZLahqrU7au3Q+TUOGEJ3dnSg1uxE331ABJJH5xd995iUl/RsSozKJoTqBcN0RLNdLEwlZawINZ+YgBjfxq9KbpuDmhZK5ZmPAdMPzs/QC+i7j4rp0H6qChAIAE8FIOEWURuwKi+Ye+QYxAPn93FQUA==",
+    "text": "Begin dbFixScript\r\n\r\nshort dbnew\r\n\r\nif ( CellChanged == 0 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex TR_dbAttack >= 50 )\r\n\tStopScript dbFixScript\r\n\treturn\r\nendif\r\n\r\nif ( GetPCCell \"Poblado Skaal\" == 1 )\r\n\tif ( dbattack == 1 )\r\n\t\tset dbnew to dbattack\r\n\t\tset dbattack to 0\r\n\tendif\r\nelse\r\n\tif ( dbnew == 1 )\r\n\t\tset dbattack to dbnew\r\n\t\tset dbnew to 0\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd dbFixScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "heartfanghuntScript",
+    "header": {
+      "num_shorts": 6,
+      "num_longs": 0,
+      "num_floats": 5,
+      "bytecode_length": 802,
+      "variables_length": 100
+    },
+    "variables": "KLUv/QBYpQIA4kUSFqCnOU24TEdJzG8kJCnPyad4VVWJkQJUTucfqJwOKicD34Jx1/6wtxmRYOQOIobGvN6DWOJBxrUPtNwAY159B8tmBFuQwAXJIgIAUbLGcAUz",
+    "bytecode": "KLUv/QBYFQ8AtttePkBrmw5fuBPajg3nP8NXl2FAVBXvd8WNXPh3pypiu30NcixJyQmzBGJAGv+/5eEDO0DTpPybAcFif9ztRqQMTwBQAEkAmfWawbQsxLd7y2KaK+1rlmGZrG4soCAsWLZu/FpWoxKz8IXI0jMqBJ5+HqpDN52iHl8ddr+GXSFNjnGNbh5Xhj24WDQAXI8cqhfofsxPggYi4McHO9DoVokbuD0uEihmLxaNALGDlRWsTPN6gplB/SC363WC3Ojp9npRy2q0Yqi8Rb3k9e1eXpcYaS2NdeV1STGMxSqXF7WeyVtUjUosz23HzBxxRBBpqA5fv+kZEIp+Ch4j1bnnJbhnO4pEmk5hxK4+IPY9jDSMm+kOv9tOcoeh247j2Ucc1SNPP+kUdX730PWTNDhFBd0NL+KBKAOzm8zQZH4mszM1jJxTSispXDIRKCIM3BEnXAcE4ZntuIoS1R87sx0FUiY9gSriRvJIpgsBr98EkRi60wQ1xOG+7aQ7cSPd4Swg0CKZqjsyZoBpszBhj2EliOewFjrOrIR4/bmwc8V9SATiFvOG8adSzRjRMPnKMDPA/U0yQ3H7Jh2fTdTi89UdGwaE3u/RFC8ibXkiZOmzwbkybpLU1DkB6qIWA8rsWAMNAgo=",
+    "text": "Begin heartfanghuntScript\r\n\r\nshort doOnce\r\nshort AllowWerewolfForceGreeting\r\nfloat timer\r\nshort playerwolf\r\nshort fangtalk\r\nshort nolore\r\nfloat xpos\r\nfloat ypos\r\nfloat zpos\r\nfloat zrotpos\r\nshort greetOnce\r\n\r\nif ( GetJournalIndex BM_Wildhunt < 30 )\r\n\treturn\r\nendif\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnDeath == 1 )\r\n\tif ( GetJournalIndex BM_WildHunt > 0 )\r\n\t\tMessageBox \"Mientras Corazón-Colmillo respira su último aliento, el anillo de Hircine desaparece de su dedo, encontrando un nuevo dueño.\"\r\n\t\tPlayer->AddItem BM_ring_hircine 1\r\n\t\tJournal BM_WildHunt 69 \r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_WildHunt == 62 )\r\n\tif ( GreetOnce == 0 )\r\n\t\tif ( GetTarget Player == 1 )\r\n\t\t\tset fangtalk to 2\r\n\t\t\tset greetOnce to 1\r\n\t\t\tForceGreeting\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( doOnce == 0 )\r\n\tif ( GetDistance Player <= 1024 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\tif ( timer > 1 )\r\n\t\t\tif ( player->IsWerewolf == 0 )\r\n\t\t\t\tStopCombat Player\r\n\t\t\t\tSetFight 0\r\n\t\t\t\tset playerwolf to 0\r\n\t\t\t\tForceGreeting\r\n\t\t\t\tset timer to 0\r\n\t\t\t\tset doOnce to 1\r\n\t\t\telseif ( player->IsWerewolf == 1 )\r\n\t\t\t\tset playerwolf to 1\r\n\t\t\t\tForceGreeting\r\n\t\t\t\tset timer to 0\r\n\t\t\t\tset doOnce to 1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( fangtalk == 0 )\r\n\treturn\r\nendif\r\n\r\nif ( fangtalk == 1 )\r\n\tif ( GetDistance Player <= 512 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\tif ( timer > 2 )\r\n\t\t\tset fangtalk to 2\r\n\t\t\tForceGreeting\r\n\t\t\treturn\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( fangtalk == 3 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 3 )\r\n\t\tset fangtalk to 4\r\n\tendif\r\nendif\r\n\r\nif ( fangtalk == 4 )\r\n\tSet xpos to ( GetPos X )\r\n\tSet ypos to ( GetPos Y )\r\n\tSet zpos to ( GetPos Z )\r\n\tSet zrotpos to ( GetAngle Z )\r\n\tPlaceItem bm_wereeffect xpos ypos zpos zrotpos\r\n\tBecomeWerewolf\r\n\tStartCombat Player\r\n\tset fangtalk to 5\r\nendif\r\n\r\n\r\n\r\n\r\nEnd heartfanghuntScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "hircine1Script",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 5,
+      "bytecode_length": 1103,
+      "variables_length": 36
+    },
+    "variables": "KLUv/QBYQQEAJAAAAHNwZWVjaAB0aW1lcgBwb3N4AHBvc3kAcG9zegBwb3Nyb3R6AA==",
+    "bytecode": "KLUv/QBYpRYAljKZP0Btkw43glEGyp5/sI5hGIaBdQxzQw9qZEuYlZsaLrFELiG+jsdZUjc5xd6uIWWuETXIkv+kCFsVGYvTjahtEoQAgAB7AC8/75D13vf8PpP+NtfRp1ePSxo5Pee0Nr5DrBxtf3lNz3eozyRJdtxZ1/bkrd4ULnWWtGuEyVe7xm0wxOpp/baMrYdZvUOWtvdeuLQtO/reO6tLklRV1QS24ZMj0kaEV9WeGxGxOB2mdpsOm6GAhoGNCmZhF5aAwSNEeMT6F8YsUWSBIU/PyRHuBPXtUHC0gX4CwjxoNA6E/EJhFo0Fu8Cc0JwSsWYViRdudY2t16YT3Okar/1tPa/noGdnlrz8XNtZ+9uSs+x5p8elk3jQJUnqZMbmtPCsJs6p9fmuHdf502de5oePfc9ZbzsWQBOS5O14pvWlY/VYFbS9L8fZkZye9/a6Gk+in78EuaTcgVNfnIPeyhz3DkOx9b2tFyf77axnXkZeK0mgWjt1Nr1A/CS+pPOZbe5lJ+ipm6CzrueeEarjDsyPJ7wuPN87OUJ11vMhzgiVKajXfi/H7f3ASy8QvJ5ntmVz1/SmUEEu8ban7dDk5cefPt2U1Rc6K6cHjLELu0DAkNB0YFILIqdWhxqbs4oEWAaGhGZ6iJdUBsvAmIAuN3B303YfhwCMAUyJFCkiBBFeHu05DSIbjgCYERpp4xIAMIuCYwaEPGLUMSJGscoDDHbxIIoqVBRZUFFUQUURhYqTUpQq64jIhkOAhggHFHYRccBkVDhYbKigWCUKwWCE3BJRKFZhFwcNALALdmmgnwmXdloPR6jtqZ8HKiBgIhmi2wMYlI50UoMimOEXErX87F/mOAL7SAn3H2GcbKVoyr2UInrCrHZG9dsASqEx95oxuyn3AFRpCC9SHAGIkiyg9kDQoWJr2om4iDZtNK61DV9Fp+EQpDVEqwSywfgck4O/Tg+jlJCmxg==",
+    "text": "Begin hircine1Script\r\n\r\nshort speech\r\nfloat timer\r\nfloat posx\r\nfloat posy\r\nfloat posz\r\nfloat posrotz\r\n\r\nif ( speech == 0 )\r\n\treturn\r\nendif\r\n\r\nif ( speech == 1 )\r\n\tSay \"Vo\\Misc\\bm_wildhunt1.wav\" \"Ahhh... has llegado. Los demás han estado esperándote durante días. Es hora de mi Caza, en la cual deberás tomar parte. He elegido sólo a los más valiosos para tomar parte. Carius de los Imperiales, Corazón-Colmillo de los Skaal, el gigante de la escarcha Karstaag... y tú. Has probado ser de valía en la casa y por eso se te concede este honor.\" \r\n\tset speech to 2\r\n\tDisablePlayerControls\r\nelseif ( speech == 2 )\r\n\tif ( SayDone == 1 )\r\n\t\tSay \"Vo\\Misc\\bm_wildhunt2.wav\" \"Tú y los demás debéis encontrar el camino hacia el Salón del Cazador. Tened cuidado, porque sólo uno de vosotros se enfrentará al Cazador mientras la Luna Sangrienta ilumina el cielo. Los otros ya han salido, así que sólo tú quedas por comenzar. Ten cuidado, mortal, mis sabuesos están libres y buscan sangre. Tal vez te vea dentro de poco. Ahora ve.\"\r\n\t\tset speech to 3\r\n\tendif\r\nelseif ( speech == 3 )\r\n\tif ( SayDone == 1 )\r\n\t\tset speech to 4\r\n\tendif\r\n\tset posx to ( GetPos X )\r\n\tset posy to ( GetPos Y )\r\n\tset posz to ( GetPos Z )\r\n\tset posrotz to ( GetAngle Z )\r\nelseif ( speech == 4 )\r\n\tPlaceItem BM_wereeffect posx posy posz posrotZ\r\n\tset speech to 5\r\nelseif ( speech == 5 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 1.2 )\r\n\t\tJournal BM_WildHunt 30\r\n\t\tDisable\r\n\t\tStartScript BloodMoonMain\r\n\t\tEnablePlayerControls\r\n\t\t\"falx carius2\"->enable\r\n\t\t;\"falx carius\"->PositionCell 1302.078 124.818 -304.206 1 \"Solstheim, Glaciar Mortrag: Anillo Exterior\"\r\n\t\t;\"falx carius2\"->AiWander 0 0 0 0 0 0\r\n\t\t\"tharsten heart-fang2\"->enable\r\n\t\t;\"tharsten heart-fang\"->PositionCell 1074.465 -1338.750 -271.974 1 \"Solstheim, Glaciar Mortrag: Anillo Interior\"\r\n\t\t;\"tharsten heart-fang\"->AiWander 0 0 0 0 0 0\r\n\t\t;\"tharsten heart-fang\"->AddItem key_hircine2 1\r\n\t\tset speech to 6\r\n\tendif\r\nendif\r\n\r\n\r\nEnd hircine1Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "hircine2Script",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 5,
+      "bytecode_length": 1808,
+      "variables_length": 60
+    },
+    "variables": "KLUv/QBYzQEAAkQNFKA16d9pGwF7u7Yml4Sm+Kqqxk0BIxrjTleoZaeWHWjZgJZ9hVbyqbtj+AgkSEtzUUjrHwQA",
+    "bytecode": "KLUv/QBYTR4Apju5QyCPmg4UCKMAwdMLAoSCBIAEgGQQAhAsnUi2drTdqSdmW0gj3R3sV53ZFIJc8b4Y/EdoWatVCYkLki6pUVnxSRtpewe3AJoApwDnD8RZNATYQmVDZDqq/EAZt4VI6TwesN5OPEwNBjYOhESaRyGWiU3m+ogUKQa3BnQOJ+0YOGlxakBFKlaxipWlogGEFw1CSYMw0iCMWsVY05gph0jpPAE2RGyuj3MenPLKcigUvRU7JyBFahNyDudVfhQybtuQchIBQHarROcGpkiBnMOpMCIFO1galw4Sh0iLE+xYmM4pGLU4xSpWII9g7DiB/MFh7GfESF3ncG6h6LySIgUhhhX8FZ+Fi8wqvw9T71w/KaPAER4bCDqvLpFykOEgs83U+9a9Q5T7SycIwkW4rXR2l9/33JQzxuTEzhl/Hp1ygk7nynYz6wV95cuCW5XLiZ0uy2Kf2Xom9bbS6XXbp/yk7J2Dq9zP9jnHX7pyP+tZyl6XPNNcJcvpzXeo4+w9uQ2TrPKV92z+PNvvrft+Zust1vxeCs9kMi/qmykHLZBDx6azuaSMlha44XoELx0njaTRnDNyKPWrGCloJeh8glLHCUb9SkCkrgtjXdcjGHWcYAkG1ICBEzAkCBdYUHNhppgRq6igpQVmsEhorktTbrU5+1fP2YZx9pVzcHC3tVdUOSWcZLn61d53qDtlbvMs6MudY7rYj+Rz/OZXOEmzx83P++tz9myzDZscq3xNTrIslD/t34WT0Jkty2KZXPo5Ywua3DsxxipWVX6gAlGjI/M2GSDXJVo7heWG0Q2UchKBQNS4LlaKDwAf16UTkYfHdamj47q0Xl0a8piiPMNVTpaNTtA5zr4YZeyh2vytkjf6kXvhKz+Tr8kz0+t4q5/Y9N6zY8kYnuH4Ij0rxl4vZ58d4rrnmLW/D18W8rvRyX2+dd9s1ks+V7pVMtUknyv5zLYPc/w2idJHFKnNZXNdgnHk8HJhpJZfqGFIiCARERIhCRK0oCl0kCKRqaIeEiAhsqJlSiIxkxTZ2jqiONjghueksbKlLCZ9ZKFTTKfndPD7rfbv4q8lGZ201Cr5k4+4H+rGKVOrmVrQ9l9DytZAyP+RomuPu5unlV2Dc5dewexEZ1hplcHF+TzqxZGdYclfAko5dXWE6DHjsmccLBzdcZ3kGqbhyNakcXO6b1L3GsizVeRBUnZkO44w9wlMvshvoht5dQXxuoolm5e5yIGmmXaemEmNQuEs0XzFMoUJPMWzlBH7y74AkSEOnd4AA+F/IX1wjIpcfo+p",
+    "text": "Begin hircine2Script\r\n\r\nshort speech\r\nshort messageOn\r\nshort button\r\nshort aspect\r\nfloat posx\r\nfloat posy\r\nfloat posz\r\nfloat posrotz\r\nfloat timer\r\n\r\nif ( GetDisabled == 1 )\r\n\tif ( speech < 6 )\r\n\t\tset speech to 6\r\n\tendif\r\nendif\r\n\r\nset posx to ( GetPos X )\r\nset posy to ( GetPos Y )\r\nset posz to ( GetPos Z )\r\nset posrotz to ( GetAngle Z )\r\n\r\nif ( speech == 6 )\r\n\tif ( GetJournalIndex BM_WildHunt == 82 )\r\n\t\t;if ( player->GetDistance BM_mazegate_03 <= 1200 )\r\n\t\tif ( GetDistance Player <= 512 )\r\n\t\t\tPlaceItem bm_wereeffect posx posy posz posrotz\r\n\t\t\tset speech to 7\r\n\t\t\tDisablePlayerControls\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( speech == 7 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 1.2 )\r\n\t\tEnable\r\n\t\tset speech to 8\r\n\t\tset timer to 0\r\n\tendif\r\nendif\t\r\n\r\nif ( speech == 8 )\r\n\tSay \"Vo\\Misc\\bm_wildhunt3.wav\" \"Así que eres tú... Has escapado a mis sabuesos y vencido a los demás oponentes. Esperaba que ganara el gigante, pero no importa. Has probado cazar con valía y has ganado el mayor honor que puede concederse a un mortal: Ahora serás mi presa.\"\r\n\tset speech to 9\r\nelseif ( speech == 9 )\r\n\tif ( SayDone == 1 )\r\n\t\tSay \"Vo\\Misc\\bm_wildhunt4.wav\" \"Pero te pregunto: Qué es lo que hace grande a un cazador? Su fuerza? La velocidad de sus golpes? O es el engaño, la habilidad de ser más astuto que la presa? Contéstame, mortal, y decide tu destino.\"\r\n\t\tset speech to 10\r\n\t\tJournal BM_WildHunt 85\r\n\t\treturn\r\n\tendif\r\nelseif ( speech == 10 )\r\n\tif ( SayDone == 1 )\r\n\t\tMessageBox \"Qué es lo que hace grande a un cazador?\" \"Fuerza\" \"Velocidad\" \"Engaño\"\r\n\t\tset messageOn to 1\r\n\t\tset speech to 11\r\n\tendif\r\nendif\r\n\r\nif ( speech == 11 )\r\n\tif ( messageOn == 1)\r\n\t\tset button to GetButtonPressed\r\n\t\tif ( button >= 0 )\r\n\t\t\tset messageOn to 0\r\n\t\tendif\r\n\r\n\t\tif ( button == 0 )\r\n\t\t\tset aspect to 1\r\n\t\t\tJournal BM_WildHunt 87\r\n\t\telseif ( button == 1 )\r\n\t\t\tset aspect to 2\r\n\t\t\tJournal BM_WildHunt 88\r\n\t\telseif ( button == 2 )\r\n\t\t\tset aspect to 3\r\n\t\t\tJournal BM_WildHunt 89\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( speech == 11 )\r\n\tif ( aspect > 0 )\r\n\t\tset speech to 12\r\n\tendif\r\nendif\r\n\r\nif ( speech == 12 )\r\n\tif ( aspect > 0 )\r\n\t\tSay \"Vo\\Misc\\bm_wildhunt5.wav\" \"Lo que has elegido será tu destino. El enfrentarte a mi en toda mi gloria no sería justo, así que te enfrentarás a uno de mis aspectos: el que has elegido. Tenemos poco tiempo. La Luna Sangrienta está cerca del horizonte. Prepárate, mortal, para ser mi presa.\"\r\n\t\tset speech to 13\r\n\tendif\r\nelseif ( speech == 13 )\r\n\tif ( SayDone == 1 )\r\n\t\tPlaceItem bm_wereeffect posx posy posz posrotz\r\n\t\tset speech to 14\r\n\t\tset timer to 0\r\n\tendif\r\nendif\r\n\r\nif ( speech == 14 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 1.2 )\r\n\t\tDisable\r\n\t\tset speech to 15\r\n\tendif\r\nendif\r\n\r\nif ( speech == 15 )\r\n\tEnablePlayerControls\r\n\tif ( aspect == 1 )\r\n\t\t\"bm_hircine_straspect\"->Enable\r\n\t\tset speech to 16\r\n\telseif ( aspect == 2 )\r\n\t\t\"bm_hircine_spdaspect\"->Enable\r\n\t\tset speech to 16\r\n\telseif ( aspect == 3 )\r\n\t\t\"bm_hircine_huntaspect\"->Enable\r\n\t\tset speech to 16\r\n\tendif\r\nendif\t\t\r\n\r\n\r\nEnd hircine2Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "hircineringScript",
+    "header": {
+      "num_shorts": 7,
+      "num_longs": 0,
+      "num_floats": 3,
+      "bytecode_length": 1168,
+      "variables_length": 87
+    },
+    "variables": "KLUv/QBYVQIAMoUQFZC1bSI3IiHI0mCigBBc437///+rpD4yvblyyoH6Kdx0jEemNmf4XOvzaIHtYBCKI34dSQC/kI/clMwTvqS6h20jAQBKlCY=",
+    "bytecode": "KLUv/QBYnRAARhlVOjBtmw7AwDwMDIw4pYGQAg8KGeFId6YNB+GZ1xr69bwHeia7U0NEs4+OsccAMe180O+WPn63LfvvnWRCAEEASwBN2/RTzIHTERBcUwVyY1HIrIzLCseuy9pQv+QzanJ8UnLKBmrgUTcfnTd6Xgl6HS0hrWP0pjv9omNgXN98tFf1wSF+1YV1yExKYPAAkrnE3uhNXdM3/aYFHVSh6BHxXPPoQLxwPj4SkWRHelM4/SI3zNXPRPOnnn5tPgKIjtKbuuknPa3yszwhYAVWJAhEBiqTG2lBZgQ2mDUtDY9ABSAPmdxAXRjWASgghS9YGgimjgkbGg8UwXKM47wTfySaq6tD1JXftM7Q0fHAp0uUw/ZEGWBvBNe5gBcWjhaTyYdX4XgdKy7u8gSRh1daOxfVVh0jad7IVY8Pr0UA5ZWp8qtMx1xb9di8E78848Ay5AaVcTKPaFWowVilTNGQFpSUJMMakCKZObMDEqjjUIt1xpqZYCyzWj8D/VOAyIU2ZOIsoNWnjNHiw+KIeNKNRFjMzZCHWTCtcTkvOrtvv5EZ8ST0MhUdkq+aaMLL3YFjKjeSugu0+3CzAdFIm1o18nKJWHMb8DJf64TN51KjyRBunurbJt7b5NdbvAbxzcgyRd774Uqa9BlOcNbc3DZh2nrTfZQ6lndzsapvy2kyFDWHiV9xz1x4XRUrHmi8Iie9Ut4f",
+    "text": "Begin hircineringScript\r\n\r\nshort button\r\nshort MessageOn\r\nshort messageOnce\r\nshort doOnce\r\nshort OnPCEquip\r\nshort reset\r\nshort usering\r\nfloat timer\r\nfloat hourcheck\r\nfloat changetime\r\n\r\nif ( OnPCEquip == 0 )\r\n\tset reset to 0\r\nendif\r\n\r\nif ( reset == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnPCEquip == 1 )\r\n\tif ( reset == 0 )\r\n\t\tif ( messageOnce == 0 )\r\n\t\t\t;Set OnPCEquip to 0\r\n\t\t\tMessageBox \"Deseas usar el anillo de Hircine?\" \"Sí\" \"No\"\r\n\t\t\tset messageOn to 1\r\n\t\t\tset messageOnce to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( messageOn == 1)\r\n\r\n\tset button to GetButtonPressed\r\n\r\n\tif ( button >= 0 )\r\n\t\tset messageOn to 0\r\n\tendif\r\n\r\n\tif ( button == 0 )\r\n\t\tset usering to 1\r\n\t\t;set reset to 1\t\t\r\n\t\t\t\r\n\telseif ( button == 1 )\r\n\t\tset reset to 1\r\n\t\tset messageOnce to 0\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\nif ( usering == 1 )\r\n\tif ( OnPCEquip == 1 )\r\n\t\tif ( MenuMode == 0 )\r\n\t\t\tDisablePlayerControls\r\n\t\t\tFadeOut 5\r\n\t\t\tset usering to 2\r\n\t\t\tSet OnPCEquip to 0\r\n\t\t\tset messageOnce to 0\r\n\t\t\tif ( PCWerewolf == 1 )\r\n\t\t\t\tset PCWerewolf to -2\r\n\t\t\tendif\r\n\t\tendif\r\n\telse\r\n\t\tset usering to 0\r\n\t\tset messageOnce to 0\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\nif ( usering == 2 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 5 )\r\n\t\tPlayBink \"bm_werewolf2.bik\" 1\r\n\t\tset usering to 3\r\n\t\tset timer to 0\r\n\tendif\r\nendif\r\n\r\nif ( usering == 3 )\r\n\tPlayer->BecomeWereWolf\r\n\tPlayer->AddSpell \"werewolf vision\"\r\n\tPlayer->AddSpell \"werewolf regeneration\"\r\n\tPlayer->SetWereWolfAcrobatics\r\n\tFadeIn 5\r\n\tset usering to 4\r\n\tset timer to 0\r\nendif\r\n\r\nif ( usering == 4 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 5 )\r\n\t\tEnablePlayerControls\r\n\t\tset usering to 5\r\n\t\tset hourcheck to ( GameHour + 6 )\r\n\t\tif ( hourcheck > 24 )\r\n\t\t\tset ChangeTime to 1\r\n\t\t\tset hourcheck to ( hourcheck - 24 )\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( usering == 5 )\r\n\tif ( ChangeTime == 0 )\r\n\t\tif ( GameHour > hourcheck )\r\n\t\t\tset usering to 6\r\n\t\t\tset timer to 0\r\n\t\tendif\r\n\telseif ( ChangeTime == 1 )\r\n\t\tif ( GameHour < 6 )\r\n\t\t\tif ( GameHour > hourcheck )\r\n\t\t\t\tset usering to 6\r\n\t\t\t\tset timer to 0\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( usering == 6 )\r\n\tDisablePlayerControls\r\n\tFadeOut 5\r\n\tset usering to 7\r\nendif\r\n\r\nif ( usering == 7 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 5 )\r\n\t\tPlayer->UndoWerewolf\r\n\t\tPlayer->RemoveSpell \"werewolf vision\"\r\n\t\tPlayer->RemoveSpell \"werewolf regeneration\"\r\n\t\tset usering to 8\r\n\t\tset timer to 0\r\n\tendif\r\nendif\r\n\r\nif ( usering == 8 )\r\n\tFadeIn 5\r\n\tset usering to 9\r\nendif\r\n\r\nif ( usering == 9 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 5 )\r\n\t\tEnablePlayerControls\r\n\t\tset reset to 1\r\n\t\tset usering to 0\r\n\t\tset timer to 0\r\n\t\tset ChangeTime to 0\r\n\t\tif ( PCWerewolf == -2 )\r\n\t\t\tset PCWerewolf to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\nEnd hircineringScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "hunter2Script",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 1181,
+      "variables_length": 13
+    },
+    "variables": "KLUv/QBYiQAADQAAAHN0YXRlAG5vbG9yZQA=",
+    "bytecode": "KLUv/QBYbRIA1iF0QyCtNB1gZoxkAJYYm7BCO0wWEAKFAQABBVjBKCHb/7s7bh31rpXBgcEPnn0YIdvJJH59694dyunPVHbcE8KahhZrLXddAGQAYgBXxtMe/dY5Re6psa/M3qPPbhUMv9LW2C6dXcZ3bDnrm+RV6sGPg3RYsAR/XedoVzMBHJas2DJeKznajQCMfIDEEk+sAMLqV8itFlo3aSUIC3024qkTohdglt7jfAgV9Cz1YLgrRxkHbzymYuBDLmJyoYIFEyyFNoUMPUFY6INlVwsRqKdsREdwwZKDV2fw6gEYo/p1nZoRfcqYeLq5eRZl4j1PnVPbZgV9yre8re2RTXI0JZ+yY7kqTt7zMr5GjbtaJDEwHJYkWNUvkMuORaMgDnuKRU/QYWmF6JMGS7DS2OAOrH7x+DLGG2HjoQMJmRAbRLiUAEHVwMf3k8V7nnrrirSX8bZTuvnuvi85KrfOtBSZ7TU2tZWT9j36G0jOym57z9PMPPHEE4UCQri5eVpnbVHeo1Ma7Wrbu5LTmr3GXunsolAvwof1C+Rte3arXMzWGrGTrXJY6INpEOlYwJFYgh4d7kAPDjMHPileWCa8PDBA1UDLgjvMGdB6nhrbcrRmVN5KTV4vIGAiISXHB1BlhFkmCD4h7Iac244JsWb+lNfMUoGiOKo07C/aBQLjA4mOLcWRghH34ZOhi3QagHRfp3kZMkTKBRhGh92y6y2HdZXhBtq9D+8+ghgOSiDMDbgbKA1JEtBFndkbOEGf62XowhkcciFitSc1qhaqEbQdCg==",
+    "text": "Begin hunter2Script\r\n\r\n;THIS SCRIPT SHOULD CAUSE HUNTERS TO HEAD TO TOTEM, THEN HEAD TO DOOR\r\n;SHOULD ALSO GIVE MESSAGE BOXES FOR THESE EVENTS\r\n;SHOULD KEEP COUNT OF HOW MANY ARE KILLED AND GIVE JOURNAL ENTRY FOR COMPLETION AND FAILURE\r\n;SHOULD SEND TOTEM BACK TO CHEST ON NPC DEATH\r\n\r\nshort state\r\nshort nolore\r\n\r\nif ( GetJournalIndex BM_Ceremony2 >= 100 )\r\n\treturn\r\nendif\r\n\r\nif ( huntersdead >= 12 )\r\n\tif ( huntercount == 0 )\r\n\t\tif ( GetJournalIndex BM_Ceremony2 < 50 )\r\n\t\t\tMessageBox \"La oleada de cazadores Skaal ha cesado. Ellos han desistido de la búsqueda del Tótem de la Garra y el Colmillo.\"\r\n\t\t\tJournal BM_Ceremony2 50 \r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( OnDeath == 1 )\r\n\tset huntersdead to ( huntersdead + 1 )\r\n\tset huntercount to ( huntercount - 1 )\r\n\tif ( GetItemCount Misc_BM_ClawFang_UNIQUE > 0 )\r\n\t\tRemoveItem Misc_BM_ClawFang_UNIQUE 1\r\n\t\tChest_ClawFang_Unique->AddItem Misc_BM_ClawFang_UNIQUE 1\r\n\t\tMessageBox \"Con la muerte del cazador Skaal, el Tótem de la Garra y el Colmillo ha retornado mágicamente a su lugar de reposo.\"\r\n\tendif\r\nendif\r\n\r\nif ( state == 0 )\r\n\tAiTravel -15.674 -7223.188 -126.798\r\n\tset state to 10\r\n\r\nelseif ( state == 10 )\r\n\tif ( GetAiPackageDone == 1 )\r\n\t\tif ( GetDistance Chest_ClawFang_Unique <= 128 )\r\n\t\t\tif ( Chest_ClawFang_Unique->GetItemCount Misc_BM_ClawFang_UNIQUE > 0 )\r\n\t\t\t\tAddItem Misc_BM_ClawFang_UNIQUE 1\r\n\t\t\t\tChest_ClawFang_Unique->RemoveItem Misc_BM_ClawFang_UNIQUE 1\r\n\t\t\t\tMessageBox \"Uno de los cazadores Skaal ha encontrado el Tótem de la Garra y el Colmillo.\"\r\n\t\t\t\tset state to 20\r\n\t\t\telse\r\n\t\t\t\tset state to 20\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\n\r\nelseif ( state == 20 )\r\n\tAiTravel 0.989 122.245 -66.969\r\n\tset state to 30\r\n\r\nelseif ( state == 30 )\r\n\tif ( GetAiPackageDone == 1 )\r\n\t\tif ( GetDistance Ex_BM_tomb_door_skaalara <= 256 )\r\n\t\t\tMessageBox \"Uno de los cazadores Skaal ha escapado con el Tótem de la Garra y el Colmillo. Tu misión ha fracasado.\"\r\n\t\t\tJournal BM_Ceremony2 105\r\n\t\t\tset state to 40\r\n\t\t\tDisable\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nEnd hunter2Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "icewallScript",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 512,
+      "variables_length": 32
+    },
+    "variables": "KLUv/QBYIQEAIAAAAGRvT25jZQBidXR0b24ATWVzc2FnZU9uAGxpZ2h0dXAA",
+    "bytecode": "KLUv/QBYZQoANtVGN3C3SQepsqqyEgMgUFVVVQSEtF1tiVxgpBkhXfiyyyNlB9DfX9gwCXFWNj2X/X/FH7b9JZ9sKQM2ADkAOAAtGfOKJeWcmQI0ego9TvHqikgIAGjTnwLpCrstOoR/DdIdY9u66Ex37qOqjwE6hNedd2ybKtOHvK8DVHVJYuRJa1oytaRUVMP6ayD9bJtsDUdMWwb0OIQLbReqjo4TlpmuGnOhLnu+DVixqcp7+hSTyyVlT+fKez6sG6AST3cRojN15j5qFXCUQcRhWsHx/M5U3BeO8ZbFeuxLtlhS8if37AAIdOIpFLvrDuadLkR0CBebjUa8BLpvwarua0CH0Nm2DoIOIVc273abPgfpj7K5T+TMu4Rt69apOqyJAxAAMDTCRumC6NDNiMYqLLIK0hmlyuewbbUZpMB6YdGEYafI2DTWRaEgxyfCjAI=",
+    "text": "Begin icewallScript\r\n\r\nshort doOnce\r\nshort button\r\nshort MessageOn\r\nshort lightup\r\n\r\nif ( doOnce == 0 )\r\n\tPlayGroup idle\r\n\tset doOnce to 1\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( GetJournalIndex BM_Sun < 30 )\r\n\t\tMessageBox \"Esta gran pared de hielo parece ser impenetrable.\"\r\n\telseif ( GetJournalIndex BM_Sun == 30 )\r\n\t\tif ( Player->GetItemCount ingred_eyeball_unique > 0 )\r\n\t\t\tMessageBox \"¿Deseas arrojar el ojo llameante a la pared de hielo?\" \"Sí\" \"No\"\r\n\t\t\tset MessageOn to 1\r\n\t\telse\r\n\t\t\tMessageBox \"La pared de hielo parece ser impenetrable.\"\r\n\t\tendif\r\n\telse\r\n\t\tMessageBox \"La pared de hielo se ha derrumbado.\"\r\n\tendif\r\nendif\r\n\r\nif ( messageOn == 1)\r\n\r\n\tset button to GetButtonPressed\r\n\r\n\tif ( button >= 0 )\r\n\t\tset messageOn to 0\r\n\tendif\r\n\r\n\tif ( button == 0 )\r\n\t\tLoopGroup idle2 0 1\r\n\t\tPlayer->RemoveItem ingred_eyeball_unique 1\r\n\t\tJournal BM_Sun 40\r\n\t\t\t\r\n\telseif ( button == 1 )\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\nif ( lightup == 1 )\r\n\r\n\r\nendif\r\n\r\n\r\nEnd icewallScript\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "karstaagdoor2Script",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 271,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBY5QYAQs4yMmBt0gEwGIQGQRAEQRA4gGNLkF3iiLvVktzaQSNUDbNeUFjIuNfzI6pmNBMcsHFxa3IHqtq0acJaC/x4VvulLhtyeDtfaqmzHNl+3K9Hx1tWy/m7pOCmgjx7+SKz9zJGOPtNj++yd5reY8TKcEuiANrcw/CHW2b1IGa2ZAkpcxmg7kKiH6gyjSg/lhcDwkIA84KJBmhzj6XScMjhTqMrqDJekBc7TClL0pqLiQqNtNGQKaRNBSPHQpYyl4ePMFFWOQTdGURvFGVrKUEEAKZVizzhcq2yS5KgoA==",
+    "text": "Begin karstaagdoor2Script\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( BM_riekling_Krish_UNIQU.opendoor == 1 )\r\n\t\tif ( Player->GetDistance BM_riekling_Krish_UNIQU <= 512 )\r\n\t\t\tActivate\r\n\t\tendif\r\n\telseif ( PCWerewolf == 1 )\r\n\t\tif ( GetJournalIndex BM_FrostGiant2 > 0 )\r\n\t\t\tActivate\r\n\t\tendif\r\n\telse\r\n\t\tMessageBox \"El acceso al castillo está restringido a menos que el señor del castillo de permiso de entrar.\"\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd karstaagdoor2Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "mazegate1Script",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 175,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBY1QQAgkokKYC1zQEzGmAmZE7OJEbi2NsoHREhDkUrbcWGY0PqZc6EVxVZNWrJXCR3u7t2sWU32aVU4XGdUb4r7Td0KiDxrOdPpiwfMKEo3xK/d36H8TlsFy0eP55dpa04w+hdYTv4RYQ6MLWbsIW54U1D90zHSEzdUOLZgPNlmbf2AYDzJVhk9sRPIqs0b+2M4HytRZRSjwEAT2M+AQ==",
+    "text": "Begin mazegate1Script\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( player->IsWerewolf == 0 )\r\n\t\tif ( player->GetItemCount key_hircine1 > 0 )\r\n\t\t\t;Player->PositionCell 202.906 -1771.622 -303.294 180 \"Solstheim, Glaciar Mortrag: Anillo Interior\"\r\n\t\t\tActivate\r\n\t\telse\r\n\t\t\tMessageBox \"Solamente una bestia o alguien con la llave podrá pasar a través de este portal.\"\r\n\t\tendif\r\n\telse\r\n\t\tActivate\r\n\t\t;Player->PositionCell 202.906 -1771.622 -303.294 180 \"Solstheim, Glaciar Mortrag: Anillo Interior\"\r\n\tendif\r\nendif\r\n\r\nEnd mazegate1Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "mazegate2Script",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 175,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBY5QQAgsokKpA1zQF/ufvuThf1/78s3k0EtPQP+yvZjUQFKF5pqH+T5c+ca9w+zThJAru7djFmV9mlVOFxnVG+K+03dCog8aznT6YsHzChKN8Sv3d+h/E5bBc1Hj+eXaXNOMPoXWFD+EWFSjC1qzCmOeKHhu6ZzrGY+rHEswHnzDZv7QMA50uwyeyJn0x2Mby1M4LztTZRSkUCAQBPYz4B",
+    "text": "Begin mazegate2Script\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( player->IsWerewolf == 0 )\r\n\t\tif ( player->GetItemCount key_hircine2 > 0 )\r\n\t\t\tActivate\r\n\t\t\t;Player->PositionCell 33.784 -1428.056 5.997 0 \"Solstheim, Glaciar Mortrag: Salón del Cazador\"\r\n\t\telse\r\n\t\t\tMessageBox \"Solamente una bestia o alguien con la llave podrá pasar a través de este portal.\"\r\n\t\tendif\r\n\telse\r\n\t\tActivate\r\n\t\t;Player->PositionCell 33.784 -1428.056 5.997 0 \"Solstheim, Glaciar Mortrag: Salón del Cazador\"\r\n\tendif\r\nendif\r\n\r\nEnd mazegate2Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "mazegate3Script",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 576,
+      "variables_length": 11
+    },
+    "variables": "KLUv/QBYeQAACwAAAGJpbmtwbGF5ZWQA",
+    "bytecode": "KLUv/QBYdQsABtZPPFBrmg4ALpgYWDGUIqomM46oiThCz7Td97O7W/t2N5Nuu7zk1QRmNsaiLu8wGkaF9RQDR8WoHAVtGgJW7kAAQQA7ABm/M1OxZIwwaVAmrDsN0iUPbi6ecQM9Y1UjnLK+PPQOhPRIxMWj6BQXpDsQbmpnT2IafiaPojuJdGcAN609EAQPe9aXN7yHN054T/pMzgZt4hozAHauV2+lGq8vVk8ueAUWG14r6QMClA+tUTxUVKg4oMABQ4IOFpzEo7FlCQjjUfxMGlt2INeMXamlqdsClUMbZ7T82gz2a19Tf58tQUFj4BqE8QMRZgg7rVn0fddthPfwytAK7619mGcBzOx0dDTLZYDYcRwTkM3E+qpvyGd56F0I6RLmhi+RsmjsXdbsCaMEUEBwHFZbzJOSVlOEH7fhqk11FaeNnjAqQA8A3suH8Mp0Y27B0wyqeQ1iUO6FWLATe+MdGw0uTTh9bSDvxlLcMBj4NOYT",
+    "text": "Begin mazegate3Script\r\n\r\nshort binkplayed\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( player->IsWerewolf == 0 )\r\n\t\tif ( player->GetItemCount key_hircine3 > 0 )\r\n\t\t\tif ( GetJournalIndex BM_WildHunt >= 92 )\r\n\t\t\t\t;PlayBink \"bm_endgame.bik\" 1\r\n\t\t\t\tset binkplayed to 1\r\n\t\t\t\tPlayer->PositionCell -201650.438 215543.578 118.587 120 \"Solstheim, Glaciar Mortrag\"\r\n\t\t\tendif\r\n\t\telse\r\n\t\t\tMessageBox \"Only one with the key may pass through this gate.\"\r\n\t\tendif\r\n\telseif ( GetJournalIndex BM_WildHunt < 92 )\r\n\t\tMessageBox \"Even a beast must finish Hircine's Hunt before passing through this gate.\"\r\n\telseif ( GetJournalIndex BM_WildHunt >= 92 )\r\n\t\t;PlayBink \"bm_endgame.bik\" 1\r\n\t\tset binkplayed to 1\r\n\t\tPlayer->PositionCell -201650.438 215543.578 118.587 120 \"Solstheim, Glaciar Mortrag\"\r\n\tendif\r\nendif\r\n\r\n\r\nif ( binkplayed == 1 )\r\n\tbm_ex_iceberg->Disable\r\n\tbm_ex_iceberg_collapsed->Enable\r\n\tPlayBink \"bm_endgame.bik\" 1\r\n\t;Player->PositionCell -201650.438 215543.578 118.587 120 \"Solstheim, Glaciar Mortrag\"\r\n\tif ( GetDeadCount \"falx carius2\" == 0 )\r\n\t\t\"falx carius\"->Enable\r\n\tendif\r\n\tset binkplayed to 2\r\n\tJournal BM_WildHunt 100\r\nendif\r\n\r\nEnd mazegate3Script\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "nunciusClosetScript",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 334,
+      "variables_length": 7
+    },
+    "variables": "KLUv/QBYWQAABwAAAGhhc2tleQA=",
+    "bytecode": "KLUv/QBYfQYAUg4uKqAn6WP//////5rPf7eVv+1NbVmyJER6eJOzDvjZS6waeq/wZVvSzra0A7aV1XJFMvRiKQonVktZDOAAKyuFnhuh3NXnmQtJYSU7SelAIbK1Z7tj8AqXrZNXSGPjz/2xzWjz6oB6gwelgzXmJAMqdIWrTjKuj242/iLIXD4a/UnkOiL0Ta/xwcWEpCsRZHPlZHi1MIJwhjmM7HHRNTzUQeB9TTRXEiOrj2wNxAPLGearoLlaRlIyQwcAoBBgB9804ieM0mpwBgjYkM09",
+    "text": "Begin nunciusClosetScript\r\n\r\nshort haskey\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( player->GetItemCount key_nuncius == 0 )\r\n\t\tif ( haskey == 0 )\r\n\t\t\tif ( GetLocked == 0 )\r\n\t\t\t\tMessageBox \"Aunque el extraño mecanismo parece haberse deshabilitado, este armario no puede abrirse sin la llave.\"\r\n\t\t\telse\r\n\t\t\t\tMessageBox \"La extraña cerradura de este armario no puede abrirse sin la llave.\"\r\n\t\t\tendif\r\n\t\tendif\r\n\telseif ( player->GetItemCount key_nuncius == 0 )\r\n\t\tif ( haskey == 1 )\r\n\t\t\tActivate\r\n\t\tendif\r\n\telse\r\n\t\tActivate\r\n\t\tset haskey to 1\r\n\tendif\r\nendif\r\n\r\n\r\nEnd nunciusClosetScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "plant2Script",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 355,
+      "variables_length": 28
+    },
+    "variables": "KLUv/QBYAQEAHAAAAGN1cnJlbnREYXkAZGF5c1Bhc3NlZABzdGF0ZQA=",
+    "bytecode": "KLUv/QBYfQYAggsoKYApzQFEURRFUaQp7e2t5ZZosiOD4n7Hxf66u6uXRwODpG1s220yspMM/9dXt0hb56pbwjXX3OrHaBF9YhGORV5FYDxph676MTxYpCsCbryHsmIPfVLs6dPXlV2IVEgsnDLAr76udHcBQwNuHedsGuJ8QNRGZEiIdZEBDbM78MCvmgmRDkY9+bpSmYdmabj6kA4mYQL9GEJeRHlxrna/BBIAXgkEmRnAK6APZAYKAd6BmcERKRYomPbb4Lx4b42jZF5xLzesIQBiF44C",
+    "text": "Begin plant2Script\r\n\r\n;ENABLES/DISABLES TREE TO SIMULATE GROWTH\r\n\r\nshort currentDay\r\nshort daysPassed\r\nshort state\r\n\r\nif ( state == 30 )\r\n\tStopScript plant2Script\r\n\treturn\r\nendif\r\n\r\nif ( player->GetDistance act_BM_Stone_Tree_01 <= 5000 )\r\n\treturn\r\nendif\r\n\r\nif ( currentDay == Day )\r\n\tReturn\r\nendif\r\n\r\nSet currentDay to Day\r\nSet daysPassed to ( daysPassed + 1 )\r\n\r\nif ( daysPassed >= 30 )\r\n\tif ( state == 20 )\r\n\t\tAct_BM_Tree_03->Enable\r\n\t\tAct_BM_Tree_02->Disable\r\n\t\tset state to 30\r\n\tendif\r\nendif\r\n\r\nif ( daysPassed >= 20 )\r\n\tif ( state == 10 )\r\n\t\tAct_BM_Tree_02->Enable\r\n\t\tAct_BM_Tree_01->Disable\r\n\t\tset state to 20\r\n\tendif\r\nendif\r\n\r\nif ( daysPassed >= 10 )\r\n\tif ( state == 0 )\r\n\t\tAct_BM_Tree_01->Enable\r\n\t\tset state to 10\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd plant2Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "plantScript",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 328,
+      "variables_length": 24
+    },
+    "variables": "KLUv/QBY4QAAGAAAAGRvT25jZQBtZXNzYWdlT24AYnV0dG9uAA==",
+    "bytecode": "KLUv/QBY1QcAkk81MXBr0gEWc13FyhUBAAAAjtkhdqy2WADVi/Jgjldx0QBGuAVhWXWQKwuRaoS1n6hNkgy2m5sl0997VJ5NjLhMIC7y+WTBqkYITYXycBhplyH9vSX9ITzXvtksHUHmUa73ntC+BZi5STaA23QovY6mQwmto+xYVm5cFpQJ1KaKGhPvcDRGra7V6jnUhkL3CzlgrCr0C6lHWHEg5flCXVW4yOcyvW/LbDIZ/L2DO7B458wHIjM3S6S/9wXMQ4MFo1kJ1YumQhHo3HVkHrFZVAtIeZghmWYIDABiEMe0i80N4b0ppHNO6g2PkMxRTRVMB11TnqZu8W0VFA==",
+    "text": "Begin plantScript\r\n\r\nshort doOnce\r\nshort messageOn\r\nshort button\r\n\r\nIf ( Player->GetItemCount \"BM_Seeds_UNIQUE\" == 0 )\r\n\treturn\r\nendif\r\n\r\nif ( GetDistance Player <== 512 )\r\n\tif ( doOnce == 0 )\r\n\t\tMessageBox \"¿Deseas plantar las extrañas semillas en este terreno fértil?\" \"Sí\" \"No\"\r\n\t\tset messageOn to 1\r\n\t\tset doOnce to 1\r\n\tendif\r\nelse\r\n\tset doOnce to 0\r\nendif\r\n\r\nif ( messageOn == 1)\r\n\r\n\tset button to GetButtonPressed\r\n\r\n\tif ( button >= 0 )\r\n\t\tset messageOn to 0\r\n\tendif\r\n\r\n\tif ( button == 0 )\r\n\t\tPlayer->RemoveItem BM_Seeds_UNIQUE 1\t\r\n\t\tJournal BM_Trees 40\r\n\t\tStartScript plant2Script\r\n\t\t\t\r\n\telseif ( button == 1 )\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\nEnd plantScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "rigmorScript",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 758,
+      "variables_length": 54
+    },
+    "variables": "KLUv/QBY0QEANgAAAHdvbGZjaG9zZW4AZXhpbGVjaG9zZW4AcmlnbW9ybW92ZQBub2xvcmUAdGltZXIAdGltZXIyAA==",
+    "bytecode": "KLUv/QBYDQ0ABpZPPDBNow4gkbiCggLjNyIiIiIiIrgIeBPuwr6Bhrf3n1G9f/m7/vNv3ariN945Z1XyZk6YQX94bKzG2HaSAT4APQBAAA1ekUIz+O7NUOnwcj9LSHFwvWBsraC2ZDn+mabaGNaYHPTV3/XEC1bLokvTD1sP+KHPJ6iNYU176/lDzFJEPQ9QfUU/tKApY2uWXUssuz+fkh98VRI/KMkXSyx5AjPTERUUww/EXM52X8jBatniAUBsPZ2Pf6wGGOK7lQ2YUlDR5yf1gKp9dQULGKyWWWuyGdATLRhuNiFHQGz6rRH8UEV9HtWW7Ix/nEgEZsnEA08UsDClmJyxpzzEHwP/Z4X1aVXUBbya7rsaAdRRqcYkTIl3LfG7PxAAjz4hLdm5Wgw3GU+0WmYxGzwN3KWPH6qcR9UjECgsmXTgCQMBKCCwAgmIjh0sJCBKGWActwxMfO4IZ6bH5BEJiW/LyB6TBC9WcEHgCooNCWbjWTLymjHFi/k/bv2DfVQY6LYRrYgUx1E7RsRvBrlMJDPOo9R40VNdJsICK5NHq4duP1tl",
+    "text": "Begin rigmorScript\r\n\r\nshort wolfchosen\r\nshort exilechosen\r\nshort rigmormove\r\nfloat timer\r\nfloat timer2\r\nshort nolore\r\n\r\n;BM_Trial 90 means exile portion of script will run\r\n;BM_Trial 95 means sacrifice portion of script will run\r\n;Rigmor will be on follow package until the player speaks with Heart-Fang\r\n;He will then either stand there until time delay and cell change, or he will walk to the wolf pen and get eaten. i hope\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_Trial < 70 ) \r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_Trial == 100 )\r\n\tset exilechosen to 1\r\nendif\r\n\r\nif ( GetPCCell \"Poblado Skaal, Gran Salón\" == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_Trial == 105 )\r\n\tset wolfchosen to 1\r\nendif\r\n\r\nif ( OnDeath == 1 )\r\n\t\"BM_wolf_caenlorn1\"->AiWander 128 0 0 30 10 60\r\n\t\"BM_wolf_caenlorn2\"->AiWander 128 0 0 60 30 10\r\n\t\"BM_wolf_caenlorn3\"->AiWander 128 0 0 10 60 30\r\nendif\r\n\r\nset timer2 to ( timer2 + GetSecondsPassed )\r\n\r\nif ( timer2 < 2 )\r\n\treturn\r\nendif\r\n\r\n;this part will move him to the pen, send him in, and make wolves attack him\r\nif ( wolfchosen == 1 )\r\n\tif ( rigmormove == 0 )\r\n\t\tAiTravel -159112 209704 2976 180\r\n\t\t;MessageBox \"DOING FIRST TRAVEL\"\r\n\t\tset rigmormove to 1\r\n\r\n\telseif ( rigmormove == 1 )\r\n\t\tif ( GetAiPackageDone == 1 )\r\n\t\t\tif ( GetDistance common_ring_05_BM_UNI < 128 )\r\n\t\t\t\tset rigmormove to 2\r\n\t\t\tendif\r\n\t\tendif\t\t\t\r\n\r\n\telseif ( rigmormove == 2 )\r\n\t\tAiTravel -159960 209424 2965 0\r\n\t\t;\"BM_wolf_caenlorn1\"->AiWander 0 0 0 0 0 0\r\n\t\t;\"BM_wolf_caenlorn2\"->AiWander 0 0 0 0 0 0\r\n\t\t;\"BM_wolf_caenlorn3\"->AiWander 0 0 0 0 0 0\r\n\t\t;MessageBox \"DOING SECOND TRAVEL\"\r\n\t\tset rigmormove to 3\r\n\r\n\telseif ( rigmormove == 3 )\r\n\t\tif ( GetDistance active_BM_rigmor <= 100 )\r\n\t\t\t;MessageBox \"SECOND TRAVEL DONE\"\r\n\t\t\tset rigmormove to 4\r\n\t\tendif\r\n\r\n\telseif ( rigmormove == 4 )\r\n\t\tset timer to ( timer + getsecondspassed )\r\n\t\tif ( timer >= 2 )\r\n\t\t\t;ex_S_fence_gate_uni->Activate\r\n\t\t\t;Player->Say \"Vo\\Misc\\rigmorattack.wav\" \"Arrrrgh!\"\r\n\t\t\t\"BM_wolf_caenlorn1\"->StartCombat \"rigmor halfhand\"\r\n\t\t\t\"BM_wolf_caenlorn2\"->StartCombat \"rigmor halfhand\"\r\n\t\t\t\"BM_wolf_caenlorn3\"->StartCombat \"rigmor halfhand\"\r\n\t\t\tset rigmormove to 5\r\n\t\t\t;set wolfchosen to 2\r\n\t\tendif\r\n\r\n\telseif ( rigmormove == 5 )\r\n\t\tif ( GetAIPackageDone == 1 )\r\n\t\t\tset wolfchosen to 2\r\n\t\tendif\r\n\tendif\r\n\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd rigmorScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ringdoorScript",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 63,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYGQIAPwAAAAYBAQkgWBgQID09IDEAECgARXN0YSBwdWVydGEgaGEgc2lkbyBzZWxsYWRhIG3hZ2ljYW1lbnRlLgAACQEBAQ==",
+    "text": "Begin ringdoorScript\r\n\r\nif ( OnActivate == 1 )\r\n\tMessageBox \"Esta puerta ha sido sellada mágicamente.\"\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd ringdoorScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneBeastsScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 420,
+      "variables_length": 12
+    },
+    "variables": "KLUv/QBYgQAADAAAAGRvT25jZQBwbGF5AA==",
+    "bytecode": "KLUv/QBYbQgAgg81MYBL0gEzsAwcYAaeCRm9WLJRCCQD5thdUso2u2N1Fbi81KI8MF5rBVsaE+xubX+StAO2nS1xRnZW2hHN1XgRVWA0JS2wwMLfALwudnF4ze2BODTxxO4JeGeY1w1jHJOKckNWGNbe2qv0kJP+4yrnRnilogWv0/VaTSpaEjXxhsraT/EqJc24aqi0YBSHPd47ALfnzdUImxtj9s7Aze6dYcy6eYegOwiWOyc8D5f45Y6I5Qd2s1P4+2O4xM11MYqKqAKdExJxCPpGimNuo5yAcWPMIAEVADB7qPg9yNYmcNydxRHwW0JmUGyMeZWswdjE2THCGpsxSZ0E+4hgDp2XgWrbU5AJ9UokTCc=",
+    "text": "Begin stoneBeastsScript\r\n\r\n;ACTIVATES STANDING STONE AND ENABLES/DISABLES ALL RELEVANT OBJECTS\r\n\r\nshort doOnce\r\nshort play\r\n\r\nif ( stones == 6 )\r\n\tJournal BM_Stones 80\r\n\tset stones to -1\r\nendif\r\n\r\nif ( GetJournalIndex BM_Stones < 30 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tset play to 1\r\nendif\r\n\r\nif ( play == 1 )\r\n\r\n\tif ( GetJournalIndex BM_Beasts < 10 )\r\n\t\tif ( doOnce == 0 )\r\n\t\t\tMessageBox \"Viaja hacia el sur. Encuentra a la Buena Bestia y alivia su sufrimiento\"\r\n\t\t\tset doOnce to 1\r\n\t\t\tJournal BM_Beasts 10\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\r\n\telseif ( GetJournalIndex BM_Beasts = 50 )\r\n\t\tif ( doOnce == 1 )\r\n\t\t\tset doOnce to 2\r\n\t\t\tJournal BM_Beasts 100\r\n\t\t\tJournal BM_Stones 66\r\n\t\t\tset stones to ( stones + 1 )\r\n\t\t\tAct_BM_Beast_parts->Enable\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telse\r\n\t\tset play to 0\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd stoneBeastsScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneEarthScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 431,
+      "variables_length": 12
+    },
+    "variables": "KLUv/QBYgQAADAAAAGRvT25jZQBwbGF5AA==",
+    "bytecode": "KLUv/QBYLQkARtA6NWBVkw5QiwAggVwgyA2CIAgcj9q+bEuy4Bs7kbet3X4AgiEQAqDxJ1PVvoT+/+nvf4ndvyTtLQAqACwAlz8vSBGXHHMIcnmC7fwYHh8dHjGUZQ0jg6pMHuxMfJpOJaap1Fm84LFrzR8B2K/9bqxlaRbYJNO/ADspXvJMnVtBVSYRgrNrD/07sPOLf9pDDcVP06FCrT3snNLSwABYFbYUTM7N3uNbL0518a0sGoDje11ivh2SQ/le30o3c1mpnJq2nx2BIbTO3VCZOldSlQlVqzXwQMMjAUWWNQxEdHaSxKfIkZ8kADvxTzM1FBUAMHuI+D3e1iZwXKPFCcwlITModslmyUwAbvcmmBKYygv4nBPpvUSYjM5zQDXjKciEeiUSphM=",
+    "text": "Begin stoneEarthScript\r\n\r\n;ACTIVATES STANDING STONE AND ENABLES/DISABLES ALL RELEVANT OBJECTS\r\n\r\n\r\nshort doOnce\r\nshort play\r\n\r\nif ( stones == 6 )\r\n\tJournal BM_Stones 80\r\n\tset stones to -1\r\nendif\r\n\r\nif ( GetJournalIndex BM_Stones < 30 )\r\n\treturn\r\nendif\r\n \r\nif ( OnActivate == 1 )\r\n\tset play to 1\r\nendif\r\n\r\nif ( play == 1 )\r\n\r\n\tif ( GetJournalIndex BM_Earth < 10 )\r\n\t\tif ( doOnce == 0 )\r\n\t\t\tMessageBox \"Viaja al noreste hasta la Cueva de la música Oculta y aprende la Canción de la Tierra.\"\r\n\t\t\tset doOnce to 1\r\n\t\t\tJournal BM_Earth 10\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telseif ( GetJournalIndex BM_Earth = 50 )\r\n\t\tif ( doOnce == 1 )\r\n\t\t\tset doOnce to 2\r\n\t\t\tJournal BM_Earth 100\r\n\t\t\tJournal BM_Stones 62\r\n\t\t\tset stones to ( stones + 1 )\r\n\t\t\tAct_BM_Earth_parts->Enable\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telse\r\n\t\tset play to 0\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\nEnd stoneEarthScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneErlendrScript",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 183,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYpQQAMskgJ3BV0wH8n6v//z8jnczKPhoI0famtP94QZCCSMonhw3GLGPdfn0pA6rKlGUuIOf9up2kflzdvfMe9v7xe6dlCbZ0VzlTZ0o2Wka+uDdZcSG/yBHDpiyDQoJp7jwQAV0G6EzANHecq46ROG3HJ5I8hH0LgH5QXcpUwbjjvB06U12ZCRAEAI4QhiiVIlYNPWVQUA==",
+    "text": "Begin stoneErlendrScript\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_BrodirGrove < 90 )\r\n\treturn\r\nendif\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( GetJournalIndex BM_BrodirGrove >= 90 )\r\n\t\tCast \"stone_erlendr\" Player\t\t\t\t\t;fortify speed 10\r\n\t\tMessageBox \"Se te ha concedido el don de la velocidad de Erlendr.\"\r\n\tendif\r\nendif\r\n\r\nend\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneHunroorScript",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 182,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYrQQAIgkhJ4DF6TNQZmAG2B4itsOxv1s0RdsaZaYIO4OD8pJAYGcGVDFWbZQvZarKlGU2Juf9tnXPXdrbO+9h7x+/1y1PsKc36lydLflgMvJAe5UVuyMMoCSGXQEUDovG+RNRDHQhojNC4xxyFugoiW47QhIFMuyZgugJ1aVMGY4/z5lHZ6orMwkCBABNEIYolSJWDT1lUFA=",
+    "text": "Begin stoneHunroorScript\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_BrodirGrove < 90 )\r\n\treturn\r\nendif\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( GetJournalIndex BM_BrodirGrove >= 90 )\r\n\t\tCast \"stone_hunroor\" Player\t\t\t\t\t;fortify agility 10\r\n\t\tMessageBox \"Se te ha concedido el don de la agilidad de Hunroor.\"\r\n\tendif\r\nendif\r\n\r\nend\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneNikulasScript",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 186,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYtQQAYkkhJYBrOjMBTdAEiiCSzX8/+oNF2xrlOXam5oW1wRecYQOite7LlzK727apKiJvPjt+0EVpzbbcwTc/Sj7sS37cVZTVHeV9vSfKcHR2xkEJsxy8VF6kOsrLEhAQD/TIcQAsK0xvgQd6442R8zEfyylREGnAdzbTDbts2yYWj6I7n952mapqAgQAURGGKJUiVg09ZVBQ",
+    "text": "Begin stoneNikulasScript\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_BrodirGrove < 90 )\r\n\treturn\r\nendif\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( GetJournalIndex BM_BrodirGrove >= 90 )\r\n\t\tCast \"stone_nikulas\" Player\t\t\t\t\t;fortify personality 10\r\n\t\tMessageBox \"Se te ha concedido el don de la personalidad de Nikulas.\"\r\n\tendif\r\nendif\r\n\r\nend\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneSunScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 403,
+      "variables_length": 12
+    },
+    "variables": "KLUv/QBYgQAADAAAAGRvT25jZQBwbGF5AA==",
+    "bytecode": "KLUv/QBYTQgAIg80MXBL0wH8/3sgaFVVVb+qn9YoFUmmBrKk2V0XneIzNr+5/virkS/DBxANd/W3tf1gJxm2n+2AGvWypAVEYRWaRKArktACC48DkixbySE6uwbizsMPvyYAXuLbuprZbZCWpQKjJuVTovJ5reindFo9r6SJbkSn8tKalon+4vOqszqdl1MkKT4nVgK3cf0DsGviIacwV+DsttU/Azu/+Latmol3nEOEyp8TmodDLh1mVH5gOz+Fx0eGO8xk2VIeaBJ58BJxx3mdVHVVJ3GCZrdrjBUAMHsg+D2q1iZwXJbFCcoVITMo9sO6ONZAa+ICRw5cmrYbJQrhEmEIOs8B1YynIBPqlUiYTg==",
+    "text": "Begin stoneSunScript\r\n\r\n;ACTIVATES STANDING STONE AND ENABLES/DISABLES ALL RELEVANT OBJECTS\r\n\r\nshort doOnce\r\nshort play\r\n\r\nif ( stones == 6 )\r\n\tJournal BM_Stones 80\r\n\tset stones to -1\r\nendif\r\n\r\nif ( GetJournalIndex BM_Stones < 30 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tset play to 1\r\nendif\r\n\r\nif ( play == 1)\r\n\r\n\tif ( GetJournalIndex BM_Sun < 10 )\r\n\t\tif ( doOnce == 0 )\r\n\t\t\tMessageBox \"Ve hacia el oeste y libera al cálido Sol de los Salones de Penumbra.\"\r\n\t\t\tset doOnce to 1\r\n\t\t\tJournal BM_Sun 10\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telseif ( GetJournalIndex BM_Sun = 40 )\r\n\t\tif ( doOnce == 1 )\r\n\t\t\tset doOnce to 2\r\n\t\t\tJournal BM_Sun 100\r\n\t\t\tJournal BM_Stones 68\r\n\t\t\tset stones to ( stones + 1 )\r\n\t\t\tAct_BM_Sun_parts->Enable\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telse\r\n\t\tset play to 0\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd stoneSunScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneTreesScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 523,
+      "variables_length": 12
+    },
+    "variables": "KLUv/QBYgQAADAAAAGRvT25jZQBwbGF5AA==",
+    "bytecode": "KLUv/QBYDQsAxlRHN2BLkw4wDEQfpQeACwAAACBig2xttLtRzSwI2XJpqa0dQj1d2uuwOBIS21WUd1fYZXG22fYVkTs6ADYANQBMmzuzmFaFOwS9SSB5UwUPhDcuvQkhOQJVpm3B3Z2DL1RRVQsSiR6O1kxIOAS9GcbZ7MIJMMrWYgIEs/nTfjns2/A7UXqHWzn3m6c4kRXeUbLlScg7YlggmvVov0koe9wbb2apIXo4GAeYssX0mwEN/CJ3Rrzj9J2inDBS3qAZ8psZPiFKKz3Kwp3eaXoWjrx3epR2EuW3csiP6vD9ygmZokD+h3Oq2lQXjYieci8Rs5zRwxFNyhZQAQzuBlCoqiU9cEzZE+EQQxnaHgDNhDuztFWxlhM9MAXP0nsvKyeWGQAwe3T4PZjXJnDc0cUJzCUhMyi2wM56WIGmvZew1QCZE0/bITB4QV6jmq5KyYn0XiJMRuc5oJrxFGRCvRIJ0wk=",
+    "text": "Begin stoneTreesScript\r\n\r\n;ACTIVATES STANDING STONE AND ENABLES/DISABLES ALL RELEVANT OBJECTS\r\n\r\nshort doOnce\r\nshort play\r\n\r\nif ( stones == 6 )\r\n\tJournal BM_Stones 80\r\n\tset stones to -1\r\nendif\r\n\r\nif ( GetJournalIndex BM_Stones < 30 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tset play to 1\r\nendif\r\n\r\nif ( play == 1 )\r\n\r\n\tif ( GetJournalIndex BM_Trees < 10 )\r\n\t\tif ( doOnce == 0 )\r\n\t\t\tMessageBox \"Los Primeros Arboles se han ido.  Viaja al este y encuentra a quien ha robado las Semillas. Cuidado: Quien tiene las semillas, controla los árboles. Siembra las primeras de nuevo.\"\r\n\t\t\tset doOnce to 1\r\n\t\t\tJournal BM_Trees 10\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telseif ( GetJournalIndex BM_Trees = 40 )\r\n\t\tif ( doOnce == 1 )\r\n\t\t\tset doOnce to 2\r\n\t\t\tJournal BM_Trees 100\r\n\t\t\tJournal BM_Stones 64\r\n\t\t\tset stones to ( stones + 1 )\r\n\t\t\tAct_BM_Tree_parts->Enable\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telse\r\n\t\tset play to 0\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd stoneTreesScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneUlfgarScript",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 247,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYHQUAUskiKoDF6TNwYFYpiqIoym3X2CyXvNd+E21r8swk4gwO+AjgsDMD6sKab5QvZbvr1qkyJm8+zMzOqsP45l+SH/uSLW7qktRh5Y29Jeo8nY2BMdImpFQxm/qSmIVgUDSOYNtBuhu8gOY55Eg8geZ5432R8zEtljOaIFGB/wCkI3bbul04h6C/S3e7TVUHAgcAh1chVmHHHljVGAIScAN6q1wKCg==",
+    "text": "Begin stoneUlfgarScript\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex \"BM_BrodirGrove\" < 90 )\r\n\tDisable\r\nendif\r\n\r\nif ( GetJournalIndex \"BM_BrodirGrove\" >= 90 )\r\n\t\tEnable\r\nendif\r\n\r\n\r\nif ( GetJournalIndex BM_BrodirGrove < 90 )\r\n\treturn\r\nendif\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( GetJournalIndex BM_BrodirGrove >= 10 )\r\n\t\tCast \"stone_ulfgar\" Player\t\t\t\t\t;fortify strength 10\r\n\t\tMessageBox \"Se te ha concedido el don de la fuerza de Ulfgar.\"\r\n\tendif\r\nendif\r\n\r\nend\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneWaterScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 532,
+      "variables_length": 12
+    },
+    "variables": "KLUv/QBYgQAADAAAAGRvT25jZQBwbGF5AA==",
+    "bytecode": "KLUv/QBY5QoAhhRHOGBVkw6SUBBFLk4CQRAEQRCoHZCQ3ZbYsHhv464lpdB7JR841EPCFv0kEsieFjxcmx6OutbmKyJ3OAA1ADUA/OKjFl2OxE/T4YLmjxskilsuDwNonsDs+Dk8PkZcwpEsaxscFObyYKji0/Q7PdV1XcYPInatRZXyLfuybfW7XvomMLHPtN4e7P153Vm99vujaaaBwCbx/RtgJ8VbbufVHRTmMqk4di26fwrsAvGxkyw+FfCEn0QAQ/FR48uR1iRa0gzWwXidt8252OZt27qtZMvWeO1PrEPvQYfoWqmt3vUzzMwSfnDAvWxbFOZCXZxGYEpjKODh0cCSZU1OSL94nNiHejBqetBq59UAqJBNpTosoDmDhJ2doK6WY0oXADJcW3/zgQ3ejI/dKAO7toODHS6eYFjrkDUUW2ezjiZQsPfOmLIjVmQivZcIk9F5DqhmPAWZUK9EwnQC",
+    "text": "Begin stoneWaterScript\r\n\r\n;ACTIVATES STANDING STONE AND ENABLES/DISABLES ALL RELEVANT OBJECTS\r\n\r\nshort doOnce\r\nshort play\r\n\r\nif ( stones == 6 )\r\n\tJournal BM_Stones 80\r\n\tset stones to -1\r\nendif\r\n\r\nif ( GetJournalIndex BM_Stones < 30 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tset play to 1\r\nendif\r\n\r\nif ( play == 1 )\r\n\r\n\tif ( GetJournalIndex BM_Water < 10 )\r\n\t\tif ( doOnce == 0 )\r\n\t\t\tMessageBox \"Viaja al oeste a una pequeña isla apartada de la orilla, y sigue al Nadador para buscar el Agua de la Vida.\"\r\n\t\t\tset doOnce to 1\r\n\t\t\tJournal BM_Water 10\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telseif ( GetJournalIndex BM_Water = 70 )\r\n\t\tif ( doOnce == 1 )\r\n\t\t\tif ( Player->GetItemCount bm_waterlife_unique1 > 0 )\r\n\t\t\t\tset doOnce to 2\r\n\t\t\t\tJournal BM_Water 100\r\n\t\t\t\tJournal BM_Stones 60\r\n\t\t\t\tset stones to ( stones + 1 )\r\n\t\t\t\tPlayer->RemoveItem bm_waterlife_unique1 1\r\n\t\t\t\tAct_BM_Water_parts->Enable\r\n\t\t\t\tset play to 0\r\n\t\t\tendif\r\n\t\tendif\r\n\telse\r\n\t\tset play to 0\r\n\tendif\r\n\r\nendif\r\n\r\n\r\n\r\nEnd stoneWaterScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "stoneWindScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 464,
+      "variables_length": 12
+    },
+    "variables": "KLUv/QBYgQAADAAAAGRvT25jZQBwbGF5AA==",
+    "bytecode": "KLUv/QBYFQoA1hJCN2BVkw4wDFOMwyUQBEEQBCHMBrQEDVpi6uervYSUQre3TANV4xEAjT+JBLIvod8PiSm61uYrInc1ADAAMQBQLwR+mh4pZP52QZI45fFRgMwTdt0+hsPDh0cWkmUNI4O6VF70ofg0vaVVsXaWG0DrWlsBAfGVg+mpjJdYy1O+51enT/ncwRPTAERN2v4TWCfBUx6tuUFdKpGJW9eg/pus2wcPtdWMteLy0nDqxWnF3RWz5MS8Kz2fL6mZ9J470M6maktSy2U8azgdjTM9Y82bVyrn5jK7+3Yj0YDGLvagojU/qEuFwio+WIKGwwKLLGsxArp10sSnCUGykn3SQPSBh9r2QlqDqF1nFQAwe2T4PSLXJnBctMUJ9iGRWdKKiLTeqrWYWHFHGXIQEybhjKPtEgEzOpsDShhPbSYUleiaTg==",
+    "text": "Begin stoneWindScript\r\n\r\n;ACTIVATES STANDING STONE AND ENABLES/DISABLES ALL RELEVANT OBJECTS\r\n\r\nshort doOnce\r\nshort play\r\n\r\nif ( stones == 6 )\r\n\tJournal BM_Stones 80\r\n\tset stones to -1\r\nendif\r\n\r\nif ( GetJournalIndex BM_Stones < 30 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tset play to 1\r\nendif\r\n\r\nif ( play == 1 )\r\n\r\n\tif ( GetJournalIndex BM_Wind < 10 )\r\n\t\tif ( doOnce == 0 )\r\n\t\t\tMessageBox \"Viaja al sur y al este del lago de hielo hasta la Tumba de Glenschul, y libera a los Vientos del saco del Hombre Codicioso.\"\r\n\t\t\tset doOnce to 1\r\n\t\t\tJournal BM_Wind 10\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telseif ( GetJournalIndex BM_Wind == 50 )\r\n\t\tif ( doOnce == 1 )\r\n\t\t\tset doOnce to 2\r\n\t\t\tJournal BM_Wind 100\r\n\t\t\tJournal BM_Stones 70\r\n\t\t\tset stones to ( stones + 1 )\r\n\t\t\tAct_BM_Wind_parts->Enable\t\r\n\t\t\tset play to 0\r\n\t\tendif\r\n\telse\r\n\t\tset play to 0\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd stoneWindScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "totemScript",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 473,
+      "variables_length": 35
+    },
+    "variables": "KLUv/QBYOQEAIwAAAGJlYXJjaGFuY2UAYmVhcmRpc3QAcGxhY2ViZWFyAHRlbXAA",
+    "bytecode": "KLUv/QBYHQoAdpNENlCL0wEQs+idjEaiqqqqqqoKgWam57fBnH67yGaMqXmzHFHdnY6etZMFFGNSR6mdw/j4JCNNyjsAMwA1AJk3dCQgIjqchScdNGS34Tga7tOgUKX+CtlewGx9lCQ7kcWUmF3TjpG8GqIf3XAcDWX+4tg+QLG1yx0Bh8zWxoiF6vTkBHx4wHJzxTB+Wqq5ip92aq74gl2z/PLYDim2GPIlXtMMGDIslZbg2ogPu7vLGB/ZebhPUg/H0VQukHjN8o304cSTgytk2HfqT3apfrURjAFmmQSDuZa5QMX2CfbMlzvMuwlfnXTSr5PPGF2+a9d37U7n6wR5td/Rf1X0OuXoo6Km8y0vTil24drrgwEQjkmWAxIAVEU0cZyzLaBnpYjsYsE0CQoeEBjgAsgBw4QWgQSBfDAgSGgNNCIJjqXjCGc=",
+    "text": "Begin totemScript\r\n\r\n;THIS SCRIPT CREATES A 10% CHANCE OF BEARS ATTACKING THE PLAYER IN HIS SLEEP WHILE IN THE PC'S POSSESSION\r\n\r\nshort bearchance\r\nshort beardist\r\nshort placebear\r\nshort temp\r\n\r\nif ( GetJournalIndex BM_Ceremony1 == 20 )\r\n\tif ( player->GetItemCount misc_BM_ClawFang_UNIQUE > 0 )\r\n\t\tJournal BM_Ceremony1 30\r\n\tendif\r\nendif\r\n\r\nif ( player->GetItemCount misc_BM_ClawFang_UNIQUE == 0 ) ;DOES PC HAVE TOTEM\r\n\treturn\r\nendif\r\n\r\nif ( GetPCSleep != 1 ) ;IS PC ASLEEP, ALSO RESET VARIABLE\r\n\treturn\r\n\tset beardist to 0\r\n\tset placebear to 0\r\nendif\r\n\r\nset bearchance to Random100 ;MAKE VARIABLE A RANDOM NUMBER 0-100\r\n\r\nif ( bearchance > 10 ) ;ONLY 10% CHANCE OF ATTACK\r\n\treturn\r\nendif\r\n\r\n;CHECK PLAYER LEVEL, PLACE BEARS, MAKE BEARS ATTACK\r\n\r\nif ( player->GetLevel >= 30 )\r\n\tset placebear to 3\r\nelseif ( player->GetLevel >= 20 )\r\n\tset placebear to 2\r\nelseif ( player->GetLevel < 20 )\r\n\tset placebear to 1\r\nendif\r\n\r\nset temp to placebear\r\nset beardist to ( beardist + 128 )\r\n\r\nwhile ( temp != 0 )\r\n\tPlaceAtPC BM_bear_black_Claw_UNIQ 1 beardist 1\r\n\tset temp to ( temp - 1 )\r\nendwhile\r\n\r\nWakeUpPC\r\nMessageBox \"Te has despertado por el sonido de los osos a tu alrededor.\"\r\n\r\n\r\nEnd totemScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "totemchestScript",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 286,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYhQYAMs0vMHBp0wFWVcVjBgAAAADge/lkF/WSgdq+9JN5RoxQHQjNBk2q+BbRNBd7VFvYREUu7bad3XPYAq0hREplRedXUuLkm829rCSF/lpqLdjjda2yudAVXkbsM2YVBdX6jBCupWKhRa9RYLys3IkoYsDhBHbj/Hn+CqS7ADd2zQ/DsbPLZNrjWUCucAaJxAOEZKpc2nBRGE0RaJrMynLEvwzpB3YjF6MQa9yAJPx57mCuaK3caIpADervQroBgJvW/AgEAMoRnofgAODD0nHgMw==",
+    "text": "Begin totemchestScript\r\n\r\nif ( GetJournalIndex BM_Ceremony1 == 20 )\r\n\tif ( player->GetItemCount misc_BM_ClawFang_UNIQUE > 0 )\r\n\t\tJournal BM_Ceremony1 30\r\n\tendif\r\nendif\r\n\r\nif ( GetItemCount misc_BM_ClawFang_UNIQUE > 1 )\r\n\tRemoveItem misc_BM_ClawFang_UNIQUE 1\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( PCWerewolf == 1 )\t\r\n\t\tMessageBox \"Aquellos malditos por la Bestia no pueden abrir este cofre sagrado.\"\r\n\telse\r\n\t\tActivate\r\n\tendif\r\nendif\r\n\r\nEnd totemchestScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "werehungerScript",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 6,
+      "bytecode_length": 428,
+      "variables_length": 60
+    },
+    "variables": "KLUv/QBYAQIAPAAAAGltYXdlcmUAY3VyaGVhbHRoAG5leHRob3VyAGN1cmhvdXIAbmV3aGVhbHRoAHJlc2V0AHJlYWx0aW1lAA==",
+    "bytecode": "KLUv/QBYDQkARlI8L3DFSQf8/x/6wv+/Pp9h29xoaQdEFKWQ3RefCVZDOsb/t4iDfIPSBfQQ0cZds1amMQAtAC4AT2ZA5AYTt00mSX5wuLEYNOMqjsqhzJbOA4DljrNBlXCVpuWTTkKkUyh3Xncym50VAQovGQdxfUrFQ4uCGh91R8VLL3cNdoAcueRue4fZJpPY3lkg3Iu9QELstoz94xSWM+cmi1zi8GKTMTM2GbMjC2NprtMtGJ9O1whdfJqhKvcrANSLKjzSBx3mOj2ZdmTFZ0GNm4C62bvqLlKbiGu8wofnLr10erXgBMh2Yx+TgRdMIongzv3jxiYzFBEA2UzHPlxQ0pI/tpzODlZMC4GLaDBklLrPpu2bKy02IrA4YIzntc95w31NMg==",
+    "text": "Begin werehungerScript\r\n\r\nfloat curhealth\r\nfloat nexthour\r\nfloat curhour\r\nfloat newhealth\r\nfloat reset\r\nfloat realtime\r\nshort imawere\r\n\r\nif ( imawere == 0 )\r\n\treturn\r\nendif\r\n\r\nif ( Player->IsWerewolf == 0 )\r\n\t;set reset to 0\r\n\t;set curhealth to 0\r\n\t;set nexthour to 0\r\n\t;set newhealth to 0\r\n\t;set curhour to 0\r\n\t;set realtime to 0\r\n\t;return\r\n\t;StopScript werehungerScript\r\nendif\r\n\r\nif ( Gamehour < 10 )\r\n\tset realtime to ( GameHour + 24 )\r\nelse\r\n\tset realtime to GameHour \r\nendif\r\n\r\nif ( curhour == realtime )\r\n\treturn\r\nendif\r\n\r\nif ( nexthour > realtime )\r\n\treturn\r\nendif\r\n\r\nif ( reset == 0 )\r\n\tset reset to ( realtime + 1 )\r\n\tMessageBox \"La bestia interior tiene hambre de carne. Deberás alimentarte dentro de poco.\"\r\nendif\r\n\r\nif ( reset > realtime )\r\n\treturn\r\nendif\r\n\r\nset curhour to realtime\r\nset nexthour to ( curhour + 1 )\r\n\r\nset curhealth to ( Player->GetHealth )\r\n\r\nset newhealth to ( curhealth * -0.23 )\r\n\r\nPlayer->ModCurrentHealth newhealth\r\n\r\nMessageBox \"El deseo de sangre te quita la fuerza. Deberás alimentarte pronto.\"\r\n\r\n\r\n\r\n\r\n\r\nEnd werehungerScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "weretracker2Script",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 374,
+      "variables_length": 24
+    },
+    "variables": "KLUv/QBY4QAAGAAAAGRvT25jZQBmaWdodE9uY2UAbm9sb3JlAA==",
+    "bytecode": "KLUv/QBYzQgAplA8NWBNmgMA0xqQIImGtiAIKypre78b/m+s07yJJYT1/qdGylA+UBCh7XVRPHTZvY4hg0h7u3IHLAAuADIAl5IAgJ0ULx+Ocez4ZR5vVVf9KDz+A7PpvJaCPm2tywRH8VIepkx/jR1j/BFVnVV7+lVvnOoGYfxSW2dTa922v5WCQUAmMXxzjVVdHduUo1HBucxDk+kFjZ0UEYsQOAnpOIyIkCDADKgiMb78+PELhdgBLGFsoV6LXxaHRem4EqfofE96edwVz5t6nR3M/PglPD5mHhDfWLscQYN2/yzsGjRSvNzcUpCmLpw95OmYiB2/+Mb4cg4ARBA8aMYqhIEQI2EvXMFwrKpheRYh3ABPiEAAYPRRBtnI8wk=",
+    "text": "Begin weretracker2Script\r\n\r\nshort doOnce\r\nshort fightOnce\r\nshort nolore\r\n\r\nif ( OnDeath == 1 )\r\n\tset trackersdead to ( trackersdead + 1 )\r\n\tset trackercount to ( trackercount - 1 )\r\nendif\r\n\r\nif ( trackersdead >= 10 )\r\n\tif ( trackercount == 0 )\r\n\t\tif ( GetJournalIndex BM_BearHunt2 < 30 )\r\n\t\t\tMessageBox \"Los rastreadores Skaal han abandonado la búsqueda del Espíritu Oso.\"\r\n\t\t\tJournal BM_BearHunt2 30 \r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\nif ( doOnce == 0 )\r\n\tAiTravel -172097.438 192226.375 587.508\r\n\tset doOnce to 1\r\nendif\r\n\r\nif ( GetDistance Player <= 1024 )\r\n\tif ( fightOnce == 0 )\r\n\t\tStartCombat Player\r\n\t\tset fightOnce to 1\r\n\t\tset doOnce to -1\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\nEnd weretracker2Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "weretrackerStatScript",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 467,
+      "variables_length": 24
+    },
+    "variables": "KLUv/QBY4QAAGAAAAGRvT25jZQBmaWdodE9uY2UAbm9sb3JlAA==",
+    "bytecode": "KLUv/QBYrQkAhlE/NXBPGgP69qBbprBSSVUlVffPZm8JoVtFjJKSSBnxiKpNEHa0NBSJjSDHdZtCIMelENJQ20kGLwAwADMAUPIzNIwolHwFobGfHDCMKZR85xwN2z52Vs+GhQdDH02sH9iPelU9qliHAH7O+SQZv9VmdFar3Wl/swoXER3VIBkE+GWen+Hm8hq2ZaGFy7+AzkqvraLQtBqGwpNssR4iJAlRI7pQztdwNHIIscQ5huxefNM6LIvHnfhV6Set28d9AX1ez+jEMopN0Dw2OX7NKQq2oaHC5eXmAvKSk66nqHHSdeBQ8lXntoLMC+PZR1vPTH6G8pLz9eQkCFZCPg8jARUARBA8qMTQxpQugRBGwhbV4KzDQJWtwVDVADybchyA8AU8F0EDIOqjYnJGBiAWLKBPYKz2",
+    "text": "Begin weretrackerStatScript\r\n\r\nshort doOnce\r\nshort fightOnce\r\nshort nolore\r\n\r\nif ( GetDisabled == 0 )\r\n\tif ( GetJournalIndex BM_BearHunt2 < 10 )\r\n\t\tDisable\r\n\tendif\r\nelseif ( GetDisabled == 1 )\r\n\tif ( GetJournalIndex BM_BearHunt2 >= 10 )\r\n\t\tEnable\r\n\tendif\r\nendif\r\n\r\nif ( OnDeath == 1 )\r\n\tset trackersdead to ( trackersdead + 1 )\r\n\tset trackercount to ( trackercount - 1 )\r\nendif\r\n\r\nif ( trackersdead >= 10 )\r\n\tif ( trackercount == 0 )\r\n\t\tif ( GetJournalIndex BM_BearHunt2 < 30 )\r\n\t\t\tMessageBox \"Los rastreadores Skaal han abandonado la búsqueda del Espíritu Oso.\"\r\n\t\t\tJournal BM_BearHunt2 30 \r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\nif ( doOnce == 0 )\r\n\tAiTravel -172097.438 192226.375 587.508\r\n\tset doOnce to 1\r\nendif\r\n\r\nif ( GetDistance Player <= 1024 )\r\n\tif ( fightOnce == 0 )\r\n\t\tStartCombat Player\r\n\t\tset fightOnce to 1\r\n\t\tset doOnce to -1\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\nEnd weretrackerStatScript\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "wildhuntStartScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 739,
+      "variables_length": 20
+    },
+    "variables": "KLUv/QBYwQAAFAAAAGRvT25jZQB3YWtpbmcAdGltZXIA",
+    "bytecode": "KLUv/QBYPQwAlpNJO0DFOAfDMOeWSoQi1v42hsOIlwzDo1j3skCXUm+5iVl77GnASjSBc8H/XtqEbT1aGwF0A3LabBWRlSkFNgA5AD4A1On9bXtLwn21qvazZ+mV9pzvWb7lTrXrtw1h4tSrX7T7nM+kieIbxYru0xH43oZwf+BOuyeA/2BNnC68JeC+XfSUdpFX12VL7MgN8MvtSTYxvwwsqtvT3e2ZNIXfKJ460Ug6gRg8dSMLi0Vhfttqmvd5OJMS73Dh4YxJn8eeGPLGiWcYiWCYy5EEUvBk3R4i1v2gGgE6NIgMW2EQwxtL1AeyzDHMTyxio7uCwQLuXr3mkohDoIy9DCqwCQ2b6XSzuT/bS5AUQ1gMu0+Hgr3ymkq1JZOm0IJUOLiv7lRTaTKZq81LKSDQQrm5DlFC6GeJe0g1NSavSe3clzysv+CFLdJwJFnNsvjlqFhXkAOWD3ObB/9MrAhmsCdGcJrv9SfPYMu6DNornLVDYSoNh5LbgwQHYwAyxq4F6IOU6v3CF0kmAw==",
+    "text": "Begin wildhuntStartScript\r\n\r\nshort doOnce\r\nshort waking\r\nfloat timer\r\n\r\nif ( GetJournalIndex BM_WildHunt < 15 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_WildHunt == 25 )\r\n\tif ( waking < 5 )\r\n\t\t;DisablePlayerControls\r\n\t\tset waking to 5\r\n\tendif\r\nendif\r\n\r\nif ( GetPCSleep == 1 )\r\n\tif ( waking == 0 )\r\n\t\tPlaceAtPc bm_werewolf_wildhunt 1 128 0\r\n\t\tPlaceAtPc bm_werewolf_wildhunt2 1 128 1\r\n\t\tPlaceAtPc bm_werewolf_wildhunt3 1 128 2\r\n\t\tPlaceAtPc bm_werewolf_wildhunt4 1 128 3\r\n\t\tset waking to 1\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\nif ( waking == 1 )\r\n\tDisablePlayerControls\r\n\tWakeUpPC\r\n\tset waking to 2\r\n\treturn\r\nendif\r\n\r\nif ( waking == 2 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 3 )\r\n\t\tFadeOut 5\r\n\t\tset waking to 3\r\n\t\tset timer to 0\r\n\tendif\r\nendif\r\n\r\nif ( waking == 3 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 5 )\r\n\t\tset waking to 4\r\n\tendif\r\nendif\r\n\r\nif ( waking == 4 )\r\n\tPlayer->PositionCell -11.328 -134.609 -107.016 180 \"Solstheim, Glaciar Mortrag: Entrada\"\r\n\tset waking to 5\r\n\tset timer to 0\r\n\treturn\r\nendif\r\n\r\nif ( waking == 5 )\r\n\tFadeIn 5\r\n\tset waking to 6\r\nendif\r\n\r\nif ( waking == 6 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 5 )\r\n\t\tset waking to 7\r\n\tendif\r\nendif\r\n\r\nif ( waking == 7 )\r\n\tif ( Player->IsWerewolf == 0 )\r\n\t\tJournal BM_Wildhunt 20\r\n\tendif\r\n\t;MessageBox \"HIRCINE WOULD TALK NOW\"\r\n\tset bm_hircine.speech to 1\r\n\tset waking to 8\r\nendif\r\n\t\t\r\nif ( waking == 8 )\r\n\tif ( GetJournalIndex BM_WildHunt == 85 )\r\n\t\t;BM_hircine->PositionCell 251.677 5708.083 -965.404 1 \"Solstheim, Glaciar Mortrag: Salón del Cazador\"\r\n\t\tset waking to 9\r\n\t\tStopScript wildhuntStartScript\r\n\tendif\r\nendif\t\t\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd wildhuntStartScript"
+  }
+]

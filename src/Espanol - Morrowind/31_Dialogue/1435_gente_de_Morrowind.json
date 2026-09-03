@@ -1,0 +1,91 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "gente de Morrowind",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20594172332804912531",
+    "prev_id": "",
+    "next_id": "2153423978151130719",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu representa el futuro de los Dunmer, integrada en la sofisticada corriente cultural atea, falta de tradiciones y de linajes del Imperio. La Casa Dres representa el pasado de la pre-cultura de Gran Casa del Tribunal, una persistente tradición de los Daedra, y la adoración a los antepasados de los clanes Dunmer civilizados. E incluso amo a los Ashlanders por su conservación de las más antiguas tradiciones tribales bárbaras de los Dunmer que primero habitaron Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50; CHOICE 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2153423978151130719",
+    "prev_id": "20594172332804912531",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me encanta la gente de Morrowind. Me convertí en dios para hacer sus vidas cómodas y seguras. Estoy muy cerca de mis fieles seguidores; Estoy literalmente en sus corazones y mentes. Siento la mayor de las simpatías por la Casa Redoran; son Dunmer guiados por creencias y escrituras, como yo. La Casa Indoril está más cerca de la compasión y simpatía de Almalexia, una cómoda y segura serenidad. La Casa Telvanni coincide con la disposición de mi hermano Sotha Sil, iconoclasta, profano y poco convencional.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50; \r\nChoice \"Continúa.\" 1"
+  }
+]

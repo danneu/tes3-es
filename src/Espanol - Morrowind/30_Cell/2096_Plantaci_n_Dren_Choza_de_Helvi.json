@@ -1,0 +1,989 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Plantación Dren, Choza de Helvi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2043194,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        58,
+        45,
+        31,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 104808,
+        "id": "Mathesa Helvi",
+        "temporary": false,
+        "translation": [
+          3529.0,
+          4467.0,
+          13980.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831852
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104809,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          3693.059,
+          4155.296,
+          14064.347
+        ],
+        "rotation": [
+          0.0,
+          0.20071286,
+          1.600467
+        ],
+        "destination": {
+          "translation": [
+            20687.203,
+            -53195.992,
+            731.2506
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1831884
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104810,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          3665.6433,
+          4561.2183,
+          14043.438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104811,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          3665.255,
+          4541.1284,
+          14043.092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104812,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3644.041,
+          4464.93,
+          14050.537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831864
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104813,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3658.8452,
+          4527.281,
+          14050.663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2081847
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104814,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3667.1482,
+          4523.506,
+          14050.239
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383186
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104815,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          3672.7917,
+          4446.375,
+          14053.045
+        ],
+        "rotation": [
+          0.0042057037,
+          0.0,
+          6.1831856
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104816,
+        "id": "bk_vampiresofvvardenfell1",
+        "temporary": true,
+        "translation": [
+          3667.9358,
+          4448.601,
+          14046.965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104817,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          3633.8647,
+          4490.785,
+          14044.102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104818,
+        "id": "De_Drawers_Helvi",
+        "temporary": true,
+        "translation": [
+          3505.282,
+          4082.737,
+          14028.105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 12,
+        "key": "key_helvi",
+        "trap": "wounding touch"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104819,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          3552.0176,
+          4078.9697,
+          14076.642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 1.1800001,
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104820,
+        "id": "misc_dwrv_coin00",
+        "temporary": true,
+        "translation": [
+          3526.8147,
+          4079.7524,
+          14076.775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104821,
+        "id": "light_de_lantern_06_128",
+        "temporary": true,
+        "translation": [
+          3634.1365,
+          4437.7534,
+          14072.972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104822,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          3481.7764,
+          4085.4565,
+          14105.545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104823,
+        "id": "In_De_Shack_04",
+        "temporary": true,
+        "translation": [
+          3526.18,
+          4317.067,
+          14095.892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104824,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          3651.4355,
+          4492.082,
+          14010.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104825,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3653.751,
+          4365.4307,
+          13999.584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104826,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3603.305,
+          4498.8315,
+          13999.076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1581855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104827,
+        "id": "de_p_chest_02_helvi",
+        "temporary": true,
+        "translation": [
+          3410.1309,
+          4316.7095,
+          13996.816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104828,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3393.2468,
+          3908.674,
+          14060.515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104829,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3674.8977,
+          4308.7407,
+          14013.445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1500001
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104830,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3640.871,
+          4325.7295,
+          14003.613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.225
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104831,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3673.6924,
+          4270.303,
+          14003.613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.625
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104832,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          3430.642,
+          4520.4834,
+          14026.577
+        ],
+        "rotation": [
+          5.908185,
+          0.075,
+          1.7249995
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104833,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          3385.134,
+          4269.003,
+          14013.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.125
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104834,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          3414.975,
+          4081.1335,
+          14013.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9999999
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104835,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          3384.481,
+          4126.983,
+          14013.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499997
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104836,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3378.4287,
+          4162.7227,
+          13999.17
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104837,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          3420.302,
+          4449.419,
+          14019.967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883188
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104838,
+        "id": "de_helvi_chest",
+        "temporary": true,
+        "translation": [
+          3462.025,
+          4138.7173,
+          14002.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3331854
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50,
+        "key": "key_helvi"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104839,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          3379.6172,
+          4309.851,
+          14035.445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2500002
+        ],
+        "scale": 0.94000006,
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104840,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          3593.8806,
+          4077.0203,
+          14004.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.42499995
+        ],
+        "scale": 1.07,
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104841,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          3401.7158,
+          4237.032,
+          14000.037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "scale": 0.94000006,
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104842,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          3639.9478,
+          4519.864,
+          14042.418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "scale": 1.0600001,
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104843,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          3634.042,
+          4485.541,
+          14045.996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95000064
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104844,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          3632.1885,
+          4494.4644,
+          14044.741
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4500006
+        ],
+        "scale": 1.0600001,
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104845,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          3638.0632,
+          4514.3364,
+          14042.856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0500007
+        ],
+        "scale": 1.0600001,
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104846,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          3664.3022,
+          4475.1807,
+          14061.207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104847,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          3664.9329,
+          4494.5435,
+          14059.586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999986
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104848,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          3668.2986,
+          4486.413,
+          14059.586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1581845
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104849,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          3646.9753,
+          4563.0586,
+          14059.976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7081857
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104850,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          3383.923,
+          4201.9883,
+          14004.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.875
+        ],
+        "scale": 1.07,
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104851,
+        "id": "light_com_candle_04_64",
+        "temporary": true,
+        "translation": [
+          3425.304,
+          4316.189,
+          14033.979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.208185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104852,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          3477.0518,
+          4559.5273,
+          13992.552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831846
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104853,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          3533.92,
+          4072.812,
+          14076.775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "Mathesa Helvi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104854,
+        "id": "light_de_paper_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          3642.136,
+          4122.403,
+          14181.365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104855,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3642.1958,
+          4122.0894,
+          14232.452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Plantación Dren, Choza de Helvi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          3534,
+          4427,
+          13980
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3619,
+          4171,
+          13980
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3485,
+          4233,
+          13978
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYtQAAcAYAAAABAAAAAgABAAAAAgArBAwACQ=="
+  }
+]

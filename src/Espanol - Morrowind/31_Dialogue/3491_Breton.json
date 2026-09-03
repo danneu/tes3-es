@@ -1,0 +1,199 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Breton",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2410815898196552",
+    "prev_id": "",
+    "next_id": "2258913012056311298",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Bretones son extranjeros, forasteros, Occidentales. No pertenecen aquí. Deberían volver a su nación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Bretons"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2258913012056311298",
+    "prev_id": "2410815898196552",
+    "next_id": "143123651622324752",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los bretones son arrogantes e indisciplinados, sujetos a salvajes cambios emocionales. Llegan a ser fuertes magos y mercenarios pero de poca confianza. Ocasionalmente son independientes y creativos pensadores, pero son sirvientes y secuaces desleales y poco fiables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "NotEqual",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; not Breton"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "143123651622324752",
+    "prev_id": "2258913012056311298",
+    "next_id": "28449234932087916717",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nosotros los Bretones somos magos por naturaleza, y nacemos con una gran resistencia a los hechizos destructivos y los dominantes. Muchos grandes hechiceros han surgido de nuestra provincia natal de Roca Alta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Bretons"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28449234932087916717",
+    "prev_id": "143123651622324752",
+    "next_id": "20392179202195211733",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pasionales y excéntricos, poéticos y extravagantes, inteligentes y voluntariosos, los Bretones sienten un nato e instintivo vínculo con las volubles fuerzas de la magia y lo sobrenatural. Muchos grandes hechiceros han surgido de su provincia natal de Roca Alta, y además de su rápida y aguda comprensión de la hechicería, el encantamiento y la alquimia, incluso el más humilde de los Bretones puede alardear de una gran resistencia a las energías mágicas destructivas y las dominantes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Bretons"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20392179202195211733",
+    "prev_id": "28449234932087916717",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pasionales y excéntricos, poéticos y extravagantes, inteligentes y voluntariosos, los Bretones sienten un nato e instintivo vínculo con las volubles fuerzas de la magia y lo sobrenatural. Muchos grandes hechiceros han surgido de su provincia natal de Roca Alta, y además de su rápida y aguda comprensión de la hechicería, el encantamiento y la alquimia, incluso el más humilde de los Bretones puede alardear de una gran resistencia a las energías mágicas destructivas y las dominantes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Bretons"
+  }
+]

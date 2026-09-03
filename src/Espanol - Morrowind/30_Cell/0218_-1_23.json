@@ -1,0 +1,76 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        -1,
+        23
+      ]
+    },
+    "region": "Sheogorad",
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 225406,
+        "id": "Ex_DE_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          -6091.176,
+          191618.53,
+          -1174.215
+        ],
+        "rotation": [
+          6.0824723,
+          0.3996804,
+          3.1834805
+        ],
+        "scale": 1.0200001,
+        "destination": {
+          "translation": [
+            4252.271,
+            4112.695,
+            -773.40186
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1836774
+          ],
+          "cell": "Naufragio Desconocido, Camarote"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 225411,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          -6148.868,
+          192592.28,
+          -1047.224
+        ],
+        "rotation": [
+          6.0824723,
+          0.3996804,
+          3.1834805
+        ],
+        "destination": {
+          "translation": [
+            4008.0227,
+            4182.649,
+            -878.3727
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.2829642
+          ],
+          "cell": "Naufragio Desconocido, Nivel Superior"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,5385 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Feudo Tyravel",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2034011,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        91,
+        9,
+        31,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 120050,
+        "id": "briras tyravel",
+        "temporary": false,
+        "translation": [
+          -131.88594,
+          575.1707,
+          558.0647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120051,
+        "id": "hlaalu guard",
+        "temporary": false,
+        "translation": [
+          289.4055,
+          91.24617,
+          22.710257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120052,
+        "id": "hlaalu guard",
+        "temporary": false,
+        "translation": [
+          467.39673,
+          902.847,
+          13.427713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120053,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          656.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -24938.32,
+            -13268.836,
+            1110.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120054,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -45.091423,
+          1071.1879,
+          137.86241
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.097789
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120055,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -190.0846,
+          953.71246,
+          137.86241
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.597789
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120056,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -157.22498,
+          1079.5522,
+          67.805466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2777288
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120057,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -230.42273,
+          899.3971,
+          67.80577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2646019
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120058,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -215.25232,
+          835.9947,
+          67.80577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1646018
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120059,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          131.79477,
+          1061.2303,
+          67.80577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.507788
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120060,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          83.866135,
+          1088.209,
+          67.80577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6077878
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120061,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          100.01492,
+          1061.4467,
+          68.44499
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8277841
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120062,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -204.61012,
+          811.16125,
+          68.44499
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.31460208
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120063,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -217.0794,
+          875.3985,
+          68.44505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9277866
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120064,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -164.873,
+          1055.4379,
+          68.44505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4977865
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120065,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          60.87227,
+          1103.2181,
+          68.44505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5077848
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120066,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -184.92944,
+          1059.1454,
+          61.79177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.477784
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120067,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -233.53418,
+          859.20544,
+          61.79177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.477785
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120068,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -213.05759,
+          793.0048,
+          61.79177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2777834
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120069,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          112.461624,
+          1077.8503,
+          61.79177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60778296
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120070,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          45.89653,
+          1117.3856,
+          61.79177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.507783
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120071,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          21.439,
+          1120.825,
+          67.806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1780972
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120072,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          32.93724,
+          1099.6642,
+          68.44505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977863
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120073,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          462.05658,
+          1212.6133,
+          130.89381
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.897984
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120074,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          457.6256,
+          1218.0325,
+          87.00379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.997788
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120075,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          494.1386,
+          1206.5516,
+          81.00379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1977875
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120076,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          366.78912,
+          1212.2227,
+          38.61372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8977876
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120077,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          504.41223,
+          1209.7849,
+          130.89375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5977874
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120078,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          482.67206,
+          1212.6769,
+          130.89375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1977873
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120079,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          378.96167,
+          1213.1333,
+          130.00378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0977883
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120080,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          426.946,
+          1209.74,
+          131.004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.013962634
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120081,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          443.4082,
+          1203.8246,
+          87.00379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.614602
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120082,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          444.82,
+          1217.896,
+          87.00379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9977875
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120083,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          430.7439,
+          1205.0952,
+          87.00379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1977894
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120084,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          432.0146,
+          1217.7595,
+          87.00379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977887
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120085,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          457.6209,
+          1203.8198,
+          87.00379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5977874
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120086,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          507.71838,
+          1207.3212,
+          38.61372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5977874
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120087,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          472.89026,
+          1207.2623,
+          38.61372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8977876
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120088,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          438.83612,
+          1207.8365,
+          38.61372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.997788
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120089,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          404.64105,
+          1207.0035,
+          38.61372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.797788
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120090,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          413.64868,
+          1211.785,
+          93.69019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.197788
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120091,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          369.60342,
+          1211.9403,
+          93.69019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5977874
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120092,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          391.76727,
+          1213.2699,
+          93.69019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5977883
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120093,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          167.38855,
+          31.851158,
+          38.37094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120094,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          564.21954,
+          -171.46571,
+          38.37094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120095,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          499.922,
+          -175.63504,
+          38.37094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120096,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          433.3407,
+          -179.89716,
+          38.37097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120097,
+        "id": "crate_01_de_fclothes",
+        "temporary": true,
+        "translation": [
+          565.3868,
+          -69.92749,
+          37.00026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120098,
+        "id": "crate_01_de_mclothes",
+        "temporary": true,
+        "translation": [
+          565.581,
+          0.628,
+          37.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099483766
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120099,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          565.8151,
+          69.728905,
+          37.000214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120100,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          566.1161,
+          137.47812,
+          37.000214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120101,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          502.41602,
+          225.48228,
+          14.146577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.583188
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120102,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          544.6495,
+          193.58585,
+          17.528751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120103,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          478.54395,
+          -9.801186,
+          11.769291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120104,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          494.361,
+          -85.198,
+          25.138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120105,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          499.627,
+          -92.31357,
+          11.95904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120106,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          399.39227,
+          -116.16483,
+          26.68723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58539814
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120107,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          485.68274,
+          52.377026,
+          26.877144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120108,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          457.41284,
+          -129.07889,
+          26.154665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120109,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          382.3931,
+          -177.03003,
+          26.353106
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120110,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          228.88217,
+          -207.42702,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5809736
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120111,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          330.3293,
+          -202.06638,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120112,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          251.06003,
+          -182.68594,
+          48.04255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831863
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120113,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          230.8594,
+          -178.54771,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120114,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          331.46326,
+          -182.68703,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7663717
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120115,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          173.69574,
+          -211.47363,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120116,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          172.50055,
+          -195.22018,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120117,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          185.43445,
+          -195.65892,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6977869
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120118,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          189.15701,
+          -210.53137,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09778737
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120119,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          214.80502,
+          -209.0749,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.080974
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120120,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          199.0214,
+          -196.1303,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09778737
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120121,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          201.88647,
+          -209.82503,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7809734
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120122,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          212.6976,
+          -193.65147,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5809736
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120123,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          228.53613,
+          -192.76395,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0809746
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120124,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          275.1454,
+          -202.46425,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120125,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          274.61057,
+          -187.96625,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120126,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          287.96915,
+          -203.97879,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120127,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          288.1446,
+          -188.51999,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120128,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          301.65088,
+          -202.62297,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120129,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          328.45532,
+          -186.79272,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120130,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          316.69452,
+          -203.90154,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120131,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          299.89633,
+          -188.33595,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120132,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          314.00208,
+          -189.07458,
+          147.4206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120133,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          248.2074,
+          -198.67468,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9831856
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120134,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          178.03482,
+          -196.58824,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120135,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          194.76761,
+          -197.82268,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831861
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120136,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          212.73517,
+          -198.28114,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831861
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120137,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          230.77127,
+          -197.33943,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08318472
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120138,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          175.74344,
+          -176.98918,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120139,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          194.36063,
+          -177.2354,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120140,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          213.61801,
+          -178.84485,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120141,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          330.824,
+          -201.11285,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120142,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          278.28577,
+          -198.39616,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120143,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          296.39557,
+          -200.83623,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120144,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          313.95755,
+          -201.4496,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120145,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          278.4335,
+          -179.69946,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831861
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120146,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          296.46857,
+          -181.11723,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08318567
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120147,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          314.66074,
+          -183.39296,
+          98.1039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7663717
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120148,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          250.42133,
+          -202.3896,
+          48.04255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1663713
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120149,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          174.53763,
+          -203.2006,
+          48.04255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.18318614
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120150,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          201.61853,
+          -200.73207,
+          48.04255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6831862
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120151,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          226.72568,
+          -203.26035,
+          48.04255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0663714
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120152,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          174.21329,
+          -180.38742,
+          48.04255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120153,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          199.63364,
+          -179.92131,
+          48.04255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8831861
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120154,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          226.486,
+          -183.44841,
+          48.04255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.983185
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120155,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          301.976,
+          -179.84471,
+          48.04254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831844
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120156,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          277.7613,
+          -203.28534,
+          48.04254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120157,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          277.2424,
+          -180.43387,
+          48.04254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48318514
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120158,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          299.3949,
+          -207.50291,
+          48.04254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831845
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120159,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          326.50665,
+          -205.90509,
+          48.04254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2663693
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120160,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          329.49597,
+          -178.39899,
+          48.04254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2663693
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120161,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          576.72253,
+          1001.7653,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.097789
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120162,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          580.2589,
+          1103.2921,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120163,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          559.95764,
+          1025.6844,
+          47.06559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120164,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          556.06995,
+          1005.43414,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120165,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          558.9625,
+          1106.081,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831875
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120166,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          575.9249,
+          946.43646,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120167,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          559.6293,
+          946.66797,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120168,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          561.198,
+          959.51385,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120169,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          576.3391,
+          961.9209,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.897788
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120170,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          577.1323,
+          987.59796,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.597789
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120171,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          562.85645,
+          973.0076,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.897788
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120172,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          576.7494,
+          974.6634,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2977886
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120173,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          561.58374,
+          986.8481,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.097789
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120174,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          562.08545,
+          1002.70355,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5977893
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120175,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          575.8268,
+          1048.2852,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120176,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          561.3375,
+          1049.0209,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120177,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          578.4575,
+          1060.9269,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120178,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          563.0735,
+          1062.4545,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120179,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          578.3041,
+          1074.6749,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120180,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          564.8799,
+          1102.7617,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120181,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          580.89404,
+          1089.5491,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120182,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          563.91833,
+          1074.1772,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120183,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          565.8883,
+          1088.1643,
+          146.44365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120184,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          575.9806,
+          1023.0302,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120185,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          574.76355,
+          952.8371,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120186,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          575.79065,
+          969.58386,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120187,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          576.0265,
+          987.5558,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120188,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          574.8613,
+          1005.5788,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120189,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          555.19434,
+          950.303,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120190,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          555.20996,
+          968.9218,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120191,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          556.5807,
+          988.19775,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120192,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          577.395,
+          1105.6703,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120193,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          575.32935,
+          1053.1024,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120194,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          577.5449,
+          1071.2411,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120195,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          577.9407,
+          1088.8092,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120196,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          556.6323,
+          1053.0186,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120197,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          557.82654,
+          1071.0697,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120198,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          559.8767,
+          1089.2887,
+          97.12698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831875
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120199,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          579.6677,
+          1025.29,
+          47.06559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831869
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120200,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          581.4187,
+          949.4222,
+          47.06559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120201,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          578.61487,
+          976.47034,
+          47.06559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120202,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          580.8319,
+          1001.6068,
+          47.06559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831867
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120203,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          558.6113,
+          948.81494,
+          47.06559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120204,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          557.8303,
+          974.22784,
+          47.06559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120205,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          561.02454,
+          1001.12177,
+          47.06559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120206,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          556.48584,
+          1076.561,
+          47.065582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999997
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120207,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          580.22473,
+          1052.6387,
+          47.065582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120208,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          557.38135,
+          1051.8367,
+          47.065582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120209,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          584.17395,
+          1074.3228,
+          47.065582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699999
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120210,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          582.24036,
+          1101.4125,
+          47.065582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120211,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          554.6992,
+          1104.0608,
+          47.065582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120212,
+        "id": "active_de_r_bed_20",
+        "temporary": true,
+        "translation": [
+          -243.94296,
+          724.26776,
+          547.4872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120213,
+        "id": "de_r_closet_01_mcloth03",
+        "temporary": true,
+        "translation": [
+          45.325,
+          752.267,
+          595.542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120214,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -211.68378,
+          803.1724,
+          573.56165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8081865
+        ],
+        "scale": 1.1400001,
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120215,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -282.2347,
+          810.74115,
+          573.9382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1800001,
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120216,
+        "id": "de_r_drawers_01_mcloth",
+        "temporary": true,
+        "translation": [
+          -39.035,
+          196.681,
+          565.6703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120217,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -10.655319,
+          195.29927,
+          630.01044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120218,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          6.7346344,
+          195.12004,
+          620.9249
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120219,
+        "id": "chest_small_01_gold_50",
+        "temporary": true,
+        "translation": [
+          93.197,
+          509.825,
+          632.41595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120220,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -83.23621,
+          192.5958,
+          614.34064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 1.22,
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120221,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -49.88963,
+          194.68997,
+          623.2365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004,
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120222,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          18.294,
+          474.813,
+          608.808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.399754
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120223,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          590.102,
+          948.0157,
+          214.0141
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0663755
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120224,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -45.57261,
+          1228.4047,
+          214.16344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5831894
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120225,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          587.52216,
+          571.8113,
+          230.69623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120226,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -329.356,
+          88.65302,
+          213.48882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.266374
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120227,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -14.276961,
+          -204.97278,
+          213.09286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.666375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120228,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          582.40515,
+          100.7663,
+          213.63837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0663755
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120229,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -349.8843,
+          515.8789,
+          252.11845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120230,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120231,
+        "id": "in_hlaalu_hall_stairsr",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          256.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120232,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          512.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120233,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          656.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120234,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          384.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120235,
+        "id": "in_hlaalu_roomt_sided",
+        "temporary": true,
+        "translation": [
+          384.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120236,
+        "id": "in_hlaalu_roomt_sided",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120237,
+        "id": "in_hlaalu_roomt_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120238,
+        "id": "in_hlaalu_roomt_corner_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120239,
+        "id": "in_hlaalu_roomt_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          1024.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120240,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -285.15253,
+          897.77026,
+          46.862457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.797788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120241,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -196.96976,
+          1129.5098,
+          46.862457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7977877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120242,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -273.3718,
+          804.624,
+          46.862457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.497075
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120243,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          65.103806,
+          1168.3594,
+          46.862457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.21460219
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120244,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          136.77109,
+          1130.7275,
+          46.862457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5146022
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120245,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          194.22055,
+          1077.366,
+          47.862457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0146024
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120246,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -143.93456,
+          1059.7438,
+          32.862453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.570452
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120247,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          69.186325,
+          1071.915,
+          32.862453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.458063
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120248,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -252.297,
+          716.47205,
+          46.862457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7146006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120249,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -196.95114,
+          834.25507,
+          32.862453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3580626
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120250,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -45.028255,
+          939.05774,
+          5.084099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6081853
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120251,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -222.67084,
+          -111.185326,
+          47.423813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120252,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -117.1895,
+          -157.93726,
+          47.423813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0007381
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120253,
+        "id": "furn_de_cushion_square_05",
+        "temporary": true,
+        "translation": [
+          61.04132,
+          -92.15035,
+          3.4238172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831884
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120254,
+        "id": "furn_de_cushion_square_05",
+        "temporary": true,
+        "translation": [
+          58.8916,
+          22.986086,
+          3.4238172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831887
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120255,
+        "id": "furn_de_cushion_square_05",
+        "temporary": true,
+        "translation": [
+          -6.7443314,
+          128.6077,
+          3.4238172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831887
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120256,
+        "id": "furn_de_cushion_square_05",
+        "temporary": true,
+        "translation": [
+          -118.357056,
+          189.86597,
+          3.4238172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831887
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120257,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -292.95032,
+          -9.653091,
+          47.423813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7007375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120258,
+        "id": "furn_de_cushion_square_05",
+        "temporary": true,
+        "translation": [
+          -235.99072,
+          180.5216,
+          3.4238172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.883014
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120259,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -112.25748,
+          262.2037,
+          4.8965206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120260,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          132.61694,
+          -133.85454,
+          4.8965206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120261,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          132.61694,
+          26.150455,
+          4.8965206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120262,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          353.65952,
+          259.16757,
+          4.8965206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120263,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -271.32996,
+          262.2037,
+          4.8965206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120264,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          438.48553,
+          1211.425,
+          85.00379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.01447916
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120265,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          132.61694,
+          186.75102,
+          4.8965206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120266,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          514.0475,
+          259.16757,
+          4.8965206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120267,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          514.0475,
+          756.6403,
+          4.8965206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120268,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          353.65952,
+          756.6403,
+          4.8965206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120269,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          344.61636,
+          31.238346,
+          1.5860481
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5915931
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120270,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          564.86676,
+          207.87329,
+          37.00023
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120271,
+        "id": "in_hlaalu_roomt_corner_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          1024.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120272,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          253.37897,
+          -190.08676,
+          84.62956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0123877525
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120273,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          567.3291,
+          1028.0948,
+          83.65262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120274,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          438.2777,
+          511.93707,
+          2.1812143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 1.4900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120275,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120276,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120277,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          768.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120278,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          512.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120279,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          0.0,
+          768.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120280,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120281,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -42.347504,
+          433.41547,
+          516.5454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120282,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          96.639786,
+          508.23785,
+          636.76263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120283,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          -275.09818,
+          475.54614,
+          599.3925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120284,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          6.5386353,
+          411.6331,
+          553.9183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120285,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -63.32179,
+          390.06235,
+          561.5863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120286,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          593.75195,
+          947.9935,
+          234.37743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2371693
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120287,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -44.290295,
+          1232.1113,
+          234.19887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5539842
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120288,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -333.15823,
+          88.22348,
+          233.90031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1539853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120289,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -14.239276,
+          -208.6046,
+          233.45497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6371717
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120290,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          586.2378,
+          100.42055,
+          233.75098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120291,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -333.10193,
+          921.9214,
+          234.13159
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.23717
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120292,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          -357.71405,
+          512.992,
+          266.47806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120293,
+        "id": "furn_crate_lid_01",
+        "temporary": true,
+        "translation": [
+          478.6834,
+          157.29768,
+          9.9182205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120294,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          1067.8562,
+          512.226,
+          85.00012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120295,
+        "id": "de_r_chest_01_gold2",
+        "temporary": true,
+        "translation": [
+          -319.493,
+          541.893,
+          539.613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.733333
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75,
+        "trap": "burning touch"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120296,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -45.680073,
+          836.3003,
+          561.0711
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120297,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          68.13745,
+          626.2994,
+          552.17444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0249999
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120298,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -95.23102,
+          840.132,
+          552.17444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.575
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120299,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          73.168945,
+          589.67645,
+          539.3722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5499997
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120300,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          37.04651,
+          428.90793,
+          607.05035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1250001
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120301,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          38.579082,
+          444.09793,
+          604.845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9581857
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120302,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          4.6228194,
+          441.8502,
+          595.75946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120303,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -9.991203,
+          463.2895,
+          595.18915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22500001
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120304,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -17.304842,
+          439.81348,
+          589.1712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120305,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -9.005621,
+          462.82208,
+          589.87524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.533185
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120306,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          587.34717,
+          575.0246,
+          315.95004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120307,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          768.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120308,
+        "id": "in_hlaalu_hall_stairsr",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          512.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120309,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120310,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -794.6112,
+          378.3599,
+          479.80872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2663755
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120311,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -791.0259,
+          377.7799,
+          500.1708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2371721
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120312,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -244.1901,
+          743.4718,
+          728.59705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.066375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120313,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -245.56967,
+          740.11206,
+          748.95917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0371714
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120314,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          26.444258,
+          353.39572,
+          608.8082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120315,
+        "id": "furn_planter_03",
+        "temporary": true,
+        "translation": [
+          112.0,
+          512.0,
+          5.0000153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.64000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120316,
+        "id": "flora_emp_parasol_01",
+        "temporary": true,
+        "translation": [
+          92.513435,
+          518.4787,
+          210.54092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120317,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          70.96838,
+          473.7335,
+          55.44439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.399999
+        ],
+        "scale": 0.54
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120318,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          158.9164,
+          490.31674,
+          54.22802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.54
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120319,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          166.18462,
+          531.5613,
+          57.36979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "scale": 0.54
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120320,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          77.914085,
+          551.9626,
+          54.22802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.399999
+        ],
+        "scale": 0.54
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120321,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          114.18051,
+          459.8752,
+          60.64567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831865
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120322,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          138.82794,
+          560.1405,
+          66.49732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120323,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          64.394745,
+          508.93262,
+          65.04653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831864
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120324,
+        "id": "flora_bc_fern_03",
+        "temporary": true,
+        "translation": [
+          82.536064,
+          488.26083,
+          59.277756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120325,
+        "id": "flora_bc_fern_03",
+        "temporary": true,
+        "translation": [
+          110.5578,
+          567.84247,
+          59.277756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120326,
+        "id": "flora_bc_fern_03",
+        "temporary": true,
+        "translation": [
+          138.77078,
+          470.79358,
+          59.277756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120327,
+        "id": "light_de_paper_lantern_04",
+        "temporary": true,
+        "translation": [
+          113.381645,
+          511.62207,
+          202.63197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120328,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          114.424675,
+          512.0134,
+          303.5184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37079632
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120329,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -329.5669,
+          920.85156,
+          213.701
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.265732
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120330,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          557.124,
+          214.06,
+          17.529
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.784021
+        ],
+        "owner": "briras tyravel",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120331,
+        "id": "BookSkill_Destruction5_open",
+        "temporary": true,
+        "translation": [
+          -19.704418,
+          393.04443,
+          593.12665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Feudo Tyravel",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 27
+    },
+    "points": [
+      {
+        "location": [
+          -768,
+          256,
+          261
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -768,
+          512,
+          261
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -180,
+          45,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -256,
+          260,
+          517
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -253,
+          306,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -236,
+          541,
+          517
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -256,
+          512,
+          5
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          34,
+          -101,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          28,
+          205,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -18,
+          529,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -83,
+          735,
+          517
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -42,
+          765,
+          8
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -84,
+          951,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          256,
+          79,
+          7
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          192,
+          324,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          296,
+          536,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          153,
+          746,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          244,
+          918,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          507,
+          522,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          479,
+          966,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -77,
+          520,
+          520
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -523,
+          261,
+          357
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -531,
+          516,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          290,
+          1129,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          361,
+          -26,
+          7
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          499,
+          325,
+          7
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          26,
+          327,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYDQQAYsYOE1BNzgEwMzOz6jMj13RoIC8EISlf5ylHChcc4JjihsRQY/ydXX3xdfeW3ow5SkGB44Sbw88HT0ScvBEcAG/LcjT5gGFfs5xMvpkJ6XfvJt+AmT2Y34KzfM03hMxumkAA3SG7n1lB5q2IgcyOyvJVPpDZVFlm5nszHzvzHwAS"
+  }
+]

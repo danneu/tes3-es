@@ -1,0 +1,559 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "controlar a los Ordenanzas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14579671149418650",
+    "prev_id": "",
+    "next_id": "28795174823266728766",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído las preocupaciones del Duque. De ahora en adelante no hay de qué preocuparse. Habrá límites en la influencia del Ordenanza.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28795174823266728766",
+    "prev_id": "14579671149418650",
+    "next_id": "905325665237516558",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has traído las Túnica de San Roris. Por ello hablaré con Berel Sala, y no le dejaré influir en el modo de obrar del Templo tanto como en el pasado.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "905325665237516558",
+    "prev_id": "28795174823266728766",
+    "next_id": "1103129957204925885",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno. Sí, pondré esta túnica en algún lugar seguro. Hablaré con Berel Sala y velaré para que los Ordenanzas reciban sus ordenes del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"Robe of St Roris\" 1\r\nJournal HH_WinSaryoni 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1103129957204925885",
+    "prev_id": "905325665237516558",
+    "next_id": "19912311301638426264",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres mi ayuda tienes que darme la túnica.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19912311301638426264",
+    "prev_id": "1103129957204925885",
+    "next_id": "2984521971445921689",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la Túnica de San Roris el mártir. Es la túnica que él llevaba cuando fue asesinado y de ese modo fue bendecida con su sangre. ¿Me entregarás ahora la túnica?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "robe of st roris",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, tómala.\" 1 \"No.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2984521971445921689",
+    "prev_id": "19912311301638426264",
+    "next_id": "795232754250407802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Comprendo tus preocupaciones, pero los Ordenanzas son una prioridad. Especialmente en estos tiempos inquietantes.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "795232754250407802",
+    "prev_id": "2984521971445921689",
+    "next_id": "22925242863013420753",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué pena!, parece ser que has sido expulsado de la Casa Hlaalu. Cuando logres expiar tus culpas, vuelve a hablar conmigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22925242863013420753",
+    "prev_id": "795232754250407802",
+    "next_id": "49502714644205522",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ordenanzas parecen estar bajo control ahora.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "49502714644205522",
+    "prev_id": "22925242863013420753",
+    "next_id": "2517787053219530477",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me traes noticias de que Berel Sala está muerto. Quizás esto nos ayude a controlar a los ordenanzas, aunque quizás no. El tiempo lo dirá.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "berel sala",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinSaryoni 110\r\nModPCFacRep 10 \"Hlaalu\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2517787053219530477",
+    "prev_id": "49502714644205522",
+    "next_id": "1053715775136832877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Berel Sala ha sido asesinado. Corren rumores en la ciudad de que tú fuistes el responsable. Si eres tan descuidado, no creo que debieras ser el Gran Maestro de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "berel sala",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1053715775136832877",
+    "prev_id": "2517787053219530477",
+    "next_id": "1873023874111644213",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que el Canónigo Supremo hablará con Berel Sala y los Ordenanzas. Quizás él pueda convencerles para que dejen en paz los negocios de la Casa Hlaalu. Por favor acepta mi gratitud.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinSaryoni 100\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 20\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1873023874111644213",
+    "prev_id": "1053715775136832877",
+    "next_id": "62974736131015446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Ve a hablar con el Canónigo Supremo Tholer Saryoni en Vivec. Consigue que ponga fin al peor de los excesos de Berel Sala.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinSaryoni 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "62974736131015446",
+    "prev_id": "1873023874111644213",
+    "next_id": "2279213437671325343",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Berel Sala, el líder de los Ordenanzas, es un fanático. El Canónigo Supremo Tholer Saryoni, por otro lado, parece ser un hombre decente y razonable. Necesito que convenzas al Canónigo Supremo Saryoni para que detenga el peor de los fervores de los Ordenanzas. Puedes encontrar a Saryoni en la Gran Catedral de Vivec. Aquí tienes una llave de sus aposentos.",
+    "filters": [],
+    "script_text": "Journal HH_WinSaryoni 10\r\nPlayer->AddItem \"key_archcanon_private\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2279213437671325343",
+    "prev_id": "62974736131015446",
+    "next_id": "159762363019015187",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berel sala",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quizás. Quizás te escucharía si sintiese algo de respeto por tí. Saryoni era mejor manteniéndose al margen y nunca nos pondría estas restricciones imposibles. Márchate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "159762363019015187",
+    "prev_id": "2279213437671325343",
+    "next_id": "24517181632377922414",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berel sala",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que todavía te queda algo de raciocinio. Ahora vete. Estoy muy ocupado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24517181632377922414",
+    "prev_id": "159762363019015187",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berel sala",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres que hagamos, %PCName? ¿Nos recostamos como perros en la calle y dejamos que los herejes y las criaturas de Dagoth Ur nos machaquen?",
+    "filters": [],
+    "script_text": "Choice \"Nuestro enemigo son Dagoth Ur y las Cuatro Esquinas, no los Hlaalu.\" 1 \"No importa.\" 2"
+  }
+]

@@ -1,0 +1,1083 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Gremio de Luchadores",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "782878881391515083",
+    "prev_id": "",
+    "next_id": "30398182271296118430",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado, %PCName. Debes limpiar tu nombre antes de que podamos discutir asuntos del Gremio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30398182271296118430",
+    "prev_id": "782878881391515083",
+    "next_id": "18502216051288618427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los servicios son baratos, y se hacen más baratos a medida que asciendes de rango. Pero desde que Sjoring Corazón-de-Piedra, el nuevo Maestro del Gremio, depuso a mi viejo amigo, Percius Mercius, las cosas han ido un poco rancias. Mi consejo es que tengas cuidado con Corazón-de-Piedra y sus compinches. Tienen más ambición que sentido. Ve a ver a Percius Mercius en Ald'ruhn. Y escucha lo que te cuente.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18502216051288618427",
+    "prev_id": "30398182271296118430",
+    "next_id": "182431170187027613",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores es una organización profesional autorizada por el Emperador para regular el contrato y entrenamiento de mercenarios. Entrenamiento, mercancías y servicios son más baratos para los miembros y los Sobrecargos del Gremio saben dónde encontrar trabajo. Tendrás que empezar tu servicio con Eydis Ojo-de-Fuego, la Sobrecargo en Balmora. Es nueva y no la conozco bien. Confío en Percius Mercius, el Sobrecargo del Gremio en Ald'ruhn, pero él sólo maneja asignaciones de los rangos más altos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "182431170187027613",
+    "prev_id": "18502216051288618427",
+    "next_id": "5694305931856029649",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Con nuestros nuevos aliados el Gremio de Luchadores tiene un brillante futuro. Puedes compartir ese futuro conmigo, %PCName.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5694305931856029649",
+    "prev_id": "182431170187027613",
+    "next_id": "259631481163321548",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Como miembro del Gremio de Luchadores, estarás por aquí cuando las cosas empiecen a ponerse difíciles aquí en Vvardenfell. Mantente con nosotros, %PCRank. Vamos a triunfar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259631481163321548",
+    "prev_id": "5694305931856029649",
+    "next_id": "2255850792596624055",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy el cabecilla del Gremio de Luchadores, aquí en Vvardenfell. ¿Qué quieres?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2255850792596624055",
+    "prev_id": "259631481163321548",
+    "next_id": "13288348632198840",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores está autorizado por el Imperio. Los ciudadanos pueden contratarnos para que nos ocupemos de pestes y realicemos las labores con las que la Legión no quiere ensuciarse las manos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13288348632198840",
+    "prev_id": "2255850792596624055",
+    "next_id": "208882328010498750",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Buscas unirte al Gremio de Luchadores? Yo llevo el tema del reclutamiento para el Gremio aquí en Sadrith Mora.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208882328010498750",
+    "prev_id": "13288348632198840",
+    "next_id": "2435795662798020478",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Es simple, %PCName. Los ciudadanos nos dan tareas y oro, y algunas de ellas te las paso a tí. Cuando creas estar preparado para tu ascenso, simplemente ven a preguntarme y te diré si estás preparado o no.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2435795662798020478",
+    "prev_id": "208882328010498750",
+    "next_id": "2544328329273407542",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres unirte al Gremio de Luchadores? Soy la sobrecargo aquí en Balmora.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2544328329273407542",
+    "prev_id": "2435795662798020478",
+    "next_id": "31965221502410729584",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lorbumol gro-aglakh",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Supongo que necesitamos a todos los %PCRank que tenemos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31965221502410729584",
+    "prev_id": "2544328329273407542",
+    "next_id": "946486301438720371",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lorbumol gro-aglakh",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres unirte al Gremio de Luchadores? Quizás tenga tiempo para tí y quizás no.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "946486301438720371",
+    "prev_id": "31965221502410729584",
+    "next_id": "2248484191897682",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Estás al mando del Gremio de Luchadores ahora, %PCName. ¿Serás un buen %PCRank? El tiempo lo dirá.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2248484191897682",
+    "prev_id": "946486301438720371",
+    "next_id": "9465236251712630838",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Sjoring Corazón-de-Piedra está intentanto hacer tratos con la Camonna Tong. Cree que los está utilizando pero yo pienso que ocurre todo lo contrario. Estos jefes de la Camonna Tong han estado trabajando aquí en Morrowind desde antes de que llegase el Imperio. No creo que podamos engañarles. Mientras yo fui el Maestro del Gremio de Luchadores aquí, me mantuve al margen de la política local.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_KillCronies",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9465236251712630838",
+    "prev_id": "2248484191897682",
+    "next_id": "15329506261445641",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Las cosas realmente se han puesto feas desde que fui el Maestro del Gremio de Luchadores. Claro, Sjoring Corazón-de-Piedra es un buen luchador, nadie lo discute. Pero he oído que está haciendo tratos con la gente equivocada. Aunque ya he dicho demasiado. Quizás cuando hayas probado tu valía podamos seguir hablando.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15329506261445641",
+    "prev_id": "9465236251712630838",
+    "next_id": "24498209033079022986",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo solía ser el Maestro del Gremio de Luchadores, pero aproveché la oportunidad de retirarme aquí en Ald'ruhn. ¿Quieres unirte al Gremio de Luchadores? Siempre estamos buscando reclutas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24498209033079022986",
+    "prev_id": "15329506261445641",
+    "next_id": "26291148261399015653",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora, Gremio de Luchadores",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Éste es el Gremio de Luchadores. Eydis Ojo-de-Fuego es la sobrecargo. Habla con ella si piensas en formar parte del Gremio de Luchadores.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26291148261399015653",
+    "prev_id": "24498209033079022986",
+    "next_id": "8503141102446910926",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores de Balmora está en la Calle Comercial, al oeste del rio, a la derecha si te diriges al norte de la plaza cerca de la puerta sur y el puerto de zancador de ciénagas. Eydis Ojo-de-Fuego es la sobrecargo. Búscala si estás pensando en formar parte del Gremio de Luchadores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Gremio de Luchadores",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8503141102446910926",
+    "prev_id": "26291148261399015653",
+    "next_id": "2361091991918822139",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores es una organización profesional autorizada por el Emperador para regular la contratación y entrenamiento de mercenarios. Entrenamiento, mercancías y servicios son más baratos para los miembros y los Sobrecargos del Gremio saben dónde encontrar trabajo. Busca las sucursales en Balmora, Ald'ruhn, el Pabellón del Carcayú en Sadrith Mora y el Cuartel Extranjero en Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2361091991918822139",
+    "prev_id": "8503141102446910926",
+    "next_id": "30116287733096630295",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores es una organización profesional autorizada por el Emperador para regular la contratación y entrenamiento de mercenarios. Entrenamiento, mercancías y servicios son más baratos para los miembros y los Sobrecargos del Gremio saben dónde encontrar trabajo. Busca las sucursales en Balmora, Ald'ruhn, el Pabellón del Carcayú en Sadrith Mora y el Cuartel Extranjero en Vivec.",
+    "filters": [],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30116287733096630295",
+    "prev_id": "2361091991918822139",
+    "next_id": "29069310313041930128",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garothmuk gro-muzgub",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores es una organización profesional autorizada por el Emperador para regular la contratación y entrenamiento de mercenarios. Entrenamiento, mercancías y servicios son más baratos para los miembros y los Sobrecargos del Gremio saben dónde encontrar trabajo. Busca las sucursales en Balmora, Ald'ruhn, el Pabellón del Carcayú en Sadrith Mora y el Cuartel Extranjero en Vivec.",
+    "filters": [],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29069310313041930128",
+    "prev_id": "30116287733096630295",
+    "next_id": "22662284276350689",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Master-at-Arms",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encontrarás sucursales del Gremio de Luchadores en Balmora, Ald'ruhn, el Pabellón del Carcayú en Sadrith Mora y el Cuartel Extranjero en Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22662284276350689",
+    "prev_id": "29069310313041930128",
+    "next_id": "129382746241707192",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Drillmaster Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encontrarás sucursales del Gremio de Luchadores en Balmora, Ald'ruhn, el Pabellón del Carcayú en Sadrith Mora y el Cuartel Extranjero en Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "129382746241707192",
+    "prev_id": "22662284276350689",
+    "next_id": "22598222051004326986",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Drillmaster",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encontrarás sucursales del Gremio de Luchadores en Balmora, Ald'ruhn, el Pabellón del Carcayú en Sadrith Mora y el Cuartel Extranjero en Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22598222051004326986",
+    "prev_id": "129382746241707192",
+    "next_id": "1835917641878725213",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Master-at-Arms",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entrenamiento, mercancías y servicios son más baratos para los miembros y los Sobrecargos del Gremio saben dónde encontrar trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1835917641878725213",
+    "prev_id": "22598222051004326986",
+    "next_id": "21712234311008527782",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Drillmaster Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entrenamiento, mercancías y servicios son más baratos para los miembros y los Sobrecargos del Gremio saben dónde encontrar trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21712234311008527782",
+    "prev_id": "1835917641878725213",
+    "next_id": "30111303293006120973",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Drillmaster",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entrenamiento, mercancías y servicios son más baratos para los miembros y los Sobrecargos del Gremio saben dónde encontrar trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30111303293006120973",
+    "prev_id": "21712234311008527782",
+    "next_id": "1739928260122525961",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Master-at-Arms",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores es una organización profesional autorizada por el Emperador para regular la contratación y entrenamiento de mercenarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1739928260122525961",
+    "prev_id": "30111303293006120973",
+    "next_id": "212988133148511509",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Drillmaster Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores es una organización profesional autorizada por el Emperador para regular la contratación y entrenamiento de mercenarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "212988133148511509",
+    "prev_id": "1739928260122525961",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Drillmaster",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores es una organización profesional autorizada por el Emperador para regular la contratación y entrenamiento de mercenarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; smith; master-at-arms; drillmaster;"
+  }
+]

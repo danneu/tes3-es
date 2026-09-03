@@ -1,0 +1,3445 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Aposentos Privados Arobar",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1321040,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 133015,
+        "id": "vindyne belvani",
+        "temporary": false,
+        "translation": [
+          -1030.0,
+          -513.0,
+          -369.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133016,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          -1280.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -2060.9717,
+            126.26415,
+            -295.59277
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Ald-ruhn, Cuarteles de la Guardia Arobar"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133017,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          768.0,
+          -576.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -624.0,
+            0.0,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Ald-ruhn, Dormitorios del Feudo Arobar"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133018,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          -443.0005,
+          49.0,
+          -353.0592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.76794434
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133019,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -1560.09,
+          99.266,
+          -310.263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6548667
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133020,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -392.38525,
+          2.3762906,
+          -329.18875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.76794434
+        ],
+        "scale": 1.1800001,
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133021,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          -1615.3585,
+          -160.34828,
+          -353.05917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133022,
+        "id": "de_r_chest_01_mcloth2",
+        "temporary": true,
+        "translation": [
+          -1484.841,
+          -165.324,
+          -361.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133023,
+        "id": "de_r_chest_01_fcloth2",
+        "temporary": true,
+        "translation": [
+          -650.0,
+          177.0,
+          -361.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08726646
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133024,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -1439.0,
+          191.0,
+          -293.69824
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133025,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -1433.0,
+          192.0,
+          -293.69824
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133026,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -1427.0,
+          191.0,
+          -293.69824
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133027,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -1421.0,
+          190.0,
+          -293.698
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133028,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -1280.0,
+          -64.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133029,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -1382.0,
+          178.0,
+          -318.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133030,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -1363.0,
+          187.0,
+          -311.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133031,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -1363.0,
+          198.0,
+          -311.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133032,
+        "id": "expensive_shoes_02",
+        "temporary": true,
+        "translation": [
+          -1654.0,
+          -70.0,
+          -382.36768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0717795
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133033,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -1686.1106,
+          -154.99547,
+          -328.8124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.069812775
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133034,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -330.0,
+          -54.0,
+          -366.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2482786
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133035,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -328.0,
+          -99.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.069812775
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133036,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -324.78778,
+          -92.04298,
+          -316.75
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.24294487
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133037,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -314.5,
+          -837.5,
+          -331.0
+        ],
+        "rotation": [
+          0.15707964,
+          6.091199,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133038,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -633.0,
+          -151.0,
+          -299.57022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3617996
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133039,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -612.0,
+          -163.0,
+          -306.90195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2773845
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133040,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -598.0,
+          -163.0,
+          -306.90195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2707965
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133041,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -601.64594,
+          -151.11446,
+          -306.90195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.506219
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133042,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -584.9955,
+          -199.7094,
+          -313.48627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6457965
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133043,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -613.0,
+          -148.0,
+          -306.90195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.565634
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133044,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -549.4319,
+          -197.16975,
+          -313.48627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133045,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -564.7685,
+          -204.98495,
+          -313.48627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133046,
+        "id": "de_r_drawers_01_miscblu",
+        "temporary": true,
+        "translation": [
+          -958.0,
+          -829.0,
+          -335.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133047,
+        "id": "de_r_drawers_01_miscblu",
+        "temporary": true,
+        "translation": [
+          -1111.0,
+          -828.0,
+          -335.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133048,
+        "id": "Light_De_Lantern_01",
+        "temporary": true,
+        "translation": [
+          -1593.09,
+          82.266,
+          -277.303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133049,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1080.0,
+          -822.0,
+          -281.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.99483764
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133050,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -979.0,
+          -832.0,
+          -280.16602
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.874631
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133051,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -991.0,
+          -820.0,
+          -280.167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133052,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -991.0,
+          -835.0,
+          -280.16602
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.375614
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133053,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -981.0,
+          -821.0,
+          -280.16602
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.886922
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133054,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -942.0,
+          -827.0,
+          -286.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133055,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -1578.6593,
+          -1106.168,
+          -349.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58871675
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133056,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -848.0,
+          -1119.0,
+          -349.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.096361
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133057,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -854.80536,
+          -1187.0043,
+          -340.5442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.689773
+        ],
+        "scale": 1.23,
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133058,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -1111.0,
+          -816.0,
+          -287.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.677482
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133059,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -1128.0,
+          -830.0,
+          -287.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.375614
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133060,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -1574.9745,
+          -1157.8776,
+          -349.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3688791
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133061,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -1622.406,
+          -1132.8413,
+          -349.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9075712
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133062,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -1357.0,
+          -1189.0,
+          -371.5
+        ],
+        "rotation": [
+          0.2617994,
+          0.2617994,
+          5.4454274
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133063,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -1365.0,
+          -1170.0,
+          -374.0
+        ],
+        "rotation": [
+          5.951573,
+          0.0,
+          0.10471976
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133064,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -1380.0,
+          -1167.0,
+          -375.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.281219
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133065,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -1394.5,
+          -1176.5,
+          -375.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5830872
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133066,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -1377.7,
+          -1185.6001,
+          -375.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1693705
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133067,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          -1481.0,
+          -1171.0,
+          -373.0
+        ],
+        "rotation": [
+          0.4886922,
+          0.0,
+          2.5830872
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133068,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          -454.0,
+          -1067.0,
+          -305.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5830872
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133069,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          -1504.0,
+          -1162.0,
+          -376.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.480334
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133070,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          -1487.0,
+          -1147.0,
+          -374.0
+        ],
+        "rotation": [
+          6.0562925,
+          0.034906585,
+          0.4886922
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133071,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          -434.0,
+          -1051.0,
+          -305.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4835298
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133072,
+        "id": "Light_De_Lantern_01",
+        "temporary": true,
+        "translation": [
+          -1043.2382,
+          -1163.8002,
+          -278.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133073,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -433.0,
+          -1031.0,
+          -313.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5934119
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133074,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -657.0,
+          -1161.0,
+          -314.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.99483764
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133075,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -590.0,
+          -1142.0,
+          -313.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.984513
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133076,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -596.0,
+          -1137.0,
+          -313.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.091199
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133077,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -586.0,
+          -1139.0,
+          -313.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133078,
+        "id": "ingred_scuttle_01",
+        "temporary": true,
+        "translation": [
+          -627.0,
+          -1151.0,
+          -314.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2883477
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133079,
+        "id": "ingred_scuttle_01",
+        "temporary": true,
+        "translation": [
+          -611.0,
+          -1152.0,
+          -314.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8817596
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133080,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -314.40015,
+          -143.0,
+          -331.0
+        ],
+        "rotation": [
+          0.15707964,
+          6.091199,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133081,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          64.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133082,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -906.6855,
+          -1154.3608,
+          -349.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133083,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -576.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133084,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133085,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -1536.0005,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133086,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -325.0,
+          -84.0,
+          -306.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133087,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          -520.0005,
+          -30.0,
+          -383.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.76794434
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133088,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -595.7117,
+          -175.87793,
+          -348.74313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.159046
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133089,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -1526.0106,
+          64.84356,
+          -365.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1364303
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133090,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133091,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -1280.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133092,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          -1610.0,
+          -39.0,
+          -383.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2482786
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133093,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -1562.0898,
+          112.26625,
+          -348.52814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.565634
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133094,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -595.0677,
+          -130.29124,
+          -365.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5882497
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133095,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -478.0,
+          -181.0,
+          -377.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5967793
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133096,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -381.95914,
+          -184.29797,
+          -377.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3156347
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133097,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -1024.0002,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133098,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -1536.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133099,
+        "id": "in_redoran_l_4way_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133100,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          -768.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133101,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -1280.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133102,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133103,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -1688.9723,
+          -526.76434,
+          -92.0195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133104,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          -1024.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133105,
+        "id": "in_redoran_l_hall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -1024.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133106,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0005,
+          -1024.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133107,
+        "id": "in_redoran_l_4way_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133108,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -1536.0,
+          -1024.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133109,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -1096.0,
+          -1151.0,
+          -349.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2308254
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133110,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -1536.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133111,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -1024.652,
+          -752.332,
+          -91.43745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.3800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133112,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -1408.0,
+          187.0,
+          -307.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133113,
+        "id": "in_redoran_l_hall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133114,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          -1024.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133115,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -414.0,
+          -1041.0,
+          -349.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2359877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133116,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -617.0,
+          -1167.0,
+          -349.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2308254
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133117,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -1499.0,
+          -1163.0,
+          -376.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.951573
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133118,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -360.0,
+          -909.0,
+          -376.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.363323
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133119,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -1378.0,
+          -1178.0,
+          -376.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.969026
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133120,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -768.0005,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133121,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133122,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133123,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -1525.5795,
+          -534.35345,
+          -386.18103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5452803
+        ],
+        "scale": 1.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133124,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          503.46155,
+          -506.97574,
+          -386.1016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.020280361
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133125,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          6.7826242,
+          -1013.4251,
+          -386.61884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5702801
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133126,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -1054.296,
+          -1004.23834,
+          -386.27985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1452806
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133127,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -553.3776,
+          -508.38092,
+          -387.44196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1202805
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133128,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -552.8616,
+          156.04077,
+          -252.3267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133129,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -611.999,
+          -195.47623,
+          -297.81647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133130,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -627.98566,
+          -189.09253,
+          -297.63538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.54999995
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133131,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -612.90735,
+          -182.35179,
+          -297.50787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6500001
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133132,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -568.9493,
+          -142.99722,
+          -307.47232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133133,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -382.2681,
+          -160.35281,
+          -376.291
+        ],
+        "rotation": [
+          0.0,
+          0.82499987,
+          3.8579407
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133134,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -371.50528,
+          -183.70496,
+          -376.29092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ],
+        "scale": 1.1800001,
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133135,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -489.17383,
+          -162.79936,
+          -376.2623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9331851
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133136,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -388.0101,
+          -194.93779,
+          -376.291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9079394
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133137,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -394.7079,
+          -176.82808,
+          -376.2623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2749999
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133138,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -490.0395,
+          -179.43904,
+          -376.2623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2749999
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133139,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -479.35745,
+          -193.4875,
+          -376.2623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5249999
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133140,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -461.3746,
+          -182.54355,
+          -376.2623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.908185
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133141,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -472.37106,
+          -166.0679,
+          -376.2623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.658185
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133142,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -734.82806,
+          -118.48171,
+          -347.76205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.025
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133143,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -708.9081,
+          -167.51323,
+          -347.76205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133144,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -697.53705,
+          -130.38014,
+          -360.34314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7750001
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133145,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -329.741,
+          -47.757,
+          -310.491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133146,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -325.5393,
+          -59.386505,
+          -310.49115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133147,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -338.55396,
+          -42.12489,
+          -310.49115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7250001
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133148,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -336.279,
+          -55.97038,
+          -310.49115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133149,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -1322.8815,
+          -107.38191,
+          -327.3493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133150,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -1333.2833,
+          -161.99979,
+          -342.3643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133151,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -1371.9575,
+          -198.66121,
+          -339.8489
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133152,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -1355.4907,
+          -128.45554,
+          -361.8484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9749994
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133153,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -1448.0217,
+          -206.95483,
+          -361.17508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9750001
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133154,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -1726.6727,
+          -83.7269,
+          -368.02158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7750001
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133155,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -1727.7542,
+          -74.04386,
+          -367.0989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133156,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -1724.5568,
+          -57.935955,
+          -368.14908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133157,
+        "id": "de_r_chest_01_gold1",
+        "temporary": true,
+        "translation": [
+          -1411.085,
+          183.542,
+          -361.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133158,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -1702.7665,
+          -923.41785,
+          -340.40887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6581864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133159,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          130.42863,
+          -1199.0743,
+          -247.962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.72431165
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133160,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -182.70105,
+          -357.99252,
+          -247.96231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133161,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -1097.223,
+          -1068.9009,
+          -335.3454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133162,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -1659.674,
+          -1052.2455,
+          -340.40887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.108186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133163,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -1022.04333,
+          6.147167,
+          -386.25388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1202805
+        ],
+        "scale": 1.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133164,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          460.07114,
+          -1038.4496,
+          -177.99994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133165,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          701.3992,
+          -357.99252,
+          -247.96231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133166,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -877.2339,
+          148.05115,
+          -248.32553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133167,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -1170.6235,
+          148.05115,
+          -248.32553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133168,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -1619.5264,
+          -523.33716,
+          -247.69894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133169,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -1032.0267,
+          -680.6311,
+          -247.69894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133170,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -623.13635,
+          -1174.2566,
+          -304.59674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133171,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -386.01874,
+          -1010.62366,
+          -304.59674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133172,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -417.119,
+          -1075.1586,
+          -304.59674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133173,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -579.0019,
+          -170.79137,
+          -304.33987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133174,
+        "id": "misc_rollingpin_01",
+        "temporary": true,
+        "translation": [
+          -1101.1495,
+          -1120.5214,
+          -310.74283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 1.5000001,
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133175,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -1109.4083,
+          -1172.2958,
+          -306.33423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.29999933
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133176,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -1093.7986,
+          -1165.5636,
+          -306.33423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133177,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          -1132.3099,
+          -1158.8387,
+          -313.07672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133178,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -1130.921,
+          -1176.6523,
+          -307.14493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133179,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -1108.8169,
+          -1151.4377,
+          -311.0995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133180,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          -1082.6686,
+          -1130.9657,
+          -307.92862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133181,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -1126.4718,
+          -1135.5697,
+          -305.7909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133182,
+        "id": "ingred_ash_salts_01",
+        "temporary": true,
+        "translation": [
+          -1160.6324,
+          -1138.7758,
+          -313.51468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133183,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -1157.5459,
+          -1175.6278,
+          -301.55133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999997
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133184,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          -1157.4742,
+          -1175.0007,
+          -311.6027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133185,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -1161.03,
+          -1181.2524,
+          -308.33435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133186,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -1156.4026,
+          -1170.03,
+          -308.33435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999997
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133187,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          -1162.6403,
+          -1147.06,
+          -313.27618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133188,
+        "id": "ingred_scrib_jelly_01",
+        "temporary": true,
+        "translation": [
+          -1108.9475,
+          -1151.4098,
+          -311.7822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1,
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133189,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          -1093.6976,
+          -1183.245,
+          -299.77774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133190,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -1074.4235,
+          -1178.705,
+          -297.89224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vindyne belvani",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Aposentos Privados Arobar",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 512,
+      "point_count": 21
+    },
+    "points": [
+      {
+        "location": [
+          -1028,
+          -509,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1024,
+          26,
+          -379
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -602,
+          -997,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -512,
+          -512,
+          -379
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -521,
+          -52,
+          -382
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          0,
+          -512,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          658,
+          -515,
+          -379
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -8,
+          -1163,
+          -379
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -1527,
+          -532,
+          -379
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1381,
+          -1024,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -965,
+          -978,
+          -379
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -1380,
+          23,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          327,
+          -516,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -6,
+          -862,
+          -382
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -511,
+          -745,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -790,
+          -497,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1255,
+          -482,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1025,
+          -261,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -683,
+          15,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1562,
+          -32,
+          -382
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -1553,
+          -822,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYRQIAgsQJDhB5qwEAAKg7FLrHXGUKv5tQFnhBNK+fcecpOfIADVd+nFmejv4EDAADk2WrfCCzlRFHyLrKbAhZgixXjNyZhZX8nbkv"
+  }
+]

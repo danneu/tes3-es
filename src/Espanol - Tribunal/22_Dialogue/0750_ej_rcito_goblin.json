@@ -1,0 +1,381 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ejército goblin",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2519526214613917320",
+    "prev_id": "",
+    "next_id": "3160510089161131562",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Según se dice, no tenemos que preocuparnos más por eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3160510089161131562",
+    "prev_id": "2519526214613917320",
+    "next_id": "822725000302101565",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has matado a los jefes de guerra goblin y a sus entrenadores Altmer y vives para contarlo?... Interesante. Y sorprendente. Quizá te haya subestimado, %PCName. Estáte tranquilo, no volverá a pasar. Toma esto como muestra de la apreciación de nuestra Señora. Bien hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "armion",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "yarnar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "goblin_warchief1",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "goblin_warchief2",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->AddItem gold_001 15000\r\nJournal TR_KillGoblins 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "822725000302101565",
+    "prev_id": "3160510089161131562",
+    "next_id": "54005459191395904",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los jefes de guerra muertos, junto con uno de los entrenadores Altmer. No está mal... para tí. Una pena que no cogieras al otro. Esta acción muestra que tienes un poco de temperamento, supongo. La Señora estará satisfecha. Toma esto, y su gratitud.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "yarnar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Player->AddItem gold_001 10000\r\nJournal TR_KillGoblins 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "54005459191395904",
+    "prev_id": "822725000302101565",
+    "next_id": "2125214057145615280",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los jefes de guerra muertos, junto con uno de los entrenadores Altmer. No está mal... para tí. Una pena que no cogieras al otro. Esta acción muestra que tienes un poco de temperamento, supongo. La Señora estará satisfecha. Toma esto, y su gratitud.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "armion",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Player->AddItem gold_001 10000\r\nJournal TR_KillGoblins 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2125214057145615280",
+    "prev_id": "54005459191395904",
+    "next_id": "2230793183219617635",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te has deshecho de los jefes de guerra goblin? Excelente. Estoy seguro de que el propio ejército se dispersará en unas semanas. Nuestra señora estará complacida. Una pena que no fueses capaz de encontrar a los Altmer que se encargaban de su entrenamiento, pero que puede uno esperar de alguien como tú... Aún así, la Señora querría que se te concediese un premio. Toma esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Player->AddItem gold_001 5000\r\nJournal TR_KillGoblins 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2230793183219617635",
+    "prev_id": "2125214057145615280",
+    "next_id": "2687118607188015558",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Todavía no has completado tu tarea? Quizá seas inútil, después de todo. Habla conmigo una vez hayas logrado algo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2687118607188015558",
+    "prev_id": "2230793183219617635",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fétidas, agresivas criaturas. No me extraña que Helseth las haya elegido. Los goblins están siendo entrenados cerca, pero no sé dónde exactamente. Pregunta en la ciudad. Alguien lo sabrá. Encuentra la el área de entrenamiento. Cuando lo hayas hecho, mata a los jefes de guerra. Debería haber dos. Descabeza su ejército y el resto se hará pedazos como un scrib. Además, quizá podrías librar a la ciudad de sus dos entrenadores Altmer. Completa esta tarea, y la Señora estará satisfecha.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "TR_KillGoblins",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TR_KillGoblins 20"
+  }
+]

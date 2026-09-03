@@ -1,0 +1,486 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "apuesta amistosa",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1658017707865125246",
+    "prev_id": "",
+    "next_id": "134481238307232711",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hoy no, lo siento.  Todavía necesito reparar mis otros robots.",
+    "quest_state": "Restart",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BattleBots1",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "134481238307232711",
+    "prev_id": "1658017707865125246",
+    "next_id": "30449321953134316629",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Guau, tienes agallas, %PCRace. De acuerdo. Veamos el combate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "set ignatius_flaccus.PCBotBet to 1000\r\nPlayer->RemoveItem Gold_001 1000\r\nset ignatius_flaccus.FightStart to 1\r\nGoodBye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30449321953134316629",
+    "prev_id": "134481238307232711",
+    "next_id": "4255306672895018074",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, %PCRace. Parece que no tienes suficiente dinero para apostar. Sin embargo, todavía podemos disfrutar del combate.",
+    "quest_state": "Restart",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_BattleBots1\" 60\r\nset ignatius_flaccus.FightStart to 1\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4255306672895018074",
+    "prev_id": "30449321953134316629",
+    "next_id": "2478063253612555",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me gusta tu estilo, %PCRace. Una bonita, cuantiosa apuesta. De acuerdo, veamos el combate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 250
+        }
+      }
+    ],
+    "script_text": "set ignatius_flaccus.PCBotBet to 250\r\nPlayer->RemoveItem Gold_001 250\r\nset ignatius_flaccus.FightStart to 1\r\nGoodBye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2478063253612555",
+    "prev_id": "4255306672895018074",
+    "next_id": "1126227402312442045",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, %PCRace. Parece que no tienes suficiente dinero para apostar. Sin embargo, todavía podemos disfrutar del combate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_BattleBots1\" 60\r\nset ignatius_flaccus.FightStart to 1\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1126227402312442045",
+    "prev_id": "2478063253612555",
+    "next_id": "324001062882421276",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Jugando sobre seguro. De acuerdo, veamos el combate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "set ignatius_flaccus.PCBotBet to 50\r\nPlayer->RemoveItem Gold_001 50\r\nset ignatius_flaccus.FightStart to 1\r\nGoodBye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "324001062882421276",
+    "prev_id": "1126227402312442045",
+    "next_id": "163614902363317436",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, %PCRace. Parece que no tienes suficiente dinero para apostar. Sin embargo, todavía podemos disfrutar del combate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_BattleBots1\" 60\r\nset ignatius_flaccus.FightStart to 1\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "163614902363317436",
+    "prev_id": "324001062882421276",
+    "next_id": "14437192891505926885",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La fuerza sobre la velocidad, ¿eh? Bueno, aceptaré la apuesta. ¿Ahora cuanto te gustaría apostar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "set ignatius_flaccus.BotBetOn to 2\r\nChoice \"50 septims.\" 5 \"250 septims.\" 6 \"1000 septims.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14437192891505926885",
+    "prev_id": "163614902363317436",
+    "next_id": "120421763825954793",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Velocidad sobre la fuerza, ¿eh?  Bueno, aceptaré la apuesta. ¿Ahora cuanto te gustaría apostar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "set ignatius_flaccus.BotBetOn to 1\r\nChoice \"50 septims.\" 5 \"250 septims.\" 6 \"1000 septims.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "120421763825954793",
+    "prev_id": "14437192891505926885",
+    "next_id": "727100792566723496",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fantástico, ¿cuál es el robot por el que apostarás? El robot esfera es más rápido, pero el centurión de vapor es más fuerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Cogeré el robot esfera.\" 3 \"Cogeré el centurión de vapor.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "727100792566723496",
+    "prev_id": "120421763825954793",
+    "next_id": "6168133261384531607",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, es una pena. Bueno, el combate está empezando. Veámoslo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_BattleBots1\" 90\r\nset ignatius_flaccus.FightStart to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6168133261384531607",
+    "prev_id": "727100792566723496",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, una apuesta. Doblaré el dinero que pones si tu robot gana. ¿Quieres hacer una apuesta?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BattleBots1",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_BattleBots1",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, querría.\" 1 \"No, gracias.\" 2"
+  }
+]

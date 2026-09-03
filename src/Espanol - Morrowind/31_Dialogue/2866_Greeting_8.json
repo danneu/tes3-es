@@ -1,0 +1,1597 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Greeting 8",
+    "dialogue_type": "Greeting"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15917326493337369",
+    "prev_id": "",
+    "next_id": "37028346479318744",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con un atuendo como ese lo tienes que estar haciendo bien tú solito. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 12000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 80; PCClothingMod >= 12000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "37028346479318744",
+    "prev_id": "15917326493337369",
+    "next_id": "4740252483254216877",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo alguien con mucho éxito podría permitirse un atuendo como ese, %PCName. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 80; PCClothingMod >= 6000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4740252483254216877",
+    "prev_id": "37028346479318744",
+    "next_id": "2283721782216812426",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se te ve muy impresionante con ese atuendo, %PCName. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 80; PCClothingMod >= 4000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2283721782216812426",
+    "prev_id": "4740252483254216877",
+    "next_id": "20296323721601031672",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pobre tipo. Este atuendo... ¿es todo lo que puedes permitirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 80; PCClothingMod < 2000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20296323721601031672",
+    "prev_id": "2283721782216812426",
+    "next_id": "22217791936755969",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con un atuendo así tiene que irte muy bien. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 40; PCClothingMod >= 6000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22217791936755969",
+    "prev_id": "20296323721601031672",
+    "next_id": "19576193181192112225",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo alguien con mucho éxito podría permitirse un atuendo como ese, %PCName. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 40; PCClothingMod >= 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19576193181192112225",
+    "prev_id": "22217791936755969",
+    "next_id": "2349926355106271319",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se te ve muy impresionante con ese atuendo, %PCName. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 40; PCClothingMod >= 2000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2349926355106271319",
+    "prev_id": "19576193181192112225",
+    "next_id": "3093426243147325471",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pobre tipo. Este atuendo... ¿es todo lo que puedes permitirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 40; PCClothingMod < 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3093426243147325471",
+    "prev_id": "2349926355106271319",
+    "next_id": "235925369116285071",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con un atuendo así tiene que irte muy bien. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 20; PCClothingMod >= 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "235925369116285071",
+    "prev_id": "3093426243147325471",
+    "next_id": "1596383721925028097",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo alguien con mucho éxito podría permitirse un atuendo como ese, %PCName. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1500
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 20; PCClothingMod >= 1500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1596383721925028097",
+    "prev_id": "235925369116285071",
+    "next_id": "9230120022186628161",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se te ve muy impresionante con ese atuendo, %PCName. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 20; PCClothingMod >= 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9230120022186628161",
+    "prev_id": "1596383721925028097",
+    "next_id": "6899236491262631178",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No puedes comprarte un atuendo mejor?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 20; PCClothingMod <500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6899236491262631178",
+    "prev_id": "9230120022186628161",
+    "next_id": "173359977454524012",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con un atuendo así tiene que irte muy bien. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1500
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 10; PCClothingMod >= 1500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173359977454524012",
+    "prev_id": "6899236491262631178",
+    "next_id": "23811261797211995",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu atuendo es bastante impresionante, %PCName. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 750
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 10; PCClothingMod >= 750"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23811261797211995",
+    "prev_id": "173359977454524012",
+    "next_id": "1934884321254667",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo por tu atuendo que eres rico y tienes buen gusto. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 10; PCClothingMod >= 500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1934884321254667",
+    "prev_id": "23811261797211995",
+    "next_id": "102871757476131592",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una sugerencia. Consigue un atuendo más apropiado. A menos que no te importe que te confundan con un esclavo o un mendigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 10; PCClothingMod < 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "102871757476131592",
+    "prev_id": "1934884321254667",
+    "next_id": "7916225451405919152",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pobre de tí. ¿No puedes permitirte ropa decente?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 10; PCClothingMod < 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7916225451405919152",
+    "prev_id": "102871757476131592",
+    "next_id": "181672323070924613",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo creer haber visto un %PCRace con un atuendo tan suntuoso alguna vez. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1500
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 5; PCClothingMod >= 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "181672323070924613",
+    "prev_id": "7916225451405919152",
+    "next_id": "169104681990620045",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo por tu atuendo, %PCName, que tus negocios han prosperado. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 750
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 5; PCClothingMod >= 750"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "169104681990620045",
+    "prev_id": "181672323070924613",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con ese atuendo, %PCName, tiene que irte muy bien. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 5; PCClothingMod >= 500"
+  }
+]

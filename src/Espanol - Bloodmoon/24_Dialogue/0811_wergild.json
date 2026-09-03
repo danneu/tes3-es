@@ -1,0 +1,423 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "wergild",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9634118372773615656",
+    "prev_id": "",
+    "next_id": "131538025407411938",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kolfinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Me has traído a Lágrimapino! Tienes mi eterno agradecimiento, %PCName. He sido compensada por el asesinato de mi marido, como dictan nuestras costumbres. Como prueba de mi gratitud, te doy la bienvenida a mi familia y a mi casa. Descansa en mi cama siempre que desees, y toma esta llave. Abrirá el cofre de mi marido, allí en la esquina. Todo lo que contiene es ahora tuyo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Retribution",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "ingred_emerald_pinetear",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal BM_Retribution 100\r\nplayer->removeitem \"ingred_emerald_pinetear\" 1\r\n\"kolfinna\"->additem \"ingred_emerald_pinetear\" 1\r\n\"kolfinna\"->removeitem \"key_gustav_chest\" 1 \r\nPlayer->AddItem \"key_gustav_chest\" 1\r\nmoddisposition 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "131538025407411938",
+    "prev_id": "9634118372773615656",
+    "next_id": "317088242943423486",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sigvatr the strong",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí! ¡Sí, yo le maté! ¡Me hubiera cortado el cuello! O eso pensé. Pero, ¿y qué si estaba equivocado? ¿Y qué si hubiera matado a Gustav a sangre fría? ¡Mi amigo... oh mi amigo! ¡Toma, coge la gema! Llevásela a Kolfinna, y que así alivie su dolor. ¡Mi sufrimiento y mi culpa nunca cesarán!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Retribution",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "LessEqual",
+        "id": "ingred_emerald_pinetear",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "\"sigvatr the strong\"->removeitem \"ingred_emerald_pinetear\" 1 \r\nPlayer->AddItem \"ingred_emerald_pinetear\" 1\r\nJournal \"BM_Retribution\" 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "317088242943423486",
+    "prev_id": "131538025407411938",
+    "next_id": "1011923862110321634",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sigvatr the strong",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gustav y yo discutimos. Bebimos demasiado. Era algo estúpido... insignificante. Pero cuando cogió su espada, ¡yo le vi! ¡Me tuve que defender! Kolfinna no tendrá ninguna wergild, ya que yo sólo hice lo necesario. Pensé que Gustav era mi amigo, pero cuando vi el cuchillo.... ¡Vete! ¡No hablaré más de esto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Retribution",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1011923862110321634",
+    "prev_id": "317088242943423486",
+    "next_id": "187952496459064857",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kolfinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "ayúdame, por favor, date prisa. No podré descansar hasta que haya sido compensada por la vida de mi marido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Retribution",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Retribution",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "187952496459064857",
+    "prev_id": "1011923862110321634",
+    "next_id": "7783138021837624430",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kolfinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, ya veo. Que así sea, pues. Mi marido yace muerto, y yo viviré el resto de mi vida pobre y sola. Quizá algún día tenga la wergild que por derecho me pertenece, si alguien es tan valiente como para reclamarla. Buenos días,  %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Retribution\" 20\r\nModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7783138021837624430",
+    "prev_id": "187952496459064857",
+    "next_id": "81324022650926818",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kolfinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Que Mara sonría sobre ti, %PCName. Se sabe que Sigvatr el Fuerte suele cazar cerca de una formación de piedras en pie, llamada el Altar de Thrond. Está al noroeste de aquí, y justo al oeste del Río Harstrad. ¡Pero ten cuidado! Sigvatr esgrime un poderoso martillo mágico llamado Rammekald. Puede dejar congelado a un enemigo en el sitio. Es... es el arma que mató a mi pobre Gustav. Vete, y cuando tengas Lágrimapino, tráemela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Retribution\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "81324022650926818",
+    "prev_id": "7783138021837624430",
+    "next_id": "11245268202398215569",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kolfinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La wergild es el tradicional rito de retribución. Cuando se quita una vida, esa vida debe justificarse. Mi Gustav es irreemplazable, pero debe haber una compensación por su asesinato. No deseo la muerte de Sigvatr. Sólo quiero su herencia familiar, la gema Lágrimapino. Lágrimapino es bastante pequeña y no demasiado valiosa, pero significa mucho para Sigvatr. Si consiguiera a Lágrimapino, serviría como pago por la muerte de Gustav. ¿Me ayudarás a obtener la wergild de Sigvatr el Fuerte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_Retribution",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Retribution\" 10\r\nChoice \"Tendrás tu retribución, Kolfinna. Te traeré la gema Lágrimapino.\" 1 \"Lo siento, Kolfinna, pero no. Tus asuntos de familia no me conciernen.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11245268202398215569",
+    "prev_id": "81324022650926818",
+    "next_id": "1752417610938032402",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sigvatr the strong",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Kolfinna no obtendrá nada de mí, ¿entiendes? Hice lo que tenía que hacer. Ella no estaba allí, y tampoco estabas tú. Yo... no tuve elección. ¡Ahora déjame en paz!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Retribution",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "ingred_emerald_pinetear",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Retribution\" 40\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1752417610938032402",
+    "prev_id": "11245268202398215569",
+    "next_id": "1453428141004211904",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kolfinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, el derecho de la wergild ha sido pagado. Lágrimapino es mía, y el espíritu de Gustav descansará en paz a partir de ahora, sabiendo que yo he recibido la compensación por su muerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Retribution",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1453428141004211904",
+    "prev_id": "1752417610938032402",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sigvatr the strong",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Kolfinna no obtendrá nada de mí, ¿entiendes? Hice lo que tenía que hacer. Ella no estaba allí, y tampoco estabas tú. Yo... no tuve elección. ¡Ahora déjame en paz!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Retribution",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "ingred_emerald_pinetear",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  }
+]

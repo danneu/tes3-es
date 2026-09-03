@@ -1,0 +1,3334 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Archivos Hlaalu",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1516077,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        45,
+        34,
+        23,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 6801,
+        "id": "urandile selandas",
+        "temporary": false,
+        "translation": [
+          190.76479,
+          198.16422,
+          -94.72214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6802,
+        "id": "valvosa maryon",
+        "temporary": false,
+        "translation": [
+          -724.27313,
+          -85.04776,
+          -358.9874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6803,
+        "id": "chest_small_02_HHRD",
+        "temporary": false,
+        "translation": [
+          -604.048,
+          43.456,
+          -302.958
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6804,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -128.0,
+          -64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -1019.89044,
+            -72.40984,
+            -27.2568
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.926991
+          ],
+          "cell": "Vivec, Tesorería Hlaalu"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6805,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -381.95,
+          -448.06,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            12.305116,
+            -1.5573701,
+            -33.13295
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Vivec, Banco Hlaalu"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6806,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6807,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6808,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6809,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6810,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -256.00024,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6811,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6812,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6813,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -512.00024,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6814,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          -512.00024,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6815,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          -256.00024,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6816,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6817,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6818,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          -512.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6819,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6820,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -612.50616,
+          -236.03606,
+          -388.0539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6821,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          173.28252,
+          127.341934,
+          -131.02321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.3900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6822,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          34.464,
+          697.1588,
+          71.13092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6823,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          3.3249216,
+          351.72247,
+          93.05453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6824,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          223.26123,
+          -93.77983,
+          93.05453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6825,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          30.999222,
+          -93.77983,
+          93.05453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6826,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -471.0701,
+          -10.266353,
+          -256.86716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6827,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          184.06006,
+          16.854689,
+          -93.82005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6828,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -787.55566,
+          -448.5694,
+          -351.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8789816
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6829,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          -767.6406,
+          -513.01,
+          -350.6608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6830,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          270.01688,
+          15.927496,
+          -94.94733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6831,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -699.1197,
+          -532.62537,
+          -350.94733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6832,
+        "id": "light_de_lantern_06_128",
+        "temporary": true,
+        "translation": [
+          -797.7892,
+          -522.2062,
+          -294.5451
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6833,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -540.0973,
+          96.773506,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6834,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -865.4623,
+          227.68909,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6835,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -413.68146,
+          -298.85977,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6836,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -515.0902,
+          -609.773,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6837,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          177.89128,
+          -55.02354,
+          -60.840454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.43539816
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6838,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          202.355,
+          23.138,
+          -60.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6839,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          193.11176,
+          -54.03371,
+          -60.43862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331856
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6840,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          185.2291,
+          -38.3524,
+          -43.90233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84999996
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6841,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          172.95943,
+          -43.131283,
+          -45.184475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6842,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          204.61063,
+          48.463535,
+          -62.73599
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.025
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6843,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          200.54387,
+          23.42909,
+          -62.406616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6844,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          207.1128,
+          42.2082,
+          -62.73599
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3750001
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6845,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          195.03653,
+          0.94008255,
+          -55.846962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6846,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -750.7082,
+          -531.6677,
+          -316.7376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4499996
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6847,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -766.437,
+          -543.841,
+          -307.235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.082325
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6848,
+        "id": "bk_WatersOfOblivion",
+        "temporary": true,
+        "translation": [
+          -473.20346,
+          -176.34293,
+          -234.51035
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6849,
+        "id": "bk_vampiresofvvardenfell1",
+        "temporary": true,
+        "translation": [
+          -608.9595,
+          -169.15485,
+          -305.5439
+        ],
+        "rotation": [
+          0.0,
+          6.2831855,
+          6.2831855
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6850,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          -528.7013,
+          -170.20204,
+          -347.5726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.858185
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6851,
+        "id": "bk_DoorsOfTheSpirit",
+        "temporary": true,
+        "translation": [
+          -555.644,
+          -168.209,
+          -305.262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.133087
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6852,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          -497.2526,
+          -176.46854,
+          -242.15788
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6853,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -491.1256,
+          -175.61852,
+          -238.75797
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6854,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          -484.78748,
+          -173.02032,
+          -239.7579
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6855,
+        "id": "bk_wildelves",
+        "temporary": true,
+        "translation": [
+          -479.21854,
+          -177.72624,
+          -234.51035
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6856,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          -632.84076,
+          -183.79156,
+          -292.4487
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6857,
+        "id": "bk_vampiresofvvardenfell1",
+        "temporary": true,
+        "translation": [
+          -626.9492,
+          -174.26956,
+          -290.04874
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6858,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -482.02588,
+          -178.63245,
+          -351.95273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025000846
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6859,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -548.4809,
+          -173.28836,
+          -304.15115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6860,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -524.50183,
+          46.29859,
+          -292.43243
+        ],
+        "rotation": [
+          0.0,
+          4.3123894,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6861,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -546.18024,
+          48.89138,
+          -242.86446
+        ],
+        "rotation": [
+          0.0,
+          4.2269907,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6862,
+        "id": "bk_Mysticism",
+        "temporary": true,
+        "translation": [
+          -461.5396,
+          46.111595,
+          -235.21696
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6863,
+        "id": "bk_truenatureoforcs",
+        "temporary": true,
+        "translation": [
+          -475.02408,
+          43.147682,
+          -239.46452
+        ],
+        "rotation": [
+          0.0,
+          4.520403,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6864,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -503.08228,
+          42.40493,
+          -255.95972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6865,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -504.2954,
+          45.118996,
+          -249.95972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6866,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -504.2954,
+          45.118996,
+          -243.9597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6867,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -530.59705,
+          47.94314,
+          -242.86446
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6868,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -499.19556,
+          45.734886,
+          -293.25534
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6869,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          -506.20712,
+          46.03672,
+          -292.25534
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6870,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -512.1495,
+          47.07374,
+          -292.25534
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          1.5792037
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6871,
+        "id": "bk_darkestdarkness",
+        "temporary": true,
+        "translation": [
+          -492.13086,
+          42.609734,
+          -352.6637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4792038
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6872,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -545.64514,
+          43.91375,
+          -304.85773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.008409977
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6873,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          352.1458,
+          27.764034,
+          93.05453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081833
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6874,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          352.1458,
+          240.46599,
+          93.05453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081833
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6875,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          -503.4412,
+          -173.04776,
+          -241.25793
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6876,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -509.48575,
+          -172.5975,
+          -241.25793
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6877,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -515.3805,
+          -171.45103,
+          -239.75793
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6878,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -521.43286,
+          -171.66435,
+          -241.25793
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6879,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -540.8165,
+          -172.52304,
+          -234.5104
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6880,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -527.9141,
+          -172.83508,
+          -234.5104
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6881,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -534.34906,
+          -172.4496,
+          -234.5104
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6882,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -554.3011,
+          -172.16129,
+          -241.25793
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6883,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -547.73334,
+          -171.61711,
+          -241.25793
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6884,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          -567.07983,
+          -172.6286,
+          -234.5104
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6885,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          -561.1883,
+          -173.48232,
+          -234.5104
+        ],
+        "rotation": [
+          -1.5707964,
+          -1.5707964,
+          0.0
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6886,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -624.264,
+          -175.231,
+          -250.067
+        ],
+        "rotation": [
+          0.0,
+          0.42586035,
+          0.050614547
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6887,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -597.6604,
+          -172.84671,
+          -255.25314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6888,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -599.894,
+          -172.76276,
+          -249.2531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.049999714
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6889,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          -529.6148,
+          -173.05376,
+          -353.58096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6890,
+        "id": "bk_Ashland_Hymns",
+        "temporary": true,
+        "translation": [
+          -497.0592,
+          -166.88034,
+          -300.29922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000105
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6891,
+        "id": "bk_Ashland_Hymns",
+        "temporary": true,
+        "translation": [
+          -499.5008,
+          -171.33249,
+          -305.54395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6892,
+        "id": "bk_BiographyBarenziah1",
+        "temporary": true,
+        "translation": [
+          -612.6285,
+          -175.93198,
+          -353.58102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831855
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6893,
+        "id": "bk_BiographyBarenziah2",
+        "temporary": true,
+        "translation": [
+          -611.0347,
+          -175.54953,
+          -347.5736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831854
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6894,
+        "id": "bk_BiographyBarenziah3",
+        "temporary": true,
+        "translation": [
+          -611.942,
+          -168.79956,
+          -341.5716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.808185
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6895,
+        "id": "bk_BiographyBarenziah1",
+        "temporary": true,
+        "translation": [
+          -555.3298,
+          41.445168,
+          -306.25052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6896,
+        "id": "bk_BiographyBarenziah2",
+        "temporary": true,
+        "translation": [
+          -553.44727,
+          36.99328,
+          -300.2402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4249996
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6897,
+        "id": "bk_BiographyBarenziah3",
+        "temporary": true,
+        "translation": [
+          -553.5822,
+          34.549583,
+          -294.22885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500001
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6898,
+        "id": "bk_BlasphemousRevenants",
+        "temporary": true,
+        "translation": [
+          -575.757,
+          48.73452,
+          -353.34418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.600001
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6899,
+        "id": "bk_BookDawnAndDusk",
+        "temporary": true,
+        "translation": [
+          -586.7422,
+          38.310936,
+          -254.68073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1581855
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6900,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -413.68146,
+          -149.51653,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6901,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -729.96063,
+          -609.773,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6902,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          227.97815,
+          351.72247,
+          93.05453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6903,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -812.62427,
+          306.04608,
+          -256.86716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8685858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6904,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -810.7545,
+          -111.20758,
+          -353.55536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6905,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -812.7767,
+          -53.46389,
+          -353.55536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6906,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -809.82916,
+          -91.43309,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6907,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -818.1608,
+          1.3758059,
+          -292.4227
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6908,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -818.50287,
+          -54.56301,
+          -238.732
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6909,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -815.794,
+          -116.370155,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6910,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -815.17114,
+          -141.56924,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6911,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -817.13776,
+          -135.24161,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6912,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -816.20245,
+          -128.83212,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6913,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -817.6008,
+          -122.39535,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6914,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -810.7484,
+          -110.18869,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6915,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -809.3653,
+          -103.84965,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6916,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -811.5241,
+          -97.79752,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6917,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -805.1579,
+          -85.28902,
+          -242.13193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6918,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -817.949,
+          -79.22795,
+          -238.732
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6919,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -816.7723,
+          -73.14705,
+          -238.732
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6920,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -818.2205,
+          -66.93736,
+          -238.73232
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6921,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -817.0356,
+          -60.833633,
+          -238.732
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6922,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -816.6518,
+          26.412455,
+          -292.4227
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6923,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -818.9001,
+          19.88098,
+          -292.4227
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6924,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -816.93604,
+          13.582836,
+          -292.4227
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6925,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -819.17737,
+          7.383214,
+          -292.4227
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6926,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -820.231,
+          -36.203735,
+          -289.02274
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6927,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -819.5563,
+          -4.682269,
+          -289.02274
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6928,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -818.3338,
+          -11.117757,
+          -289.02274
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6929,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -817.07,
+          -17.498678,
+          -289.02274
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6930,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -818.9107,
+          -23.544226,
+          -289.02274
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6931,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -816.2911,
+          -29.661215,
+          -289.02274
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6932,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -816.6634,
+          -112.98349,
+          -341.54974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.341593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6933,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -816.6634,
+          -112.98349,
+          -347.54974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9415932
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6934,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -816.9025,
+          -51.23168,
+          -347.55536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6935,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -816.9025,
+          -51.23168,
+          -341.55536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8415928
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6936,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -745.869,
+          -489.223,
+          -318.956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.841396
+        ],
+        "scale": 0.78000003,
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6937,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -819.4451,
+          -57.71895,
+          -304.1251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6938,
+        "id": "bk_LegendaryScourge",
+        "temporary": true,
+        "translation": [
+          -817.2285,
+          -42.370544,
+          -291.52237
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.141593
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6939,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -817.97595,
+          -121.72802,
+          -307.60663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "scale": 0.79,
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6940,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -813.6312,
+          -12.52094,
+          -342.64694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1707952
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6941,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -820.08966,
+          14.037807,
+          -350.54904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4415934
+        ],
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6942,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -471.58356,
+          -245.52403,
+          -256.86716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6943,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -865.4623,
+          -491.4077,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6944,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -865.4623,
+          -260.87628,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6945,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -865.4623,
+          -13.305553,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6946,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -818.9055,
+          -199.1963,
+          -256.86716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6947,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -819.28766,
+          1.982664,
+          -237.01997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6948,
+        "id": "furn_planter_04",
+        "temporary": true,
+        "translation": [
+          -810.0735,
+          -316.01984,
+          -384.18494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.55
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6949,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          -611.46826,
+          -547.2439,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6950,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          -610.63806,
+          -547.7993,
+          -311.0495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.8600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6951,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -806.63354,
+          -321.48184,
+          -332.3012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.999999
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6952,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -806.63354,
+          -321.48184,
+          -332.3012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999997
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6953,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -806.63354,
+          -358.46857,
+          -332.3012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6954,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -806.63354,
+          -358.46857,
+          -332.3012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6955,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -806.63354,
+          -279.41693,
+          -332.3012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999992
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6956,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -806.63354,
+          -279.41693,
+          -332.3012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6957,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -413.68146,
+          0.56259465,
+          -165.45067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6958,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          293.42236,
+          296.11926,
+          1.7492218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6959,
+        "id": "torch_128",
+        "temporary": true,
+        "translation": [
+          -110.95814,
+          82.20419,
+          -7.1125183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urandile selandas",
+        "health_left": 1129447424,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6960,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          -118.74912,
+          82.32011,
+          5.8634443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6961,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          175.44559,
+          71.12752,
+          -56.767403
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.98539823
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6962,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          172.98064,
+          43.234966,
+          -55.74317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6963,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          171.18953,
+          75.63437,
+          -50.959637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6964,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          177.84212,
+          70.36085,
+          -54.953167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 0.66,
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6965,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          170.04414,
+          15.299991,
+          -60.165558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6966,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          171.0593,
+          24.282425,
+          -60.392937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6967,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          169.23772,
+          20.798264,
+          -60.607132
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.48,
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6968,
+        "id": "misc_rollingpin_01",
+        "temporary": true,
+        "translation": [
+          174.14032,
+          -10.847797,
+          -57.652912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 1.6600001,
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6969,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          188.39369,
+          69.815384,
+          -107.267914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6970,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          181.36845,
+          3.890759,
+          -119.77257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999999
+        ],
+        "scale": 1.21,
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6971,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          252.8161,
+          -45.480885,
+          -108.949066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ],
+        "owner": "urandile selandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6972,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          203.33205,
+          72.95647,
+          -44.237656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6973,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -478.40692,
+          45.626244,
+          -309.47278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8823907
+        ],
+        "scale": 0.79,
+        "owner": "valvosa maryon",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Archivos Hlaalu",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 15
+    },
+    "points": [
+      {
+        "location": [
+          -450,
+          -506,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -663,
+          -423,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -709,
+          -279,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -558,
+          -281,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -708,
+          -64,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -557,
+          -64,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -750,
+          129,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -708,
+          247,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -366,
+          255,
+          -244
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -87,
+          247,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          144,
+          228,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          59,
+          64,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          250,
+          203,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -57,
+          6,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          290,
+          97,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYnQIAFAMkAAAAAQAAAAMAAAACAAIBAAAABAIFAAAABgQAAAAHCAkKAAAACwwKAAAADQ4MAAAADQA7s1jJ+mLYzPxAlpd8Z2Y9VNanMjazH1ibmdkBKAE="
+  }
+]

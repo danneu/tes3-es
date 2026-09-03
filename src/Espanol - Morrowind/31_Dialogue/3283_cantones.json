@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "cantones",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2136174887007007",
+    "prev_id": "",
+    "next_id": "9740210791387731892",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los cantones de Vivec son construcciones con muchos niveles. La planta superior es la azotea con tiendas y feudos de ricos. La planta central es el siguiente piso hacia abajo, con tiendas, gremios y algunos aposentos. El canal es el nivel inferior, donde viven los pobres. La planta subterránea son cloacas bajo el canal; sólo excavadores y limpiadores bajan allí. Los pasillos son como laberintos; no te pierdas. El Templo construyó todos los cantones y los alquilan a tiendas, gremios e inquilinos.",
+    "filters": [],
+    "script_text": ";vivec"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9740210791387731892",
+    "prev_id": "2136174887007007",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los cantones de Vivec son construcciones con muchos niveles. La planta superior es la azotea con tiendas y feudos de ricos. La planta central es el siguiente piso hacia abajo, con tiendas, gremios y algunos aposentos. El canal es el nivel inferior, donde viven los pobres. La planta subterránea son cloacas bajo el canal; sólo excavadores y limpiadores bajan allí. Los pasillos son como laberintos; no te pierdas. El Templo construyó todos los cantones y los alquilan a tiendas, gremios e inquilinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";vivec"
+  }
+]

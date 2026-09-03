@@ -1,0 +1,331 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "culto de la Sexta Casa",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "580017241160511001",
+    "prev_id": "",
+    "next_id": "1011126011849311346",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído algo sobre un culto secreto que adora a Dagoth Ur. La idea es que el Tribunal son falsos dioses que han traicionado a Morrowind con los Imperiales. El culto planea derrocar al  Templo y expulsar a el Imperio de Morrowind. El culto está declarado ilegal por el Templo, las Grandes Casas o el Imperio, y dudo que sea muy popular. También he oído que tienen alguna conexión con el contrabando... que hacen contrabando de mercancías o contratan contrabandistas, o algo así.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1011126011849311346",
+    "prev_id": "580017241160511001",
+    "next_id": "19596203352217613160",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta Addhiranirr sabe de éso, porque tiene que ver con el contrabando. Algunos contrabandistas avispados están de repente demasiado ocupados para sus viejos clientes, porque tienen un nuevo patrono, la Sexta Casa, que paga MUY bien. ¿Pero con qué hacen contrabando ahora? Addhiranirr no lo sabe, porque lo guardan muy en secreto. Y es raro, porque estos contrabandistas están siempre chillando y fanfarroneando, y ahora se callan como gatitos panzudos atiborrados de carne.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 45"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19596203352217613160",
+    "prev_id": "1011126011849311346",
+    "next_id": "2680917534535219121",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Está BIEN! Addhiranirr aún está loca. ¡Pero quiere que tú TE VAYAS! Addhiranirr sabe de contrabando. Algunos contrabandistas avispados están de repente muy ocupados para sus viejos clientes, porque tienen un nuevo patrono, la Sexta Casa, que paga MUY bien. ¿Pero qué pasan de contrabando ahora? Addhiranirr no lo sabe, porque lo guardan en secreto. Y es raro, porque estos contrabandistas están siempre jactándose y ahora se callan como gatitos panzudos atiborrados de carne. ¿Contento? Ahora lárgate.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 56
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2680917534535219121",
+    "prev_id": "19596203352217613160",
+    "next_id": "305462521182802563",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta Addhiranirr sabe de éso, porque tiene que ver con el contrabando. Algunos contrabandistas avispados están de repente demasiado ocupados para sus viejos clientes, porque tienen un nuevo patrono, la Sexta Casa, que paga MUY bien. ¿Pero con qué hacen contrabando ahora? Addhiranirr no lo sabe, porque lo guardan muy en secreto. Y es raro, porque estos contrabandistas están siempre chillando y fanfarroneando, y ahora se callan como gatitos panzudos atiborrados de carne.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 45"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305462521182802563",
+    "prev_id": "2680917534535219121",
+    "next_id": "25347227832063325204",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta Addhiranirr sabe de éso, porque tiene que ver con el contrabando. Algunos contrabandistas avispados están de repente demasiado ocupados para sus viejos clientes, porque tienen un nuevo patrono, la Sexta Casa, que paga MUY bien. ¿Pero con qué hacen contrabando ahora? Addhiranirr no lo sabe, porque lo guardan muy en secreto. Y es raro, porque estos contrabandistas están siempre chillando y fanfarroneando, y ahora se callan como gatitos panzudos atiborrados de carne.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25347227832063325204",
+    "prev_id": "305462521182802563",
+    "next_id": "997520410199918498",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Addhiranirr no hablará de ésto contigo, porque Addhiranirr está muy enfadada contigo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 56
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "997520410199918498",
+    "prev_id": "25347227832063325204",
+    "next_id": "16431240852349317385",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Addhiranirr no hablará de ésto contigo, porque Addhiranirr está muy pendiente de un molesto recaudador de impuestos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16431240852349317385",
+    "prev_id": "997520410199918498",
+    "next_id": "1148127894337523673",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Addhiranirr no hablará de ésto contigo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1148127894337523673",
+    "prev_id": "16431240852349317385",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "huleeya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nunca he oído tal cosa. La Casa Dagoth era la Sexta Casa, pero en la Guerra del Primer Consejo traicionaron a las demás Grandes Casas y fueron destruidos por su traición. Pero nunca he oído de nadie que les adore. Dagoth Ur, el ancestral líder de la Casa Dagoth, es el Demonio de la fe del Tribunal, pero tampoco he oído nunca de nadie que le venere.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,281 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Suldreni Salandas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "315425655159606229",
+    "prev_id": "",
+    "next_id": "412532343106726927",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No desperdicies más pensamientos en ella, %PCName. Tuvo lo que se merecía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "412532343106726927",
+    "prev_id": "315425655159606229",
+    "next_id": "124808465796318850",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ejem. ¿Podría sugerir que reconsideraras esa decisión? Yo creo que los objetos me resultan más útiles a mí que a ti, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "124808465796318850",
+    "prev_id": "412532343106726927",
+    "next_id": "11506290961376611061",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ja! Eres una maravilla, %PCName. Bueno, nos has sido de mucha ayuda. Estoy más que feliz de ofrecerte esta compensación. Ahora, si me disculpas, tenemos que atender un importante asunto. Gracias otra vez por todo lo que has hecho. Espero que algún día todo Mournhold reconozca tu grandeza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "amulet_salandas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "dwarven mace_salandas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_Warlords 120\r\nplayer->removeitem \"amulet_salandas\" 1\r\nplayer->removeitem \"dwarven mace_salandas\" 1\r\nadditem \"amulet_salandas\" 1\r\nadditem \"dwarven mace_salandas\" 1\r\nplayer->additem \"gold_001\" 4000\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11506290961376611061",
+    "prev_id": "124808465796318850",
+    "next_id": "1122615968128723072",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesito ambos objetos, %PCName. Uno u otro por separado no me sirven de nada. Avísame cuando los tengas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1122615968128723072",
+    "prev_id": "11506290961376611061",
+    "next_id": "31457142301331832716",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que has negociado con Suldreni, ¿verdad? Maravilloso. ¿Tienes los objetos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Suldreni Salandas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice: \"Darle los objetos.\" 1 \"Quedarse con los objetos.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31457142301331832716",
+    "prev_id": "1122615968128723072",
+    "next_id": "1025348241675312570",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tendrás que cuidar de ella tú mismo, %PCName. Creo que puedes encontrarla cerca del Bazar, perdiendo el tiempo, como siempre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1025348241675312570",
+    "prev_id": "31457142301331832716",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Sí, por supuesto. Resulta difícil comprender que puedan caber tantos aduladores en un espacio tan pequeño. Ella es otra de *ellos*, claro. Leal a quienquiera que esté en el poder en ese momento, y luego solo si le sirve para sus propósitos. Ella tiene una maza y un amuleto que me parecen interesantes. ¿Puedes traérmelos?",
+    "filters": [],
+    "script_text": "Journal MS_Warlords 110"
+  }
+]

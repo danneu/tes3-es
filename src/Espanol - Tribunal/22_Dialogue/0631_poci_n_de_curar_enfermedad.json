@@ -1,0 +1,768 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "poción de curar enfermedad",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8586833261469326",
+    "prev_id": "",
+    "next_id": "24482223042720114580",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Geon Auline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, gracias por ayudarme. Es una historia tonta, realmente. He estado en las alcantarillas...  ¿por qué? Bueno, me dijeron que había un objeto raro y valioso ahí abajo. Sin embargo lo único que encontré fueron ratas. Ya no importa. Todo está bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24482223042720114580",
+    "prev_id": "8586833261469326",
+    "next_id": "4411143583193427803",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Geon Auline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, Gracias, %PCName. No sabía que hacías trabajos caritativos en adición a tus otros talentos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_cure_common_s",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"p_cure_common_s\" 1\r\nJournal MS_CrimsonPlague 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4411143583193427803",
+    "prev_id": "24482223042720114580",
+    "next_id": "2874124361947923912",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Geon Auline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Parece que no haces siempre un desastre con todo lo que tocas, ¿eh?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_cure_common_s",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"p_cure_common_s\" 1\r\nJournal MS_CrimsonPlague 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2874124361947923912",
+    "prev_id": "4411143583193427803",
+    "next_id": "688326051814828181",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Geon Auline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muchas gracias, %PCName. Ahora ya puedo volver a mi trabajo en buena salud. Dale mis saludos a Nerile, ¿sí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_cure_common_s",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"p_cure_common_s\" 1\r\nadditem \"p_cure_common_s\" 1\r\nJournal MS_CrimsonPlague 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "688326051814828181",
+    "prev_id": "2874124361947923912",
+    "next_id": "2372121411657728311",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Geon Auline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es una broma? Soy un hombre enfermo y necesito volver a mi trabajo. No tengo tiempo para juegos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2372121411657728311",
+    "prev_id": "688326051814828181",
+    "next_id": "2894974811191817648",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Geon Auline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, lo siento. Es sólo que Nerile, en el Templo, dijo que enviaría a alguien con ella. Asumí que eras tú. No tengo muchas visitas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2894974811191817648",
+    "prev_id": "2372121411657728311",
+    "next_id": "698676852064416949",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Geon Auline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás aquí para llevar la poción?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice: \"Dale la poción\" 3 \"Quédate con la poción\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "698676852064416949",
+    "prev_id": "2894974811191817648",
+    "next_id": "120502530241364065",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "120502530241364065",
+    "prev_id": "698676852064416949",
+    "next_id": "263898533122024922",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres decir Athelyn Malas ha muerto? No hay explicación para eso. Estaba enfermo, sí, pero la enfermedad no pudo haberlo matado tan rápidamente. %PCName... me cuesta creer que tú no tuvieses nada que ver con esto. No puedo confiar en tí, y creo que no puedo dar trabajo a alguien en quien no confío. Por favor, vete. Ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "athelyn malas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -50\r\nJournal MS_CrimsonPlague 69\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "263898533122024922",
+    "prev_id": "120502530241364065",
+    "next_id": "930082991534821954",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, lo sé. Por favor no me odies. Pero luego de que esas malditas ratas se presentaron, me dí cuenta que aún no puedo dejar el Templo. Además, quisiera echarle un vistazo a una de ellas, para ver si en serio me entero de lo que está pasando aquí. Sólo toma la poción y llévasela a Athelyn Malas; debe estar fuera del Templo, en el patio. Aprecio esto, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "Journal MS_CrimsonPlague 50\r\nplayer->additem \"p_cure_common_s\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "930082991534821954",
+    "prev_id": "263898533122024922",
+    "next_id": "29419310211030213826",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has entregado la poción? Perfecto, %PCName. Sé que era una tarea fácil, tal vez incluso molesta, pero aún así importante. Imagino que Geon Auline se sentirá bastante mejor en los próximos días.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29419310211030213826",
+    "prev_id": "930082991534821954",
+    "next_id": "28679164531935031508",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesitas llevarla a Geon Auline, %PCName. Me temo que su condición ha ido a peor desde la primera vez que oí de ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28679164531935031508",
+    "prev_id": "29419310211030213826",
+    "next_id": "27939291683171218575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, sé que es una tarea tonta, por debajo de alguien de tu estatura. La llevaría yo, pero necesito estar aquí por si alguien llega y necesita asistencia. Lo aprecio, %PCName. Sólo hazme saber cuando la hayas entregado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MS_CrimsonPLague 20\r\nplayer->additem \"p_cure_common_s\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27939291683171218575",
+    "prev_id": "28679164531935031508",
+    "next_id": "27785258943066318294",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, sé que es una tarea tonta, por debajo de alguien de tu estatura. La llevaría yo, pero necesito estar aquí por si alguien llega y necesita asistencia. Lo aprecio, %PCName. Sólo hazme saber cuando la hayas entregado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PlagueActivate",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_CrimsonPLague 20\r\nplayer->additem \"p_cure_common_s\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27785258943066318294",
+    "prev_id": "27939291683171218575",
+    "next_id": "2125419206249743395",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athelyn malas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hrmph. Al menos has intentado ayudar. Más de lo que puedo decir sobre esos \"Curanderos\".",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2125419206249743395",
+    "prev_id": "27785258943066318294",
+    "next_id": "27375267592078831537",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athelyn malas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, al menos alguien aquí no está determinado en hacer que una persona mayor muera. Tomaré esto y me iré a casa. No hay razón para quedarse aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_cure_common_s",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"p_cure_common_s\" 1\r\nadditem \"p_cure_common_s\" 1\r\nJournal MS_CrimsonPlague 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27375267592078831537",
+    "prev_id": "2125419206249743395",
+    "next_id": "520357233118116841",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athelyn malas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No es suficiente que una persona mayor no pueda tener ayuda, sino que a demás debe sufrir las burlas en tus manos? ¡Vete de aquí, %PCRace!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "520357233118116841",
+    "prev_id": "27375267592078831537",
+    "next_id": "1600121285771029870",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athelyn malas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es tan malo, que nisiquiera te acercas a darme la maldita poción? ¿Dónde está tu compasión?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1600121285771029870",
+    "prev_id": "520357233118116841",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athelyn malas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¿Te envían a ti con la poción en vez de dejarme entrar? Bien. Lo que sea. No me importa. Ya me cansé de tener esta enfermedad. Dámela, ¿vale?",
+    "filters": [],
+    "script_text": "Choice: \"Dale la poción.\" 5 \"Quédate con la poción.\" 6"
+  }
+]

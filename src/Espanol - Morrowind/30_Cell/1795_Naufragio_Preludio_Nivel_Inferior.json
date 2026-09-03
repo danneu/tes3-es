@@ -1,0 +1,266 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Preludio, Nivel Inferior",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        2631703,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        35,
+        54,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 61298,
+        "id": "dead de ship capt11-12",
+        "temporary": false,
+        "translation": [
+          3686.5378,
+          2842.8867,
+          53.58395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61299,
+        "id": "ancestor_ghost",
+        "temporary": false,
+        "translation": [
+          3841.7441,
+          2755.9912,
+          42.25556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61300,
+        "id": "In_DE_LLshipdoor_Large",
+        "temporary": false,
+        "translation": [
+          3972.316,
+          1827.2849,
+          -6.4475155
+        ],
+        "rotation": [
+          5.9864793,
+          3.3335788,
+          3.4278266
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            4282.4854,
+            3669.2136,
+            34.523357
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            6.0824723
+          ],
+          "cell": "Naufragio Preludio, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61301,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4099.137,
+          2917.9578,
+          84.23921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61302,
+        "id": "In_DE_shipwreckLL_LG",
+        "temporary": true,
+        "translation": [
+          3737.067,
+          2614.491,
+          221.87346
+        ],
+        "rotation": [
+          6.0039325,
+          0.19198622,
+          2.8797932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61303,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          3593.8499,
+          3065.3635,
+          108.42262
+        ],
+        "rotation": [
+          5.983186,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61304,
+        "id": "crate_01_skooma",
+        "temporary": true,
+        "translation": [
+          3581.579,
+          3164.7598,
+          134.10374
+        ],
+        "rotation": [
+          6.0831857,
+          0.3,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61305,
+        "id": "crate_01_empty_Float",
+        "temporary": true,
+        "translation": [
+          3736.094,
+          2464.978,
+          -11.574036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61306,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          3811.3142,
+          2578.633,
+          -31.896423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61307,
+        "id": "com_chest_02_gshipwreck",
+        "temporary": true,
+        "translation": [
+          3644.6511,
+          3304.3062,
+          175.54333
+        ],
+        "rotation": [
+          6.0039325,
+          0.19198622,
+          0.1999999
+        ],
+        "lock_level": 0,
+        "trap": "five fingers of pain"
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Naufragio Preludio, Nivel Inferior",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          3718,
+          3152,
+          155
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          0,
+          0,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 0
+      },
+      {
+        "location": [
+          3855,
+          2233,
+          -37
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3900,
+          2493,
+          36
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYjQAASAQAAAADAgAAAAIAIIAzpwU="
+  }
+]

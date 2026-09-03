@@ -1,0 +1,235 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "vuelves a por otra ronda",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17132252272294027848",
+    "prev_id": "",
+    "next_id": "14300111262166815720",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué?  *hipo*  Bueno, no soy de los que rechazan tragos. ¡Tabernero! *hipo* ¡Dame más sujamma! ¡Ahora! Me gusta uno en cada mano.  *gulp gulp gulp*  Ah... ahí vaaaaa... *hipo* [Holmar bebe sus tragos. Sonríe ampliamente. Sus ojos se esfuerzan por mantenerse enfocados. Se balancea suavemente, como un árbol en el viento...]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "holmar->SetFatigue 0\r\nhigh_pockets->AiWander, 128, 0, 0, 60, 60\r\nStartScript HolmarCellCheck\r\nplayer->RemoveItem Gold_001 60\r\nJournal \"MS_HolyElf\" 130\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14300111262166815720",
+    "prev_id": "17132252272294027848",
+    "next_id": "4315312693078929382",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedes pagar mi apetito, forastero. *hipo*",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4315312693078929382",
+    "prev_id": "14300111262166815720",
+    "next_id": "3858122711545229223",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, *hipo* ¿no eres presumido? Bien, como veas. *hipo*",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "holmar->StartCombat player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3858122711545229223",
+    "prev_id": "4315312693078929382",
+    "next_id": "133711772951524497",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 75,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "*hipo* Bueno, creo que mis bolsillos ya están un poco *hipo* secos. Y echar al Elfo del Bosque *hipo* no es tan divertido cuando estás en *hipo* bancarrota. Me voy... pero sólo porque *hipo* te amo tanto, %PCRace. *hipo*.  Um, bien.  *hipo*.  Ya me voy.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_HolyElf\" 150\r\nhigh_pockets->AiWander, 128, 0, 0, 60, 60\r\nStartScript HolmarCellCheck\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "133711772951524497",
+    "prev_id": "3858122711545229223",
+    "next_id": "2869212912792825905",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No con esa bestiecita chiquita mirándome con esos ojazos redondos. *hipo* Me está embrujando, lo sé.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2869212912792825905",
+    "prev_id": "133711772951524497",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una vez no es suficiente, tú *hipo* elfo basura? Os voy a dar a los dos, a tí y a tu horrible amigo *hipo* %PCRace.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_HolyElf",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice \"Holmar, evidentemente estás borracho. ¿Por qué no sales un poco y te compones?\" 1 \"Es hora de que elijas a alguien de tu tamaño, Holmar. Como yo.\" 2 \"Hola Holmar, ¿puedo comprarte unos tragos?\" 3"
+  }
+]

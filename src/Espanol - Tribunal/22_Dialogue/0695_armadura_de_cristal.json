@@ -1,0 +1,2383 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "armadura de cristal",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10989262491477032263",
+    "prev_id": "",
+    "next_id": "16211226101302525319",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí está tu Yelmo de Cristal a medida, hecho a mano especialmente para ti. Estoy seguro de que te satisfacerá, y vuelve si deseas que se te fabrique cualquier otra cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassHelm",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem glass_helm 1\r\nset glassHelm to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16211226101302525319",
+    "prev_id": "10989262491477032263",
+    "next_id": "1294920969269336011",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Yelmo de Cristal a medida aún no está listo. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassHelm",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1294920969269336011",
+    "prev_id": "16211226101302525319",
+    "next_id": "5837206532548126036",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí están tus Botas de Cristal a medida, hechas a mano especialmente para ti. Estoy seguro de que estarás satisfecho con ellas, y vuelve si deseas que se te fabrique cualquier otra cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassBoots",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem glass_boots 1\r\nset glassBoots to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5837206532548126036",
+    "prev_id": "1294920969269336011",
+    "next_id": "1300727493458612831",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus Botas de Cristal a medida aún no están listas. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassBoots",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1300727493458612831",
+    "prev_id": "5837206532548126036",
+    "next_id": "2685627315549129676",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí están tus Canilleras de Cristal a medida, hechas a mano especialmente para ti. Estoy seguro de que estarás satisfecho con ellas, y vuelve si deseas que se te fabrique cualquier otra cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassGreaves",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem glass_greaves 1\r\nset glassGreaves to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2685627315549129676",
+    "prev_id": "1300727493458612831",
+    "next_id": "2427819389394321826",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus Canilleras de Cristal a medida aún no están listas. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassGreaves",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2427819389394321826",
+    "prev_id": "2685627315549129676",
+    "next_id": "17162146162958310176",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí está tu Muñequera Derecha de Cristal a medida, hecha a mano especialmente para ti. Estoy seguro de que estarás satisfecho con ella, y vuelve si deseas que se te fabrique cualquier otra cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassRightBracer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem glass_bracer_right 1\r\nset glassRightBracer to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17162146162958310176",
+    "prev_id": "2427819389394321826",
+    "next_id": "192271791166136485",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Muñequera Derecha de Cristal a medida aún no está lista. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassRightBracer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "192271791166136485",
+    "prev_id": "17162146162958310176",
+    "next_id": "1831730612284821828",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí está tu Muñequera Izquierda de Cristal a medida, hecha a mano especialmente para ti. Estoy seguro de que estarás satisfecho con ella, y vuelve si deseas que se te fabrique cualquier otra cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassLeftBracer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem glass_bracer_left 1\r\nset glassLeftBracer to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1831730612284821828",
+    "prev_id": "192271791166136485",
+    "next_id": "26818268451777732113",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Muñequera Izquierda de Cristal a medida aún no está lista. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassLeftBracer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26818268451777732113",
+    "prev_id": "1831730612284821828",
+    "next_id": "441452182950010224",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí está tu Hombrera Derecha de Cristal a medida, hecha a mano especialmente para ti. Estoy seguro de que estarás satisfecho con ella, y vuelve si deseas que se te fabrique cualquier otra cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassRightPauldron",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem glass_pauldron_right 1\r\nset glassRightPauldron to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "441452182950010224",
+    "prev_id": "26818268451777732113",
+    "next_id": "2077042202100219662",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Hombrera Derecha de Cristal a medida aún no está lista. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassRightPauldron",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2077042202100219662",
+    "prev_id": "441452182950010224",
+    "next_id": "26337188801748720512",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí está tu Hombrera Izquierda de Cristal a medida, hecha a mano especialmente para ti. Estoy seguro de que estarás satisfecho con ella, y vuelve si deseas que se te fabrique cualquier otra cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassLeftPauldron",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem glass_pauldron_left 1\r\nset glassLeftPauldron to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26337188801748720512",
+    "prev_id": "2077042202100219662",
+    "next_id": "249021957190795195",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Hombrera Izquierda de Cristal a medida aún no está lista. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassLeftPauldron",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "249021957190795195",
+    "prev_id": "26337188801748720512",
+    "next_id": "16042182912447016533",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí está tu Coraza de Cristal a medida, hecha a mano especialmente para ti. Estoy seguro de que estarás satisfecho con ella, y vuelve si deseas que se te fabrique cualquier otra cosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassCuirass",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem glass_cuirass 1\r\nset glassCuirass to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16042182912447016533",
+    "prev_id": "249021957190795195",
+    "next_id": "9584147022979210220",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Coraza de Cristal a medida aún no está lista. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "glassCuirass",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9584147022979210220",
+    "prev_id": "16042182912447016533",
+    "next_id": "454827714170231732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo. Pero si cambias de opinión, vuelve y habla conmigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "454827714170231732",
+    "prev_id": "9584147022979210220",
+    "next_id": "526729360387414421",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas, y tendré listo tu Yelmo de Cristal a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 8400
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_raw_glass_01 12\r\nplayer->removeitem gold_001 8400\r\nset glassHelm to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "526729360387414421",
+    "prev_id": "454827714170231732",
+    "next_id": "3271639611712529252",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No tienes las monedas de oro necesarias para un Yelmo de Cristal a medida, y no pienso hacerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 8400
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3271639611712529252",
+    "prev_id": "526729360387414421",
+    "next_id": "7127131922558230801",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No puedo fabricar armaduras sin los materiales necesarios. Regresa cuando tengas el cristal que necesitamos,",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7127131922558230801",
+    "prev_id": "3271639611712529252",
+    "next_id": "1698023141743728274",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendré listas tus Botas de Cristal a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5600
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_raw_glass_01 9\r\nplayer->removeitem gold_001 5600\r\nset glassBoots to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1698023141743728274",
+    "prev_id": "7127131922558230801",
+    "next_id": "312554313946521071",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No tienes las monedas de oro necesarias para unas Botas de Cristal a medida, y no pienso hacerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5600
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "312554313946521071",
+    "prev_id": "1698023141743728274",
+    "next_id": "287701276493905071",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No puedo fabricar armaduras sin los materiales necesarios. Regresa cuando tengas el cristal que necesitamos,",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "287701276493905071",
+    "prev_id": "312554313946521071",
+    "next_id": "274919670743511746",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendré listas tus Canilleras de Cristal a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 18
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 12300
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_raw_glass_01 18\r\nplayer->removeitem gold_001 12300\r\nset glassGreaves to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "274919670743511746",
+    "prev_id": "287701276493905071",
+    "next_id": "4592122121834727535",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No tienes las monedas de oro necesarias para unas Canilleras de Cristal a medida, y no pienso hacerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 12300
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4592122121834727535",
+    "prev_id": "274919670743511746",
+    "next_id": "934554331203417727",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No puedo fabricar armaduras sin los materiales necesarios. Regresa cuando tengas el cristal que necesitamos,",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 18
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "934554331203417727",
+    "prev_id": "4592122121834727535",
+    "next_id": "8761133731162585",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendré lista tu Muñequera Derecha de Cristal a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5600
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_raw_glass_01 12\r\nplayer->removeitem gold_001 5600\r\nset glassRightBracer to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8761133731162585",
+    "prev_id": "934554331203417727",
+    "next_id": "7782700995502753",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No tienes las monedas de oro necesarias para una Muñequera Derecha de Cristal a medida, y no pienso hacerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5600
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7782700995502753",
+    "prev_id": "8761133731162585",
+    "next_id": "1055222522112385500",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No puedo fabricar armaduras sin los materiales necesarios. Regresa cuando tengas el cristal que necesitamos,",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1055222522112385500",
+    "prev_id": "7782700995502753",
+    "next_id": "1273512078208527782",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendré lista tu Muñequera Izquierda de Cristal a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5600
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_raw_glass_01 12\r\nplayer->removeitem gold_001 5600\r\nset glassLeftBracer to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1273512078208527782",
+    "prev_id": "1055222522112385500",
+    "next_id": "2948125770513420742",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No tienes las monedas de oro necesarias para una Muñequera Izquierda de Cristal a medida. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5600
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2948125770513420742",
+    "prev_id": "1273512078208527782",
+    "next_id": "621132703162921328",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No puedo fabricar armaduras sin los materiales necesarios. Regresa cuando tengas el cristal que necesitamos,",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "621132703162921328",
+    "prev_id": "2948125770513420742",
+    "next_id": "1229816193175107341",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendré lista tu Hombrera Derecha de Cristal a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 21
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 13400
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_raw_glass_01 21\r\nplayer->removeitem gold_001 13400\r\nset glassRightPauldron to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1229816193175107341",
+    "prev_id": "621132703162921328",
+    "next_id": "1510614929864717735",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No tienes las monedas de oro necesarias para una Hombrera Derecha de Cristal a medida, y no pienso hacerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 13400
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1510614929864717735",
+    "prev_id": "1229816193175107341",
+    "next_id": "1256822827485131128",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No puedo fabricar armaduras sin los materiales necesarios. Regresa cuando tengas el cristal que necesitamos,",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 21
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1256822827485131128",
+    "prev_id": "1510614929864717735",
+    "next_id": "621621214201732308",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendré lista tu Hombrera Izquierda de Cristal a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 21
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 13400
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_raw_glass_01 21\r\nplayer->removeitem gold_001 13400\r\nset glassLeftPauldron to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "621621214201732308",
+    "prev_id": "1256822827485131128",
+    "next_id": "157494702075428628",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No tienes las monedas de oro necesarias para una Hombrera Izquierda de Cristal a medida, y no pienso hacerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 13400
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "157494702075428628",
+    "prev_id": "621621214201732308",
+    "next_id": "1759228286580911174",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No puedo fabricar armaduras sin los materiales necesarios. Regresa cuando tengas el cristal que necesitamos,",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 21
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1759228286580911174",
+    "prev_id": "157494702075428628",
+    "next_id": "2200820534212323026",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendré lista tu Coraza de Cristal a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 19600
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_raw_glass_01 30\r\nplayer->removeitem gold_001 19600\r\nset glassCuirass to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2200820534212323026",
+    "prev_id": "1759228286580911174",
+    "next_id": "102920598297625679",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No tienes las monedas de oro necesarias para una Coraza de Cristal a medida, y no pienso hacerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 19600
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "102920598297625679",
+    "prev_id": "2200820534212323026",
+    "next_id": "1844172341819227622",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya tienes mi lista de requisitos para la armadura y los precios. No puedo fabricar armaduras sin los materiales necesarios. Regresa cuando tengas el cristal que necesitamos,",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_glass_01",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1844172341819227622",
+    "prev_id": "102920598297625679",
+    "next_id": "1192040483076232133",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya estoy ocupado con un trabajo para ti. Ten un poco de paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "busy",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1192040483076232133",
+    "prev_id": "1844172341819227622",
+    "next_id": "455121662401024008",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú me suministras el cristal en bruto y me pagas por mi trabajo, y yo te fabrico una armadura de cristal. Ya tienes mi lista de requisitos para la armadura y los precios. ¿Qué pieza de armadura te interesaba?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Coraza de Cristal\" 1 \"Hombrera Izquierda de Cristal\" 2 \"Hombrera Derecha de Cristal\" 3 \"Muñequera Izquierda de Cristal\" 4 \"Muñequera Derecha de Cristal\" 5 \"Canilleras de Cristal\" 6 \"Botas de Cristal\" 7 \"Yelmo de Cristal\" 8 \"Ahora mismo ninguna.\" 9"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "455121662401024008",
+    "prev_id": "1192040483076232133",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú me suministras el cristal en bruto y me pagas por mi trabajo, y yo te fabrico una armadura de cristal. Toma. Tenía una lista de los requerimientos de cristal y precios. Échale un vistazo, y si te interesa, y tienes el cristal en bruto y el oro, ven a hablar conmigo otra vez. Formalizaremos un pedido y tú tendrás tu armadura un día después.",
+    "filters": [],
+    "script_text": "player->additem bk_custom_armor 1\r\nJournal MS_Armor_Crafter 1\r\ngoodbye"
+  }
+]

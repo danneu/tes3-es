@@ -1,0 +1,1021 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Ahemmusa, Yurt de Kausi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 146173,
+        "id": "kausi",
+        "temporary": false,
+        "translation": [
+          22.413935,
+          627.0887,
+          -252.6974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146174,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          -15.754,
+          481.815,
+          -142.666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            95251.234,
+            135501.05,
+            1037.549
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.6999507
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146175,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          144.0851,
+          630.68945,
+          -197.44951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.799508
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146176,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          178.23625,
+          439.71817,
+          -244.74036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883188
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146177,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -216.81805,
+          453.77786,
+          -219.19432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.097788
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146178,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -206.65213,
+          401.21872,
+          -218.45547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146179,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -123.255974,
+          277.4662,
+          -243.60155
+        ],
+        "rotation": [
+          1.3000005,
+          1.183187,
+          4.583187
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146180,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -84.11676,
+          263.72855,
+          -228.95848
+        ],
+        "rotation": [
+          4.7683716e-07,
+          5.983186,
+          0.1999999
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146181,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -73.06818,
+          685.07654,
+          -230.62833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.083187
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146182,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -230.13275,
+          529.53503,
+          -234.84106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7999997
+        ],
+        "scale": 1.3000001,
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146183,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          120.23894,
+          637.2097,
+          -201.95084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5999997
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146184,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          120.44287,
+          635.753,
+          -201.52408
+        ],
+        "rotation": [
+          0.2,
+          6.282472,
+          3.3998275
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146185,
+        "id": "urn_04",
+        "temporary": true,
+        "translation": [
+          -197.26476,
+          587.3883,
+          -210.83626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.700001
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146186,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -67.27043,
+          259.05435,
+          -226.1941
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1999999
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146187,
+        "id": "urn_01_ingred",
+        "temporary": true,
+        "translation": [
+          -102.524994,
+          649.03326,
+          -205.45793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3168146
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146188,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -157.40948,
+          626.8281,
+          -197.8526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.600001
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146189,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          146.76761,
+          335.2726,
+          -220.1318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146190,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -230.0131,
+          526.48315,
+          -246.75433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9
+        ],
+        "scale": 1.3000001,
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146191,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          54.948837,
+          287.57608,
+          -222.89534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146192,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          59.351982,
+          295.1714,
+          -246.42635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999998
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146193,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          59.351982,
+          295.1714,
+          -234.86897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.199998
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146194,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          113.48686,
+          610.07184,
+          -204.67151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146195,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          139.91832,
+          563.40894,
+          -203.7736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146196,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          132.00656,
+          580.23364,
+          -202.9017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146197,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          126.36092,
+          614.86475,
+          -236.78413
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146198,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          168.2039,
+          589.4452,
+          -195.85751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146199,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -186.84712,
+          340.51938,
+          -217.98433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kausi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146200,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          145.70976,
+          334.8091,
+          -170.46072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146201,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          140.79024,
+          612.2639,
+          -186.35574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146202,
+        "id": "light_ashl_lantern_01_512",
+        "temporary": true,
+        "translation": [
+          -121.37567,
+          479.81436,
+          -80.22514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146203,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          -15.754082,
+          481.81534,
+          -142.6667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146204,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          -24.406395,
+          448.13412,
+          -190.3345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146205,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          178.13066,
+          548.60645,
+          -235.79333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146206,
+        "id": "furn_ashl_bugbowl",
+        "temporary": true,
+        "translation": [
+          -50.95814,
+          492.3114,
+          -216.80609
+        ],
+        "rotation": [
+          4.2,
+          5.583186,
+          1.9000012
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146207,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          137.99428,
+          602.37054,
+          -235.09303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.126991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146208,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          184.29715,
+          488.36887,
+          -164.35513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146209,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          -216.55598,
+          482.31042,
+          -164.35513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146210,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          97.62288,
+          665.36017,
+          -235.79333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146211,
+        "id": "in_ashl_tent_banner_15",
+        "temporary": true,
+        "translation": [
+          88.47988,
+          285.27664,
+          -151.98174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146212,
+        "id": "in_ashl_tent_banner_06",
+        "temporary": true,
+        "translation": [
+          -133.30576,
+          286.4055,
+          -150.915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146213,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -20.91227,
+          676.6548,
+          -164.86073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146214,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          333.05185,
+          244.50989,
+          -387.6234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146215,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          163.38037,
+          560.0813,
+          -203.3843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kausi",
+        "health_left": 0,
+        "object_count": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146216,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          161.21938,
+          552.82446,
+          -203.41966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "kausi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146217,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -41.471825,
+          446.14047,
+          -241.28072
+        ],
+        "rotation": [
+          6.0999985,
+          1.0,
+          2.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146218,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -36.2548,
+          448.92993,
+          -248.71216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146219,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          -29.041521,
+          454.4302,
+          -242.21506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146220,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -22.373983,
+          451.8125,
+          -235.56104
+        ],
+        "rotation": [
+          3.0999997,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146221,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -15.111143,
+          454.2337,
+          -238.61452
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          6.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146222,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -4.464862,
+          448.5211,
+          -247.86171
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.3831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146223,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          -19.876806,
+          466.43622,
+          -248.49367
+        ],
+        "rotation": [
+          0.10000001,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Ahemmusa, Yurt de Kausi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          -18,
+          333,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          83,
+          394,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -8,
+          605,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -132,
+          538,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -136,
+          398,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          83,
+          516,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYFQEAqAwAAAABAAAABAAFAAAAAwIDAgAAAAQAS2XZae5K1gNAAg=="
+  }
+]

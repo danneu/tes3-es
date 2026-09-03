@@ -1,0 +1,107 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "BM_Wind",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18185849317975729",
+    "prev_id": "",
+    "next_id": "3382207331344423574",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Ritual de los Vientos",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3382207331344423574",
+    "prev_id": "18185849317975729",
+    "next_id": "2657715077144623248",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mientras me aproximaba a la Piedra del Viento, vi aparecer una escritura mágica en su superficie. Se leía: \"Viaja al sur y al este del lago de hielo hasta la Tumba de Glenschul, y libera a los Vientos del saco del Hombre Codicioso.\"",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2657715077144623248",
+    "prev_id": "3382207331344423574",
+    "next_id": "16042913643128997",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He abierto los sacos del Hombre Codicioso y liberado a los Vientos. Debería volver a la Piedra del Viento.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16042913643128997",
+    "prev_id": "2657715077144623248",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A medida que me acercaba a la Piedra del Viento, esta empezó a brillar con una luz mística.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  }
+]

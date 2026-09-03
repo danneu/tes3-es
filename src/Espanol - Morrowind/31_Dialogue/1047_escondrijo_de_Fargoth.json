@@ -1,0 +1,412 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "escondrijo de Fargoth",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2320119401125015415",
+    "prev_id": "",
+    "next_id": "27267190741812863",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrisskar flat-foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mataste al pequeñajo? No sé en qué estabas pensando. Era una fuente de buenas ganancias para mí. Si alguien pregunta, no te conozco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "fargoth",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27267190741812863",
+    "prev_id": "2320119401125015415",
+    "next_id": "2916020299178068693",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrisskar flat-foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué bien que lo encontrases por mí, amigo! Haré que ese pequeño bastardo pague por haberme mentido. Aunque, tengo que ser sincero, es bastante divertido meterse con el pequeñajo. Me gusta coger algo de su escondrijo y meterlo en ese viejo barril en el patio del Censo e Impuestos. Je, je... hace que los recién llegados tengan algo en lo que pensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2916020299178068693",
+    "prev_id": "27267190741812863",
+    "next_id": "13504245661527210384",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrisskar flat-foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado su escondrijo? Genial, pero...¿¿¿dónde está el oro??? ¿Estás intentando engañarme, %PCRace?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 300
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13504245661527210384",
+    "prev_id": "2916020299178068693",
+    "next_id": "7644117512997720799",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrisskar flat-foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado su escondrijo? Genial. A ver... te daré 100 de oro y puedes quedarte cualquier otra cosa que encontrases allí. Gracias por tu ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 300
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"Gold_001\" 300\r\nPlayer->AddItem \"Gold_001\" 100\r\nJournal \"MS_Lookout\" 100\r\nModDisposition 40\r\nAddItem \"Gold_001\" 200\r\nFargoth->ClearForceSneak\r\nFargoth->AiWander 512 0 0 60 30 10 0 0 0\r\nSet fargothwalk to 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7644117512997720799",
+    "prev_id": "13504245661527210384",
+    "next_id": "281291800472392465",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrisskar flat-foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo tengo que encontrar dónde esconde su botín.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "281291800472392465",
+    "prev_id": "7644117512997720799",
+    "next_id": "88631762947825776",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrisskar flat-foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Bien, encontraré a otro que lo haga entonces.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Lookout\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "88631762947825776",
+    "prev_id": "281291800472392465",
+    "next_id": "2971935711263120030",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrisskar flat-foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Ésto es lo que quiero que hagas. No estoy seguro de dónde va, pero sé que pasea por la ciudad de noche. Vigila sus movimientos. El mejor lugar para observarle es desde lo alto del faro, al sur de la ciudad. Desde allí tendrás una buena vista de todo Seyda Neen. Si no quitas el ojo de dónde va, estoy seguro de que podrás deducir dónde esconde ese oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Lookout\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2971935711263120030",
+    "prev_id": "88631762947825776",
+    "next_id": "496873033139825815",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrisskar flat-foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé que el pequeño bastardo tiene uno en algún lugar de la ciudad. Sólo que no estoy seguro de dónde. Ya he rebuscado en cada rincón de su casa, así que sé que no esconde el dinero allí. Me gustaría que averiguases dónde tiene su oro. Si lo logras te daré una parte del dinero. ¿Estás dispuesto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Lookout\" 10\r\nChoice \"Lo haré.\" 1 \"No gracias.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "496873033139825815",
+    "prev_id": "2971935711263120030",
+    "next_id": "2995591862332012921",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fargoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo ningún escondrijo. Al menos ya no...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2995591862332012921",
+    "prev_id": "496873033139825815",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fargoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Escondrijo? ¡No sé de qué estás hablando! Déjame en paz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  }
+]

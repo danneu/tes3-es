@@ -1,0 +1,2784 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Casa de Galthragoth",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        36,
+        53,
+        62,
+        0
+      ],
+      "sunlight_color": [
+        14,
+        47,
+        67,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 135173,
+        "id": "galthragoth",
+        "temporary": false,
+        "translation": [
+          -9.078587,
+          342.9089,
+          -248.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0892327
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135174,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -7642.4834,
+            52615.957,
+            2433.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.858184
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135175,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          24.0,
+          165.0,
+          -198.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9204025
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135176,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -257.0,
+          339.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8345604
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135177,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -211.0,
+          310.0,
+          -199.07797
+        ],
+        "rotation": [
+          0.0,
+          6.2482786,
+          2.8274333
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135178,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -212.0,
+          279.0,
+          -198.47797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5430183
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135179,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          -279.0,
+          333.0,
+          -185.30333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8397243
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135180,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -205.0,
+          411.0,
+          -251.0
+        ],
+        "rotation": [
+          1.7453293,
+          3.473205,
+          6.0213857
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135181,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          66.0,
+          533.0,
+          -203.0
+        ],
+        "rotation": [
+          6.265732,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135182,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          67.0,
+          513.0,
+          -204.0
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          5.7595863
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135183,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          54.0,
+          535.0,
+          -203.0
+        ],
+        "rotation": [
+          6.265732,
+          0.0,
+          3.3859386
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135184,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -51.0,
+          529.0,
+          -215.0
+        ],
+        "rotation": [
+          6.2308254,
+          0.0,
+          0.5934119
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135185,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -71.0,
+          529.0,
+          -215.0
+        ],
+        "rotation": [
+          6.213372,
+          0.0,
+          5.9864793
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135186,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          27.0,
+          528.0,
+          -199.0
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135187,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -20.0,
+          499.0,
+          -212.0
+        ],
+        "rotation": [
+          4.9741883,
+          6.021386,
+          0.7853982
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135188,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          17.0,
+          493.0,
+          -213.0
+        ],
+        "rotation": [
+          6.213372,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135189,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          4.0,
+          507.0,
+          -212.0
+        ],
+        "rotation": [
+          6.213372,
+          0.0,
+          0.40142572
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135190,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -3.0,
+          492.0,
+          -213.0
+        ],
+        "rotation": [
+          6.213372,
+          0.0,
+          0.5061455
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135191,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -230.0,
+          485.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5882496,
+          1.134464,
+          6.265732
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135192,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -239.0,
+          468.0,
+          -251.5
+        ],
+        "rotation": [
+          1.5882496,
+          3.6826446,
+          6.265732
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135193,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -306.0,
+          355.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5707964,
+          2.7925267,
+          1.5707964
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135194,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -262.0,
+          381.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5882496,
+          2.5307274,
+          6.265732
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135195,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -218.0,
+          498.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5882496,
+          1.727876,
+          6.265732
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135196,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -157.0,
+          -202.0,
+          -239.099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2165682
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135197,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -272.0,
+          275.0,
+          -184.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.338741
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135198,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -215.0,
+          254.0,
+          -196.0
+        ],
+        "rotation": [
+          1.5707964,
+          4.08407,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135199,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          53.0,
+          510.0,
+          -204.0
+        ],
+        "rotation": [
+          6.213372,
+          0.0,
+          4.9741883
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135200,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -253.0,
+          318.0,
+          -183.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135201,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -173.0,
+          -180.0,
+          -239.09892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2863817
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135202,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -100.0,
+          -268.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135203,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -150.0,
+          -211.0,
+          -239.09892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135204,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -166.0,
+          -191.0,
+          -239.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135205,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -203.0,
+          -161.0,
+          -251.58073
+        ],
+        "rotation": [
+          1.5707964,
+          5.148721,
+          1.2707967
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135206,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -181.0,
+          -165.0,
+          -251.37413
+        ],
+        "rotation": [
+          1.5707964,
+          5.899213,
+          1.5707964
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135207,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -155.0,
+          -193.0,
+          -239.09892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135208,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -149.0,
+          -171.0,
+          -251.50671
+        ],
+        "rotation": [
+          1.5707964,
+          5.550147,
+          1.8107963
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135209,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -213.0,
+          -182.0,
+          -251.37413
+        ],
+        "rotation": [
+          1.5707964,
+          2.0071287,
+          1.5707964
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135210,
+        "id": "crate_02_bottle05_5",
+        "temporary": true,
+        "translation": [
+          -186.0,
+          -230.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8901179
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135211,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -311.0,
+          241.0,
+          -252.0
+        ],
+        "rotation": [
+          1.4835298,
+          2.6179938,
+          4.1364303
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135212,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -327.0,
+          145.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.5255651,
+          1.5707964
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135213,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -316.0,
+          54.0,
+          -240.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.77704
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135214,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -345.0,
+          159.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5707964,
+          2.9321532,
+          1.5707964
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135215,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -340.0,
+          199.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.0368729,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135216,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -328.0,
+          186.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5707964,
+          2.0943952,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135217,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -313.0,
+          100.0,
+          -240.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.29670596
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135218,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -317.0,
+          89.0,
+          -240.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9075712
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135219,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -316.0,
+          73.0,
+          -240.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9793506
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135220,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          -206.0,
+          293.0,
+          -197.599
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.276057
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135221,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -254.0,
+          457.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5882496,
+          4.1713367,
+          6.265732
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135222,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -242.0,
+          419.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5882496,
+          3.9793506,
+          6.265732
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135223,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -288.0,
+          387.0,
+          -252.0
+        ],
+        "rotation": [
+          1.5882496,
+          4.939282,
+          1.5707964
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135224,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -203.0,
+          245.0,
+          -249.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0368714
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135225,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -164.0,
+          491.0,
+          -250.5
+        ],
+        "rotation": [
+          0.0,
+          1.4137167,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135226,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          39.0,
+          161.0,
+          -198.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2062435
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135227,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          228.0,
+          324.0,
+          -215.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3962634
+        ],
+        "owner": "galthragoth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135228,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -327.0,
+          -23.0,
+          -249.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.874631
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135229,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          16.0,
+          8.0,
+          -195.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135230,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          60.0,
+          6.0,
+          -195.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135231,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -314.0,
+          -27.0,
+          -196.25099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135232,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -321.0,
+          -48.0,
+          -198.50761
+        ],
+        "rotation": [
+          1.7453293,
+          3.1415927,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135233,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -251.0,
+          228.0,
+          -250.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135234,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -306.0,
+          127.0,
+          -250.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135235,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -327.0,
+          -12.0,
+          -188.19527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9024088
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135236,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -65.0,
+          11.0,
+          -189.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135237,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -323.0,
+          -31.0,
+          -195.68738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135238,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          241.96896,
+          -103.18122,
+          -252.30685
+        ],
+        "rotation": [
+          5.899213,
+          1.3962634,
+          0.52500004
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135239,
+        "id": "common_shirt_02",
+        "temporary": true,
+        "translation": [
+          -165.0,
+          348.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9916415
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135240,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -32.86597,
+          14.745826,
+          -191.5
+        ],
+        "rotation": [
+          4.904375,
+          5.67232,
+          5.794493
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135241,
+        "id": "light_de_candle_red_01",
+        "temporary": true,
+        "translation": [
+          -262.0,
+          -140.0,
+          -211.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135242,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -147.0,
+          -200.0,
+          -239.09892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135243,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -116.0,
+          -260.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135244,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -100.0,
+          -286.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135245,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -110.0,
+          -285.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135246,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -120.0,
+          -268.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135247,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -110.0,
+          -268.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135248,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -121.0,
+          -285.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135249,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -105.0,
+          -277.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135250,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -115.0,
+          -277.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135251,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -125.0,
+          -276.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135252,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -131.0,
+          -288.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135253,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -115.0,
+          -293.0,
+          -236.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.303835
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135254,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -193.0,
+          470.0,
+          -244.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135255,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -270.0,
+          243.0,
+          -188.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9864793
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135256,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -210.79141,
+          470.34225,
+          -187.4066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6981317
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135257,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -228.79141,
+          454.34225,
+          -187.4066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.886922
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135258,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -241.79141,
+          440.34225,
+          -187.4066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9864793
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135259,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -301.0,
+          287.0,
+          -188.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9864793
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135260,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -174.0,
+          280.0,
+          -244.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135261,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          227.0,
+          -215.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5934119
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135262,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          192.0,
+          -256.0,
+          -238.20816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135263,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          214.0,
+          209.0,
+          -244.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135264,
+        "id": "light_de_candle_ivory_01_128",
+        "temporary": true,
+        "translation": [
+          -47.25945,
+          18.692188,
+          -187.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135265,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          176.0,
+          244.0,
+          -244.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135266,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -180.0,
+          441.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          4.6251225,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135267,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -236.0,
+          156.0,
+          -251.57628
+        ],
+        "rotation": [
+          1.5707964,
+          4.1364303,
+          6.265732
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135268,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -156.0,
+          452.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          3.6302848,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135269,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -129.0,
+          473.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          3.0368729,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135270,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -203.0,
+          368.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          2.443461,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135271,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -179.0,
+          316.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          1.850049,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135272,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -280.0,
+          113.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          0.6632251,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135273,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          280.863,
+          -26.781372,
+          -251.76482
+        ],
+        "rotation": [
+          1.5707964,
+          0.05235988,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135274,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -217.0,
+          439.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          5.3407073,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135275,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -160.0,
+          237.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          1.2566371,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135276,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -220.0,
+          209.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          5.934119,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135277,
+        "id": "light_de_lantern_02_256_blue_S",
+        "temporary": true,
+        "translation": [
+          -260.498,
+          294.685,
+          -110.281
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30019662
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135278,
+        "id": "common_shirt_02",
+        "temporary": true,
+        "translation": [
+          196.0,
+          -252.0,
+          -199.17598
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9916415
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135279,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          182.0,
+          -271.0,
+          -199.17598
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.67232
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135280,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          203.1941,
+          369.33643,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.159132
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135281,
+        "id": "common_shirt_02",
+        "temporary": true,
+        "translation": [
+          230.0,
+          154.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9916415
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135282,
+        "id": "common_shoes_02",
+        "temporary": true,
+        "translation": [
+          -253.0,
+          310.0,
+          -253.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9731848
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135283,
+        "id": "common_shoes_02",
+        "temporary": true,
+        "translation": [
+          -138.0,
+          277.0,
+          -253.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.563185
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135284,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -204.0,
+          -100.0,
+          -249.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2774825
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135285,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -288.0,
+          -39.0,
+          -249.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.677482
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135286,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          -164.0,
+          386.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4423194
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135287,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135288,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135289,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135290,
+        "id": "furn_de_ex_stool_01",
+        "temporary": true,
+        "translation": [
+          -268.0,
+          -143.0,
+          -238.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.689773
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135291,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -245.31425,
+          456.93784,
+          -208.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9610357
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135292,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          218.56303,
+          -245.75224,
+          -208.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.63672465
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135293,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          -263.0,
+          402.0,
+          -234.0
+        ],
+        "rotation": [
+          1.8151424,
+          4.2062435,
+          1.3264502
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135294,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          -268.0,
+          184.0,
+          -219.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2062435
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135295,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          293.0,
+          -227.57797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135296,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -335.17728,
+          -47.19392,
+          -210.90948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7242126
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135297,
+        "id": "furn_de_cushion_square_03",
+        "temporary": true,
+        "translation": [
+          -11.0,
+          430.0,
+          -257.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135298,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -297.0,
+          214.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.31415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135299,
+        "id": "furn_de_rope2_01",
+        "temporary": true,
+        "translation": [
+          -266.0,
+          292.0,
+          -97.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.677482
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135300,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -260.0,
+          380.0,
+          -88.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.61086524
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135301,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          -106.0,
+          -291.0,
+          -227.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4886922
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135302,
+        "id": "furn_crate_lid_01",
+        "temporary": true,
+        "translation": [
+          -84.0,
+          -250.7,
+          -224.1
+        ],
+        "rotation": [
+          1.2042772,
+          5.8241634,
+          0.15707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135303,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          319.83145,
+          5.2884555,
+          -206.79028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.85
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135304,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          306.0358,
+          -49.355663,
+          -214.36429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1749998
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135305,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          274.94418,
+          -92.296974,
+          -228.79991
+        ],
+        "rotation": [
+          5.258186,
+          5.4831853,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135306,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          257.22913,
+          -122.24339,
+          -238.65213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2249994
+        ],
+        "scale": 0.75000006,
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135307,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          281.14688,
+          -141.66537,
+          -236.50606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.05
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135308,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -215.0,
+          169.0,
+          -251.47523
+        ],
+        "rotation": [
+          1.5707964,
+          0.05235988,
+          6.1784654
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135309,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -305.0,
+          146.0,
+          -252.0
+        ],
+        "rotation": [
+          5.899213,
+          1.3962634,
+          0.0
+        ],
+        "owner": "galthragoth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135310,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -272.81204,
+          -544.4166,
+          -175.99994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5269911
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135311,
+        "id": "iron dagger",
+        "temporary": true,
+        "translation": [
+          -22.824858,
+          5.002291,
+          -194.76167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "galthragoth",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135312,
+        "id": "misc_de_lute_01",
+        "temporary": true,
+        "translation": [
+          236.181,
+          305.899,
+          -232.812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6005406
+        ],
+        "owner": "galthragoth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135313,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          220.4568,
+          393.38812,
+          -209.34157
+        ],
+        "rotation": [
+          5.883186,
+          0.0,
+          1.4000001
+        ],
+        "owner": "galthragoth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135314,
+        "id": "BookSkill_Block3",
+        "temporary": true,
+        "translation": [
+          166.61557,
+          337.64175,
+          -252.99194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9731843
+        ],
+        "owner": "galthragoth",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Casa de Galthragoth",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 9
+    },
+    "points": [
+      {
+        "location": [
+          21,
+          -198,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -154,
+          -74,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          175,
+          -66,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          108,
+          256,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -98,
+          257,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -219,
+          80,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1,
+          396,
+          -243
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          221,
+          76,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          28,
+          -316,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYDQIA1AIWAAAAAQAAAAIAAAAIAAIAAAAFAAEAAAAHAAAABAAAAAYDBgQEAwAAAAAAAAAHAEvIcjMfyGyoLLzkD0YxACU="
+  }
+]

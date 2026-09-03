@@ -1,0 +1,82 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "FG_Telvanni_agents",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "DELETED",
+    "id": "218623046490215864",
+    "prev_id": "17515323232615912540",
+    "next_id": "155481611395326231",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gremio de los Guerreros: Los Agentes Telvanni",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "155481611395326231",
+    "prev_id": "218623046490215864",
+    "next_id": "19385945264312465",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Informe de la muerte de los agentes Telvanni y Eydis Ojo-de-Fuego me pagó 400 de oro.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19385945264312465",
+    "prev_id": "155481611395326231",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gremio de Luchadores: Los Agentes Telvanni",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  }
+]

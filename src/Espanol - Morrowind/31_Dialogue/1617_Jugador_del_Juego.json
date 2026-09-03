@@ -1,0 +1,430 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Jugador del Juego",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1973114401957732587",
+    "prev_id": "",
+    "next_id": "11989208482831924119",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus modales hacen honor a tu educación. Aunque no es necesario ser tan formal. Esto es un baile, %PCName. Si quieres bailar, simplemente elige una pareja y empieza a moverte. Y si quieres que YO sea tu pareja, adelante. Tú eres el invitado. Tú haces el primer movimiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "; Hlireni Indavel; Journal \"B2_AhemmusaSafe\" >= 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11989208482831924119",
+    "prev_id": "1973114401957732587",
+    "next_id": "2368029490148805117",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah. Ya veo. Propones que permita a estos pobres miembros de tribu Ahemmusa venir a encontrar refugio en la isla, y a cambio, considerarás no matarme. Así que el juego es 'Desafío y Farol.' Y, dada tu impresionante reputación, dudo que sea un farol. Veamos. Tú ganas. Cedo. No puedo hablar por los Ordenanzas, por supuesto, pero te prometo que podrás traer aquí a los Ahemmusa y mis seguidores no les harán daño. Lo juro por el Dios Loco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "; Hlireni Indavel; Journal \"B2_AhemmusaSafe\" >= 1; CHOICE 2; Reputation >= 20; \r\nJournal \"B2_AhemmusaSafe\" 30\r\nSetFight 10\r\nstartScript fightStopWitches"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2368029490148805117",
+    "prev_id": "11989208482831924119",
+    "next_id": "193710733112473671",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah. Ya veo. Propones que permita a estos pobres miembros de tribu Ahemmusa venir a encontrar refugio en la isla, y a cambio, considerarás no matarme. Así que el juego es 'Desafío y Farol.' Y, dado el aparente alto nivel de tus habilidades, dudo que sea un farol. Veamos. Tú ganas. Cedo. No puedo hablar por los Ordenanzas, por supuesto, pero te prometo que podrás traer aquí a los Ahemmusa y mis seguidores no les harán daño. Lo juro por el Dios Loco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "; Hlireni Indavel; Journal \"B2_AhemmusaSafe\" >= 1; CHOICE 2; PC Level >= 20; \r\nJournal \"B2_AhemmusaSafe\" 25\r\nSetFight 10\r\nstartScript fightStopWitches"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "193710733112473671",
+    "prev_id": "2368029490148805117",
+    "next_id": "4866123242387511643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué bonito! ¡Qué simpático por tu parte ofrecerte a perdonarme la vida. Gracias, desde el fondo de mi corazón. Por supuesto, si no fueses un gusanillo tan patético, esa amenaza tendría un poco más de mordiente. Pero no importa. ¡Qué encantador!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Hlireni Indavel; Journal \"B2_AhemmusaSafe\" >= 1; CHOICE 2;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4866123242387511643",
+    "prev_id": "193710733112473671",
+    "next_id": "164810425806411822",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Dios... mío! Nunca he oído tal discurso. Un relato tan conmovedor. Tal sufrimiento. Y aquí mismo en nuestra puerta principal. Me das lástima. Por favor, trae aquí a esas pobres cositas. No les haremos daño. No puedo hablar por los Ordenanzas, por supuesto, pero prometo que mis seguidores no harán daño a los Ahemmusa mientras estén aquí en Ald Daedroth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Hlireni Indavel; Journal \"B2_AhemmusaSafe\" >= 1; CHOICE 1; PC Speechcraft >= 50; \r\nJournal \"B2_AhemmusaSafe\" 20\r\nSetFight 10\r\nstartScript fightStopWitches"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "164810425806411822",
+    "prev_id": "4866123242387511643",
+    "next_id": "27337209731899230408",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Dios... mío! Nunca he oído tal discurso. Un relato tan conmovedor. Tal sufrimiento. Y aquí mismo en nuestra puerta principal. Me das lástima. Por favor, trae aquí a esas pobres cositas. No les haremos daño. No puedo hablar por los Ordenanzas, por supuesto, pero prometo que mis seguidores no harán daño a los Ahemmusa mientras estén aquí en Ald Daedroth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Hlireni Indavel; Journal \"B2_AhemmusaSafe\" >= 1; CHOICE 1; PC Speechcraft >= 50; \r\nJournal \"B2_AhemmusaSafe\" 20\r\nSetFight 10\r\nstartScript fightStopWitches"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27337209731899230408",
+    "prev_id": "164810425806411822",
+    "next_id": "5931163601306119252",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué triste! Todos lloramos por los pobrecitos salvajes. El mundo es terrible para las cositas indefensas. Pero... la vida debe tener sus pequeñas tragedias, ¿verdad? De otro modo sería alegre y monótona.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Hlireni Indavel; Journal \"B2_AhemmusaSafe\" >= 1; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5931163601306119252",
+    "prev_id": "27337209731899230408",
+    "next_id": "22407198771860720419",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, bien, bien. ¿Tienes un juego al que quieres jugar? Dime...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Hlireni Indavel; Journal \"B2_AhemmusaSafe\" >= 1\r\nChoice \"Cuentas el lamentable caso de los Ahemmusa.\" 1 \"Le ofreces perdonarle la vida a cambio de refugio para los Ahemmusa.\" 2 \"La desafías a un duelo.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22407198771860720419",
+    "prev_id": "5931163601306119252",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres ser un Jugador, entonces quieres Jugar conmigo. Adelante, %PCName. Tú eres el invitado. Tú haces el primer movimiento.",
+    "filters": [],
+    "script_text": "; Hlireni Indavel;"
+  }
+]

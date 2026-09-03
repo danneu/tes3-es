@@ -1,0 +1,82 @@
+# tes3-es
+
+Morrowind English->Spanish translation plugins, kept unpacked as JSON so the
+Spanish text can be edited, diffed, and versioned in git, then rebuilt into
+.esp files for play in OpenMW.
+
+Upstream: "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). The
+untouched upstream plugins live in `original/`.
+
+## Layout
+
+    original/            upstream .esp files, never edited
+    data/                upstream art: Bookart/ (Spanish maps) and Textures/
+                         (HD menu and journal buttons); used as an OpenMW data dir.
+                         Also Morrowind.ini, the translated INI (see OpenMW setup)
+    src/<plugin>/        unpacked JSON, one directory per plugin (edit these)
+      NN_<Type>.json       one array per record type, in original order
+      NN_Cell.json         Cell records with their PathGrid records interleaved
+      NN_Dialogue/         one file per topic or journal: the Dialogue record
+        SSSS_<id>.json     followed by its DialogueInfo entries
+    out/                 built .esp files (ignored by git)
+    tools/bin/tes3conv   esp <-> JSON converter (ignored by git, see `just setup`)
+    scripts/split.py     splits a tes3conv JSON dump into src/ and joins it back
+    justfile             the workflow
+
+The `NN_` and `SSSS_` prefixes preserve record order. Do not rename files.
+
+## Workflow
+
+    just setup       # once: builds tes3conv into tools/ (needs cargo)
+    just unpack      # once: original/*.esp -> src/   (overwrites src/!)
+    just find "text seen in game"
+    # edit the JSON "text"/"name" fields in src/
+    just build       # src/ -> out/*.esp, and copies to $OPENMW_DATA if set
+    just check       # tes3cmd diff of out/ against a normalized original/
+
+## OpenMW setup
+
+openmw.cfg (on macOS `~/Library/Preferences/openmw/openmw.cfg`) points at
+this repo directly, after the game's own data directory:
+
+    data="/Users/dan/Code/tes3-es/data"
+    data="/Users/dan/Code/tes3-es/out"
+    content=Espanol - Morrowind.esp
+    content=Espanol - Tribunal.esp
+    content=Espanol - Bloodmoon.esp
+    content=Espanol - Correccion Quests.esp
+
+So `just build` is all that is needed; restart OpenMW or reload the save to
+pick up the new plugins. `OPENMW_DATA` is only for copying `out/` somewhere
+else instead.
+
+The character-creation questions live in Morrowind.ini, not in a plugin.
+They were imported once with `openmw-iniimporter` from `data/Morrowind.ini`,
+and only the changed `fallback=` lines were carried into openmw.cfg. Rerun
+that if the config is reset, or edit the `fallback=` lines directly.
+
+## Dependencies
+
+- tes3conv (Greatness7/tes3conv), built by `just setup`. Does the esp<->JSON
+  conversion. Handles the Windows-1252 encoding of the plugins, so JSON is UTF-8.
+- tes3cmd, expected at `../tes3cmd/tes3cmd` (sibling checkout). Used only by
+  `just check` and for ad hoc inspection, e.g.
+  `../tes3cmd/tes3cmd dump --match "phrase" out/Espanol\ -\ Morrowind.esp`.
+- python3 and just.
+
+## What tes3conv normalizes
+
+The build is not byte-identical to `original/`. tes3conv rewrites plugins in
+a canonical form, and after one round trip the output is a fixed point. The
+changes are cosmetic to the game engine:
+
+- empty subrecords are dropped (e.g. an empty FNAM display name)
+- strings gain or lose a trailing NUL
+- junk bytes in DELE markers and AIDT padding become zero
+- `object_count: 1` (the default) is not written
+- the cell reference counter NAM0 is recomputed
+- a record carrying a DELE subrecord also gets the Deleted header flag
+- already-deleted dialogue entries gain an empty DATA block
+
+`just check` compares against a round-tripped original so that an unedited
+tree reports no differences.

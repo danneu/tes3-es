@@ -1,0 +1,210 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Bosmer",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1557323984507231624",
+    "prev_id": "",
+    "next_id": "2768312471171738349",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Bosmer son forasteros, extranjeros. Viven en los árboles y no comen más que carne. Aquí no tenemos bosques. ¿Por qué no vuelven donde pertenecen?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";ashlanders"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2768312471171738349",
+    "prev_id": "1557323984507231624",
+    "next_id": "270821422106013908",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos pequeños, avispados y listos. Amamos las criaturas salvajes, la belleza salvaje y la vida salvaje, no como nuestros monótonos primos. No somos muy educados, pero no tenemos que serlo, pues hablamos con honestidad y corremos como el viento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Bosmer ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "270821422106013908",
+    "prev_id": "2768312471171738349",
+    "next_id": "5804186103149014641",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Bosmer son el pueblo de los bosques del Occidental Bosque de Valen. En el Imperio, son llamados \"Elfos del Bosque\" pero ellos se llaman a sí mismos Bosmer, o el pueblo 'Savia-de-Árbol'. Desprecian la farsa y la formalidad, prefiriendo una romántica y simple existencia en armonía con la belleza salvaje de la naturaleza. Son ágiles y rápidos tanto con el cuerpo como con el ingenio y no hay mejores arqueros en todo Tamriel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Wood Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5804186103149014641",
+    "prev_id": "270821422106013908",
+    "next_id": "3120721708920825240",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Bosmer son el pueblo de los bosques del Occidental Bosque de Valen. En el Imperio, son llamados \"Elfos del Bosque\" pero ellos se llaman a sí mismos Bosmer, o el pueblo 'Savia-de-Árbol'. Desprecian la farsa y la formalidad, prefiriendo una romántica y simple existencia en armonía con la belleza salvaje de la naturaleza. Son ágiles y rápidos tanto con el cuerpo como con el ingenio y no hay mejores arqueros en todo Tamriel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3120721708920825240",
+    "prev_id": "5804186103149014641",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Bosmer son un pueblo liviano, descuidado e insustancial. Son bárbaros apenas civilizados, que viven en frías cabañas comunales en el medio de vacíos páramos boscosos. Son arqueros maravillos y cazadores astutos, pero son inútiles como secuaces, pues no tienen noción alguna del contrato, la obligación y la lealtad. Son apasionados y espiritualmente vivos, pero están confundidos por primitivas supersticiones y cultos espirituales chamanísticos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "NotEqual",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer;not Bosmer"
+  }
+]

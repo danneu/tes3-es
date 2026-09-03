@@ -1,0 +1,2383 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "armadura de adamantio",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1546062261673527098",
+    "prev_id": "",
+    "next_id": "32581658065736347",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tu Yelmo de Adamantio a medida, hecho a mano en exclusiva para ti. Estoy seguro de que lo encontrarás satisfactorio; vuelve siempre que quieras algo por encargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumHelm",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem adamantium_helm 1\r\nset adamantiumHelm to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32581658065736347",
+    "prev_id": "1546062261673527098",
+    "next_id": "20945292451305318049",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Yelmo de Adamantio a medida no está listo todavía. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumHelm",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20945292451305318049",
+    "prev_id": "32581658065736347",
+    "next_id": "13895103091138129",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tus Botas de Adamantio a medida, hechas a mano en exclusiva para ti. Estoy seguro de que las encontrarás satisfactorias; vuelve siempre que quieras algo por encargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumBoots",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem \"adamantium boots\" 1\r\nset adamantiumBoots to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13895103091138129",
+    "prev_id": "20945292451305318049",
+    "next_id": "18285281112501319916",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus Botas de Adamantio a medida no están listas todavía. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumBoots",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18285281112501319916",
+    "prev_id": "13895103091138129",
+    "next_id": "21434308322779217327",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tus Canilleras de Adamantio a medida, hechas a mano en exclusiva para ti. Estoy seguro de que las encontrarás satisfactorias; vuelve siempre que quieras algo por encargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumGreaves",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem adamantium_greaves 1\r\nset adamantiumGreaves to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21434308322779217327",
+    "prev_id": "18285281112501319916",
+    "next_id": "242094544168421742",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus Canilleras de Adamantio a medida no están listas todavía. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumGreaves",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "242094544168421742",
+    "prev_id": "21434308322779217327",
+    "next_id": "17718692774919325",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tu Muñequera derecha de Adamantio a medida, hecha a mano en exclusiva para ti. Estoy seguro de que la encontrarás satisfactoria; vuelve siempre que quieras algo por encargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumRightBracer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem adamantium_bracer_right 1\r\nset adamantiumRightBracer to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17718692774919325",
+    "prev_id": "242094544168421742",
+    "next_id": "28941141542900928672",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Muñequera derecha de Adamantio a medida no está lista todavía. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumRightBracer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28941141542900928672",
+    "prev_id": "17718692774919325",
+    "next_id": "13076264141161220725",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tu Muñequera izquierda de Adamantio a medida, hecha a mano en exclusiva para ti. Estoy seguro de que la encontrarás satisfactoria; vuelve siempre que quieras algo por encargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumLeftBracer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem adamantium_bracer_left 1\r\nset adamantiumLeftBracer to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13076264141161220725",
+    "prev_id": "28941141542900928672",
+    "next_id": "937791341221611456",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Muñequera izquierda de Adamantio a medida no está lista todavía. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumLeftBracer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "937791341221611456",
+    "prev_id": "13076264141161220725",
+    "next_id": "1059017056787322822",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tu Hombrera Derecha de Adamantio a medida, hecha a mano en exclusiva para ti. Estoy seguro de que la encontrarás satisfactoria; vuelve siempre que quieras algo por encargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumRightPauldron",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem adamantium_pauldron_right 1\r\nset adamantiumRightPauldron to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1059017056787322822",
+    "prev_id": "937791341221611456",
+    "next_id": "2829212717953117100",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Hombrera Derecha de Adamantio a medida no está lista todavía. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumRightPauldron",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2829212717953117100",
+    "prev_id": "1059017056787322822",
+    "next_id": "854213701994613312",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tu Hombrera Izquierda de Adamantio a medida, hecha a mano en exclusiva para ti. Estoy seguro de que la encontrarás satisfactoria; vuelve siempre que quieras algo por encargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumLeftPauldron",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem adamantium_pauldron_left 1\r\nset adamantiumLeftPauldron to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "854213701994613312",
+    "prev_id": "2829212717953117100",
+    "next_id": "2633528333134226569",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tu Hombrera Izquierda de Adamantio a medida, hecha a mano en exclusiva para ti. Estoy seguro de que la encontrarás satisfactoria; vuelve siempre que quieras algo por encargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumLeftPauldron",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2633528333134226569",
+    "prev_id": "854213701994613312",
+    "next_id": "9967167881264321804",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tu Coraza de Adamantio a medida, hecha a mano en exclusiva para ti. Estoy seguro de que la encontrarás satisfactoria; vuelve siempre que quieras algo por encargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumCuirass",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem adamantium_cuirass 1\r\nset adamantiumCuirass to 0\r\nset localdayspassed to 0\r\nset busy to 0\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9967167881264321804",
+    "prev_id": "2633528333134226569",
+    "next_id": "27729292201631324256",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu Coraza de Adamantio a medida no está lista todavía. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "adamantiumCuirass",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27729292201631324256",
+    "prev_id": "9967167881264321804",
+    "next_id": "417620612695921108",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Pero si cambias de opinión habla conmigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "417620612695921108",
+    "prev_id": "27729292201631324256",
+    "next_id": "59956966942926013",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendrás listo tu Yelmo de Adamantio a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 3000
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_adamantium_ore_01 4\r\nplayer->removeitem gold_001 3000\r\nset adamantiumHelm to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "59956966942926013",
+    "prev_id": "417620612695921108",
+    "next_id": "116062221479056469",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No tienes el oro suficiente para el Yelmo de Adamantio a medida, y yo no voy a ofrecerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 3000
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "116062221479056469",
+    "prev_id": "59956966942926013",
+    "next_id": "3230756578212977",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No puedo hacer las piezas de armadura sin los materiales requeridos. Vuelve cuando tengas el adamantio que hace falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3230756578212977",
+    "prev_id": "116062221479056469",
+    "next_id": "23209961328313362",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve en 24 horas, y tendrás listas tus Botas de Adamantio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 4200
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_adamantium_ore_01 3\r\nplayer->removeitem gold_001 4200\r\nset adamantiumBoots to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23209961328313362",
+    "prev_id": "3230756578212977",
+    "next_id": "183391834210002559",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No tienes el oro suficiente para las Botas de Adamantio a medida, y yo no voy ha ofrecerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 4200
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "183391834210002559",
+    "prev_id": "23209961328313362",
+    "next_id": "182433409169468305",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No puedo hacer las piezas de armadura sin los materiales requeridos. Vuelve cuando tengas el adamantio que hace falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "182433409169468305",
+    "prev_id": "183391834210002559",
+    "next_id": "388129495506913232",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve en 24 horas, y tendrás listas tus Canilleras de Adamantio a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 6000
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_adamantium_ore_01 6\r\nplayer->removeitem gold_001 6000\r\nset adamantiumGreaves to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "388129495506913232",
+    "prev_id": "182433409169468305",
+    "next_id": "28646108092745413150",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No tienes el oro suficiente para las Canilleras de Adamantio a medida, y yo no voy ha ofrecerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 6000
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28646108092745413150",
+    "prev_id": "388129495506913232",
+    "next_id": "6182215492420530641",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No puedo hacer las piezas de armadura sin los materiales requeridos. Vuelve cuando tengas el adamantio que hace falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6182215492420530641",
+    "prev_id": "28646108092745413150",
+    "next_id": "272527791306044086",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendrás lista tu Muñequera Derecha de Adamantio a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_adamantium_ore_01 4\r\nplayer->removeitem gold_001 600\r\nset adamantiumRightBracer to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "272527791306044086",
+    "prev_id": "6182215492420530641",
+    "next_id": "208491828210733347",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No tienes el oro suficiente para el Muñequera Derecha de Adamantio a medida, y yo no voy a ofrecerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208491828210733347",
+    "prev_id": "272527791306044086",
+    "next_id": "2657293191797311355",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No puedo hacer las piezas de armadura sin los materiales requeridos. Vuelve cuando tengas el adamantio que hace falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2657293191797311355",
+    "prev_id": "208491828210733347",
+    "next_id": "104521238322363736",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendrás lista tu Muñequera izquierda de Adamantio a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_adamantium_ore_01 4\r\nplayer->removeitem gold_001 600\r\nset adamantiumLeftBracer to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "104521238322363736",
+    "prev_id": "2657293191797311355",
+    "next_id": "222010268317426452",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No tienes el oro suficiente para el Muñequera izquierda de Adamantio a medida, y yo no voy a ofrecerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "222010268317426452",
+    "prev_id": "104521238322363736",
+    "next_id": "11915268441043820586",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No puedo hacer las piezas de armadura sin los materiales requeridos. Vuelve cuando tengas el adamantio que hace falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11915268441043820586",
+    "prev_id": "222010268317426452",
+    "next_id": "2081562812582411724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendrás lista tu Hombrera Derecha de Adamantio a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_adamantium_ore_01 7\r\nplayer->removeitem gold_001 500\r\nset adamantiumRightPauldron to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2081562812582411724",
+    "prev_id": "11915268441043820586",
+    "next_id": "2250199483202419861",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No tienes el oro suficiente para la Hombrera Derecha de Adamantio a medida, y yo no voy a ofrecerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2250199483202419861",
+    "prev_id": "2081562812582411724",
+    "next_id": "15813204341215212369",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No puedo hacer las piezas de armadura sin los materiales requeridos. Vuelve cuando tengas el adamantio que hace falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15813204341215212369",
+    "prev_id": "2250199483202419861",
+    "next_id": "141353020156499610",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendrás lista tu Hombrera Izquierda de Adamantio a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_adamantium_ore_01 7\r\nplayer->removeitem gold_001 500\r\nset adamantiumLeftPauldron to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "141353020156499610",
+    "prev_id": "15813204341215212369",
+    "next_id": "24768195151653410388",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No tienes el oro suficiente para la Hombrera Izquierda de Adamantio a medida, y yo no voy a ofrecerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24768195151653410388",
+    "prev_id": "141353020156499610",
+    "next_id": "98341018235810652",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No puedo hacer las piezas de armadura sin los materiales requeridos. Vuelve cuando tengas el adamantio que hace falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "98341018235810652",
+    "prev_id": "24768195151653410388",
+    "next_id": "417327172476012014",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vuelve dentro de 24 horas y tendrás lista tu Coraza de Adamantio a medida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 6000
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_adamantium_ore_01 10\r\nplayer->removeitem gold_001 6000\r\nset adamantiumCuirass to 1\r\nset localdayspassed to 0\r\nset busy to 1\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "417327172476012014",
+    "prev_id": "98341018235810652",
+    "next_id": "49781387354731365",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No tienes el oro suficiente para la Coraza de Adamantio a medida, y yo no voy a ofrecerte ningún descuento. Vuelve cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 6000
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "49781387354731365",
+    "prev_id": "417327172476012014",
+    "next_id": "266262504671508151",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi lista de requerimientos y precios. No puedo hacer las piezas de armadura sin los materiales requeridos. Vuelve cuando tengas el adamantio que hace falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_adamantium_ore_01",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "266262504671508151",
+    "prev_id": "49781387354731365",
+    "next_id": "1620830192986913792",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora mismo ya estoy ocupado en un proyecto para ti. Ten paciencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "busy",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1620830192986913792",
+    "prev_id": "266262504671508151",
+    "next_id": "305104200249264462",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú me suministras el mineral de adamantio y me pagas el trabajo, y yo te proporciono la armadura de adamantio. Tienes mi lista de requerimientos y precios. ¿Qué pieza de la armadura te interesa?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Armor_Crafter",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Coraza de Adamantio\" 1 \"Hombrera Izquierda de Adamantio\" 2 \"Hombrera Derecha de Adamantio\" 3 \"Muñequera Izquierda de Adamantio\" 4 \"Muñequera Derecha de Adamantio\" 5 \"Canilleras de Adamantio\" 6 \"Botas de Adamantio\" 7 \"Yelmo de Adamantio\" 8 \"Nada de momento.\" 9"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305104200249264462",
+    "prev_id": "1620830192986913792",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu me suministras el mineral de adamantio y me pagas el trabajo, y yo te proporciono la armadura de adamantio. Aquí tienes. Hemos impreso una lista con los requerimientos y precios de cada pieza. Échale un vistazo, y si te interesa y tienes el mineral de adamantio y el oro, vuelve a hablar conmigo, tomaré nota del pedido y tendrás tu nueva pieza de armadura un día después.",
+    "filters": [],
+    "script_text": "player->additem bk_custom_armor 1\r\nJournal MS_Armor_Crafter 1\r\ngoodbye"
+  }
+]

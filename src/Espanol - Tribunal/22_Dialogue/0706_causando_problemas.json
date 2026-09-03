@@ -1,0 +1,176 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "causando problemas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25904115972212715888",
+    "prev_id": "",
+    "next_id": "233951211620517427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy bien. Sin problemas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Bouncer",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "233951211620517427",
+    "prev_id": "25904115972212715888",
+    "next_id": "260238633791923798",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 75,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, de acuerdo, supongo, pero sólo porque me lo has pedido tan bien. ¡Cantinero! Ponme otro sujamma para que pueda sentarme aquí y beber tranquila y suavemente, tal y como dice el buen %PCRace.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Bouncer\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "260238633791923798",
+    "prev_id": "233951211620517427",
+    "next_id": "819445752312325170",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "*hic* No para gente sucia como tú, tú... tú... vómito con cara de burbuja. Yo puedo decir lo que quiera, a quién yo quiera, y nadie puede impedirlo. ¡NADIE!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "819445752312325170",
+    "prev_id": "260238633791923798",
+    "next_id": "18895304761302231096",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No, no pienso ir contigo, mugre %PCRace! *hic* ¡Quién sabe en que revueltas te meterás cuando vas sin compañía!. *hic*  ¡ALÉJATE DE MÍ! ¡No me meterás ahí dentro! ¡No puedes! ¡VICTORIA! ¡O... VICTORIA!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "StartCombat player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18895304761302231096",
+    "prev_id": "819445752312325170",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Está bien!  *hic* Nunca me he topado con un %PCRace que me gustara. Yo digo que deberíamos cogerlos a todos y embarcarlos de regreso a... a... *hic* Bueno, a dónde diablos ellos vinieron y construyeron un muro entre nosotros y ellos. ¡¿QUIÉN ESTÁ CONMIGO?!",
+    "filters": [],
+    "script_text": "Choice \"Señor, ¿por qué no se tranquiliza un poco?\" 1 \"Señor, va a tener que marcharse. Acompáñeme, por favor\" 2"
+  }
+]

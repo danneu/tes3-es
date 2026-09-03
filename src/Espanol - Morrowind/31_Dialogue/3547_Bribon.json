@@ -1,0 +1,116 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Bribon",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27026660941786938",
+    "prev_id": "",
+    "next_id": "822187301391323893",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "listien bierles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Al principio hizo todo lo que le dije, ¡pero me engañó! Él no estuvo realmente bajo mi control. Entonces empezó a hacer pedazos el lugar, y se llevó toda mi ropa, y me encerró en este armario, y ha sido horrible. No quiero seguir siendo un Hechicero. Ni siquiera invocaré otro Daedra en toda mi vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "scamp_mg_apprentice",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_Apprentice 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "822187301391323893",
+    "prev_id": "27026660941786938",
+    "next_id": "20161275991946125569",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "listien bierles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Mátalo! ¡Mata al bribon antes de que cause más problemas!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20161275991946125569",
+    "prev_id": "822187301391323893",
+    "next_id": "2736023228307849368",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "smokey morth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El bribon es un sirviente débil y cobarde de Mehrunes Dagon. Los bribones pueden ser invocados por conjuradores, y su piel es buscada por los alquimistas debido a sus propiedades mágicas.",
+    "filters": [],
+    "script_text": ";sorcerer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2736023228307849368",
+    "prev_id": "20161275991946125569",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vala catraso",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El bribon es un sirviente débil y cobarde de Mehrunes Dagon. Los bribones pueden ser invocados por conjuradores, y su piel es buscada por los alquimistas debido a sus propiedades mágicas.",
+    "filters": [],
+    "script_text": ";priest"
+  }
+]

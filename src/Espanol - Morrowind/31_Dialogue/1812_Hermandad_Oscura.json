@@ -1,0 +1,1033 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hermandad Oscura",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6845170651501226134",
+    "prev_id": "",
+    "next_id": "98651948238611929",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía estamos en guerra con la Hermandad Oscura. No olvides eso.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_Contact",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "98651948238611929",
+    "prev_id": "6845170651501226134",
+    "next_id": "100473047913081416",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que Tsrazami era una agente de la Hermandad Oscura. ¡Ea! Ella se fue de Vvardenfell o está muerta. Quizás podamos encontrar otro contacto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "tsrazami",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_Contact",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MT_DB_Contact 100\r\nModPCFacRep 5 \"Morag Tong\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "100473047913081416",
+    "prev_id": "98651948238611929",
+    "next_id": "86875093661132389",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que Tsrazami es una agente de la Hermandad Oscura. Y ya la has interrogado tú mismo. Ciertamente estaré interesado en conocerla. En un lugar y tiempo de mi propia elección, por supuesto. Por favor, toma estos pergaminos. Yo los he encontrado útiles en algunas ocasiones.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_Contact",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal MT_DB_Contact 100\r\nPlayer->AddItem \"sc_inasismysticfinger\" 2\r\nPlayer->AddItem \"sc_invisibility\" 2\r\nModPCFacRep 5 \"Morag Tong\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "86875093661132389",
+    "prev_id": "100473047913081416",
+    "next_id": "3873259583249122185",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que Tsrazami es una agente de la Hermandad Oscura. Lo has hecho bien. Enviaré agentes para interrogar a Tsrazami.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_Contact",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal MT_DB_Contact 100\r\nModPCFacRep 5 \"Morag Tong\"\r\nModDisposition 10\r\nTsrazami->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3873259583249122185",
+    "prev_id": "86875093661132389",
+    "next_id": "942927600298601611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una nota interesante la que tienes ahí. Creo que conozco a esta Tsrazami. Enviaré agentes a buscarla si todavía está viva.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_miungei",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_Contact",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MT_DB_Contact 100\r\nModPCFacRep 5 \"Morag Tong\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "942927600298601611",
+    "prev_id": "3873259583249122185",
+    "next_id": "2175921259213211577",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Miun-Gei está muerto? Hm. Busca en su tienda. Quizás puedas encontrar algunas pistas allí sobre quién era su contacto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "miun_gei",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_Contact",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2175921259213211577",
+    "prev_id": "942927600298601611",
+    "next_id": "2601215598124884165",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 2
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "La Hermandad Oscura se reveló en contra de la Morag Tong hace muchos años. Desde entonces ellos han sido nuestro enemigo. Quiero que hables con Miun-Gei, un cultista de Mehrunes Dagon que tiene una tienda de Encantamiento en la Planta Central Inferior del Cuartel Extranjero. Creo que conoce un contacto en la Hermandad Oscura. Cuando hayas conseguido que suelte un nombre, ven a decírmelo.",
+    "filters": [],
+    "script_text": "Journal MT_DB_Contact 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2601215598124884165",
+    "prev_id": "2175921259213211577",
+    "next_id": "242264020136006978",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "%Name oye mucho hablar de tí. %Name es leal a tí ahora, no a la Hermandad Oscura. Confía en %Name.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_Contact",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "242264020136006978",
+    "prev_id": "2601215598124884165",
+    "next_id": "56937010333332712",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éso es entre %Name y el Gran Maestro.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_Contact",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "56937010333332712",
+    "prev_id": "242264020136006978",
+    "next_id": "158291091410385925",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%Name se reunirá con Eno Hlaalu. Pero %Name no promete nada.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_Contact",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "158291091410385925",
+    "prev_id": "56937010333332712",
+    "next_id": "238622910963088348",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿De verás? ¿Crees que lo lograrás hablando con el primer Khajiita que veas? Si no sabes cómo contratar a la Hermandad Oscura, no eres digno de sus servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "238622910963088348",
+    "prev_id": "158291091410385925",
+    "next_id": "58253051477013171",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dile a tu Gran Maestro que %Name hablará con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal MT_DB_Contact 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "58253051477013171",
+    "prev_id": "238622910963088348",
+    "next_id": "247001198680239882",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No más juegos, %PCName. Eres de la Morag Tong. %Name te conoce. %Name no traicionará a la Hermandad Oscura por vacuas amenazas o un poco de oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247001198680239882",
+    "prev_id": "58253051477013171",
+    "next_id": "14063306481078030426",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué te hace pensar que %Name haría ésto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14063306481078030426",
+    "prev_id": "247001198680239882",
+    "next_id": "89002161171687025",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por %Name bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "89002161171687025",
+    "prev_id": "14063306481078030426",
+    "next_id": "178121420026479920",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quiere el %PCRace con la Hermandad Oscura?",
+    "filters": [],
+    "script_text": "Choice \"Quiero a alguien muerto.\" 1 \"Me hablarás de la Hermandad Oscura.\" 2 \"No importa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178121420026479920",
+    "prev_id": "89002161171687025",
+    "next_id": "72392188172573143",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mira, sólo tenía un contacto en la Hermandad, una Khajiita llamada Tsrazami. Pero está muerta y yo no soy miembro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "tsrazami",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MT_DB_Contact 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72392188172573143",
+    "prev_id": "178121420026479920",
+    "next_id": "25546226536338831",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No pareces un guardia, así que te lo diré. Mi contacto en la Hermandad es Tsrazami, una Khajiita. Está en la Plaza, aquí en el Cuartel Extranjero. Dile que yo te envié.",
+    "filters": [],
+    "script_text": "Journal MT_DB_Contact 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25546226536338831",
+    "prev_id": "72392188172573143",
+    "next_id": "29275303911992717160",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres contratar a la Hermandad Oscura? ¿Cómo sé que puedo confiar en tí?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29275303911992717160",
+    "prev_id": "25546226536338831",
+    "next_id": "12276284861507021461",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé nada. Lo juro.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12276284861507021461",
+    "prev_id": "29275303911992717160",
+    "next_id": "256278940312044066",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Hermandad Oscura es una perversión depravada de la antigua y respetuosa con la ley orden de la Morag Tong. Ellos no hacen públicos sus servicios o su doctrina, pero son una sociedad secreta fuera de la ley de asesinos con una perversa reputación, y a menudo están asociados con el culto Daedra. La Morag Tong es el enemigo jurado de la Hermandad Oscura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Morag Tong;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "256278940312044066",
+    "prev_id": "12276284861507021461",
+    "next_id": "676698511543019021",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Assassin",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Hermandad Oscura es una antigua asociación secreta de asesinos. No hacen públicos sus servicios ni su doctrina, pero son una sociedad secreta fuera de la ley con una perversa reputación, y a menudo están asociados con el culto Daedra. La Morag Tong afirma que la Hermandad Oscura es una depravada perversión de su antigua orden de asesinos respetuosa con la ley, y la Morag Tong es el enemigo jurado de la Hermandad Oscura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";assassins; agents;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "676698511543019021",
+    "prev_id": "256278940312044066",
+    "next_id": "2583921482320424032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Agent",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Morag Tong afirma que la Hermandad Oscura es una depravada perversión de su antigua y respetuosa con la ley orden de asesinos, y la Morag Tong es el enemigo jurado de la Hermandad Oscura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";assassins; agents;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2583921482320424032",
+    "prev_id": "676698511543019021",
+    "next_id": "1527726720279217874",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Agent",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Morag Tong afirma que la Hermandad Oscura es una depravada perversión de su antigua y respetuosa con la ley orden de asesinos, y la Morag Tong es el enemigo jurado de la Hermandad Oscura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";assassins; agents;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1527726720279217874",
+    "prev_id": "2583921482320424032",
+    "next_id": "31019308642441213060",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Agent",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Hermandad Oscura no hace públicos sus servicios ni su doctrina, pero son una sociedad secreta fuera de la ley con una perversa reputación, y a menudo están asociados con el culto Daedra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";assassins; agents;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31019308642441213060",
+    "prev_id": "1527726720279217874",
+    "next_id": "100490503012926648",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Agent",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Hermandad Oscura no hace públicos sus servicios ni su doctrina, pero son una sociedad secreta fuera de la ley con una perversa reputación, y a menudo están asociados con el culto Daedra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";assassins; agents;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "100490503012926648",
+    "prev_id": "31019308642441213060",
+    "next_id": "2886667992198222377",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Agent",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Hermandad Oscura es una antigua sociedad secreta de asesinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";assassins; agents;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2886667992198222377",
+    "prev_id": "100490503012926648",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Agent",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Hermandad Oscura es una antigua sociedad secreta de asesinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";assassins; agents;"
+  }
+]

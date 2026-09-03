@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "sables gemelos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3100664351220929765",
+    "prev_id": "",
+    "next_id": "1422819452965511611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Llama de Esperanza y Llama Real.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1422819452965511611",
+    "prev_id": "3100664351220929765",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cada uno era un sable magnífico, el apogeo de la artesanía Dwemer. Sus Sables ardían con un fuego sobrenatural, y su simple presencia infundía el terror en nuestros enemigos. Mi sable ha permanecido a buen recaudo, pero no así Llama Real, el Sable de Nerevar. Se perdió en la batalla de la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "Journal TR_Blade 15"
+  }
+]

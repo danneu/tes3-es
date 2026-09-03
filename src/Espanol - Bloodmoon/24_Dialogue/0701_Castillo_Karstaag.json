@@ -1,0 +1,224 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Castillo Karstaag",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2721238351972231755",
+    "prev_id": "",
+    "next_id": "98312412151647427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Parece que ya no tenemos nada más que hacer en ese lugar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_FrostGiant1",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "98312412151647427",
+    "prev_id": "2721238351972231755",
+    "next_id": "15201322542405512325",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Deberías visitar el castillo del gigante de escarcha y ver si puedes encontrar información sobre la muerte de los Horkers. Entra por las cuevas submarinas que hay al norte del castillo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_FrostGiant1",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15201322542405512325",
+    "prev_id": "98312412151647427",
+    "next_id": "31618258219566085",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un castillo hecho de hielo que está en la parte noroeste de Solstheim. Allí habita Karstaag, el gigante de la escarcha. Los Skaal han vivido en paz con el monstruo durante muchos años, pero hace tiempo que no hemos oído nada del gigante. Estas muertes podrían ser el trabajo de los Rieklings que lo sirven. Ve y averigua lo que puedas. No te dejarán pasar por la entrada principal, pero hace poco que hemos descubierto una entrada en la parte norte del castillo. Buena suerte, Blodskaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal BM_FrostGiant1 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31618258219566085",
+    "prev_id": "15201322542405512325",
+    "next_id": "87017766252741306",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He encontrado al señor de ese lugar, aunque espero no volverlo a ver.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "87017766252741306",
+    "prev_id": "31618258219566085",
+    "next_id": "30881046752024907",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nunca he oído hablar de él. He oído rumores de un castillo de hielo al norte, pero no me los creo demasiado.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30881046752024907",
+    "prev_id": "87017766252741306",
+    "next_id": "218542886634731022",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la guarida de Karstaag, el gigante de escarcha. Los Skaal mantienen una precaria tregua con él.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "218542886634731022",
+    "prev_id": "30881046752024907",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lejos, hacia el norte, hay un gran castillo de hielo. ¿Es ese el lugar del que hablas?",
+    "filters": [],
+    "script_text": ""
+  }
+]

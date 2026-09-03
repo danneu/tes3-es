@@ -1,0 +1,115 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "cuatro piezas más",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8062228611218117886",
+    "prev_id": "",
+    "next_id": "17013145592376814803",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me alegro de que se los hayas llevado todos a Carnius. Cuanto mejor vayan las cosas, menos problemas tendré con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17013145592376814803",
+    "prev_id": "8062228611218117886",
+    "next_id": "80461077531511936",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te las has arreglado para obtener suficientes, ¿verdad? Devuélveselos a Carnius si quieres, por favor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_ebony_01",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "80461077531511936",
+    "prev_id": "17013145592376814803",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No deberían resultar demasiado difíciles de encontrar. Hay bastante abundancia de mineral de ébano por la zona, por eso la elegimos para asentarnos. Pero Carnius tiene tanta prisa por empezar que se ha marchado y ha dicho que no le importa de dónde provenga el mineral, mientras tenga bastante para mostrárselo a los inversores. Me sorprende que no trajera de Vvardenfell cuando llegó. Ten por seguro que yo no lo pondría ante él.",
+    "filters": [],
+    "script_text": ""
+  }
+]

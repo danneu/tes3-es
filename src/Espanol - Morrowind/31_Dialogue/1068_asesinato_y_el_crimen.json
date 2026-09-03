@@ -1,0 +1,1148 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "asesinato y el crimen",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1260123140477827455",
+    "prev_id": "",
+    "next_id": "383378331754211622",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Matar a una víctima señalada por un escrito es sagrado y honorable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";[Morag Tong]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "383378331754211622",
+    "prev_id": "1260123140477827455",
+    "next_id": "2468722181611326287",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para la Morag Tong, matar a cualquiera que no sea una víctima señalada por un escrito es deshonorable, un signo de incompetencia e indisciplina para el grupo, y motivo de sanción o expulsión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";[Morag Tong]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2468722181611326287",
+    "prev_id": "383378331754211622",
+    "next_id": "23260247662263429294",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Según la costumbre de la Morag Tong, matar civiles es un escándalo y motivo de expulsión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";[Morag Tong]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23260247662263429294",
+    "prev_id": "2468722181611326287",
+    "next_id": "26323107692160526379",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un adversario que se rinde y opta por ceder ante tí no puede ser eliminado honorablemente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Redoran]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26323107692160526379",
+    "prev_id": "23260247662263429294",
+    "next_id": "16561144921639224645",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El justificable pero innecesario o cruel asesinato es escandaloso, y causa de sanción o expulsión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Redoran]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16561144921639224645",
+    "prev_id": "26323107692160526379",
+    "next_id": "2524412857309076712",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Según las costumbres de la Casa Redoran, el asesinato está justificado en guerra, defensa propia, defensa de la propiedad, asuntos de honor y Guerras entre Casas. Los demás asesinatos son crímenes repugnantes, y castigables con multas, trabajos forzados o escritos de asesinato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Redoran]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2524412857309076712",
+    "prev_id": "16561144921639224645",
+    "next_id": "2838350071052627167",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El asesinato innecesario puede ser motivo de expulsión del Gremio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Thieves Guild]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2838350071052627167",
+    "prev_id": "2524412857309076712",
+    "next_id": "430617576289127863",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una reputación de respeto por la vida es buena para los negocios, y el Gremio de Ladrones es muy sensitivo con respecto a la opinión pública.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Thieves Guild]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "430617576289127863",
+    "prev_id": "2838350071052627167",
+    "next_id": "91152797148330269",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo con el Código no escrito del Gremio de Ladrones, el asesinato es siempre ineficaz, poco elegante y contra-productivo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Thieves Guild]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "91152797148330269",
+    "prev_id": "430617576289127863",
+    "next_id": "2957750312026929508",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por la ley y costumbres de la Casa Hlaalu, el asesinato está justificado en guerra, defensa propia, defensa de la propiedad, asuntos de honor y en Guerras entre Casas bajo reprobación del estado. El resto son crímenes repugnantes y punibles por compensación, trabajos forzados o, en Guerras entre Casas, por escrito de asesinato. Justificable aunque innecesario, el asesinato es escandaloso pero legal. Un cinismo aceptable de abuso de poder por parte de los ricos y poderosos; rasgo de la filosofía Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Hlaalu]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2957750312026929508",
+    "prev_id": "91152797148330269",
+    "next_id": "300552768446513575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El asesinato no es ni inmoral ni deshonroso, pero puede ser imprudente o destructivo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Cammona Tong]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "300552768446513575",
+    "prev_id": "2957750312026929508",
+    "next_id": "3018623179787215202",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El asesinato es útil para educar e intimidar a otros, especialmente cuando es brutal, cruel y arbitrario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Cammona Tong]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3018623179787215202",
+    "prev_id": "300552768446513575",
+    "next_id": "490151462636115053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El asesinato es justificable cuando puedes salirte con la tuya y sirve a tus propósitos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Cammona Tong]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "490151462636115053",
+    "prev_id": "3018623179787215202",
+    "next_id": "263741631639722",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Según la costumbre Telvanni, el asesinato es justificable por algunas causas prácticas; en particular, es justificable si puedes salirte con la tuya y sirve a tus propósitos. El asesinato no es ni pecaminoso ni deshonorable. Los Telvanni acatan la ley Imperial sólo hasta donde se les impone. Ningún guardia Imperial ni guarniciones de la Legión se encuentran en la mayoría de los asentamientos Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Telvanni]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "263741631639722",
+    "prev_id": "490151462636115053",
+    "next_id": "27541178001469532114",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El justifiable pero innecesario o cruel asesinato es inmoral, castigable por las cortes del Templo, pero no ilegal según la ley Imperial. La justicia de matar herejes es una fuente de amarga controversia entre las autoridades del Templo contemporáneas. Matar herejes va contra la ley Imperial, pero no es un acto ignominioso ni escandaloso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Tribunal Temple; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27541178001469532114",
+    "prev_id": "263741631639722",
+    "next_id": "124881012189030832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El justifiable pero innecesario o cruel asesinato es inmoral, castigable por las cortes del Templo, pero no ilegal según la ley Imperial. La justicia de matar herejes es una fuente de amarga controversia entre las autoridades del Templo contemporáneas. Matar herejes va contra la ley Imperial, pero no es un acto ignominioso ni escandaloso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Tribunal Temple; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "124881012189030832",
+    "prev_id": "27541178001469532114",
+    "next_id": "25193100393110328090",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El asesinato es justificable en guerra, defensa propia, defensa de la propiedad, asuntos de honor, asuntos entre Grandes Casas bajo reprobación del estado, y asuntos de herejía. Los demás asesinatos son crímenes repugnantes, castigables por compensación, trabajos forzados, o en Guerras entre Casas sancionadas, por escrito de asesinato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Tribunal Temple; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25193100393110328090",
+    "prev_id": "124881012189030832",
+    "next_id": "2173829642252127206",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El asesinato es justificable en guerra, defensa propia, defensa de la propiedad, asuntos de honor, asuntos entre Grandes Casas bajo reprobación del estado, y asuntos de herejía. Los demás asesinatos son crímenes repugnantes, castigables por compensación, trabajos forzados, o en Guerras entre Casas sancionadas, por escrito de asesinato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; [Tribunal Temple; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2173829642252127206",
+    "prev_id": "25193100393110328090",
+    "next_id": "1308948121627412341",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los forajidos no tienen derechos, y pueden ser asesinados sin escándalo ni sanción. Los guardias pueden usar la fuerza letal para cumplir con su deber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";knights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1308948121627412341",
+    "prev_id": "2173829642252127206",
+    "next_id": "138855318115317555",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La costumbre local permite el asesinato en Guerras entre Casas cuando está sancionada por el estado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";knights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "138855318115317555",
+    "prev_id": "1308948121627412341",
+    "next_id": "277201168173331032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo con la costumbre Imperial, el asesinato es justificable en guerra, defensa propia, defensa de la propiedad y asuntos de honor. Las demás muertes son asesinatos, castigables con multas y compensación o con trabajos forzados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";knights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "277201168173331032",
+    "prev_id": "138855318115317555",
+    "next_id": "365715048730531598",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los forajidos no tienen derechos, y pueden ser asesinados sin escándalo ni sanción. Los guardias pueden usar la fuerza letal para cumplir con su deber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";knights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "365715048730531598",
+    "prev_id": "277201168173331032",
+    "next_id": "38264061866914185",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los forajidos no tienen derechos, y pueden ser asesinados sin escándalo ni sanción. Los guardias pueden usar la fuerza letal para cumplir con su deber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";knights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "38264061866914185",
+    "prev_id": "365715048730531598",
+    "next_id": "17352171122180828036",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La costumbre local permite el asesinato en Guerras entre Casas cuando está sancionada por el estado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";knights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17352171122180828036",
+    "prev_id": "38264061866914185",
+    "next_id": "327332896062310719",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La costumbre local permite el asesinato en Guerras entre Casas cuando está sancionada por el estado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";knights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "327332896062310719",
+    "prev_id": "17352171122180828036",
+    "next_id": "21670213443243418266",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo con la costumbre Imperial, el asesinato es justificable en guerra, defensa propia, defensa de la propiedad y asuntos de honor. Los demás asesinatos son crímenes, castigables con multas y compensación o con trabajos forzados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";knights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21670213443243418266",
+    "prev_id": "327332896062310719",
+    "next_id": "95161586988556498",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo con la costumbre Imperial, el asesinato es justificable en guerra, defensa propia, defensa de la propiedad y asuntos de honor. Los demás asesinatos son crímenes, castigables con multas y compensación o con trabajos forzados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";knights"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "95161586988556498",
+    "prev_id": "21670213443243418266",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dumbuk gro-bolak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo con la costumbre Imperial, el asesinato es justificable en guerra, defensa propia, defensa de la propiedad y asuntos de honor. Los demás asesinatos son crímenes, castigables con multas y compensación o con trabajos forzados.. La costumbre local también permite el asesinato en Guerras entre Casas sancionadas por el estado. Los forajidos no tienen derechos, y pueden ser asesinados sin escándalos ni sanción alguna. Los Guardias pueden usar la fuerza letal para cumplir con su deber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";knights"
+  }
+]

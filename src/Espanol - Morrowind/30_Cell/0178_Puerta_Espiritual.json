@@ -1,0 +1,385 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Puerta Espiritual",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        2,
+        4
+      ]
+    },
+    "region": "Ashlands Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 265533,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          21761.754,
+          38947.016,
+          1315.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "destination": {
+          "translation": [
+            -12.598433,
+            -0.2633897,
+            -26.389002
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Puerta Espiritual, Torre del Amanecer"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 265534,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          19716.748,
+          38948.05,
+          1339.276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "destination": {
+          "translation": [
+            -12.99067,
+            2.255746,
+            -34.04787
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Puerta Espiritual, Torre del Anochecer"
+        }
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Puerta Espiritual",
+    "data": {
+      "grid": [
+        2,
+        4
+      ],
+      "granularity": 1024,
+      "point_count": 32
+    },
+    "points": [
+      {
+        "location": [
+          812,
+          490,
+          998
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1344,
+          986,
+          1065
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1875,
+          1671,
+          1006
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1629,
+          2360,
+          1082
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1280,
+          3108,
+          1301
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          823,
+          3597,
+          1616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          294,
+          3854,
+          1976
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8,
+          3912,
+          2144
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2320,
+          2150,
+          899
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2678,
+          2574,
+          813
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3512,
+          3354,
+          785
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3729,
+          4138,
+          844
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3964,
+          4891,
+          946
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4095,
+          5388,
+          1084
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3754,
+          5787,
+          1216
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3392,
+          5948,
+          1236
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4589,
+          4631,
+          1032
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4947,
+          4896,
+          1092
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4871,
+          5363,
+          1101
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4877,
+          5815,
+          1219
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4317,
+          5819,
+          1207
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          5222,
+          5995,
+          1224
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4349,
+          6203,
+          1261
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3770,
+          6111,
+          1254
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4862,
+          6135,
+          1240
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4359,
+          6509,
+          1264
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4348,
+          6945,
+          1264
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4346,
+          7417,
+          1264
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4353,
+          7930,
+          1264
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4358,
+          8137,
+          1264
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4330,
+          3981,
+          1011
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4152,
+          4382,
+          924
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYHQUAIsUPF2BPzgEwDMMwDDDpoApmdowiYH8EIS0FXxKKQB6OuwZrjzEWiK/37gyKtyfY1eFLopYnVDADQeAHQPgxlU8CLCBgonNmHQgw7XwDSeIg+cjsWV6+r1m3kDiDgAs5DMq3TeJBvp3ZNsttc+vMnqfYAAsWcdgRGEDABqP3zFbze1mc5lPWw6xrZjeLSdab2XOWwXxkdrOYZL2ZDfN7WQy3CA=="
+  }
+]

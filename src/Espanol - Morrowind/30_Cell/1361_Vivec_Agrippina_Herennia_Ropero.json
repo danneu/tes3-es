@@ -1,0 +1,2729 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Agrippina Herennia: Ropero",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 1,
+        "id": "agrippina herennia",
+        "temporary": false,
+        "translation": [
+          37.56182,
+          286.65744,
+          -220.89284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2,
+        "id": "chest_small_02_gold_50",
+        "temporary": false,
+        "translation": [
+          177.109,
+          291.574,
+          -113.342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7837265
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          64.0,
+          -128.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            128.0,
+            640.0,
+            -160.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Cuartel Extranjero, Planta Canalización"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4,
+        "id": "com_drawers_01_expcloth",
+        "temporary": true,
+        "translation": [
+          -171.56464,
+          320.13574,
+          -206.98584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5,
+        "id": "active_com_bed_01",
+        "temporary": true,
+        "translation": [
+          132.01598,
+          284.37595,
+          86.033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6,
+        "id": "com_closet_01_expclothe",
+        "temporary": true,
+        "translation": [
+          133.285,
+          771.901,
+          82.357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7,
+        "id": "com_drawers_01_expcloth",
+        "temporary": true,
+        "translation": [
+          178.43298,
+          509.00583,
+          49.01422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8,
+        "id": "light_com_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -150.72269,
+          550.54584,
+          -115.62684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          -440.27518,
+          818.58167,
+          137.44345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          5.6599846,
+          806.49567,
+          130.866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831116
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          50.828,
+          202.536,
+          130.866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8833575
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12,
+        "id": "light_com_candle_05_64",
+        "temporary": true,
+        "translation": [
+          -166.55342,
+          563.7732,
+          75.938545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.166371
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13,
+        "id": "exquisite_skirt_01",
+        "temporary": true,
+        "translation": [
+          171.79036,
+          134.58531,
+          -186.96243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.500001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14,
+        "id": "exquisite_shoes_01",
+        "temporary": true,
+        "translation": [
+          171.40477,
+          288.10132,
+          -242.37477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15,
+        "id": "exquisite_robe_01",
+        "temporary": true,
+        "translation": [
+          184.44547,
+          107.29747,
+          -187.66193
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16,
+        "id": "exquisite_pants_01",
+        "temporary": true,
+        "translation": [
+          163.27013,
+          91.96326,
+          -186.96245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 17,
+        "id": "exquisite_belt_01",
+        "temporary": true,
+        "translation": [
+          156.72409,
+          112.602936,
+          -186.55392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18,
+        "id": "extravagant_robe_01",
+        "temporary": true,
+        "translation": [
+          180.91371,
+          211.6439,
+          -186.96245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000005
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19,
+        "id": "extravagant_skirt_01",
+        "temporary": true,
+        "translation": [
+          171.50543,
+          185.57602,
+          -186.96243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000005
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20,
+        "id": "extravagant_skirt_02",
+        "temporary": true,
+        "translation": [
+          132.72942,
+          111.47682,
+          -186.96243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 21,
+        "id": "extravagant_pants_01",
+        "temporary": true,
+        "translation": [
+          163.12787,
+          232.24443,
+          -186.96243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4663706
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 22,
+        "id": "extravagant_pants_02",
+        "temporary": true,
+        "translation": [
+          175.3577,
+          400.6892,
+          -161.57224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6249995
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23,
+        "id": "extravagant_belt_01",
+        "temporary": true,
+        "translation": [
+          152.02338,
+          193.19452,
+          -186.55392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24,
+        "id": "extravagant_belt_02",
+        "temporary": true,
+        "translation": [
+          151.07347,
+          211.8766,
+          -186.55391
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25,
+        "id": "extravagant_shirt_02",
+        "temporary": true,
+        "translation": [
+          128.86543,
+          176.20848,
+          -186.96243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831847
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26,
+        "id": "extravagant_shoes_01",
+        "temporary": true,
+        "translation": [
+          172.26369,
+          311.44437,
+          -242.37477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27,
+        "id": "extravagant_shoes_02",
+        "temporary": true,
+        "translation": [
+          172.36884,
+          375.32254,
+          -242.31429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.475
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28,
+        "id": "expensive_shoes_02",
+        "temporary": true,
+        "translation": [
+          175.74483,
+          317.1587,
+          -205.36601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 29,
+        "id": "expensive_shoes_03",
+        "temporary": true,
+        "translation": [
+          176.50977,
+          301.9529,
+          -205.56264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30,
+        "id": "expensive_skirt_02",
+        "temporary": true,
+        "translation": [
+          -156.52373,
+          142.09239,
+          -186.52798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31,
+        "id": "expensive_skirt_03",
+        "temporary": true,
+        "translation": [
+          -156.3273,
+          221.77365,
+          -186.54018
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 32,
+        "id": "expensive_shirt_02",
+        "temporary": true,
+        "translation": [
+          -189.90741,
+          142.83563,
+          -187.22748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 33,
+        "id": "expensive_shirt_03",
+        "temporary": true,
+        "translation": [
+          -188.63463,
+          220.76324,
+          -186.528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 34,
+        "id": "expensive_pants_02",
+        "temporary": true,
+        "translation": [
+          -131.17216,
+          144.0717,
+          -186.52798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35,
+        "id": "expensive_pants_03",
+        "temporary": true,
+        "translation": [
+          -130.54105,
+          218.75821,
+          -186.52798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36,
+        "id": "expensive_glove_left_01",
+        "temporary": true,
+        "translation": [
+          176.06358,
+          290.88736,
+          -161.45706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37,
+        "id": "expensive_glove_right_01",
+        "temporary": true,
+        "translation": [
+          176.76169,
+          281.73077,
+          -161.45921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 38,
+        "id": "extravagant_glove_left_01",
+        "temporary": true,
+        "translation": [
+          173.79054,
+          320.91544,
+          -160.96713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39,
+        "id": "extravagant_glove_right_01",
+        "temporary": true,
+        "translation": [
+          171.333,
+          309.702,
+          -160.778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 40,
+        "id": "common_glove_left_01",
+        "temporary": true,
+        "translation": [
+          175.1934,
+          347.52075,
+          -161.24905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 41,
+        "id": "common_glove_right_01",
+        "temporary": true,
+        "translation": [
+          175.81358,
+          337.3793,
+          -161.24905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42,
+        "id": "common_shirt_02",
+        "temporary": true,
+        "translation": [
+          -187.90761,
+          102.041985,
+          -186.528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43,
+        "id": "common_shirt_05",
+        "temporary": true,
+        "translation": [
+          -156.9613,
+          85.54455,
+          -186.52798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999995
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44,
+        "id": "common_ring_01",
+        "temporary": true,
+        "translation": [
+          -163.65695,
+          290.22186,
+          -158.09949
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45,
+        "id": "common_ring_02",
+        "temporary": true,
+        "translation": [
+          -169.14671,
+          288.41592,
+          -158.11511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46,
+        "id": "common_ring_03",
+        "temporary": true,
+        "translation": [
+          -164.86916,
+          285.02966,
+          -158.13123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 47,
+        "id": "expensive_ring_01",
+        "temporary": true,
+        "translation": [
+          -159.07944,
+          307.4392,
+          -158.07346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 48,
+        "id": "expensive_ring_02",
+        "temporary": true,
+        "translation": [
+          -158.39381,
+          301.75092,
+          -158.10445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 49,
+        "id": "expensive_ring_03",
+        "temporary": true,
+        "translation": [
+          -165.63702,
+          304.40735,
+          -158.07056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083185
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50,
+        "id": "extravagant_ring_01",
+        "temporary": true,
+        "translation": [
+          -173.28476,
+          324.44452,
+          -158.22214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51,
+        "id": "extravagant_ring_02",
+        "temporary": true,
+        "translation": [
+          -176.13875,
+          328.9505,
+          -158.05045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52,
+        "id": "extravagant_amulet_01",
+        "temporary": true,
+        "translation": [
+          -160.74045,
+          364.94003,
+          -158.1579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831854
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53,
+        "id": "extravagant_amulet_02",
+        "temporary": true,
+        "translation": [
+          -161.15547,
+          356.36926,
+          -157.97472
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 54,
+        "id": "expensive_amulet_02",
+        "temporary": true,
+        "translation": [
+          -169.64413,
+          372.76544,
+          -158.04573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 55,
+        "id": "expensive_amulet_03",
+        "temporary": true,
+        "translation": [
+          -171.49582,
+          348.78802,
+          -158.00064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 56,
+        "id": "common_amulet_01",
+        "temporary": true,
+        "translation": [
+          -176.57202,
+          360.90027,
+          -157.85274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57,
+        "id": "common_amulet_02",
+        "temporary": true,
+        "translation": [
+          -184.8105,
+          349.83347,
+          -158.0553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 58,
+        "id": "common_amulet_04",
+        "temporary": true,
+        "translation": [
+          -184.39964,
+          373.42862,
+          -158.1431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 59,
+        "id": "expensive_robe_02",
+        "temporary": true,
+        "translation": [
+          -183.52505,
+          521.13513,
+          -219.42816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60,
+        "id": "expensive_robe_01",
+        "temporary": true,
+        "translation": [
+          -179.17052,
+          491.0482,
+          -218.36739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 61,
+        "id": "misc_com_plate_06",
+        "temporary": true,
+        "translation": [
+          -123.239,
+          559.648,
+          70.298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.082399
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -121.62245,
+          542.4547,
+          69.57865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831861
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 63,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -124.0728,
+          575.88965,
+          69.455635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 64,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -122.09656,
+          580.6614,
+          69.64524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.383186
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 65,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -173.56813,
+          508.55154,
+          84.91937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6081853
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -177.23709,
+          526.4575,
+          85.04686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999995
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          -141.7695,
+          542.9956,
+          75.04869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 68,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          -139.2352,
+          512.60815,
+          83.03388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.483185
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          180.0022,
+          536.26025,
+          101.766106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283185
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          175.313,
+          547.138,
+          115.924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3825955
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 71,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          175.90997,
+          529.00476,
+          104.11579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831857
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          190.95978,
+          525.9037,
+          104.11579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 73,
+        "id": "com_closet_01_expclothe",
+        "temporary": true,
+        "translation": [
+          130.136,
+          515.112,
+          -174.425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 74,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          -127.99988,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -383.9999,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 77,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          -383.9999,
+          383.99976,
+          127.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -383.9999,
+          767.9988,
+          127.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 79,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          767.9989,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 80,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -127.99988,
+          767.9989,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -127.99988,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -127.99988,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 84,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          128.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 85,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          128.0,
+          255.99988,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -127.99988,
+          255.99988,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          511.99982,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 88,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -128.00003,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 90,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          -146.1198,
+          411.39572,
+          -172.95671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91,
+        "id": "furn_com_r_table_01",
+        "temporary": true,
+        "translation": [
+          -163.95105,
+          151.99664,
+          -221.27692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 92,
+        "id": "furn_com_r_table_01",
+        "temporary": true,
+        "translation": [
+          161.54959,
+          165.73975,
+          -221.277
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93,
+        "id": "furn_com_r_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          174.7173,
+          338.3509,
+          -162.12857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 94,
+        "id": "furn_com_r_chair_01",
+        "temporary": true,
+        "translation": [
+          -60.50757,
+          552.26624,
+          46.660477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95,
+        "id": "furn_com_r_table_01",
+        "temporary": true,
+        "translation": [
+          -150.01343,
+          546.5198,
+          34.345413
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          352.0,
+          -96.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          -96.0,
+          -96.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          -212.80971,
+          309.43307,
+          224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -212.10951,
+          511.9112,
+          -31.774042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 100,
+        "id": "furn_com_rm_stool_01",
+        "temporary": true,
+        "translation": [
+          -180.55406,
+          499.2018,
+          -237.19661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -92.82927,
+          454.70618,
+          -219.57582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          -68.03041,
+          506.18814,
+          -3.4671447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.701992
+        ],
+        "scale": 1.6800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          608.0,
+          416.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          10.455906,
+          230.63812,
+          -259.25885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.7900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 105,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          216.28703,
+          35.739033,
+          -35.1904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 106,
+        "id": "expensive_shoes_02",
+        "temporary": true,
+        "translation": [
+          177.95436,
+          283.55835,
+          -205.36601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000003
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 107,
+        "id": "extravagant_shoes_02",
+        "temporary": true,
+        "translation": [
+          168.4864,
+          334.0617,
+          -242.31429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108,
+        "id": "extravagant_shoes_02",
+        "temporary": true,
+        "translation": [
+          169.98831,
+          353.90424,
+          -242.31429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109,
+        "id": "extravagant_pants_02",
+        "temporary": true,
+        "translation": [
+          137.17805,
+          242.63756,
+          -186.96243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110,
+        "id": "extravagant_pants_02",
+        "temporary": true,
+        "translation": [
+          175.066,
+          368.60538,
+          -161.57224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4750001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 111,
+        "id": "extravagant_pants_02",
+        "temporary": true,
+        "translation": [
+          174.97372,
+          385.88727,
+          -161.57224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4750001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          189.55705,
+          498.92548,
+          115.77921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081855
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 113,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          194.49878,
+          484.92923,
+          115.77922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          189.4722,
+          466.18536,
+          113.754906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          175.02956,
+          484.16302,
+          113.754906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4249998
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          -258.6039,
+          848.0,
+          224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 117,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          -53.93299,
+          170.5599,
+          227.864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.008409023
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          -80.0,
+          848.0,
+          224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -180.83073,
+          242.70395,
+          35.25437
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7749998
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 120,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -164.149,
+          195.953,
+          35.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699877
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 121,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -193.05438,
+          279.33365,
+          22.833721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 122,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -141.55708,
+          238.82787,
+          21.66289
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9250001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 123,
+        "id": "com_chest_02_pos",
+        "temporary": true,
+        "translation": [
+          -53.705273,
+          205.3211,
+          21.531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1503193
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 124,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -89.04694,
+          596.3739,
+          -32.393047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125,
+        "id": "light_com_candle_10_64",
+        "temporary": true,
+        "translation": [
+          168.31866,
+          160.57335,
+          -176.92061
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126,
+        "id": "light_com_candle_10_64",
+        "temporary": true,
+        "translation": [
+          -179.27759,
+          164.92757,
+          -176.9205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 127,
+        "id": "furn_spinningwheel_01",
+        "temporary": true,
+        "translation": [
+          177.3925,
+          376.78333,
+          -106.15861
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 128,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          175.04187,
+          331.26712,
+          -114.14616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5999994
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 129,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          172.9499,
+          347.91888,
+          -114.14616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 130,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          178.97562,
+          340.5647,
+          -114.14616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 131,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          179.184,
+          390.207,
+          -184.555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883505
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132,
+        "id": "light_com_candle_08_64",
+        "temporary": true,
+        "translation": [
+          -183.86842,
+          307.73694,
+          -149.45956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -430.12213,
+          -44.23433,
+          -127.50987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8833575
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134,
+        "id": "common_shirt_04_a",
+        "temporary": true,
+        "translation": [
+          -190.47243,
+          77.35836,
+          -187.22748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135,
+        "id": "common_shirt_04_b",
+        "temporary": true,
+        "translation": [
+          -153.89508,
+          113.95587,
+          -187.22748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831863
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136,
+        "id": "common_pants_04",
+        "temporary": true,
+        "translation": [
+          -188.17984,
+          185.1084,
+          -186.52798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137,
+        "id": "common_pants_04_b",
+        "temporary": true,
+        "translation": [
+          -160.19717,
+          188.94864,
+          -187.22748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138,
+        "id": "expensive_robe_03",
+        "temporary": true,
+        "translation": [
+          -138.14116,
+          190.54857,
+          -186.52797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139,
+        "id": "extravagant_robe_02",
+        "temporary": true,
+        "translation": [
+          135.436,
+          144.573,
+          -186.528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2007865
+        ],
+        "owner": "agrippina herennia",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Agrippina Herennia: Ropero",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 16
+    },
+    "points": [
+      {
+        "location": [
+          -389,
+          670,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -386,
+          396,
+          -116
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -389,
+          74,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -252,
+          -14,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          61,
+          -16,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          60,
+          204,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          58,
+          434,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -61,
+          532,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -270,
+          761,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -41,
+          714,
+          3
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          66,
+          585,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          417,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -84,
+          337,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -56,
+          291,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -55,
+          93,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -88,
+          -15,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY3QIAVAMmAAAAAQAAAAgAAgMPAAAABQAAAA4EAAAABgAAAA0FAAAABwYAAAkKCwwGBQ8EAAAADgAAABAAe8gC8sDGEPKADZAPZPbKYoqcIrQ70+mb7gB3L+5mOoaBLg=="
+  }
+]

@@ -1,0 +1,647 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "moral por los suelos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19442542326331502",
+    "prev_id": "",
+    "next_id": "27092745252236657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hay nada más que decir sobre eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27092745252236657",
+    "prev_id": "19442542326331502",
+    "next_id": "6510149732120324900",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No importa. Me informaron que uno de mis sacerdotes ha sido asesinado. Con cosas como estas ocurriendo en el Fuerte, no puedo preocuparme por cómo está la moral. Incluso aunque hubieras podido sospechar su implicación, ahora ya no importa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "antonius nuncius",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "FoundBooze",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal BM_Morale 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6510149732120324900",
+    "prev_id": "27092745252236657",
+    "next_id": "194205840958017244",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No importa. Me informaron de que uno de mis sacerdotes ha sido asesinado. Con cosas como estas ocurriendo en el Fuerte, no puedo preocuparme por cómo está la moral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "antonius nuncius",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_Morale 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "194205840958017244",
+    "prev_id": "6510149732120324900",
+    "next_id": "26434127311762610283",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "antonius nuncius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Parece que te has ocupado de eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26434127311762610283",
+    "prev_id": "194205840958017244",
+    "next_id": "3045828933112627456",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "antonius nuncius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No quiero hablar más sobre eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3045828933112627456",
+    "prev_id": "26434127311762610283",
+    "next_id": "5679184811915617314",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "antonius nuncius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, pero eso es todo lo que sé. ¿Por qué debería saber algo más? Yo tan sólo soy un sacerdote.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5679184811915617314",
+    "prev_id": "3045828933112627456",
+    "next_id": "17850221501956018877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "antonius nuncius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ya lo sé. Estos soldados tienen una difícil vida en esta tierra. Hace frío, hay humedad, es peligrosa, y están lejos de casa. Los hombres están privados de cualquier lujo. ¡Este lugar es terriblemente horrible!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17850221501956018877",
+    "prev_id": "5679184811915617314",
+    "next_id": "2693919807667930988",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que esos asuntos están cerrados. Gracias por tu ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2693919807667930988",
+    "prev_id": "17850221501956018877",
+    "next_id": "26490191241434610216",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que el cargamento simplemente se ha extraviado y que todo esto ha sido un gran malentendido? Eso es ridículo. Esperaba más de mis hombres, y de mí mismo. Especialmente de mí mismo. Gracias por tu ayuda, %PCName. Toma esto, hay enfermedades en esta isla con las que nunca antes nos habíamos topado. Odiaría que cogieras alguna enfermedad. Ahora, sin embargo, hay más asuntos del Fuerte que discutir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 93
+        }
+      }
+    ],
+    "script_text": "Player->AddItem p_cure_common_s 3\r\nJournal BM_Morale 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26490191241434610216",
+    "prev_id": "2693919807667930988",
+    "next_id": "107505095222546353",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que Antonius Nuncius empezó todo esto porque quería regresar a casa? ¡El muy imbécil! Le hubiera podido reasignar si me lo hubiera pedido. Ahora, sin embargo, creo que hará mejor su trabajo aquí, salvando las almas de mis hombres. Con la nueva abundancia de licor en el fuerte, alguien tendrá que entregarles su salvación. Gracias por tu ayuda, %PCName. Toma. Hay enfermedades que no conocíamos en esta isla, y el arma te puede ser de mucha ayuda. Ahora debo continuar con otros asuntos del Fuerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      }
+    ],
+    "script_text": "Player->AddItem p_cure_common_s 3\r\nPlayer->AddItem \"silver sparkblade\" 1\r\nJournal BM_Morale 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "107505095222546353",
+    "prev_id": "26490191241434610216",
+    "next_id": "3070123761140725148",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si hay motivo para sospechar de Antonius Nuncius, encuentra pruebas. Si crees que las tienes, muéstraselas a él. Después preséntame un informe. Hagamos esto bien, %PCname.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3070123761140725148",
+    "prev_id": "107505095222546353",
+    "next_id": "2666118061435918396",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Por favor investiga más el asunto y preséntame un informe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2666118061435918396",
+    "prev_id": "3070123761140725148",
+    "next_id": "2626614151317714869",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmmm... Supuse que la falta de alcohol podría afectar a la moral, pero en realidad nunca lo prohibí. Personalmente, ni siquiera me preocupa el alcohol; fue el sacerdote, Antonius Nuncius, el que estaba preocupado por los efectos que estaba causando entre los hombres. Yo no estaba de acuerdo con él, pero la cuestión se convirtió en una discusión: nuestros cargamentos pararon de llegar hace meses. Habla con los soldados un poco más, y trata de averiguar quién es la causa de este descontento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal BM_Morale 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2626614151317714869",
+    "prev_id": "2666118061435918396",
+    "next_id": "2288205443129822813",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como he dicho, me preocupa. Desearía que estos soldados fueran los mejores del Imperio, y creo que uno de ellos está envenenando la mente de los demás. Quizás esto ha ocurrido como reacción a mi forma de mandar, pero aún así debe terminar pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2288205443129822813",
+    "prev_id": "2626614151317714869",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy baja. Esto no es normal. Mi instinto me dice que hay alguien entre mis tropas que está avivando las llamas del descontento, y deseo saber de quién se trata. Ellos nunca me dirán quién es el culpable... como su oficial al mando, y muy a mi pesar, debo mantener cierta distancia entre estos buenos soldados y yo mismo. Aunque quizá estén dispuestos a hablar contigo. Mira a ver si puedes ganarte su confianza. Si averiguas algo, preséntame un informe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal BM_Morale 20"
+  }
+]

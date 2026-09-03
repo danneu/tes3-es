@@ -1,0 +1,164 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Uriel Septim",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2769862822480624623",
+    "prev_id": "",
+    "next_id": "7108156830516235",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen captain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, Uriel Septim es todavía el emperador. De acuerdo con mis instrucciones, él en persona autorizó tu salida de prisión y tu liberación aquí. Es todo muy misterioso. Pero así funciona el Imperio. Silencio. Secretismo. No dejes que tu mano izquierda sepa lo que está haciendo tu mano derecha.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7108156830516235",
+    "prev_id": "2769862822480624623",
+    "next_id": "26428142212625430285",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El emperador actual es Uriel Septim, Uriel VII, el vigésimo cuarto de la dinastía Septim. El Emperador tiene más de ochenta años y su salud es mala. Tiene dos herederos declarados, Enman y Ebel, pero existe algo de controversia sobre la sucesión en la Ciudad Imperial.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26428142212625430285",
+    "prev_id": "7108156830516235",
+    "next_id": "38843274334335290",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El emperador actual es Uriel Septim, Uriel VII, el vigésimo cuarto de la dinastía Septim. El Emperador tiene más de ochenta años y su salud es mala. Tiene dos herederos declarados, Enman y Ebel, pero existe algo de controversia sobre la sucesión en la Ciudad Imperial.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "38843274334335290",
+    "prev_id": "26428142212625430285",
+    "next_id": "1900097942146525902",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El emperador actual es Uriel Septim, Uriel VII, el vigésimo cuarto de la dinastía Septim. El Emperador tiene más de ochenta años y su salud es mala. Tiene dos herederos declarados, Enman y Ebel, pero existe algo de controversia sobre la sucesión en la Ciudad Imperial.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1900097942146525902",
+    "prev_id": "38843274334335290",
+    "next_id": "26374518562428331",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El emperador actual es Uriel Septim, Uriel VII, el vigésimo cuarto de la dinastía Septim. Uriel VII ha sido, en su mayor parte, un fuerte y eficaz gobernante, aunque áspero e inquebrantable en personalidad, y reservado y reticente por naturaleza, nunca ha sido popular entre el pueblo. El Emperador tiene más de ochenta años y su salud es mala. Tiene dos herederos declarados, Enman y Ebel, pero existe algo de controversia sobre la sucesión en la Ciudad Imperial.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26374518562428331",
+    "prev_id": "1900097942146525902",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El emperador actual es Uriel Septim, Uriel VII, el vigésimo cuarto de la dinastía Septim. Uriel VII ha sido, en su mayor parte, un fuerte y eficaz gobernante, aunque áspero e inquebrantable en personalidad, y reservado y reticente por naturaleza, nunca ha sido popular entre el pueblo. El Emperador tiene más de ochenta años y su salud es mala. Tiene dos herederos declarados, Enman y Ebel, pero existe algo de controversia sobre la sucesión en la Ciudad Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  }
+]

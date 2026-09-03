@@ -1,0 +1,350 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "guía del gremio",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "391531752249938332",
+    "prev_id": "",
+    "next_id": "18793241413074513668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un guía del gremio es un lanzador de hechizos del Gremio de Magos que proporciona transporte mágico por una pequeña tarifa. Sólo puedes viajar de un Gremio de Magos a otro, pero es la manera más rápida de viajar entre Vivec, Balmora, Ald'ruhn, Caldera y Sadrith Mora.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18793241413074513668",
+    "prev_id": "391531752249938332",
+    "next_id": "4680305161975130",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un guía del gremio es un lanzador de hechizos del Gremio de Magos que proporciona transporte mágico por una pequeña tarifa. Sólo puedes viajar de un Gremio de Magos a otro, pero es la manera más rápida de viajar entre Vivec, Balmora, Ald'ruhn, Caldera y Sadrith Mora. Iniel es la guía del gremio en el Gremio de Magos del Pabellón del Carcayú en Sadrith Mora. A bajo precio, puede teletransportarte directamente al  Gremio de Magos de Balmora, Ald'ruhn, Caldera o Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "iniel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4680305161975130",
+    "prev_id": "18793241413074513668",
+    "next_id": "19662212742792024698",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un guía del gremio es un lanzador de hechizos del Gremio de Magos que proporciona transporte mágico por un módico precio. Sólo puedes viajar de un Gremio de Magos a otro, pero es la forma más rápida de viajar entre Vivec, Balmora, Ald'ruhn, Caldera y Sadrith Mora. Flacassia Fauseius es la guía del gremio en el Gremio de Magos de Vivec, en el Cuartel Extranjero. Por una pequeña tarifa, puede teletransportarte directamente al  Gremio de Magos tanto de Balmora como de Ald'ruhn, Caldera o Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "flacassia fauseius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19662212742792024698",
+    "prev_id": "4680305161975130",
+    "next_id": "682853762581511947",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un guía del gremio es un lanzador de hechizos del Gremio de Magos que proporciona transporte mágico por un módico precio. Sólo puedes viajar de un Gremio de Magos a otro, pero es la forma más rápida de viajar entre Vivec, Balmora, Ald'ruhn, Caldera y Sadrith Mora. Masalinie Merian es la guía del gremio en el Gremio de Magos de Balmora. Por una pequeña tarifa, puede teletransportarte directamente al  Gremio de Magos de Vivec, Ald'ruhn, Caldera o Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "masalinie merian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "682853762581511947",
+    "prev_id": "19662212742792024698",
+    "next_id": "11041169502595721140",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un guía del gremio es un lanzador de hechizos del Gremio de Magos que proporciona transporte mágico por un módico precio. Sólo puedes viajar de un Gremio de Magos a otro, pero es la forma más rápida de viajar entre Vivec, Balmora, Ald'ruhn, Caldera y Sadrith Mora. Erranil es la guía del gremio del Gremio de Magos de Ald'ruhn. Por una pequeña tarifa, puede teletransportarte directamente al  Gremio de Magos de Vivec, Balmora, Caldera o Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "erranil",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11041169502595721140",
+    "prev_id": "682853762581511947",
+    "next_id": "15530270911731129880",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un guía del gremio es un lanzador de hechizos del Gremio de Magos que proporciona transporte mágico por un módico precio. Sólo puedes viajar de un Gremio de Magos a otro, pero es la forma más rápida de viajar entre Vivec, Balmora, Ald'ruhn, Caldera y Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15530270911731129880",
+    "prev_id": "11041169502595721140",
+    "next_id": "2577032728153032930",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un guía del gremio es un lanzador de hechizos del Gremio de Magos que proporciona transporte mágico por un módico precio. Sólo puedes viajar de un Gremio de Magos a otro, pero es la forma más rápida de viajar entre Vivec, Balmora, Ald'ruhn, Caldera y Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2577032728153032930",
+    "prev_id": "15530270911731129880",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un guía del gremio es un lanzador de hechizos del Gremio de Magos que proporciona transporte mágico por un módico precio. Sólo puedes viajar de un Gremio de Magos a otro, pero es la forma más rápida de viajar entre Vivec, Balmora, Ald'ruhn, Caldera y Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

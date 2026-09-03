@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "almizcle de insectos Telvanni",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2772670352735017579",
+    "prev_id": "",
+    "next_id": "106121952267731265",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A Ajira no le gustan los Telvanni, pero incluso a un Khajiita le gusta el olor del almizcle de insectos. Prueba un poco y huele cómo le gustas a todas las mujeres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "106121952267731265",
+    "prev_id": "2772670352735017579",
+    "next_id": "3079389991393522945",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A Ajira no le gustan los Telvanni, pero incluso a un Khajiita le gusta el olor del almizcle de insectos. Prueba un poco y huele cómo le gustas a todos los hombres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3079389991393522945",
+    "prev_id": "106121952267731265",
+    "next_id": "55221964563426958",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El almizcle de insectos Telvanni es un perfume caro hecho a partir de las glándulas aromatizantes de los escarabajos de las Grazelands. La sustancia se vende en frascos precintados, y parece una pasta de color marrón rojizo oscuro. La sutil pero convincente fragancia resulta atractiva para todas las razas mortales y sexos. Incluso un bárbaro puede ser persuasivo llevando este perfume.",
+    "filters": [],
+    "script_text": ";publican; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "55221964563426958",
+    "prev_id": "3079389991393522945",
+    "next_id": "217206437803724571",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El almizcle de insectos Telvanni es un perfume caro hecho a partir de las glándulas aromatizantes de los escarabajos de las Grazelands. La sustancia se vende en frascos precintados, y parece una pasta de color marrón rojizo oscuro. La sutil pero convincente fragancia resulta atractiva para todas las razas mortales y sexos. Incluso un bárbaro puede ser persuasivo llevando este perfume.",
+    "filters": [],
+    "script_text": ";publican; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "217206437803724571",
+    "prev_id": "55221964563426958",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El almizcle de insectos Telvanni es un perfume caro hecho a partir de las glándulas aromatizantes de los escarabajos de las Grazelands. La sustancia se vende en frascos precintados, y parece una pasta de color marrón rojizo oscuro. La sutil pero convincente fragancia resulta atractiva para todas las razas mortales y sexos. Incluso un bárbaro puede ser persuasivo llevando este perfume.",
+    "filters": [],
+    "script_text": ";publican; trader;"
+  }
+]

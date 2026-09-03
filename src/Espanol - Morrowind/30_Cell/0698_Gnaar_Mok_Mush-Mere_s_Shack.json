@@ -1,0 +1,630 @@
+[
+  {
+    "type": "Cell",
+    "flags": "DELETED",
+    "name": "Gnaar Mok, Mush-Mere's Shack",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 113632,
+        "id": "mush_mere",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113604,
+        "id": "in_de_shack_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113605,
+        "id": "in_de_shack_door",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113606,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113607,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113608,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113609,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113610,
+        "id": "light_com_candle_07_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113611,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113612,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113613,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113614,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113615,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113616,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113617,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113618,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113620,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113621,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113622,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113623,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113624,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113625,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113626,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113627,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113628,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113629,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113630,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 113631,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 295029,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398564,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 465823,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 483382,
+        "id": "BookSkill_Spear2",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mush_mere",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pociones restauradoras",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2638315375530810798",
+    "prev_id": "",
+    "next_id": "12340184953006119507",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nalion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones restauradoras restablecen permanentemente atributos y habilidades reducidas por hechizos dañinos o ataques sobrenaturales. Las pociones restauradoras incluyen: restaurar fuerza, restaurar inteligencia, restaurar fuerza de voluntad, restaurar agilidad, restaurar velocidad, restaurar personalidad, restaurar suerte, restaurar salud, restaurar puntos de hechizo, restaurar fatiga y restaurar resistencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12340184953006119507",
+    "prev_id": "2638315375530810798",
+    "next_id": "31683143912906932073",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones restauradoras restablecen permanentemente atributos y habilidades reducidas por hechizos dañinos o ataques sobrenaturales. Las pociones restauradoras incluyen: restaurar fuerza, restaurar inteligencia, restaurar fuerza de voluntad, restaurar agilidad, restaurar velocidad, restaurar personalidad, restaurar suerte, restaurar salud, restaurar puntos de hechizo, restaurar fatiga y restaurar resistencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31683143912906932073",
+    "prev_id": "12340184953006119507",
+    "next_id": "3250632185324922805",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones restauradoras restablecen permanentemente atributos y habilidades reducidas por hechizos dañinos o ataques sobrenaturales. Las pociones restauradoras incluyen: restaurar fuerza, restaurar inteligencia, restaurar fuerza de voluntad, restaurar agilidad, restaurar velocidad, restaurar personalidad, restaurar suerte, restaurar salud, restaurar puntos de hechizo, restaurar fatiga y restaurar resistencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3250632185324922805",
+    "prev_id": "31683143912906932073",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones restauradoras restablecen permanentemente atributos y habilidades reducidas por hechizos dañinos o ataques sobrenaturales. Las pociones restauradoras incluyen: restaurar fuerza, restaurar inteligencia, restaurar fuerza de voluntad, restaurar agilidad, restaurar velocidad, restaurar personalidad, restaurar suerte, restaurar salud, restaurar puntos de hechizo, restaurar fatiga y restaurar resistencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  }
+]

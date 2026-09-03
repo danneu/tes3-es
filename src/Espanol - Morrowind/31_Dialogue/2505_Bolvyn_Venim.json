@@ -1,0 +1,448 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Bolvyn Venim",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "39813040109528715",
+    "prev_id": "",
+    "next_id": "305672815442696816",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Has ganado el duelo contra Bolvyn Venim. Ahora eres el %PCRank de la Casa Redoran. ¡Que Vivec te guíe hacia la gloria!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305672815442696816",
+    "prev_id": "39813040109528715",
+    "next_id": "1710992772194726269",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has ganado el duelo contra Bolvyn Venim. Ahora eres el Adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1710992772194726269",
+    "prev_id": "305672815442696816",
+    "next_id": "145453286162132540",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has asesinado a Bolvyn Venim, el legítimo líder de la Casa Redoran. ¿Cómo puede la gente confiar en tí ahora?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "bolvyn venim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Archmaster",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "145453286162132540",
+    "prev_id": "1710992772194726269",
+    "next_id": "27137308752017710760",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si cualquier otro consejero fuese matado o asesinado, los demás consejeros se negarían a nombrarte Adalid. Pero Venim es tiránico e injusto, y si fuese a morir en un duelo o combate limpio, ningún consejero podría encontrar deshonor en ello. Lo garantizo. De hecho, si Venim tiene una muerte honorable, prometo que seguiré defendiendo tu caso con los demás consejeros.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal B5_SarethiHort 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27137308752017710760",
+    "prev_id": "145453286162132540",
+    "next_id": "3120519854316802780",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes que tener cuidado de no hacer daño de ninguna manera a Bolvyn Venim. Si matases a Bolvyn Venim ahora, los demás consejeros se volverían en tu contra. Una vez que hayas rescatado a mi hijo, te diré cómo podríamos tratar con Bolvyn Venim, pero por ahora, sólo rescata a mi hijo, Varvur Sarethi.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal B5_SarethiHort 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3120519854316802780",
+    "prev_id": "27137308752017710760",
+    "next_id": "1255317684236406166",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Aunque a menudo discrepamos en el Consejo, es el mejor general que la Casa Redoran ha conocido en muchas generaciones. Bolvyn Venim rescató a  la Casa Redoran y la sacó del borde del abismo... Una pena, ningún hombre es perfecto. Raptó a mi hijo. Es bronco con sus sirvientes. Hay otros crímenes que estoy atado a mantener en secreto por honor. Creo que tú serías un Maestro Supremo mejor. Atemperas tu fuerza con piedad.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1255317684236406166",
+    "prev_id": "3120519854316802780",
+    "next_id": "3006014076172726813",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un líder fuerte, y ha hecho grandes cosas por la Casa Redoran. ¿Cómo puedo explicar el asimiento que tiene sobre los corazones del pueblo Redoran? Nos rescató de una derrota segura. Trasladó el consejo aquí a Vvardenfell y tomó nuestra parte de las tierras fronterizas. Es un líder natural, nacido para gobernar. Uno sólo desearía que fuese tan justo e imparcial como fuerte.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3006014076172726813",
+    "prev_id": "1255317684236406166",
+    "next_id": "11420239501058427491",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "varvur sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es el que me tenía arrestado en secreto. Creo que iba a usarme contra mi padre. Si yo fuera tú me mantedría alejado de él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "bolvyn venim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11420239501058427491",
+    "prev_id": "3006014076172726813",
+    "next_id": "115411112107706999",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Entrada al Feudo Venim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pasa por la puerta frente a la entrada, después sube las escaleras y gira a la izquierda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "bolvyn venim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "115411112107706999",
+    "prev_id": "11420239501058427491",
+    "next_id": "2068060782657523182",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Ala Derecha del Feudo Venim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve por debajo de las escaleras y sube la rampa al segundo nivel. Ve al sureste y pasa por la puerta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "bolvyn venim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2068060782657523182",
+    "prev_id": "115411112107706999",
+    "next_id": "1554361403151928724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Cuarteles de la Guardia Feudo Venim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres verle estás en el lugar equivocado. Sal de aquí antes de que sospeche de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "bolvyn venim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1554361403151928724",
+    "prev_id": "2068060782657523182",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Aposentos Privados del Feudo Venim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está justo allí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "bolvyn venim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "bolvyn venim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

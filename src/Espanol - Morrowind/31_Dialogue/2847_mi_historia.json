@@ -1,0 +1,368 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mi historia",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2727843762091835",
+    "prev_id": "",
+    "next_id": "34421011823324501",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_conoon chodal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He fracasado. No era yo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Conoon",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; Conoon Chodala;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "34421011823324501",
+    "prev_id": "2727843762091835",
+    "next_id": "15673132434353420",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_conoon chodal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo era un ashkhan. Lideré a mi pueblo contra los Akavirianos mientras los perros de Cyrodiil huían ante ellos como kagoutis. Busqué concienzudamente en las fortalezas y la Montaña Roja, limpiando las cosas sucias con su propia sangre. No tuve en cuenta el consejo de las mujeres, y, para mi vergüenza, deseé la gloria, pero nunca vi a mis enemigos reales. Mi hacha y mis botas son tuyas, con mi bendición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Conoon Chodala; Journal \"A2_6_Incarnate\" <= 50\r\nplayer->additem conoon_chodala_axe_unique 1\r\nplayer->additem conoon_chodala_boots_unique 1\r\nJournal \"A2_6_Conoon\" 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15673132434353420",
+    "prev_id": "34421011823324501",
+    "next_id": "14129208691792814398",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_ane teria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He fracasado. No era yo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Ane_Teria",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; Ane Teria;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14129208691792814398",
+    "prev_id": "15673132434353420",
+    "next_id": "2299222702099923873",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_ane teria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo era una cruzado sagrada del Templo en la era dorada del Tribunado. Contribuí sustancialmente a los escritos que más tarde fueron suprimidos por el Templo, y que ahora serían llamados apographa. Seguí al Tribunal incondicionalmente, a mi pesar. Nunca creí en las profecías Nerevarine hasta que fue demasiado tarde. Toma mis humildes posesiones, con mi bendición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Ane Teria; Journal \"A2_6_Incarnate\" <= 50\r\nplayer->additem \"bookskill_heavy armor5\" 1\r\nplayer->additem ane_teria_mace_unique 1\r\nJournal \"A2_6_Ane_Teria\" 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2299222702099923873",
+    "prev_id": "14129208691792814398",
+    "next_id": "17307193911955610719",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_idrenie nerot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He fracasado. No era yo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Idrenie",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; Idrenie Nerothan;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17307193911955610719",
+    "prev_id": "2299222702099923873",
+    "next_id": "2711892282250810183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_idrenie nerot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Viví en los últimos días del Tribunado, y bajo cuerda, ayudé a desmoralizar y después repeler a los invasores Akavirianos. No sabía nada del Nerevarine ni de Dagoth Ur hasta que me refugié con los Ashlanders. Morí tontamente, intentando saquear el arruinado Kogoruhn. Aquí. Toma estas cosas. Quizás haya algo en el mundo que aún valga la pena robar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Idrenie Nerothan; Journal \"A2_6_Incarnate\" <= 50\r\nplayer->additem pick_master 1\r\nplayer->additem probe_master 1\r\nJournal \"A2_6_Idrenie\" 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2711892282250810183",
+    "prev_id": "17307193911955610719",
+    "next_id": "8138306752679125548",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_erur-dan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He fracasado. No era yo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Erur-Dan",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; Erur-Dan;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8138306752679125548",
+    "prev_id": "2711892282250810183",
+    "next_id": "306284595178196578",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_erur-dan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ví Morrowind caer ante el Imperio. He vivido la humillación del vencido y entregado, jurado odio y venganza contra los Imperiales y el Tribunal de igual modo por sus traiciones. En los últimos años, me desesperé, y volví a la Montaña Roja, donde me hice viejo y fallecí luchando contra la plaga y los monstruos de la Montaña Roja. Toma mis armas y armadura. Ya no me son útiles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Erur-Dan; Journal \"A2_6_Incarnate\" <= 50\r\nplayer->additem erur_dan_spear_unique 1\r\nplayer->additem erur_dan_cuirass_unique 1\r\nJournal \"A2_6_Erur-Dan\" 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "306284595178196578",
+    "prev_id": "8138306752679125548",
+    "next_id": "49134591548418046",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_hort_ledd",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He fracasado. No era yo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Hort-Ledd",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; Hort-Ledd;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "49134591548418046",
+    "prev_id": "306284595178196578",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_hort_ledd",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fallecí hace cuatrocientos años, en los últimos días de tumulto y desasosiego después de que el Imperio viniera a Morrowind. Era un pensador, no un hombre de acción, y aunque estaba marcado por las estrellas, no era un héroe. Toma estas cosas mías. Mis huesos no se quejarán.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Hort-Ledd; Journal \"A2_6_Incarnate\" <= 50\r\nplayer->additem bookskill_alteration3 1\r\nplayer->additem hort_ledd_robe_unique 1\r\nJournal \"A2_6_Hort-Ledd\" 100"
+  }
+]

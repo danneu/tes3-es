@@ -1,0 +1,128 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "MG_PayDues",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15205307771592117917",
+    "prev_id": "",
+    "next_id": "2999512457306583885",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Manwe, una miembro del Gremio en Punabi, no ha pagado ni una de las cuotas del Gremio en tres meses. Ranis me pidió que buscase a Manwe y le cobrase las cuotas. Para llegar a Punabi he de ir al sur desde Balmora y tomar el camino hacia el este, pasado el Fuerte Moonmoth. Tengo que cruzar el puente al noreste del Fuerte y seguir hacia el este hasta llegar al lago. La vieja fortaleza Dunmer de Marandas está justo al sur del lago. Punabi está en el sendero que va al nordeste desde el lago.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2999512457306583885",
+    "prev_id": "15205307771592117917",
+    "next_id": "52919067138915584",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Manwe dice que ya no es una miembro del Gremio de Magos y se niega a pagar las cuotas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "52919067138915584",
+    "prev_id": "2999512457306583885",
+    "next_id": "631129252313615136",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Manwe sugirió que pagase yo el oro.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "631129252313615136",
+    "prev_id": "52919067138915584",
+    "next_id": "3191612742353921129",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Manwe finalmente accedió a pagar los 2000 de oro que debe. Necesito entregar este oro a Ranis Athrys en Balmora.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3191612742353921129",
+    "prev_id": "631129252313615136",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entregué las Cuotas del Gremio de Manwe a Ranis Athrys.",
+    "filters": [],
+    "script_text": ""
+  }
+]

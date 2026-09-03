@@ -1,0 +1,915 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Plantación Dren, Choza de Rethan",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        5329233,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        81,
+        81,
+        81,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 104891,
+        "id": "Bolayn Rethan",
+        "temporary": false,
+        "translation": [
+          4063.277,
+          4150.406,
+          14738.161
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831851
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104892,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          4206.993,
+          3867.074,
+          14816.509
+        ],
+        "rotation": [
+          0.0,
+          0.20071286,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            19405.287,
+            -54208.02,
+            731.017
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104893,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          3929.2185,
+          4018.264,
+          14802.472
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.000221
+        ],
+        "scale": 0.69000006,
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104894,
+        "id": "ingred_emerald_01",
+        "temporary": true,
+        "translation": [
+          3896.8738,
+          3982.859,
+          14795.443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104895,
+        "id": "bk_tamrielicreligions",
+        "temporary": true,
+        "translation": [
+          3936.4648,
+          3949.628,
+          14798.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283038
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104896,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3927.081,
+          4017.9382,
+          14797.147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104897,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3916.7664,
+          3994.1604,
+          14801.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104898,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          3899.358,
+          3955.2207,
+          14795.486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331854
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104899,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          3903.4285,
+          4015.3828,
+          14805.481
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104900,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          3896.7383,
+          4007.6116,
+          14802.77
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104901,
+        "id": "ingred_moon_sugar_01",
+        "temporary": true,
+        "translation": [
+          3899.7188,
+          3993.7087,
+          14795.889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104902,
+        "id": "ingred_raw_ebony_01",
+        "temporary": true,
+        "translation": [
+          3901.8323,
+          4024.4739,
+          14796.549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104903,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          3955.1953,
+          3786.624,
+          14747.7705
+        ],
+        "rotation": [
+          0.0,
+          6.2581854,
+          3.2750018
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104904,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          3901.2856,
+          3803.6482,
+          14737.603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104905,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          3978.4973,
+          3784.2002,
+          14741.049
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.55
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104906,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          3980.5725,
+          3783.8062,
+          14735.035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6250001
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104907,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          3938.5117,
+          3788.5286,
+          14735.761
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8499999
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104908,
+        "id": "bk_Mysticism",
+        "temporary": true,
+        "translation": [
+          3896.255,
+          3808.6804,
+          14754.509
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0750003
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104909,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          3937.1118,
+          3787.4236,
+          14741.766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0500002
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104910,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          3894.5708,
+          3810.117,
+          14760.516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0750005
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104911,
+        "id": "bk_darkestdarkness",
+        "temporary": true,
+        "translation": [
+          3898.0718,
+          3804.599,
+          14746.87
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0811946
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104912,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          4029.0417,
+          4251.1655,
+          14788.15
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104913,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          3930.6814,
+          3974.8572,
+          14812.423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.833186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104914,
+        "id": "bonemold_armun-an_helm",
+        "temporary": true,
+        "translation": [
+          4049.4585,
+          4257.283,
+          14779.423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3335047
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 180,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104915,
+        "id": "p_restore_fatigue_s",
+        "temporary": true,
+        "translation": [
+          3900.9543,
+          3970.3992,
+          14810.23
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104916,
+        "id": "In_De_Shack_04",
+        "temporary": true,
+        "translation": [
+          4039.45,
+          4031.775,
+          14849.086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104917,
+        "id": "furn_pottedplant",
+        "temporary": true,
+        "translation": [
+          3988.8923,
+          4272.311,
+          14747.979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104918,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4154.5073,
+          3543.0015,
+          14813.361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104919,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          3917.498,
+          4233.8765,
+          14779.816
+        ],
+        "rotation": [
+          6.008185,
+          6.158186,
+          1.3
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104920,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          3939.269,
+          4164.806,
+          14773.0205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4331875
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104921,
+        "id": "de_r_chest_bolayn",
+        "temporary": true,
+        "translation": [
+          3900.393,
+          3881.461,
+          14758.004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708898
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 70,
+        "key": "key_bolayn",
+        "trap": "trap_shock00"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104922,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          3921.9712,
+          3986.2666,
+          14764.21
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104923,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          4038.5144,
+          4253.02,
+          14753.382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104924,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3943.41,
+          3985.1055,
+          14751.434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1331854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104925,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4188.1123,
+          4109.3877,
+          14769.302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999996
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104926,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4135.094,
+          4270.1597,
+          14769.199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17499997
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104927,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4185.002,
+          4263.5903,
+          14769.199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104928,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4094.3003,
+          4268.7344,
+          14752.086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5081856
+        ],
+        "scale": 1.2800001,
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104929,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4154.412,
+          4238.9683,
+          14755.598
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5331852
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104930,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4192.0376,
+          4230.701,
+          14752.086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1081853
+        ],
+        "scale": 0.87000006,
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104931,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4183.5073,
+          4059.488,
+          14769.302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999998
+        ],
+        "owner": "Bolayn Rethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104932,
+        "id": "light_de_lantern_03",
+        "temporary": true,
+        "translation": [
+          4090.8386,
+          4070.2095,
+          14943.477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8581862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104933,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4092.347,
+          4073.0908,
+          14962.459
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.958186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104934,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          4047.862,
+          3802.9163,
+          14734.253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104935,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          4046.426,
+          3804.0112,
+          14799.09
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "scale": 1.4900001
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Plantación Dren, Choza de Rethan",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          4138,
+          3886,
+          14733
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4010,
+          3895,
+          14732
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4084,
+          4130,
+          14737
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYtQAAcAYAAAABAAAAAgABAAAAAgArBAwACQ=="
+  }
+]

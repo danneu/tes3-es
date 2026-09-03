@@ -1,0 +1,403 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mercancías comerciales queridas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "257751989652632077",
+    "prev_id": "",
+    "next_id": "2310216424468220905",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Las pociones de curar enfermedad común y curar enfermedad de plaga son el tipo de mercancías comerciales que quieren los Zainab.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos_wise",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sonummu Zabamat; Journal town_Tel_Vos >= 30;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2310216424468220905",
+    "prev_id": "257751989652632077",
+    "next_id": "2522726248437415432",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesitamos más pociones de curar enfermedad común y curar enfermedad de plaga. Nuestros hombres viajan largas distancias, cazando y de pastoreo, y cuando cogen enfermedades, lo que ocurre a menudo, están demasiado ocupados, o son demasiado orgullosos, como para volver aprisa al campamento para que les cure. Así que si pudiésemos darles pociones para que se las llevasen, podrían curarse ellos. Tu pueblo apegado a vivir bajo techo es mejor en algunas cosas que el nuestro, y una de ellas es embotellar magia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Sonummu Zabamat; Journal town_Tel_Vos >= 10; CHOICE 1; \r\nJournal town_Tel_Vos_wise 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2522726248437415432",
+    "prev_id": "2310216424468220905",
+    "next_id": "3043916804317021982",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que vienes a preguntarme por las mercancías comerciales queridas por los Zainab. Quizás debería preguntarte por qué quieres saberlo. Pero quizás ya sé por qué. El lord-mago Maestro Aryon es astuto. Piensa vincularnos a las formas Telvanni atándonos a las cosas Telvanni. Pero no veo perjuicio alguno, y mucho dinero, dándote una respuesta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Sonummu Zabamat; Journal town_Tel_Vos >= 10; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3043916804317021982",
+    "prev_id": "2522726248437415432",
+    "next_id": "4789216531527029884",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las magias embotelladas que curan la enfermedad común y la enfermedad de plaga, como he dicho. Esas son las mercancías comerciales que querríamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos_she",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Zainab camp; Ashlander; female; Journal town_Tel_Vos >= 25;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4789216531527029884",
+    "prev_id": "3043916804317021982",
+    "next_id": "307301857498821356",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Zainab hacemos todo. No tenemos necesidad de cosas de forasteros. Pero, nuestros hombres cogen enfermedad común y enfermedades de plaga cuando salen a cazar o cuidar los rebaños. A veces están fuera mucho tiempo y no pueden volver al campamento para ser curados por las mujeres sabias. Los pueblos sedentarios hacen magia embotellada que cura enfermedad común y enfermedad de plaga, pero los Zainab no solemos tener muchas de estas cosas. Esa magia embotellada podría ser la mercancía que querríamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Zainab camp; Ashlander; female; Journal town_Tel_Vos >= 10; \r\nJournal town_Tel_Vos_she 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "307301857498821356",
+    "prev_id": "4789216531527029884",
+    "next_id": "16264196901221710107",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te lo dije. No necesitamos nada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos_he",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Zainab camp; Ashlander; male; Journal town_Tel_Vos >= 20;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16264196901221710107",
+    "prev_id": "307301857498821356",
+    "next_id": "2853880531337022088",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mercancías comerciales tenemos en abundancia. ¡Qué!, ¿el extranjero cree que somos salvajes? ¿Porque no tenemos las cosas que tienen los pueblos sedentarios? ¿Grandes edificios? ¿Muebles pesados? Esa basura no nos es de utilidad. ¿Y tenemos necesidad de vestirnos con ropas estúpidas y poseer armas impresionantes para sentirnos hombres? ¡Ja!. Pero por supuesto tú no conoces a los Ashlanders. No es tu culpa. Extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Zainab camp; Ashlander; male; Journal town_Tel_Vos >= 10; \r\nJournal town_Tel_Vos_he 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2853880531337022088",
+    "prev_id": "16264196901221710107",
+    "next_id": "56822687351231947",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ashur-dan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No se me ocurre nada. Pero ve a hablar con los hombres y mujeres de la tribu. Pregúntales. Quizás ellos tengan ideas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos_ashur",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Ashur-Dan; Journal town_Tel_Vos >= 15;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "56822687351231947",
+    "prev_id": "2853880531337022088",
+    "next_id": "728280721362531967",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ashur-dan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que los Zainab necesitamos poco que no podamos conseguir. Siempre hemos vivido a nuestra manera y hemos vivido bien. Hay muchas cosas buenas que pueden tener los pueblos sedentarios. ¿Pero para qué necesitan los Zainab estas cosas? Soy un mercader, y me encantaría hacer dinero. Pero no se me ocurre nada que queramos que ya no tengamos. Pero yo no lo sé todo. Ve a hablar con los hombres y mujeres de la tribu. Pregúntales. Quizás ellos tengan ideas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Ashur-Dan; Journal town_Tel_Vos >= 10; \r\nJournal town_Tel_Vos_ashur 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "728280721362531967",
+    "prev_id": "56822687351231947",
+    "next_id": "9121230522952210151",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ashur-dan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que los Zainab necesitamos poco que no podamos conseguir. Siempre hemos vivido a nuestra manera y hemos vivido bien. Hay muchas cosas buenas que pueden tener los pueblos sedentarios. ¿Pero para qué necesitan los Zainab estas cosas? Soy un mercader, y me encantaría hacer dinero. Pero no se me ocurre nada que queramos que ya no tengamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Ashur-Dan; Journal town_Tel_Vos >= 10; \r\nJournal town_Tel_Vos_ashur 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9121230522952210151",
+    "prev_id": "728280721362531967",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando sepamos cuáles son las mercancías comerciales queridas por los Zainab, esperamos vincularlos al comercio como un primer paso hacia el establecimiento de mejores relaciones con ellos.",
+    "filters": [],
+    "script_text": ""
+  }
+]

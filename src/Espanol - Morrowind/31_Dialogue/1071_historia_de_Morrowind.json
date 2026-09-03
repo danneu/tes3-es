@@ -1,0 +1,424 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "historia de Morrowind",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9915147733057621536",
+    "prev_id": "",
+    "next_id": "63175153281099139",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando COMPRENDEMOS los acontecimientos que nos ocurren, dichos acontecimientos se convierten en historia. Historia es comprensión. De lo contrario no somos más que animales estúpidos intentando huir del frío.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "book_OnMorrowind",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "63175153281099139",
+    "prev_id": "9915147733057621536",
+    "next_id": "12474147772691111755",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caius y yo siempre discutimos sobre el papel del individuo en la historia. ¿Es el individuo formado y controlado por la historia? ¿O puede un individuo excepcional darle forma? ¿Son los individuos llevados por la corriente? ¿O detienen y desvían el caudal? Yo digo que Tiber Septim cambió el mundo. Caius dice que Tiber Septim fue un producto de su tiempo y si no hubiese vivido otra persona habría cumplido su función. ¿Y tú? ¿Vas a cambiar el mundo? ¿O sólo te arrastrará la corriente?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "book_OnMorrowind",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12474147772691111755",
+    "prev_id": "63175153281099139",
+    "next_id": "26641290942936731915",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caius dice que está saturado de héroes. El Imperio sigue mandándoles aquí afuera, a las provincias para 'civilizar' las cosas. Los estúpidos no parecen darse cuenta que sus 'destinos' están siendo creados por procesos históricos. Y son demasiado ignorantes e impacientes para entenderlo. Así que Caius te manda a mí, con la esperanza de que seas distinto. Pobre Caius. Tantas decepciones. ¿Quizás leas 'En Morrowind, la Provincia Imperial'? ¿Y aprendas algo de los ultimos acontecimientos? Te lo recomiendo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "book_OnMorrowind",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26641290942936731915",
+    "prev_id": "12474147772691111755",
+    "next_id": "2824215751328330834",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te aburriré con incoherencias sobre historia. Para eso está Caius. Pero si estás realmente interesado, lee 'En Morrowind, la Provincia Imperial', por Erramanwe de Sunhold. Tengo una copia de sobra que te puedes quedar. Lo que un aventurero como tú REALMENTE necesita son unas nociones de los ultimos acontecimientos. ¿Quién odia a quién? ¿Dónde se fraguan los problemas? Ahí es donde está la oportunidad para un extranjero como tú.",
+    "filters": [],
+    "script_text": "player->additem bk_OnMorrowind 1\r\nJournal book_OnMorrowind 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2824215751328330834",
+    "prev_id": "26641290942936731915",
+    "next_id": "31831207152653332496",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, el pequeño libro de Jeanette Sitte es un buen punto de partida. Y también te recomiendo 'En Morrowind, la Provincia Imperial', por Erramanwe de Sunhold.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "book_history",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31831207152653332496",
+    "prev_id": "2824215751328330834",
+    "next_id": "26431244142805929937",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El pequeño libro de Jeanette Sitte es un buen punto de partida. Tengo una copia aquí. Tómala. También podrías buscar  'En Morrowind, la Provincia Imperial', por Erramanwe de Sunhold.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "player->additem bk_ShortHistoryMorrowind 1\r\nJournal book_history 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26431244142805929937",
+    "prev_id": "31831207152653332496",
+    "next_id": "826656378525456",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "'Casi cuatro siglos después de la llegada de las Legiones Imperiales, Morrowind sigue ocupada por la legión Imperial, con un Rey Imperial como testaferro, aunque el Imperio ha reservado la mayoría de las funciones del gobierno tradicional local a los Consejos Regentes de las Cinco Grandes Casas.' Para leer un buen tratado de Morrowind desde que entró a formar parte del Imperio busca 'En Morrowind, la Provincia Imperial', por Erramanwe de Sunhold.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; savant; bard; mage; bookseller; merchant; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "826656378525456",
+    "prev_id": "26431244142805929937",
+    "next_id": "1549121151198319317",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "'La antigua veneración de los antepasados de las tribus fue en su tiempo suplantada por la teocracia monolítica del Templo del Tribunal, y los Dunmer se hicieron una gran nación llamada Resdayn. Resdayn fue la última de las provincias en someterse a Tiber Septim; aislada de todas las provincias, nunca fue invadida con éxito, y fue incorporada pacíficamente por tratado a el Imperio como la Provincia de Morrowind'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; savant; bard; mage; bookseller; merchant; CHOICE 1; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1549121151198319317",
+    "prev_id": "826656378525456",
+    "next_id": "2432486371929512484",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cito de 'Breve Historia de  Morrowind' de Jeanette Sitte. 'Liderados por el legendario profeta Veloth, los antepasados de los Dunmer, exiliados de las culturas Altmer a día de hoy en la Isla Summerset, llegaron a la región de Morrowind. Al principio los Dunmer eran hostigados por piratas Nórdicos. Cuando las dispersas tribus Dunmer se consolidaron en las predecesoras de los modernos clanes de las Grandes Casas, expulsaron a los opresores Nórdicos y resistieron con éxito sus ulteriores incursiones.'",
+    "filters": [],
+    "script_text": "; savant; bard; mage; bookseller; merchant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2432486371929512484",
+    "prev_id": "1549121151198319317",
+    "next_id": "27365739087626328",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que encontrases de utilidad 'Una Breve Historia de Morrowind'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "book_history",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27365739087626328",
+    "prev_id": "2432486371929512484",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes una copia de un pequeño trabajo de Jeanette Sitte distribuido por el culto Imperial. Para un buen tratado de Morrowind desde que entró a formar parte del Imperio, busca 'En Morrowind, la Provincia Imperial', por Erramanwe de Sunhold. Ambos son de eruditos Imperiales, pero imparciales y justos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; mage; bookseller; merchant; \r\nplayer->additem bk_ShortHistoryMorrowind 1\r\nJournal book_history 1"
+  }
+]

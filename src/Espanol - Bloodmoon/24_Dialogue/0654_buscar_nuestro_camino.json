@@ -1,0 +1,174 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "buscar nuestro camino",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31122277131102810500",
+    "prev_id": "",
+    "next_id": "28245179692295632266",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que podemos buscar nuestro camino de salida de esta reino demoníaco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 42
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28245179692295632266",
+    "prev_id": "31122277131102810500",
+    "next_id": "1621310167315356102",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No puedo creerlo! ¡Los demonios han nublado tu mente! Lamento tener que luchar contra tí, %PCName, te creía buena persona. Si debe ser así, te deseo una muerte honorable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nJournal BM_WildHunt 44"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1621310167315356102",
+    "prev_id": "28245179692295632266",
+    "next_id": "21602289591919815617",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te agradezco tu compañerismo. Juntos nos abriremos camino a través de esas hordas demoníacas y escaparemos de esta vil prisión. Hay una puerta en el centro del laberinto, pero necesitamos una llave para pasar. Encontremos la llave y salgamos de este lugar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "AiFollow Player 0 0 0 0 0 0\r\nJournal BM_WildHunt 42"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21602289591919815617",
+    "prev_id": "1621310167315356102",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que me contó el demonio. Debemos abrirnos camino luchando através de este laberinto, el cual está plagado de hombres lobo a los que los demonios llaman sus Sabuesos. Soy débil, mi amigo, y estado aquí demasiado tiempo. Juntos a lo mejor podemos buscar nuestro camino a un lugar seguro. Debemos encontrar la llave que abre la puerta del centro del laberinto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Choice \"Vayamos juntos.\" 1 \"Sólo uno de los dos puede sobrevivir. Seré yo.\" 2"
+  }
+]

@@ -1,0 +1,307 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "visto a mi marido",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1722312071209626294",
+    "prev_id": "",
+    "next_id": "30196606222514925",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "deldrise andoren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Le MATASTE? ¿Mataste a mi MARIDO? ¡Oh no! ¡Esto no era lo que yo quería! ¡Desearía no haberte visto jamás! ¡Fuera de aquí %PCRace!  FUERA ¡Ahora!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Adulterer",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Adulterer\" 160\r\nmoddisposition -20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30196606222514925",
+    "prev_id": "1722312071209626294",
+    "next_id": "9015228642467718703",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "deldrise andoren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Le reconocí! ¡Ese embustero chupa scribs! Bueno, gracias por seguirle por mi, %PCRace. Sólo desearía que también te hubieras cargado a la descarada esa que está viendo, pero no importa. Me encargaré de mi despreciable marido yo misma. Aquí tienes tu recompensa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Adulterer",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "player->AddItem \"Gold_001\" 250\r\nmoddisposition 20\r\nJournal \"MS_Adulterer\" 150\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9015228642467718703",
+    "prev_id": "30196606222514925",
+    "next_id": "21740212341063352",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "deldrise andoren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Le reconocí! ¡Ese embustero chupa scribs! Bueno, gracias por seguirle por mi, %PCRace. Sólo desearía que también te hubieras cargado a la descarada esa que está viendo, pero no importa. Me encargaré de mi despreciable marido yo misma. Aquí tienes tu recompensa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Adulterer",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "player->AddItem \"Gold_001\" 250\r\nmoddisposition 20\r\nJournal \"MS_Adulterer\" 150\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21740212341063352",
+    "prev_id": "9015228642467718703",
+    "next_id": "18433130742786819641",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "deldrise andoren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿¡Te cogió?!? ¿¡Me abandona!? ¡Oh no! ¡Eso no es lo que yo quería! ¡Desearía no haberte visto jamás! ¡Fuera de aquí %PCRace! ¡FUERA! ¡Ahora!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Adulterer",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Adulterer\" 170\r\nmoddisposition -20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18433130742786819641",
+    "prev_id": "21740212341063352",
+    "next_id": "2131530243259127870",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "deldrise andoren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Todavía no has sido capaz de encontrar a mi marido? Bueno, sigue intentandolo. Muchos le han visto en los alrededores de la Taberna del Guar Alado por la noche con bastante regularidad, así que prueba allí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Adulterer",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2131530243259127870",
+    "prev_id": "18433130742786819641",
+    "next_id": "11883107511192614755",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "deldrise andoren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quizás puedas averiguar que está haciendo. He oido que a veces se le puede encontrar pasando el rato delante de la Taberna del Guar Alado, haciendo lo que sólo Vivec sabe. Ve para allá y síguele, pero no te acerques demasiado. Si él cree que alguien le esta siguiendo sospechará de mí. Sólo averigua qué está haciendo. Si es una mujer... No lo sé. Haz lo que tengas que hacer. Infórmame cuando hayas acabado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Adulterer\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11883107511192614755",
+    "prev_id": "2131530243259127870",
+    "next_id": "73282772578786031",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "deldrise andoren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, está bien, supongo. Estoy segura que él no me está engañando, ¿verdad? Él no lo haría...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Adulterer\" 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "73282772578786031",
+    "prev_id": "11883107511192614755",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "deldrise andoren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi marido últimamente ha desarrollado el mal hábito de salir ya entrada la noche y no volver hasta la mañana, si es que vuelve. No sé qué pensar. Estoy preocupada de que me este engañando. ¿Crees que puedes encontrarle, seguirle, y hacerme saber que hace?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Adulterer",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "velyna seran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, te ayudaré.\" 1 \"No, lo siento, no tengo tiempo.\" 2"
+  }
+]

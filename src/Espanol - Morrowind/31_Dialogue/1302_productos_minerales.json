@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "productos minerales",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1030219572977232230",
+    "prev_id": "",
+    "next_id": "19844165122300518451",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entre los productos minerales de valor comercial en Vvardenfell se encuentran los siguientes: sales de ceniza, diamante, esmeralda, rubí y la chatarra metálica. La perla no es un producto mineral, pero se incluye tradicionalmente con las gemas debido a su asociación con piedras preciosas y por su valor ornamental.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecaries;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19844165122300518451",
+    "prev_id": "1030219572977232230",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entre los productos minerales de valor comercial en Vvardenfell se encuentran los siguientes: sales de ceniza, diamante, esmeralda, rubí y la chatarra metálica. La perla no es un producto mineral, pero se incluye tradicionalmente con las gemas debido a su asociación con piedras preciosas y por su valor ornamental.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecaries;"
+  }
+]

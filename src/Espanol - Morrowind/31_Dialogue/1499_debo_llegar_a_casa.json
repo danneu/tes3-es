@@ -1,0 +1,223 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "debo llegar a casa",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2095823525176558072",
+    "prev_id": "",
+    "next_id": "2620220904355927702",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "reeh_jah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un día, con esperanza, llegaré allí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 36
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2620220904355927702",
+    "prev_id": "2095823525176558072",
+    "next_id": "6773302951545014614",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "reeh_jah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ayudarme? Esa cosa rara en estas partes, te cuento lo que es. Quizás nos lleves allí, quizás no, pero antes sigo mi camino que dejarles encontrarme aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RunawaySlave\" 30\r\nAddTopic \"Reeh-Jah\"\r\n\"Reeh_Jah\"->AiFollowCell Player \"Ebonheart, Misión Argoniana\" 0, -302, -114, 242, 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6773302951545014614",
+    "prev_id": "2620220904355927702",
+    "next_id": "7926283922611210611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "reeh_jah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! ¡Debería haberte reconocido, caza-recompensas! No me hagas daño. Iré contigo, pero no me hagas más daño.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RunawaySlave\" 35\r\nAddTopic \"Reeh-Jah\"\r\n\"Reeh_Jah\"->AiFollow Player 0, 12409, 48252, 735, 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7926283922611210611",
+    "prev_id": "6773302951545014614",
+    "next_id": "1346910058101422147",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "reeh_jah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vale. No le digas a nadie que me has visto, ¿vale? Ahora me voy.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RunawaySlave\" 36"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1346910058101422147",
+    "prev_id": "7926283922611210611",
+    "next_id": "1014426992663214933",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "reeh_jah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, a casa no. A la Misión Argoniana en Ebonheart antes de que me encuentren, allí es donde debo ir. Los cazadores de Tel Aruhn han salido a buscarme, sin duda. Si encuentran a Reeh-Jah, ¡es mi fin!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RunawaySlave\" 20\r\nChoice \"¿Un esclavo fugitivo? Te ayudaré a llegar a la Misión.\" 1 \"¿Un esclavo fugitivo, eh? Conseguiré algo de dinero por tí en Tel Aruhn. Ven conmigo o te mataré aquí mismo.\" 2 \"Sigue tu camino. No deseo involucrarme en ésto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1014426992663214933",
+    "prev_id": "1346910058101422147",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "reeh_jah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, mi casa.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,3103 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Daynes Redothril: Prestamista",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        69697,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        65,
+        16,
+        1,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 134628,
+        "id": "daynes redothril",
+        "temporary": false,
+        "translation": [
+          -0.6457852,
+          363.66443,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831861
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134629,
+        "id": "redoran guard male",
+        "temporary": false,
+        "translation": [
+          -120.719284,
+          -261.58838,
+          -108.07707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134630,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -369.9683,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -13052.963,
+            56964.89,
+            2682.4832
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.2000003
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134631,
+        "id": "light_de_paper_lantern_01",
+        "temporary": true,
+        "translation": [
+          215.4589,
+          178.90306,
+          116.85984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134632,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -37.331764,
+          135.99062,
+          -77.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134633,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -19.079845,
+          144.33344,
+          -77.75005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134634,
+        "id": "chest_small_01_gold_25",
+        "temporary": true,
+        "translation": [
+          17.164,
+          547.537,
+          -82.042
+        ],
+        "rotation": [
+          6.1959186,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 30
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134635,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          298.0,
+          255.0,
+          -7.8281717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2531853
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134636,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          308.0,
+          195.0,
+          -8.278407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2531853
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134637,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          298.0,
+          216.0,
+          -9.064207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.473185
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134638,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          312.0,
+          225.0,
+          -9.064207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2531853
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134639,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          293.0,
+          183.0,
+          -53.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84000015
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134640,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          298.0,
+          201.0,
+          -53.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4538436
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134641,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          296.86884,
+          286.4922,
+          -60.261936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.723186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134642,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          286.0,
+          237.0,
+          -60.261936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.323186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134643,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          282.26263,
+          300.65692,
+          -60.261936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.223185
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134644,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          297.1896,
+          303.55872,
+          -60.261936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9231853
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134645,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          283.0,
+          258.0,
+          -60.261936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.223185
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134646,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          302.3033,
+          232.09499,
+          -60.261936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.223185
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134647,
+        "id": "active_de_p_bed_13",
+        "temporary": true,
+        "translation": [
+          -210.67224,
+          288.56586,
+          -96.2786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134648,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          55.170628,
+          526.57837,
+          -68.27214
+        ],
+        "rotation": [
+          6.1959186,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134649,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          196.98677,
+          362.61935,
+          -55.457985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134650,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          153.35454,
+          383.7731,
+          -71.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000007
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134651,
+        "id": "misc_com_plate_02",
+        "temporary": true,
+        "translation": [
+          136.34227,
+          342.63394,
+          -70.00568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134652,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          129.75269,
+          358.19275,
+          -70.09326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134653,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          157.09384,
+          332.38248,
+          -70.89087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134654,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          -191.91948,
+          -205.17574,
+          6.019188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134655,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -20.987043,
+          528.20703,
+          -82.07429
+        ],
+        "rotation": [
+          6.1959186,
+          0.0,
+          4.6831865
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134656,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -277.72073,
+          292.4264,
+          -69.15632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 1.1600001,
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134657,
+        "id": "common_shirt_03",
+        "temporary": true,
+        "translation": [
+          257.5147,
+          -101.267746,
+          3.7699718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.075
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134658,
+        "id": "common_skirt_02",
+        "temporary": true,
+        "translation": [
+          297.36768,
+          -18.257225,
+          -87.198166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0499997
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134659,
+        "id": "common_skirt_03",
+        "temporary": true,
+        "translation": [
+          263.93768,
+          -86.151886,
+          -85.74977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0249999
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134660,
+        "id": "common_belt_03",
+        "temporary": true,
+        "translation": [
+          278.51895,
+          -63.31384,
+          -41.03055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9799998
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134661,
+        "id": "common_belt_03",
+        "temporary": true,
+        "translation": [
+          252.60014,
+          -122.922844,
+          4.6468887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0600004
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134662,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          277.4582,
+          -60.171932,
+          3.2124386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999999
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134663,
+        "id": "common_pants_03",
+        "temporary": true,
+        "translation": [
+          301.1083,
+          -18.519455,
+          2.7060146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0106194
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134664,
+        "id": "common_pants_03",
+        "temporary": true,
+        "translation": [
+          310.7123,
+          -1.4688812,
+          3.1711025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1200004
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134665,
+        "id": "common_robe_03",
+        "temporary": true,
+        "translation": [
+          290.09634,
+          -40.073566,
+          -40.239212
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0500002
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134666,
+        "id": "common_robe_03_a",
+        "temporary": true,
+        "translation": [
+          243.62093,
+          -129.39487,
+          -86.08264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0750003
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134667,
+        "id": "common_glove_left_01",
+        "temporary": true,
+        "translation": [
+          254.23987,
+          -99.22767,
+          -85.36798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17500001
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134668,
+        "id": "common_glove_right_01",
+        "temporary": true,
+        "translation": [
+          258.48877,
+          -110.33263,
+          -85.42508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134669,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -291.7403,
+          -45.893326,
+          -22.956074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134670,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -301.62012,
+          -57.796677,
+          -23.1142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134671,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -287.82922,
+          -64.709015,
+          -23.460632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134672,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -276.3571,
+          -85.11052,
+          -34.606148
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134673,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -266.20026,
+          -91.89901,
+          -34.90352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134674,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -277.67017,
+          -99.02856,
+          -34.92787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134675,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -266.31424,
+          -106.42342,
+          -35.25216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831872
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134676,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -243.46254,
+          -164.18958,
+          -41.627914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134677,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -234.86502,
+          -137.91103,
+          -41.887707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134678,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -252.29124,
+          -148.5551,
+          -41.8641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134679,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -226.96031,
+          -152.69081,
+          -41.595985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134680,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -243.48018,
+          -135.97404,
+          -78.37929
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134681,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -246.93752,
+          -169.05711,
+          -78.78885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134682,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -249.93752,
+          -157.05711,
+          -78.611496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.413185
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134683,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -232.93752,
+          -163.05711,
+          -78.82237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134684,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -236.93752,
+          -149.05711,
+          -78.58716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.163187
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134685,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -257.9375,
+          -146.05711,
+          -78.39929
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3531857
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134686,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -277.52255,
+          -106.19767,
+          -86.16948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134687,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -269.34717,
+          -122.12384,
+          -85.82818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134688,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -253.30249,
+          -114.53911,
+          -85.809845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134689,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -281.08542,
+          -67.47996,
+          -86.67401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.098186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134690,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          171.3125,
+          -236.52878,
+          3.245838
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134691,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          136.28876,
+          -284.1129,
+          3.5817773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134692,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          142.74295,
+          -277.3242,
+          19.585247
+        ],
+        "rotation": [
+          4.712389,
+          0.8290314,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134693,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          146.28336,
+          -270.91495,
+          20.585037
+        ],
+        "rotation": [
+          4.712389,
+          0.7853982,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134694,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          156.62195,
+          -254.5432,
+          27.332247
+        ],
+        "rotation": [
+          4.712389,
+          0.7853982,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134695,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          148.75508,
+          -264.4057,
+          27.332563
+        ],
+        "rotation": [
+          4.712389,
+          0.7853982,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134696,
+        "id": "bk_fivesongsofkingwulfharth",
+        "temporary": true,
+        "translation": [
+          153.62628,
+          -259.96103,
+          27.332563
+        ],
+        "rotation": [
+          4.712389,
+          0.7853982,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134697,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          162.33066,
+          -250.90062,
+          20.787184
+        ],
+        "rotation": [
+          4.712389,
+          0.7853982,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134698,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          170.12994,
+          -249.63072,
+          19.583471
+        ],
+        "rotation": [
+          4.712389,
+          0.7853982,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134699,
+        "id": "repair_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -243.905,
+          -137.587,
+          4.251
+        ],
+        "rotation": [
+          0.0,
+          0.017453292,
+          4.934046
+        ],
+        "owner": "daynes redothril",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134700,
+        "id": "repair_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -261.77347,
+          -116.574066,
+          3.3804364
+        ],
+        "rotation": [
+          0.0,
+          0.08726646,
+          1.6196655
+        ],
+        "owner": "daynes redothril",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134701,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          -275.329,
+          -82.735,
+          3.394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134702,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          301.0,
+          251.0,
+          -60.261936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3531847
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134703,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          312.0,
+          191.0,
+          -53.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.223844
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134704,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          43.852436,
+          -11.12904,
+          -51.64833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60499895
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134705,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          282.84283,
+          277.50635,
+          -60.261936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.323186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134706,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          296.04764,
+          229.65738,
+          -9.064207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2531853
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134707,
+        "id": "furn_redoran_shelf1_01",
+        "temporary": true,
+        "translation": [
+          317.62155,
+          237.92392,
+          -68.52713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1684117
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134708,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          319.9487,
+          232.3236,
+          -17.267174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1955504
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134709,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          239.23312,
+          103.50981,
+          168.78868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134710,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          220.10397,
+          273.41437,
+          162.85683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134711,
+        "id": "furn_de_rope2_01",
+        "temporary": true,
+        "translation": [
+          214.1455,
+          185.11128,
+          162.15923
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134712,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -279.41904,
+          106.41017,
+          162.85683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4901161e-08
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134713,
+        "id": "furn_de_rope2_01",
+        "temporary": true,
+        "translation": [
+          -242.86409,
+          187.01196,
+          162.15923
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134714,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -237.73311,
+          272.22855,
+          168.78868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134715,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -3.0657012,
+          357.72464,
+          -130.74289
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.45
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134716,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          110.534134,
+          337.6408,
+          -91.274506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.208187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134717,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          163.15964,
+          375.21008,
+          -99.15204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134718,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          214.22626,
+          424.7452,
+          -95.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134719,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          -4.347188,
+          11.876169,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134720,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          101.190094,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134721,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -15.35168,
+          -140.59741,
+          -130.90881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134722,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -163.6585,
+          218.71237,
+          4.001474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134723,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -271.21863,
+          214.25595,
+          4.001474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134724,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -258.33542,
+          384.0938,
+          -96.97298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134725,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -51.298824,
+          517.089,
+          -82.07429
+        ],
+        "rotation": [
+          6.1959186,
+          0.0,
+          1.475
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134726,
+        "id": "common_skirt_02",
+        "temporary": true,
+        "translation": [
+          307.86237,
+          2.8226318,
+          -86.70376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0499997
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134727,
+        "id": "common_skirt_03",
+        "temporary": true,
+        "translation": [
+          256.32953,
+          -108.473145,
+          -41.56713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8250002
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134728,
+        "id": "common_skirt_03",
+        "temporary": true,
+        "translation": [
+          274.98093,
+          -65.3838,
+          -86.17518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.925
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134729,
+        "id": "common_robe_03",
+        "temporary": true,
+        "translation": [
+          268.13254,
+          -83.2377,
+          -41.581413
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134730,
+        "id": "common_robe_03_a",
+        "temporary": true,
+        "translation": [
+          310.54587,
+          1.1215502,
+          -39.825615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0750003
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134731,
+        "id": "common_robe_03",
+        "temporary": true,
+        "translation": [
+          299.9991,
+          -20.024227,
+          -39.659332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.95
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134732,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          294.86456,
+          -30.953613,
+          3.0496197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134733,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          284.76086,
+          -45.84912,
+          2.7923794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999999
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134734,
+        "id": "common_shirt_03",
+        "temporary": true,
+        "translation": [
+          269.85425,
+          -80.2238,
+          3.1893291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000001
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134735,
+        "id": "common_skirt_03",
+        "temporary": true,
+        "translation": [
+          287.8013,
+          -42.084156,
+          -87.24272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4250001
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134736,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          276.24484,
+          -61.792416,
+          -52.30385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134737,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -270.88535,
+          -93.31825,
+          -52.30385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.075
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134738,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          166.78548,
+          -234.23471,
+          -52.30385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134739,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -324.42017,
+          160.14584,
+          -78.79028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8749999
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134740,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -274.88867,
+          180.20972,
+          -83.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331865
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134741,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -292.4183,
+          38.339504,
+          -78.79028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6749998
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134742,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -184.68175,
+          182.88112,
+          -92.745636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0331855
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134743,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -295.633,
+          90.129,
+          -92.746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2079887
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134744,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -257.94635,
+          147.85356,
+          -109.878006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5499995
+        ],
+        "scale": 0.8,
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134745,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -293.01453,
+          132.41577,
+          -103.09072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.45
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134746,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -232.31412,
+          174.7235,
+          -103.82373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6749997
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134747,
+        "id": "p_slowfall_s",
+        "temporary": true,
+        "translation": [
+          207.70442,
+          -197.69028,
+          -71.196075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1749998
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134748,
+        "id": "p_slowfall_s",
+        "temporary": true,
+        "translation": [
+          210.76663,
+          -179.44351,
+          -71.06647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134749,
+        "id": "p_restore_fatigue_c",
+        "temporary": true,
+        "translation": [
+          189.9363,
+          -208.07207,
+          -70.91068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.558185
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134750,
+        "id": "probe_apprentice_01",
+        "temporary": true,
+        "translation": [
+          178.65515,
+          -218.37659,
+          -86.67811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "daynes redothril",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134751,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          144.0708,
+          -272.91138,
+          -67.82472
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999994
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134752,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          138.872,
+          -273.36597,
+          -81.46154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134753,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          140.51492,
+          -274.1101,
+          -73.83319
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.82499963
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134754,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          154.71628,
+          -236.18529,
+          -74.57138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000002
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134755,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          175.87044,
+          -231.8165,
+          -74.57138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134756,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          195.73288,
+          -193.81206,
+          -34.198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1495573
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134757,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          221.14241,
+          -177.74551,
+          -34.19803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134758,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          203.24934,
+          -171.84425,
+          -34.19803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9581857
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134759,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          214.36961,
+          -185.33266,
+          -34.19803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.608186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134760,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          198.80568,
+          -182.2056,
+          -34.198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1495573
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134761,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          207.44798,
+          -192.99571,
+          -34.198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1495573
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134762,
+        "id": "misc_de_lute_01",
+        "temporary": true,
+        "translation": [
+          174.47058,
+          -224.96176,
+          -38.158733
+        ],
+        "rotation": [
+          0.07499933,
+          0.0,
+          0.77500004
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134763,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          117.208305,
+          -292.75974,
+          -42.117836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134764,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          142.6141,
+          -282.30276,
+          -42.117836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134765,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          124.63935,
+          -275.70926,
+          -42.117836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.733186
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134766,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          131.61035,
+          -288.7193,
+          -42.117836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134767,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          206.415,
+          -173.209,
+          17.585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6755161
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134768,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          193.16153,
+          -184.92207,
+          3.1845891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134769,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          185.21384,
+          -218.3349,
+          2.8636017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134770,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          201.65942,
+          -201.96854,
+          3.1845891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134771,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          300.53,
+          250.173,
+          -110.512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4748032
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134772,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -264.17035,
+          374.13416,
+          -67.977005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.78999984
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134773,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -262.60718,
+          390.39145,
+          -49.645733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17500001
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134774,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -241.96826,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134775,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          311.0,
+          162.0,
+          -44.411034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.663184
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134776,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          27.099255,
+          -2.0382233,
+          -49.673462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749999
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134777,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          13.597026,
+          3.2366142,
+          -52.351074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134778,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          29.243868,
+          -17.154297,
+          -51.556564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134779,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          19.705378,
+          -14.318501,
+          -51.556564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134780,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -4.3649015,
+          -14.874253,
+          -51.576992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134781,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -1.3252808,
+          -2.7179642,
+          -51.576992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134782,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -12.770688,
+          -2.0893974,
+          -51.576992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15000004
+        ],
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134783,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -36.31666,
+          -5.2083125,
+          -51.39253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "scale": 0.67,
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134784,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -63.27535,
+          -12.596769,
+          -48.47899
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "scale": 0.82000005,
+        "owner": "daynes redothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134785,
+        "id": "in_redoran_window_01",
+        "temporary": true,
+        "translation": [
+          193.04828,
+          -239.8421,
+          48.784325
+        ],
+        "rotation": [
+          0.20000051,
+          0.27593365,
+          3.7341192
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134786,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          388.87277,
+          -361.1567,
+          -46.93463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134787,
+        "id": "light_de_paper_lantern_01",
+        "temporary": true,
+        "translation": [
+          -241.50102,
+          192.57602,
+          116.92
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134788,
+        "id": "repair_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -238.911,
+          -157.857,
+          3.723
+        ],
+        "rotation": [
+          0.0,
+          0.017453292,
+          1.4398966
+        ],
+        "owner": "daynes redothril",
+        "health_left": 20,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Daynes Redothril: Prestamista",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -6,
+          -282,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          160,
+          -82,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -164,
+          -86,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          188,
+          192,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -189,
+          71,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2,
+          311,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -152,
+          437,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYVQEA8A4AAAABAAAAAgACAAAAAwABAAAABAUGAAAABQAAAAQAP40YKmswygCQ"
+  }
+]

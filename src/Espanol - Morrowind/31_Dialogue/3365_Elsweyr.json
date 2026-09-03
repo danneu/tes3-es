@@ -1,0 +1,176 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Elsweyr",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20351268971232418370",
+    "prev_id": "",
+    "next_id": "6583216512092121740",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Khajiitas de las junglas sureñas y cuencas de río de Elsweyr habitan ciudades con antigua tradición mercantil y estable aristocracia agraria basada en plantaciones de caña de azúcar y arroz salado. Los nómadas tribales Khajiitas de las secas estepas y pastizales norteños son agresivos y territoriales asaltantes tribales periódicamente unidos por jefes tribales. Aunque en el sur han adoptado rápidamente las formas Imperiales, las tribus nómadas del norte se aferran a sus bárbaras tradiciones bélicas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6583216512092121740",
+    "prev_id": "20351268971232418370",
+    "next_id": "15208233622466731668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "jobasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es el hogar de los Khajiitas. Quizás %Name vuelva algún día.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15208233622466731668",
+    "prev_id": "6583216512092121740",
+    "next_id": "1738223040718611553",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Khajiitas de las junglas sureñas y cuencas de río de Elsweyr habitan ciudades con antigua tradición mercantil y estable aristocracia agraria basada en plantaciones de caña de azúcar y arroz salado. Los nómadas tribales Khajiitas de las secas estepas y pastizales norteños son agresivos y territoriales asaltantes tribales periódicamente unidos por jefes tribales. Aunque en el sur han adoptado rápidamente las formas Imperiales, las tribus nómadas del norte se aferran a sus bárbaras tradiciones bélicas.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1738223040718611553",
+    "prev_id": "15208233622466731668",
+    "next_id": "391292302890118000",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Khajiitas de las junglas sureñas y cuencas de río de Elsweyr habitan ciudades con antigua tradición mercantil y estable aristocracia agraria basada en plantaciones de caña de azúcar y arroz salado. Los nómadas tribales Khajiitas de las secas estepas y pastizales norteños son agresivos y territoriales asaltantes tribales periódicamente unidos por jefes tribales. Aunque en el sur han adoptado rápidamente las formas Imperiales, las tribus nómadas del norte se aferran a sus bárbaras tradiciones bélicas.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "391292302890118000",
+    "prev_id": "1738223040718611553",
+    "next_id": "12225288403258219610",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Khajiitas de las junglas sureñas y cuencas de río de Elsweyr habitan ciudades con antigua tradición mercantil y estable aristocracia agraria basada en plantaciones de caña de azúcar y arroz salado. Los nómadas tribales Khajiitas de las secas estepas y pastizales norteños son agresivos y territoriales asaltantes tribales periódicamente unidos por jefes tribales. Aunque en el sur han adoptado rápidamente las formas Imperiales, las tribus nómadas del norte se aferran a sus bárbaras tradiciones bélicas.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12225288403258219610",
+    "prev_id": "391292302890118000",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Khajiitas de las junglas sureñas y cuencas de río de Elsweyr habitan ciudades con antigua tradición mercantil y estable aristocracia agraria basada en plantaciones de caña de azúcar y arroz salado. Los nómadas tribales Khajiitas de las secas estepas y pastizales norteños son agresivos y territoriales asaltantes tribales periódicamente unidos por jefes tribales. Aunque en el sur han adoptado rápidamente las formas Imperiales, las tribus nómadas del norte se aferran a sus bárbaras tradiciones bélicas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  }
+]

@@ -1,0 +1,1462 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sadrith Mora, Casa de Urtisa Romayn",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1122867,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        45,
+        55,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        51,
+        34,
+        17,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 45619,
+        "id": "urtisa romayn",
+        "temporary": false,
+        "translation": [
+          -38.26187,
+          -102.92538,
+          131.60782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45620,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          352.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            147096.16,
+            34671.242,
+            846.0479
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.383186
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45621,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -11.984012,
+          -24.204102,
+          201.904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45622,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -37.90452,
+          -20.480457,
+          188.31996
+        ],
+        "rotation": [
+          0.0,
+          4.8831854,
+          4.1831865
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45623,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          21.925394,
+          -4.428126,
+          192.50996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45624,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -30.525755,
+          33.92588,
+          192.50996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45625,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -48.91943,
+          -5.922478,
+          201.83028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45626,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -37.225613,
+          11.900091,
+          201.904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.099999
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45627,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          0.12281442,
+          26.52348,
+          133.65207
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          4.712389
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45628,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          8.733742,
+          -39.24093,
+          184.64091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45629,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -8.546638,
+          25.522573,
+          185.37717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45630,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -152.09549,
+          139.14809,
+          163.25436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.097788
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45631,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -115.629036,
+          173.58527,
+          163.25433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45632,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -176.49004,
+          95.1103,
+          134.95877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45633,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -182.86473,
+          98.832756,
+          143.29677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45634,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -106.150246,
+          136.37982,
+          154.155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2577178
+        ],
+        "scale": 1.22,
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45635,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -153.67223,
+          -170.97273,
+          433.31882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45636,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          37.554966,
+          -253.8364,
+          526.7786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5581846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45637,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -207.47653,
+          -11.753857,
+          453.71664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45638,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -221.9567,
+          -28.23463,
+          453.71664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45639,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -235.8408,
+          -26.569742,
+          453.39444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45640,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -211.94362,
+          3.5968585,
+          468.62735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999983
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45641,
+        "id": "de_drawers_02_fcommonde",
+        "temporary": true,
+        "translation": [
+          132.45663,
+          -205.05801,
+          442.72217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831876
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45642,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          92.69235,
+          -207.94011,
+          490.5072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45643,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          110.24905,
+          -219.65662,
+          490.11545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45644,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          153.0641,
+          -202.59079,
+          489.47748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45645,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          169.83862,
+          -192.08647,
+          489.47748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45646,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          134.62439,
+          -191.38481,
+          490.23566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45647,
+        "id": "apparatus_a_spipe_01",
+        "temporary": true,
+        "translation": [
+          -242.09244,
+          -107.76221,
+          392.8745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45648,
+        "id": "com_sack_01_moon sugar5",
+        "temporary": true,
+        "translation": [
+          -162.57419,
+          -199.86197,
+          399.79587
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45649,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45650,
+        "id": "in_t_housepod_2flr_stair",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45651,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -168.83917,
+          107.26513,
+          398.94272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45652,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          97.72573,
+          3.298446,
+          398.94272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45653,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -4.46476,
+          -5.347906,
+          398.94272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45654,
+        "id": "in_t_railing_pole",
+        "temporary": true,
+        "translation": [
+          -229.54178,
+          185.66429,
+          395.49756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45655,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -100.03,
+          34.15373,
+          398.94272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45656,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          -20.314178,
+          -2.283458,
+          157.1628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45657,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          34.37295,
+          -31.26454,
+          160.96397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0146008
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45658,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -25.756447,
+          69.39926,
+          160.96397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.997786
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45659,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -78.60918,
+          21.593706,
+          161.05261
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3727875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45660,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -226.05327,
+          -8.465676,
+          423.86414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45661,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          102.02769,
+          375.7203,
+          123.41928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45662,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          496.56964,
+          -231.63745,
+          472.83716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45663,
+        "id": "light_de_lantern_07",
+        "temporary": true,
+        "translation": [
+          -236.23152,
+          4.835529,
+          489.9289
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45664,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          36.56787,
+          -63.54223,
+          125.43079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45665,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          42.98625,
+          152.02779,
+          151.99786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5827181
+        ],
+        "scale": 1.09,
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45666,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          32.236504,
+          189.02963,
+          170.88477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.07500003
+        ],
+        "scale": 1.0300001,
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45667,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -84.49989,
+          194.93613,
+          151.99786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9827181
+        ],
+        "scale": 1.09,
+        "owner": "urtisa romayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45668,
+        "id": "furn_de_rug_01",
+        "temporary": true,
+        "translation": [
+          64.04673,
+          -105.89945,
+          393.53387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8081858
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45669,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -4.30528,
+          -266.53925,
+          416.75888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22499895
+        ],
+        "scale": 1.08,
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45670,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -248.30807,
+          -73.78306,
+          420.1102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6500001
+        ],
+        "scale": 1.3900001,
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45671,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          94.12714,
+          -247.86804,
+          502.24686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45672,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          106.22233,
+          -243.00351,
+          497.88104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45673,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -53.045494,
+          -259.77902,
+          420.1102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ],
+        "scale": 1.3900001,
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45674,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -137.928,
+          -164.253,
+          414.121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.757841
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45675,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -126.46861,
+          -168.39558,
+          414.12143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583185
+        ],
+        "scale": 1.2600001,
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45676,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -210.29889,
+          -28.526426,
+          453.0909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3331847
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45677,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -199.12473,
+          -33.274307,
+          453.21634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5750003
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45678,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -203.38254,
+          -27.713062,
+          453.33224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45679,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -206.13417,
+          -33.142174,
+          453.33224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45680,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -210.8058,
+          -34.3903,
+          453.33224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2081857
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45681,
+        "id": "misc_de_drum_01",
+        "temporary": true,
+        "translation": [
+          -132.09961,
+          -109.482346,
+          408.3017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4581857
+        ],
+        "scale": 1.19,
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45682,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -41.59024,
+          37.100754,
+          704.9663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3331857
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45683,
+        "id": "flora_bc_vine_05",
+        "temporary": true,
+        "translation": [
+          -6.1924734,
+          -54.955547,
+          702.3647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45684,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -57.76278,
+          104.331375,
+          587.90436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45685,
+        "id": "flora_bc_vine_05",
+        "temporary": true,
+        "translation": [
+          -62.00422,
+          130.55579,
+          604.5303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45686,
+        "id": "misc_de_drum_02",
+        "temporary": true,
+        "translation": [
+          -150.12802,
+          -87.625534,
+          404.584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.958186
+        ],
+        "scale": 1.12,
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45687,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          82.842,
+          162.664,
+          169.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75049156
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45688,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          32.68391,
+          -11.532133,
+          657.39014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45689,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -202.01393,
+          -122.21477,
+          437.40674
+        ],
+        "rotation": [
+          5.983186,
+          5.983186,
+          0.8000001
+        ],
+        "owner": "urtisa romayn",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sadrith Mora, Casa de Urtisa Romayn",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 12
+    },
+    "points": [
+      {
+        "location": [
+          -97,
+          -56,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          100,
+          -96,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          244,
+          54,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          52,
+          228,
+          311
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -134,
+          196,
+          247
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -201,
+          44,
+          183
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -126,
+          -115,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          86,
+          -117,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          145,
+          6,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -27,
+          -143,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          200,
+          -47,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -6,
+          -144,
+          394
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY5QEAJAIYAAAAAQAAAAsACgMCAAAABAUGCQAAAAgHAQAAAAABAAAACgBbpQALO/NdyQoye8liZlaQ2UsWA0AC"
+  }
+]

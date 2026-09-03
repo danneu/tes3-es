@@ -1,0 +1,1245 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Vivec",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24751243121729526233",
+    "prev_id": "",
+    "next_id": "13484212942199514461",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Ciudad de Vivec, en honor a Vivec, un dios viviente de Morrowind, es el asentamiento más grande de Vvardenfell y una de las mayores ciudades del Este. Coge el zancador de ciénagas de Balmora a Vivec; es rápido, barato y seguro. O, si te sientes aventurero, ve por el camino al sur de Balmora, pasa Pelagiad, por las Islas Ascadian hasta Vivec. Ten cuidado. Es fácil perder el camino o toparte con bestias cuando viajas de noche o con mal tiempo. Viaja de día para evitar perderte. O ser asesinado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;caius cosades"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13484212942199514461",
+    "prev_id": "24751243121729526233",
+    "next_id": "222701831725519877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec está al sur en el camino desde Pelagiad. Es el asentamiento más grande de Vvardenfell y uno de los mayores del Este. Construida en la Bahía Norvayn, rodeada de agua, la ciudad es un grupo de grandes edificios llamados 'cantones'. La Gran Catedral y el palacio de Vivec son visitados por cientos de turistas y peregrinos diariamente. Los extranjeros se confinan en el Cantón Extranjero y los nativos viven, compran y hacen su trabajo en los complejos de las Grandes Casas y los cantones residenciales.",
+    "filters": [],
+    "script_text": "ShowMap Vivec"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "222701831725519877",
+    "prev_id": "13484212942199514461",
+    "next_id": "3008815826204968672",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Vivec es un amante tanto de las palabras como de los actos, y un maestro de las armas y la poesía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3008815826204968672",
+    "prev_id": "222701831725519877",
+    "next_id": "6572125922813462",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Vivec es un amante tanto de las palabras como de los actos, y un maestro de las armas y la poesía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6572125922813462",
+    "prev_id": "3008815826204968672",
+    "next_id": "1351879991325531273",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Vivec es un amante tanto de las palabras como de los actos, y un maestro de las armas y la poesía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1351879991325531273",
+    "prev_id": "6572125922813462",
+    "next_id": "1833563263051111969",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Vivec es un amante tanto de las palabras como de los actos, y un maestro de las armas y la poesía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1833563263051111969",
+    "prev_id": "1351879991325531273",
+    "next_id": "2714281522944623022",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una vez bravo y honorable, y astuto y retorcido, Lord Vivec es una rara combinación de las virtudes del flamante aventurero y del prudente hombre de estado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2714281522944623022",
+    "prev_id": "1833563263051111969",
+    "next_id": "151622255431977356",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una vez bravo y honorable, y astuto y retorcido, Lord Vivec es una rara combinación de las virtudes del flamante aventurero y del prudente hombre de estado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "151622255431977356",
+    "prev_id": "2714281522944623022",
+    "next_id": "3051918397234284868",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una vez bravo y honorable, y astuto y retorcido, Lord Vivec es una rara combinación de las virtudes del flamante aventurero y del prudente hombre de estado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3051918397234284868",
+    "prev_id": "151622255431977356",
+    "next_id": "26742123683064716789",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una vez bravo y honorable, y astuto y retorcido, Lord Vivec es una rara combinación de las virtudes del flamante aventurero y del prudente hombre de estado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26742123683064716789",
+    "prev_id": "3051918397234284868",
+    "next_id": "1421706222274548",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec fue el caballero más galante y el más sutil pícaro del Primer Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1421706222274548",
+    "prev_id": "26742123683064716789",
+    "next_id": "1204617532241585110",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec fue el caballero más galante y el más sutil pícaro del Primer Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1204617532241585110",
+    "prev_id": "1421706222274548",
+    "next_id": "824310261181212789",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec fue el caballero más galante y el más sutil pícaro del Primer Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "824310261181212789",
+    "prev_id": "1204617532241585110",
+    "next_id": "16285227431144530493",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec fue el caballero más galante y el más sutil pícaro del Primer Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16285227431144530493",
+    "prev_id": "824310261181212789",
+    "next_id": "21647300232692430593",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Vivec el Poeta es uno de los tres Reyes-Dioses Inmortales de Morrowind, un Pilar del Tribunal y el patrón de Artistas y Pícaros.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21647300232692430593",
+    "prev_id": "16285227431144530493",
+    "next_id": "7622167421332318800",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Vivec el Poeta es uno de los tres Reyes-Dioses Inmortales de Morrowind, un Pilar del Tribunal y el patrón de Artistas y Pícaros.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7622167421332318800",
+    "prev_id": "21647300232692430593",
+    "next_id": "31104199942658214509",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Vivec el Poeta es uno de los tres Reyes-Dioses Inmortales de Morrowind, un Pilar del Tribunal y el patrón de Artistas y Pícaros.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31104199942658214509",
+    "prev_id": "7622167421332318800",
+    "next_id": "309163173141058809",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Vivec el Poeta es uno de los tres Reyes-Dioses Inmortales de Morrowind, un Pilar del Tribunal y el patrón de Artistas y Pícaros.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309163173141058809",
+    "prev_id": "31104199942658214509",
+    "next_id": "7458131932485321202",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec es una ciudad formada por 9 cantones, pequeños pueblos por sí mismos. Cada Gran Casa tiene su cantón y los extranjeros tienen el suyo: el Cuartel Extranjero. El Coliseo es para entretenimientos públicos. Los plebeyos y mendigos viven en el Cantón de San Olms y de San Delyn. Pero ante todo, es la ciudad santa de Lord Vivec. El Ministerio de la Verdad, la prisión del Templo, está suspendido sobre el gran templo de la Gran Catedral, las Salas de la Sabiduría y de la Justicia y el Palacio de Lord Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7458131932485321202",
+    "prev_id": "309163173141058809",
+    "next_id": "29669266992000011628",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Ciudad de Vivec es la gran ciudad en la laguna al este de Ebonheart. Ve al norte desde Ebonheart a pie, cruza el puente hasta el Complejo Hlaalu de Vivec, deja atrás el Complejo Redoran. Desde allí puedes dirigirte al sur al Cantón de San Delyn y el de San Olms o al norte al Cuartel Extranjero. Hay un puerto de zancador de ciénagas y un muelle marítimo al norte del Cuartel Extranjero y el guía del gremio puede transportarte desde el Gremio de Magos en el Cuartel Extranjero.",
+    "filters": [],
+    "script_text": "ShowMap Vivec"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29669266992000011628",
+    "prev_id": "7458131932485321202",
+    "next_id": "25091261493003117727",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Ciudad de Vivec es la población más grande de Vvardenfell y una de las ciudades más grandes del Este. Cada uno de los grandes cantones tiene el tamaño de una ciudad por sí misma. La Gran Catedral y el palacio de Vivec son visitados por cientos de turistas y peregrinos a diario. Los ciudadanos atestan el Coliseo para ver atracciones y juegos de guerra. Muchos extranjeros se confinan en el Cantón Extranjero. Los nativos viven y trabajan en los complejos de las Grandes Casas y los cantones residenciales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25091261493003117727",
+    "prev_id": "29669266992000011628",
+    "next_id": "177446325768895",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los ciudadanos atestan el Coliseo de Vivec para presenciar atracciones y juegos de guerra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "177446325768895",
+    "prev_id": "25091261493003117727",
+    "next_id": "6686174191740214530",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los ciudadanos atestan el Coliseo de Vivec para presenciar atracciones y juegos de guerra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6686174191740214530",
+    "prev_id": "177446325768895",
+    "next_id": "4267124541568322848",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Gran Catedral y el palacio de Vivec son visitados por cientos de turistas y peregrinos diariamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4267124541568322848",
+    "prev_id": "6686174191740214530",
+    "next_id": "24619185202922516239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Gran Catedral y el palacio de Vivec son visitados por cientos de turistas y peregrinos diariamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24619185202922516239",
+    "prev_id": "4267124541568322848",
+    "next_id": "828562152780130865",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los extranjeros se confinan en su mayor parte en el Cantón Extranjero de Vivec, mientras que los nativos viven, compran y tienen su trabajo en los complejos de las Grandes Casas y los cantones residenciales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "828562152780130865",
+    "prev_id": "24619185202922516239",
+    "next_id": "23716223691081530972",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los extranjeros se confinan en su mayor parte en el Cantón Extranjero de Vivec, mientras que los nativos viven, compran y tienen su trabajo en los complejos de las Grandes Casas y los cantones residenciales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23716223691081530972",
+    "prev_id": "828562152780130865",
+    "next_id": "23819240741756818793",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cada uno de los grandes cantones de Vivec es del tamaño de una ciudad completa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23819240741756818793",
+    "prev_id": "23716223691081530972",
+    "next_id": "2666912445519215521",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cada uno de los grandes cantones de Vivec es del tamaño de una ciudad completa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2666912445519215521",
+    "prev_id": "23819240741756818793",
+    "next_id": "25734105262619529174",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Ciudad de Vivec es la población más grande de Vvardenfell y una de las ciudades más grandes del Este.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25734105262619529174",
+    "prev_id": "2666912445519215521",
+    "next_id": "29424269942498324761",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Ciudad de Vivec es el asentamiento más grande de Vvardenfell y una de las ciudades más grandes del Este.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29424269942498324761",
+    "prev_id": "25734105262619529174",
+    "next_id": "78621792825822929",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La ciudad de Vivec se encuentra en la región de las Islas Ascadian de Vvardenfell, en la costa sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "78621792825822929",
+    "prev_id": "29424269942498324761",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La ciudad de Vivec se encuentra en la región de las Islas Ascadian de Vvardenfell, en la costa sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;scout; savant;"
+  }
+]

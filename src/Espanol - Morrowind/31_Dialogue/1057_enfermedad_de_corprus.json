@@ -1,0 +1,784 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "enfermedad de corprus",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2654219887316962925",
+    "prev_id": "",
+    "next_id": "1526310258128234794",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ves? Ya no hay síntomas. Asombroso. Yo también estoy un poco sorprendido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; Journal \"A2_3_CorprusCure\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1526310258128234794",
+    "prev_id": "2654219887316962925",
+    "next_id": "22065221482166914792",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, sí. Lo sé. Has pillado la enfermedad de corprus. ¿Pero conseguiste las botas que te dije? Porque no voy a darte ninguna poción hasta que me hayas dado las botas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; Journal \"A2_3_CorprusCure\" >= 25; \r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22065221482166914792",
+    "prev_id": "1526310258128234794",
+    "next_id": "2243271898244639",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esa es una historia fascinante que contar. Veamos. Podrías ser el Nerevarine. No significa nada, por supuesto. Las víctimas de corprus tienen toda clase de falsas ilusiones. Pero... déjame pensar...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; 1; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2243271898244639",
+    "prev_id": "22065221482166914792",
+    "next_id": "251914210943025613",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo una poción. En teoría debería curar el corprus. Pero no funciona. Probablemente te mate. Mató a todos mis sujetos de prueba. Pero no tienes nada que perder. Antes de dártela, quiero que eches un ojo abajo, en el Corprusarium. Mira lo que te espera si no te tomas la poción. Y ya que vas, quiero que cojas un par de botas de una víctima, se llama Yagrum Bagarn. Mi paciente más viejo. Un tipo mañoso, arregla cosas para mí. Trae las botas y entonces podrás tener la poción.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; 3; \r\nJournal \"A2_3_CorprusCure\" 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "251914210943025613",
+    "prev_id": "2243271898244639",
+    "next_id": "9480233551374413",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Profecías Nerevarine. Sólo supersticiones Ashlander. O quizás no. Nunca puedo decir dónde se relaciona a Azura con la profecía. Hmm. Déjame pensar...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; 2; \r\nChoice \"Continúa.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9480233551374413",
+    "prev_id": "251914210943025613",
+    "next_id": "23639108742988324234",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo una poción. En teoría debería curar el corprus. Pero no funciona. Probablemente te mate. Mató a todos mis sujetos de prueba. Pero no tienes nada que perder. Antes de dártela, quiero que eches un ojo abajo, en el Corprusarium. Mira lo que te espera si no te tomas la poción. Y ya que vas, quiero que cojas un par de botas de una víctima, se llama Yagrum Bagarn. Mi paciente más viejo. Un tipo mañoso, arregla cosas para mí. Trae las botas y entonces podrás tener la poción.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; 4; \r\nJournal \"A2_3_CorprusCure\" 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23639108742988324234",
+    "prev_id": "9480233551374413",
+    "next_id": "10333700696417663",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué interesante! ¿Sabías que el corprus te hace inmune a la enfermedad? ¿Has oído hablar alguna vez acerca de las profecías del Nerevarine? Los Ashlanders dicen que el Nerevarine será inmune a la enfermedad. Siempre he pensado: \"Quizás tenga al Nerevarine abajo, en mi Corprusarium, y ni siquiera lo sé.\" Ja, ja. El Nerevarine es un gordo y repugnante monstruo corprus, y está tan loco como una rata de pantano. ¿No sería eso divertido?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; PC got corprus from Dagoth Gares; \r\nChoice \"Le explicas que puede que tú cumplas las profecías Nerevarine.\" 1 \"Le dices que no sabes nada acerca de las profecías Nerevarine.\" 2\r\nJournal \"A2_3_CorprusCure\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10333700696417663",
+    "prev_id": "23639108742988324234",
+    "next_id": "787955341383422622",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. La enfermedad divina no puede curarse. Y el Templo exigirá que seas recluido aquí, en mi Corprusarium, para proteger la salud de los demás. Una pena. Mejor tenías que poner tus asuntos en orden. El transcurso de la enfermedad varía. A veces es rápido, otras veces muy lento. Me daría prisa, si fuese tú. Ahora, discúlpame.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; PC has corprus BEFORE he gets it from Dagoth Gares; \r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "787955341383422622",
+    "prev_id": "10333700696417663",
+    "next_id": "2670222922968728076",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uupse fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La enfermedad toma muchas formas. Para algunos, el proceso es rápido y terrible. Para otros, los efectos sobre la mente y el cuerpo son muy lentos. Es una extraordinaria aflicción, en cuanto que una vez contraído el Corprus, uno es completamente inmune a cualquier otra enfermedad. Siempre hemos albergado la esperanza de que nuestra investigación nos permita aislar las facetas beneficiosas del corprus, pero, ¡vaya!, no hemos tenido éxito.",
+    "filters": [],
+    "script_text": ";Uupse Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2670222922968728076",
+    "prev_id": "787955341383422622",
+    "next_id": "28768140802897712352",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "delte fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquellos con la enfermedad de corprus van al Corprusarium. Para llegar allí, sigue hacia abajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Delte Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28768140802897712352",
+    "prev_id": "2670222922968728076",
+    "next_id": "215284459151965336",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "beyte fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo aquel que coge la enfermedad de corprus viene a nuestro Corprusarium. No es muy agradable, pero al menos son alimentados y cuidados.",
+    "filters": [],
+    "script_text": ";Beyte Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215284459151965336",
+    "prev_id": "28768140802897712352",
+    "next_id": "286931597882510575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alfe fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si has contraído la enfermedad, baja a la mazmorra con todos los demás monstruos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Alfe Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "286931597882510575",
+    "prev_id": "215284459151965336",
+    "next_id": "29426140982889710581",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raesa pullia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído de la enfermedad de corprus. La carne del soldado estaba hinchada y cubierta de bultos. Sus huesos torcidos perdieron su forma. Se hablaba a sí mismo, como en un sueño. Al principio no le reconocimos, salvo por sus ropajes y armadura. El capellán del fuerte probó hechizos y pociones, pero no pudo curar la enfermedad. Murió poco después de llegar al fuerte. No nos percatamos de lo rápido que mata el corprus. Las tropas parecen agitadas. Estoy algo preocupada, a decir verdad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29426140982889710581",
+    "prev_id": "286931597882510575",
+    "next_id": "165819908269819515",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la enfermedad de corprus. Es una rara enfermedad que normalmente vuelve locas a sus víctimas y causa terribles y deformes bultos en el cuerpo. No sé mucho de eso. Consultaré a mis informantes, y veré cómo curarla. Mientras tanto, podemos discutir tus ordenes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "165819908269819515",
+    "prev_id": "29426140982889710581",
+    "next_id": "8297177471001729027",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé mucho. Nunca he visto un caso en persona. Puedes cogerla por contacto con los monstruos de la Montaña Roja que llaman 'bestias corprus'. Creo que es como una enfermedad de plaga, sólo que peor. Normalmente vuelve locas a sus víctimas y provoca terribles deformidades en el cuerpo. Preguntaré a mis informantes, y averiguaré cómo curarla. Mientras tanto, sigue con tus ordenes. No sé qué más hacer.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8297177471001729027",
+    "prev_id": "165819908269819515",
+    "next_id": "17705199432866425078",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero no podemos ayudarte. No podemos curar el corprus. Las víctimas deben ir al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Te volverás loco, y tu cuerpo engordará y se desfigurará con bultos antinaturales. Siempre es fatal. A veces progresa lentamente, otras veces es cuestión de días. No hay esperanza. Ve al Corprusarium, o puede que contagies la enfermedad a otros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17705199432866425078",
+    "prev_id": "8297177471001729027",
+    "next_id": "29922180611933810306",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero no podemos ayudarte. No podemos curar el corprus. Las víctimas deben ir al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Te volverás loco, y tu cuerpo engordará y se desfigurará con bultos antinaturales. Siempre es fatal. A veces progresa lentamente, otras veces es cuestión de días. No hay esperanza. Ve al Corprusarium, o puede que contagies la enfermedad a otros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29922180611933810306",
+    "prev_id": "17705199432866425078",
+    "next_id": "21555197272276730297",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero no podemos ayudarte. No podemos curar el corprus. Las víctimas deben ir al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Te volverás loco, y tu cuerpo engordará y se desfigurará con bultos antinaturales. Siempre es fatal. A veces progresa lentamente, otras veces es cuestión de días. No hay esperanza. Ve al Corprusarium, o puede que contagies la enfermedad a otros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21555197272276730297",
+    "prev_id": "29922180611933810306",
+    "next_id": "63112098949915328",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Corprus es una rara forma de enfermedad de plaga. A veces los cruzados la pillan por luchar contra monstruos corprus en el interior del Vallado Espiritual. No podemos curarla. Sus víctimas son enviadas al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Se vuelven locos y el cuerpo se hincha y desfigura con bultos anormales. Siempre es fatal. A veces progresa lentamente y otras veces es cuestión de días.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "63112098949915328",
+    "prev_id": "21555197272276730297",
+    "next_id": "1888110103233583886",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maela kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Corprus es una rara forma de enfermedad de plaga. A veces los cruzados la pillan por luchar contra monstruos corprus en el interior del Vallado Espiritual. No podemos curarla. Sus víctimas son enviadas al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Se vuelven locos y el cuerpo se hincha y desfigura con bultos anormales. Siempre es fatal. A veces progresa lentamente y otras veces es cuestión de días.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1888110103233583886",
+    "prev_id": "63112098949915328",
+    "next_id": "5489153242238223035",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vala catraso",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Corprus es una rara forma de enfermedad de plaga. A veces los cruzados la pillan por luchar contra monstruos corprus en el interior del Vallado Espiritual. No podemos curarla. Sus víctimas son enviadas al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Se vuelven locos y el cuerpo se hincha y desfigura con bultos anormales. Siempre es fatal. A veces progresa lentamente y otras veces es cuestión de días.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5489153242238223035",
+    "prev_id": "1888110103233583886",
+    "next_id": "2197315804952815701",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Corprus es una rara forma de enfermedad de plaga. A veces los cruzados la pillan por luchar contra monstruos corprus en el interior del Vallado Espiritual. No podemos curarla. Sus víctimas son enviadas al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Se vuelven locos y el cuerpo se hincha y desfigura con bultos anormales. Siempre es fatal. A veces progresa lentamente y otras veces es cuestión de días.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2197315804952815701",
+    "prev_id": "5489153242238223035",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Corprus es una rara forma de enfermedad de plaga. A veces los cruzados la pillan por luchar contra monstruos corprus en el interior del Vallado Espiritual. No podemos curarla. Sus víctimas son enviadas al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Se vuelven locos y el cuerpo se hincha y desfigura con bultos anormales. Siempre es fatal. A veces progresa lentamente y otras veces es cuestión de días.",
+    "filters": [],
+    "script_text": ""
+  }
+]

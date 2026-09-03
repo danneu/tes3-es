@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Mina de Huevos Shulk",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1245030434536711698",
+    "prev_id": "",
+    "next_id": "311454704584212432",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mina está a poca distancia al suroeste de Balmora, en los riscos al oeste del Rio Odai. El viejo puente suspendido que cruza el Odai está justo al sureste de la entrada de la mina. Una senda lleva a través de una brecha en las montañas desde el camino Pelagiad-Balmora, pero el desvío no está señalizado. Más fácil sería ir todo el camino a Balmora, ir al sur desde la puerta junto al puerto del zancador, subir por el cerro, con el rio a tu izquierda. Busca el fuego del campamento minero en la entrada.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "311454704584212432",
+    "prev_id": "1245030434536711698",
+    "next_id": "3009916962322256274",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te dije cómo ir allí. Y no me gusta repetirme.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Egg_Poachers",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3009916962322256274",
+    "prev_id": "311454704584212432",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mina está a poca distancia al suroeste de Balmora, en los escarpados riscos al oeste del Rio Odai. El viejo puente suspendido que cruza el Odai está justo al sureste de la entrada de la mina. Sigue el rio al sur de Balmora hasta que veas el puente delante tuyo. No tienes miedo de nadar un poco, ¿verdad?",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_Egg_Poachers",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal FG_Egg_Poachers 10"
+  }
+]

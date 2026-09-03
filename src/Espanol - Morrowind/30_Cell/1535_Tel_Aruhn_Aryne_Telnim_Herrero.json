@@ -1,0 +1,1482 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Aruhn, Aryne Telnim: Herrero",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1513239,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        23,
+        23,
+        23,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 26754,
+        "id": "aryne telnim",
+        "temporary": false,
+        "translation": [
+          -113.98994,
+          103.01459,
+          128.02184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26755,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          352.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            127440.0,
+            47016.0,
+            1000.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.9269907
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26756,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          -101.810974,
+          -21.423496,
+          155.84122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "aryne telnim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26757,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -65.673874,
+          31.397984,
+          155.84122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3123884
+        ],
+        "owner": "aryne telnim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26758,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          -29.536745,
+          84.21949,
+          155.84122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7415922
+        ],
+        "owner": "aryne telnim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26759,
+        "id": "trollbone_shield",
+        "temporary": true,
+        "translation": [
+          -132.63872,
+          -145.28304,
+          213.95915
+        ],
+        "rotation": [
+          0.0,
+          0.1999999,
+          0.4
+        ],
+        "owner": "aryne telnim",
+        "health_left": 360,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26760,
+        "id": "bonemold_gah-julan_cuirass",
+        "temporary": true,
+        "translation": [
+          -104.96486,
+          -163.26195,
+          210.14293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9839969
+        ],
+        "owner": "aryne telnim",
+        "health_left": 510,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26761,
+        "id": "bonemold_gah-julan_cuirass",
+        "temporary": true,
+        "translation": [
+          -97.355,
+          -156.192,
+          254.56602
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8833575
+        ],
+        "owner": "aryne telnim",
+        "health_left": 510,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26762,
+        "id": "iron spear",
+        "temporary": true,
+        "translation": [
+          164.47134,
+          144.54225,
+          176.96974
+        ],
+        "rotation": [
+          4.8831863,
+          0.0,
+          0.0
+        ],
+        "owner": "aryne telnim",
+        "health_left": 250,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26763,
+        "id": "silver sparkskewer",
+        "temporary": true,
+        "translation": [
+          160.04031,
+          148.65813,
+          178.36098
+        ],
+        "rotation": [
+          4.783187,
+          0.0,
+          0.0
+        ],
+        "owner": "aryne telnim",
+        "charge_left": 1101004800,
+        "health_left": 225,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26764,
+        "id": "chest_small_02_gold_25",
+        "temporary": true,
+        "translation": [
+          -206.10509,
+          17.757977,
+          174.05717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831863
+        ],
+        "owner": "aryne telnim",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26765,
+        "id": "silver shortsword",
+        "temporary": true,
+        "translation": [
+          -85.39784,
+          -4.796857,
+          188.97073
+        ],
+        "rotation": [
+          6.2831855,
+          0.0,
+          6.2831855
+        ],
+        "owner": "aryne telnim",
+        "health_left": 270,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26766,
+        "id": "bonemold_armun-an_helm",
+        "temporary": true,
+        "translation": [
+          -134.977,
+          -142.95,
+          260.65723
+        ],
+        "rotation": [
+          0.0,
+          4.683187,
+          3.2006147
+        ],
+        "owner": "aryne telnim",
+        "health_left": 180,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26767,
+        "id": "in_t_housepod_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26768,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -78.991066,
+          -173.11644,
+          198.3635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26769,
+        "id": "Furn_Uni_Spearholder_01",
+        "temporary": true,
+        "translation": [
+          161.51472,
+          139.8502,
+          166.0296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26770,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          11.358341,
+          -0.07651061,
+          120.63458
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26771,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          405.8133,
+          -281.21692,
+          203.7154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26772,
+        "id": "steel dagger",
+        "temporary": true,
+        "translation": [
+          -43.75693,
+          -183.30122,
+          164.90222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.929202
+        ],
+        "owner": "aryne telnim",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26773,
+        "id": "steel mace",
+        "temporary": true,
+        "translation": [
+          -24.302702,
+          -184.17712,
+          166.316
+        ],
+        "rotation": [
+          0.04712389,
+          0.20071286,
+          2.8827677
+        ],
+        "owner": "aryne telnim",
+        "health_left": 1200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26774,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          45.60709,
+          11.43701,
+          402.38657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26775,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -153.58508,
+          97.46877,
+          408.48257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831863
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26776,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -21.555243,
+          85.519905,
+          418.49002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26777,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -83.33127,
+          69.82597,
+          409.80112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26778,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -31.816845,
+          22.817757,
+          365.76593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26779,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -68.45629,
+          -55.966324,
+          404.32004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.082718
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26780,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          57.47008,
+          -70.4165,
+          393.1323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26781,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -86.44815,
+          6.6380787,
+          431.38773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26782,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          28.604229,
+          -150.33507,
+          409.11185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26783,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -56.240322,
+          -50.43626,
+          409.27097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.800001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26784,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          159.05635,
+          109.22744,
+          415.36697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831846
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26785,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -100.79911,
+          69.52551,
+          425.37442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26786,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          150.63373,
+          4.3246994,
+          416.68552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26787,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          88.43028,
+          80.190125,
+          372.65033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26788,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -28.254345,
+          199.36903,
+          411.20444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2995322
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26789,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -81.30283,
+          75.490265,
+          400.0167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.89999896
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26790,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          81.793205,
+          180.18185,
+          438.27216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26791,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -101.31226,
+          172.24113,
+          415.99625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26792,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          -206.49356,
+          16.785883,
+          145.39987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26793,
+        "id": "iron viperaxe",
+        "temporary": true,
+        "translation": [
+          -24.370665,
+          73.82394,
+          190.6635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "aryne telnim",
+        "charge_left": 1117782016,
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26794,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -104.77219,
+          1.4065413,
+          206.25
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26795,
+        "id": "steel longsword",
+        "temporary": true,
+        "translation": [
+          -69.75348,
+          -0.22017807,
+          189.70572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "aryne telnim",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26796,
+        "id": "wooden staff",
+        "temporary": true,
+        "translation": [
+          165.44841,
+          137.8814,
+          176.47147
+        ],
+        "rotation": [
+          5.5831857,
+          4.483186,
+          5.383186
+        ],
+        "owner": "aryne telnim",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26797,
+        "id": "steel tanto",
+        "temporary": true,
+        "translation": [
+          -39.570297,
+          57.865406,
+          189.73247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "aryne telnim",
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26798,
+        "id": "bonemold long bow",
+        "temporary": true,
+        "translation": [
+          -99.45586,
+          -160.26337,
+          165.4806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.099999
+        ],
+        "owner": "aryne telnim",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26799,
+        "id": "grey shaft of nonsense",
+        "temporary": true,
+        "translation": [
+          -4.918733,
+          -211.73543,
+          210.36482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "aryne telnim",
+        "charge_left": 1125515264,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26800,
+        "id": "grey shaft of nonsense",
+        "temporary": true,
+        "translation": [
+          1.9146777,
+          -191.52127,
+          210.36482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "aryne telnim",
+        "charge_left": 1125515264,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26801,
+        "id": "grey shaft of nonsense",
+        "temporary": true,
+        "translation": [
+          -2.7921853,
+          -194.40028,
+          210.36482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "aryne telnim",
+        "charge_left": 1125515264,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26802,
+        "id": "grey shaft of nonsense",
+        "temporary": true,
+        "translation": [
+          -1.7528448,
+          -200.89711,
+          210.36482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "aryne telnim",
+        "charge_left": 1125515264,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26803,
+        "id": "grey shaft of nonsense",
+        "temporary": true,
+        "translation": [
+          -4.21653,
+          -205.77861,
+          210.36482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "aryne telnim",
+        "charge_left": 1125515264,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26804,
+        "id": "fur_helm",
+        "temporary": true,
+        "translation": [
+          -56.574127,
+          -179.86275,
+          262.01096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5000002
+        ],
+        "owner": "aryne telnim",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26805,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          -92.130226,
+          -39.874893,
+          189.0559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ],
+        "owner": "aryne telnim",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26806,
+        "id": "repair_prongs",
+        "temporary": true,
+        "translation": [
+          -101.302414,
+          -27.281235,
+          192.78294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "aryne telnim",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26807,
+        "id": "repair_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -118.566666,
+          -25.93832,
+          189.19246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000037
+        ],
+        "owner": "aryne telnim",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26808,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          -124.95905,
+          66.76413,
+          91.44701
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26809,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          330.04163,
+          14.925064,
+          -95.34625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26810,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          -313.9576,
+          -325.15167,
+          -7.621063
+        ],
+        "rotation": [
+          1.4000001,
+          0.0,
+          4.383188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26811,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -0.061962605,
+          242.37788,
+          324.7689
+        ],
+        "rotation": [
+          0.10000002,
+          3.7831857,
+          5.566373
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26812,
+        "id": "light_de_lantern_08",
+        "temporary": true,
+        "translation": [
+          162.61992,
+          -112.289345,
+          279.62714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26813,
+        "id": "light_de_lantern_08",
+        "temporary": true,
+        "translation": [
+          -232.9252,
+          -62.921543,
+          297.0325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26814,
+        "id": "light_de_candle_01",
+        "temporary": true,
+        "translation": [
+          -72.388,
+          -180.726,
+          225.351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283038
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26815,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          90.132,
+          198.585,
+          250.831
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.982989
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26816,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          -43.2221,
+          23.873749,
+          373.89737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26817,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          166.87549,
+          -113.329994,
+          299.50397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26818,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -228.11171,
+          -62.150833,
+          316.95175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26819,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          250.38425,
+          143.85579,
+          233.61029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26820,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          91.765114,
+          247.33643,
+          376.96942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26821,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -19.078796,
+          -252.82774,
+          348.02466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26822,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -134.80238,
+          -208.79204,
+          338.3879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26823,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -185.39912,
+          131.02824,
+          338.3879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26824,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          92.66001,
+          -246.1455,
+          313.4126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26825,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          217.13422,
+          -175.68306,
+          257.15988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26826,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          29.338795,
+          -215.5545,
+          -201.70631
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000097
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26827,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          55.693382,
+          -196.77806,
+          140.60983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "aryne telnim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26828,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          84.58722,
+          -174.26535,
+          174.25244
+        ],
+        "rotation": [
+          6.0831857,
+          6.0831857,
+          5.4831862
+        ],
+        "owner": "aryne telnim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26829,
+        "id": "chitin boots",
+        "temporary": true,
+        "translation": [
+          -17.779,
+          -198.148,
+          255.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7838001
+        ],
+        "owner": "aryne telnim",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26830,
+        "id": "com_chest_02_v_armor06",
+        "temporary": true,
+        "translation": [
+          150.389,
+          -121.116,
+          150.428
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3998277
+        ],
+        "scale": 1.2600001,
+        "owner": "aryne telnim",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 26831,
+        "id": "de_p_chest_02_aryne",
+        "temporary": true,
+        "translation": [
+          -172.95221,
+          -46.71958,
+          143.80307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.500491
+        ],
+        "scale": 1.2,
+        "owner": "aryne telnim",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Aruhn, Aryne Telnim: Herrero",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          156,
+          2,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -40,
+          -101,
+          124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          90,
+          104,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          6,
+          182,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -92,
+          157,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -154,
+          68,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYJQEAwAwAAAABAAAAAgABAAAAAwQFAAAABAAAAAQAL1nszLpCwgCQ"
+  }
+]

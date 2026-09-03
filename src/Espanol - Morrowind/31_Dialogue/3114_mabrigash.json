@@ -1,0 +1,510 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mabrigash",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13016238062411718801",
+    "prev_id": "",
+    "next_id": "18152138871553111085",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy aquí como prometí. No te preocupes por mí. Ninguna bruja puede retener a un guerrero de verdad por mucho tiempo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_RescueHermit",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18152138871553111085",
+    "prev_id": "13016238062411718801",
+    "next_id": "2398977363820583",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, vamos a viajar juntos hasta el campamento de las Mabrigash.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_RescueHermit",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2398977363820583",
+    "prev_id": "18152138871553111085",
+    "next_id": "70511544391142831",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te demostraré que no temo a ninguna bruja. Te seguiré al campamento de las mabrigash.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal IL_RescueHermit 25\r\nAiFollow Player 0 85344 -3536 640 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "70511544391142831",
+    "prev_id": "2398977363820583",
+    "next_id": "2204152213177024290",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus palabras me conmueven. Te demostraré cómo un verdadero guerrero trata con estas brujas. Te seguiré al campamento de las mabrigash.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal IL_RescueHermit 25\r\nAiFollow Player 0 85344 -3536 640 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2204152213177024290",
+    "prev_id": "70511544391142831",
+    "next_id": "2293719125970827121",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un cazador de los Erabenimsun. He demostrado mi valentía muchas veces contra los belicosos Erabenimsun que creen que todos los pacíficos son cobardes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Choice \"Entonces TIENES miedo.\" 1 \"No importa.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2293719125970827121",
+    "prev_id": "2204152213177024290",
+    "next_id": "24518149913020223724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mimanu probó sus encantos conmigo. La dejé creer que funcionaban y y logré escapar a la mañana siguiente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Choice \"Entonces puedes disfrutar de sus encantos y escapar de nuevo.\" 2 \"No me interesa.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24518149913020223724",
+    "prev_id": "2293719125970827121",
+    "next_id": "53117600474428084",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entonces qué quieres, extranjero?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53117600474428084",
+    "prev_id": "24518149913020223724",
+    "next_id": "576925922481230387",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¿Quieres que vaya a vivir con las brujas? ¿Crees que soy un estúpido como Jocien? ¿Crees que caeré rendido ante sus encantos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "IL_RescueHermit",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice \"¿Tienes miedo de unas cuantas mujeres?\" 4 \"¿Estás seguro de que puedes resistir sus encantos?\" 5 \"No importa.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "576925922481230387",
+    "prev_id": "53117600474428084",
+    "next_id": "21431945678929255",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mujer-sabia que nos dejó a nosotros y nuestras reglas. Ella roba la esencia vital de un hombre para convertirse en una poderosa hechicera. Su campamento está al oeste, siguiendo la lava. Hay otros con ella y podría estar fuera. Será difícil encontrar el campamento en este entorno de todas formas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21431945678929255",
+    "prev_id": "576925922481230387",
+    "next_id": "1750676562642721708",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una mabrigash es una bruja-guerrera Ashlander, una mujer sabia renegada que ha traicionado las reglas establecidas de comportamiento de una mujer Ashlander para convertirse en una maestra de la magia oscura y las armas de guerra. Por medio de rituales secretos la mabrigash roba la esencia vital de un hombre y se hace a sí misma una poderosa hechicera y guerrera. La manifestación de su oscuro poder es conocida como una 'serpiente fantasma' que paraliza y drena la vitalidad de una víctima.",
+    "filters": [],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1750676562642721708",
+    "prev_id": "21431945678929255",
+    "next_id": "5048304081133917538",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una mabrigash es una bruja-guerrera Ashlander, una mujer sabia renegada que ha traicionado las reglas establecidas de comportamiento de una mujer Ashlander para convertirse en una maestra de la magia oscura y las armas de guerra. Por medio de rituales secretos la mabrigash roba la esencia vital de un hombre y se hace a sí misma una poderosa hechicera y guerrera. La manifestación de su oscuro poder es conocida como una 'serpiente fantasma' que paraliza y drena la vitalidad de una víctima.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5048304081133917538",
+    "prev_id": "1750676562642721708",
+    "next_id": "185765862889827659",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La manifestación del oscuro poder de las mabrigash es conocida como una 'serpiente fantasma' que paraliza y drena la vitalidad de una víctima.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185765862889827659",
+    "prev_id": "5048304081133917538",
+    "next_id": "61477696696217308",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por medio de rituales secretos la mabrigash roba la esencia vital de un hombre y se hace a sí misma una poderosa guerrera y hechicera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "61477696696217308",
+    "prev_id": "185765862889827659",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una mabrigash es una bruja-guerrera Ashlander, una mujer sabia renegada que ha traicionado las reglas establecidas de comportamiento de una mujer Ashlander para convertirse en una maestra de la magia oscura y las armas de guerra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  }
+]

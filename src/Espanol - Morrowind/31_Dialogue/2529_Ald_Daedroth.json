@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ald Daedroth",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28014325021692728605",
+    "prev_id": "",
+    "next_id": "202484823143412349",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este lugar es un antiguo santuario de Sheogorath, el Lord Loco. Pero ahora también será un refugio para los Ahemmusa en tiempos de necesidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "202484823143412349",
+    "prev_id": "28014325021692728605",
+    "next_id": "276183227581616893",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El lugar Daédrico Ald Daedroth es un santuario de Sheogorath, el Lord Loco. Las ruinas están en una isla a una gran distancia hacia el norte donde vuela el guñazú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"A2-6_Incarnate\" >= 50;\r\nShowMap \"Ald Daedroth\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "276183227581616893",
+    "prev_id": "202484823143412349",
+    "next_id": "2484023613165571715",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald Daedroth es un lugar Daédrico abandonado en una isla al norte a lo largo de la costa, en los canales entre Vvardenfell y la isla de Sheogorad. Digo 'abandonado', pero he oído que los adoradores han puesto en marcha de nuevo el viejo templo allí. Y también he oído que los Ordenanzas estaban contratando un barco y planeando quemarlos a todos. La isla no está a la vista desde el continente, y no es fácil de encontrar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Ald Daedroth\"\r\n;scout; Tel Mora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2484023613165571715",
+    "prev_id": "276183227581616893",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald Daedroth es una ruina Daédrica muy impresionante en la región de Sheogorad del nordeste de Vvardenfell. El lugar está en una pequeña isla entre Vvardenfell y la isla de Sheogorad al norte. Tel Mora es la población más cercana. Desde allí tendrás que volar o caminar sobre el agua; Ald Daedroth está abandonado desde hace tiempo, y no hay servicio de barco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Ald Daedroth\"\r\n; scout, Sadrith Mora,"
+  }
+]

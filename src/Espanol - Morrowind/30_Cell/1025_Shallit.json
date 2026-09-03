@@ -1,0 +1,67 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Shallit",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER",
+      "grid": [
+        1841939,
+        1065353216
+      ]
+    },
+    "water_height": -350.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        10,
+        10,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        12,
+        14,
+        14,
+        0
+      ],
+      "fog_color": [
+        19,
+        27,
+        28,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 411468,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          2102.6316,
+          4624.823,
+          359.43652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            3824.0,
+            -2480.0,
+            672.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Tumba Ancestral Drethan"
+        }
+      }
+    ]
+  }
+]

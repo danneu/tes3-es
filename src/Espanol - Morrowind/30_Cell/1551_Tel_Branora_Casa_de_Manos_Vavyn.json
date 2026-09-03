@@ -1,0 +1,1330 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Branora, Casa de Manos Vavyn",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 28716,
+        "id": "manos vavyn",
+        "temporary": false,
+        "translation": [
+          -23.083712,
+          61.416214,
+          122.81801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28717,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          371.595,
+          4.642,
+          133.571
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            127675.61,
+            -103322.18,
+            769.892
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.699877
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28718,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -30.708282,
+          -85.70708,
+          187.23553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8660052
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28719,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          33.305996,
+          -79.99925,
+          187.26256
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5663742
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28720,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -8.699794,
+          -37.652824,
+          181.32097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58318746
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28721,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          6.1656833,
+          -33.13945,
+          180.79196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0831883
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28722,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          59.859123,
+          189.77704,
+          214.25687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.308185
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28723,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          79.42725,
+          180.24521,
+          252.68079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831852
+        ],
+        "scale": 1.35,
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28724,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          -75.49879,
+          -178.94196,
+          156.18881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28725,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          8.850125,
+          185.63852,
+          207.87398
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28726,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -11.426359,
+          205.16457,
+          207.12552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28727,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          117.36229,
+          170.40645,
+          224.68118
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.05
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28728,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          104.816635,
+          159.02553,
+          217.6065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28729,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          91.25801,
+          171.29796,
+          217.50934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28730,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          102.8341,
+          181.86674,
+          217.6111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28731,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          102.93289,
+          173.65471,
+          253.38809
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28732,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          83.499794,
+          186.13992,
+          215.65785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.808186
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28733,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          65.12537,
+          169.2817,
+          215.65785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.808186
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28734,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          79.50986,
+          170.24063,
+          215.65785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.808186
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28735,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          -157.07524,
+          -10.555748,
+          238.26775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28736,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          40.87986,
+          -101.31294,
+          181.32097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28737,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          29.369322,
+          -111.74657,
+          180.79196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831883
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28738,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          4.1980658,
+          -72.48202,
+          180.1431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28739,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -15.415966,
+          -194.24191,
+          154.81801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28740,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -150.69362,
+          -84.65004,
+          225.04701
+        ],
+        "rotation": [
+          0.4,
+          0.0,
+          1.4000001
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28741,
+        "id": "in_t_housepod_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28742,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          5.0266976,
+          -81.35367,
+          151.66595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28743,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          59.538704,
+          -100.81952,
+          155.87065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0101795
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28744,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -37.970963,
+          -21.190407,
+          155.87065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.410179
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28745,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          48.703205,
+          189.1111,
+          197.67883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28746,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -161.23483,
+          -105.5445,
+          -151.62
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28747,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -174.31897,
+          131.6831,
+          199.33368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28748,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          -143.9574,
+          -168.37558,
+          271.72165
+        ],
+        "rotation": [
+          5.7002454,
+          0.20071286,
+          3.4836771
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28749,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          474.37985,
+          234.25345,
+          345.60242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28750,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          2.357397,
+          -111.276,
+          207.40758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28751,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -14.974427,
+          -8.598465,
+          118.18777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28752,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          40.97525,
+          -210.64449,
+          164.45374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.575
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28753,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          94.54939,
+          -199.71817,
+          178.39238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9581857
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28754,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          139.94896,
+          -174.44388,
+          166.96909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28755,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          32.995438,
+          190.31609,
+          214.26234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28756,
+        "id": "light_de_candle_07",
+        "temporary": true,
+        "translation": [
+          -22.269508,
+          201.78554,
+          271.9873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28757,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          105.453064,
+          -157.35301,
+          141.57742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.933185
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28758,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          62.562946,
+          -175.4103,
+          142.96616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.275
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28759,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          -150.42789,
+          -149.82727,
+          141.63835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.858185
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28760,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -117.23704,
+          184.82869,
+          158.07239
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28761,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -71.32312,
+          203.02356,
+          158.07239
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28762,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -21.255033,
+          211.6675,
+          179.76204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2331853
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28763,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -8.499482,
+          219.02957,
+          179.98
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28764,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -4.373294,
+          205.64496,
+          181.14526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28765,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          14.297466,
+          211.6778,
+          181.18694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28766,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4.915837,
+          206.79118,
+          181.18694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28767,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          37.49882,
+          200.47893,
+          181.72563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28768,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          76.7022,
+          181.053,
+          179.40858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28769,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          57.86945,
+          192.14105,
+          179.40858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28770,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          24.442806,
+          192.24385,
+          179.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28771,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          92.139114,
+          188.0918,
+          179.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28772,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          78.86919,
+          184.18188,
+          128.82977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28773,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          34.2704,
+          190.12663,
+          258.3014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.175
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28774,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4.4514074,
+          197.55382,
+          128.82977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28775,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          40.71361,
+          195.31581,
+          137.60966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.175
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28776,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          235.95012,
+          -164.4113,
+          386.3188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4581842
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28777,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          241.44743,
+          163.88602,
+          386.3188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.133184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28778,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          92.959,
+          169.441,
+          179.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6492625
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28779,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          121.2017,
+          172.15302,
+          163.15765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28780,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          114.52431,
+          158.06339,
+          162.90184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28781,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          112.22656,
+          163.77757,
+          162.93282
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831865
+        ],
+        "owner": "manos vavyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28782,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          67.056755,
+          -11.835765,
+          -75.720795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000003
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Branora, Casa de Manos Vavyn",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          159,
+          -82,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          139,
+          76,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -75,
+          107,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          50,
+          44,
+          124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY3QAAeAoAAAABAAAAAwACAgAAAAQAIICbHF7yHQAS"
+  }
+]

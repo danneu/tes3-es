@@ -1,0 +1,456 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "forjar la espada",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1329533641873422492",
+    "prev_id": "",
+    "next_id": "123632200636131768",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡La espada ha sido forjada! El momento casi ha llegado. Sólo queda un obstáculo, aunque me duela calificarlo de ese modo. Sotha Sil. No recuerdo la cantidad de veces que he luchado en el bando de los Magos. Fue él quien estaba junto a mí el día que luché en Mournhold, cuando desterré a Mehrunes Dagon a las profundidades de Oblivion. Él fue capaz de indagar en los misterios de los utensilios de Kagrenac, y me alzó al estatus que merecía por derecho. Pero ahora, el Constructor se ha vuelto inestable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "nerevarblade_01_flame",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_Blade 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "123632200636131768",
+    "prev_id": "1329533641873422492",
+    "next_id": "108417581267554116",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡La espada está completa, pero la llama no arde! ¡Habla con quien la forjó, y averigua por qué no arde!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "nerevarblade_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "108417581267554116",
+    "prev_id": "123632200636131768",
+    "next_id": "188381435726299135",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los mejores herreros de todo Tamriel residen en mi ciudad. Cuando hayas recuperado las piezas de la espada, busca el mejor entre estos artesanos, y ponlo a nuestro servicio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "nerevarblade_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "nerevarblade_01_flame",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188381435726299135",
+    "prev_id": "108417581267554116",
+    "next_id": "1095517516222747040",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagak gro-gluk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te hice la espada. ¡Un trabajo rematadamente bueno, además! Ahora déjame.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1095517516222747040",
+    "prev_id": "188381435726299135",
+    "next_id": "22266186172807011380",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagak gro-gluk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tu espada. Y antes de que me lo preguntes, no sé porqué no arde. Soy un herrero, no un encantador. Si quieres encantamientos Dwemer sobre la espada, ve a hablar con un Dwemer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "bladefix",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"nerevarblade_01\" 1\r\nJournal TR_Blade 65"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22266186172807011380",
+    "prev_id": "1095517516222747040",
+    "next_id": "29302749129408141",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagak gro-gluk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Dije dos días!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "bladefix",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29302749129408141",
+    "prev_id": "22266186172807011380",
+    "next_id": "4099206141053832560",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagak gro-gluk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes algunas piezas interesantes. Puedo hacer un buen trabajo con ellas, la mejor espada que jamás hayas visto... aunque dudo que pudieras distinguir una daikatana de un cuchillo para mantequilla. Vuelve dentro de dos días y tendré tu espada. Ahora déjame.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bladepiece_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bladepiece_02",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bladepiece_03",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"bladepiece_01\" 1\r\nPlayer->RemoveItem \"bladepiece_02\" 1\r\nPlayer->RemoveItem \"bladepiece_03\" 1\r\nStartscript bladefixScript\r\nset bladefix to 1\r\nJournal TR_Blade 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4099206141053832560",
+    "prev_id": "29302749129408141",
+    "next_id": "9038262001302917102",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagak gro-gluk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedo hacer la espada que quieras. No me importa de quien era, ni quien es ese Nerevar. Tráeme las piezas, y las juntaré mejor que como estaban antes. No cobro nada en estos casos, pero necesito las piezas. Ahora vete.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bladepiece_03",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "nerevarblade_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9038262001302917102",
+    "prev_id": "4099206141053832560",
+    "next_id": "1860495572948224047",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagak gro-gluk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedo hacer la espada que quieras. No me importa de quien era, ni quien es ese Nerevar. Tráeme las piezas, y las juntaré mejor que como estaban antes. No cobro nada en estos casos, pero necesito las piezas. Ahora vete.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bladepiece_02",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "nerevarblade_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1860495572948224047",
+    "prev_id": "9038262001302917102",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagak gro-gluk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedo hacer la espada que quieras. No me importa de quien era, ni quien es ese Nerevar. Tráeme las piezas, y las juntaré mejor que como estaban antes. No cobro nada en estos casos, pero necesito las piezas. Ahora vete.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bladepiece_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "nerevarblade_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

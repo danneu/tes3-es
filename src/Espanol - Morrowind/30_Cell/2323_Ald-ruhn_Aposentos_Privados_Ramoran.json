@@ -1,0 +1,5114 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Aposentos Privados Ramoran",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1321040,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        73,
+        56,
+        48,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 139087,
+        "id": "favilea sathendas",
+        "temporary": false,
+        "translation": [
+          -994.0,
+          570.0,
+          -112.491455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0899997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139088,
+        "id": "hlaren ramoran",
+        "temporary": false,
+        "translation": [
+          -205.10442,
+          1427.1089,
+          128.71582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2300003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139089,
+        "id": "raryn daren",
+        "temporary": false,
+        "translation": [
+          367.2014,
+          1695.1361,
+          128.35547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2799997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139090,
+        "id": "nalvyna sarinith",
+        "temporary": false,
+        "translation": [
+          -184.0,
+          1193.0,
+          128.00781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.253186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139091,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          2048.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            0.0,
+            -3440.0,
+            -544.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Ald-ruhn, Feudo Ramoran"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139092,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -1088.0,
+          255.99902,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139093,
+        "id": "active_de_pr_bed_21",
+        "temporary": true,
+        "translation": [
+          1101.0,
+          -645.0,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1398473
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139094,
+        "id": "de_r_closet_01_red_grd3",
+        "temporary": true,
+        "translation": [
+          619.0,
+          -511.0,
+          -48.224174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7263517
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139095,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          1169.0,
+          -646.0,
+          -73.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2639866
+        ],
+        "scale": 1.22,
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139096,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -1472.0002,
+          -255.99854,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139097,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -255.99902,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139098,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          1088.0005,
+          -255.99847,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139099,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          960.0005,
+          255.99902,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139100,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          1066.0,
+          689.001,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139101,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          1108.0,
+          689.001,
+          -55.491127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139102,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          1106.0,
+          705.001,
+          -55.491127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139103,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          1055.0,
+          703.001,
+          -62.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139104,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          1088.0,
+          701.001,
+          -50.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139105,
+        "id": "de_r_drawers_01_miscblu",
+        "temporary": true,
+        "translation": [
+          -548.0,
+          1154.0,
+          177.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6337755
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139106,
+        "id": "de_r_drawers_01_miscblu",
+        "temporary": true,
+        "translation": [
+          -394.0,
+          1112.0,
+          177.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.233186
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139107,
+        "id": "active_de_pr_bed_21",
+        "temporary": true,
+        "translation": [
+          662.0,
+          526.001,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5289084
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139108,
+        "id": "de_r_closet_01_red_grd3",
+        "temporary": true,
+        "translation": [
+          1424.0,
+          516.001,
+          -48.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5830137
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139109,
+        "id": "de_r_chest_01_mcloth2",
+        "temporary": true,
+        "translation": [
+          867.0,
+          -678.0,
+          -105.38693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1031954
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139110,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -1891.3855,
+          -615.70245,
+          -73.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5299999
+        ],
+        "scale": 1.12,
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139111,
+        "id": "de_r_chest_01_fcloth2",
+        "temporary": true,
+        "translation": [
+          955.612,
+          694.598,
+          -105.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2692227
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139112,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          1425.6729,
+          -555.73083,
+          -40.234375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139113,
+        "id": "active_de_pr_bed_08",
+        "temporary": true,
+        "translation": [
+          -1341.6539,
+          572.75903,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2330875
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139114,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          658.0,
+          592.001,
+          -73.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "scale": 1.1800001,
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139115,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -1411.0333,
+          602.87604,
+          -73.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1100001
+        ],
+        "scale": 1.1400001,
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139116,
+        "id": "de_r_closet_01_fcloth02",
+        "temporary": true,
+        "translation": [
+          -1070.0,
+          675.0,
+          -48.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139117,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -936.0,
+          703.0,
+          -35.69922
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139118,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -928.0,
+          699.0,
+          -29.847
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139119,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -901.0,
+          695.0,
+          -59.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.27
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139120,
+        "id": "de_r_chest_01_mcloth2",
+        "temporary": true,
+        "translation": [
+          -903.0,
+          665.0,
+          -105.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139121,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          1394.0,
+          -525.99994,
+          -54.73535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2304566
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139122,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -376.0,
+          1321.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1100293
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139123,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -394.0,
+          1703.0,
+          187.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8432884
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139124,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -378.0,
+          1366.0,
+          187.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6899998
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139125,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1568.0,
+          187.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139126,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -518.0,
+          1524.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139127,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -439.0,
+          1696.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139128,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -408.0,
+          1655.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.27
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139129,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -350.0,
+          1706.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139130,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -403.0,
+          1414.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.18
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139131,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -434.0,
+          1369.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139132,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -352.0,
+          1315.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.56
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139133,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -390.0,
+          1733.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.972727
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139134,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -429.0,
+          1427.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.81
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139135,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -412.0,
+          1365.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.81
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139136,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -528.0,
+          1502.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139137,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -438.0,
+          1676.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139138,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -390.0,
+          1671.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139139,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -337.0,
+          1729.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.053183
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139140,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -405.0,
+          1339.0,
+          186.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.963185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139141,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -535.0,
+          1481.0,
+          186.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39000002
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139142,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -345.0,
+          1774.0,
+          186.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5499997
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139143,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -383.0,
+          1397.0,
+          186.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6299999
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139144,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -372.0,
+          1685.0,
+          186.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3699996
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139145,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -424.0,
+          1720.0,
+          186.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9199998
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139146,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -399.0,
+          1101.0,
+          231.83301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.623184
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139147,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -379.0,
+          1099.0,
+          231.83301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139148,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -346.0,
+          1099.0,
+          239.59375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.43
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139149,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -361.0,
+          1113.0,
+          239.59375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.63
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139150,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -542.0,
+          1149.0,
+          231.6914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4131856
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139151,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1130.0,
+          231.6914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139152,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -581.0,
+          1172.0,
+          226.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.56999993
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139153,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -373.0,
+          1755.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331855
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139154,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          443.0,
+          1938.0,
+          266.97656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1034164
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139155,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          535.0,
+          1924.0,
+          266.97656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139156,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          391.01355,
+          1944.1158,
+          266.97656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9231844
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139157,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          409.13263,
+          1949.4198,
+          266.97656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331842
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139158,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          425.46442,
+          1944.7012,
+          266.97656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139159,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          517.0209,
+          1929.5826,
+          266.97656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.843185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139160,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          536.0,
+          1922.0,
+          215.77832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139161,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          518.54614,
+          1930.3022,
+          215.77832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.33
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139162,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          500.20712,
+          1921.3807,
+          215.77832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.103185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139163,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          394.0,
+          1946.0,
+          155.5957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139164,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          408.48053,
+          1938.4436,
+          155.5957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.773183
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139165,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          425.29333,
+          1946.4755,
+          155.596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4436817
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139166,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          439.2472,
+          1937.5969,
+          155.5957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.113182
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139167,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          520.0,
+          1927.0,
+          155.5957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.14999947
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139168,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          489.0,
+          1931.0,
+          155.5957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1631846
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139169,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -1111.2126,
+          -447.11673,
+          -117.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.043185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139170,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          439.9097,
+          1939.5372,
+          209.61308
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7034154
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139171,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          475.2461,
+          1930.7429,
+          209.61308
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7432888
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139172,
+        "id": "active_de_pr_bed_23",
+        "temporary": true,
+        "translation": [
+          -1893.9944,
+          -549.6329,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.653185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139173,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -1407.524,
+          536.156,
+          -73.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9600785
+        ],
+        "scale": 1.1400001,
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139174,
+        "id": "de_r_closet_01_mcloth02",
+        "temporary": true,
+        "translation": [
+          -1617.0,
+          -666.0,
+          -48.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.132866
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139175,
+        "id": "de_r_chest_01_mcloth2",
+        "temporary": true,
+        "translation": [
+          -1426.0,
+          -669.0,
+          -105.38692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1503193
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139176,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -1102.0,
+          -388.0,
+          -76.0
+        ],
+        "rotation": [
+          0.15707964,
+          6.091199,
+          1.1693705
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139177,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -1146.0,
+          -569.0,
+          -62.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8328905
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139178,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -1423.487,
+          -698.86816,
+          -59.64746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139179,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -1135.6844,
+          -374.09186,
+          -110.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.562364
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139180,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -1107.0,
+          -500.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2431846
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139181,
+        "id": "active_de_r_bed_20",
+        "temporary": true,
+        "translation": [
+          -427.36334,
+          -1094.1981,
+          -97.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5599997
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139182,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -389.36334,
+          -1175.1981,
+          -71.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.723186
+        ],
+        "scale": 1.12,
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139183,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -456.65466,
+          -1176.6694,
+          -71.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6631856
+        ],
+        "scale": 1.1600001,
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139184,
+        "id": "de_r_closet_01_mcloth02",
+        "temporary": true,
+        "translation": [
+          -438.0,
+          -366.0,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.103185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139185,
+        "id": "de_r_closet_01_mcloth02",
+        "temporary": true,
+        "translation": [
+          -658.0,
+          -611.0,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.843183
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139186,
+        "id": "de_r_chest_01_mcloth2",
+        "temporary": true,
+        "translation": [
+          -684.0,
+          -895.0,
+          -105.38695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.679998
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139187,
+        "id": "de_r_chest_01_drink02",
+        "temporary": true,
+        "translation": [
+          -258.379,
+          -1174.672,
+          -105.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.185226
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139188,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -12.750113,
+          -1018.626,
+          -58.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.69319
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139189,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -1.9452136,
+          -964.3106,
+          -58.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139190,
+        "id": "light_de_lamp_03_256",
+        "temporary": true,
+        "translation": [
+          943.0,
+          -682.0,
+          6.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1231894
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139191,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -39.75009,
+          -967.62604,
+          -53.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139192,
+        "id": "in_r_l_long_ramp_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          640.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139193,
+        "id": "in_r_l_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1280.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139194,
+        "id": "in_r_l_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1792.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139195,
+        "id": "in_r_l_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1280.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139196,
+        "id": "in_r_l_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1792.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139197,
+        "id": "in_r_l_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1280.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139198,
+        "id": "in_r_l_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1791.9995,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139199,
+        "id": "in_redoran_l_hall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139200,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139201,
+        "id": "in_redoran_l_cap_01",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707953
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139202,
+        "id": "in_redoran_l_cap_01",
+        "temporary": true,
+        "translation": [
+          -1408.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139203,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -1023.99976,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415918
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139204,
+        "id": "in_redoran_l_4way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139205,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -1536.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139206,
+        "id": "in_redoran_l_cap_01",
+        "temporary": true,
+        "translation": [
+          -1920.0002,
+          -511.9995,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139207,
+        "id": "in_redoran_l_cap_01",
+        "temporary": true,
+        "translation": [
+          -1152.0005,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139208,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -1536.0002,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139209,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139210,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139211,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139212,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139213,
+        "id": "in_redoran_l_hall_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -0.00024414062,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139214,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139215,
+        "id": "in_redoran_l_cap_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          -512.0005,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139216,
+        "id": "in_redoran_l_cap_01",
+        "temporary": true,
+        "translation": [
+          1408.0,
+          -512.001,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139217,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          1023.9999,
+          -255.99994,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139218,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139219,
+        "id": "in_redoran_l_cap_01",
+        "temporary": true,
+        "translation": [
+          1408.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707953
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139220,
+        "id": "in_redoran_l_cap_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139221,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          1024.0005,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415918
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139222,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          834.8336,
+          -409.9779,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2100003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139223,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          1173.9463,
+          646.69196,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139224,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          1053.1068,
+          642.3511,
+          -128.08081
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139225,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          1100.0,
+          699.001,
+          -51.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139226,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -390.0,
+          1706.0,
+          157.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6025066
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139227,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -507.0,
+          1535.0,
+          157.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139228,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -389.0,
+          1367.0,
+          157.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8048177
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139229,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          551.0,
+          1493.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883579
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139230,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          320.0893,
+          1214.1602,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139231,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          424.0,
+          1189.0,
+          171.56445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9799998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139232,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          509.0,
+          1199.0,
+          171.56445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5993114
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139233,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          308.92743,
+          1451.5635,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139234,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          265.68472,
+          1345.2461,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139235,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          426.29556,
+          1496.4127,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139236,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -585.0,
+          1534.0,
+          172.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.799999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139237,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -438.75058,
+          1309.0654,
+          150.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139238,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -436.21393,
+          1767.2842,
+          150.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139239,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -341.56482,
+          1656.8425,
+          150.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139240,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -340.6375,
+          1424.9366,
+          150.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139241,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          468.0,
+          1934.0,
+          208.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000032
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139242,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          4.3714304,
+          1519.2196,
+          124.46593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "scale": 1.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139243,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          808.9785,
+          659.73047,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8007374
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139244,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          1419.6915,
+          -515.72864,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5731845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139245,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -1425.0,
+          -699.0,
+          -49.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139246,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -630.0,
+          511.0,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.53
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139247,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -721.11194,
+          450.92508,
+          -84.40886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0331836
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139248,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -1556.2087,
+          -479.9854,
+          -130.626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.7500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139249,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -1167.0,
+          -578.0,
+          -99.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3699994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139250,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -1256.597,
+          -645.63104,
+          -84.40886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0781817
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139251,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -996.8622,
+          491.77716,
+          -130.69026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2531857
+        ],
+        "scale": 1.6600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139252,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -906.0,
+          699.0,
+          -49.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139253,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -13.750113,
+          -979.626,
+          -99.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.559999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139254,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -129.75012,
+          -909.62604,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2131841
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139255,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -103.41981,
+          -1196.5072,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139256,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -117.750114,
+          -1030.626,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139257,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -21.750116,
+          -1098.6261,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1131854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139258,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          96.24983,
+          -1021.6261,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1531844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139259,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          98.24983,
+          -892.62604,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1931844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139260,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -14.750116,
+          -854.62604,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8731842
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139261,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -24.021048,
+          -662.48114,
+          -109.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.743184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139262,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -473.83237,
+          -732.001,
+          -130.31168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708185
+        ],
+        "scale": 1.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139263,
+        "id": "furn_de_lecturn",
+        "temporary": true,
+        "translation": [
+          524.0,
+          1300.0,
+          185.65454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7731824
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139264,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          2048.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415918
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139265,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139266,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139267,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139268,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -1536.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139269,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -713.6435,
+          647.23376,
+          -84.40886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.07499866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139270,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -1414.7056,
+          434.0732,
+          5.9787445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7331862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139271,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -614.2083,
+          533.31476,
+          -42.07332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139272,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -607.44653,
+          517.0455,
+          -41.89222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139273,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -632.8346,
+          535.38654,
+          -51.587242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139274,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -1335.3939,
+          372.90213,
+          -71.34932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139275,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -1386.5283,
+          371.34784,
+          -86.36428
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139276,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -1436.5085,
+          384.14365,
+          -83.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139277,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -1449.4054,
+          432.45337,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.125
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139278,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -1484.9634,
+          511.2926,
+          108.08926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139279,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1067.9069,
+          665.66095,
+          37.565613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9250001
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139280,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1138.0328,
+          667.0719,
+          37.565613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.82500005
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139281,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1103.2678,
+          665.4127,
+          37.565613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9250001
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139282,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -802.8692,
+          637.4397,
+          5.9787445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7331862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139283,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -1410.4565,
+          479.89374,
+          -112.33021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139284,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -1419.8446,
+          473.2271,
+          -111.09894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139285,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -1407.7036,
+          466.38535,
+          -121.84413
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139286,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -1258.5859,
+          -533.29785,
+          -84.40885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.228182
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139287,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -1254.2736,
+          -370.82715,
+          -69.703766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139288,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -1303.9778,
+          -356.45743,
+          -83.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139289,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -1202.333,
+          -366.98605,
+          -83.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139290,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1196.909,
+          -566.944,
+          -64.197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139291,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -1182.8965,
+          -592.54364,
+          -64.05524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139292,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -1177.9452,
+          -582.77606,
+          -54.23271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139293,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -1145.3397,
+          -569.30536,
+          -59.48877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831846
+        ],
+        "scale": 0.94000006,
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139294,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -1145.8572,
+          -574.6117,
+          -65.02084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139295,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -1145.3328,
+          -564.25555,
+          -65.02084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831846
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139296,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -1399.6941,
+          -334.81995,
+          5.978737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139297,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -1771.9048,
+          -622.38574,
+          5.9787292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139298,
+        "id": "de_r_chest_01_gold1",
+        "temporary": true,
+        "translation": [
+          -1901.85,
+          -414.85,
+          -105.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1084313
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 45
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139299,
+        "id": "furn_de_cushion_round_02",
+        "temporary": true,
+        "translation": [
+          -1185.7406,
+          -429.06802,
+          -127.8358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.733186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139300,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          1038.1469,
+          465.10684,
+          -130.50543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139301,
+        "id": "light_de_lamp_04_128",
+        "temporary": true,
+        "translation": [
+          899.8225,
+          647.19855,
+          6.88208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139302,
+        "id": "light_de_lamp_04_128",
+        "temporary": true,
+        "translation": [
+          1255.956,
+          632.7994,
+          6.88208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139303,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          1353.4304,
+          659.88214,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25000003
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139304,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          1404.7592,
+          645.3093,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.725
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139305,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          1358.3265,
+          -646.5183,
+          -84.408875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.033185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139306,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          1358.1721,
+          -383.8249,
+          -84.408875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139307,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          1331.2219,
+          -517.9045,
+          -84.408875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6331844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139308,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          1395.9359,
+          -484.62106,
+          -51.729164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139309,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          1420.5927,
+          -493.6261,
+          -51.158783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139310,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          1425.1581,
+          -479.32916,
+          -41.89222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139311,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          1488.942,
+          -512.795,
+          105.71072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139312,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          1091.1774,
+          -468.90454,
+          -127.91605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139313,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          678.42096,
+          -644.3488,
+          -83.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139314,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          729.0932,
+          -657.5308,
+          -86.36426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139315,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          148.76357,
+          -350.01926,
+          6.2825775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139316,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -12.519611,
+          -995.1914,
+          -54.541313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5500004
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139317,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          0.43964243,
+          -984.2746,
+          -54.360207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139318,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -16.686897,
+          -982.33954,
+          -54.541313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6977873
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139319,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          18.239475,
+          -948.8367,
+          -64.19715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139320,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          26.45,
+          -993.652,
+          -64.197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139321,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -45.761883,
+          -1005.6975,
+          -64.19715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139322,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -21.978405,
+          -1204.2971,
+          -36.42247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6750001
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139323,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -37.622738,
+          -1197.0159,
+          -36.54996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139324,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -52.70494,
+          -1204.5476,
+          -34.52565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139325,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -76.449295,
+          -1198.0421,
+          -35.4998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139326,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -56.57407,
+          -1190.2004,
+          -35.4998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139327,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -65.25887,
+          -1200.488,
+          -35.4998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1250005
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139328,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -71.10397,
+          -1209.3901,
+          -35.4998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500005
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139329,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -91.50239,
+          -1200.4387,
+          -34.52565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.64999926
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139330,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -106.48222,
+          -1200.6763,
+          -36.731068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139331,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -130.4997,
+          -1199.8657,
+          -46.386906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831853
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139332,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -28.13554,
+          -1197.4636,
+          -94.42397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139333,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -58.26144,
+          -1206.0897,
+          -94.42397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139334,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -83.563324,
+          -1186.4603,
+          -94.42397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831853
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139335,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -111.59219,
+          -1201.2526,
+          -94.42397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831853
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139336,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -596.00824,
+          -434.24808,
+          6.2826233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139337,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -566.182,
+          -1145.285,
+          -71.349
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5742133
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139338,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -610.6004,
+          -1114.1549,
+          -78.79026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17499998
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139339,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -644.5226,
+          -1072.3916,
+          -86.36427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139340,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -593.9786,
+          -1065.9226,
+          -92.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139341,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -674.7285,
+          -1042.5261,
+          -105.07193
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139342,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -5.4688177,
+          -519.97363,
+          -130.24208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708185
+        ],
+        "scale": 1.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139343,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          405.23282,
+          1943.8949,
+          209.61308
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3784156
+        ],
+        "owner": "hlaren ramoran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139344,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -511.99033,
+          1652.3185,
+          256.2267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9250001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139345,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -663.7046,
+          1312.8969,
+          256.4901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139346,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -520.3321,
+          1399.4806,
+          256.2267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9250001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139347,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -1674.5565,
+          -172.58429,
+          0.22676086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7750001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139348,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          640.90765,
+          1326.8108,
+          256.2267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139349,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          97.56716,
+          -189.04097,
+          0.22676086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7750001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139350,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -306.43533,
+          2401.412,
+          369.67676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139351,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -120.41321,
+          1992.151,
+          256.58084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139352,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          117.83577,
+          1974.0189,
+          256.58084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139353,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -630.5727,
+          -817.8135,
+          6.2826233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139354,
+        "id": "bk_redbook426",
+        "temporary": true,
+        "translation": [
+          -637.80817,
+          483.57007,
+          -54.735058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2600001
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Aposentos Privados Ramoran",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 512,
+      "point_count": 33
+    },
+    "points": [
+      {
+        "location": [
+          -1536,
+          0,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1024,
+          0,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1024,
+          512,
+          -123
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -456,
+          -553,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -512,
+          0,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          -512,
+          -123
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          0,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          512,
+          0,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1021,
+          -448,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1024,
+          0,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1034,
+          450,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1546,
+          -469,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1337,
+          -471,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -1747,
+          -502,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -802,
+          541,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -1247,
+          403,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -448,
+          -887,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -117,
+          -904,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          838,
+          -571,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1227,
+          -461,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1312,
+          484,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          810,
+          491,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -6,
+          542,
+          -20
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          1007,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -163,
+          1311,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          401,
+          1351,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -178,
+          1857,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          534,
+          1722,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -438,
+          1922,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -620,
+          1688,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -379,
+          1195,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -575,
+          1293,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          179,
+          1830,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      }
+    ],
+    "connections": "KLUv/QBYHQQAgoYPFDBTzgHAwMDAgFLWWlu//8/v99umjPImeZE2OeSPu3f3xhJaRhleuHFGOlpcQXB88LMAFyR+jvghcFN9eSUcAEBgDnOfkPUnswFnMrPfVhQgADDXTvNv8t2Yb8XMDjTyo7kTZwZZDCxNHJoGTv90unNsp5NPObHiNOD+TacxgAQ="
+  }
+]

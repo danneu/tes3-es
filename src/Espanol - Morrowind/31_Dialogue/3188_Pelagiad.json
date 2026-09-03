@@ -1,0 +1,448 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Pelagiad",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2436365142601226497",
+    "prev_id": "",
+    "next_id": "185841235121794463",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Synnolian Tunifus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pelagiad es un pueblo Imperial recientemente establecido en el camino del norte de Vivec a Balmora, justo en el límite occidental de las Islas Ascadian. El pueblo está justo alrededor de la guarnición de la Legión Imperial del Fuerte Pelagiad. Las casas y tiendas están construidas con el estilo Imperial Occidental, y Pelagiad parece más un pueblo en el  Imperio occidental que una población de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC1_marshmerrow",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ShowMap Pelagiad\r\n; Synnolian Tunifus; journal IC1_marshmerrow >= 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185841235121794463",
+    "prev_id": "2436365142601226497",
+    "next_id": "1357713235254665178",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pelagiad es un pueblo Imperial recientemente establecido en el camino del norte de Vivec a Balmora, justo en el límite occidental de las Islas Ascadian. El pueblo está justo alrededor de la guarnición de la Legión Imperial del Fuerte Pelagiad. Las casas y tiendas están construidas con el estilo Imperial Occidental, y Pelagiad parece más un pueblo en el  Imperio occidental que una población de Morrowind.",
+    "filters": [],
+    "script_text": "ShowMap Pelagiad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1357713235254665178",
+    "prev_id": "185841235121794463",
+    "next_id": "3242758001733126016",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio construyó un pequeño fuerte aquí para vigilar y guardar los caminos entre Vivec, Seyda Neen, Balmora y puntos del norte. Y entonces algunos veteranos cogieron sus ahorros y se construyeron algunas pequeñas granjas aquí. Y en poco tiempo se abrieron unos cuantos comercios y una tienda. Es un agradable pueblecito. Si no lo supieses, creerías que estás en Daggerfall o cualquier otra ciudad de Roca Alta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "yakum hairshashishi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Pelagiad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3242758001733126016",
+    "prev_id": "1357713235254665178",
+    "next_id": "1996750781399914273",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarvyn faren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No es una ciudad grande, pero hago un montón de negocios en Pelagiad, especialmente con mobiliario Imperial importado. Es casi una ciudad Imperial y bastante amistosa con la Casa Hlaalu.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1996750781399914273",
+    "prev_id": "3242758001733126016",
+    "next_id": "1915425977109825092",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pelagiad es un pueblo Imperial recientemente creado en el camino del norte de Vivec a Balmora, justo en el límite occidental de las Islas Ascadian. El pueblo está justo alrededor de la guarnición de la Legión Imperial del Fuerte Pelagiad. Las casas y tiendas están construidas con el estilo Imperial Occidental, y Pelagiad parece más un pueblo en el  Imperio occidental que una población de Morrowind.",
+    "filters": [],
+    "script_text": "ShowMap Pelagiad\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1915425977109825092",
+    "prev_id": "1996750781399914273",
+    "next_id": "157944771029131806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pelagiad es un pueblo Imperial recientemente creado en el camino del norte de Vivec a Balmora, justo en el límite occidental de las Islas Ascadian. El pueblo está justo alrededor de la guarnición de la Legión Imperial del Fuerte Pelagiad. Las casas y tiendas están construidas con el estilo Imperial Occidental, y Pelagiad parece más un pueblo en el  Imperio occidental que una población de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Pelagiad\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "157944771029131806",
+    "prev_id": "1915425977109825092",
+    "next_id": "3339139551992030282",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las casas y tiendas de Pelagiad están construidas con el estilo Imperial del Oeste y Pelagiad parece más un pueblo en el  Imperio occidental que una población de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Pelagiad\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3339139551992030282",
+    "prev_id": "157944771029131806",
+    "next_id": "278545368179646278",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las casas y tiendas de Pelagiad están construidas con el estilo Imperial del Oeste y Pelagiad parece más un pueblo en el  Imperio occidental que una población de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Pelagiad\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "278545368179646278",
+    "prev_id": "3339139551992030282",
+    "next_id": "1641826091201463680",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El pueblo está justo fuera de la guarnición de la Legión Imperial del Fuerte Pelagiad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Pelagiad\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1641826091201463680",
+    "prev_id": "278545368179646278",
+    "next_id": "2723119705482019521",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El pueblo está justo fuera de la guarnición de la Legión Imperial del Fuerte Pelagiad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Pelagiad\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2723119705482019521",
+    "prev_id": "1641826091201463680",
+    "next_id": "288181319129226161",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pelagiad es un pueblo Imperial recientemente creado entre Balmora y la Ciudad de Vivec en el límite occidental de la región de las Islas Ascadian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Pelagiad\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "288181319129226161",
+    "prev_id": "2723119705482019521",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pelagiad es un pueblo Imperial recientemente creado entre Balmora y la Ciudad de Vivec en el límite occidental de la región de las Islas Ascadian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Pelagiad\r\n;scout; savant;"
+  }
+]

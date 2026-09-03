@@ -1,0 +1,4359 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Banco Redoran",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2503230,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        67,
+        61,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        53,
+        34,
+        28,
+        0
+      ],
+      "fog_color": [
+        62,
+        50,
+        38,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 12066,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          270.68143,
+          343.16534,
+          -363.8793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12067,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          242.92955,
+          1101.9623,
+          -366.75626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12068,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          260.99875,
+          632.8372,
+          -364.44858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12069,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          544.21344,
+          996.4019,
+          -628.0092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12070,
+        "id": "beldrose dralor",
+        "temporary": false,
+        "translation": [
+          404.9292,
+          270.32523,
+          -357.7471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.934218
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12071,
+        "id": "drelse dralor",
+        "temporary": false,
+        "translation": [
+          293.9637,
+          1015.18555,
+          -623.777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999973
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12072,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          338.06186,
+          413.3656,
+          -613.2072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12073,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          320.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -614.4707,
+            -735.03546,
+            -428.86502
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Tesorería Redoran"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12074,
+        "id": "in_v_s_jaildoor_01",
+        "temporary": true,
+        "translation": [
+          576.0,
+          515.80725,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 90,
+        "key": "key_rvaults1",
+        "trap": "SP_HVaultTrap"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12075,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          550.91406,
+          151.46457,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12076,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          192.0,
+          864.0,
+          -506.50537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12077,
+        "id": "light_de_lantern_06",
+        "temporary": true,
+        "translation": [
+          507.46448,
+          1178.5863,
+          -284.7162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.29999998
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12078,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          206.5935,
+          1191.243,
+          -255.77322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12079,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          342.4896,
+          582.04846,
+          -255.77322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12080,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          442.84183,
+          127.83489,
+          -511.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.358161
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12081,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          305.8802,
+          670.93677,
+          -510.44278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12082,
+        "id": "chest_small_01_goldr500",
+        "temporary": true,
+        "translation": [
+          259.67773,
+          111.890305,
+          -575.351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4824479
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 90,
+        "key": "key_redoran_treasury"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12083,
+        "id": "chest_small_01_goldr500",
+        "temporary": true,
+        "translation": [
+          291.48364,
+          141.70071,
+          -575.351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1834805
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 90,
+        "key": "key_redoran_treasury"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12084,
+        "id": "in_v_s_jaildoor_01",
+        "temporary": true,
+        "translation": [
+          576.0,
+          771.51355,
+          -640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 90,
+        "key": "key_redoran_treasury",
+        "trap": "SP_HVaultTrap"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12085,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12086,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          128.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12087,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -384.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12088,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -384.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12089,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          768.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12090,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          384.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12091,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          640.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12092,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          640.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12093,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          896.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12094,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          128.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12095,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          1152.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12096,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          128.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12097,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          896.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12098,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          384.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12099,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1152.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12100,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          256.0,
+          384.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12101,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1152.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12102,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1152.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12103,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          640.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12104,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          896.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12105,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          640.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12106,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          128.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12107,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          256.0,
+          1152.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12108,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          896.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12109,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          384.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12110,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          768.0,
+          -640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12111,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          512.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12112,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12113,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          384.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12114,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          384.0,
+          1024.0,
+          -640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.34
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12115,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          380.90747,
+          878.4929,
+          -386.84518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.8700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12116,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          544.0,
+          960.0,
+          -348.7431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12117,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          352.0,
+          1184.0,
+          -303.63184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12118,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          317.7133,
+          128.6784,
+          -610.8255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12119,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          480.0,
+          416.0,
+          -610.82556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12120,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          469.85974,
+          1117.9036,
+          -610.8255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12121,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          565.1038,
+          1125.0383,
+          -596.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12122,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          311.73892,
+          1196.8564,
+          -595.54395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12123,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          211.5383,
+          986.3427,
+          -596.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12124,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          283.66315,
+          845.2972,
+          -617.6026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12125,
+        "id": "com_chest_02_vault_01",
+        "temporary": true,
+        "translation": [
+          510.803,
+          368.94,
+          -618.087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.429351
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12126,
+        "id": "com_chest_02_vault_01",
+        "temporary": true,
+        "translation": [
+          431.0552,
+          77.03403,
+          -614.3621
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1700001,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12127,
+        "id": "com_chest_02_vault_02",
+        "temporary": true,
+        "translation": [
+          211.60083,
+          204.45287,
+          -612.6091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "scale": 1.25,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12128,
+        "id": "com_chest_02_vault_02",
+        "temporary": true,
+        "translation": [
+          485.66342,
+          1084.0747,
+          -353.32217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ],
+        "scale": 1.4000001,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12129,
+        "id": "de_r_chest_01_vault_01",
+        "temporary": true,
+        "translation": [
+          220.7534,
+          900.79175,
+          -354.603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7171087
+        ],
+        "scale": 1.3000001,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12130,
+        "id": "de_r_chest_01_vault_01",
+        "temporary": true,
+        "translation": [
+          518.15283,
+          457.84482,
+          -559.038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.965757
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12131,
+        "id": "ebony_cuirass",
+        "temporary": true,
+        "translation": [
+          457.67,
+          387.785,
+          -581.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9006635
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 250,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12132,
+        "id": "ebony_greaves",
+        "temporary": true,
+        "translation": [
+          463.307,
+          414.557,
+          -581.641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8832839
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12133,
+        "id": "ebony_towershield",
+        "temporary": true,
+        "translation": [
+          454.85437,
+          364.65115,
+          -575.96765
+        ],
+        "rotation": [
+          6.0831857,
+          0.099999905,
+          0.80000013
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 1200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12134,
+        "id": "ebony shortsword",
+        "temporary": true,
+        "translation": [
+          410.542,
+          361.258,
+          -580.376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 67,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12135,
+        "id": "ebony mace",
+        "temporary": true,
+        "translation": [
+          466.07,
+          419.866,
+          -572.963
+        ],
+        "rotation": [
+          5.883186,
+          0.0,
+          2.0001473
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 180,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12136,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          397.56714,
+          130.41147,
+          -581.6294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12137,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          366.77582,
+          134.82942,
+          -581.6294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12138,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          375.4647,
+          134.5112,
+          -581.6294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.399999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12139,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          363.71976,
+          131.60658,
+          -581.6294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12140,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          396.80103,
+          126.11098,
+          -581.6294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8663697
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12141,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          385.08893,
+          118.43009,
+          -581.6294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.76637
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12142,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          386.9345,
+          122.77176,
+          -581.6268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12143,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          376.2249,
+          152.51408,
+          -581.6294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12144,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          395.47888,
+          151.07585,
+          -581.6268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12145,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          371.7743,
+          150.53444,
+          -581.6268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12146,
+        "id": "chest_small_02_diamonds",
+        "temporary": true,
+        "translation": [
+          399.573,
+          102.427,
+          -575.351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5830872
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12147,
+        "id": "crate_01_armor_glass",
+        "temporary": true,
+        "translation": [
+          215.1079,
+          293.30954,
+          -608.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12148,
+        "id": "crate_01_de_weapons",
+        "temporary": true,
+        "translation": [
+          217.475,
+          368.90427,
+          -608.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12149,
+        "id": "crate_01_dwrv_stuff",
+        "temporary": true,
+        "translation": [
+          212.76724,
+          329.17874,
+          -544.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12150,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          209.33401,
+          547.2727,
+          -559.63184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12151,
+        "id": "foeburner",
+        "temporary": true,
+        "translation": [
+          215.994,
+          485.144,
+          -611.16
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 325,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12152,
+        "id": "storm helm",
+        "temporary": true,
+        "translation": [
+          215.35013,
+          473.5272,
+          -557.7563
+        ],
+        "rotation": [
+          0.0,
+          0.5,
+          4.7831874
+        ],
+        "owner": "beldrose dralor",
+        "charge_left": 1092616192,
+        "health_left": 160,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12153,
+        "id": "heart wall",
+        "temporary": true,
+        "translation": [
+          209.96007,
+          517.10284,
+          -563.29083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1081867
+        ],
+        "owner": "beldrose dralor",
+        "charge_left": 1125515264,
+        "health_left": 510,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12154,
+        "id": "ebony_closed_helm",
+        "temporary": true,
+        "translation": [
+          209.34013,
+          464.3863,
+          -505.6141
+        ],
+        "rotation": [
+          6.1831856,
+          0.17500001,
+          4.7663713
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12155,
+        "id": "glass dagger",
+        "temporary": true,
+        "translation": [
+          203.49872,
+          551.4455,
+          -563.052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.57500005
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 2,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12156,
+        "id": "glass war axe",
+        "temporary": true,
+        "translation": [
+          206.35204,
+          586.88477,
+          -511.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 480,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12157,
+        "id": "chest_small_01_goldr500",
+        "temporary": true,
+        "translation": [
+          367.306,
+          1183.242,
+          -251.442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12158,
+        "id": "chest_small_02_diamonds",
+        "temporary": true,
+        "translation": [
+          288.943,
+          1186.623,
+          -301.733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2325706
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12159,
+        "id": "chest_small_02_gems",
+        "temporary": true,
+        "translation": [
+          413.077,
+          1184.905,
+          -251.442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12160,
+        "id": "crate_01_silver_weapons",
+        "temporary": true,
+        "translation": [
+          494.68112,
+          1186.7789,
+          -348.79996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12161,
+        "id": "Com_Chest_11_vault",
+        "temporary": true,
+        "translation": [
+          548.87714,
+          996.88696,
+          -290.61038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.482841
+        ],
+        "scale": 1.4300001,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12162,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          618.6371,
+          -253.94249,
+          -304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12163,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          464.97952,
+          1168.6158,
+          -560.92633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12164,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          160.40027,
+          926.36664,
+          -420.76694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12165,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -95.99542,
+          1135.4001,
+          -420.76694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12166,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          274.14825,
+          796.73047,
+          -420.76694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12167,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          451.86115,
+          1250.566,
+          -420.76694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12168,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          411.98312,
+          442.40814,
+          -643.5153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5250002
+        ],
+        "scale": 1.84
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12169,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          220.86993,
+          225.6107,
+          -340.40887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12170,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          253.90971,
+          127.37976,
+          -355.21112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.825
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12171,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          355.24957,
+          115.988464,
+          -340.40887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.725
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12172,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          477.6033,
+          67.22201,
+          -305.56744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12173,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          605.53,
+          372.22708,
+          -162.48996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12174,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          478.80945,
+          33.225494,
+          -162.48996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12175,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -94.34576,
+          388.6991,
+          -162.48996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12176,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          511.41812,
+          67.212166,
+          -253.66354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331856
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12177,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          261.16064,
+          134.82523,
+          -320.4083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12178,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          413.0234,
+          69.80806,
+          -253.66354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12179,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          445.31845,
+          68.31601,
+          -253.66354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12180,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          477.15598,
+          67.54753,
+          -253.66354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331856
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12181,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          498.36896,
+          63.06646,
+          -331.36383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999994
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12182,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          533.7571,
+          66.54914,
+          -351.2361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12183,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          463.3699,
+          67.03474,
+          -351.2361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12184,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          533.5283,
+          65.77068,
+          -342.82843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1749997
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12185,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          463.06656,
+          65.39267,
+          -342.82843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1499996
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12186,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          406.84967,
+          61.517902,
+          -336.34406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.82500017
+        ],
+        "scale": 0.93000007,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12187,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          558.58136,
+          59.458794,
+          -294.2985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331856
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12188,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          543.09973,
+          64.537994,
+          -294.1174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.658185
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12189,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          529.5527,
+          58.623783,
+          -293.06723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.375
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12190,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          400.30786,
+          59.777973,
+          -294.1174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1331856
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12191,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          484.06476,
+          57.78974,
+          -294.2985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6331854
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12192,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          498.0421,
+          59.029003,
+          -294.2985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12193,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          490.17877,
+          70.30971,
+          -294.2985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2499999
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12194,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          469.75363,
+          60.842953,
+          -294.2985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7081857
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12195,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          437.62085,
+          76.964455,
+          -296.88104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500002
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12196,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          452.18015,
+          65.2534,
+          -296.88104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12197,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          434.5322,
+          59.949036,
+          -296.88104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12198,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          424.2712,
+          74.05233,
+          -301.85068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12199,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          513.8112,
+          60.08656,
+          -294.1174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12200,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          384.4569,
+          186.90974,
+          -387.57697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12201,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          165.02461,
+          130.55255,
+          -162.48996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12202,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          565.15796,
+          122.41696,
+          -604.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.12499981
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12203,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          503.3055,
+          72.97616,
+          -604.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.74999994
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12204,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          555.5458,
+          70.253494,
+          -604.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.208185
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12205,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          512.49634,
+          124.640594,
+          -604.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4500003
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12206,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          568.4372,
+          175.497,
+          -604.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1750002
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12207,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          538.6042,
+          149.6885,
+          -618.5502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12208,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          282.24478,
+          31.04908,
+          -413.1817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12209,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          609.2199,
+          607.6106,
+          -413.1817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12210,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          475.33704,
+          1248.1152,
+          -163.26874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12211,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          285.73334,
+          544.70593,
+          -163.26874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12212,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          607.5902,
+          880.33704,
+          -163.26874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12213,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          564.3657,
+          1094.7747,
+          -348.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8853981
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12214,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          557.3402,
+          1200.3639,
+          -346.03098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12215,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          562.77997,
+          1149.3894,
+          -348.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.793584
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12216,
+        "id": "ebony longsword",
+        "temporary": true,
+        "translation": [
+          276.84756,
+          1192.4502,
+          -354.88498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499997
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 1600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12217,
+        "id": "ebony shortsword",
+        "temporary": true,
+        "translation": [
+          296.17606,
+          1177.9729,
+          -354.79434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.575
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12218,
+        "id": "ebony dart",
+        "temporary": true,
+        "translation": [
+          399.31342,
+          1194.6875,
+          -352.93805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6250002
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12219,
+        "id": "ebony dart",
+        "temporary": true,
+        "translation": [
+          351.97046,
+          1193.2113,
+          -352.93805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.55
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12220,
+        "id": "ebony dart",
+        "temporary": true,
+        "translation": [
+          358.20233,
+          1197.9792,
+          -352.93805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6750002
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12221,
+        "id": "ebony dart",
+        "temporary": true,
+        "translation": [
+          366.32434,
+          1200.4706,
+          -352.93805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8500001
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12222,
+        "id": "ebony dart",
+        "temporary": true,
+        "translation": [
+          375.07687,
+          1202.1118,
+          -352.93805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.075
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12223,
+        "id": "ebony dart",
+        "temporary": true,
+        "translation": [
+          382.66016,
+          1201.4541,
+          -352.93805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12224,
+        "id": "ebony dart",
+        "temporary": true,
+        "translation": [
+          390.86343,
+          1198.9409,
+          -352.93805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12225,
+        "id": "glass longsword",
+        "temporary": true,
+        "translation": [
+          333.85492,
+          1183.7858,
+          -306.9018
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999999
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 480,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12226,
+        "id": "glass throwing knife",
+        "temporary": true,
+        "translation": [
+          422.93454,
+          1197.7478,
+          -305.92728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0250006
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12227,
+        "id": "glass throwing knife",
+        "temporary": true,
+        "translation": [
+          403.10678,
+          1191.7643,
+          -305.92728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6500003
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12228,
+        "id": "glass throwing knife",
+        "temporary": true,
+        "translation": [
+          412.5538,
+          1196.141,
+          -305.92728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8750005
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12229,
+        "id": "orcish warhammer",
+        "temporary": true,
+        "translation": [
+          314.1622,
+          1184.9916,
+          -255.36157
+        ],
+        "rotation": [
+          0.0,
+          6.183185,
+          4.733186
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 2400,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12230,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          607.5902,
+          679.20825,
+          -163.26874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12231,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          284.9883,
+          1248.1152,
+          -163.26874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12232,
+        "id": "com_chest_02_vault_02",
+        "temporary": true,
+        "translation": [
+          558.8796,
+          795.9459,
+          -352.5681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5486233
+        ],
+        "scale": 1.4000001,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12233,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          607.5903,
+          1084.844,
+          -163.26874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12234,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          281.43292,
+          33.225494,
+          -162.48996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12235,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          161.62332,
+          689.19855,
+          -163.26874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12236,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          161.62332,
+          893.70557,
+          -163.26874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12237,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          161.62332,
+          1094.8345,
+          -163.26874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12238,
+        "id": "light_de_buglamp_01_64",
+        "temporary": true,
+        "translation": [
+          252.29819,
+          92.17817,
+          -311.52008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8415928
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12239,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          301.922,
+          116.59476,
+          -323.67065
+        ],
+        "rotation": [
+          1.0,
+          0.4999999,
+          4.483187
+        ],
+        "scale": 0.91,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12240,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          298.32895,
+          120.78573,
+          -323.56946
+        ],
+        "rotation": [
+          0.7000005,
+          0.1,
+          4.783187
+        ],
+        "scale": 1.11,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12241,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          298.159,
+          122.40414,
+          -325.47678
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12242,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          233.95227,
+          167.66782,
+          -325.47678
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383185
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12243,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          301.3155,
+          127.74396,
+          -323.93372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12244,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          605.53,
+          157.32721,
+          -162.48996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12245,
+        "id": "light_de_lantern_03_200",
+        "temporary": true,
+        "translation": [
+          22.212564,
+          390.89178,
+          -135.3681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12246,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          255.78674,
+          133.42583,
+          -315.8219
+        ],
+        "rotation": [
+          5.883186,
+          6.1831856,
+          5.983186
+        ],
+        "scale": 0.78000003,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12247,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          266.13098,
+          134.65088,
+          -317.46793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.78000003,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12248,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          225.31001,
+          121.20827,
+          -314.9733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.716814
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12249,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          226.08842,
+          119.87541,
+          -326.70868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999996
+        ],
+        "scale": 0.82000005,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12250,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          221.26683,
+          114.98424,
+          -321.72913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12251,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          229.64282,
+          120.34015,
+          -321.72913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12252,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          221.83739,
+          158.81593,
+          -325.9137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999999
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12253,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          244.39093,
+          175.6356,
+          -325.47418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000093
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12254,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          217.6309,
+          158.79585,
+          -325.75583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12255,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          302.86557,
+          139.71086,
+          -325.75583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4000003
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12256,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          300.4063,
+          136.29811,
+          -325.9137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12257,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          300.73215,
+          108.16525,
+          -325.47418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.100001
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12258,
+        "id": "ingred_hackle-lo_leaf_01",
+        "temporary": true,
+        "translation": [
+          231.82156,
+          165.25563,
+          -324.66174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 0.5,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12259,
+        "id": "ingred_hound_meat_01",
+        "temporary": true,
+        "translation": [
+          237.42969,
+          169.9381,
+          -324.68042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831866
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12260,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          266.95004,
+          161.11523,
+          -308.54703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12261,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          235.33664,
+          145.76074,
+          -319.01334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183186
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12262,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          278.77032,
+          153.22198,
+          -319.01334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12263,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          611.7903,
+          1134.1058,
+          -420.76694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12264,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          611.7903,
+          911.8914,
+          -420.76694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12265,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          229.64647,
+          1250.566,
+          -420.76694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12266,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          477.72824,
+          1050.395,
+          -581.44183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0853987
+        ],
+        "scale": 1.6100001,
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12267,
+        "id": "Misc_Inkwell",
+        "temporary": true,
+        "translation": [
+          481.17975,
+          1047.26,
+          -576.1508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12268,
+        "id": "Misc_Quill",
+        "temporary": true,
+        "translation": [
+          474.53458,
+          1057.8019,
+          -580.76953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2000012
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12269,
+        "id": "bk_Redoran_Vaults_Ledger",
+        "temporary": true,
+        "translation": [
+          483.7958,
+          1104.9569,
+          -577.6995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "beldrose dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12270,
+        "id": "light_de_lantern_03_200",
+        "temporary": true,
+        "translation": [
+          507.26508,
+          448.3109,
+          -135.3681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12271,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -54.94809,
+          -439.805,
+          0.40999115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12272,
+        "id": "light_de_lantern_03_200",
+        "temporary": true,
+        "translation": [
+          255.17166,
+          -328.5792,
+          120.63873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12273,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          507.45233,
+          821.6238,
+          -391.2846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12274,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          313.9836,
+          107.561424,
+          -561.2826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12275,
+        "id": "light_de_lantern_03_200",
+        "temporary": true,
+        "translation": [
+          8.70442,
+          1139.5122,
+          -391.2846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12276,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          492.0921,
+          31.04908,
+          -413.1817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12277,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          281.78445,
+          733.54254,
+          -413.1817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12278,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          609.22003,
+          162.31917,
+          -413.1817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12279,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          609.22003,
+          384.46808,
+          -413.1817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12280,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          159.05875,
+          161.988,
+          -413.1817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12281,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          159.05875,
+          385.13055,
+          -413.1817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12282,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          159.05875,
+          607.2795,
+          -413.1817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12283,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          206.4947,
+          497.2742,
+          -496.24692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0123887
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12284,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          482.82135,
+          447.49298,
+          -564.22253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5123892
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12285,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          539.65936,
+          915.2188,
+          -313.4646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12286,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          519.4769,
+          923.76965,
+          -313.46463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.083184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12287,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          510.0414,
+          926.58514,
+          -313.4646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12288,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          522.62177,
+          916.0806,
+          -313.4646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.399999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12289,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          511.961,
+          919.1571,
+          -315.58704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12290,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          556.88184,
+          901.5313,
+          -292.40347
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.016814232
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12291,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -93.19998,
+          -363.34473,
+          89.76979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12292,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          352.0476,
+          -366.80225,
+          89.76979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12293,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          236.14789,
+          -480.34702,
+          89.76979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12294,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          26.763657,
+          -480.3433,
+          89.76979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12295,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          256.9446,
+          479.08328,
+          -162.48996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12296,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          19.879175,
+          1250.566,
+          -420.76694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 12297,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          507.45233,
+          710.0671,
+          -391.2846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.21
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Banco Redoran",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 24
+    },
+    "points": [
+      {
+        "location": [
+          252,
+          -365,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          12,
+          -361,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          10,
+          -14,
+          -244
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          14,
+          393,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          218,
+          391,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          510,
+          421,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          498,
+          232,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          468,
+          706,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          295,
+          708,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          415,
+          1029,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          9,
+          766,
+          -501
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6,
+          1132,
+          -640
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          204,
+          1130,
+          -640
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          506,
+          890,
+          -636
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          505,
+          628,
+          -640
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          322,
+          558,
+          -640
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          316,
+          365,
+          -640
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          348,
+          239,
+          -382
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          300,
+          1055,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          512,
+          573,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          352,
+          970,
+          -636
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          351,
+          1098,
+          -636
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          356,
+          247,
+          -638
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          473,
+          243,
+          -638
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYRQMAcsQLETAlnQPAwMBAuEtDFKE24tcUfwe8LZYUei05Q96cWYdLyV29OIty9GOcGITBAwEXAJDliXxTZHayLFeYm4NhL1nMzBrke+UbI7MrZBkq30zDfmYJsszM90LCznxmZgWZvWQxgCI="
+  }
+]

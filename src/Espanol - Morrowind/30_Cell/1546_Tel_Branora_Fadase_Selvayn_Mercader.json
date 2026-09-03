@@ -1,0 +1,2318 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Branora, Fadase Selvayn: Mercader",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2105374,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        30,
+        32,
+        32,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 28200,
+        "id": "fadase selvayn",
+        "temporary": false,
+        "translation": [
+          -38.11938,
+          -223.79984,
+          116.893555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28201,
+        "id": "in_t_s_plain_door",
+        "temporary": false,
+        "translation": [
+          -355.199,
+          -64.566,
+          125.814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            125831.84,
+            -104371.125,
+            760.201
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.6827183
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28202,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          156.38643,
+          -102.12082,
+          186.91286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28203,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          172.621,
+          -88.91722,
+          183.21114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28204,
+        "id": "Misc_SoulGem_Common",
+        "temporary": true,
+        "translation": [
+          164.41243,
+          -121.990295,
+          183.29
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28205,
+        "id": "Misc_SoulGem_Common",
+        "temporary": true,
+        "translation": [
+          173.45212,
+          -116.14389,
+          183.29
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28206,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          130.78506,
+          -157.4861,
+          180.98167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28207,
+        "id": "crate_01_de_mclothes",
+        "temporary": true,
+        "translation": [
+          167.56038,
+          -103.47702,
+          148.82597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28208,
+        "id": "de_p_table_01_pos3",
+        "temporary": true,
+        "translation": [
+          -265.26764,
+          -139.74721,
+          147.46477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999988
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28209,
+        "id": "p_frost_shield_c",
+        "temporary": true,
+        "translation": [
+          -49.016224,
+          -114.73238,
+          199.07178
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28210,
+        "id": "p_reflection_c",
+        "temporary": true,
+        "translation": [
+          -45.190876,
+          -136.67758,
+          199.07178
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28211,
+        "id": "chitin war axe",
+        "temporary": true,
+        "translation": [
+          -114.704445,
+          -180.73958,
+          184.58522
+        ],
+        "rotation": [
+          0.053785324,
+          0.017453194,
+          1.5997541
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 400,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28212,
+        "id": "chest_small_02_gold_25",
+        "temporary": true,
+        "translation": [
+          -131.10611,
+          -211.21786,
+          189.17242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.199434
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28213,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          -274.27142,
+          -113.19923,
+          188.53392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28214,
+        "id": "potion_t_bug_musk_01",
+        "temporary": true,
+        "translation": [
+          -285.4932,
+          -137.13655,
+          187.5304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28215,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -259.8233,
+          -127.96936,
+          189.73622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28216,
+        "id": "expensive_shirt_02",
+        "temporary": true,
+        "translation": [
+          -141.96745,
+          218.65045,
+          204.24518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28217,
+        "id": "exquisite_robe_01",
+        "temporary": true,
+        "translation": [
+          -29.357132,
+          200.95915,
+          158.02812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28218,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -147.15468,
+          226.34674,
+          157.673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28219,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          -134.76952,
+          210.83902,
+          157.60887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28220,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -105.27734,
+          233.62923,
+          246.65521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28221,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -160.74017,
+          217.78157,
+          157.69362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28222,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          -187.8152,
+          225.70654,
+          178.94601
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28223,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -166.025,
+          218.37677,
+          271.72864
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.78000003,
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28224,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          -159.04083,
+          216.9651,
+          265.59494
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28225,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          -152.65462,
+          214.55354,
+          265.88104
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.59000003,
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28226,
+        "id": "bk_HouseOfTroubles_o",
+        "temporary": true,
+        "translation": [
+          -113.851,
+          220.453,
+          261.626
+        ],
+        "rotation": [
+          5.497787,
+          0.0,
+          1.5760323
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28227,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -113.23298,
+          221.91612,
+          157.9435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28228,
+        "id": "ingred_corprus_weepings_01",
+        "temporary": true,
+        "translation": [
+          -83.32255,
+          223.42969,
+          203.47157
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28229,
+        "id": "ingred_black_lichen_01",
+        "temporary": true,
+        "translation": [
+          -79.43278,
+          200.90247,
+          203.24954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28230,
+        "id": "ingred_emerald_01",
+        "temporary": true,
+        "translation": [
+          -66.59671,
+          219.94891,
+          203.72844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28231,
+        "id": "ingred_scrap_metal_01",
+        "temporary": true,
+        "translation": [
+          -106.87519,
+          218.474,
+          204.24661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28232,
+        "id": "probe_master",
+        "temporary": true,
+        "translation": [
+          -81.98407,
+          207.25404,
+          159.16927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28233,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          60.18696,
+          -206.65105,
+          147.15074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.6,
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28234,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          62.547752,
+          -210.83714,
+          127.66967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 1.6,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28235,
+        "id": "active_de_p_bed_16",
+        "temporary": true,
+        "translation": [
+          117.21344,
+          166.41115,
+          419.33234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999998
+        ],
+        "scale": 0.74,
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28236,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          -265.19348,
+          -24.998613,
+          462.9009
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000019
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28237,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          -261.50128,
+          60.77566,
+          464.00253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000019
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28238,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -312.63208,
+          -31.633526,
+          463.6764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28239,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -307.98264,
+          87.3327,
+          460.5714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.597787
+        ],
+        "scale": 1.4000001,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28240,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -307.15628,
+          7.148984,
+          475.53043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3000002
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28241,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -317.3726,
+          18.587782,
+          476.50458
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5000002
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28242,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -282.55713,
+          53.39579,
+          468.1474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000019
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28243,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -277.55392,
+          -8.480986,
+          467.27585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000019
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28244,
+        "id": "de_p_closet_02_de_mclot",
+        "temporary": true,
+        "translation": [
+          -166.6397,
+          224.39503,
+          474.51627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.782669
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28245,
+        "id": "de_r_chest_01_gold1",
+        "temporary": true,
+        "translation": [
+          -226.08978,
+          -172.5586,
+          458.60153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999998
+        ],
+        "scale": 0.55,
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28246,
+        "id": "crate_01_gavin",
+        "temporary": true,
+        "translation": [
+          -231.10405,
+          -179.05968,
+          414.16434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28247,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -194.72058,
+          -207.45493,
+          416.63675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8000004
+        ],
+        "scale": 1.3000001,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28248,
+        "id": "barrel_02_marshmerrow",
+        "temporary": true,
+        "translation": [
+          -275.0917,
+          -133.10582,
+          449.73837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28249,
+        "id": "in_t_manor01_entry_left",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28250,
+        "id": "in_t_s_djamb_plain",
+        "temporary": true,
+        "translation": [
+          -360.0,
+          0.0,
+          125.17596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28251,
+        "id": "in_t_manor01_cap_topright",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28252,
+        "id": "in_t_manor_stairs_01",
+        "temporary": true,
+        "translation": [
+          2.0100775,
+          -53.210938,
+          123.698654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9168139
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28253,
+        "id": "in_t_manor_floor_01",
+        "temporary": true,
+        "translation": [
+          -12.545151,
+          92.56128,
+          350.7322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4561943
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28254,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -91.754684,
+          213.64162,
+          192.52213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28255,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          318.10532,
+          101.91557,
+          389.26785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8999984
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28256,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -5.295772,
+          -81.30518,
+          389.26785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28257,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          46.463646,
+          3.834299,
+          389.26785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28258,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          123.54824,
+          69.033745,
+          389.26785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28259,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          216.26878,
+          107.49146,
+          389.26785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.199999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28260,
+        "id": "in_t_manor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28261,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -405.03397,
+          458.42642,
+          475.2124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28262,
+        "id": "p_drain_strength_q",
+        "temporary": true,
+        "translation": [
+          -29.923923,
+          -111.07203,
+          195.78314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28263,
+        "id": "cephalopod_helm",
+        "temporary": true,
+        "translation": [
+          -25.573265,
+          202.26274,
+          211.57823
+        ],
+        "rotation": [
+          0.5,
+          6.0831857,
+          0.4
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 80,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28264,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -186.57745,
+          -219.06808,
+          415.7182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0000005
+        ],
+        "scale": 1.3000001,
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28265,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          -288.6388,
+          20.047565,
+          429.27344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28266,
+        "id": "furn_de_p_bench_03",
+        "temporary": true,
+        "translation": [
+          -225.61694,
+          21.38544,
+          411.4954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28267,
+        "id": "probe_bent",
+        "temporary": true,
+        "translation": [
+          -71.53655,
+          207.15355,
+          159.03928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 5,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28268,
+        "id": "probe_bent",
+        "temporary": true,
+        "translation": [
+          -77.62768,
+          211.2527,
+          158.80962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 5,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28269,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -76.05647,
+          209.89757,
+          158.99844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "scale": 1.9000001,
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28270,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -28.199081,
+          206.43616,
+          257.63248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28271,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          -58.93545,
+          155.5646,
+          390.6872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.3800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28272,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -87.3276,
+          -162.71474,
+          149.87366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.512388
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28273,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          -133.23834,
+          -207.30397,
+          149.84921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28274,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          -41.41682,
+          -118.12544,
+          149.8713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.941593
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28275,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          -77.62679,
+          95.682236,
+          112.04722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 1.44
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28276,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          167.4531,
+          164.29419,
+          438.56268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8000004
+        ],
+        "scale": 0.8,
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28277,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          147.5886,
+          208.6505,
+          438.56268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000004
+        ],
+        "scale": 0.8,
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28278,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -257.94928,
+          174.45517,
+          116.825966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28279,
+        "id": "Flora_tree_AC_04",
+        "temporary": true,
+        "translation": [
+          217.84468,
+          180.83481,
+          551.374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28280,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          247.04102,
+          187.7665,
+          393.48843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28281,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          -40.509975,
+          276.73608,
+          477.41864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28282,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -262.02014,
+          44.217373,
+          462.74307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2
+        ],
+        "scale": 1.22,
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28283,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -264.55765,
+          -41.01227,
+          462.74307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "scale": 1.22,
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28284,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -258.60745,
+          80.6729,
+          463.13202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4000003
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28285,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -260.67926,
+          -4.1578426,
+          461.59488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000003
+        ],
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28286,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -262.81766,
+          76.98823,
+          462.88992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000005
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28287,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -263.63855,
+          -9.001499,
+          461.31845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000005
+        ],
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28288,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -39.504112,
+          283.76758,
+          395.21243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28289,
+        "id": "flora_tree_ac_01",
+        "temporary": true,
+        "translation": [
+          -250.7864,
+          172.24225,
+          177.37244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483187
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28290,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -282.61935,
+          20.40982,
+          462.0581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 1.7,
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28291,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -281.304,
+          26.893188,
+          464.7451
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4000003
+        ],
+        "scale": 0.84000003,
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28292,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -284.73914,
+          16.057713,
+          465.1262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28293,
+        "id": "chest of fire",
+        "temporary": true,
+        "translation": [
+          -87.66644,
+          -150.83488,
+          183.82089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.716814
+        ],
+        "owner": "fadase selvayn",
+        "charge_left": 1092616192,
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28294,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -253.06314,
+          -156.64742,
+          206.19508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28295,
+        "id": "dark_256",
+        "temporary": true,
+        "translation": [
+          103.288,
+          29.929,
+          843.851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28296,
+        "id": "light_de_lantern_04",
+        "temporary": true,
+        "translation": [
+          156.81042,
+          -55.21537,
+          508.40344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28297,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          264.96454,
+          96.979774,
+          386.24982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28298,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          224.2906,
+          -34.137863,
+          190.4752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28299,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -307.548,
+          50.374,
+          481.596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2829642
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28300,
+        "id": "Light_De_Lamp_07_Blue",
+        "temporary": true,
+        "translation": [
+          132.222,
+          268.396,
+          526.399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2007865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28301,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -62.804,
+          -158.541,
+          200.906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7995818
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28302,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -65.681,
+          214.174,
+          265.89
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28303,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          250.42378,
+          39.413784,
+          246.9495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28304,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          89.65002,
+          220.13603,
+          559.60077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28305,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -243.9423,
+          -232.43343,
+          116.141045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28306,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -146.26595,
+          -51.688766,
+          282.98453
+        ],
+        "rotation": [
+          0.60000026,
+          0.0,
+          0.11624861
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28307,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          162.8923,
+          -55.157124,
+          606.4926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28308,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -18.405087,
+          -389.29062,
+          978.48065
+        ],
+        "rotation": [
+          0.0,
+          4.683187,
+          3.4000006
+        ],
+        "scale": 1.7800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28309,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -80.391045,
+          281.30322,
+          378.866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0829642
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28310,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -109.73362,
+          -272.035,
+          354.49036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28311,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          192.49458,
+          193.98865,
+          379.866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0833573
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28312,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          266.0611,
+          162.08156,
+          115.20436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000009
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28313,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -90.59381,
+          283.60495,
+          115.20436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "scale": 1.12
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28314,
+        "id": "p_drain_personality_q",
+        "temporary": true,
+        "translation": [
+          -28.886,
+          -129.895,
+          195.783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fadase selvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28315,
+        "id": "com_chest_02_v_trader03",
+        "temporary": true,
+        "translation": [
+          188.383,
+          -10.854,
+          142.265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.399754
+        ],
+        "scale": 1.1600001,
+        "owner": "fadase selvayn",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Branora, Fadase Selvayn: Mercader",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 16
+    },
+    "points": [
+      {
+        "location": [
+          -238,
+          64,
+          117
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -11,
+          36,
+          118
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          93,
+          138,
+          141
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          233,
+          -30,
+          225
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          106,
+          -220,
+          306
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -42,
+          -247,
+          387
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -129,
+          -98,
+          396
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -41,
+          167,
+          397
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -181,
+          -81,
+          117
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          58,
+          -113,
+          117
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -154,
+          104,
+          396
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -30,
+          22,
+          396
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          203,
+          -142,
+          258
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          181,
+          76,
+          178
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -82,
+          124,
+          118
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          94,
+          -13,
+          117
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY9QIA5AIsAAAAAQAAAAgAAAAOAAIJDw0MBQQAAAAGBwAAAAoAAAALCwABBgcDAgIJAAAAEwBDyLIVgVe+KWQGsixF4Gm+KTI7QpaZ+d7MZ2ZWkNlLFpDvqMxuZpmZrwEoAQ=="
+  }
+]

@@ -1,0 +1,404 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ayudarnos a luchar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3241023336851719883",
+    "prev_id": "",
+    "next_id": "25511301984329535",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado, %PCName. Consigue expiar tus culpas y vuelve a hablar conmigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25511301984329535",
+    "prev_id": "3241023336851719883",
+    "next_id": "272732589188839753",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "No hay más que hablar sobre ésto.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_EnemyParley",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "272732589188839753",
+    "prev_id": "25511301984329535",
+    "next_id": "291602494131264362",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Ya le preguntastes a Percius Mercius si estaba dispuesto a ayudarnos a luchar. Gracias.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_EnemyParley",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "291602494131264362",
+    "prev_id": "272732589188839753",
+    "next_id": "254595220250974745",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Bien, parece ser que Percius salió con vida después de todo. Ya puedo pensar en una forma de hacer uso de ésto. Mientras tanto, aquí tienes algo de chatarra para tus bolsillos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_EnemyParley",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal TG_EnemyParley 100\r\nPlayer->AddItem Gold_001 500\r\nModPCFacRep 5 \"Thieves Guild\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "254595220250974745",
+    "prev_id": "291602494131264362",
+    "next_id": "15356739472554032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Desafortunadamente oí que Mercius ha sido asesinado. Es una pena; era un buen hombre. Bien, tendremos que explorar otras vías. Hay que hacer otros trabajos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "persius mercius",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TG_EnemyParley 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15356739472554032",
+    "prev_id": "254595220250974745",
+    "next_id": "2493322934252667793",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Percius Mercius es el Sobrecargo del Gremio de los Luchadores de Ald'ruhn. Solía ser el Maestro del Gremio de Luchadores antes de que la Camonna Tong se involucrara. Creo que querrá ayudarnos a luchar contra la Camonna Tong. Ve a hablar con él y escucha lo que tenga que decir. Vuelve a comunicarme cualquier información.",
+    "filters": [],
+    "script_text": "Journal TG_EnemyParley 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2493322934252667793",
+    "prev_id": "15356739472554032",
+    "next_id": "16291121432157323898",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he contado todo lo que puedo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_EnemyParley",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16291121432157323898",
+    "prev_id": "2493322934252667793",
+    "next_id": "22831318762856219798",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "El nuevo Maestro del Gremio de Luchadores es Sjoring Corazón-de-Piedra. Debe demasiado oro a la Camonna Tong para retirarse en este momento. No hay manera de que le convenzas. Tendrás que matarle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TG_EnemyParley 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22831318762856219798",
+    "prev_id": "16291121432157323898",
+    "next_id": "2110299153195817823",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Eydis Ojo-de-Fuego es una buena luchadora, pero siempre ha habido algo oscuro en ella. Recientemente descubrí lo que era. Es una adoradora de Clavicus Vile. No sé cómo puedo usar esta información. Estoy seguro de que no puede ser extorsionada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal TG_EnemyParley 60\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2110299153195817823",
+    "prev_id": "22831318762856219798",
+    "next_id": "27511185941737631597",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Entonces, ¿tú también trabajas para el Gremio de Ladrones? Hmph. Te diré lo que sé. Hrundi en Sadrith Mora solía ser mi segundo al mando. Es un buen hombre y podría ser persuadido para unirse a tu causa. No sé si sugerir ésto, pero confío en tí. Hrundi tiene una amante. Una Dunmer, por lo que he oído. Si la encuentras puedes convencer a Hrundi para unirse a tu causa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_EnemyParley",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TG_EnemyParley 50\r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27511185941737631597",
+    "prev_id": "2110299153195817823",
+    "next_id": "51593041945121482",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedo contarte lo que sé. Hrundi en Sadrith Mora solía ser mi segundo al mando. Es un buen hombre y podrías persuadirle para que se una a tu causa. No sé si decirte ésto, pero si no logras convencerle, Hrundi tiene una amante. Una Dunmer, por lo que he oído. Si la encuentras, podrás convencer a Hrundi para que se una a tu causa.",
+    "filters": [],
+    "script_text": "Journal TG_EnemyParley 50\r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "51593041945121482",
+    "prev_id": "27511185941737631597",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "No estoy seguro de confiar en tí lo suficiente.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "investigación del Azúcar Lunar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26046295344611632",
+    "prev_id": "",
+    "next_id": "22160142482745019529",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "severia gratius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Recién has llegado a Frostmoth, así que supongo que no te has enterado. Durante los dos últimos meses, mucha gente de Solstheim ha sido envenenada... con Azúcar Lunar. Alguien lo ha estado dejando caer entre la comida y el vino. Se empieza sintiendo una gran euforia, y luego un completo cansancio. Se me ha encargado descubrir al culpable y presentarlo ante la justicia. Recientemente nuestro sacerdote del Culto Jeleen fue envenenado, así que ahora ya es oficialmente un asunto Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MoonSugar",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_MoonSugar",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal BM_MoonSugar 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22160142482745019529",
+    "prev_id": "26046295344611632",
+    "next_id": "16667186461488113845",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "severia gratius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora tú estás al cargo de la investigación, %PCName. Te sugiero que dejes de perder el tiempo y acabemos con esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MoonSugar",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_MoonSugar",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16667186461488113845",
+    "prev_id": "22160142482745019529",
+    "next_id": "13028161503093718174",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "jeleen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, a mí también me afectó la euforia del Azúcar Lunar. Fue la semana pasada, después de un servicio del Culto me senté para tomar algo de vino, y después me di cuenta de que algo andaba mal. Nunca antes había experimentado nada tan... liberador, ¡en toda mi vida! La risa, los bailes... ¡era horrible! Y luego, mientras divagaba, le vi. Un hombre extraño, viejo y débil. No era un Nórdico, eso seguro, y llevaba un casco de cuero Coloviano. Incluso su canción estúpida era extranjera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MoonSugar",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13028161503093718174",
+    "prev_id": "16667186461488113845",
+    "next_id": "26499321962237612391",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "severia gratius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El asunto ha sido resuelto. El envenenador ha sido llevado ante la justicia, y la Legión te debe dar las gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_MoonSugar",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26499321962237612391",
+    "prev_id": "13028161503093718174",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uncle sweetshare",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Esa Severia Gratius es una quejica! ¡Tal vez debería ser la próxima que visite! ¡Porque eso es lo que hago, %PCName! ¡Visito a los tristes y miserables, y les doy toda la felicidad que puedo! ¡Así se comporta el Tío Repartedulces, ya ves! Y ahora ese Jeleen, un chico muy, muy triste. Su amor verdadero ha desaparecido, ¿sabes?. Es algo muy, muy triste. ¡Por eso le canté, %PCName! ¡El necesitaba algo más, algo especial! ¡Azúcar y una canción! ¡Eso lo cura todo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MoonSugar",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

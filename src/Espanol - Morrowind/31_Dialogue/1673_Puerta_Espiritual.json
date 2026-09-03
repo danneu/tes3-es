@@ -1,0 +1,1001 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Puerta Espiritual",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7535323601775530403",
+    "prev_id": "",
+    "next_id": "89619130211014407",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "wulf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por quedarte mi vieja moneda de la suerte. Espero que te traiga suerte en Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC30_Imperial_veteran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "89619130211014407",
+    "prev_id": "7535323601775530403",
+    "next_id": "55751640100522301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "wulf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy amable por tu parte. Aquí está la moneda. La he tenido en mi poder mucho tiempo y siempre me trajo suerte. Pero ya no la uso y me gustaría dársela a alguien más joven. Alguien que vaya a lugares que yo ya no puedo ir. El artífice de la historia de tu generación... un motor del destino. Esa moneda te traerá suerte en la montaña. Te lo prometo. 'Por el Emperador y el  Imperio,' como decimos en las legiones. ¡Que Kynareth te acompañe!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "player->additem \"lucky_coin\" 1\r\nJournal IC30_Imperial_veteran 1\r\nplayer->addspell luck_of_the_emperor"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "55751640100522301",
+    "prev_id": "89619130211014407",
+    "next_id": "152821974433545033",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "wulf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pareces sospechoso. Pero quizás no puedo culparte. Preocupado por una petición de un viejo extraño en un lugar extraño como éste. Bien, no te presionaré. Pero estaría más que agradecido por el favor, si pudieras ver la forma de cambiar de opinión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "152821974433545033",
+    "prev_id": "55751640100522301",
+    "next_id": "1411310541799015643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "wulf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué gran suerte! Mira. Soy un viejo veterano Imperial, tan viejo como el pobre y viejo Emperador, bendita sea su alma. Soy demasiado viejo para hacer campañas. Vine tan lejos para mirar al infierno. Pero no puedo ir más lejos de aquí. Serás muy amable si llevas esta vieja moneda de la suerte contigo cuando vayas a Dagoth Ur. El tipo de señal del joven y fuerte héroe que solía ser. ¿Harías ésto por un viejo hombre?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice \"Lo siento, pero mi madre me dijo que nunca aceptase regalos de extraños.\" 3 \"Llevaré tu vieja moneda de la suerte conmigo a Dagoth Ur.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1411310541799015643",
+    "prev_id": "152821974433545033",
+    "next_id": "8366295712082413670",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "wulf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Haz lo que quieras. No sé por qué te molestarías en mantener algo en secreto aquí. Me estaba preguntando si podrías entrar en el interior del Vallado Espiritual y llegar hasta Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8366295712082413670",
+    "prev_id": "1411310541799015643",
+    "next_id": "2626117175692425578",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "wulf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es un lugar extraordinario. ¿Por qué estás aquí?",
+    "filters": [],
+    "script_text": "Choice \"Quizás debería mantenerlo en secreto.\" 1 \"Soy el Nerevarine y voy a enfrentarme a Dagoth Ur en su ciudadela.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2626117175692425578",
+    "prev_id": "8366295712082413670",
+    "next_id": "98508021598210761",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viatrix petilia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Santuario de la Puerta Espiritual es un símbolo de la indomable voluntad y poder de Almsivi. Se encuentra dentro del Vallado Espiritual. Pasaremos a través de la Puerta Espiritual y nos dirigiremos al nordeste. Aquí, marcaré la Puerta Espiritual en tu mapa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MV_RichPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_RichPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "98508021598210761",
+    "prev_id": "2626117175692425578",
+    "next_id": "27061203462405631632",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viatrix petilia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Santuario de la Puerta Espiritual es un símbolo de la indomable voluntad y poder de Almsivi. Algo que no entenderías. Pasaremos a través de la Puerta Espiritual y nos dirigiremos al nordeste. Aquí, marcaré la Puerta Espiritual en tu mapa. Ni siquiera un idiota podría perderse.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MV_RichPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_RichPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27061203462405631632",
+    "prev_id": "98508021598210761",
+    "next_id": "177404662621411356",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual es un gran fuerte guerrero de los pueblos sedentarios. Pero matastes al Demonio, Nerevarine. Quizás abandonen el fuerte, como todas las fortalezas antiguas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual\r\n;Ashlanders"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "177404662621411356",
+    "prev_id": "27061203462405631632",
+    "next_id": "30621223841090319701",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual es un gran fuerte guerrero de los pueblos sedentarios. Bloquea el único agujero en el muro mágico que mantiene a Dagoth Ur y su maldad atrapados. Estos guerreros sirven a falsos dioses, pero son bravos luchadores.",
+    "filters": [],
+    "script_text": "ShowMap Puerta Espiritual\r\n;Ashlanders"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30621223841090319701",
+    "prev_id": "177404662621411356",
+    "next_id": "7699289213174031515",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Ordinator",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que mantengan la Puerta Espiritual como una fortaleza para los Ordenanzas y los Boyantes Armiger, y como un albergue para los peregrinos. Ya sabes, Nerevarine, en los años venideros, harán peregrinaciones a la Puerta Espiritual y la Montaña Roja. No olvidaremos lo que has hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual\r\n;Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7699289213174031515",
+    "prev_id": "30621223841090319701",
+    "next_id": "2003465172665322982",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que mantengan la Puerta Espiritual como una fortaleza para los Ordenanzas y los Boyantes Armiger, y como un albergue para los peregrinos. Ya sabes, Nerevarine, en los años venideros, harán peregrinaciones a la Puerta Espiritual y la Montaña Roja. No olvidaremos lo que has hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual\r\n;Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2003465172665322982",
+    "prev_id": "7699289213174031515",
+    "next_id": "128701751226129810",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Alabado sea Almsivi! ¡La Plaga ha desaparecido y el Demonio Dagoth Ur ha sido vencido! ¡Alabado sea el Nerevarine! Bendito seas por liberar nuestro pueblo y quizás la Puerta Espiritual permanezca para siempre como un monumento de nuestra victoria.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "128701751226129810",
+    "prev_id": "2003465172665322982",
+    "next_id": "4979140451658731096",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual está guarnicionada por los Ordenanzas y los Boyantes Armiger, y la Casa Redoran regenta un hostal para los peregrinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4979140451658731096",
+    "prev_id": "128701751226129810",
+    "next_id": "9943231312191816485",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual está guarnicionada por los Ordenanzas y los Boyantes Armiger, y la Casa Redoran regenta un hostal para los peregrinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9943231312191816485",
+    "prev_id": "4979140451658731096",
+    "next_id": "18559235791607614577",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual está guarnicionada por los Ordenanzas y los Boyantes Armiger, y la Casa Redoran regenta un hostal para los peregrinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18559235791607614577",
+    "prev_id": "9943231312191816485",
+    "next_id": "164592607010787908",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Ordinator",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual está guarnicionada por los Ordenanzas y los Boyantes Armiger, y la Casa Redoran regenta un hostal para los peregrinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "164592607010787908",
+    "prev_id": "18559235791607614577",
+    "next_id": "5720237012028631433",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual es una fortaleza que guarda y protege el único paso a través del Vallado Espiritual y al interior de la región infestada por la plaga de la Montaña Roja.",
+    "filters": [],
+    "script_text": "ShowMap Puerta Espiritual"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5720237012028631433",
+    "prev_id": "164592607010787908",
+    "next_id": "59522588670032230",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual es una fortaleza que guarda y protege el único paso a través del Vallado Espiritual y al interior de la región infestada por la plaga de la Montaña Roja.",
+    "filters": [],
+    "script_text": "ShowMap Puerta Espiritual"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "59522588670032230",
+    "prev_id": "5720237012028631433",
+    "next_id": "1414362521980415573",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual es una fortaleza que guarda y protege el único paso a través del Vallado Espiritual y al interior de la región infestada por la plaga de la Montaña Roja.",
+    "filters": [],
+    "script_text": "ShowMap Puerta Espiritual"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1414362521980415573",
+    "prev_id": "59522588670032230",
+    "next_id": "213581728523616536",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Ordinator",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual es una fortaleza que guarda y protege el único paso a través del Vallado Espiritual y al interior de la región infestada por la plaga de la Montaña Roja.",
+    "filters": [],
+    "script_text": "ShowMap Puerta Espiritual"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "213581728523616536",
+    "prev_id": "1414362521980415573",
+    "next_id": "890437393252331801",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que mantengan la Puerta Espiritual como una fortaleza para los Ordenanzas y los Boyantes Armiger, y como un albergue para los peregrinos. Tú sabes, Nerevarine, en los años venideros, harán peregrinaciones aquí y a la Montaña Roja. No olvidaremos lo que has hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual\r\n;Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "890437393252331801",
+    "prev_id": "213581728523616536",
+    "next_id": "309473091451012429",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Durante siglos los Ordenanzas y Boyantes Armiger dirigidos por el Tribunal pasaron a través de la Puerta Espiritual en incursiones anuales contra los descendientes vampiro de ceniza de Dagoth Ur, pero estas incursiones fueron suspendidas debido a las graves pérdidas de las fuerzas del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309473091451012429",
+    "prev_id": "890437393252331801",
+    "next_id": "4354159581991817441",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual está guarnicionada por los Ordenanzas y los Boyantes Armiger, y la Casa Redoran regenta un hostal para los peregrinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual\r\n;Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4354159581991817441",
+    "prev_id": "309473091451012429",
+    "next_id": "891321951124373338",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual es una fortaleza que guarda y protege el único paso a través del Vallado Espiritual y al interior de la región infestada por la plaga de la Montaña Roja.",
+    "filters": [],
+    "script_text": "ShowMap Puerta Espiritual\r\n;Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "891321951124373338",
+    "prev_id": "4354159581991817441",
+    "next_id": "2382110661175539928",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual fue construida como la ciudadela portón de las guarniciones de Ordenanzas y Boyantes Armiger del Vallado Espiritual. Ahora, ya que has matado a Dagoth Ur y la Plaga ha desaparecido, quizás deberían mantener las guarniciones como tributo a Almsivi y a tí, y todos aquellos que murieron para salvar Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2382110661175539928",
+    "prev_id": "891321951124373338",
+    "next_id": "84501946716224076",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual es la ciudadela portón de las guarniciones de Ordenanzas y Boyantes Armiger del Vallado Espiritual. La Puerta Espiritual se encuentra en la única fisura a través de la cual las monstruosas hordas de Dagoth Ur podrían emerger de la Montaña Roja para amenazar al resto de Morrowind. El Vallado Espiritual es un colosal artefacto mágico que rodea por completo la Montaña Roja y previene que la Plaga vierta su corrupción por todo el resto de Vvardenfell.",
+    "filters": [],
+    "script_text": "ShowMap Puerta Espiritual\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "84501946716224076",
+    "prev_id": "2382110661175539928",
+    "next_id": "21398155651429213465",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que Dagoth Ur está muerto y la Plaga ha desaparecido, me pregunto si mantendrán una guarnición en la Puerta Espiritual o si se convertirá en una ruina abandonada, como las viejas fortalezas Dunmer. Sólo el tiempo lo dirá, Luna-y-Estrella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Puerta Espiritual\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21398155651429213465",
+    "prev_id": "84501946716224076",
+    "next_id": "2926220644226323748",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual es la fortaleza en la ladera sur de la Montaña Roja que guarda y protege el único paso a través del Vallado Espiritual y al interior de la región infestada por la plaga de la Montaña Roja.",
+    "filters": [],
+    "script_text": "ShowMap Puerta Espiritual\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2926220644226323748",
+    "prev_id": "21398155651429213465",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual guarda y protege el único paso a través del Vallado Espiritual y al interior de la región infestada por la plaga de la Montaña Roja.",
+    "filters": [],
+    "script_text": "ShowMap Puerta Espiritual"
+  }
+]

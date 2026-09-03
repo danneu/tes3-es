@@ -1,0 +1,221 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Relam Arinith",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "529914144800926279",
+    "prev_id": "",
+    "next_id": "469425784153432952",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rabinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí... él fue mi maestro. Pero ahora debo entregar el pago.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "469425784153432952",
+    "prev_id": "529914144800926279",
+    "next_id": "25379293351898920414",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rabinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Rabinna está demasiado asustada para hablar contigo.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25379293351898920414",
+    "prev_id": "469425784153432952",
+    "next_id": "5892164704025339",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vorar helas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dile que estaré encantado de hacer negocios con él de nuevo alguna vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 108
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 115
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5892164704025339",
+    "prev_id": "25379293351898920414",
+    "next_id": "215733096575319625",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vorar helas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, esta esclavo fue su pago final para mí... o más bien lo que transportaba. Por toda esa azúcar lunar que le habían hecho tragar conseguiré un buen precio. Gracias por tu ayuda al entregar el cargamento. Aquí, toma ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 102
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SlaveMule\" 103\r\nAddItem \"Ingred_Moon_Sugar_01\" 20\r\nRabinna->RemoveItem \"Ingred_Moon_Sugar_01\" 20\r\nRemoveItem \"Ring of Medusa's Gaze\" 1\r\nRemoveItem \"Gold_001\" 400\r\nPlayer->AddItem \"Ring of Medusa's Gaze\" 1\r\nPlayer->AddItem \"Gold_001\" 400\r\nJournal \"MV_SlaveMule\" 108\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215733096575319625",
+    "prev_id": "5892164704025339",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vorar helas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿La esclavo murió en el trayecto? Maldita sea. ¿Le sacastes el cargamento? El azúcar lunar que llevaba consigo valía una fortuna. No puedo tolerar que cualquier otro se apropie del azúcar lunar de Vorar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Rabinna",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 103
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SlaveMule\" 103"
+  }
+]

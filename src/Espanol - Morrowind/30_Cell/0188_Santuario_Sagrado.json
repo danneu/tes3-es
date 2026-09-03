@@ -1,0 +1,52 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Santuario Sagrado",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        1,
+        21
+      ]
+    },
+    "region": "Sheogorad",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 184106,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          11684.875,
+          173517.9,
+          2019.5083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "destination": {
+          "translation": [
+            35.611,
+            -52.012,
+            -11.627
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.6827183
+          ],
+          "cell": "Choza de Llirala"
+        }
+      }
+    ]
+  }
+]

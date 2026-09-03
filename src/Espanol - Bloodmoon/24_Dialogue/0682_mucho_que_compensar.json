@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mucho que compensar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166618177168766844",
+    "prev_id": "",
+    "next_id": "28247141142573228348",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Imperiales no se preocupan de la tierra. Eso será su perdición. Quizás tú puedas ayudarles a pagar por esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal BM_Stones 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28247141142573228348",
+    "prev_id": "166618177168766844",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Imperiales desde su fuerte no han traído más que daño a estas tierras. Talan los árboles y excavan el suelo. Son despilfarradores, perezosos, y descuidados. No comprenden la Unidad de la tierra. Es esta Unidad de la que deriva la fuerza de los Skaal, y los Imperiales han mancillado estas tierras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal BM_Stones 20"
+  }
+]

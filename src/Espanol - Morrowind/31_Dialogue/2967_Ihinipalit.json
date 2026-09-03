@@ -1,0 +1,317 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ihinipalit",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3031530767408715845",
+    "prev_id": "",
+    "next_id": "2934813841288227803",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que eres un Falso Encarnado. Aún no estoy convencido, pero ya no confío en tí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2934813841288227803",
+    "prev_id": "3031530767408715845",
+    "next_id": "2889621797140235311",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te han expulsado del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2889621797140235311",
+    "prev_id": "2934813841288227803",
+    "next_id": "235312634960598316",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El oscuro culto ha sido barrido de Ihinipalit.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_StAralor",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "235312634960598316",
+    "prev_id": "2889621797140235311",
+    "next_id": "15056236732001914979",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya te has librado del oscuro culto de Ihinipalit? Entonces te has ganado el respeto de los Antepasados. Por favor toma este Bastón del Saber Ancestral y mi gratitud.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "bjadmund",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TT_StAralor",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_StAralor 100\r\nPlayer->AddItem SteelStaffAncestors_TTSA 1\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15056236732001914979",
+    "prev_id": "235312634960598316",
+    "next_id": "13493326771957210662",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, oí que Bjadmund está muerto y el culto oscuro ha sido expulsado del santuario de Ihinipalit. Te has ganado el respeto de los Antepasados. Por favor toma este Bastón del Saber Ancestral y mi gratitud.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "bjadmund",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_StAralor",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TT_StAralor 100\r\nPlayer->AddItem SteelStaffAncestors_TTSA 1\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13493326771957210662",
+    "prev_id": "15056236732001914979",
+    "next_id": "675622753312023997",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encuentra Ihinipalit bajo el Cantón de San Delyn. Lleva la justicia del Templo al líder de este culto, Bjadmund.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_StAralor",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "675622753312023997",
+    "prev_id": "13493326771957210662",
+    "next_id": "574829537840520129",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 5
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "El culto se encuentra allí. Sólo sé que Ihinipalit está en algún sitio bajo el Cantón de San Delyn. Ve allí con fuego en tus ojos y tu corazón. Lleva la justicia del Templo al líder de este culto, Bjadmund. Desearía poder acompañarte, %PCRank %PCName, pero no puedo. No obstante, puedo ofrecerte estos pergaminos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "Journal TT_StAralor 10\r\nPlayer->AddItem \"sc_hellfire\" 2\r\nPlayer->AddItem \"sc_elementalburstfire\" 2\r\nPlayer->AddItem \"sc_fifthbarrier\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "574829537840520129",
+    "prev_id": "675622753312023997",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 5
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "El culto se encuentra allí. Sólo sé que Ihinipalit está en algún sitio bajo el Cantón de San Delyn. Ve allí con fuego en tus ojos y tu corazón. Lleva la justicia del Templo al líder de este culto, Bjadmund. Desearía poder acompañarte, %PCRank %PCName, pero no puedo. No obstante, puedo ofrecerte estos pergaminos. Este lugar alberga tanto peligro como Ald Sotha. No creía que estuvieses preparado, pero estaba equivocado. Espero que me sorprendas y vuelvas ileso de Ihinipalit también.",
+    "filters": [],
+    "script_text": "Journal TT_StAralor 10\r\nPlayer->AddItem \"sc_hellfire\" 2\r\nPlayer->AddItem \"sc_elementalburstfire\" 2\r\nPlayer->AddItem \"sc_fifthbarrier\" 2"
+  }
+]

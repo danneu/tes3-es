@@ -1,0 +1,2926 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Suran, Garothmuk gro-Muzgub: Herrero",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 53332,
+        "id": "hlaalu guard",
+        "temporary": false,
+        "translation": [
+          -37.08137,
+          -293.26953,
+          7.8035746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.71238905
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53333,
+        "id": "garothmuk gro-muzgub",
+        "temporary": false,
+        "translation": [
+          19.266289,
+          448.74844,
+          11.741373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53334,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -128.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            53481.16,
+            -51684.867,
+            291.99506
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53335,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -128.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            53474.906,
+            -51689.035,
+            553.9461
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53336,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          155.63287,
+          582.77234,
+          77.56466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53337,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          148.71002,
+          570.25757,
+          77.56466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53338,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          135.40129,
+          424.9905,
+          37.943222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53339,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          7.4013014,
+          360.9905,
+          37.830368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53340,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          135.40129,
+          360.9905,
+          38.036392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53341,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          71.401306,
+          360.9905,
+          37.830353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53342,
+        "id": "Furn_De_Bar_05",
+        "temporary": true,
+        "translation": [
+          135.40129,
+          568.58984,
+          37.943253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53343,
+        "id": "Active_De_Bar_Door",
+        "temporary": true,
+        "translation": [
+          135.40129,
+          456.9905,
+          70.14118
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53344,
+        "id": "iron saber",
+        "temporary": true,
+        "translation": [
+          -21.085,
+          340.062,
+          71.94119
+        ],
+        "rotation": [
+          0.017453292,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 700,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53345,
+        "id": "iron throwing knife",
+        "temporary": true,
+        "translation": [
+          -8.468,
+          354.27,
+          71.84499
+        ],
+        "rotation": [
+          0.02268928,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53346,
+        "id": "chitin throwing star",
+        "temporary": true,
+        "translation": [
+          9.681472,
+          385.73965,
+          72.45488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53347,
+        "id": "chitin throwing star",
+        "temporary": true,
+        "translation": [
+          6.8590136,
+          336.4618,
+          72.45488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53348,
+        "id": "chitin throwing star",
+        "temporary": true,
+        "translation": [
+          14.715925,
+          352.18362,
+          72.45488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831874
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53349,
+        "id": "chitin throwing star",
+        "temporary": true,
+        "translation": [
+          13.935657,
+          372.14365,
+          72.45488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53350,
+        "id": "steel halberd",
+        "temporary": true,
+        "translation": [
+          85.1841,
+          615.43695,
+          61.6983
+        ],
+        "rotation": [
+          4.9831862,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53351,
+        "id": "steel club",
+        "temporary": true,
+        "translation": [
+          85.49356,
+          349.19794,
+          73.310776
+        ],
+        "rotation": [
+          6.096435,
+          4.017748,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 400,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53352,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          126.469055,
+          364.89908,
+          71.2511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983187
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53353,
+        "id": "repair_master_01",
+        "temporary": true,
+        "translation": [
+          135.8781,
+          442.37674,
+          71.05589
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53354,
+        "id": "netch_leather_boots",
+        "temporary": true,
+        "translation": [
+          -62.089695,
+          238.20404,
+          92.28908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53355,
+        "id": "steel_pauldron_right",
+        "temporary": true,
+        "translation": [
+          -57.97253,
+          298.12442,
+          46.894768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.083187
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53356,
+        "id": "chitin pauldron - right",
+        "temporary": true,
+        "translation": [
+          -63.550434,
+          159.2167,
+          96.920235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000002
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53357,
+        "id": "netch_leather_greaves",
+        "temporary": true,
+        "translation": [
+          -68.541794,
+          284.42007,
+          91.48883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53358,
+        "id": "netch_leather_boiled_helm",
+        "temporary": true,
+        "translation": [
+          -61.639,
+          290.46,
+          143.11597
+        ],
+        "rotation": [
+          0.0,
+          0.500319,
+          4.7839475
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 70,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53359,
+        "id": "fur_greaves",
+        "temporary": true,
+        "translation": [
+          -67.301346,
+          184.54958,
+          136.97626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53360,
+        "id": "fur_helm",
+        "temporary": true,
+        "translation": [
+          -64.676,
+          247.15,
+          143.564
+        ],
+        "rotation": [
+          0.0,
+          5.082399,
+          4.583235
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53361,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          -57.28406,
+          -285.0898,
+          324.65298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53362,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          -28.442175,
+          -302.20572,
+          324.65295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53363,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -66.398636,
+          -305.9823,
+          329.63992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53364,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -31.631966,
+          -280.91687,
+          329.63992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53365,
+        "id": "crate_01_DE_WeaponsMult",
+        "temporary": true,
+        "translation": [
+          304.46326,
+          -204.11583,
+          36.920013
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53366,
+        "id": "crate_01_armorbonemold_",
+        "temporary": true,
+        "translation": [
+          306.16696,
+          -281.22604,
+          36.91999
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53367,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          307.29944,
+          -226.27493,
+          93.54905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "scale": 1.2900001,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53368,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          307.29944,
+          -226.27493,
+          77.87308
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "scale": 1.2900001,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53369,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          249.741,
+          -227.71657,
+          32.047295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.1600001,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53370,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53371,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53372,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -62.976933,
+          232.41812,
+          80.54537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53373,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -47.42705,
+          -302.9093,
+          291.99216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.070796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53374,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -61.469593,
+          -260.40854,
+          293.9727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53375,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          4.258836,
+          -315.4652,
+          293.9727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53376,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53377,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53378,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -365.11728,
+          -134.38107,
+          470.94424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53379,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          -56.599,
+          360.9905,
+          37.91
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53380,
+        "id": "orcish_helm",
+        "temporary": true,
+        "translation": [
+          -66.105,
+          542.331,
+          52.055
+        ],
+        "rotation": [
+          5.883505,
+          4.483751,
+          2.099631
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 224,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53381,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -63.874912,
+          543.9318,
+          24.643799
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53382,
+        "id": "orcish_pauldron_left",
+        "temporary": true,
+        "translation": [
+          -48.521038,
+          510.57803,
+          5.952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53383,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          305.19308,
+          289.6021,
+          316.96268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183184
+        ],
+        "scale": 1.1800001,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53384,
+        "id": "de_p_closet_02_de_mclot",
+        "temporary": true,
+        "translation": [
+          10.707373,
+          310.04318,
+          340.22388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53385,
+        "id": "active_de_p_bed_11",
+        "temporary": true,
+        "translation": [
+          231.47408,
+          288.5707,
+          292.6414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53386,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          307.72202,
+          193.94008,
+          291.99216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53387,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          0.86673415,
+          -173.1828,
+          259.5101
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53388,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          212.73889,
+          -252.70137,
+          259.0323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53389,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          0.86673415,
+          119.39699,
+          259.5101
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53390,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          214.6425,
+          246.37306,
+          259.0323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53391,
+        "id": "furn_de_p_bench_03",
+        "temporary": true,
+        "translation": [
+          80.37836,
+          -1.7507429,
+          284.798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53392,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          294.012,
+          206.8672,
+          339.55246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53393,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          305.9555,
+          177.46275,
+          336.97165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53394,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          287.7796,
+          187.9389,
+          327.26538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 0.70000005,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53395,
+        "id": "BookSkill_Light Armor2",
+        "temporary": true,
+        "translation": [
+          321.26538,
+          201.70724,
+          325.58237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "scale": 0.84000003,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53396,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          237.08363,
+          361.40237,
+          475.99588
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53397,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          361.67123,
+          253.03685,
+          497.3313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53398,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          133.40071,
+          0.28553337,
+          500.23093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53399,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          299.74997,
+          -255.37279,
+          213.66891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53400,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          3.1784344,
+          168.25356,
+          477.5183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53401,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -50.38515,
+          -326.12708,
+          339.95667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58539814
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53402,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -55.53445,
+          -286.14743,
+          324.78616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000003
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53403,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -32.71144,
+          -318.56494,
+          324.00363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53404,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -70.168625,
+          -293.42697,
+          323.56418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0999997
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53405,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -30.329897,
+          -300.67966,
+          325.57993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53406,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -50.896656,
+          -310.35406,
+          331.9755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53407,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          118.44403,
+          -0.28560007,
+          500.23093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53408,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -101.58078,
+          236.46739,
+          500.23093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53409,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -101.58078,
+          -251.67682,
+          500.23093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53410,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          12.6639805,
+          -358.10156,
+          500.23093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53411,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          252.55124,
+          -358.10156,
+          500.23093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53412,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          357.79584,
+          -251.62074,
+          500.23093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53413,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          357.79584,
+          -4.0120034,
+          500.23093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53414,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          246.54218,
+          102.827995,
+          500.23093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53415,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          4.2865825,
+          -160.46065,
+          480.5702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1853982
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53416,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          251.2849,
+          -62.686306,
+          474.56644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53417,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          91.65633,
+          -255.11815,
+          3.4468486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53418,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          10.88394,
+          465.80475,
+          3.4468486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.96000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53419,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          251.44724,
+          465.80475,
+          3.4468486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.96000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53420,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -105.688614,
+          504.62646,
+          241.79593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53421,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -105.688614,
+          250.57967,
+          241.79593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53422,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          235.96542,
+          -148.09013,
+          218.86418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53423,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2.4733942,
+          615.3789,
+          241.79593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53424,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          250.19228,
+          615.3789,
+          241.79593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53425,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          362.16278,
+          509.3584,
+          241.79593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53426,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          141.2907,
+          229.29446,
+          3.4468486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53427,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -59.638,
+          343.041,
+          87.867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8694687
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53428,
+        "id": "orcish_pauldron_left",
+        "temporary": true,
+        "translation": [
+          -73.38231,
+          502.14883,
+          6.0315185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983187
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53429,
+        "id": "iron_shield",
+        "temporary": true,
+        "translation": [
+          -69.706,
+          245.466,
+          51.384
+        ],
+        "rotation": [
+          6.0824723,
+          6.1837015,
+          2.7838001
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53430,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          142.80612,
+          587.07135,
+          87.86752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53431,
+        "id": "misc_com_plate_05",
+        "temporary": true,
+        "translation": [
+          125.33988,
+          576.75867,
+          71.989235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 1.23,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53432,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          119.92831,
+          -31.096834,
+          119.78365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53433,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          113.003136,
+          -73.4251,
+          137.96138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53434,
+        "id": "chest_small_02_gold_25",
+        "temporary": true,
+        "translation": [
+          -51.780354,
+          373.6663,
+          77.23321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4415927
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53435,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          120.38257,
+          386.07785,
+          87.867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.286234
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53436,
+        "id": "light_de_lamp_06",
+        "temporary": true,
+        "translation": [
+          -47.468,
+          561.948,
+          141.788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53437,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          91.04959,
+          59.322414,
+          4.3381085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.87000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53438,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          90.957245,
+          59.6589,
+          48.93423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "scale": 0.79
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53439,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          90.957245,
+          59.6589,
+          54.20293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "scale": 0.79
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53440,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -1.8176636,
+          -18.7876,
+          3.4468486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53441,
+        "id": "bookskill_mercantile1",
+        "temporary": true,
+        "translation": [
+          124.27976,
+          -48.42837,
+          152.30434
+        ],
+        "rotation": [
+          4.712389,
+          6.2831855,
+          0.0
+        ],
+        "scale": 0.77000004,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53442,
+        "id": "BookSkill_Short Blade2",
+        "temporary": true,
+        "translation": [
+          122.789276,
+          -41.576275,
+          148.01346
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53443,
+        "id": "bk_provinces_of_tamriel",
+        "temporary": true,
+        "translation": [
+          119.350746,
+          3.8877635,
+          129.51062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1999999
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53444,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          122.82958,
+          -31.586681,
+          147.22688
+        ],
+        "rotation": [
+          1.2831877,
+          0.0,
+          0.0
+        ],
+        "scale": 0.75000006,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53445,
+        "id": "Furn_Uni_Weaponrack_01",
+        "temporary": true,
+        "translation": [
+          181.53455,
+          -370.16293,
+          130.20375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000002
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53446,
+        "id": "Furn_Uni_Weaponrack_01",
+        "temporary": true,
+        "translation": [
+          276.37927,
+          -370.16293,
+          130.20375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000002
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53447,
+        "id": "Furn_Uni_Weaponrack_01",
+        "temporary": true,
+        "translation": [
+          324.2478,
+          -370.16293,
+          130.20375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000002
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53448,
+        "id": "imperial broadsword",
+        "temporary": true,
+        "translation": [
+          320.4416,
+          -366.427,
+          128.89368
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          4.729842
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53449,
+        "id": "Furn_Uni_Weaponrack_01",
+        "temporary": true,
+        "translation": [
+          228.9316,
+          -370.16293,
+          130.20375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000002
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53450,
+        "id": "iron battle axe",
+        "temporary": true,
+        "translation": [
+          213.30798,
+          -365.70886,
+          128.32196
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          4.712389
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53451,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          362.163,
+          257.602,
+          241.796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53452,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -102.833405,
+          -246.3197,
+          241.79593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53453,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          362.16278,
+          -257.3393,
+          241.79593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53454,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          18.391684,
+          -361.2485,
+          241.79593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53455,
+        "id": "light_de_lamp_06",
+        "temporary": true,
+        "translation": [
+          305.723,
+          559.362,
+          141.788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53456,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -58.664444,
+          423.0642,
+          24.643864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53457,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          316.52713,
+          382.99387,
+          4.464122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.87000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53458,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          316.43478,
+          383.33032,
+          56.1522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "scale": 0.79
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53459,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          316.43478,
+          383.33032,
+          50.8835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "scale": 0.79
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53460,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          302.753,
+          -258.0136,
+          233.48967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8168128
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53461,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          6.2183332,
+          165.55833,
+          497.69302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53462,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4.7205,
+          -163.25845,
+          500.10138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0168135
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53463,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          252.57697,
+          -67.63174,
+          494.09763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9168131
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53464,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53465,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53466,
+        "id": "in_hlaalu_hall_4way",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53467,
+        "id": "in_hlaalu_room_door1",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53468,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53469,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53470,
+        "id": "in_hlaalu_hall_4way",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53471,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53472,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53473,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53474,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53475,
+        "id": "in_hlaalu_hall_rail",
+        "temporary": true,
+        "translation": [
+          128.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53476,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          235.77852,
+          151.71556,
+          475.99588
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53477,
+        "id": "iron tanto",
+        "temporary": true,
+        "translation": [
+          45.485,
+          355.55,
+          71.073
+        ],
+        "rotation": [
+          6.2831855,
+          0.0,
+          5.497787
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53478,
+        "id": "DE_P_Chest_arms",
+        "temporary": true,
+        "translation": [
+          93.868,
+          -28.39,
+          29.752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "scale": 1.4200001,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 30
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53479,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          123.770035,
+          -60.404316,
+          129.5102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.22,
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53480,
+        "id": "silver spear",
+        "temporary": true,
+        "translation": [
+          292.12292,
+          -365.4553,
+          163.68542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 500,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53481,
+        "id": "nordic claymore",
+        "temporary": true,
+        "translation": [
+          245.71684,
+          -365.68167,
+          94.649414
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          4.712389
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 1600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53482,
+        "id": "iron_towershield",
+        "temporary": true,
+        "translation": [
+          -71.67676,
+          183.28786,
+          50.14545
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          3.0831852
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 240,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53483,
+        "id": "steel_greaves",
+        "temporary": true,
+        "translation": [
+          304.13034,
+          -294.05014,
+          68.99844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53484,
+        "id": "steel_boots",
+        "temporary": true,
+        "translation": [
+          250.01968,
+          -275.78305,
+          6.1486893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 53485,
+        "id": "silver dagger",
+        "temporary": true,
+        "translation": [
+          321.28445,
+          200.37561,
+          328.6266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garothmuk gro-muzgub",
+        "health_left": 400,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Suran, Garothmuk gro-Muzgub: Herrero",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 13
+    },
+    "points": [
+      {
+        "location": [
+          178,
+          -263,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -13,
+          -223,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          10,
+          7,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          38,
+          251,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          232,
+          291,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          235,
+          495,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          241,
+          97,
+          8
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          238,
+          -96,
+          227
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          245,
+          -257,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          34,
+          -226,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4,
+          -16,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          13,
+          218,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          19,
+          501,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBY5QEABAIaAAAAAQACAwQGAAAABQwIAAAABwgHAAAACQoLBQAAAAsAIMtLvjOzrmT2M7+VLGZmBZmBLC/5DqAI"
+  }
+]

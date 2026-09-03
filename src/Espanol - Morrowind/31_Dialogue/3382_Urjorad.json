@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Urjorad",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "268651702160441608",
+    "prev_id": "",
+    "next_id": "1188811381437817844",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has vengado las muertes del sanador Urjorad y de su maestro Dro'farahn el Terco y librado al mundo de un gran mal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC28_Urjorad",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1188811381437817844",
+    "prev_id": "268651702160441608",
+    "next_id": "1583328785811620295",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero temía que Urjorad estuviese muerto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC28_Urjorad",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1583328785811620295",
+    "prev_id": "1188811381437817844",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Urjorad es el aprendiz y protegido de Dro'farahn el Terco, un sanador y monje sagrado del culto Imperial asesinado por Carecalmo. Urjorad había jurado venganza por la muerte de su maestro, y persiguió a Carecalmo, armado con las armas y encantamientos de su maestro muerto y un poderoso objeto llamado Pergamino de Intensa Quemazón. Urjorad no era de ninguna manera lo bastante fuerte como para retar a Carecalmo y Meryaran, pero no podía ser persuadido de proseguir su búsqueda de venganza.",
+    "filters": [],
+    "script_text": ""
+  }
+]

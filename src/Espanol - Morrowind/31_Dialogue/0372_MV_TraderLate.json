@@ -1,0 +1,128 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "MV_TraderLate",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1509524068868921929",
+    "prev_id": "",
+    "next_id": "2649328292222521709",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Durante mis viajes, encontré a un mercader Argoniano llamado Rasha. Parece que está un poco atrasado en sus entregas y no cree poder llegar a tiempo a Ald'ruhn por culpa de su carga.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2649328292222521709",
+    "prev_id": "1509524068868921929",
+    "next_id": "4317322472712391",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Rasha me ha preguntado si estaría dispuesto a entregar su cargamento de ropa a Bivale Teneran, la ropera de Ald'ruhn. Según parece Teneran me pagará por el cargamento después de la entrega.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4317322472712391",
+    "prev_id": "2649328292222521709",
+    "next_id": "739714672212919103",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He accedido a coger el cargamento de ropa, que resultan ser cinco camisas, a Bivale Teneran en Ald'ruhn. Teneran me compensará tras la entrega.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "739714672212919103",
+    "prev_id": "4317322472712391",
+    "next_id": "2365931388295104419",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He decidido no llevar el cargamento de ropa de Rasha a Ald'ruhn.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2365931388295104419",
+    "prev_id": "739714672212919103",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las camisas de Rasha han sido entregadas con éxito a Bivale Teneran, la ropera de Ald'ruhn. Como pago, me ha dado un Cinturón de Voluntad Férrea. No es un mal pago para un trabajo de entrega.",
+    "filters": [],
+    "script_text": ""
+  }
+]

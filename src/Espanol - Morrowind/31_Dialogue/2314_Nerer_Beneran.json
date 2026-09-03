@@ -1,0 +1,235 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Nerer Beneran",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1277218841429332127",
+    "prev_id": "",
+    "next_id": "11207138091711711602",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lamentablemente, rompiste las reglas del Gremio de Luchadores y has sido expulsado. Antes tienes que expiar tus culpas, y después podré volver a hablar contigo de ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11207138091711711602",
+    "prev_id": "1277218841429332127",
+    "next_id": "20380242501853911216",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "La Casa Redoran dio las gracias al  Gremio de Luchadores por llevar ante la justicia a Nerer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_BeneranBounty",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20380242501853911216",
+    "prev_id": "11207138091711711602",
+    "next_id": "191217264158619624",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Bien, si ya has traido a Nerer Beneran para que se haga justicia, %PCName, tienes mi gratitud y la gratitud de la Casa Redoran. Aquí está tu parte de la Recompensa.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_BeneranBounty",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "nerer beneran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModPCFacRep 5 \"Fighters Guild\"\r\nModPCFacRep 5 \"Redoran\"\r\nModDisposition 10\r\nPlayer->AddItem Gold_001 500\r\nJournal FG_BeneranBounty 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "191217264158619624",
+    "prev_id": "20380242501853911216",
+    "next_id": "17581244982911615223",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Buen trabajo. Nerer Beneran ya está en manos de la justicia. Aquí está tu parte de la recompensa, %PCName.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "nerer beneran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModPCFacRep 5 \"Fighters Guild\"\r\nModPCFacRep 5 \"Redoran\"\r\nModDisposition 10\r\nPlayer->AddItem Gold_001 500\r\nJournal FG_BeneranBounty 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17581244982911615223",
+    "prev_id": "191217264158619624",
+    "next_id": "2064631212418219601",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Como dije, ve al refugio de forajidos de Sargon y trae a Nerer Beneran para que se haga justicia con él.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_BeneranBounty",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2064631212418219601",
+    "prev_id": "17581244982911615223",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Nerer Beneran era un miembro de la Casa Redoran. Ahora es el líder de una banda de forajidos en Sargon, que está al norte de Maar Gan. Encuentra a Nerer Beneran y tráelo para que se haga justicia.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Vas",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal FG_BeneranBounty 10"
+  }
+]

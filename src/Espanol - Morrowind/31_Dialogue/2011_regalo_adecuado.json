@@ -1,0 +1,988 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "regalo adecuado",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15350119371917130651",
+    "prev_id": "",
+    "next_id": "269112747218029472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este ashlander proscrito que has matado, Zallay Subaddamael, traicionó la hospitalidad Urshilaku y mató al esposo de nuestra mercader Kurapli. Le he prometido justicia, y mi fracaso en obtenerla para ella me ha atormentado. Este obsequio me complace y te honra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_Kurapli_Zallay",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "zallay subaddamael",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "269112747218029472",
+    "prev_id": "15350119371917130651",
+    "next_id": "31709286071592211961",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, comprendo. No le des más vueltas. Ahora, ¿qué desearías saber sobre los Ashlanders y el culto Nerevarine?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 34
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31709286071592211961",
+    "prev_id": "269112747218029472",
+    "next_id": "2572695032553211367",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor, no te ofendas, pero ya poseo una copia de este libro. Aunque no podías saberlo, y en ningún modo merma el placer de tu obsequio. De nuevo, te lo agradezco, y a cambio, te ofrezco el obsequio de mi experiencia de las Ashlands y sus gentes. ¿Qué desearías saber sobre los Ashlanders y el culto Nerevarine?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2572695032553211367",
+    "prev_id": "31709286071592211961",
+    "next_id": "5620221702201717473",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es un obsequio para mí? Una copia de \"Las Cinco Estrellas Lejanas.\" Nobles palabras de nobles guerreros. Acepto con gratitud tu regalo. Mi pueblo nunca ha amado la palabra escrita, y lamento su ignorante menosprecio por tal común aunque potente magia. Te doy las gracias y elogio tu cortesía, %PCName. Me complacería devolver tu cortesía contestando tus preguntas. ¿Qué desearías saber sobre los Ashlanders y el culto Nerevarine?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_five_far_stars",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_11_ZainsubaniInformant\", 33\r\nSetDisposition 70\r\nplayer->removeitem \"bk_five_far_stars\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5620221702201717473",
+    "prev_id": "2572695032553211367",
+    "next_id": "2084814746714814834",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es un obsequio para mí? Estoy asombrado. ¿Una copia de \"Palabras del Viento\"? Las palabras de las benditas madres. Acepto con gratitud tu regalo. Mi pueblo nunca ha amado la palabra escrita, y lamento su ignorante desprecio por tal común aunque potente magia. Te doy las gracias y elogio tu cortesía, %PCName. Me complacería devolver tu cortesía contestando tus preguntas. ¿Qué desearías saber sobre los Ashlanders y el culto Nerevarine?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_words_of_the_wind",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_11_ZainsubaniInformant\", 32\r\nSetDisposition 70\r\nplayer->removeitem \"bk_words_of_the_wind\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2084814746714814834",
+    "prev_id": "5620221702201717473",
+    "next_id": "2507732579268392392",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es un obsequio para mí? Estoy asombrado. ¿Una copia de \"Himnos Ashland\"? Sentimientos sencillos, relatados de forma sencilla. Acepto con gratitud tu regalo. Mi pueblo nunca ha amado la palabra escrita, y lamento su ignorante desprecio por tal común aunque potente magia. Te doy las gracias y elogio tu cortesía, %PCName. Me complacería devolver tu cortesía contestando tus preguntas. ¿Qué desearías saber sobre los Ashlanders y el culto Nerevarine?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_Ashland_Hymns",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_11_ZainsubaniInformant\", 31\r\nSetDisposition 70\r\nplayer->removeitem \"bk_Ashland_Hymns\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2507732579268392392",
+    "prev_id": "2084814746714814834",
+    "next_id": "3002928192381218202",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Comprendo. Deseas hacerme un obsequio adecuado, pero no me conoces lo bastante bien como para elegir un regalo, o no puedes encontrar o permitirte un regalo que sea adecuado para mí. Bien. Tomemos tu vehemente intención y esfuerzo como un símbolo de tu regalo. Te has comportado cortésmente y me inclino a ayudarte. ¿Qué desearías saber sobre los Ashlanders y el culto Nerevarine?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_11_ZainsubaniInformant\", 34"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3002928192381218202",
+    "prev_id": "2507732579268392392",
+    "next_id": "13966017994218704",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Un obsequio que demuestre que te has molestado en aprender algo del receptor. Por ejemplo, me encanta la poesía. No es de esperar que un extraño sepa ésto, pero que un extraño me dé un libro de poesía demuestra que me respeta y que ha hecho un esfuerzo especial para conocerme y complacerme. Pero ahora, he contestado a tu pregunta y me gustaría estar un tiempo sólo. Si me perdonas...",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_11_ZainsubaniInformant\", 20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13966017994218704",
+    "prev_id": "3002928192381218202",
+    "next_id": "2809331591351823503",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Desafíame. El obsequio que quiero de tí es tu sangre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      }
+    ],
+    "script_text": ";Zabamund;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2809331591351823503",
+    "prev_id": "13966017994218704",
+    "next_id": "11673290332403621437",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Desafíame. El obsequio que quiero de tí es tu sangre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": ";Zabamund;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11673290332403621437",
+    "prev_id": "2809331591351823503",
+    "next_id": "685179182874730012",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es nuestra costumbre. Entre extraños, respetamos esta costumbre con oro.",
+    "filters": [],
+    "script_text": ";Zabamund"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "685179182874730012",
+    "prev_id": "11673290332403621437",
+    "next_id": "1924912360984825125",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Piensas comprar mi amistad? ¿Tú que has matado a los míos? Éso no es probable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1924912360984825125",
+    "prev_id": "685179182874730012",
+    "next_id": "15793321511392031575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Piensas comprar mi amistad? ¿Tú que has matado a los míos? Éso no es probable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15793321511392031575",
+    "prev_id": "1924912360984825125",
+    "next_id": "11458100501302119369",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tussurradad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Más huevo de kwama? No, extranjero. Eres demasiado generoso. Quédatelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "food_kwama_egg_02",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11458100501302119369",
+    "prev_id": "15793321511392031575",
+    "next_id": "2639522091120511816",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tussurradad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Más huevo de kwama? No, extranjero. Eres demasiado generoso. Quédatelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "food_kwama_egg_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2639522091120511816",
+    "prev_id": "11458100501302119369",
+    "next_id": "28885171882598725831",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shabinbael",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bien, gracias, extranjero, muy amable por tu parte, pero ocurre que tengo un montón de raíz de trama en este momento. Gracias por la intención, pero quédate tú este regalo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28885171882598725831",
+    "prev_id": "2639522091120511816",
+    "next_id": "17122012663703605",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shallath-piremus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bien, gracias, extranjero, muy amable por tu parte, pero ocurre que tengo un montón de raíz de trama en este momento. Gracias por la intención, pero quédate tú este regalo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17122012663703605",
+    "prev_id": "28885171882598725831",
+    "next_id": "3092026972262374647",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hainab",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bien, gracias, extranjero, muy amable por tu parte, pero ocurre que tengo un montón de raíz de trama en este momento. Gracias por la intención, pero quédate tú este regalo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3092026972262374647",
+    "prev_id": "17122012663703605",
+    "next_id": "5408165372742427301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tussurradad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes un huevo de kwama para mí? Son muy sabrosos. Y no tan fáciles de conseguir. Gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "food_kwama_egg_02",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem food_kwama_egg_02 1\r\nadditem food_kwama_egg_02 1\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5408165372742427301",
+    "prev_id": "3092026972262374647",
+    "next_id": "107449173200277222",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tussurradad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes un huevo de kwama para mí? Son muy sabrosos. Y no tan fáciles de conseguir. Gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "food_kwama_egg_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem food_kwama_egg_01 1\r\nadditem food_kwama_egg_01 1\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "107449173200277222",
+    "prev_id": "5408165372742427301",
+    "next_id": "161644993293582724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shallath-piremus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bien, extranjero, no eres orgulloso. Pero eres cortés, y en un extranjero éso no es algo a despreciar. Muy bien. Acepto tu regalo. Y gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_trama_root_01 1\r\nadditem ingred_trama_root_01 1\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161644993293582724",
+    "prev_id": "107449173200277222",
+    "next_id": "242302142031414354",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shabinbael",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bien, extranjero, no eres orgulloso. Pero eres cortés, y en un extranjero éso no es algo a despreciar. Muy bien. Acepto tu regalo. Y gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_trama_root_01 1\r\nadditem ingred_trama_root_01 1\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "242302142031414354",
+    "prev_id": "161644993293582724",
+    "next_id": "4572154092732332664",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hainab",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bien, extranjero, no eres orgulloso. Pero eres cortés, y en un extranjero éso no es algo a despreciar. Muy bien. Acepto tu regalo. Y gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_trama_root_01 1\r\nadditem ingred_trama_root_01 1\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4572154092732332664",
+    "prev_id": "242302142031414354",
+    "next_id": "29210153361932113685",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tussurradad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un regalo, extranjero? Entonces tráeme un huevo de kwama, pues estoy hambriento.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29210153361932113685",
+    "prev_id": "4572154092732332664",
+    "next_id": "1254811306722630168",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shallath-piremus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un regalo? Pobre extranjero. Incluso estas pequeñas cosas son un enigma para tí. Entonces tráeme algo de raíz de trama para mi despensa. Soy un cazador, y es perder mi dignidad escarbar en la suciedad. ¿Pero tú? Quizás ésta es una labor que puedes manejar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1254811306722630168",
+    "prev_id": "29210153361932113685",
+    "next_id": "8162279352552127730",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shabinbael",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un regalo? Pobre extranjero. Incluso estas pequeñas cosas son un enigma para tí. Entonces tráeme algo de raíz de trama para mi despensa. Soy un cazador, y es perder mi dignidad escarbar en la suciedad. ¿Pero tú? Quizás ésta es una labor que puedes manejar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8162279352552127730",
+    "prev_id": "1254811306722630168",
+    "next_id": "2920761741085323386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hainab",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un regalo? Pobre extranjero. Incluso estas pequeñas cosas son un enigma para tí. Entonces tráeme algo de raíz de trama para mi despensa. Soy un cazador, y es perder mi dignidad escarbar en la suciedad. ¿Pero tú? Quizás ésta es una labor que puedes manejar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2920761741085323386",
+    "prev_id": "8162279352552127730",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un regalo? Bien. No soy orgulloso. Me gusta el oro. Ésta es la costumbre que vosotros los extranjeros llamáis un 'soborno', ¿sí?",
+    "filters": [],
+    "script_text": ";Ashlander, Urshilaku Camp"
+  }
+]

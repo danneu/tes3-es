@@ -1,0 +1,2327 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Caldera, Casa de Elmussa Damori",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1321040,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 109266,
+        "id": "elmussa damori",
+        "temporary": false,
+        "translation": [
+          586.6732,
+          -291.6342,
+          385.7481
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109267,
+        "id": "in_c_door_wood_square",
+        "temporary": false,
+        "translation": [
+          188.788,
+          -640.669,
+          125.892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.01,
+        "destination": {
+          "translation": [
+            -9908.843,
+            20164.264,
+            1363.8767
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.341594
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109268,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          470.37256,
+          92.902435,
+          536.13275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.410399
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109269,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          453.6361,
+          84.2457,
+          534.64777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "scale": 0.85,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109270,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          480.69098,
+          87.21861,
+          401.2981
+        ],
+        "rotation": [
+          1.5707964,
+          0.7853982,
+          3.926991
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109271,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          571.14594,
+          96.10935,
+          537.183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109272,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          470.989,
+          -568.894,
+          439.4558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6251225
+        ],
+        "scale": 1.2,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109273,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          664.07947,
+          21.239668,
+          443.05966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4915931
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109274,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          607.6838,
+          -14.211484,
+          443.05966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.491593
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109275,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          873.5751,
+          -160.23682,
+          470.56915
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          0.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109276,
+        "id": "misc_imp_silverware_pitcher",
+        "temporary": true,
+        "translation": [
+          876.52844,
+          -156.06956,
+          538.3913
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          5.4977875
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109277,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          658.92,
+          3.528676,
+          448.854
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.491593
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109278,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          701.88226,
+          -8.68783,
+          448.85382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.491593
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109279,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          872.2086,
+          -198.10175,
+          476.36328
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          0.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109280,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          647.37427,
+          24.683685,
+          442.61536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6938026
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109281,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          701.7975,
+          -21.475264,
+          442.61536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.476991
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109282,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          625.2256,
+          -14.086312,
+          442.61536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7769923
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109283,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          677.16486,
+          -10.467694,
+          442.478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.691864
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109284,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          622.3641,
+          -13.103158,
+          442.4776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6915936
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109285,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          640.86975,
+          -27.766727,
+          445.84933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.491593
+        ],
+        "scale": 1.5400001,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109286,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          685.1136,
+          -22.151098,
+          443.05966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.491593
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109287,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          618.41486,
+          -0.63634837,
+          448.85382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.491593
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109288,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          878.53735,
+          -184.34854,
+          476.36328
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          0.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109289,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          881.4328,
+          -193.53493,
+          476.363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109290,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          871.1568,
+          -227.09169,
+          475.18185
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          0.0
+        ],
+        "scale": 0.96000004,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109291,
+        "id": "misc_imp_silverware_pitcher",
+        "temporary": true,
+        "translation": [
+          637.9958,
+          3.948823,
+          457.6439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7061954
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109292,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          875.6758,
+          -208.54135,
+          522.838
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          1.8991644
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109293,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          872.3375,
+          -181.57573,
+          522.8378
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          0.5
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109294,
+        "id": "com_closet_01_g1",
+        "temporary": true,
+        "translation": [
+          640.512,
+          -581.6,
+          465.802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109295,
+        "id": "com_chest_01_elmussa2",
+        "temporary": true,
+        "translation": [
+          857.998,
+          -205.978,
+          400.671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5498524
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 45,
+        "key": "key_elmussadamori",
+        "trap": "clumsy touch"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109296,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          819.5139,
+          -328.935,
+          456.2581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.056193
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109297,
+        "id": "com_cupboard_01_gavin",
+        "temporary": true,
+        "translation": [
+          826.41156,
+          110.68476,
+          498.1523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109298,
+        "id": "com_cupboard_01_gavin",
+        "temporary": true,
+        "translation": [
+          709.57043,
+          110.68476,
+          498.1523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109299,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          699.6627,
+          108.65145,
+          541.2404
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109300,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          714.8373,
+          101.67044,
+          541.1129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109301,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          689.6055,
+          94.260216,
+          538.4448
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.78000003,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109302,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          819.13055,
+          105.57,
+          531.7485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109303,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          807.9693,
+          110.1726,
+          531.7485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109304,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          799.2345,
+          98.37879,
+          531.7485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109305,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          847.3518,
+          101.27509,
+          539.2274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109306,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          534.94086,
+          -575.57446,
+          400.62402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.097787
+        ],
+        "scale": 0.93000007,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109307,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          826.86115,
+          69.23082,
+          415.85547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109308,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          781.87494,
+          57.095646,
+          404.82993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0081863
+        ],
+        "scale": 0.91,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109309,
+        "id": "pick_apprentice_01",
+        "temporary": true,
+        "translation": [
+          792.29095,
+          -573.04114,
+          421.01315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0581846
+        ],
+        "owner": "elmussa damori",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109310,
+        "id": "probe_apprentice_01",
+        "temporary": true,
+        "translation": [
+          888.999,
+          -23.113808,
+          438.7029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.29931
+        ],
+        "owner": "elmussa damori",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109311,
+        "id": "com_chest_01_elmussa",
+        "temporary": true,
+        "translation": [
+          891.083,
+          12.245,
+          448.998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3002703
+        ],
+        "scale": 0.62,
+        "owner": "elmussa damori",
+        "owner_global": "OwnershipHHCS",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 45,
+        "key": "key_elmussadamori"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109312,
+        "id": "silver dagger",
+        "temporary": true,
+        "translation": [
+          554.5259,
+          103.7123,
+          478.91556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9249984
+        ],
+        "owner": "elmussa damori",
+        "health_left": 80,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109313,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          544.4895,
+          98.63986,
+          494.5922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "scale": 0.91,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109314,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          577.3134,
+          89.09915,
+          490.07812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "scale": 0.75000006,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109315,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          569.67694,
+          91.10252,
+          492.354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "scale": 0.83000004,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109316,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          555.61304,
+          88.53347,
+          491.32352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7081833
+        ],
+        "scale": 0.82000005,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109317,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          565.01514,
+          83.27256,
+          488.128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "scale": 0.58000004,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109318,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          457.08145,
+          94.66871,
+          448.06427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8081863
+        ],
+        "scale": 0.95000005,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109319,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          456.83194,
+          90.518906,
+          401.258
+        ],
+        "rotation": [
+          4.783184,
+          0.9000001,
+          4.708184
+        ],
+        "scale": 0.95000005,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109320,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          522.05005,
+          94.306465,
+          440.9593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "scale": 0.95000005,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109321,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          512.5586,
+          99.71949,
+          440.9593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "scale": 0.95000005,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109322,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          462.89963,
+          90.53373,
+          484.1403
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3081837
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109323,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          493.07248,
+          91.08853,
+          482.68665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081836
+        ],
+        "scale": 0.75000006,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109324,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          473.43005,
+          91.312416,
+          434.66318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.108184
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109325,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          455.942,
+          97.62709,
+          536.26025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109326,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          503.4502,
+          89.98598,
+          440.9593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "scale": 0.95000005,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109327,
+        "id": "light_com_chandelier_03_128",
+        "temporary": true,
+        "translation": [
+          463.5136,
+          -512.03424,
+          586.50055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109328,
+        "id": "in_c_stair_plain_tall_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109329,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109330,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109331,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109332,
+        "id": "in_c_plain_room_center",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109333,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          384.0,
+          -384.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109334,
+        "id": "in_c_plain_r_cwin_bay_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109335,
+        "id": "in_c_plain_r_cwin_bay_02",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -512.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109336,
+        "id": "in_c_djamb_plain_square",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -640.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109337,
+        "id": "in_c_railing_01",
+        "temporary": true,
+        "translation": [
+          378.1268,
+          -256.5898,
+          432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081833
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109338,
+        "id": "furn_com_r_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          514.7122,
+          89.6881,
+          477.79526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.278981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109339,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          648.2775,
+          -6.3087535,
+          413.04187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1915927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109340,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          645.49225,
+          41.043655,
+          402.8034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109341,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          651.52655,
+          -43.5062,
+          402.8034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0915933
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109342,
+        "id": "furn_com_rm_shelf_01",
+        "temporary": true,
+        "translation": [
+          878.49426,
+          -194.21828,
+          501.83786
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109343,
+        "id": "furn_com_rm_shelf_01",
+        "temporary": true,
+        "translation": [
+          878.49426,
+          -194.21828,
+          448.5999
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109344,
+        "id": "furn_com_r_chair_01",
+        "temporary": true,
+        "translation": [
+          798.8902,
+          -570.36523,
+          428.9519
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.658186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109345,
+        "id": "furn_com_rm_table_03",
+        "temporary": true,
+        "translation": [
+          794.1883,
+          -343.26624,
+          411.724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109346,
+        "id": "furn_com_rm_stool_01",
+        "temporary": true,
+        "translation": [
+          724.27673,
+          -377.87286,
+          402.79312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109347,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          400.20956,
+          -512.0703,
+          592.1398
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109348,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          255.59164,
+          112.020515,
+          588.876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.137388
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109349,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          650.989,
+          -14.896167,
+          381.18677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109350,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          698.07135,
+          -445.56458,
+          380.9022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109351,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -542.661,
+          -996.6707,
+          670.4562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109352,
+        "id": "active_com_bed_02",
+        "temporary": true,
+        "translation": [
+          468.79376,
+          -501.3646,
+          416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5542028
+        ],
+        "owner": "elmussa damori",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109353,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -512.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109354,
+        "id": "in_c_plain_hall_small",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109355,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          496.12262,
+          99.32757,
+          440.9593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708184
+        ],
+        "scale": 0.95000005,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109356,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          564.1928,
+          88.07354,
+          439.15802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999978
+        ],
+        "scale": 0.75000006,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109357,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          519.2014,
+          92.06361,
+          482.68665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331835
+        ],
+        "scale": 0.75000006,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109358,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          537.9833,
+          88.98546,
+          439.15802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331835
+        ],
+        "scale": 0.75000006,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109359,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          549.8873,
+          91.85378,
+          419.23337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.024999997
+        ],
+        "scale": 0.90000004,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109360,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          549.87524,
+          88.11988,
+          402.6363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109361,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          550.923,
+          89.242,
+          409.89
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109362,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          545.18646,
+          89.07477,
+          524.64276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.758183
+        ],
+        "scale": 0.75000006,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109363,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          492.46808,
+          93.16944,
+          524.64276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.758183
+        ],
+        "scale": 0.75000006,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109364,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          519.57025,
+          94.59869,
+          524.64276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.758183
+        ],
+        "scale": 0.75000006,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109365,
+        "id": "light_com_sconce_02_128",
+        "temporary": true,
+        "translation": [
+          352.866,
+          -384.052,
+          305.74142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708898
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109366,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          849.2657,
+          -102.57497,
+          396.7441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7581854
+        ],
+        "scale": 0.73
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109367,
+        "id": "flora_heather_01",
+        "temporary": true,
+        "translation": [
+          880.22833,
+          -497.3535,
+          460.75412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "scale": 0.72,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109368,
+        "id": "flora_heather_01",
+        "temporary": true,
+        "translation": [
+          904.5318,
+          -533.1059,
+          466.2793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ],
+        "scale": 0.82000005,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109369,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          897.76434,
+          -552.67786,
+          451.40613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.375
+        ],
+        "scale": 0.73
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109370,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          900.2259,
+          -493.0169,
+          451.406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.757841
+        ],
+        "scale": 0.73
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109371,
+        "id": "flora_gold_kanet_01",
+        "temporary": true,
+        "translation": [
+          840.9531,
+          -104.551544,
+          430.80136
+        ],
+        "rotation": [
+          6.233186,
+          0.2500004,
+          6.158185
+        ],
+        "scale": 0.67,
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109372,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          880.6149,
+          -315.87613,
+          593.17737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109373,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          721.9745,
+          90.088646,
+          423.58984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999994
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109374,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          772.5537,
+          89.24174,
+          423.58984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109375,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          842.72906,
+          23.157873,
+          407.47623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683186
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109376,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          250.6194,
+          82.52114,
+          521.47675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109377,
+        "id": "light_com_candle_05_64",
+        "temporary": true,
+        "translation": [
+          795.75635,
+          -366.25842,
+          446.709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109378,
+        "id": "light_com_candle_05_64",
+        "temporary": true,
+        "translation": [
+          682.0,
+          5.93,
+          449.882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "elmussa damori",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109379,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          141.51224,
+          116.589386,
+          622.5675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109380,
+        "id": "light_com_chandelier_03_128",
+        "temporary": true,
+        "translation": [
+          640.073,
+          -128.572,
+          578.554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109381,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          358.2047,
+          -378.33127,
+          382.13892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109382,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          393.39203,
+          -628.667,
+          615.42084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109383,
+        "id": "steel dagger",
+        "temporary": true,
+        "translation": [
+          489.792,
+          -560.121,
+          434.31952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.019493
+        ],
+        "owner": "elmussa damori",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109384,
+        "id": "bookskill_security4",
+        "temporary": true,
+        "translation": [
+          756.1908,
+          -335.4644,
+          442.36508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.92
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Caldera, Casa de Elmussa Damori",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          595,
+          -303,
+          384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          654,
+          -478,
+          384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          754,
+          -125,
+          384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          493,
+          -144,
+          387
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          431,
+          -5,
+          387
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          245,
+          2,
+          384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          248,
+          -278,
+          254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          251,
+          -523,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYbQEA+BAAAAABAAAAAwAAAAIAAwACAAAABAUGBwAAAAYAAAAFACDLS75DZQ0GtgEl"
+  }
+]

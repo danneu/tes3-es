@@ -1,0 +1,188 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "draugr",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4814552472117632",
+    "prev_id": "",
+    "next_id": "29572749993216105",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En otro tiempo eran guerreros muy similares a los Skaal. Atrapados en esta isla y hambrientos, organizaban banquetes con la carne de sus compañeros caídos, lo cual es un crímen contra la naturaleza. El Creador los castigó convirtiéndolos en no-muertos, por siempre condenados a vagar por la tierra en busca de más carne humana con la que alimentarse.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29572749993216105",
+    "prev_id": "4814552472117632",
+    "next_id": "23929253112412716672",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Criaturas inmundas, sólo valen para manchar la hoja de mi hacha. Orgullosos guerreros antes, ahora muertos vivientes. Son una abominación.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23929253112412716672",
+    "prev_id": "29572749993216105",
+    "next_id": "1536810099154727656",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esas criaturas son horrendas para los Skaal. Fueron maldecidos por el Creador por las atrocidades que cometieron en vida. Permanece alejado de esas abominables criaturas, amigo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1536810099154727656",
+    "prev_id": "23929253112412716672",
+    "next_id": "3560155239463158",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nunca he visto ninguno, pero suena repugnante. Nórdicos no-muertos... una imagen poco agradable. Los vivos ya huelen suficientemente mal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Nord",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3560155239463158",
+    "prev_id": "1536810099154727656",
+    "next_id": "1509329510196219182",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nunca he visto ninguno, pero suena repugnante.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1509329510196219182",
+    "prev_id": "3560155239463158",
+    "next_id": "423640113010626411",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ugh. Y yo que pensaba que los Nórdicos vivos eran malos. Los muertos son todavía peores, sobre todo cuando no quieren permanecer muertos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "423640113010626411",
+    "prev_id": "1509329510196219182",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Imagínate un Nórdico furioso. Ahora imagina un Nórdico furioso y muerto con tendencia de devorar la carne humana. ¿Te vas haciendo una idea?",
+    "filters": [],
+    "script_text": ""
+  }
+]

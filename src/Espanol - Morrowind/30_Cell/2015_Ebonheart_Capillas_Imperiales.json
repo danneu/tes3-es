@@ -1,0 +1,3088 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ebonheart, Capillas Imperiales",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3289650,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 95912,
+        "id": "Lalatia Varian",
+        "temporary": false,
+        "translation": [
+          49.029514,
+          -375.8937,
+          22.050476
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95913,
+        "id": "Synnolian Tunifus",
+        "temporary": false,
+        "translation": [
+          502.1584,
+          -160.09903,
+          -499.0646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95914,
+        "id": "Sarmosia Vant",
+        "temporary": false,
+        "translation": [
+          641.74243,
+          -577.18225,
+          -0.453125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95915,
+        "id": "Sauleius Cullian",
+        "temporary": false,
+        "translation": [
+          76.31582,
+          -729.9611,
+          9.219055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95916,
+        "id": "Frik",
+        "temporary": false,
+        "translation": [
+          690.09705,
+          -296.08926,
+          -0.35806274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95917,
+        "id": "Kaye",
+        "temporary": false,
+        "translation": [
+          45.232456,
+          -97.209755,
+          -0.31756592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95918,
+        "id": "Iulus Truptor",
+        "temporary": false,
+        "translation": [
+          519.9405,
+          -391.75543,
+          -492.98776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95919,
+        "id": "Ex_imp_loaddoor_02",
+        "temporary": false,
+        "translation": [
+          0.0,
+          128.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            8703.829,
+            -100680.55,
+            1393.146
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95920,
+        "id": "in_impsmall_r_3way_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95921,
+        "id": "in_impsmall_r_entr_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95922,
+        "id": "in_impsmall_r_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95923,
+        "id": "in_impsmall_r_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95924,
+        "id": "in_impsmall_r_3way_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -0.00016784668,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95925,
+        "id": "in_impsmall_r_corner_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95926,
+        "id": "in_impsmall_r_3way_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -768.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95927,
+        "id": "in_impsmall_r_3way_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -768.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95928,
+        "id": "in_impsmall_r_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -768.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95929,
+        "id": "in_impsmall_r_center_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95930,
+        "id": "in_impsmall_r_center_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95931,
+        "id": "in_impsmall_r_center_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95932,
+        "id": "in_impsmall_r_center_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95933,
+        "id": "in_impsmall_doorjam_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95934,
+        "id": "in_impsmall_stairs_01",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95935,
+        "id": "in_impsmall_r_entr_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95936,
+        "id": "in_impsmall_r_corner_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -768.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95937,
+        "id": "in_impsmall_stairs_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95938,
+        "id": "in_impsmall_r_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -512.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95939,
+        "id": "in_impsmall_stairs_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          -256.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95940,
+        "id": "in_impsmall_stairs_01",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95941,
+        "id": "in_impsmall_corner_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95942,
+        "id": "in_impsmall_r_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95943,
+        "id": "in_impsmall_r_corner_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -512.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95944,
+        "id": "in_impsmall_r_corner_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          0.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95945,
+        "id": "in_impsmall_r_3way_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95946,
+        "id": "in_impsmall_doorjam_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95947,
+        "id": "in_impsmall_doorjam_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -256.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95948,
+        "id": "misc_imp_silverware_plate_01",
+        "temporary": true,
+        "translation": [
+          139.6155,
+          -371.10364,
+          76.126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.5100001,
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95949,
+        "id": "misc_imp_silverware_plate_01",
+        "temporary": true,
+        "translation": [
+          124.122025,
+          -405.95764,
+          76.22623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95950,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          139.9702,
+          -370.7875,
+          77.98063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "scale": 0.93000007,
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95951,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          125.542206,
+          -400.22305,
+          76.37846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831879
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95952,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          122.9707,
+          -411.6326,
+          76.37846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95953,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          106.947426,
+          -381.9014,
+          84.735565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4100001,
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95954,
+        "id": "active_com_bunk_02",
+        "temporary": true,
+        "translation": [
+          759.21747,
+          54.473595,
+          -441.72705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner_faction": "Imperial Cult",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95955,
+        "id": "active_com_bunk_02",
+        "temporary": true,
+        "translation": [
+          526.5619,
+          50.171745,
+          -441.13412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Imperial Cult",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95956,
+        "id": "p_restore_health_c",
+        "temporary": true,
+        "translation": [
+          431.7229,
+          -304.45007,
+          -399.9773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853986
+        ],
+        "owner": "Synnolian Tunifus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95957,
+        "id": "p_restore_endurance_b",
+        "temporary": true,
+        "translation": [
+          435.56732,
+          -273.12006,
+          -401.79126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853986
+        ],
+        "owner": "Synnolian Tunifus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95958,
+        "id": "p_restore_endurance_s",
+        "temporary": true,
+        "translation": [
+          428.21216,
+          -257.12643,
+          -401.79126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "Synnolian Tunifus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95959,
+        "id": "p_restore_health_c",
+        "temporary": true,
+        "translation": [
+          425.16306,
+          -287.86386,
+          -399.9773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853986
+        ],
+        "owner": "Synnolian Tunifus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95960,
+        "id": "p_cure_common_s",
+        "temporary": true,
+        "translation": [
+          435.8927,
+          -196.62007,
+          -441.84976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Synnolian Tunifus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95961,
+        "id": "p_cure_common_s",
+        "temporary": true,
+        "translation": [
+          439.42944,
+          -218.18661,
+          -441.84976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Synnolian Tunifus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95962,
+        "id": "p_disease_resistance_b",
+        "temporary": true,
+        "translation": [
+          431.29926,
+          -211.10172,
+          -401.79126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Synnolian Tunifus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95963,
+        "id": "p_disease_resistance_b",
+        "temporary": true,
+        "translation": [
+          435.63715,
+          -227.65884,
+          -401.79126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "Synnolian Tunifus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95964,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          435.01074,
+          -291.97192,
+          -366.5314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95965,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          429.87613,
+          -313.31116,
+          -366.5314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95966,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          426.39725,
+          -302.91074,
+          -366.5314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95967,
+        "id": "misc_imp_silverware_plate_01",
+        "temporary": true,
+        "translation": [
+          428.8283,
+          -204.03702,
+          -372.26776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95968,
+        "id": "misc_imp_silverware_plate_01",
+        "temporary": true,
+        "translation": [
+          433.35428,
+          -266.75626,
+          -372.26776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95969,
+        "id": "misc_imp_silverware_plate_01",
+        "temporary": true,
+        "translation": [
+          437.70874,
+          -238.03522,
+          -372.26776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95970,
+        "id": "Misc_Imp_Silverware_Bowl",
+        "temporary": true,
+        "translation": [
+          432.3163,
+          -297.98175,
+          -494.44196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95971,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          432.07166,
+          -298.02814,
+          -496.6046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95972,
+        "id": "misc_imp_silverware_pitcher",
+        "temporary": true,
+        "translation": [
+          436.4173,
+          -233.72018,
+          -482.5342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8123884
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95973,
+        "id": "misc_imp_silverware_pitcher",
+        "temporary": true,
+        "translation": [
+          438.87262,
+          -259.28226,
+          -482.5342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.112389
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95974,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          432.9712,
+          -304.02365,
+          -447.36795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Iulus Truptor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95975,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          433.9019,
+          -284.15613,
+          -444.93976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Iulus Truptor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95976,
+        "id": "com_closet_01_cullian",
+        "temporary": true,
+        "translation": [
+          764.995,
+          -566.118,
+          -425.252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.07,
+        "owner": "Sauleius Cullian",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 100
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95977,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          543.27844,
+          -554.79663,
+          -452.02997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 0.85,
+        "owner": "Frik",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95978,
+        "id": "BookSkill_Security3",
+        "temporary": true,
+        "translation": [
+          500.3019,
+          -563.00146,
+          -450.63535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.441593
+        ],
+        "owner": "Frik",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95979,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          848.22797,
+          -26.231281,
+          -449.05707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95980,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          852.4033,
+          -52.214977,
+          -442.1378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95981,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          826.8029,
+          -76.88337,
+          -508.2877
+        ],
+        "rotation": [
+          1.5707964,
+          2.3561945,
+          0.0
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95982,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          835.2331,
+          -44.69001,
+          -449.91248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95983,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          639.85455,
+          -413.6479,
+          -299.91608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95984,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          639.85455,
+          -101.35159,
+          -299.91608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95985,
+        "id": "in_impsmall_door_01",
+        "temporary": true,
+        "translation": [
+          896.3908,
+          -451.41946,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95986,
+        "id": "in_impsmall_door_01",
+        "temporary": true,
+        "translation": [
+          894.4154,
+          -195.17361,
+          -414.47333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95987,
+        "id": "Misc_Imp_Silverware_Bowl",
+        "temporary": true,
+        "translation": [
+          128.91557,
+          47.084213,
+          58.016884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0,
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95988,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          775.5544,
+          -94.831665,
+          58.287575
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.78539824
+        ],
+        "owner": "Frik",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95989,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          779.5962,
+          -95.58969,
+          64.297005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7907963
+        ],
+        "owner": "Frik",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95990,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          811.0709,
+          -121.34836,
+          58.28758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4900014
+        ],
+        "owner": "Frik",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95991,
+        "id": "furn_c_t_akatosh_01",
+        "temporary": true,
+        "translation": [
+          -96.52896,
+          -510.67255,
+          204.17632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95992,
+        "id": "furn_c_t_akatosh_01",
+        "temporary": true,
+        "translation": [
+          -96.52896,
+          -256.48947,
+          204.17632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95993,
+        "id": "furn_c_t_arkay_01",
+        "temporary": true,
+        "translation": [
+          0.14214016,
+          -865.6585,
+          206.08978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95994,
+        "id": "furn_c_t_dibella_01",
+        "temporary": true,
+        "translation": [
+          -97.43312,
+          0.012461245,
+          207.9373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95995,
+        "id": "furn_c_t_julianos_01",
+        "temporary": true,
+        "translation": [
+          512.9607,
+          98.94337,
+          204.52821
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95996,
+        "id": "furn_c_t_mara_01",
+        "temporary": true,
+        "translation": [
+          -98.59043,
+          -766.0777,
+          205.86687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95997,
+        "id": "furn_c_t_stendarr_01",
+        "temporary": true,
+        "translation": [
+          255.72081,
+          97.97482,
+          201.88565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95998,
+        "id": "furn_c_t_zenithar_01",
+        "temporary": true,
+        "translation": [
+          256.27005,
+          -865.5085,
+          204.26498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 95999,
+        "id": "furn_c_t_julianos_01",
+        "temporary": true,
+        "translation": [
+          511.28198,
+          -866.06836,
+          206.84912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96000,
+        "id": "in_impsmall_corner_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96001,
+        "id": "furn_c_t_stendarr_01",
+        "temporary": true,
+        "translation": [
+          768.395,
+          -866.2421,
+          205.20798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96002,
+        "id": "furn_c_t_dibella_01",
+        "temporary": true,
+        "translation": [
+          865.79425,
+          -766.9844,
+          204.60492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96003,
+        "id": "furn_c_t_mara_01",
+        "temporary": true,
+        "translation": [
+          866.6967,
+          -255.43109,
+          204.62926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96004,
+        "id": "furn_c_t_arkay_01",
+        "temporary": true,
+        "translation": [
+          865.46564,
+          1.3717809,
+          205.59378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96005,
+        "id": "furn_c_t_zenithar_01",
+        "temporary": true,
+        "translation": [
+          767.6556,
+          97.50714,
+          206.12936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96006,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          288.0,
+          -640.0,
+          18.803362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7994344
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96007,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          544.0,
+          -640.0,
+          18.803362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96008,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          416.0,
+          -640.0,
+          18.803392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96009,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          552.2689,
+          -385.7589,
+          18.803362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96010,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          544.0,
+          -128.0,
+          18.803362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          -1.7994344
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96011,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          434.75613,
+          -384.9816,
+          18.80337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96012,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          320.0,
+          -384.0,
+          18.803362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96013,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          288.0,
+          -128.0,
+          18.803362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          -1.7994344
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96014,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          416.0,
+          -128.0,
+          18.80337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          -1.7994344
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96015,
+        "id": "in_impsmall_r_3way_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96016,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          432.52887,
+          -253.71344,
+          -420.40637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96017,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          513.98553,
+          -557.0607,
+          -483.63538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96018,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          660.07367,
+          -259.7697,
+          -515.3326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96019,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          835.47644,
+          -40.814007,
+          -484.14322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96020,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          128.33127,
+          48.224434,
+          24.636671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96021,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          798.62573,
+          -129.62715,
+          26.230942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96022,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          229.2137,
+          361.06815,
+          80.00009
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96023,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          419.26654,
+          -638.8095,
+          -1.2595466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96024,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          447.21194,
+          -379.32498,
+          -1.2595466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96025,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          96.77438,
+          -382.95407,
+          -1.2595466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.3700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96026,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          419.26654,
+          -123.573235,
+          -1.2595466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96027,
+        "id": "light_com_candle_10_128",
+        "temporary": true,
+        "translation": [
+          141.321,
+          -439.3362,
+          84.157
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96028,
+        "id": "light_com_candle_10_128",
+        "temporary": true,
+        "translation": [
+          141.321,
+          -328.41763,
+          84.157
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96029,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          765.883,
+          -5.452,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96030,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          816.821,
+          -78.107,
+          76.449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96031,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          765.883,
+          -270.788,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96032,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          767.7555,
+          -760.3777,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96033,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          505.5813,
+          -5.452,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96034,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          269.82684,
+          -5.452,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96035,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          10.9119835,
+          -5.452,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96036,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          10.9119835,
+          -255.30475,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96037,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          10.9119835,
+          -501.97903,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96038,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          10.9119835,
+          -760.3777,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96039,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          256.78366,
+          -760.3777,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96040,
+        "id": "Blue Candle Bulb_177",
+        "temporary": true,
+        "translation": [
+          509.57507,
+          -760.3777,
+          103.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96041,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          1151.7993,
+          -587.4177,
+          15.316405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96042,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          1152.2662,
+          -331.1618,
+          -239.65106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96043,
+        "id": "light_com_sconce_02",
+        "temporary": true,
+        "translation": [
+          1457.9766,
+          -384.18353,
+          -113.25505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96044,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          1152.1143,
+          -436.67386,
+          14.778454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96045,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          1152.2657,
+          -180.63547,
+          -239.65106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96046,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          596.80756,
+          48.631203,
+          -368.67773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2168136
+        ],
+        "scale": 1.1500001,
+        "owner": "Lalatia Varian",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96047,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          596.62585,
+          50.98476,
+          -462.99628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000001
+        ],
+        "scale": 1.1500001,
+        "owner": "Lalatia Varian",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96048,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          826.694,
+          50.98476,
+          -463.5892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000001
+        ],
+        "scale": 1.1500001,
+        "owner": "Lalatia Varian",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96049,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          828.16925,
+          54.312878,
+          -369.27066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2168136
+        ],
+        "scale": 1.1500001,
+        "owner": "Lalatia Varian",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96050,
+        "id": "Light_Com_Candle_14_77",
+        "temporary": true,
+        "translation": [
+          459.7566,
+          -576.86285,
+          -446.00336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96051,
+        "id": "Light_Com_Candle_14_77",
+        "temporary": true,
+        "translation": [
+          569.42535,
+          -576.1671,
+          -446.00336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96052,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          512.9715,
+          -608.94,
+          -305.14697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96053,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          413.8793,
+          -511.6762,
+          -305.14697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96054,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          512.5668,
+          -509.093,
+          -494.23993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96055,
+        "id": "light_com_sconce_02_128",
+        "temporary": true,
+        "translation": [
+          640.038,
+          78.016,
+          170.137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96056,
+        "id": "light_com_sconce_02_128",
+        "temporary": true,
+        "translation": [
+          639.9075,
+          -846.109,
+          170.13724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96057,
+        "id": "light_com_sconce_02_128",
+        "temporary": true,
+        "translation": [
+          128.26627,
+          -846.109,
+          170.13724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96058,
+        "id": "light_com_sconce_02_128",
+        "temporary": true,
+        "translation": [
+          -77.71304,
+          -383.96146,
+          170.13724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96059,
+        "id": "light_com_sconce_02_128",
+        "temporary": true,
+        "translation": [
+          127.931915,
+          78.097275,
+          170.13724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96060,
+        "id": "chest_01_v_potion_p_03",
+        "temporary": true,
+        "translation": [
+          803.454,
+          -27.332,
+          15.997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96061,
+        "id": "chest_01_v_potion_h_03",
+        "temporary": true,
+        "translation": [
+          434.579,
+          -57.684,
+          -494.653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4992378
+        ],
+        "owner": "Synnolian Tunifus",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96062,
+        "id": "in_impsmall_r_entr_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -256.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96063,
+        "id": "chest_01_v_potion_ap_03",
+        "temporary": true,
+        "translation": [
+          830.399,
+          -259.526,
+          15.997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "Frik",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96064,
+        "id": "Furn_imp_altar_cure_01",
+        "temporary": true,
+        "translation": [
+          131.19038,
+          -382.06082,
+          -0.3757031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Lalatia Varian",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96065,
+        "id": "light_com_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          426.49698,
+          -297.5212,
+          140.06221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96066,
+        "id": "light_com_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          432.82755,
+          -473.69797,
+          140.06221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96067,
+        "id": "bk_formygodsandemperor",
+        "temporary": true,
+        "translation": [
+          808.1256,
+          -157.49414,
+          58.287563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5300002
+        ],
+        "owner": "Frik",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 96068,
+        "id": "bk_manyfacesmissinggod",
+        "temporary": true,
+        "translation": [
+          808.12036,
+          -130.79324,
+          64.2975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3799999
+        ],
+        "owner": "Frik",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ebonheart, Capillas Imperiales",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 37
+    },
+    "points": [
+      {
+        "location": [
+          -4,
+          -776,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -4,
+          -479,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -7,
+          -248,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -6,
+          -77,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          141,
+          -135,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          133,
+          -621,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          253,
+          -498,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          247,
+          -233,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          643,
+          -512,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          625,
+          -223,
+          -1
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          753,
+          -756,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          766,
+          -339,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          692,
+          -10,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          300,
+          36,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          589,
+          34,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          573,
+          -777,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          298,
+          -801,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          820,
+          -499,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1142,
+          -512,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1403,
+          -519,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1551,
+          -514,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1545,
+          -257,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1400,
+          -255,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1152,
+          -266,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          905,
+          -269,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          771,
+          -260,
+          -511
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          742,
+          -73,
+          -511
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          767,
+          -448,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          503,
+          -438,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          518,
+          -253,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          530,
+          -61,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          498,
+          -241,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          370,
+          -240,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          446,
+          25,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          367,
+          -524,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          502,
+          -525,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          446,
+          -787,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYPQYAwsgVGXDJ5vz/////n4cNPXaYAqoA/HaridRSxxTfICxzmrNl1lRR1WWduuLVrymBOBgKhMEZjaE0C+SRFgX780b5dunQlzMXPLvT/tyjdzjvx5HAk4Anj94IMSCAojllPeNZ5jD3FcO2k2UnBB6TbyWZXSbLs/mmzWxZlvl8dxKac8OeEf+85juzszAfmVWWJ98LWZ8kRvnWMOw+yyzfumFns6ycb5TZOcugfMsknOZkn9+G0ROzDpvI39PMXkoW3PlMszYAJQ=="
+  }
+]

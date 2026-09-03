@@ -1,0 +1,82 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "FG_DebtStoine",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "DELETED",
+    "id": "1680320651538731266",
+    "prev_id": "906326320615580",
+    "next_id": "1890717903113172403",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fighter's Guild: La deuda de Lirielle",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2422825916747957",
+    "prev_id": "3234171482695328863",
+    "next_id": "2075727576716114796",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lorbumol gro-Aglakh me dio las gracias por traerle los 2000 de oro que Lirielle Stoine debía a nuestro cliente. Realmente me dejará quedarme la mitad del dinero debido.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2075727576716114796",
+    "prev_id": "2422825916747957",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gremio de Luchadores: Deuda de Lirielle",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  }
+]

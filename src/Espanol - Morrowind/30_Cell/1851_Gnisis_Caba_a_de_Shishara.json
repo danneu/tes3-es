@@ -1,0 +1,1956 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Gnisis, Cabaña de Shishara",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4160,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        64,
+        16,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 69255,
+        "id": "hinammu shishara",
+        "temporary": false,
+        "translation": [
+          311.7185,
+          143.94383,
+          -252.10782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69256,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          128.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -84251.96,
+            93274.1,
+            1101.973
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69257,
+        "id": "active_de_p_bed_04",
+        "temporary": true,
+        "translation": [
+          -68.652954,
+          527.4795,
+          -224.2786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6269894
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69258,
+        "id": "active_de_p_bed_04",
+        "temporary": true,
+        "translation": [
+          299.91937,
+          530.85547,
+          -224.2786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6415925
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69259,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -157.31032,
+          141.68137,
+          -187.75916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0264008
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69260,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -115.183334,
+          27.790194,
+          -189.46306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.626992
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69261,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -161.56816,
+          145.26566,
+          -187.972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8269916
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69262,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          -150.95828,
+          25.059263,
+          -183.51581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3269916
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69263,
+        "id": "misc_de_cloth10",
+        "temporary": true,
+        "translation": [
+          -145.1123,
+          77.03883,
+          -189.44736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.826991
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69264,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -158.04297,
+          94.854324,
+          -183.8035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3269916
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69265,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -141.51556,
+          116.53829,
+          -187.53253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.426992
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69266,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          398.919,
+          33.994,
+          -207.336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6754424
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69267,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          364.91074,
+          -19.258383,
+          -214.86223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69268,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -170.55873,
+          54.24961,
+          -173.441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3269916
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69269,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -188.46736,
+          416.16464,
+          -233.4913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8249259
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69270,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -183.93495,
+          358.80298,
+          -236.9929
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69271,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -184.0284,
+          363.08295,
+          -249.04121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69272,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -181.52075,
+          234.31851,
+          -219.45642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831873
+        ],
+        "scale": 1.3000001,
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69273,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -194.64085,
+          326.14655,
+          -234.53543
+        ],
+        "rotation": [
+          4.083186,
+          3.7831874,
+          4.883188
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69274,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          65.87134,
+          93.280136,
+          -202.6277
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69275,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          90.5378,
+          79.85845,
+          -204.84024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69276,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          96.76573,
+          233.03125,
+          -192.3463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69277,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          96.76573,
+          233.03125,
+          -193.72488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69278,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          132.1881,
+          223.96478,
+          -188.67824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69279,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          141.15915,
+          235.96371,
+          -188.67824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69280,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          155.15823,
+          234.96399,
+          -188.67824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69281,
+        "id": "light_de_lamp_04_128",
+        "temporary": true,
+        "translation": [
+          -60.33332,
+          -114.25766,
+          -121.38131
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69282,
+        "id": "misc_de_muck_shovel_01",
+        "temporary": true,
+        "translation": [
+          404.508,
+          47.103,
+          -120.491
+        ],
+        "rotation": [
+          1.3770648,
+          1.2252212,
+          4.4942226
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69283,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          369.30508,
+          0.65493464,
+          -160.37021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69284,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          358.4997,
+          -24.694115,
+          -160.37021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69285,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          374.49017,
+          -15.154579,
+          -160.37021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69286,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          358.13498,
+          -10.573386,
+          -160.37021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69287,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          237.3916,
+          565.69855,
+          -198.052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999994
+        ],
+        "scale": 1.2,
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69288,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -15.849,
+          568.028,
+          -198.246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5082593
+        ],
+        "scale": 1.1700001,
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69289,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -95.45068,
+          438.96457,
+          -108.99613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831879
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69290,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          416.3923,
+          94.23274,
+          -153.61365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69291,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          422.0136,
+          75.50438,
+          -151.8317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69292,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -178.3573,
+          98.195305,
+          -174.09528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69293,
+        "id": "de_drawers_02_mclothes4",
+        "temporary": true,
+        "translation": [
+          426.80954,
+          328.92972,
+          -206.11491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69294,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          -119.3787,
+          42.885162,
+          -188.6492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69295,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          173.67664,
+          226.89563,
+          -181.38736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000096
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69296,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -106.954025,
+          -27.445255,
+          -220.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69297,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -100.31259,
+          -77.73285,
+          -220.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17499995
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69298,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          -152.07506,
+          127.55057,
+          -187.25848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69299,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -123.949974,
+          56.249195,
+          -189.22148
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8263266
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69300,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -130.66873,
+          57.98681,
+          -189.36606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6269917
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69301,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          431.14313,
+          275.53384,
+          -157.37051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69302,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          415.8118,
+          89.44364,
+          -207.33568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69303,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          436.67648,
+          294.14572,
+          -156.77531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69304,
+        "id": "de_p_chest_02_pos3",
+        "temporary": true,
+        "translation": [
+          123.279564,
+          644.21954,
+          -201.23569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69305,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          341.71097,
+          441.89993,
+          -108.9772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69306,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69307,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69308,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          113.98072,
+          119.05721,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69309,
+        "id": "furn_de_p_bench_04",
+        "temporary": true,
+        "translation": [
+          -110.45119,
+          153.66772,
+          -237.10762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1269913
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69310,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          -151.30347,
+          74.86678,
+          -221.82007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3269916
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69311,
+        "id": "furn_de_p_bench_04",
+        "temporary": true,
+        "translation": [
+          -76.39363,
+          35.457245,
+          -237.10762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2269914
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69312,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          389.4469,
+          27.27375,
+          -180.4545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69313,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -74.93364,
+          514.0136,
+          -26.348412
+        ],
+        "rotation": [
+          6.0831857,
+          0.1,
+          0.37079614
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69314,
+        "id": "furn_de_rope1_01",
+        "temporary": true,
+        "translation": [
+          -102.79719,
+          436.68817,
+          -48.93366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69315,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -158.72594,
+          368.3879,
+          -31.680645
+        ],
+        "rotation": [
+          6.0831857,
+          0.1,
+          0.37079614
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69316,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          118.36927,
+          312.13602,
+          -255.35481
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          9.536743e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69317,
+        "id": "furn_de_rope1_01",
+        "temporary": true,
+        "translation": [
+          341.32242,
+          449.4296,
+          -48.93366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69318,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          287.51535,
+          519.4134,
+          -31.680645
+        ],
+        "rotation": [
+          6.0831857,
+          0.1,
+          2.1707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69319,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          410.29507,
+          404.72635,
+          -26.348412
+        ],
+        "rotation": [
+          6.0831857,
+          0.1,
+          2.1707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69320,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          98.5538,
+          138.00632,
+          -193.17488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69321,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          128.27841,
+          140.0963,
+          -192.83966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11681376
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69322,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          112.47362,
+          137.1215,
+          -193.17488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69323,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          105.52208,
+          135.43599,
+          -186.44966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69324,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          582.10516,
+          -215.34547,
+          -175.92413
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69325,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          120.71279,
+          -34.03226,
+          -258.62155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69326,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -189.5447,
+          282.70786,
+          -199.34932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.25
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69327,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          75.740395,
+          654.6568,
+          -200.18797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500001
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69328,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          61.781498,
+          657.60767,
+          -197.14803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69329,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          78.823326,
+          638.1645,
+          -210.25633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.05
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69330,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          66.50431,
+          643.31525,
+          -210.25633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69331,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          420.77972,
+          492.1978,
+          -220.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283185
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69332,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          428.66626,
+          437.65466,
+          -220.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831853
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69333,
+        "id": "misc_de_muck_shovel_01",
+        "temporary": true,
+        "translation": [
+          373.29752,
+          17.465504,
+          -120.09857
+        ],
+        "rotation": [
+          1.399754,
+          1.0750735,
+          4.518657
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69334,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          409.7965,
+          61.502483,
+          -207.33568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69335,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          376.33774,
+          18.230413,
+          -207.33568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69336,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          395.53564,
+          56.398552,
+          -153.99843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1081853
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69337,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          406.25223,
+          68.92108,
+          -153.99843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69338,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          411.6065,
+          58.614525,
+          -153.99843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69339,
+        "id": "p_restore_fatigue_c",
+        "temporary": true,
+        "translation": [
+          399.12482,
+          24.02245,
+          -153.2007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.92499995
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69340,
+        "id": "p_restore_fatigue_c",
+        "temporary": true,
+        "translation": [
+          398.79538,
+          41.14,
+          -153.2007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69341,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -164.3199,
+          307.6525,
+          -233.4913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831116
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69342,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          -14.036402,
+          528.6593,
+          -255.97414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3831854
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69343,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          10.651581,
+          539.08,
+          -255.97414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hinammu shishara",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69344,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          403.07574,
+          377.47855,
+          -158.8497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60000014
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69345,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          405.2705,
+          365.21915,
+          -158.8497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.97499996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69346,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          408.55795,
+          374.01135,
+          -158.8497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69347,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          410.15076,
+          367.09503,
+          -158.8497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69348,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          422.00943,
+          337.40762,
+          -159.10272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69349,
+        "id": "flora_bc_fern_04",
+        "temporary": true,
+        "translation": [
+          421.0225,
+          336.38733,
+          -123.56457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69350,
+        "id": "Light_Fire_NoSmoke_128",
+        "temporary": true,
+        "translation": [
+          115.886086,
+          136.92188,
+          -224.43326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69351,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          120.011826,
+          63.063335,
+          -187.43048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69352,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          264.62036,
+          -155.2842,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69353,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          319.07477,
+          -104.73646,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69354,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          313.84918,
+          -103.78056,
+          -192.48056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69355,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          265.4152,
+          -153.90865,
+          -207.69412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "scale": 0.81000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 69356,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          265.4152,
+          -153.90865,
+          -209.49524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.81000006
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Gnisis, Cabaña de Shishara",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          19,
+          6,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -70,
+          308,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          120,
+          528,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          142,
+          -191,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          266,
+          10,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          310,
+          311,
+          -207
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYXQEA6BAAAAABAAAAAwAAAAQAAgAAAAUFAwIAAAAEAAAABQDAyM+Fmu3udBoGlA=="
+  }
+]

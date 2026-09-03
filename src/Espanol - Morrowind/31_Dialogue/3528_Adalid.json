@@ -1,0 +1,113 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Adalid",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31873192271755619515",
+    "prev_id": "",
+    "next_id": "14275283801331826815",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_peakstar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes presentarte ante los Consejeros de las Grandes Casas y satisfacerles, pues sólo los Consejos de las Grandes Casas pueden nombrarte 'Adalid.' No conozco a los pueblos sedentarios de las Grandes Casas y no puedo ofrecerte consejo alguno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14275283801331826815",
+    "prev_id": "31873192271755619515",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando un enemigo amenaza, las Grandes Casas dejan a un lado sus disputas y se disponen a elegir un Adalid, un único jefe de guerra para liderar todas las Casas. Sólo el consejo de una Gran Casa puede nombrar un Adalid y todos los consejos deben estar de acuerdo. Habla con los consejeros Redoran, consejeros Hlaalu y consejeros Telvanni. Prueba que Dagoth Ur es una amenaza. Cuando seas nombrado Adalid Redoran, Adalid Hlaalu y Adalid Telvanni, sólo entonces serás el Adalid citado en la profecía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" ;Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50; \r\nJournal \"A2_6_Incarnate\" 62"
+  }
+]

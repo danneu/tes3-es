@@ -1,0 +1,272 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Fedris Tharen",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2439830951181128046",
+    "prev_id": "",
+    "next_id": "4353257462646921585",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que Fedris Tharen está muerto. Me has fallado, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "fedris tharen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4353257462646921585",
+    "prev_id": "2439830951181128046",
+    "next_id": "22756156191232620",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que esté bien.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindTharen",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22756156191232620",
+    "prev_id": "4353257462646921585",
+    "next_id": "15120165112291727816",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por sanar a Fedris Tharen. Para compensarte por tu sacrificio, ¿por qué no tomas estas pociones de curar enfermedad? Tengo más de las que necesito en este momento.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindTharen",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal HR_FindTharen 110\r\nModPCFacRep 5 \"Redoran\"\r\nModDisposition 5\r\nPlayer->AddItem P_Cure_Common_S 4\r\n\"fedris tharen\"->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15120165112291727816",
+    "prev_id": "22756156191232620",
+    "next_id": "28619192711299919323",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que encontraste a Fedris Tharen. Mandaré a un sanador allí de inmediato. Mientras pienso en ello, ¿por qué no coges esta poción de curar enfermedad?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindTharen",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal HR_FindTharen 100\r\nModPCFacRep 5 \"Redoran\"\r\nModDisposition 5\r\nPlayer->AddItem P_Cure_Common_S 1\r\n\"fedris tharen\"->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28619192711299919323",
+    "prev_id": "15120165112291727816",
+    "next_id": "1644728677554213173",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fedris Tharen salió de Gnisis hace varios días. Se suponía que se dirigía a la Cueva Koal, justo al sur de Gnisis, pero nunca llegó. Ve a Gnisis, pregunta y averigua que le ocurrió.",
+    "filters": [],
+    "script_text": "Journal HR_FindTharen 10\r\n\"fedris tharen\"->Enable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1644728677554213173",
+    "prev_id": "28619192711299919323",
+    "next_id": "524923532212965617",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris tharen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, soy Fedris Tharen.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "524923532212965617",
+    "prev_id": "1644728677554213173",
+    "next_id": "1271302972619530165",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Fedris Tharen el Peregrino? Le ví salir de Gnisis hace unos días. No le he visto desde entonces. Partió hacia el sur, a la Cueva Koal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1271302972619530165",
+    "prev_id": "524923532212965617",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puede que se haya perdido. Yo me encaminaría hacia la Cueva Koal y echaría un ojo por el camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

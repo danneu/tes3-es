@@ -1,0 +1,4549 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Greeting 4",
+    "dialogue_type": "Greeting"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2978719872133784745",
+    "prev_id": "",
+    "next_id": "286538470143286423",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ranes Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te estábamos esperando.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritNavil",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "286538470143286423",
+    "prev_id": "2978719872133784745",
+    "next_id": "30720953138123300",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Navil Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te estábamos esperando.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritNavil",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30720953138123300",
+    "prev_id": "286538470143286423",
+    "next_id": "3953214983021829582",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brilnosu llarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué engaño es este... Probarás mis hechizos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritBrilnosu",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3953214983021829582",
+    "prev_id": "30720953138123300",
+    "next_id": "27268823331843134",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tirer belvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡La Morag Tong es débil! ¡Te derrotaré!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritBemis",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27268823331843134",
+    "prev_id": "3953214983021829582",
+    "next_id": "375111226211453250",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tirer belvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No eres rival para mí!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritBelvayn",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "375111226211453250",
+    "prev_id": "27268823331843134",
+    "next_id": "2545120377597030349",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mavon drenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Muere, escoria de la Morag Tong!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2545120377597030349",
+    "prev_id": "375111226211453250",
+    "next_id": "42861608154112508",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galasa uvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡La Morag Tong pagará por éste insulto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Attacked",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritGalasa",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42861608154112508",
+    "prev_id": "2545120377597030349",
+    "next_id": "18027327602606020970",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galasa uvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué estás haciendo aquí?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritGalasa",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18027327602606020970",
+    "prev_id": "42861608154112508",
+    "next_id": "1864589583235217734",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "guril retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡La Morag Tong! ¡Me encontraron! ¡Ayuda! ¡Por favor... ten piedad de mí!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritGuril",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1864589583235217734",
+    "prev_id": "18027327602606020970",
+    "next_id": "321336148199691427",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ethal seloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ha llegado tu hora, %PCRace!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Attacked",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritVendu",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "StartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "321336148199691427",
+    "prev_id": "1864589583235217734",
+    "next_id": "243065022205014868",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "idroso vendu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Muere, %PCRace!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Attacked",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritVendu",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "StartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "243065022205014868",
+    "prev_id": "321336148199691427",
+    "next_id": "1935914985132526094",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ethal seloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sea lo que sea, no puede esperar a otro día. Adiós.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritVendu",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1935914985132526094",
+    "prev_id": "243065022205014868",
+    "next_id": "2363816523715520806",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "idroso vendu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. En este momento estoy ocupada.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritVendu",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2363816523715520806",
+    "prev_id": "1935914985132526094",
+    "next_id": "1478925705354615614",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sarayn sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No eres rival para mí, marioneta de la Morag Tong!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritSadus",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1478925705354615614",
+    "prev_id": "2363816523715520806",
+    "next_id": "74942758379332376",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "toris saren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? No... ¡Eres de la Morag Tong! ¡No me atraparás!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritSaren",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "74942758379332376",
+    "prev_id": "1478925705354615614",
+    "next_id": "2891024981631431983",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "odaishah yasalmibaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Muere, extranjero!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritYasalmibaal",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2891024981631431983",
+    "prev_id": "74942758379332376",
+    "next_id": "30280283662079432101",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "feruren oran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me gusta la manera en la que me has estado mirando.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritOran",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30280283662079432101",
+    "prev_id": "2891024981631431983",
+    "next_id": "1186073741515428430",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galos Farethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He trabajado con estos hermanos durante años. ¡No permitiré que te salgas con la tuya!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Navil Ienith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Ranes Ienith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritNavil",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritNavil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1186073741515428430",
+    "prev_id": "30280283662079432101",
+    "next_id": "2425636923061727085",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galos Farethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He trabajado con estos hermanos durante años. ¡No permitiré que te salgas con la tuya!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Navil Ienith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Ranes Ienith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritNavil",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritNavil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2425636923061727085",
+    "prev_id": "1186073741515428430",
+    "next_id": "20583315131013811726",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Matar a mis mejores hombres fue un error, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Navil Ienith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Ranes Ienith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritNavil",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritNavil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20583315131013811726",
+    "prev_id": "2425636923061727085",
+    "next_id": "897030800310681173",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nurisea selarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te justifiques, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritBemis",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritBemis",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "897030800310681173",
+    "prev_id": "20583315131013811726",
+    "next_id": "21068238711129631302",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "broris fals",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te justifiques, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritBemis",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritBemis",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21068238711129631302",
+    "prev_id": "897030800310681173",
+    "next_id": "5978126236608624",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salora salobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te justifiques, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5978126236608624",
+    "prev_id": "21068238711129631302",
+    "next_id": "6812526555353372",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dals sadri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te justifiques, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6812526555353372",
+    "prev_id": "5978126236608624",
+    "next_id": "184181963819476965",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Saren Manor",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú... tú eres de la Morag Tong. Tú... debes estar aquí para matar a Toris.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritSaren",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritSaren",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\n;don't set fight on these ones\r\nStartCombat Player\r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "184181963819476965",
+    "prev_id": "6812526555353372",
+    "next_id": "14367256971364129203",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Telvanni Tower",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No quiero formar parte de ésto. Buen día.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "mavon drenim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14367256971364129203",
+    "prev_id": "184181963819476965",
+    "next_id": "1593114301531216394",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Telvanni Tower",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres de la Morag Tong, ¿verdad? Mavon Drenim está escaleras arriba, pero está esperándote. No le digas que yo te advertí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1593114301531216394",
+    "prev_id": "14367256971364129203",
+    "next_id": "169451442863529418",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Telvanni Tower",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que has llegado al final. No interferiré.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritMavon",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "169451442863529418",
+    "prev_id": "1593114301531216394",
+    "next_id": "26139704971782004",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "Vivec, Hlaalu Treasury",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oficialmente no puedo hacer nada contra tí, pero asesinaste a un camarada Hlaalu, y no lo olvidaré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "galasa uvayn",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritGalasa",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritGalasa",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26139704971782004",
+    "prev_id": "169451442863529418",
+    "next_id": "302946901316717399",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sorosi radobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo... sólo... sal de mi club.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "guril retheran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritGuril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritGuril",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nModDisposition -20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "302946901316717399",
+    "prev_id": "26139704971782004",
+    "next_id": "25275185601460422327",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, The Flowers of Gold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me gustaba Guril Retheran, pero no quiero ningún problema con la Morag Tong.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "guril retheran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ordinator wander",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ordinator stationary",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritGuril",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritGuril",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25275185601460422327",
+    "prev_id": "302946901316717399",
+    "next_id": "264877156181401916",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Albergue Temporal Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo que sea que estés haciendo aquí no es asunto mío. Simplemente no cojas nada que no sea tuyo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritVendu",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritVendu",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "264877156181401916",
+    "prev_id": "25275185601460422327",
+    "next_id": "1580118447388516444",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gadela andus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me importa quién seas. Si alguna vez haces algo así en mi club otra vez, te arrepentirás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "feruren oran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritOran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritOran",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nModDisposition -20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1580118447388516444",
+    "prev_id": "264877156181401916",
+    "next_id": "22456302552493218521",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Elven Nations Cornerclub",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé quién eres o qué disputa tuviste con Feruren, pero no quiero tomar parte en ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "feruren oran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MT_WritOran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_WritOran",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Morag Tong reaction... Keep at top of Greeting 4. If this overrides a quest, let me know and I will fix it or NOT ID it.\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22456302552493218521",
+    "prev_id": "1580118447388516444",
+    "next_id": "2459744711613417630",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de la enfermedad de corprus. Soy un sanador, pero no conozco cura alguna para el corprus.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Corprus Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2459744711613417630",
+    "prev_id": "22456302552493218521",
+    "next_id": "7531100241144824737",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de la enfermedad de corprus. Soy un apotecario, pero no conozco cura alguna para el corprus.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Corprus Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7531100241144824737",
+    "prev_id": "2459744711613417630",
+    "next_id": "13915160073220112677",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad de plaga. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango quizás también puedan recibir la bendición de una cura gratis visitando un santuario del Templo. Una bendición no te cuesta nada, pero una poción puedes llevártela para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13915160073220112677",
+    "prev_id": "7531100241144824737",
+    "next_id": "6701191921002325565",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad de plaga. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango quizás también puedan recibir la bendición de una cura visitando un santuario del Templo y haciendo una pequeña ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando la necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6701191921002325565",
+    "prev_id": "13915160073220112677",
+    "next_id": "24146191323437274",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad de plaga. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango quizás también puedan recibir la bendición de una cura gratis visitando un altar del culto Imperial. Una bendición no te cuesta nada, pero una poción puedes llevártela para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24146191323437274",
+    "prev_id": "6701191921002325565",
+    "next_id": "312922368971024951",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad de plaga. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango quizás también puedan recibir la bendición de una cura visitando un altar del culto Imperial y haciendo una pequeña ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando la necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "312922368971024951",
+    "prev_id": "24146191323437274",
+    "next_id": "290118519200021387",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad de plaga. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura visitando un santuario del Templo y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo hasta que te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "290118519200021387",
+    "prev_id": "312922368971024951",
+    "next_id": "49734503507420911",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad de plaga. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura visitando un altar del culto Imperial y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando la necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "49734503507420911",
+    "prev_id": "290118519200021387",
+    "next_id": "2128511363297627400",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad de plaga. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura visitando un altar del culto Imperial o un santuario del Templo y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo hasta que te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2128511363297627400",
+    "prev_id": "49734503507420911",
+    "next_id": "14028250301090511542",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad común. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango quizás también puedan recibir la bendición de una cura gratis visitando un santuario del Templo. Una bendición no te cuesta nada, pero una poción puedes llevártela para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14028250301090511542",
+    "prev_id": "2128511363297627400",
+    "next_id": "31590270231942330837",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad común. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango quizás también puedan recibir la bendición de una cura visitando un santuario del Templo y haciendo una pequeña ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando la necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31590270231942330837",
+    "prev_id": "14028250301090511542",
+    "next_id": "31228303481550421525",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad común. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango quizás también puedan recibir la bendición de una cura gratis visitando un altar del culto Imperial. Una bendición no te cuesta nada, pero una poción puedes llevártela para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31228303481550421525",
+    "prev_id": "31590270231942330837",
+    "next_id": "223051946166527637",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad común. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango quizás también puedan recibir la bendición de una cura visitando un altar del culto Imperial y haciendo una pequeña ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando la necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "223051946166527637",
+    "prev_id": "31228303481550421525",
+    "next_id": "71114458359018021",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad común. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura visitando un santuario del Templo y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo hasta que te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "71114458359018021",
+    "prev_id": "223051946166527637",
+    "next_id": "1337845111378521595",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad común. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura visitando un altar del culto Imperial y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando la necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1337845111378521595",
+    "prev_id": "71114458359018021",
+    "next_id": "2012434781607710901",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad común. Soy un apotecario. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura visitando un altar del culto Imperial o un santuario del Templo y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo hasta que te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2012434781607710901",
+    "prev_id": "1337845111378521595",
+    "next_id": "228105485143419921",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad de plaga. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango quizás también puedan recibir la bendición de una cura gratis visitando un santuario del Templo. Una bendición no te cuesta nada, pero una poción puedes llevártela para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "228105485143419921",
+    "prev_id": "2012434781607710901",
+    "next_id": "3073327866173429610",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad de plaga. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango quizás también puedan recibir la bendición de una cura visitando un santuario del Templo y haciendo una pequeña ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando la necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3073327866173429610",
+    "prev_id": "228105485143419921",
+    "next_id": "457219252593129716",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad de plaga. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango quizás también puedan recibir la bendición de una cura gratis visitando un altar del culto Imperial. Una bendición no te cuesta nada, pero una poción puedes llevártela para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "457219252593129716",
+    "prev_id": "3073327866173429610",
+    "next_id": "31531682028724505",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad de plaga. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango quizás también puedan recibir la bendición de una cura visitando un altar del culto Imperial y haciendo una pequeña ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando la necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31531682028724505",
+    "prev_id": "457219252593129716",
+    "next_id": "2000227951272714484",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad de plaga. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura visitando un santuario del Templo y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo hasta que te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2000227951272714484",
+    "prev_id": "31531682028724505",
+    "next_id": "288658069398110221",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad de plaga. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura visitando un altar del culto Imperial y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando la necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "288658069398110221",
+    "prev_id": "2000227951272714484",
+    "next_id": "20071113263051313270",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad de plaga. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura visitando un altar del culto Imperial o un santuario del Templo y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo hasta que te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20071113263051313270",
+    "prev_id": "288658069398110221",
+    "next_id": "128683582877710433",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad común. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango pueden también recibir la bendición de una cura gratis visitando un santuario del Templo. Una bendición no te cuesta nada, pero una poción puedes llevarla contigo para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "128683582877710433",
+    "prev_id": "20071113263051313270",
+    "next_id": "2262117700375825669",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejado de una enfermedad común. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango pueden también recibir la bendición de una cura visitando un santuario del Templo y haciendo una pequeña ofrenda. Una bendición cuesta menos que una poción, pero una poción te la puedes llevar para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2262117700375825669",
+    "prev_id": "128683582877710433",
+    "next_id": "94511731628056774",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero tienes una enfermedad común. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango pueden también recibir la bendición de una cura gratis visitando un altar del culto Imperial. Una bendición no te cuesta nada, pero una poción puedes llevarla contigo para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "94511731628056774",
+    "prev_id": "2262117700375825669",
+    "next_id": "249722919855815363",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejado de una enfermedad común. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango pueden también recibir la bendición de una cura visitando un altar del culto Imperial y haciendo una pequeña ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "249722919855815363",
+    "prev_id": "94511731628056774",
+    "next_id": "18758287621369452",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad común. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura visitando un santuario del Templo y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18758287621369452",
+    "prev_id": "249722919855815363",
+    "next_id": "1288517901243824856",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad común. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura visitando un altar del culto Imperial y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1288517901243824856",
+    "prev_id": "18758287621369452",
+    "next_id": "10308520230675868",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad común. Soy un sanador. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura visitando un altar del culto Imperial o santuario del Templo y haciendo una ofrenda. Una bendición cuesta menos que una poción, pero una poción puedes llevarla contigo para cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10308520230675868",
+    "prev_id": "1288517901243824856",
+    "next_id": "1987015913852530702",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres portador de la maldición del corprus, extranjero. No hay otra cura que la muerte. Márchate a un lugar tranquilo y prepárate para el final.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nibani maesa",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Corprus;;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1987015913852530702",
+    "prev_id": "10308520230675868",
+    "next_id": "309246435315996737",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has cogido la enfermedad de corprus, extranjero. Eso es una sentencia de muerte. No puedes ser curado. Aléjate de mí. Muy LEJOS.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Corprus;;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309246435315996737",
+    "prev_id": "1987015913852530702",
+    "next_id": "692226221902217465",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Eh! ¡Aléjate de mí! ¡Has pillado la enfermedad de corprus! ¡No puedes ser curado de corprus! ¡LARGO!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default NON-DUNMER;PC Corprus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "692226221902217465",
+    "prev_id": "309246435315996737",
+    "next_id": "12630280742683631664",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Guarda las distancias, extranjero. Estás marcado con la enfermedad de plaga. Ve a una mujer sabia o un mercader. Ellos tienen pociones que curan esas maldiciones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Blight Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12630280742683631664",
+    "prev_id": "692226221902217465",
+    "next_id": "217715949323862811",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Guarda las distancias, extranjero. ¿No puedes avisar de que estás enfermo? ¿Y que has cogido una enfermedad de plaga? Eres peligroso para todos. Ve a buscar un altar del culto Imperial o un santuario del Templo, un sanador o un apotecario, y consigue ser curado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Blight Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "217715949323862811",
+    "prev_id": "12630280742683631664",
+    "next_id": "1437410127118847631",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has pillado una enfermedad de plaga, extranjero. Aléjate de mí. Y consigue ser curado, o MANTENTE lejos de mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Blight Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1437410127118847631",
+    "prev_id": "217715949323862811",
+    "next_id": "18990189992207523438",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No tan cerca! No quiero contagiarme de lo tuyo. Y lo tuyo es una enfermedad de plaga. Eres un peligro para todos. Debes encontrar un altar del culto Imperial o un santuario del Templo, ve a ver a un sanador o un apotecario, y consigue curarte. De lo contrario nadie va a hablar contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default NON-DUNMER;PC Blight Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18990189992207523438",
+    "prev_id": "1437410127118847631",
+    "next_id": "877212577140769683",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Eh! ¡Aléjate de mí! ¿No sabes que estás enfermo? Y tienes una enfermedad de plaga. Eres un peligro para todos. Ve a buscar un altar del culto Imperial o un santuario del Templo, o un sanador o apotecario, y consigue ser curado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default NON-DUNMER;PC Blight Disease"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "877212577140769683",
+    "prev_id": "18990189992207523438",
+    "next_id": "53842651108524245",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás sucio, extranjero. Has tocado algo enfermo. Es sólo una enfermedad común, pero debes ver a una mujer sabia o mercader y conseguir una poción para curarla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53842651108524245",
+    "prev_id": "877212577140769683",
+    "next_id": "219451494910238106",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, amigo, pero creo que has logrado coger una enfermedad común de algún tipo. Puedes conseguir curarte visitando un santuario del Templo, o un altar del culto Imperial, o comprando una poción a un sanador o apotecario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "219451494910238106",
+    "prev_id": "53842651108524245",
+    "next_id": "164651982224103597",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mantente alejado, extranjero. ¿No puedes avisar de que estás enfermo? No quiero que me contagies tu enfermedad. Deberías ser curado, o nadie querrá hablar contigo. Ve y encuentra un altar del culto Imperial o un santuario del Templo, o ve a ver a un sanador o un apotecario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "164651982224103597",
+    "prev_id": "219451494910238106",
+    "next_id": "73034862212212737",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estás sano, extranjero. Aléjate de mí. Y consigue ser curado o mantente alejado de mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "73034862212212737",
+    "prev_id": "164651982224103597",
+    "next_id": "2188619576183329891",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siento que no te sientas bien, pero necesitas ser curado de esa enfermedad. Creo que es sólo una enfermedad común, y si vas a un altar del culto Imperial o a un santuario del Templo, o vas a ver a un sanador o apotecario, estoy seguro que se pueden ocupar de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default NON-DUNMER;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2188619576183329891",
+    "prev_id": "73034862212212737",
+    "next_id": "1312313470517918122",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No tan cerca! No quiero pillar lo que tienes. Es sólo una enfermedad común, pero necesitarás encontrar un altar del culto Imperial o un santuario del Templo, o ver a un sanador o apotecario, y curarte. De lo contrario, nadie va a hablar contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default NON-DUNMER;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1312313470517918122",
+    "prev_id": "2188619576183329891",
+    "next_id": "2605131512188323420",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Eh! ¡Aléjate de mí! ¿No sabes que estás enfermo? Es una simple enfermedad común. Encuentra un altar del culto Imperial o un santuario del Templo, o un sanador o apotecario, y consigue ser curado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default NON-DUNMER;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2605131512188323420",
+    "prev_id": "1312313470517918122",
+    "next_id": "10892597398701449",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Personalmente, %PCName, te respeto en realidad. Pero eres un forajido célebre y hasta que no hayas limpiado tu nombre o pagado tu deuda con la sociedad, seré cada vez más reacio a asociarme contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Redoran, Legion; Temple; Morag Tong; Census and Excise; Disposition 70; PCCrime >=1000;\r\nModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10892597398701449",
+    "prev_id": "2605131512188323420",
+    "next_id": "13666162131264821855",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si te han visto llevando a cabo las ordenes de la Morag Tong, deberías hablar con un guardia y presentarle tus escritos. Tus crímenes serán exonerados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13666162131264821855",
+    "prev_id": "10892597398701449",
+    "next_id": "3134028020260168750",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Personalmente, %PCName, te respeto en realidad. Pero eres un forajido célebre y hasta que no hayas limpiado tu nombre o pagado tu deuda con la sociedad, seré cada vez más reacio a asociarme contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Redoran, Legion; Temple; Morag Tong; Census and Excise; Disposition 70; PCCrime >=1000;\r\nModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3134028020260168750",
+    "prev_id": "13666162131264821855",
+    "next_id": "2083372831974327180",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Census and Excise",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Personalmente, %PCName, te respeto en realidad. Pero eres un forajido célebre y hasta que no hayas limpiado tu nombre o pagado tu deuda con la sociedad, seré cada vez más reacio a asociarme contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Redoran, Legion; Temple; Morag Tong; Census and Excise; Disposition 70; PCCrime >=1000;\r\nModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2083372831974327180",
+    "prev_id": "3134028020260168750",
+    "next_id": "14064224683174427359",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí? ¿Esto es sobre ese trabajo que tuvimos que discutir antes?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14064224683174427359",
+    "prev_id": "2083372831974327180",
+    "next_id": "2118970791704128723",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Personalmente, %PCName, te respeto en realidad. Pero eres un forajido célebre y hasta que no hayas limpiado tu nombre o pagado tu deuda con la sociedad, seré cada vez más reacio a asociarme contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Redoran, Legion; Temple; Morag Tong; Census and Excise; Disposition 70; PCCrime >=1000;\r\nModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2118970791704128723",
+    "prev_id": "14064224683174427359",
+    "next_id": "2713117172612110286",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tendremos nada que hacer con un forajido célebre. Hasta que no hayas limpiado tu nombre o pagado tu deuda con la sociedad, no nos hables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2713117172612110286",
+    "prev_id": "2118970791704128723",
+    "next_id": "96122919404920193",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tendremos nada que hacer con un forajido célebre. Hasta que no hayas limpiado tu nombre o pagado tu deuda con la sociedad, no nos hables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "96122919404920193",
+    "prev_id": "2713117172612110286",
+    "next_id": "12560149042482210158",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tendremos nada que hacer con un forajido célebre. Hasta que no hayas limpiado tu nombre o pagado tu deuda con la sociedad, no nos hables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12560149042482210158",
+    "prev_id": "96122919404920193",
+    "next_id": "2689112858236774173",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Morag Tong no respeta a aquellos que envilecen el sagrado arte del asesinato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2689112858236774173",
+    "prev_id": "12560149042482210158",
+    "next_id": "25044215512484215955",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Census and Excise",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tendremos nada que hacer con un forajido célebre. Hasta que no hayas limpiado tu nombre o pagado tu deuda con la sociedad, no nos hables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25044215512484215955",
+    "prev_id": "2689112858236774173",
+    "next_id": "62773153919433452",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué eres tú? ¿Un bárbaro salvaje? El Gremio de Magos es una sociedad civilizada de eruditos, no una oscura congregación de nigromantes y forajidos. Estamos muy decepcionados contigo. O logras limpiar tu nombre de estos crímenes o pagas tu deuda con la sociedad. Si no tendremos que negarte refugio y servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "; Mages Guild; PCCrime >=1000;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "62773153919433452",
+    "prev_id": "25044215512484215955",
+    "next_id": "2487219107717122917",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué eres tú? ¿Un bárbaro salvaje? El Gremio de Magos es una sociedad civilizada de eruditos, no una oscura congregación de nigromantes y forajidos. Estamos muy decepcionados contigo. O logras limpiar tu nombre de estos crímenes o pagas tu deuda con la sociedad. Si no tendremos que negarte refugio y servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "; Mages Guild; PCCrime >=1000;\r\nModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2487219107717122917",
+    "prev_id": "62773153919433452",
+    "next_id": "2634030454112326949",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con un precio a tu cabeza tan alto, todo el mundo da por hecho que eres un asesino. %Name no conoce los detalles, y no quiere saberlos. Pero el %Faction no estará muy contento que digamos. Somos juzgados por tus acciones, y no necesitamos gamberros como tú labrándonos una reputación de asesinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Hlaalu, Thieves Guild; Fighters Guild; PCCrime >=1000; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2634030454112326949",
+    "prev_id": "2487219107717122917",
+    "next_id": "25565308491000422213",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta mala persona que amenaza a Ahnassi, este Daren Adryn... ¿ya no está por aquí? Y, ¿entonces debido a que gustas compartir un querer con Ahnassi, han puesto un precio a tu cabeza así? Esto está mal. Tú haces ésto por Ahnassi. Ahnassi tiene amigos, pide favores... te promete que lo arreglará todo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "daren adryn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";PC killed Daren Adryn for Ahnassi; she handles the crimegold in 'share a care'; romance_ahnassi"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25565308491000422213",
+    "prev_id": "2634030454112326949",
+    "next_id": "28747795748431438",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con un precio a tu cabeza tan alto, todo el mundo da por hecho que eres un asesino. %Name no conoce los detalles, y no quiere saberlos. Pero el %Faction no estará muy contento que digamos. Somos juzgados por tus acciones, y no necesitamos gamberros como tú labrándonos una reputación de asesinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Hlaalu, Thieves Guild; Fighters Guild; PCCrime >=1000; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28747795748431438",
+    "prev_id": "25565308491000422213",
+    "next_id": "11339160892159422745",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con un precio a tu cabeza tan alto, todo el mundo da por hecho que eres un asesino. %Name no conoce los detalles, y no quiere saberlos. Pero el %Faction no estará muy contento que digamos. Somos juzgados por tus acciones, y no necesitamos gamberros como tú labrándonos una reputación de asesinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Hlaalu, Thieves Guild; Fighters Guild; PCCrime >=1000; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11339160892159422745",
+    "prev_id": "28747795748431438",
+    "next_id": "11128184332371713781",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con un precio a tu cabeza tan alto, todo el mundo da por hecho que eres un asesino. %Name no conoce los detalles, y no quiere saberlos. Pero el %Faction no estará muy contento que digamos. Somos juzgados por tus acciones, y no necesitamos gamberros como tú labrándonos una reputación de asesinos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Hlaalu, Thieves Guild; Fighters Guild; PCCrime >=1000; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11128184332371713781",
+    "prev_id": "11339160892159422745",
+    "next_id": "17772755227103419",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Han puesto precio a tu cabeza. Un precio muy alto. Ve a ver a un guardia y comprueba si tu nombre está limpio. Si vas a ser estúpido, o descuidado, prepárate para pagar el precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "; Telvanni; PCCrime >=1000;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17772755227103419",
+    "prev_id": "11128184332371713781",
+    "next_id": "234062858210319067",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un forajido infame entre tu gente. Éso no significa nada para nosotros. Sabemos matar muy bien. Pero tú caminas por una estrecha línea con nosotros, extranjero. Así que camina con mucho cuidado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": ";Ashlanders; ;PCCrime >=1000; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234062858210319067",
+    "prev_id": "17772755227103419",
+    "next_id": "26088221171563722505",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te conozco. Eres %PCName. El notorio forajido... Deja que me vaya de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Level",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Thieves Guild",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";PCCrime >=1000; \r\nModFlee 100\r\nModDisposition -30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26088221171563722505",
+    "prev_id": "234062858210319067",
+    "next_id": "1844147142793817211",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te conozco. Eres %PCName. El notorio forajido. Mira. No quiero ningún problema. Pero me estás asustando. Y no puedo pensar bien cuando estoy asustado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Thieves Guild",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";PCCrime >=1000;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1844147142793817211",
+    "prev_id": "26088221171563722505",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te conozco. Eres %PCName. El notorio forajido. Mira. No quiero ningún problema. Pero me estás asustando. Y no puedo pensar bien cuando estoy asustado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Thieves Guild",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";PCCrime >=1000; \r\nModDisposition -30"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Subdun",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER",
+      "grid": [
+        1775632,
+        1065353216
+      ]
+    },
+    "water_height": -65.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        20,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        16,
+        24,
+        27,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 277197,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          -2365.2925,
+          -6229.9277,
+          230.52393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.01,
+        "destination": {
+          "translation": [
+            4980.786,
+            5882.318,
+            13111.298
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.7839475
+          ],
+          "cell": "Subdun, Santuario"
+        }
+      }
+    ]
+  }
+]

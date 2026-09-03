@@ -1,0 +1,173 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Alquitrán de Pyroil",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2209118930284298497",
+    "prev_id": "",
+    "next_id": "414114182190743108",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dwarven ghost_radac",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡He untado la hoja con alquitrán, imbécil! ¿Qué es lo que enseñan a los chicos de hoy en día? Mira a ver si puedes seguir estas instrucciones: Date la vuelta. Mueve el pie izquierdo adelante. Mueve el pie derecho adelante. ¡Y ahora repite estos pasos hasta que hayas desaparecido de mi maldita vista!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "414114182190743108",
+    "prev_id": "2209118930284298497",
+    "next_id": "4329209921604323281",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dwarven ghost_radac",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, traes el alquitrán, ¿pero dónde está la espada? Podría limitarme a ponerla en tus manos, pero supongo que serías capaz de herirte gravemente tú solo. ¡Trae la maldita espada, atontado!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "pyroil_tar_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "nerevarblade_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4329209921604323281",
+    "prev_id": "414114182190743108",
+    "next_id": "31032466721505425",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dwarven ghost_radac",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah... aquí están los trastos. Trae aquí, esto lo haré yo. Así. Aquí está tu espada. La verdad es que no tiene mala pinta. Que tengas buena suerte. Y ahora deja a este viejo enano en paz. ¡Vete!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "pyroil_tar_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "nerevarblade_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem nerevarblade_01 1\r\nPlayer->RemoveItem pyroil_tar_unique 1\r\nPlayer->AddItem nerevarblade_01_flame 1\r\nJournal TR_Blade 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31032466721505425",
+    "prev_id": "4329209921604323281",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dwarven ghost_radac",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo un poco de algo que pueda ponerle a tu espada. Una hoja con muy buena pinta, por cierto. Deberías darle ese efecto de \"hoja llameante\" que a todo el mundo le ha gustado tanto siempre.",
+    "filters": [],
+    "script_text": ""
+  }
+]

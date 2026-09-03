@@ -1,0 +1,4284 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Cueva Massama",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER",
+      "grid": [
+        1053198,
+        1065353216
+      ]
+    },
+    "water_height": -500.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        11,
+        13,
+        13,
+        0
+      ],
+      "fog_color": [
+        14,
+        18,
+        16,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 87751,
+        "id": "chest_small_02_gold_50",
+        "temporary": false,
+        "translation": [
+          -1150.237,
+          -206.61359,
+          -833.4182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87752,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          1920.0,
+          -194.0,
+          480.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            69480.914,
+            46910.01,
+            1832.011
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.1991148
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87753,
+        "id": "rock_glass_01",
+        "temporary": true,
+        "translation": [
+          482.1419,
+          -363.59106,
+          -229.33997
+        ],
+        "rotation": [
+          0.0,
+          0.49999997,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87754,
+        "id": "rock_glass_02",
+        "temporary": true,
+        "translation": [
+          459.65717,
+          -504.10086,
+          530.5649
+        ],
+        "rotation": [
+          0.0,
+          5.1831865,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87755,
+        "id": "rock_glass_03",
+        "temporary": true,
+        "translation": [
+          542.9277,
+          -696.08167,
+          252.28468
+        ],
+        "rotation": [
+          6.0831857,
+          6.083185,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87756,
+        "id": "rock_glass_03",
+        "temporary": true,
+        "translation": [
+          -1328.0,
+          -144.0,
+          -800.0
+        ],
+        "rotation": [
+          0.0,
+          5.883186,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87757,
+        "id": "rock_glass_05",
+        "temporary": true,
+        "translation": [
+          -1232.0,
+          -400.0,
+          -768.0
+        ],
+        "rotation": [
+          3.926991,
+          2.3561945,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87758,
+        "id": "rock_glass_01",
+        "temporary": true,
+        "translation": [
+          -1632.0,
+          1536.0,
+          -128.0
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          5.4977875
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87759,
+        "id": "rock_glass_04",
+        "temporary": true,
+        "translation": [
+          -1712.0,
+          1648.0,
+          -176.0
+        ],
+        "rotation": [
+          0.0,
+          6.1831856,
+          2.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87760,
+        "id": "rock_glass_07",
+        "temporary": true,
+        "translation": [
+          -513.7656,
+          3090.3752,
+          -64.13573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87761,
+        "id": "rock_glass_06",
+        "temporary": true,
+        "translation": [
+          -382.0479,
+          3907.0159,
+          515.0929
+        ],
+        "rotation": [
+          4.183187,
+          5.883186,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87762,
+        "id": "rock_glass_07",
+        "temporary": true,
+        "translation": [
+          0.0,
+          3584.0,
+          -144.0
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87763,
+        "id": "rock_glass_05",
+        "temporary": true,
+        "translation": [
+          2413.817,
+          2856.7854,
+          177.56029
+        ],
+        "rotation": [
+          0.30019662,
+          5.883505,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87764,
+        "id": "rock_glass_04",
+        "temporary": true,
+        "translation": [
+          3509.0,
+          3461.7576,
+          147.1816
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          4.783187
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87765,
+        "id": "rock_glass_01",
+        "temporary": true,
+        "translation": [
+          3448.999,
+          3233.1807,
+          175.56096
+        ],
+        "rotation": [
+          0.0,
+          0.8000001,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87766,
+        "id": "rock_glass_06",
+        "temporary": true,
+        "translation": [
+          1881.6877,
+          3163.25,
+          73.78299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "scale": 0.83000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87767,
+        "id": "ex_wild_rat_lev+0",
+        "temporary": true,
+        "translation": [
+          -1596.8733,
+          2244.438,
+          -93.68862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87768,
+        "id": "ex_wild_rat_lev+0",
+        "temporary": true,
+        "translation": [
+          2063.2705,
+          1100.263,
+          286.59705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87769,
+        "id": "ex_wild_rat_lev+0",
+        "temporary": true,
+        "translation": [
+          894.3478,
+          2464.9976,
+          135.16177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87770,
+        "id": "in_cave_all_lev-1",
+        "temporary": true,
+        "translation": [
+          -48.270508,
+          3824.4917,
+          -66.39969
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87771,
+        "id": "ex_wild_rat_lev+0",
+        "temporary": true,
+        "translation": [
+          2997.685,
+          3079.159,
+          138.29492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87772,
+        "id": "in_moldcave_25",
+        "temporary": true,
+        "translation": [
+          1472.0,
+          -256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87773,
+        "id": "in_moldcave2_s_05",
+        "temporary": true,
+        "translation": [
+          -832.0,
+          3840.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87774,
+        "id": "in_moldcave_exit00",
+        "temporary": true,
+        "translation": [
+          1856.0,
+          -256.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87775,
+        "id": "in_moldcave2_s_05",
+        "temporary": true,
+        "translation": [
+          704.0,
+          768.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87776,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          1215.999,
+          1535.999,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87777,
+        "id": "in_moldcave_stal40",
+        "temporary": true,
+        "translation": [
+          1245.9304,
+          905.76465,
+          124.862305
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87778,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          -832.0,
+          3840.0,
+          0.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87779,
+        "id": "in_moldcave_stal50",
+        "temporary": true,
+        "translation": [
+          -1088.0,
+          2944.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87780,
+        "id": "in_moldcave2_s_05",
+        "temporary": true,
+        "translation": [
+          1216.0,
+          3328.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87781,
+        "id": "in_cavern_beam00",
+        "temporary": true,
+        "translation": [
+          917.4066,
+          3792.6812,
+          246.86304
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.9853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87782,
+        "id": "in_moldcave_stal50",
+        "temporary": true,
+        "translation": [
+          -217.81065,
+          3641.7368,
+          609.48895
+        ],
+        "rotation": [
+          0.0,
+          2.8999996,
+          1.5707965
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87783,
+        "id": "in_moldcave_form00",
+        "temporary": true,
+        "translation": [
+          -223.81857,
+          4278.121,
+          98.40784
+        ],
+        "rotation": [
+          6.10413,
+          0.28382465,
+          4.834681
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87784,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          1216.0,
+          1792.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87785,
+        "id": "in_moldcave2_s_00",
+        "temporary": true,
+        "translation": [
+          1216.0,
+          1792.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87786,
+        "id": "in_moldboulder03",
+        "temporary": true,
+        "translation": [
+          1120.5759,
+          724.5305,
+          -53.234863
+        ],
+        "rotation": [
+          0.0,
+          0.7853982,
+          3.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87787,
+        "id": "in_moldboulder03",
+        "temporary": true,
+        "translation": [
+          66.44043,
+          679.7549,
+          -255.54248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87788,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          832.00073,
+          639.99976,
+          -128.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87789,
+        "id": "in_cavern_beam00",
+        "temporary": true,
+        "translation": [
+          1236.1523,
+          1336.0002,
+          36.5907
+        ],
+        "rotation": [
+          6.0824723,
+          3.0421088,
+          6.154031
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87790,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          704.0,
+          768.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87791,
+        "id": "in_moldcave2_s_05",
+        "temporary": true,
+        "translation": [
+          448.0,
+          768.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87792,
+        "id": "in_moldcave_14",
+        "temporary": true,
+        "translation": [
+          -575.99976,
+          3840.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87793,
+        "id": "in_moldcave2_s_00",
+        "temporary": true,
+        "translation": [
+          2240.0,
+          1024.0005,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712388
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87794,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          1728.0001,
+          1024.0005,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87795,
+        "id": "in_cavern_beam00",
+        "temporary": true,
+        "translation": [
+          1769.5319,
+          1036.9642,
+          498.7998
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          4.6269913
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87796,
+        "id": "in_moldcave_stal50",
+        "temporary": true,
+        "translation": [
+          1817.8428,
+          1181.7588,
+          635.75586
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          2.712241
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87797,
+        "id": "in_moldcave2_s_00",
+        "temporary": true,
+        "translation": [
+          1728.0,
+          1024.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712388
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87798,
+        "id": "in_moldcave_sroom4_01",
+        "temporary": true,
+        "translation": [
+          -1343.999,
+          3328.0005,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87799,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          -1343.999,
+          2048.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87800,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          -831.999,
+          2560.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87801,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -1599.9995,
+          2816.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87802,
+        "id": "in_moldcave_sroom3_00",
+        "temporary": true,
+        "translation": [
+          -1087.9995,
+          2816.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87803,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -1599.9995,
+          1792.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87804,
+        "id": "in_moldcave_sroom3_00",
+        "temporary": true,
+        "translation": [
+          -1599.9995,
+          2048.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87805,
+        "id": "in_moldcave_sroom3_00",
+        "temporary": true,
+        "translation": [
+          -831.999,
+          2816.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87806,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          -831.9995,
+          2048.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87807,
+        "id": "in_moldcave_sroom4_01",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          2560.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87808,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -575.9995,
+          2816.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87809,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -319.9995,
+          2048.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87810,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          -319.9995,
+          2304.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87811,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -319.9995,
+          2048.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87812,
+        "id": "in_moldcave_sroom3_01",
+        "temporary": true,
+        "translation": [
+          -1599.9995,
+          2304.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87813,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -575.9995,
+          1792.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87814,
+        "id": "in_moldcave_sroom3_01",
+        "temporary": true,
+        "translation": [
+          -575.9995,
+          2304.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87815,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          -1344.0,
+          2560.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87816,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          -319.9995,
+          1792.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87817,
+        "id": "in_moldcave_sroom3_02",
+        "temporary": true,
+        "translation": [
+          -1599.9995,
+          2560.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87818,
+        "id": "in_moldcave_sroom3_02",
+        "temporary": true,
+        "translation": [
+          -1087.999,
+          1792.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87819,
+        "id": "in_moldcave_sroom3_02",
+        "temporary": true,
+        "translation": [
+          -1343.9995,
+          1792.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87820,
+        "id": "in_moldboulder04",
+        "temporary": true,
+        "translation": [
+          -928.0,
+          1872.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87821,
+        "id": "in_moldcave2_s_05",
+        "temporary": true,
+        "translation": [
+          1472.0,
+          1024.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87822,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          703.9999,
+          3840.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87823,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          960.00024,
+          512.001,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87824,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          1728.0,
+          -256.0,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87825,
+        "id": "in_moldcave_doorway00",
+        "temporary": true,
+        "translation": [
+          1114.2872,
+          903.3305,
+          512.8838
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9707973
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87826,
+        "id": "in_moldcave2_s_05",
+        "temporary": true,
+        "translation": [
+          2496.0,
+          1024.0005,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87827,
+        "id": "in_cavern_beam00",
+        "temporary": true,
+        "translation": [
+          -1307.2324,
+          3302.3003,
+          -2.0717773
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          2.6561942
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87828,
+        "id": "in_moldcave_form10",
+        "temporary": true,
+        "translation": [
+          -1757.6089,
+          2994.032,
+          46.02002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.170797
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87829,
+        "id": "in_moldboulder00",
+        "temporary": true,
+        "translation": [
+          2246.285,
+          820.31213,
+          293.86255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87830,
+        "id": "in_moldboulder02",
+        "temporary": true,
+        "translation": [
+          -1471.4149,
+          3475.1494,
+          -122.086914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5415926
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87831,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          2240.0,
+          1024.0005,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87832,
+        "id": "in_moldcave_25",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87833,
+        "id": "in_moldcave4_s_00",
+        "temporary": true,
+        "translation": [
+          1216.0,
+          2048.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87834,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          2495.9995,
+          2560.0002,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87835,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          3263.9993,
+          2304.0002,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87836,
+        "id": "in_moldcave_sroom4_01",
+        "temporary": true,
+        "translation": [
+          3007.9995,
+          1792.0005,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87837,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          3264.0,
+          3328.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87838,
+        "id": "in_moldcave_sroom3_00",
+        "temporary": true,
+        "translation": [
+          3263.9993,
+          3072.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87839,
+        "id": "in_moldcave_sroom3_00",
+        "temporary": true,
+        "translation": [
+          2495.9998,
+          2304.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87840,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          2496.0,
+          3584.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87841,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          2495.9995,
+          3072.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87842,
+        "id": "in_moldcave_sroom4_01",
+        "temporary": true,
+        "translation": [
+          1728.0,
+          2560.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87843,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          2239.9993,
+          2304.0002,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87844,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          1984.0,
+          3072.001,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87845,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          1984.0,
+          2816.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87846,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          1984.0,
+          3072.001,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87847,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          2752.0,
+          2560.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87848,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          2496.0,
+          3584.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87849,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          2751.9998,
+          3584.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87850,
+        "id": "in_moldcave_sroom3_01",
+        "temporary": true,
+        "translation": [
+          2239.9998,
+          2816.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87851,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          1984.0,
+          3328.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87852,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          2239.9998,
+          3584.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87853,
+        "id": "in_moldcave_sroom3_02",
+        "temporary": true,
+        "translation": [
+          3264.0,
+          2560.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87854,
+        "id": "in_moldcave_sroom3_02",
+        "temporary": true,
+        "translation": [
+          3008.0,
+          3328.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87855,
+        "id": "in_moldcave2_s_00",
+        "temporary": true,
+        "translation": [
+          3007.9995,
+          1792.0005,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87856,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          -559.9995,
+          -255.99951,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87857,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          192.0,
+          2560.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87858,
+        "id": "in_cavern_beam00",
+        "temporary": true,
+        "translation": [
+          589.3864,
+          2566.9905,
+          201.53488
+        ],
+        "rotation": [
+          0.10000038,
+          3.241593,
+          4.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87859,
+        "id": "in_moldboulder04",
+        "temporary": true,
+        "translation": [
+          1906.3079,
+          3151.1658,
+          119.52271
+        ],
+        "rotation": [
+          0.0,
+          1.4,
+          5.3123894
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87860,
+        "id": "in_cavern_beam00",
+        "temporary": true,
+        "translation": [
+          -496.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87861,
+        "id": "in_cavern_beam20",
+        "temporary": true,
+        "translation": [
+          3088.0,
+          1792.0,
+          352.0
+        ],
+        "rotation": [
+          1.4831877,
+          3.8171568,
+          0.22915402
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87862,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          704.0,
+          2560.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87863,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          2752.0,
+          2816.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87864,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          2495.9995,
+          2560.0002,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87865,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          2239.9998,
+          3328.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87866,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          2752.0,
+          3072.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87867,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          2495.9995,
+          3072.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87868,
+        "id": "in_moldcave_sroom4_02",
+        "temporary": true,
+        "translation": [
+          2752.0,
+          2816.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87869,
+        "id": "in_moldcave_sroom4_05",
+        "temporary": true,
+        "translation": [
+          3008.0,
+          3072.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87870,
+        "id": "in_moldcave_sroom4_04",
+        "temporary": true,
+        "translation": [
+          3008.0,
+          2816.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87871,
+        "id": "in_moldcave_sroom4_05",
+        "temporary": true,
+        "translation": [
+          3008.0,
+          2304.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87872,
+        "id": "in_moldcave2_s_00",
+        "temporary": true,
+        "translation": [
+          1216.0,
+          3328.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87873,
+        "id": "in_moldcave2_s_00",
+        "temporary": true,
+        "translation": [
+          192.0,
+          2560.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87874,
+        "id": "in_moldcave_sroom3_02",
+        "temporary": true,
+        "translation": [
+          -832.0,
+          1792.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87875,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          2090.3958,
+          -51.117203,
+          414.09546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87876,
+        "id": "ex_wild_rat_lev+0",
+        "temporary": true,
+        "translation": [
+          3065.473,
+          2653.2935,
+          172.63228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87877,
+        "id": "ex_wild_rat_lev+0",
+        "temporary": true,
+        "translation": [
+          -599.00464,
+          2128.8645,
+          -112.88751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87878,
+        "id": "in_cave_all_lev-1",
+        "temporary": true,
+        "translation": [
+          17.531454,
+          -382.5542,
+          -313.29834
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87879,
+        "id": "in_moldcave_form20",
+        "temporary": true,
+        "translation": [
+          2764.7783,
+          2801.2747,
+          262.32352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.13
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87880,
+        "id": "in_moldcave_form10",
+        "temporary": true,
+        "translation": [
+          2480.9307,
+          3060.1753,
+          227.76782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60000014
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87881,
+        "id": "in_moldcave_form10",
+        "temporary": true,
+        "translation": [
+          2464.8508,
+          2542.6746,
+          396.88712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87882,
+        "id": "rock_glass_06",
+        "temporary": true,
+        "translation": [
+          1776.0,
+          3136.0,
+          208.0
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          5.4977875
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87883,
+        "id": "in_moldboulder01",
+        "temporary": true,
+        "translation": [
+          2016.0,
+          2816.0,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87884,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          496.66138,
+          -309.1909,
+          338.97162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87885,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          754.9431,
+          -443.9011,
+          176.46692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87886,
+        "id": "rock_glass_01",
+        "temporary": true,
+        "translation": [
+          652.4271,
+          -488.08368,
+          718.9752
+        ],
+        "rotation": [
+          0.0,
+          3.2000003,
+          1.6000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87887,
+        "id": "rock_glass_04",
+        "temporary": true,
+        "translation": [
+          620.7706,
+          -73.80049,
+          446.86475
+        ],
+        "rotation": [
+          0.0,
+          5.6831865,
+          1.3000001
+        ],
+        "scale": 1.3800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87888,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          625.2936,
+          -391.0355,
+          248.41574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87889,
+        "id": "in_moldboulder01",
+        "temporary": true,
+        "translation": [
+          943.56067,
+          -787.54877,
+          239.2419
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87890,
+        "id": "in_moldboulder00",
+        "temporary": true,
+        "translation": [
+          448.0,
+          -336.0,
+          528.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87891,
+        "id": "in_moldboulder00",
+        "temporary": true,
+        "translation": [
+          669.26245,
+          -22.117523,
+          315.45792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87892,
+        "id": "rock_glass_02",
+        "temporary": true,
+        "translation": [
+          488.8875,
+          -503.22934,
+          251.15446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87893,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          1360.0,
+          -64.0,
+          304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87894,
+        "id": "rock_glass_03",
+        "temporary": true,
+        "translation": [
+          454.13837,
+          -636.5456,
+          -129.8424
+        ],
+        "rotation": [
+          0.40000045,
+          0.20000029,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87895,
+        "id": "rock_glass_07",
+        "temporary": true,
+        "translation": [
+          448.40082,
+          -720.38025,
+          -139.7929
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87896,
+        "id": "green light_128",
+        "temporary": true,
+        "translation": [
+          -176.0,
+          3856.0,
+          336.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87897,
+        "id": "in_moldboulder03",
+        "temporary": true,
+        "translation": [
+          -544.0,
+          1792.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87898,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          -286.5819,
+          2790.9746,
+          -41.41864
+        ],
+        "rotation": [
+          4.783186,
+          5.4831853,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87899,
+        "id": "green light_128",
+        "temporary": true,
+        "translation": [
+          -1600.0,
+          1744.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87900,
+        "id": "green light_128",
+        "temporary": true,
+        "translation": [
+          2259.846,
+          2946.8303,
+          278.25098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87901,
+        "id": "green light_128",
+        "temporary": true,
+        "translation": [
+          2012.7977,
+          3116.2024,
+          198.49876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87902,
+        "id": "in_moldcave_21_1",
+        "temporary": true,
+        "translation": [
+          320.8134,
+          4115.3438,
+          327.6166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87903,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          -137.31352,
+          4153.103,
+          108.01354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999997
+        ],
+        "scale": 1.4900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87904,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -154.92958,
+          4112.211,
+          198.4588
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.033186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87905,
+        "id": "Ex_common_plat_LRG",
+        "temporary": true,
+        "translation": [
+          -118.55079,
+          4106.995,
+          180.53595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831875
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87906,
+        "id": "green light_128",
+        "temporary": true,
+        "translation": [
+          3280.0,
+          3248.0,
+          240.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87907,
+        "id": "in_moldboulder01",
+        "temporary": true,
+        "translation": [
+          3481.4187,
+          3337.468,
+          191.56213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87908,
+        "id": "Ex_de_scaffold_03a",
+        "temporary": true,
+        "translation": [
+          3476.1758,
+          2314.7385,
+          213.21329
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2999989
+        ],
+        "scale": 1.3800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87909,
+        "id": "Ex_de_scaffold_03a",
+        "temporary": true,
+        "translation": [
+          3558.618,
+          2694.233,
+          203.22377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999891
+        ],
+        "scale": 1.3800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87910,
+        "id": "Ex_de_scaffold_03a",
+        "temporary": true,
+        "translation": [
+          3542.0217,
+          2492.451,
+          209.75449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999891
+        ],
+        "scale": 1.3800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87911,
+        "id": "in_moldboulder00",
+        "temporary": true,
+        "translation": [
+          3422.5376,
+          2227.182,
+          153.32152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87912,
+        "id": "in_moldboulder02",
+        "temporary": true,
+        "translation": [
+          3373.761,
+          2768.2068,
+          128.88702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "scale": 0.68
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87913,
+        "id": "in_moldcave_form20",
+        "temporary": true,
+        "translation": [
+          2540.0222,
+          3800.9883,
+          290.0705
+        ],
+        "rotation": [
+          0.0,
+          4.8831863,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87914,
+        "id": "in_moldcave_10",
+        "temporary": true,
+        "translation": [
+          -816.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87915,
+        "id": "green light_128",
+        "temporary": true,
+        "translation": [
+          288.0,
+          -448.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87916,
+        "id": "green light_256",
+        "temporary": true,
+        "translation": [
+          704.0,
+          -496.0,
+          432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87917,
+        "id": "miner's pick",
+        "temporary": true,
+        "translation": [
+          -800.0,
+          1744.0,
+          -124.96103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87918,
+        "id": "ex_common_plat_end",
+        "temporary": true,
+        "translation": [
+          112.0,
+          -640.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87919,
+        "id": "miner's pick",
+        "temporary": true,
+        "translation": [
+          688.0,
+          -560.0,
+          183.58987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87920,
+        "id": "green light_128",
+        "temporary": true,
+        "translation": [
+          -528.0,
+          2848.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87921,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          -832.0,
+          1744.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.7300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87922,
+        "id": "in_moldboulder01",
+        "temporary": true,
+        "translation": [
+          -1136.0,
+          1936.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87923,
+        "id": "in_moldboulder01",
+        "temporary": true,
+        "translation": [
+          2944.0,
+          2032.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87924,
+        "id": "in_moldboulder02",
+        "temporary": true,
+        "translation": [
+          2800.0,
+          1904.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87925,
+        "id": "in_moldcave_21_1",
+        "temporary": true,
+        "translation": [
+          -858.6507,
+          -792.1643,
+          -256.80743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87926,
+        "id": "p_levitation_b",
+        "temporary": true,
+        "translation": [
+          -1181.8864,
+          -236.83682,
+          -840.40717
+        ],
+        "rotation": [
+          6.2831855,
+          1.5707964,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87927,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -1255.6898,
+          -170.064,
+          -826.9524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87928,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -1205.765,
+          -194.53647,
+          -838.9894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87929,
+        "id": "in_cave_all_lev-1",
+        "temporary": true,
+        "translation": [
+          -932.035,
+          -249.19287,
+          -376.38153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87930,
+        "id": "ex_wild_rat_lev+2",
+        "temporary": true,
+        "translation": [
+          2159.1475,
+          3015.2803,
+          136.99709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87931,
+        "id": "ex_wild_rat_lev-2",
+        "temporary": true,
+        "translation": [
+          -1168.4333,
+          1726.429,
+          -118.97235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87932,
+        "id": "in_cave_all_lev-1",
+        "temporary": true,
+        "translation": [
+          28.449347,
+          139.77954,
+          -198.60359
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.15
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87933,
+        "id": "rock_glass_06",
+        "temporary": true,
+        "translation": [
+          1874.964,
+          3084.134,
+          73.783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.83000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87934,
+        "id": "torch",
+        "temporary": true,
+        "translation": [
+          1877.797,
+          -340.47873,
+          485.65768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87935,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          1884.2765,
+          -339.74216,
+          499.83383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87936,
+        "id": "torch",
+        "temporary": true,
+        "translation": [
+          1875.6534,
+          -177.11157,
+          494.75183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87937,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          1882.1329,
+          -176.375,
+          508.92792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87938,
+        "id": "torch",
+        "temporary": true,
+        "translation": [
+          998.1498,
+          908.2468,
+          486.33112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87939,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          1002.1356,
+          913.4081,
+          500.50726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87940,
+        "id": "torch",
+        "temporary": true,
+        "translation": [
+          1109.1034,
+          787.34247,
+          498.18903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8500002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87941,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          1113.8158,
+          791.85016,
+          512.3652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8500002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87942,
+        "id": "com_chest_01_misc01",
+        "temporary": true,
+        "translation": [
+          -37.758827,
+          4121.269,
+          202.2226
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87943,
+        "id": "torch",
+        "temporary": true,
+        "translation": [
+          -37.198814,
+          4123.7,
+          217.53506
+        ],
+        "rotation": [
+          1.6499995,
+          5.633184,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87944,
+        "id": "torch",
+        "temporary": true,
+        "translation": [
+          -42.110435,
+          4134.982,
+          217.53506
+        ],
+        "rotation": [
+          1.6499995,
+          5.633184,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87945,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          -1227.2614,
+          -387.62756,
+          -218.40689
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87946,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          -47.098476,
+          -135.8245,
+          -51.143036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87947,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          -1074.9662,
+          -110.876816,
+          -534.51575
+        ],
+        "rotation": [
+          5.883186,
+          0.51681376,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87948,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          -954.29224,
+          -149.37637,
+          -458.21017
+        ],
+        "rotation": [
+          5.883186,
+          1.1000006,
+          5.8831854
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Cueva Massama",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 113
+    },
+    "points": [
+      {
+        "location": [
+          -1555,
+          1753,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1580,
+          2028,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1605,
+          2277,
+          -115
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1536,
+          2560,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -1299,
+          1742,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1304,
+          3063,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -1024,
+          2816,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1024,
+          3840,
+          -126
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -768,
+          2816,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -768,
+          3840,
+          -102
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -516,
+          -256,
+          -250
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -539,
+          2057,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -532,
+          2310,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -512,
+          2816,
+          -128
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -256,
+          -512,
+          -281
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -256,
+          -256,
+          -313
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -256,
+          0,
+          -233
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -280,
+          2036,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -256,
+          2560,
+          -127
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -256,
+          3584,
+          -15
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -256,
+          3840,
+          -14
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          0,
+          -512,
+          -312
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          0,
+          -256,
+          -301
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          0,
+          0,
+          -258
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          0,
+          256,
+          -250
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          512,
+          -257
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          2560,
+          -96
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          3840,
+          -67
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          0,
+          4096,
+          20
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          256,
+          -512,
+          -335
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          256,
+          -256,
+          -316
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          256,
+          0,
+          -267
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          256,
+          768,
+          -254
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          256,
+          2560,
+          6
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          256,
+          3840,
+          -7
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          512,
+          768,
+          -224
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          512,
+          2560,
+          32
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          811,
+          -276,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          768,
+          2560,
+          123
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          768,
+          3840,
+          132
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          967,
+          -583,
+          207
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1024,
+          -256,
+          203
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1024,
+          0,
+          215
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1024,
+          2560,
+          146
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1280,
+          -512,
+          270
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1280,
+          -256,
+          253
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1280,
+          2048,
+          134
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1280,
+          2304,
+          134
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1280,
+          2560,
+          134
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1280,
+          2816,
+          134
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1280,
+          3077,
+          134
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1280,
+          3328,
+          134
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1536,
+          -256,
+          288
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1792,
+          1024,
+          357
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2048,
+          1024,
+          253
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2048,
+          2304,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2048,
+          2560,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2048,
+          3072,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2304,
+          1024,
+          229
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2304,
+          2304,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2304,
+          3072,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2304,
+          3328,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2550,
+          1012,
+          126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2560,
+          2304,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2560,
+          3328,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2801,
+          1067,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2816,
+          2304,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2816,
+          2560,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2816,
+          3072,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2816,
+          3328,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3072,
+          2304,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3072,
+          2560,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3072,
+          2816,
+          121
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3072,
+          3072,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3072,
+          3328,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3072,
+          3584,
+          148
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3310,
+          2307,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3321,
+          2551,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3328,
+          2816,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3328,
+          3072,
+          136
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1805,
+          -254,
+          392
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          976,
+          271,
+          265
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1015,
+          520,
+          390
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1024,
+          845,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1286,
+          1044,
+          386
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1573,
+          1045,
+          381
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2997,
+          1386,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3091,
+          1796,
+          136
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3094,
+          2089,
+          132
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2503,
+          3602,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1723,
+          2565,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1226,
+          1793,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1126,
+          1516,
+          2
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1178,
+          1125,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          874,
+          839,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -455,
+          2555,
+          -134
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -718,
+          2574,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1775,
+          2666,
+          -117
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -1703,
+          2858,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1443,
+          2927,
+          -133
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -1357,
+          2745,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -1309,
+          3385,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1258,
+          3679,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -512,
+          3836,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          554,
+          3846,
+          53
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1046,
+          3673,
+          134
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3310,
+          3411,
+          131
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          54,
+          3665,
+          -29
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -82,
+          3625,
+          46
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -140,
+          3761,
+          108
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -195,
+          3916,
+          155
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -776,
+          -257,
+          -363
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -943,
+          -255,
+          -377
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYHQ4Aplg5DxDY7gbYvLZWfQAlcoyTKSoANwAvABMx2SUQHKKecIU73OuxM7zhVi+41BeqfmDwgVN9iuD3qfd6DwgQdoFhvk9Iaiy3oQzZaiQv+TjWSO0itx0E6hpXHh0z2sTsQuscx9j4wzUqaBSX0RgyPrsshvGLQ0RYJAS4Hp3ceb6DdJvbcTvXyVmiwYn5zWFsak5zppfDfOYyb/nRXS70EqwVFaanjJi86ff61xG6uLZWQs4BQVX16/kCfj4Ag4UnqCenm6DU8JSSjIyKiC6StQvS5Xi7LJ/bDhd03Q2IR+k/5z3nc9td94CIqKG4EmE0lX0OUAIxUhm3ARAQQlgGeXDts+jj911r7gnnj2/HSceEA26GB8OcXfIFVR6TfCaNPVes3x6uz0zZ5tsTTi3Mr/6j1DOBa5wh7PcA817/y0quBgd7p8h1XsnEbbq54F4I51+NaL/9E688l2TffhNrmqm8Qjxp4dOAi+RV35lyefzfPOuk92u9/bOJ104Ql+YY1Tjv2dzfYost4Xq++DEufj78EYtx/nG0UzvojfEG4GzMeJ84GPt2JrmWnZ5i2E0NfpLrS4+ZPzyecZe8a5lTW7pLBQ=="
+  }
+]

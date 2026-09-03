@@ -1,0 +1,1154 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sadrith Mora, Balen Vendu: Monje",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 42459,
+        "id": "balen vendu",
+        "temporary": false,
+        "translation": [
+          -21.127375,
+          12.694527,
+          157.13174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42460,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          352.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            152832.1,
+            37299.734,
+            1294.2959
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.2831864
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42461,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          -107.87126,
+          77.5032,
+          259.5229
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "balen vendu",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42462,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          73.24017,
+          149.94211,
+          266.25012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2828906
+        ],
+        "scale": 1.25,
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42463,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          32.232807,
+          179.09299,
+          257.71765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2838006
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42464,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          102.321365,
+          125.27556,
+          257.2113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.28318664
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42465,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          119.60416,
+          123.352844,
+          257.2113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831886
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42466,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          139.27107,
+          123.47005,
+          257.15924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831886
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42467,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          150.93846,
+          109.874344,
+          257.15924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831886
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42468,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          55.67422,
+          153.5004,
+          220.43396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831886
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42469,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          28.693972,
+          170.73952,
+          221.0576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831886
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42470,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          96.58354,
+          139.67737,
+          214.51352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.366374
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42471,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          136.50151,
+          123.78412,
+          215.15726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.366374
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42472,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          147.71492,
+          107.98222,
+          215.20706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.366374
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42473,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          144.42253,
+          111.04962,
+          168.13893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831896
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42474,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          112.99873,
+          122.831314,
+          168.1871
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831886
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42475,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          81.86572,
+          151.36008,
+          172.60959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58234876
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42476,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          42.533333,
+          169.17894,
+          171.73581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.283188
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42477,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          35.91017,
+          184.20541,
+          173.91443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.283188
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42478,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          23.800634,
+          184.68633,
+          173.73473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831858
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42479,
+        "id": "light_de_candle_17_64",
+        "temporary": true,
+        "translation": [
+          14.7344475,
+          -86.53393,
+          199.335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1837015
+        ],
+        "owner": "balen vendu",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42480,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          1.583697,
+          -114.99943,
+          196.28278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42481,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          29.999214,
+          -88.169304,
+          196.28278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42482,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          25.316525,
+          -104.64411,
+          189.53171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42483,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -6.789436,
+          -89.5957,
+          206.1053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42484,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -180.10948,
+          19.741865,
+          136.30942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "scale": 1.33,
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42485,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -188.43974,
+          21.38719,
+          151.72185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "scale": 1.33,
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42486,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -164.56577,
+          96.87605,
+          162.36731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "scale": 1.46,
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42487,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          -64.21781,
+          148.30363,
+          159.99998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42488,
+        "id": "light_de_lamp_06",
+        "temporary": true,
+        "translation": [
+          144.695,
+          -144.389,
+          264.301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0824723
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42489,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42490,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -20.171684,
+          -176.16267,
+          427.7013
+        ],
+        "rotation": [
+          3.0831854,
+          3.6831877,
+          3.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42491,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          100.44191,
+          -51.86742,
+          153.79443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42492,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -183.70522,
+          185.63028,
+          407.01245
+        ],
+        "rotation": [
+          3.083187,
+          6.0831857,
+          3.8663716
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42493,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          -317.5756,
+          316.67725,
+          614.4757
+        ],
+        "rotation": [
+          0.0,
+          3.183187,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42494,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -53.91354,
+          -94.291214,
+          160.93378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42495,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          67.72685,
+          -107.59279,
+          160.93378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42496,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          91.85237,
+          143.2938,
+          202.56636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831896
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42497,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          9.169751,
+          -100.77379,
+          159.06345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42498,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          -31.542559,
+          165.41934,
+          400.34106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42499,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          505.5989,
+          -313.05328,
+          207.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42500,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          117.36412,
+          119.32618,
+          214.51352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.366374
+        ],
+        "owner": "balen vendu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42501,
+        "id": "light_de_lantern_08",
+        "temporary": true,
+        "translation": [
+          -36.339314,
+          156.35425,
+          387.1257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42502,
+        "id": "dark_256",
+        "temporary": true,
+        "translation": [
+          54.39345,
+          -117.55818,
+          604.1818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42503,
+        "id": "dark_256",
+        "temporary": true,
+        "translation": [
+          -150.61946,
+          294.21982,
+          604.1818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42504,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          5.456112,
+          27.73081,
+          124.35058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42505,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          96.59438,
+          211.02849,
+          640.6456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42506,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -153.0083,
+          186.32857,
+          646.74164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831863
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42507,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          78.93371,
+          62.619167,
+          656.7491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42508,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -82.754486,
+          158.68575,
+          520.03314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42509,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -31.240028,
+          111.677444,
+          575.1142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42510,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -56.892723,
+          2.0118685,
+          582.9132
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.082718
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42511,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          59.744682,
+          69.50844,
+          562.2688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42512,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -89.13703,
+          70.97194,
+          669.6468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42513,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          17.872433,
+          -19.977757,
+          647.3709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42514,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -193.88252,
+          -18.93036,
+          457.8036
+        ],
+        "rotation": [
+          0.0,
+          5.983186,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42515,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          121.48544,
+          -153.99234,
+          284.8124
+        ],
+        "rotation": [
+          3.083187,
+          0.0,
+          6.166371
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42516,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          110.10553,
+          136.39778,
+          214.26936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "balen vendu",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42517,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          109.55014,
+          131.22661,
+          214.27795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "balen vendu",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 42518,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -72.23874,
+          131.89648,
+          243.11668
+        ],
+        "rotation": [
+          5.883186,
+          0.20000002,
+          2.0000002
+        ],
+        "owner": "balen vendu",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sadrith Mora, Balen Vendu: Monje",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          158,
+          -1,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          22,
+          83,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          37,
+          -19,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYtQAAcAYAAAABAAAAAgABAAAAAgArBAwACQ=="
+  }
+]

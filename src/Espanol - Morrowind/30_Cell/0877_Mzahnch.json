@@ -1,0 +1,67 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Mzahnch",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        663080,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        20,
+        10,
+        0
+      ],
+      "fog_color": [
+        40,
+        30,
+        10,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 206144,
+        "id": "door_dwrv_load00",
+        "temporary": false,
+        "translation": [
+          3134.27,
+          -237.727,
+          -27.259
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -448.00006,
+            1152.0,
+            224.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Mzahnch, Nivel Inferior"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,869 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "concertar una reunión",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5298125431180425445",
+    "prev_id": "",
+    "next_id": "3198413546229838089",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "minabibi assardarainat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy aquí, %PCName. Lagarto y yo tenemos mucho que aprender uno del otro.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3198413546229838089",
+    "prev_id": "5298125431180425445",
+    "next_id": "777760291389413298",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "minabibi assardarainat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como prometí, estoy aquí, %PCName. No prometí ninguna gratificación pero Lagarto me pidió que te diese ésto.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 110\r\nPlayer->AddItem \"ancestor's ring\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "777760291389413298",
+    "prev_id": "3198413546229838089",
+    "next_id": "587689581868813667",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "minabibi assardarainat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El espíritu de Kanit Ashurnisammis descansa en paz. Tengo más tareas aquí para prevenir que vuelva el espíritu de Kanit. Habla una vez más con la Mujer Sabia Sinnammu Mirpal. Dile que Kanit Ashurnisammis descansa en paz. Quizás entonces ella te permita encontrarte con Lagarto-en-la-Sombra-del-Árbol.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ancestor_mg_wisewoman",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "587689581868813667",
+    "prev_id": "777760291389413298",
+    "next_id": "13510216552649118339",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "minabibi assardarainat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Envía al espíritu de Kanit Ashurnisammis a su descanso final y después podremos hablar de reuniones.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13510216552649118339",
+    "prev_id": "587689581868813667",
+    "next_id": "51076969956112563",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "minabibi assardarainat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, hablaré con Lagarto-en-la-Sombra-del-Árbol. Pero tú también tienes que ayudarme. Sinnammu me envió aquí como castigo. Ella me pidió que calmase a un antepasado enfurecido, pero mis conjuros no le calmarán y no soy lo bastante fuerte como para luchar contra él. Encuentra al espíritu de Kanit Ashurnisammis y envíale a su descanso eterno.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "51076969956112563",
+    "prev_id": "13510216552649118339",
+    "next_id": "86942004312424254",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, he enviado a mi aprendiz. Eso es todo lo que haré por tu Argoniano.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "86942004312424254",
+    "prev_id": "51076969956112563",
+    "next_id": "890925185785318981",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Enviaré a mi aprendiz, Minabibi, a hablar con este Argoniano.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "890925185785318981",
+    "prev_id": "86942004312424254",
+    "next_id": "392521375428414295",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé que dices la verdad, %PCName. No necesito a alguien como ella de aprendiz. La mandaré a hablar con este Argoniano.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 80\r\nModDisposition 20\r\n\"Minabibi Assardarainat\"->PositionCell 217 846 74 190 \"Sadrith Mora, Pabellón del Carcayú: Gremio de Magos\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "392521375428414295",
+    "prev_id": "890925185785318981",
+    "next_id": "9941279751769730014",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Que así sea! Enviaré a mi aprendiz a hablar con ese Lagarto, pero lo hago por el honor de los Ahemmusa. Ella pronto verá el error en las costumbres de los forasteros y volverá a nosotros. Se convertirá en una buena Mujer Sabia cuando mis tareas estén hechas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 80\r\nModDisposition -10\r\n\"Minabibi Assardarainat\"->PositionCell 217 846 74 190 \"Sadrith Mora, Pabellón del Carcayú: Gremio de Magos\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9941279751769730014",
+    "prev_id": "392521375428414295",
+    "next_id": "17487252923134815764",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé que el espíritu de Kanit Ashurnisammis descansa en paz. Antes de enviar a mi aprendiz a este Lagarto haré una pregunta. ¿Apaciguaste tú al espíritu o lo hizo Minabibi?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Choice \"Lo hice.\" 1 \"Minabibi lo hizo.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17487252923134815764",
+    "prev_id": "9941279751769730014",
+    "next_id": "1699953722518328587",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me reuniré con ese Argoniano. Podría enviar a mi aprendiz, Minabibi, pues ya es hora de que ella vea cómo vivís vosotros los forasteros y de que deje atrás sus nociones infantiles. Ella está en la Tumba Favel.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1699953722518328587",
+    "prev_id": "17487252923134815764",
+    "next_id": "175115564241811593",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Hará este Argoniano que los Telvanni traten con nosotros honestamente? ¿Hará este Argoniano que el Imperio nos ofrezca mejores precios para que podamos alimentar a nuestra gente? ¿Nos dará este Argoniano un lugar en el Consejo? ¿Matará este Argoniano a las criaturas infestadas y los forajidos que asedian nuestro pueblo? Entonces no tenemos tiempo para este Argoniano.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 28"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "175115564241811593",
+    "prev_id": "1699953722518328587",
+    "next_id": "855915489890532096",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla con el Ashkhan Kaushad. Me reuniré con este Argoniano sólo si el Ashkhan lo dice.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 27"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "855915489890532096",
+    "prev_id": "175115564241811593",
+    "next_id": "311615399939819566",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy demasiado ocupada para reunirme con este Argoniano.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "NotEqual",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 26"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "311615399939819566",
+    "prev_id": "855915489890532096",
+    "next_id": "3025832412143820982",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy demasiado ocupada para reunirme con animales.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 26"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3025832412143820982",
+    "prev_id": "311615399939819566",
+    "next_id": "18358113672639716828",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Urshilaku nunca se reunirán con un Hechicero Argoniano. Puede que seas el Nerevarine, pero tu discernimiento está eclipsado por tu pasado extranjero, o no harías tales preguntas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18358113672639716828",
+    "prev_id": "3025832412143820982",
+    "next_id": "2844133711727116111",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Urshilaku nunca se reunirán con un Hechicero Argoniano.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2844133711727116111",
+    "prev_id": "18358113672639716828",
+    "next_id": "931832367131021901",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía no he hablado con el Mago Supremo Trebonius en Vivec. Hasta entonces, debo considerarte expulsado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "931832367131021901",
+    "prev_id": "2844133711727116111",
+    "next_id": "53477085949629571",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo último que oí es que sigues expulsado del Gremio de Magos. Ten paciencia. El Gremio no se mueve rápido aquí en Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53477085949629571",
+    "prev_id": "931832367131021901",
+    "next_id": "24025323462159116859",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo discutir estos asuntos contigo. Has sido expulsado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24025323462159116859",
+    "prev_id": "53477085949629571",
+    "next_id": "30748285641736118460",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Sí, Minabibi se quedará aquí conmigo un tiempo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30748285641736118460",
+    "prev_id": "24025323462159116859",
+    "next_id": "2901513671322467390",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Ah, gracias %PCName. Minabibi ya ha contestado muchas de mis preguntas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 100\r\nModPCFacRep 5 \"Mages Guild\"\r\nModDisposition 10\r\nPlayer->ModReputation 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2901513671322467390",
+    "prev_id": "30748285641736118460",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Habla con las Mujeres Sabias de las Tribus Ashlander. Por lo que he oído, dudo que los Erabenimsun o los Urshilaku acepten. Los Zainab podrían aceptar pero yo hablaría antes con los Ahemmusa.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_VampVol2",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 10"
+  }
+]

@@ -1,0 +1,1006 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Dagon Fel, Torre de Vigilancia",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2899278,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        78,
+        61,
+        44,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 102647,
+        "id": "Imperial Guard",
+        "temporary": false,
+        "translation": [
+          -72.40144,
+          -281.19034,
+          707.34094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102648,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          0.47303456,
+          110.707,
+          225.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0400001,
+        "destination": {
+          "translation": [
+            61179.867,
+            181053.67,
+            713.344
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.7838738
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102649,
+        "id": "light_com_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -217.16254,
+          -228.99533,
+          797.57086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000004
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1130102784,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102650,
+        "id": "BookSkill_Athletics2",
+        "temporary": true,
+        "translation": [
+          -188.089,
+          -235.84227,
+          764.641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ],
+        "scale": 0.5,
+        "owner": "Imperial Guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102651,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -206.6366,
+          -208.71263,
+          778.64355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102652,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          -196.38899,
+          -201.14311,
+          769.1516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102653,
+        "id": "crate_01_guardtower",
+        "temporary": true,
+        "translation": [
+          -204.40494,
+          -83.72385,
+          739.34094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102654,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -200.4803,
+          -87.27136,
+          778.2997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102655,
+        "id": "com_sack_02_msugar2",
+        "temporary": true,
+        "translation": [
+          -186.84105,
+          -33.41811,
+          733.4956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102656,
+        "id": "light_com_lantern_02",
+        "temporary": true,
+        "translation": [
+          -261.54358,
+          -166.24065,
+          630.5188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7707964
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1130102784,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102657,
+        "id": "light_com_lantern_02",
+        "temporary": true,
+        "translation": [
+          88.75201,
+          -402.99152,
+          460.619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.078981
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1130102784,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102658,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          228.60564,
+          -31.399864,
+          816.1717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0168133
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102659,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -220.8929,
+          -304.5549,
+          816.1717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102660,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          77.16951,
+          -414.8453,
+          816.1717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102661,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -234.3238,
+          -50.061485,
+          824.77606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102662,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -199.4292,
+          -226.87196,
+          735.19775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102663,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -169.7665,
+          -277.35922,
+          743.76514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102664,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          -269.97516,
+          -162.11946,
+          626.8612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.912389
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102665,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          88.63551,
+          -411.84073,
+          457.14825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.93739
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102666,
+        "id": "in_c_djamb_plain_square",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          128.48839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102667,
+        "id": "in_common_tower_thatch",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102668,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -172.96329,
+          346.49463,
+          1235.9897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3831868
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102669,
+        "id": "crate_01_iron_weapons",
+        "temporary": true,
+        "translation": [
+          -123.487015,
+          -324.7879,
+          160.00002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102670,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -215.25026,
+          -181.66417,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.108186
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102671,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -173.60132,
+          -277.14798,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831853
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102672,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -230.91591,
+          -124.713234,
+          163.25436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6249993
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102673,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -76.10513,
+          -360.08493,
+          163.25436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783185
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102674,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -56.549316,
+          -313.0427,
+          163.25436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.64999926
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102675,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -150.96756,
+          -238.21764,
+          159.19456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ],
+        "scale": 1.1500001,
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102676,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -197.81761,
+          -125.335785,
+          151.02127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.258185
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102677,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -154.22707,
+          -313.36584,
+          215.00067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4749994
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102678,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -231.16518,
+          -183.44055,
+          211.57675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8249993
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102679,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -180.96426,
+          -283.36755,
+          215.00067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983185
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102680,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          -191.4792,
+          -214.94821,
+          762.68677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102681,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -186.42796,
+          -207.8973,
+          762.68677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102682,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -182.07088,
+          -214.23355,
+          762.6633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102683,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          229.72165,
+          -193.22368,
+          861.5996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.012389
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102684,
+        "id": "light_com_lantern_02",
+        "temporary": true,
+        "translation": [
+          220.76654,
+          -196.03087,
+          865.2572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1539836
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1130102784,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102685,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          15.579422,
+          -203.66705,
+          738.71265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.241225
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102686,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          -44.45921,
+          -87.115425,
+          739.73486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.24115
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102687,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          -99.625336,
+          30.425673,
+          739.73535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3277035
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102688,
+        "id": "Furn_De_Railing_06",
+        "temporary": true,
+        "translation": [
+          -113.1122,
+          62.268246,
+          727.9773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102689,
+        "id": "light_com_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -80.195404,
+          93.242165,
+          290.69806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3415933
+        ],
+        "owner": "Imperial Guard",
+        "health_left": 1130102784,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102690,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          -77.938095,
+          101.42313,
+          287.04047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.24
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Dagon Fel, Torre de Vigilancia",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 17
+    },
+    "points": [
+      {
+        "location": [
+          23,
+          -354,
+          712
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -122,
+          -142,
+          707
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -84,
+          -261,
+          707
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          152,
+          -285,
+          682
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          188,
+          -176,
+          665
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          142,
+          -34,
+          614
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -16,
+          35,
+          511
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -151,
+          -125,
+          418
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -179,
+          -233,
+          418
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -46,
+          -369,
+          294
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          115,
+          -313,
+          227
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          199,
+          -173,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6,
+          -186,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -95,
+          -90,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          45,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          118,
+          -62,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          45,
+          -404,
+          274
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYjQIA5AImAAAAAgAAAAMBAAQFBgcICRAAAAALCgAAAA8AAAANAAAADgwNCwkAAAAKAAAADwBPEfiZD2QMdOEl/5WsIDOQBeQDmb1k2ZkvGAQhLCtH"
+  }
+]

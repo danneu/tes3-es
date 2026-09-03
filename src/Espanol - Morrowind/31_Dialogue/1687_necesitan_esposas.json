@@ -1,0 +1,1297 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "necesitan esposas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "221871318223644313",
+    "prev_id": "",
+    "next_id": "147431309264213729",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viras guls",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, has encontrado más mujeres que se mudarán al Feudo Indarys. Nuestro asentamiento crecerá y prosperará.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 250
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "147431309264213729",
+    "prev_id": "221871318223644313",
+    "next_id": "2111252811831131090",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viras guls",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has encontrado mujeres que se mudarán aquí al Feudo Indarys. Se lo contaré a los demás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "agreedWife",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HR_Stronghold 250\r\nStartScript StrongholdWifeTeleport"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2111252811831131090",
+    "prev_id": "147431309264213729",
+    "next_id": "30938196722141314331",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viras guls",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has encontrado mujeres que se mudarán aquí al Feudo Indarys. Se lo contaré a los demás.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      }
+    ],
+    "script_text": "Journal HR_Stronghold 250\r\nStartScript StrongholdWifeTeleport"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30938196722141314331",
+    "prev_id": "2111252811831131090",
+    "next_id": "310641147515768251",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viras guls",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy seguro de que hay muchas mujeres solteras en Ald'ruhn que se mudarían aquí. Podrías preguntar allí. Si no logras encontrar esposas, podrías comprar esclavos féminas en Tel Aruhn y traerlas aquí. Muchas preferirían el matrimonio a la esclavitud.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "310641147515768251",
+    "prev_id": "30938196722141314331",
+    "next_id": "18781187801375026990",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathusa girethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Feudo Indarys, Servicios del Feudo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, estabas en lo cierto. Estos hombres necesitan esposas. ¿Has visto cómo se visten? Quizás me quede aquí unos cuantos días.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18781187801375026990",
+    "prev_id": "310641147515768251",
+    "next_id": "2210139511171132635",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathusa girethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, lo siento, pero no lo entiendo y ya está. Tendrás que buscarte a otra para ser la esposa de tu amigo. Si es éso lo que querías.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "agreedWife",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2210139511171132635",
+    "prev_id": "18781187801375026990",
+    "next_id": "11617186981117310441",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathusa girethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo algunas cosas que hacer aquí en la ciudad, pero vendré a visitar el Feudo Indarys tan pronto como pueda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "agreedWife",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11617186981117310441",
+    "prev_id": "2210139511171132635",
+    "next_id": "3101724920537421943",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathusa girethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vale. Acepto. Sólo déjame ocuparme de unas cosas aquí en la ciudad y después haré una visita al Feudo Indarys.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Set agreedWife to 1\r\nJournal HR_Stronghold 232"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3101724920537421943",
+    "prev_id": "11617186981117310441",
+    "next_id": "17992260512256100",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathusa girethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero estoy confusa. No creo que llegue a entender lo que me estás pidiendo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Set agreedWife to 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17992260512256100",
+    "prev_id": "3101724920537421943",
+    "next_id": "2120265051479525199",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathusa girethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espera. Si te entiendo bien, estás diciendo que este \"Feudo Indarys\" tiene una docena de a elegir. Y que sólo hay unas cuantas mujeres allí. Y tú quieres que yo me mude allí para encontrar esposo, ¿no?",
+    "filters": [],
+    "script_text": "Choice \"Éso es.\" 1 \"Bien, um, no exactamente.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2120265051479525199",
+    "prev_id": "17992260512256100",
+    "next_id": "50602217210958681",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathusa girethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entiendo lo que me pides y no estoy ofendida. Pero no estoy segura de deber irme de Ald'ruhn.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "50602217210958681",
+    "prev_id": "2120265051479525199",
+    "next_id": "2912240981922779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathusa girethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¿Por qué debería irme con un completo extraño para casarme con un hombre que no conozco?",
+    "filters": [],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2912240981922779",
+    "prev_id": "50602217210958681",
+    "next_id": "24758244462871611733",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assimusa Samsi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me alegro de estar aquí en el Feudo Indarys con tantos hombres donde elegir.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24758244462871611733",
+    "prev_id": "2912240981922779",
+    "next_id": "232015580523917758",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Heniele Milielle",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, puede que encuentre un esposo aquí, o puede que vuelva a Roca Alta. ¿¡Quién sabe?!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "232015580523917758",
+    "prev_id": "24758244462871611733",
+    "next_id": "1961610636106719297",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryni orethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Feudo Indarys, Casa de Raram",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, aún no he elegido a mi esposo, pero creo que me quedaré aquí en el Feudo Indarys.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1961610636106719297",
+    "prev_id": "232015580523917758",
+    "next_id": "20973202501185130745",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryni orethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has convencido, %PCName. Me mudaré al Feudo Indarys.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "agreedWife",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20973202501185130745",
+    "prev_id": "1961610636106719297",
+    "next_id": "177111201573998935",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryni orethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vale. También podría buscar en el Feudo Indarys. Ciertamente no hay hombres de verdad por aquí.",
+    "filters": [],
+    "script_text": "Set agreedWife to 1\r\nJournal HR_Stronghold 231"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "177111201573998935",
+    "prev_id": "20973202501185130745",
+    "next_id": "2067815269881825739",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryni orethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debo admitir que estoy interesada en tu oferta. Pero no lo bastante como para aceptar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2067815269881825739",
+    "prev_id": "177111201573998935",
+    "next_id": "1923299531093310929",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryni orethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Crees que me casaría con cualquiera?",
+    "filters": [],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1923299531093310929",
+    "prev_id": "2067815269881825739",
+    "next_id": "30192316601831029850",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galyn arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mandaré a las siguientes esclavas que consigamos a tu feudo. Estoy segura de que serán más felices como esposas que como esclavos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 245
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30192316601831029850",
+    "prev_id": "1923299531093310929",
+    "next_id": "1481725891423014868",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galyn arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Nos quieres para que mandemos algunas de las esclavos que conseguimos a tu feudo? Mm. Eso puede funcionar, aunque dudo que tus hombres quieran casarse con Khajiitas o Argonianos. Te mandaré las próximas esclavas idóneos que pasen por aquí, pero es cosa tuya protegerlos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HR_Stronghold 245\r\n\"Assimusa Samsi\"->Enable\r\n\"Heniele Milielle\"->Enable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1481725891423014868",
+    "prev_id": "30192316601831029850",
+    "next_id": "6792127312668827434",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galyn arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No conozco a nadie por aquí a quien puedas pedírselo. Inténtalo en Ald'ruhn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6792127312668827434",
+    "prev_id": "1481725891423014868",
+    "next_id": "143436503739124",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galyn arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, lo sé. Eres el lord del Feudo Indarys. ¿Dijiste que necesitabas esposas allí? ¿Por qué me lo dices a mí? No estoy buscando esposo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      }
+    ],
+    "script_text": "Choice \"Los Lámparas Gemelas iluminan el camino de la libertad. Envía tus esclavas al Feudo Indarys.\" 1 \"Lo siento. Se lo diré a otra persona.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "143436503739124",
+    "prev_id": "6792127312668827434",
+    "next_id": "311222780364814661",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy a favor, pero si tienes la idea que creo que tienes, deberías hablar con Galyn Arvel en Ald Velothi.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 250
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "311222780364814661",
+    "prev_id": "143436503739124",
+    "next_id": "2807467109238591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, te mandaré a las esclavos tan pronto como las encuentre. Mantendré mi palabra, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2807467109238591",
+    "prev_id": "311222780364814661",
+    "next_id": "3042531900274769065",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo. Tan pronto como encuentre dos esclavos idóneas, las enviaré a tu feudo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 2000
+        }
+      }
+    ],
+    "script_text": "Journal HR_Stronghold 240\r\nPlayer->RemoveItem Gold_001 2000\r\nAddItem Gold_001 2000\r\n\"Assimusa Samsi\"->Enable\r\n\"Heniele Milielle\"->Enable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3042531900274769065",
+    "prev_id": "2807467109238591",
+    "next_id": "2828926231710230491",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aprecio el negocio, %PCName, pero tú simplemente no tienes 2000 draques. Vuelve cuando estés preparado para hacer negocios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2828926231710230491",
+    "prev_id": "3042531900274769065",
+    "next_id": "27183200312475624358",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buena suerte buscando a alguien que viva allí fuera. Si cambias de parecer, estaré aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27183200312475624358",
+    "prev_id": "2828926231710230491",
+    "next_id": "2666317143818529773",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo esclavos féminas ahora mismo que sean idóneas como esposas... Pero por 2000 draques, podría comprar dos y enviarlas a tu feudo. ¿Es ésto aceptable?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, aquí tienes los 2000 draques.\" 1 \"No, no me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2666317143818529773",
+    "prev_id": "27183200312475624358",
+    "next_id": "327662066245632418",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "helviane desele",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, preguntaré a mis chicas, pero no puedo prometerte nada.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 242
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "327662066245632418",
+    "prev_id": "2666317143818529773",
+    "next_id": "7885192822690826810",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "helviane desele",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hm. Una oferta interesante. Preguntaré a mis chicas. Quizás alguna de las más viejas esté preparada para establecerse en algún sitio. Se lo preguntaré, pero éso es todo lo que puedo prometer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HR_Stronghold 242\r\n\"Assimusa Samsi\"->Enable\r\n\"Heniele Milielle\"->Enable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7885192822690826810",
+    "prev_id": "327662066245632418",
+    "next_id": "136282838142828199",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "helviane desele",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una copa, entonces?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "136282838142828199",
+    "prev_id": "7885192822690826810",
+    "next_id": "2443724778234377811",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "helviane desele",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento si te llevaste la impresión equivocada. Mis chicas son bailarinas, nada más.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      }
+    ],
+    "script_text": "Choice \"No, no para mí. Necesito mujeres que vayan al Feudo Indarys.\" 1 \"No importa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2443724778234377811",
+    "prev_id": "136282838142828199",
+    "next_id": "21485112361681511775",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Se lo has preguntado a Aryni Orethi? Tiene muchos pretendientes, pero los ha rechazado a todos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21485112361681511775",
+    "prev_id": "2443724778234377811",
+    "next_id": "888623240246203469",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pregunta a Fathusa Girethi en la Posada Ald Skar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "888623240246203469",
+    "prev_id": "21485112361681511775",
+    "next_id": "19938277321719113847",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo hay un lugar en la ciudad para éso, %PCName, la Casa de las Delicias Terrenales de Desele.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19938277321719113847",
+    "prev_id": "888623240246203469",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Aruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Savile Imayn es la única aquí que podría encontrarte una esposa. Regenta el mercado de esclavos en la parte noroeste de la torre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

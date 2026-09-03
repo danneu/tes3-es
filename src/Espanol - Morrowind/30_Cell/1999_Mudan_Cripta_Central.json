@@ -1,0 +1,1386 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Mudan, Cripta Central",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        663080,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        20,
+        10,
+        0
+      ],
+      "fog_color": [
+        40,
+        30,
+        10,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 93249,
+        "id": "centurion_Mudan_unique",
+        "temporary": false,
+        "translation": [
+          822.2933,
+          -893.15497,
+          14.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8415914
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93250,
+        "id": "door_dwrv_loaddown00",
+        "temporary": false,
+        "translation": [
+          128.0,
+          180.0,
+          16.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            128.0,
+            -3136.0,
+            664.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Mudan, Puesto Dwemer Perdido"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93251,
+        "id": "in_dwrv_corr1_00",
+        "temporary": true,
+        "translation": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93252,
+        "id": "in_dwrv_corr4_04",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -192.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93253,
+        "id": "in_dwrv_corr4_03",
+        "temporary": true,
+        "translation": [
+          448.0,
+          -576.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93254,
+        "id": "in_dwrv_corr3_02",
+        "temporary": true,
+        "translation": [
+          576.0,
+          -192.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93255,
+        "id": "in_dwrv_corr3_02",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -960.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93256,
+        "id": "in_dwrv_corr3_02",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -640.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93257,
+        "id": "in_dwrv_corr3_02",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -960.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93258,
+        "id": "in_dwrv_corr4_03",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -576.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93259,
+        "id": "in_dwrv_corr4_03",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -576.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93260,
+        "id": "in_dwrv_corr3_02",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          -512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93261,
+        "id": "in_dwrv_corr3_02",
+        "temporary": true,
+        "translation": [
+          448.0,
+          -960.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93262,
+        "id": "in_dwrv_corr2_03",
+        "temporary": true,
+        "translation": [
+          -576.0,
+          -192.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93263,
+        "id": "in_dwrv_corr2_03",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93264,
+        "id": "in_dwrv_corr2_03",
+        "temporary": true,
+        "translation": [
+          832.0,
+          -960.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93265,
+        "id": "in_dwrv_corr2_03",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          -896.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93266,
+        "id": "in_dwrv_corr3_02",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          -192.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93267,
+        "id": "in_dwrv_wall10",
+        "temporary": true,
+        "translation": [
+          -352.0,
+          -544.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93268,
+        "id": "in_dwrv_wall10",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -544.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93269,
+        "id": "in_dwrv_wall10",
+        "temporary": true,
+        "translation": [
+          640.0,
+          -544.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93270,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          145.89171,
+          -479.27142,
+          60.4364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93271,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          -417.02832,
+          -555.6948,
+          60.4364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93272,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          -727.23724,
+          -229.55379,
+          60.4364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93273,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          -725.068,
+          -941.9566,
+          60.4364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93274,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          987.6271,
+          -935.27423,
+          60.4364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93275,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          983.37024,
+          -234.04956,
+          60.4364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93276,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          702.60925,
+          -562.5226,
+          60.4364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93277,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          141.50333,
+          -1047.8994,
+          60.4364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93278,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          304.0,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93279,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -520.0,
+          200.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93280,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -568.0,
+          200.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93281,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          664.0,
+          -544.0,
+          200.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93282,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          -376.0,
+          -544.0,
+          200.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93283,
+        "id": "misc_dwrv_bowl00",
+        "temporary": true,
+        "translation": [
+          178.26437,
+          -479.17374,
+          111.3282
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93284,
+        "id": "misc_dwrv_coin00",
+        "temporary": true,
+        "translation": [
+          154.09497,
+          -468.0142,
+          104.51541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93285,
+        "id": "misc_dwrv_gear00",
+        "temporary": true,
+        "translation": [
+          155.75734,
+          -478.11282,
+          72.56004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93286,
+        "id": "misc_dwrv_goblet00",
+        "temporary": true,
+        "translation": [
+          118.09299,
+          -474.9502,
+          82.49453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93287,
+        "id": "misc_dwrv_goblet10",
+        "temporary": true,
+        "translation": [
+          94.24658,
+          -470.81375,
+          74.9053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93288,
+        "id": "misc_dwrv_mug00",
+        "temporary": true,
+        "translation": [
+          127.47119,
+          -475.9766,
+          112.43633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.43362904
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93289,
+        "id": "misc_dwrv_pitcher00",
+        "temporary": true,
+        "translation": [
+          -723.94073,
+          -246.69254,
+          118.82656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.716815
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93290,
+        "id": "misc_dwrv_bowl00",
+        "temporary": true,
+        "translation": [
+          -726.9976,
+          -959.99036,
+          38.81391
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93291,
+        "id": "misc_dwrv_coin00",
+        "temporary": true,
+        "translation": [
+          -426.38638,
+          -496.2325,
+          33.621197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93292,
+        "id": "misc_dwrv_gear00",
+        "temporary": true,
+        "translation": [
+          -412.65985,
+          -562.6222,
+          35.23483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93293,
+        "id": "misc_dwrv_goblet00",
+        "temporary": true,
+        "translation": [
+          -421.05994,
+          -510.5231,
+          82.0565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93294,
+        "id": "misc_dwrv_goblet10",
+        "temporary": true,
+        "translation": [
+          -424.96692,
+          -534.10925,
+          39.431316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93295,
+        "id": "misc_dwrv_mug00",
+        "temporary": true,
+        "translation": [
+          -415.96957,
+          -546.57007,
+          77.031746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9336295
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93296,
+        "id": "misc_dwrv_pitcher00",
+        "temporary": true,
+        "translation": [
+          121.83329,
+          -1045.1353,
+          119.04095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7336296
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93297,
+        "id": "misc_dwrv_bowl00",
+        "temporary": true,
+        "translation": [
+          150.3551,
+          -1049.2069,
+          110.826935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.816815
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93298,
+        "id": "misc_dwrv_coin00",
+        "temporary": true,
+        "translation": [
+          106.26551,
+          -1041.163,
+          68.86875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93299,
+        "id": "misc_dwrv_gear00",
+        "temporary": true,
+        "translation": [
+          179.08566,
+          -1045.4214,
+          72.90869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93300,
+        "id": "misc_dwrv_goblet00",
+        "temporary": true,
+        "translation": [
+          79.085075,
+          -1046.5464,
+          46.976192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93301,
+        "id": "misc_dwrv_goblet10",
+        "temporary": true,
+        "translation": [
+          972.4873,
+          -181.9586,
+          74.91426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93302,
+        "id": "misc_dwrv_mug00",
+        "temporary": true,
+        "translation": [
+          982.0925,
+          -226.84464,
+          112.12514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.03362894
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93303,
+        "id": "misc_dwrv_pitcher00",
+        "temporary": true,
+        "translation": [
+          978.3993,
+          -215.54344,
+          47.292053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.033629417
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93304,
+        "id": "misc_dwrv_bowl00",
+        "temporary": true,
+        "translation": [
+          977.65454,
+          -262.75745,
+          38.645737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93305,
+        "id": "misc_dwrv_coin00",
+        "temporary": true,
+        "translation": [
+          981.7736,
+          -877.5582,
+          68.82898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93306,
+        "id": "misc_dwrv_gear00",
+        "temporary": true,
+        "translation": [
+          984.4384,
+          -929.74524,
+          35.453365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93307,
+        "id": "misc_dwrv_goblet00",
+        "temporary": true,
+        "translation": [
+          982.6161,
+          -898.3155,
+          46.92555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93308,
+        "id": "misc_dwrv_goblet10",
+        "temporary": true,
+        "translation": [
+          711.0837,
+          -561.6734,
+          75.9424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93309,
+        "id": "misc_dwrv_mug00",
+        "temporary": true,
+        "translation": [
+          704.0981,
+          -587.12103,
+          112.36912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4336295
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93310,
+        "id": "misc_dwrv_pitcher00",
+        "temporary": true,
+        "translation": [
+          697.4811,
+          -508.03638,
+          82.859955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.033629
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93311,
+        "id": "misc_dwrv_bowl00",
+        "temporary": true,
+        "translation": [
+          700.5707,
+          -584.00696,
+          38.753372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93312,
+        "id": "misc_dwrv_coin00",
+        "temporary": true,
+        "translation": [
+          709.1797,
+          -558.86426,
+          104.50325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93313,
+        "id": "dwrv_barrel00",
+        "temporary": true,
+        "translation": [
+          -724.8922,
+          -335.572,
+          64.15274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7168155
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93314,
+        "id": "dwemer_pauldron_right",
+        "temporary": true,
+        "translation": [
+          -726.4763,
+          -906.96857,
+          37.458992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9336292
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93315,
+        "id": "dwemer_pauldron_left",
+        "temporary": true,
+        "translation": [
+          -724.7626,
+          -876.92285,
+          38.326954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6336293
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93316,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          -418.9953,
+          -489.9776,
+          74.046265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93317,
+        "id": "repair_master_01",
+        "temporary": true,
+        "translation": [
+          135.06013,
+          -1050.1914,
+          69.13056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93318,
+        "id": "p_heroism_s",
+        "temporary": true,
+        "translation": [
+          92.82293,
+          -478.75543,
+          121.08259
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93319,
+        "id": "dwarven halberd",
+        "temporary": true,
+        "translation": [
+          990.15924,
+          -212.9952,
+          106.41093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93320,
+        "id": "dwemer_bracer_left",
+        "temporary": true,
+        "translation": [
+          979.23724,
+          -926.2438,
+          72.56974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1336293
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93321,
+        "id": "dwemer_bracer_right",
+        "temporary": true,
+        "translation": [
+          989.69257,
+          -947.1749,
+          73.11829
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7336287
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93322,
+        "id": "dwrv_chest_small",
+        "temporary": true,
+        "translation": [
+          718.9129,
+          -516.0478,
+          111.54652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93323,
+        "id": "dwrv_closet_Dragon",
+        "temporary": true,
+        "translation": [
+          -320.6874,
+          -1037.393,
+          79.77582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "lock_level": 100,
+        "key": "key_Mudan_Dragon",
+        "trap": "trap_fire00"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 93324,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          403.48734,
+          165.3743,
+          70.772766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Mudan, Cripta Central",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 11
+    },
+    "points": [
+      {
+        "location": [
+          127,
+          53,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          117,
+          -221,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          823,
+          -225,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          836,
+          -922,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          467,
+          -913,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -181,
+          -916,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -571,
+          -897,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -570,
+          -237,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -175,
+          -246,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          463,
+          -260,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          123,
+          -693,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYNQIA1AIcAAAAAQAIAAAACQMAAAACAAAABAkAAAAKAAAABQgAAAAGBwgBBAAAAAUAAAAJAEswckNgwvlmZgbMu5nlS5a7/AYABw=="
+  }
+]

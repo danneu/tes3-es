@@ -1,0 +1,342 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Tel Fyr",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "274888305336717482",
+    "prev_id": "",
+    "next_id": "684126774112120405",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sondryn irathi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Fyr es una torre Telvanni en una isla al suroeste, junto al continente. La marcaré en tu mapa. Busca una torre alta, un muelle y un barco. La entrada a la torre está al nivel del agua, en la punta más al norte de la isla, cerca del muelle. Cuando hace buen tiempo, de día, la torre es fácil de ver. Si dejas atrás la torre y pisas las playas del continente, vuelve por las playas y busca la torre; se ve claramente desde la playa. Lleva pociones de levitación. No hay escaleras en la torre.",
+    "filters": [],
+    "script_text": "ShowMap \"Tel Fyr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "684126774112120405",
+    "prev_id": "274888305336717482",
+    "next_id": "21305261013183016692",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te lo dije. Tel Fyr está al suroeste de Sadrith Mora, en una isla. Mira un mapa. Hay un muelle, pero no hay barco, así que camina sobre el agua o nada desde Sadrith Mora. Usa el servicio del Guía del Gremio en el Gremio de Magos de Balmora para llegar a Sadrith Mora. En Sadrith Mora, encuentra el Pabellón del Carcayú, el Gremio de Luchadores, y pregunta a la exploradora Sondryn Irathi dónde está Tel Fyr. Y recuerda: los magos Telvanni no usan escaleras en sus torres, así que lleva pociones de levitación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Fyr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21305261013183016692",
+    "prev_id": "684126774112120405",
+    "next_id": "3005512198183517780",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Fyr, la torre de Divayth Fyr, está al suroeste de Sadrith Mora, en una isla en el margen suroeste de la Bahía Zafirbel. Aquí. Permíteme que lo marque en tu mapa. Hay un muelle, pero no servicio de barco, así que debes caminar sobre el agua o nadar desde Sadrith Mora. Usa el servicio de Guía del Gremio en el Gremio de Magos de Balmora para llegar a Sadrith Mora. En Sadrith Mora, encuentra el Pabellón del Carcayú, el Gremio de Luchadores y pregunta a la exploradora Sondryn Irathi dónde está Tel Fyr.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Caius; Journal A2-2_6thHouse >= 50\r\nJournal A2_3_CorprusCure 5\r\nShowMap \"Tel Fyr\"\r\nShowMap \"Sadrith Mora\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3005512198183517780",
+    "prev_id": "21305261013183016692",
+    "next_id": "20222304101869527217",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hay camino fácil para llegar allí. No es un lugar popular. Tendrás que nadar, volar o caminar sobre el agua. La ruta más directa, recto al suroeste desde Sadrith Mora, todo el camino es agua abierta. Busca con la vista una torre Telvanni en una isla. Si te pierdes, y tocas tierra, vuelve y sigue la costa buscando atrás por la bahía una torre en una pequeña isla. Y compra pergaminos o pociones voladoras del Gremio de Magos cuando visites torres de mago. No hay escaleras dentro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Scout ;Sadrith Mora\r\nShowMap \"Tel Fyr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20222304101869527217",
+    "prev_id": "3005512198183517780",
+    "next_id": "2923923898876320174",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llerar mandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Fyr es la torre de Divayth Fyr. La única manera de llegar allí es nadar en dirección suroeste desde Sadrith Mora. Deja que lo marque en tu mapa por si te pierdes.",
+    "filters": [],
+    "script_text": "ShowMap \"Tel Fyr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2923923898876320174",
+    "prev_id": "20222304101869527217",
+    "next_id": "11822143701769616883",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Fyr es la torre Telvanni del Lord-Hechicero Divayth Fyr. Bajo la torre está el Corprusarium, un refugio-prisión donde se encuentran y se cuida a las desquiciadas y desfiguradas víctimas de la mortal enfermedad de corprus. Aquí. Déjame marcarla en tu mapa.",
+    "filters": [],
+    "script_text": ";scout; savant;\r\nShowMap \"Tel Fyr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11822143701769616883",
+    "prev_id": "2923923898876320174",
+    "next_id": "322253683531122972",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Fyr es la torre Telvanni del Lord-Hechicero Divayth Fyr. Bajo la torre está el Corprusarium, un refugio-prisión donde se encuentran y se cuida a las desquiciadas y desfiguradas víctimas de la mortal enfermedad de corprus. Aquí. Déjame marcarla en tu mapa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Tel Fyr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322253683531122972",
+    "prev_id": "11822143701769616883",
+    "next_id": "17355103502646228063",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Fyr es la torre Telvanni del Lord-Hechicero Divayth Fyr. Bajo la torre está el Corprusarium, un refugio-prisión donde se encuentran y se cuida a las desquiciadas y desfiguradas víctimas de la mortal enfermedad de corprus. Aquí. Déjame marcarla en tu mapa.",
+    "filters": [],
+    "script_text": ";scout; savant;\r\nShowMap \"Tel Fyr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17355103502646228063",
+    "prev_id": "322253683531122972",
+    "next_id": "6320218361768920673",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Fyr es la torre Telvanni del Lord-Hechicero Divayth Fyr. Bajo la torre está el Corprusarium, un refugio-prisión donde se encuentran y se cuida a las desquiciadas y desfiguradas víctimas de la mortal enfermedad de corprus. Aquí. Déjame marcarla en tu mapa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Tel Fyr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6320218361768920673",
+    "prev_id": "17355103502646228063",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Fyr es la torre Telvanni del Lord-Hechicero Divayth Fyr. Bajo la torre está el Corprusarium, un refugio-prisión donde se encuentran y se cuida a las desquiciadas y desfiguradas víctimas de la mortal enfermedad de corprus. Aquí. Déjame marcarla en tu mapa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Tel Fyr\""
+  }
+]

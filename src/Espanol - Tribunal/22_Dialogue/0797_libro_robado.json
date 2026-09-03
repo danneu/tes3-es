@@ -1,0 +1,188 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "libro robado",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2084821427297182781",
+    "prev_id": "",
+    "next_id": "4481266231037323427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Elbert Nermarc",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por devolvérmelo, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_ScrollSales",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4481266231037323427",
+    "prev_id": "2084821427297182781",
+    "next_id": "3256728780415819388",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Elbert Nermarc",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo obligarte a devolverlo, por supuesto, pero he empleado mucho tiempo en el trabajo con ese libro. Por favor, tenlo en cuenta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3256728780415819388",
+    "prev_id": "4481266231037323427",
+    "next_id": "179674907149223270",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Elbert Nermarc",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se invirtió una gran cantidad de trabajo en estas fórmulas; no puedo agradecerte lo suficiente que me lo hayas devuelto. Ten por seguro que se te dará la bienvenida cada vez que vuelvas. Me encantará ofrecerte un pequeño descuento en todo lo que tenga por aquí. Es lo menos que puedo hacer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"bk_nermarcnotes\" 1\r\nadditem \"bk_nermarcnotes\" 1\r\nJournal MS_ScrollSales 100\r\nsetmercantile 5\r\nmoddisposition 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "179674907149223270",
+    "prev_id": "3256728780415819388",
+    "next_id": "1828531307518330185",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Elbert Nermarc",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que has encontrado qué? ¿Dónde? ¡Dios! Y yo que creía que simplemente había extraviado el libro en algún sitio. ¿Podrías devolvérmelo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_ScrollSales",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Choice: \"Sí, aquí tienes.\" 1 \"No, mejor no.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1828531307518330185",
+    "prev_id": "179674907149223270",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ten-Tongues_Weerhat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ella no me ha dicho de dónde lo ha sacado, así que no lo sé. Tampoco quiero saberlo. No me importa. De todas formas no se puede leer nada en él, excepto el nombre de alguien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_ScrollSales",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

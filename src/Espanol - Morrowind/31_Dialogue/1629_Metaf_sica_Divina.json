@@ -1,0 +1,459 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Metafísica Divina",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "279548576114218714",
+    "prev_id": "",
+    "next_id": "173101881967122514",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes este libro traducido? ¿Qué dice? ¿Qué? No estoy seguro de entenderlo bien... ¿algo sobre hacer un nuevo dios? No, ésto no me sirve para mi investigación. Ahora, si tuviese los planos de cómo hacer un centurión de vapor, éso tendría una utilidad mucho más práctica.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Dwarves",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173101881967122514",
+    "prev_id": "279548576114218714",
+    "next_id": "31011165622815625006",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo encontrarle un sentido a ésto. Incluso cuando trato de usar este \"Jardines Colgantes\" que has encontrado como clave de traducción, las palabras simplemente no tienen sentido alguno. Estoy seguro de que el autor no conocía ninguna magia por sí mismo. Sí, probablemente son los garabatos de algún lunático Enano.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_DivineMetaphysics",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31011165622815625006",
+    "prev_id": "173101881967122514",
+    "next_id": "629025161131044732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hm. No sé que decirte sobre ese libro. Puedo hacerme una idea de los planos Dwemer, pero no puedo leer su idioma. Puede que quieras preguntar a Hasphat Antabolis en Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_DivineMetaphysics",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "629025161131044732",
+    "prev_id": "31011165622815625006",
+    "next_id": "30717316692207816350",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es muy interesante. Estoy contento de que encontrases una manera de traducir este libro, ¿pero qué significa? Algún día deberías llevar estos libros a Cyrodiil y hablar con los eruditos de allí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Dwarves",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30717316692207816350",
+    "prev_id": "629025161131044732",
+    "next_id": "3070195121460031214",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con el libro \"Jardines Colgantes\" como clave, puedo comprender algo de lo que dice el libro \"Metafísica Divina\". Parece sugerir que los nuevos dioses pueden crearse por medio de alguna clase de sortilegio. No sé mucho de magia. Quizás debieras hablar con alguien que sea mago y erudito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_DivineMetaphysics",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3070195121460031214",
+    "prev_id": "30717316692207816350",
+    "next_id": "208841563915171444",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo leer el lenguaje Dwemer, ni conozco a nadie vivo que pueda. Los estudiosos de los Dwemer han estado buscando mucho tiempo una clave de traducción. Dicen que algunos de los más ancianos Telvanni han aprendido de alguna manera el lenguaje Dwemer, pero puede que sólo sean rumores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_DivineMetaphysics",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208841563915171444",
+    "prev_id": "3070195121460031214",
+    "next_id": "2272040503210818856",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esto es una explicación de cómo los Dwemer intentaron hacer un nuevo dios, Anumidium, usando las herramientas de Kagrenac y los sagrados tonos sobre el Corazón de Lorkhan. Tiene varias teorías interesantes sobre cómo doblegar el Ehlnofey o \"Huesos de la Tierra,\" pero no estoy del todo seguro de haberlo entendido. Quizás después de otro siglo de estudio podría tener una mejor respuesta para tí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Dwarves",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2272040503210818856",
+    "prev_id": "208841563915171444",
+    "next_id": "15558252691775522761",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ahora puedo traducir los libros. El primero es la refutación de Bthuand Mzahnch de una teoría popular de la época de Nerevar. Unos cuantos Dwemer creían que usar el poder del Corazón de Lorkhan era un riesgo injustificable. \"El Huevo del Tiempo\" son los argumentos de Bthuand contra esta idea, bastante convincente. El otro libro, \"Metafísica Divina\", explica cómo los Dwemer intentaron hacer un nuevo dios, Anumidium, usando las herramientas de Kagrenac y los sagrados tonos sobre el corazón de Lorkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_DivineMetaphysics",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_EggOfTime",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_Dwarves 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15558252691775522761",
+    "prev_id": "2272040503210818856",
+    "next_id": "29930660914993263",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, con la ayuda del libro \"Jardines Colgantes\" puedo leer algo de este libro. Es la esencia de las teorías de Kagrenac sobre cómo uno podría crear un nuevo dios a través de la \"obediencia\" del Ehlnofey y usando los sagrados tonos sobro el Corazón de Lorkhan. Aunque es importante para los eruditos, sus teorías no parecían funcionar tal y como él pretendía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_DivineMetaphysics",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29930660914993263",
+    "prev_id": "15558252691775522761",
+    "next_id": "10804951137435793",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Desafortunadamente, no puedo leer el lenguaje Dwemer sin algún tipo de clave de traducción.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_DivineMetaphysics",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10804951137435793",
+    "prev_id": "29930660914993263",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este libro es precisamente una explicación de algunas de las teorías de Kagrenac. Podría estar horas explicándotelas, pero Kagrenac está muerto, y creo que sus teorías deben morir con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_DivineMetaphysics",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

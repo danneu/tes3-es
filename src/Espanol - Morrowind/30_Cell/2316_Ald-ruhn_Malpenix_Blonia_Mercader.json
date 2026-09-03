@@ -1,0 +1,3193 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Malpenix Blonia: Mercader",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1321040,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 138128,
+        "id": "malpenix blonia",
+        "temporary": false,
+        "translation": [
+          -385.0,
+          -550.0,
+          -115.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4699994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138129,
+        "id": "redoran guard male",
+        "temporary": false,
+        "translation": [
+          129.62721,
+          -259.50815,
+          -111.26082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138130,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            -1024.0,
+            -624.0,
+            -288.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Ald-ruhn, Sala del Consejo Redoran"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138131,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          256.0,
+          -64.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -608.0,
+            -1024.0,
+            -288.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Ald-ruhn, Sala del Consejo Redoran"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138132,
+        "id": "de_r_closet_01_malpeni1",
+        "temporary": true,
+        "translation": [
+          -584.0,
+          -579.0,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8833575
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 100,
+        "key": "key_malpenixblonia_01"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138133,
+        "id": "de_r_drawers_01_malpen1",
+        "temporary": true,
+        "translation": [
+          -687.0,
+          -396.0,
+          -79.329666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.69319
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138134,
+        "id": "de_r_chest_01_malpeni1",
+        "temporary": true,
+        "translation": [
+          -443.0,
+          -677.0,
+          -105.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2532938
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 100,
+        "key": "key_malpenixblonia_01"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138135,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          -525.0,
+          102.0,
+          -97.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7431865
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138136,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -464.7613,
+          141.26207,
+          -73.427895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.743185
+        ],
+        "scale": 1.2,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138137,
+        "id": "light_de_candle_17_64",
+        "temporary": true,
+        "translation": [
+          -293.207,
+          -562.6985,
+          -49.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138138,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -289.87912,
+          -611.6743,
+          -57.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.663184
+        ],
+        "scale": 1.2600001,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138139,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -233.17119,
+          -555.0691,
+          -57.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.763185
+        ],
+        "scale": 1.1,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138140,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -196.90317,
+          -668.14087,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.203185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138141,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -62.005974,
+          -639.98126,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7200002
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138142,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          129.0,
+          -525.0,
+          -100.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8631845
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138143,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          162.0,
+          -398.0,
+          -100.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.613183
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138144,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -38.0,
+          -671.0,
+          -2.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138145,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          71.0,
+          -615.0,
+          -52.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331833
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138146,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          79.0,
+          -614.0,
+          4.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138147,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -45.0,
+          -676.0,
+          -100.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138148,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -16.0,
+          -660.0,
+          -100.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138149,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          24.0,
+          -651.0,
+          -101.0332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3231854
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138150,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -32.0,
+          -670.0,
+          -42.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138151,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          158.0,
+          -471.0,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1799995
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138152,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          34.0,
+          -629.0,
+          -2.7050781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5499997
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138153,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          26.0,
+          -648.0,
+          -2.7050781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138154,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          23.0,
+          -634.0,
+          -2.7050781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.263184
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138155,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          38.0,
+          -643.0,
+          -2.7050781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.51
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138156,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          31.0,
+          -630.0,
+          -52.125977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.393183
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138157,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          50.0,
+          -641.0,
+          -52.125977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138158,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          43.0,
+          -624.0,
+          -52.125977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.773185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138159,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          37.0,
+          -645.0,
+          -52.125977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1131835
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138160,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          120.0,
+          -524.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7931843
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138161,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          127.0,
+          -503.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.073185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138162,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          139.0,
+          -493.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.57000005
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138163,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          161.0,
+          -463.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138164,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          146.0,
+          -434.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.99000007
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138165,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          140.0,
+          -543.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138166,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -539.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48000002
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138167,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          117.0,
+          -536.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.223185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138168,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          130.0,
+          -528.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.473185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138169,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          143.0,
+          -533.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4531837
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138170,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          147.0,
+          -519.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138171,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          135.0,
+          -516.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.05
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138172,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          125.0,
+          -512.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.143185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138173,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          150.0,
+          -510.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.163185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138174,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          138.0,
+          -506.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80999935
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138175,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          152.0,
+          -496.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138176,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          153.0,
+          -486.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.29
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138177,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          140.0,
+          -482.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7131844
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138178,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          157.0,
+          -474.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.51
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138179,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          144.0,
+          -470.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.203184
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138180,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          146.0,
+          -459.0,
+          -45.816525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.27
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138181,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          142.0,
+          -445.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2631845
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138182,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          154.0,
+          -446.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.813185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138183,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          167.0,
+          -448.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7499999
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138184,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          170.0,
+          -437.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138185,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          157.0,
+          -435.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0731845
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138186,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          156.0,
+          -421.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.53999996
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138187,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          171.0,
+          -423.0,
+          -45.86133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138188,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          172.0,
+          -412.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8931837
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138189,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          160.0,
+          -411.0,
+          -46.245117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2199998
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138190,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          163.0,
+          -395.0,
+          -45.99274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138191,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          177.0,
+          -398.0,
+          -45.99274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.623184
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138192,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          179.0,
+          -386.0,
+          -45.99274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138193,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          166.0,
+          -384.0,
+          -45.99274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4699998
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138194,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          130.0,
+          -534.0,
+          11.805664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.27
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138195,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          140.0,
+          -497.0,
+          11.805664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50999975
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138196,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          133.0,
+          -515.0,
+          11.805664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1931853
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138197,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          154.0,
+          -477.0,
+          -2.211914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138198,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          149.0,
+          -455.0,
+          -2.1103516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.96000004
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138199,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          158.0,
+          -442.0,
+          -2.1103516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138200,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          169.0,
+          -393.0,
+          -2.1103516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.72000027
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138201,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          157.0,
+          -418.0,
+          -2.1103516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.99000007
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138202,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          6.0,
+          -641.0,
+          -2.7050781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.623185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138203,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -12.0,
+          -654.0,
+          -2.1103516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138204,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          51.0,
+          -628.0,
+          -2.1103516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138205,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          170.0,
+          -433.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831843
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138206,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          71.0,
+          -620.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138207,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          55.0,
+          -626.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138208,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          88.0,
+          -607.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138209,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          39.0,
+          -619.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138210,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -644.0,
+          -44.6084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5200005
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138211,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          17.0,
+          -637.0,
+          -44.6084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.91
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138212,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          21.0,
+          -649.0,
+          -44.6084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7900002
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138213,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          9.0,
+          -658.0,
+          -44.6084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7900002
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138214,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          165.0,
+          -450.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.059999943
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138215,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          151.0,
+          -423.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138216,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          147.0,
+          -442.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.57
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138217,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          154.0,
+          -489.0,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2531838
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138218,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          138.0,
+          -463.0,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8899997
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138219,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          134.0,
+          -486.0,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138220,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -9.0,
+          -668.0,
+          -2.1103516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138221,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          44.0,
+          -640.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138222,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          60.0,
+          -606.0,
+          -100.4043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138223,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          9.0,
+          -658.0,
+          -101.0332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138224,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          2.0,
+          -642.0,
+          -101.0332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4031854
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138225,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          16.0,
+          -636.0,
+          -101.0332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500001
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138226,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          12.0,
+          -656.0,
+          -2.8066406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138227,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138228,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138229,
+        "id": "in_redoran_l_4way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138230,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138231,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -262.0,
+          -573.5665,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138232,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          150.0,
+          -463.0,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.963183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138233,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          19.0,
+          -644.0,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.803184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138234,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -572.0,
+          -53.0,
+          -79.91016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58681524
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138235,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138236,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -635.0,
+          -134.0,
+          -99.211075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6731853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138237,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -349.0,
+          -659.0,
+          -84.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2300005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138238,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138239,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -506.65128,
+          -261.7149,
+          -131.9583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "scale": 1.9100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138240,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -9.39511,
+          -79.814255,
+          -132.04086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "scale": 1.9100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138241,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -611.79663,
+          -109.394394,
+          -64.408226
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138242,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -650.1999,
+          -130.95029,
+          -54.57128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138243,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -670.69824,
+          -312.95377,
+          -112.14913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138244,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -633.1449,
+          -133.99896,
+          -54.44379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5581853
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138245,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -640.0674,
+          -143.38503,
+          -54.752388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37500006
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138246,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -626.4574,
+          -144.66336,
+          -54.44379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.14999866
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138247,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -643.943,
+          -108.10793,
+          -64.26631
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.29999894
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138248,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          -193.25055,
+          -341.77756,
+          -71.34931
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.408186
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138249,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -155.34166,
+          -300.9446,
+          -78.79026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138250,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          -112.171074,
+          -332.0329,
+          -88.56294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9495327
+        ],
+        "scale": 0.93000007,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138251,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          -160.54189,
+          -198.44008,
+          -83.848915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8749998
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138252,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -200.26224,
+          -162.58397,
+          -79.35021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6331854
+        ],
+        "scale": 1.13,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138253,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          -254.40498,
+          -145.3318,
+          -71.34933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05000019
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138254,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -310.78,
+          -162.132,
+          -74.292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.857325
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138255,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -103.25636,
+          -283.5012,
+          -90.902176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138256,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          -142.28447,
+          -248.16562,
+          -84.52082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138257,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -112.49395,
+          -203.75397,
+          -90.902176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138258,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -103.775,
+          -240.937,
+          -101.472
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9250982
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138259,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -133.73453,
+          -172.5277,
+          -101.47188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138260,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -154.56548,
+          -346.29895,
+          -105.02785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0500004
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138261,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -324.91214,
+          136.41476,
+          5.71537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138262,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -695.2981,
+          -363.8399,
+          -30.659313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138263,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -699.2441,
+          -400.3103,
+          -30.659313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.625
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138264,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -699.8536,
+          -384.56277,
+          -30.659313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138265,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          -290.1963,
+          -572.81506,
+          -57.718864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138266,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -295.04282,
+          -574.25916,
+          -57.72152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138267,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -295.21744,
+          -569.0133,
+          -57.72152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138268,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -290.1845,
+          -567.8872,
+          -57.7449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6750002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138269,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -301.66205,
+          -569.3899,
+          -57.7449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138270,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -299.9553,
+          -574.2195,
+          -57.7449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2250001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138271,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -289.0369,
+          -588.11487,
+          -57.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.663184
+        ],
+        "scale": 1.1600001,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138272,
+        "id": "ingred_bc_ampoule_pod",
+        "temporary": true,
+        "translation": [
+          -241.41794,
+          -641.44995,
+          -54.861664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9581857
+        ],
+        "scale": 0.66,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138273,
+        "id": "ingred_bc_ampoule_pod",
+        "temporary": true,
+        "translation": [
+          -243.51973,
+          -636.97327,
+          -54.26189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.82000005,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138274,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -242.71625,
+          -638.2539,
+          -57.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.163184
+        ],
+        "scale": 1.1800001,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138275,
+        "id": "ingred_ash_salts_01",
+        "temporary": true,
+        "translation": [
+          -235.34119,
+          -617.6106,
+          -56.91542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138276,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -236.08076,
+          -617.2258,
+          -57.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8631845
+        ],
+        "scale": 1.1800001,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138277,
+        "id": "ingred_bonemeal_01",
+        "temporary": true,
+        "translation": [
+          -231.38708,
+          -596.4398,
+          -56.76445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138278,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -232.26291,
+          -596.5104,
+          -57.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6381845
+        ],
+        "scale": 1.1,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138279,
+        "id": "ingred_chokeweed_01",
+        "temporary": true,
+        "translation": [
+          -232.3678,
+          -574.4236,
+          -57.012154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383185
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138280,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -233.24886,
+          -574.5227,
+          -57.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.763185
+        ],
+        "scale": 1.2,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138281,
+        "id": "ingred_raw_glass_01",
+        "temporary": true,
+        "translation": [
+          -270.31183,
+          -550.5493,
+          -57.74312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17499971
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138282,
+        "id": "ingred_raw_glass_01",
+        "temporary": true,
+        "translation": [
+          -257.97357,
+          -567.0576,
+          -57.74312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581854
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138283,
+        "id": "ingred_scales_01",
+        "temporary": true,
+        "translation": [
+          -232.59909,
+          -555.32324,
+          -56.389286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.233186
+        ],
+        "scale": 0.82000005,
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138284,
+        "id": "crate_01_armor_leather",
+        "temporary": true,
+        "translation": [
+          -119.58831,
+          -673.8405,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138285,
+        "id": "crate_01_iron_weapons",
+        "temporary": true,
+        "translation": [
+          -148.09943,
+          -680.51904,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138286,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          -185.84276,
+          -669.97217,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138287,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          382.7556,
+          361.7771,
+          -43.50116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138288,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          145.43428,
+          -320.67288,
+          5.9787407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138289,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -653.95374,
+          -12.670413,
+          5.71537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138290,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          154.26573,
+          158.13446,
+          5.9787407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138291,
+        "id": "com_chest_02_v_trader03",
+        "temporary": true,
+        "translation": [
+          -375.833,
+          176.715,
+          -106.087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "malpenix blonia",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75,
+        "trap": "burning touch"
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Malpenix Blonia: Mercader",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -7,
+          109,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -12,
+          -489,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -484,
+          -139,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -505,
+          -355,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          69,
+          -125,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -234,
+          -418,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -255,
+          45,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYVQEA2A4AAAAEAAAABgAAAAUDAgAAAAABAwAAAgAAAAUAMYXYZb2Z2cwsPCtf"
+  }
+]

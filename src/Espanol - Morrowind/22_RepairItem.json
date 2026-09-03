@@ -1,0 +1,92 @@
+[
+  {
+    "type": "RepairItem",
+    "flags": "",
+    "id": "hammer_repair",
+    "name": "Martillo de Armero Aprendiz",
+    "script": "",
+    "mesh": "m\\misc_hammer10.nif",
+    "icon": "m\\Tx_repair_A_01.tga",
+    "data": {
+      "weight": 4.0,
+      "value": 10,
+      "uses": 20,
+      "quality": 0.8
+    }
+  },
+  {
+    "type": "RepairItem",
+    "flags": "",
+    "id": "repair_grandmaster_01",
+    "name": "Martillo de Gran Maestro Armero",
+    "script": "",
+    "mesh": "m\\Repair_GrandMaster_01.nif",
+    "icon": "m\\Tx_repair_G_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 100,
+      "uses": 10,
+      "quality": 1.7
+    }
+  },
+  {
+    "type": "RepairItem",
+    "flags": "",
+    "id": "repair_journeyman_01",
+    "name": "Martillo de Armero Oficial",
+    "script": "",
+    "mesh": "m\\Repair_Journeyman_01.NIF",
+    "icon": "m\\Tx_repair_J_01.tga",
+    "data": {
+      "weight": 3.0,
+      "value": 20,
+      "uses": 20,
+      "quality": 1.0
+    }
+  },
+  {
+    "type": "RepairItem",
+    "flags": "",
+    "id": "repair_master_01",
+    "name": "Martillo de Maestro Armero",
+    "script": "",
+    "mesh": "m\\Repair_Master_01.nif",
+    "icon": "m\\Tx_repair_M_01.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 50,
+      "uses": 10,
+      "quality": 1.3
+    }
+  },
+  {
+    "type": "RepairItem",
+    "flags": "",
+    "id": "repair_prongs",
+    "name": "Tenazas de Reparación",
+    "script": "",
+    "mesh": "m\\misc_prongs00.nif",
+    "icon": "m\\misc_prongs00.tga",
+    "data": {
+      "weight": 2.5,
+      "value": 6,
+      "uses": 25,
+      "quality": 0.5
+    }
+  },
+  {
+    "type": "RepairItem",
+    "flags": "",
+    "id": "repair_secretmaster_01",
+    "name": "Martillo de Sirollus Saccus",
+    "script": "",
+    "mesh": "m\\Repair_SecretMaster_01.nif",
+    "icon": "m\\Tx_repair_S_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 200,
+      "uses": 10,
+      "quality": 2.0
+    }
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Monte Kand",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        11,
+        -5
+      ]
+    },
+    "region": "Molag Mar Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 227469,
+        "id": "ex_cave_door_01",
+        "temporary": false,
+        "translation": [
+          93581.59,
+          -39427.64,
+          6443.8613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8828416
+        ],
+        "scale": 1.12,
+        "destination": {
+          "translation": [
+            3703.4744,
+            4324.122,
+            13916.574
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Monte Kand, Caverna"
+        }
+      }
+    ]
+  }
+]

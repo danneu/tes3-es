@@ -1,0 +1,1026 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Valenvaryon, Cabaña de Umug",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2433814,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        25,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        43,
+        43,
+        0
+      ],
+      "fog_color": [
+        22,
+        35,
+        37,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 39268,
+        "id": "umug gro-mashnar",
+        "temporary": false,
+        "translation": [
+          159.414,
+          717.23517,
+          -433.74844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39269,
+        "id": "snaglak gro-yak",
+        "temporary": false,
+        "translation": [
+          -379.09634,
+          886.37445,
+          -433.64
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831869
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39270,
+        "id": "in_strong_vaultdoor00",
+        "temporary": false,
+        "translation": [
+          -64.001,
+          104.001,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -5567.262,
+            152433.2,
+            2402.309
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.9005899
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39271,
+        "id": "Com_Chest_11_arms_orcis",
+        "temporary": true,
+        "translation": [
+          294.259,
+          1090.7559,
+          -432.129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183554
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39272,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -16.800148,
+          1255.4192,
+          -435.52225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39273,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          121.55297,
+          1194.9424,
+          -435.52225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39274,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -362.26926,
+          1205.6195,
+          -435.52225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39275,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -218.60896,
+          1258.2439,
+          -435.52225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831878
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39276,
+        "id": "light_de_candle_08",
+        "temporary": true,
+        "translation": [
+          -591.4745,
+          1028.5327,
+          -366.1221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39277,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -570.176,
+          1039.8088,
+          -369.56577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39278,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -577.8625,
+          1004.13153,
+          -371.3213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5000002
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39279,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -555.93054,
+          1026.1428,
+          -379.5564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39280,
+        "id": "barrel_02_Ingred",
+        "temporary": true,
+        "translation": [
+          347.32407,
+          725.5593,
+          -384.0832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39281,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          278.1125,
+          643.23206,
+          -412.9981
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39282,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          304.79922,
+          589.0675,
+          -414.92648
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39283,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          328.91647,
+          656.8048,
+          -384.11353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39284,
+        "id": "light_de_candle_12",
+        "temporary": true,
+        "translation": [
+          -595.4794,
+          714.7043,
+          -377.90878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39285,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -533.23706,
+          616.873,
+          -381.6909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5999997
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39286,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -573.77747,
+          704.6709,
+          -381.14224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999993
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39287,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -569.91797,
+          602.2685,
+          -377.30795
+        ],
+        "rotation": [
+          4.683187,
+          5.3831863,
+          4.3831873
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39288,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          129.25563,
+          431.95804,
+          -416.26794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0999985
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39289,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -557.50146,
+          631.4185,
+          -375.71957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39290,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -577.77466,
+          672.3047,
+          -375.548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39291,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -564.21625,
+          688.89966,
+          -378.2477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39292,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -537.35376,
+          633.2221,
+          -379.04373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39293,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -592.38165,
+          633.0028,
+          -366.53046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39294,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -586.7783,
+          621.077,
+          -366.53046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39295,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -577.1577,
+          633.0822,
+          -366.53046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39296,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -591.70264,
+          646.7826,
+          -365.63596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39297,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          50.239,
+          385.03,
+          -416.092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "umug gro-mashnar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39298,
+        "id": "light_com_candle_06",
+        "temporary": true,
+        "translation": [
+          347.10242,
+          722.9369,
+          -345.02414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39299,
+        "id": "in_stronghold_dome00",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          832.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39300,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -571.3658,
+          1024.5833,
+          -416.1835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39301,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          -573.5349,
+          652.7869,
+          -414.05887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39302,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -506.53226,
+          638.44794,
+          -433.14285
+        ],
+        "rotation": [
+          0.0,
+          4.7831883,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39303,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -537.5297,
+          699.5722,
+          -428.49692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4901161e-08
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39304,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          193.5497,
+          865.0206,
+          -447.38702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39305,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          -286.28494,
+          532.5325,
+          -447.35022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.529202
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39306,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -564.658,
+          954.5102,
+          -428.2705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39307,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -510.96915,
+          1062.937,
+          -407.16846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39308,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          356.75323,
+          204.0904,
+          -368.33032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39309,
+        "id": "Light_tikilamp",
+        "temporary": true,
+        "translation": [
+          -169.74068,
+          1011.2473,
+          -345.11917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39310,
+        "id": "Light_tikilamp",
+        "temporary": true,
+        "translation": [
+          -433.92334,
+          530.5534,
+          -345.11917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39311,
+        "id": "Light_tikilamp",
+        "temporary": true,
+        "translation": [
+          52.988834,
+          813.6066,
+          -345.11917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39312,
+        "id": "Light_tikilamp",
+        "temporary": true,
+        "translation": [
+          -42.367714,
+          296.94833,
+          -345.2612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3327174
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39313,
+        "id": "Light_tikilamp",
+        "temporary": true,
+        "translation": [
+          -219.64882,
+          294.33337,
+          -345.2612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.032719
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39314,
+        "id": "Light_tikilamp",
+        "temporary": true,
+        "translation": [
+          -318.25027,
+          804.7868,
+          -345.43112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3327174
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Valenvaryon, Cabaña de Umug",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 16
+    },
+    "points": [
+      {
+        "location": [
+          -127,
+          141,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -127,
+          354,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -173,
+          549,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          27,
+          663,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          151,
+          581,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -382,
+          468,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -496,
+          829,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -370,
+          647,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -435,
+          1066,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -290,
+          987,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -91,
+          1071,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          130,
+          909,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          285,
+          799,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          226,
+          1074,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          24,
+          1161,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -222,
+          1126,
+          -448
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY7QIAAsQJD3CpqwH8/yehwxZbrBS1FD+7g1KhdDPiArtwc06G1zAvdXLg5XgRFQBnyPIi8AdzM5lt3sgX8k2V2U0WC876ktnMLDvz7TKbKgXYNdM8kN9QWdzM2s78B1AE"
+  }
+]

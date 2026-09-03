@@ -1,0 +1,1002 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Mina Vassir Didanat",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10463229282785017276",
+    "prev_id": "",
+    "next_id": "1344824692509722339",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "avon oran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si sabes dónde está la mina, habla con Dram Bero. O si no deseas tratar con él, habla con Velanda Omani. Son conocidos por mantener su palabra y ambos estarían interesados en esta mina.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1344824692509722339",
+    "prev_id": "10463229282785017276",
+    "next_id": "4081238923086422672",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Oh? ¡Qué interesante!. Lástima que Vassir-Didanat esté fuera de mi jurisdicción. Puede que quieras hablar con Velanda Omani o Dram Bero.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4081238923086422672",
+    "prev_id": "1344824692509722339",
+    "next_id": "284132693274101951",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, haré que alguien investigue. Te prometo que obtendrás una sustanciosa gratificación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_VassirDidanat 120"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "284132693274101951",
+    "prev_id": "4081238923086422672",
+    "next_id": "139671557866151995",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy decepcionada. Pensé que sabías dónde estaba Vassir-Didanat.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "139671557866151995",
+    "prev_id": "284132693274101951",
+    "next_id": "306627143044228623",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, te prometo que obtendrás grandes riquezas. Estas cosas lleva tiempo organizarlas, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "306627143044228623",
+    "prev_id": "139671557866151995",
+    "next_id": "161808103282845795",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debiste haber hablado conmigo en vez de eso. Te hubiese prometido más que sólo un arma.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161808103282845795",
+    "prev_id": "306627143044228623",
+    "next_id": "1945422767199527075",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debiste haber hablado conmigo en vez de eso. Te hubiese prometido mucho más que Velanda Omani.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1945422767199527075",
+    "prev_id": "161808103282845795",
+    "next_id": "1637516755341926555",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás insinuando que conoces la localización de Vassir-Didanat? Te prometo que tendrás grandes riquezas si me dices dónde está esta mina... Hagas lo que hagas, ni comentes ni una palabra con Dram Bero o Velanda Omani.",
+    "filters": [],
+    "script_text": "Choice \"Le dices la localización de Vassir-Didanat.\" 1 \"No te interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1637516755341926555",
+    "prev_id": "1945422767199527075",
+    "next_id": "238932080655311548",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Creo que este Hacha de Batalla Daédrica te será de alguna utilidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"daedric battle axe\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "238932080655311548",
+    "prev_id": "1637516755341926555",
+    "next_id": "14569272131398421066",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hm. Un arma contundente... Tengo este Bastón Daédrico. Quizás no sea del todo lo que estabas buscando, pero es de la más alta calidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"daedric staff\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14569272131398421066",
+    "prev_id": "238932080655311548",
+    "next_id": "31882766643491381",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo justo lo que necesitas. Una Katana Daédrica. Se rumorea que es de manufactura Akaviriana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"daedric katana\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31882766643491381",
+    "prev_id": "14569272131398421066",
+    "next_id": "10599176632402013147",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "También me gusta mantener una distancia con mis enemigos. Por favor toma este Arco Largo Daédrico con mi gratitud.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"daedric long bow\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10599176632402013147",
+    "prev_id": "31882766643491381",
+    "next_id": "307422442440019203",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo un Wakizashi Daédrico. Se rumorea que es Akaviriana. Tómalo con mi gratitud.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"daedric wakizashi\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "307422442440019203",
+    "prev_id": "10599176632402013147",
+    "next_id": "269415533761331770",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ocurre que tengo una Lanza Daédrica. No se puede encontrar en todo Vvardenfell una lanza mejor, te lo aseguro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"daedric spear\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "269415533761331770",
+    "prev_id": "307422442440019203",
+    "next_id": "188801559104318126",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos. Eso técnicamente no está en mi jurisdicción, pero aún puedo hacer uso de su conocimiento. Siento que te mereces alguna compensación... ¿Qué tipo de arma usas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_VassirDidanat 110\r\nChoice \"Hacha.\" 3 \"Contundente.\" 4 \"Espada Larga.\" 5 \"Arcos.\" 6 \"Espada Corta.\" 7 \"Lanza.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188801559104318126",
+    "prev_id": "269415533761331770",
+    "next_id": "17724129031279515986",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, tú también la estás buscando, ¿eh? Bien, si la encuentras, podría darte algo en señal de mi gratitud. No un pago, por supuesto, sino un obsequio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17724129031279515986",
+    "prev_id": "188801559104318126",
+    "next_id": "201511621782468417",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm... Entonces le hablaste a Nevena Ules sobre la mina. ¿Te ha pagado ya? No, puedo decir por tu expresión que no lo ha hecho. La próxima vez habla conmigo. Estoy seguro de que podría haber hecho una oferta mejor.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "201511621782468417",
+    "prev_id": "17724129031279515986",
+    "next_id": "2881033611569920706",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has hecho un hombre felíz, %PCName. oficialmente no puedo extraer el ebano por mí mismo, pero este conocimiento será muy útil.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2881033611569920706",
+    "prev_id": "201511621782468417",
+    "next_id": "1789822518849917070",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me alegra que la mina haya sido redescubierta... Pero la próxima vez, habla antes conmigo. Estoy seguro de que podría haberte hecho una oferta mejor.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1789822518849917070",
+    "prev_id": "2881033611569920706",
+    "next_id": "9955158783081828813",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mina de Vassir-Didanat ha estado ilocalizable durante muchos años. ¿Conocerías tú, quizás, la localización de esta mina?",
+    "filters": [],
+    "script_text": "Choice \"Le dices el emplazamiento de Vassir-Didanat.\" 1 \"No te interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9955158783081828813",
+    "prev_id": "1789822518849917070",
+    "next_id": "3108017399551917627",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Así que has estado allí? ¿Y todavía hay ebano? Tendré que enviar a alguien para a investigar de inmediato para confirmar tu historia, aunque confío en tí. Toma estos 2000 draques con mi gratitud.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_VassirDidanat 100\r\nPlayer->AddItem Gold_001 2000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3108017399551917627",
+    "prev_id": "9955158783081828813",
+    "next_id": "22297264691622816357",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por supuesto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22297264691622816357",
+    "prev_id": "3108017399551917627",
+    "next_id": "1118019892192832578",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, lo oí. Sólo deseo que me permitieses hacer una oferta similar antes de que se lo dijeses a Nevena Ules. No se puede confiar en ella.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1118019892192832578",
+    "prev_id": "22297264691622816357",
+    "next_id": "216679015233752914",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, lo oí. Sólo deseo que me permitieses hacer una oferta similar antes de que se lo dijeses a Dram Bero.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "216679015233752914",
+    "prev_id": "1118019892192832578",
+    "next_id": "14233316292523211999",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, me has hecho bastante felíz hablándome de Vassir-Didanat. Solía ser una de las minas más productivas de Vvardenfell, y es mucho más fácil llegar allí que a las minas más cercanas a la Montaña Roja.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14233316292523211999",
+    "prev_id": "216679015233752914",
+    "next_id": "160703273550458691",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vassir-Didanat? Solía ser una famosa mina de ebano, pero actualmente se desconoce su emplazamiento. Está en los archivos que pagaré a quien sea 2000 draques por información sobre Vassir-Didanat.",
+    "filters": [],
+    "script_text": "Choice \"Le dices el emplazamiento de Vassir-Didanat.\" 1 \"No te interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "160703273550458691",
+    "prev_id": "14233316292523211999",
+    "next_id": "576932167290605878",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora, Feudo del Consejo Hlaalu",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si conoces el emplazamiento de la mina, quizás deberías hablar con Dram Bero en Vivec o con Velanda Omani en su plantación al este de Vivec. He oído que Nevena Ules también está buscando esta mina, pero si tratas con ella, asegúrate de conseguir el pago por adelantado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "576932167290605878",
+    "prev_id": "160703273550458691",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿La mina de ebano? Fue abandonada hace mucho tiempo y se desconoce su emplazamiento. Supuestamente uno de los mineros invocó a un Daedra... Pero quizás deberías hablar con Nileno Dorvayn en el Feudo del Consejo Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_VassirDidanat",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

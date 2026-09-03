@@ -1,0 +1,2176 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Sala de Cerveceros y Pescadores de San Olms",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1516077,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        45,
+        34,
+        23,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 15817,
+        "id": "moroni uvelas",
+        "temporary": false,
+        "translation": [
+          307.5059,
+          -33.63288,
+          -104.80899
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15818,
+        "id": "relvese velni",
+        "temporary": false,
+        "translation": [
+          410.8937,
+          -258.4752,
+          -112.506165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15819,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -1728.0,
+            -1248.0,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.3561945
+          ],
+          "cell": "Vivec, Planta Central de San Olms"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15820,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          896.0,
+          -320.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -992.0,
+            -1024.0,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Vivec, Planta Central de San Olms"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15821,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -144.3603,
+          -314.9718,
+          56.019623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15822,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          383.5436,
+          34.275684,
+          35.582684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15823,
+        "id": "barrel_01_drinks",
+        "temporary": true,
+        "translation": [
+          -183.92856,
+          42.766663,
+          -28.14
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15824,
+        "id": "barrel_01_drinks",
+        "temporary": true,
+        "translation": [
+          -186.49956,
+          12.677671,
+          -94.629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2847097
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15825,
+        "id": "barrel_01_drinks",
+        "temporary": true,
+        "translation": [
+          -149.39465,
+          56.23691,
+          -94.629166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5853977
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15826,
+        "id": "barrel_01_drinks",
+        "temporary": true,
+        "translation": [
+          -210.64006,
+          59.06609,
+          -94.629166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4022124
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15827,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          555.78534,
+          65.74736,
+          -20.359358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1495557
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15828,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          556.0377,
+          70.68624,
+          -62.231815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3327417
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15829,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          513.41504,
+          67.12827,
+          -20.359364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2336296
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15830,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          492.5879,
+          68.90538,
+          -20.359364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8504446
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15831,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          471.26,
+          67.7821,
+          -20.35936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1495557
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15832,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          450.7966,
+          68.9564,
+          -20.359364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1170843
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15833,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          450.751,
+          65.981705,
+          22.500465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0168145
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15834,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          472.1341,
+          66.8811,
+          22.500465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.63363
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15835,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          493.35706,
+          66.21929,
+          22.500465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9504445
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15836,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          513.7909,
+          66.92311,
+          22.500465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.416815
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15837,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          533.83215,
+          65.87997,
+          22.500465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0584073
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15838,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          553.67957,
+          66.46419,
+          22.500465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.38982362
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15839,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          321.33527,
+          67.340096,
+          21.364285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15840,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          309.07034,
+          68.59331,
+          21.364285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.633629
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15841,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          284.02463,
+          68.80381,
+          21.364285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15842,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          296.28955,
+          67.55058,
+          21.364285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.916815
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15843,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          259.96143,
+          68.32005,
+          21.364285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15844,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          272.22635,
+          67.06682,
+          21.364285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7831857
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15845,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          322.39868,
+          70.1948,
+          -19.06736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.816814
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15846,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          291.43112,
+          69.76047,
+          -19.06736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2168145
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15847,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          262.20746,
+          69.586235,
+          -19.067362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.416815
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15848,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          257.87485,
+          -89.97175,
+          -51.18155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.066371
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15849,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          273.713,
+          -99.37989,
+          -63.085526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15850,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          346.6976,
+          -92.81804,
+          -55.567898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1831863
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15851,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          210.35126,
+          61.86477,
+          18.114105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1831863
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15852,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          225.61612,
+          61.534805,
+          18.114107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831864
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15853,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          241.62704,
+          60.828373,
+          18.114107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831864
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15854,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          208.26239,
+          64.63605,
+          -24.74572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1831863
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15855,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          221.04256,
+          62.78512,
+          -24.745716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1831863
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15856,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          233.13612,
+          64.94502,
+          -24.745718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831864
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15857,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          245.62627,
+          61.743362,
+          -24.745722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831864
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15858,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          215.36612,
+          64.93602,
+          -98.23685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15859,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          238.56732,
+          65.52015,
+          -98.23683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15860,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          259.99506,
+          64.17158,
+          -98.23683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15861,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          282.61697,
+          66.70806,
+          -98.23683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15862,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          306.20413,
+          63.785984,
+          -98.23684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483186
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15863,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          304.74103,
+          64.84467,
+          -57.12601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15864,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          290.1687,
+          64.99418,
+          -57.12601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15865,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          276.31448,
+          65.90198,
+          -57.126007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15866,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          262.6542,
+          66.33299,
+          -57.126007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15867,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          249.19272,
+          66.1735,
+          -57.126007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15868,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          234.62039,
+          66.323006,
+          -57.126007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15869,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          534.99725,
+          70.803856,
+          -62.231815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3327417
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15870,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          514.1837,
+          71.168564,
+          -62.231808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3327417
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15871,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          449.95303,
+          63.599396,
+          -98.236824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15872,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          472.03894,
+          63.582535,
+          -98.23684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15873,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          495.50638,
+          63.93788,
+          -98.236824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15874,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          518.43713,
+          63.852047,
+          -98.236824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831854
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15875,
+        "id": "chest_small_01_gold_25",
+        "temporary": true,
+        "translation": [
+          307.876,
+          -88.75,
+          -56.677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 30
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15876,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15877,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15878,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15879,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15880,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15881,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15882,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          -144.48738,
+          -343.787,
+          64.18375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15883,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          64.0,
+          43.357155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15884,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          880.595,
+          104.51916,
+          -69.65721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15885,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15886,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15887,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15888,
+        "id": "in_velothismall_cap_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15889,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15890,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15891,
+        "id": "Furn_Com_RM_Bar_01",
+        "temporary": true,
+        "translation": [
+          591.9947,
+          -96.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15892,
+        "id": "Furn_Com_RM_Bar_01",
+        "temporary": true,
+        "translation": [
+          192.0,
+          -96.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15893,
+        "id": "Furn_Com_RM_Bar_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -96.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15894,
+        "id": "Furn_Com_RM_Bar_04",
+        "temporary": true,
+        "translation": [
+          527.9947,
+          -96.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15895,
+        "id": "Furn_Com_RM_Bar_04",
+        "temporary": true,
+        "translation": [
+          384.0,
+          -96.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15896,
+        "id": "Furn_Com_RM_Bar_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          -96.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15897,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          501.6192,
+          66.16319,
+          -36.40642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15898,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          267.40613,
+          65.96893,
+          -36.406433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15899,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          384.4495,
+          -44.969677,
+          -130.6209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15900,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          382.9165,
+          -256.0,
+          -129.4274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15901,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -231.5596,
+          -349.15723,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15902,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          763.6648,
+          -161.97748,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15903,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15904,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -25.558933,
+          43.05412,
+          -110.208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2994099
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15905,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          242.04248,
+          -108.853355,
+          -34.762047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15906,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -132.49808,
+          4.142501,
+          -105.07616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000004
+        ],
+        "scale": 1.3800001,
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15907,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -54.17418,
+          63.17298,
+          -107.69667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9750006
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15908,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -98.27146,
+          59.817436,
+          -101.74822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7415931
+        ],
+        "scale": 1.3100001,
+        "owner": "moroni uvelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15909,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          40.69965,
+          -256.0,
+          -129.8135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15910,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          24.442024,
+          -42.91773,
+          -71.95902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15911,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          24.442024,
+          39.52185,
+          -71.95902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15912,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -22.528687,
+          -46.599716,
+          -110.208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3825955
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15913,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          42.659306,
+          -2.3036594,
+          50.46186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15914,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          71.4745,
+          -2.4307432,
+          58.626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15915,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -352.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15916,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -1.6186597,
+          -161.51077,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15917,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -348.43228,
+          -240.21822,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15918,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          763.6648,
+          -352.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15919,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -352.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15920,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          576.23206,
+          -93.73883,
+          -27.441162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "scale": 0.65000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15921,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          575.9058,
+          -94.98411,
+          -62.976788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "scale": 0.64000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15922,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          576.23206,
+          -93.73883,
+          -27.441162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.65000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15923,
+        "id": "furn_com_pm_stool_02",
+        "temporary": true,
+        "translation": [
+          383.26456,
+          64.068634,
+          -110.5238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15924,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          525.40125,
+          -95.474976,
+          -63.215263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 1.7800001,
+        "owner": "moroni uvelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15925,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          730.21216,
+          -256.0,
+          -129.4274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15926,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          192.39093,
+          16.654663,
+          -109.10512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8825955
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15927,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          165.05081,
+          -8.892096,
+          -61.888424
+        ],
+        "rotation": [
+          0.0,
+          0.20000002,
+          0.0
+        ],
+        "scale": 1.22,
+        "owner": "moroni uvelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15928,
+        "id": "Flora_BC_podplant_04",
+        "temporary": true,
+        "translation": [
+          572.7304,
+          -94.38882,
+          -5.1360006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831877
+        ],
+        "owner": "moroni uvelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15929,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          572.4537,
+          -94.629425,
+          29.801645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Sala de Cerveceros y Pescadores de San Olms",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 9
+    },
+    "points": [
+      {
+        "location": [
+          209,
+          -252,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          264,
+          -10,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          457,
+          -4,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          546,
+          -4,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          458,
+          -233,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          810,
+          -254,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -89,
+          -270,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -259,
+          -225,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -260,
+          -45,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYrQEAVAIQAAAABAAAAAYAAAACAAAAAQAAAAMCAAIAAAAFBwgAAAAHAAAABQBTpQALbmaNG/hlkwk="
+  }
+]

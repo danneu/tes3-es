@@ -1,0 +1,125 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Corprusarium",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER",
+      "grid": [
+        23140,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "sunlight_color": [
+        75,
+        50,
+        25,
+        0
+      ],
+      "fog_color": [
+        100,
+        90,
+        0,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 103071,
+        "id": "ex_t_door_02",
+        "temporary": false,
+        "translation": [
+          22.0,
+          -1352.0,
+          202.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            100.0,
+            -212.0,
+            -332.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Torre de Tel Fyr, Salón de Onyx"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 160501,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          0.0,
+          1892.0,
+          250.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            5244.0,
+            2420.0,
+            12184.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Entrañas del Corprusarium"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 160502,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          -1532.0,
+          3176.0,
+          634.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            3716.0,
+            1142.0,
+            12570.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Entrañas del Corprusarium"
+        }
+      }
+    ]
+  }
+]

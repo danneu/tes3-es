@@ -1,0 +1,138 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hit",
+    "dialogue_type": "Voice"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1732794482128125050",
+    "prev_id": "",
+    "next_id": "20663142531895113518",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\ww\\scrm.mp3",
+    "text": "¡Groaarr!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Werewolf",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20663142531895113518",
+    "prev_id": "1732794482128125050",
+    "next_id": "2308412121727532",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\ww\\roar.mp3",
+    "text": "¡Graaaul!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Werewolf",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2308412121727532",
+    "prev_id": "20663142531895113518",
+    "next_id": "299702217312473358",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\ww\\moan.mp3",
+    "text": "¡Grrrr!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Werewolf",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,569 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Casa Redoran",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1799429480260485692",
+    "prev_id": "",
+    "next_id": "299011057147519792",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los kanes de las Grandes Casas son llamados 'consejeros.' Los kanes de la Casa Redoran se reúnen en un gran caparazón de cangrejo, en un lugar llamado Ald'ruhn. Debes encontrar a estos consejeros y persuadirles para que te nombren Adalid. Sé poco de la gente sedentaria. Debes ir allí y aprender por tí mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2-6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "299011057147519792",
+    "prev_id": "1799429480260485692",
+    "next_id": "3783243222989215017",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran es una de las tres Grandes Casas Dunmer de Vvardenfell, un grupo muy serio y honorable. Es difícil para un extranjero unirse y ascender en sus rangos, pero las Grandes Casas están donde está el poder en Morrowind. Habla con los consejeros Redoran si quieres convertirte en simpatizante Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3783243222989215017",
+    "prev_id": "299011057147519792",
+    "next_id": "26999160593007611872",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los consejeros Redoran me han confiado la responsabilidad de examinar a aquellos que desean servir a nuestra Casa. ¿Deseas unirte a la Casa Redoran?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26999160593007611872",
+    "prev_id": "3783243222989215017",
+    "next_id": "670414601669930868",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres unirte a la Casa Redoran, habla con Neminda en la Sala del Consejo Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "neminda",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "670414601669930868",
+    "prev_id": "26999160593007611872",
+    "next_id": "28759293172000416246",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nosotros los de la Casa Redoran tenemos el honor de servir a la más grande y noble de las Casas, pues somos los justos guerreros y defensores hereditarios de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28759293172000416246",
+    "prev_id": "670414601669930868",
+    "next_id": "3928156852427029580",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pertenezco a  la Casa Redoran y sirvo honorablemente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3928156852427029580",
+    "prev_id": "28759293172000416246",
+    "next_id": "2634931182762212319",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Son los verdaderos guerreros de los antiguos Dunmer. Aunque la Casa Hlaalu ha adoptado muchas de las formas del Imperio, tengo más respeto por los guerreros de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2634931182762212319",
+    "prev_id": "3928156852427029580",
+    "next_id": "283543506370632668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran es una de las tres Grandes Casas de Vvardenfell. Los Redoran hablan y hablan y hablan acerca del deber, el honor, la piedad y el rol adecuado en la vida. Nosotros los Telvanni tenemos un enfoque más pragmático.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "283543506370632668",
+    "prev_id": "2634931182762212319",
+    "next_id": "2754126843069618725",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran es una de las tres Grandes Casas en Vvardenfell. Los Redoran son honorables y justos en sus tratos con otras casas, pero no tienen el sentido para los negocios. Nosotros los de la Casa Hlaalu comprendemos el poder de la riqueza y no reflexionamos sobre la moralidad día tras día.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2754126843069618725",
+    "prev_id": "283543506370632668",
+    "next_id": "2745711705685714074",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran es una de las tres Grandes Casas de Vvardenfell. Los Redoran premian el deber, la seriedad y la piedad. Creen que una vida descuidada y negligente no es una vida digna. Si quieres saber más, ve a Ald'ruhn, su sede de poder.",
+    "filters": [],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2745711705685714074",
+    "prev_id": "2754126843069618725",
+    "next_id": "8621243691392818650",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran es una de las tres Grandes Casas Dunmer con posesiones en Vvardenfell. Los Redoran premian el deber, la seriedad y la piedad. El deber es para con el honor propio y para la familia y clan. La seriedad es la formalidad esencial de la vida. La vida es dura, y los acontecimientos deben ser juzgados, aguantados y reflejados con el debido cuidado y vehemencia. La piedad es respeto a los dioses y las virtudes que representan. Una vida descuidada y negligente no es una vida digna.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8621243691392818650",
+    "prev_id": "2745711705685714074",
+    "next_id": "20348240961637681",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran es una de las tres Grandes Casas de Vvardenfell. Los Redoran premian el deber, la seriedad y la piedad. Creen que una vida descuidada y negligente no es una vida digna. Si quieres saber más, ve a Ald'ruhn, su sede de poder.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20348240961637681",
+    "prev_id": "8621243691392818650",
+    "next_id": "216213992263422694",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sala del Consejo Redoran está aquí en Ald'ruhn bajo Skar. Ve allí si quieres saber más sobre la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "216213992263422694",
+    "prev_id": "20348240961637681",
+    "next_id": "112354195106317942",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald'ruhn está considerada una ciudad Redoran, aún cuando sólo unos pocos ciudadanos pertenecen realmente a  la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "112354195106317942",
+    "prev_id": "216213992263422694",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "Vivec, Redoran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, este es el Cantón Redoran de Vivec, aunque si tienes negocios con la Casa Redoran, deberías viajar a Ald'ruhn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,1813 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Caldera, Barraca Minera",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4160,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        64,
+        16,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 110617,
+        "id": "in_com_trapbottom_01",
+        "temporary": false,
+        "translation": [
+          173.948,
+          -516.397,
+          151.65405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0400001,
+        "destination": {
+          "translation": [
+            -1.178344,
+            -611.2758,
+            553.6006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.300001
+          ],
+          "cell": "Caldera, Barraca Minera"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110618,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          -168.07442,
+          -831.7961,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -23063.76,
+            10045.185,
+            1042.457
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.499385
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110619,
+        "id": "in_com_traptop_01",
+        "temporary": false,
+        "translation": [
+          6.13,
+          -522.579,
+          465.811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            113.796326,
+            -599.8857,
+            111.99987
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.7831862
+          ],
+          "cell": "Caldera, Barraca Minera"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110620,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          -196.772,
+          -476.397,
+          560.877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -23417.637,
+            10516.991,
+            1348.4287
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.0831866
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110621,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -147.54259,
+          -641.64624,
+          70.41923
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.52500004
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110622,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -160.86845,
+          -644.70135,
+          70.41923
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110623,
+        "id": "active_com_bunk_01",
+        "temporary": true,
+        "translation": [
+          -248.01137,
+          -826.48065,
+          535.961
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110624,
+        "id": "active_com_bunk_01",
+        "temporary": true,
+        "translation": [
+          99.58184,
+          -822.16406,
+          535.961
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110625,
+        "id": "active_com_bunk_01",
+        "temporary": true,
+        "translation": [
+          -64.79046,
+          -537.8454,
+          95.99979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110626,
+        "id": "active_com_bunk_01",
+        "temporary": true,
+        "translation": [
+          249.05177,
+          -825.3822,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110627,
+        "id": "com_closet_01_g1",
+        "temporary": true,
+        "translation": [
+          267.317,
+          -577.5428,
+          113.80202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110628,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          43.268692,
+          -771.4387,
+          90.69978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110629,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          83.144844,
+          -857.5129,
+          90.69978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110630,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -5.392206,
+          -927.6208,
+          136.84079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110631,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          75.07062,
+          -828.11536,
+          90.69978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110632,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          81.57946,
+          -793.9788,
+          90.69978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110633,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          41.660187,
+          -813.853,
+          90.69978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110634,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          43.902405,
+          -853.0629,
+          90.69977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110635,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          14.339552,
+          -938.33746,
+          136.84073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110636,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          45.718582,
+          -884.27313,
+          94.0536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110637,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          49.846035,
+          -788.29095,
+          94.0536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110638,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          67.884155,
+          -803.10767,
+          94.0536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110639,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          54.77203,
+          -825.8054,
+          94.0536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110640,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -32.958866,
+          -934.7247,
+          140.19455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110641,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          68.44084,
+          -869.18646,
+          94.0536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110642,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          82.57543,
+          -848.57245,
+          88.72252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9707963
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110643,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          43.60309,
+          -762.1072,
+          88.72252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37079614
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110644,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          37.18367,
+          -805.29114,
+          88.72252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.753982
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110645,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          80.3912,
+          -835.7314,
+          88.72252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.470796
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110646,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          40.11448,
+          -845.5096,
+          88.72252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.070796154
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110647,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          87.33395,
+          -805.64813,
+          88.72252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7539825
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110648,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          64.4258,
+          -844.0367,
+          94.0536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110649,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -48.08162,
+          -922.2835,
+          140.19455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110650,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          87.02659,
+          -891.763,
+          103.90702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110651,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          100.518394,
+          -793.29974,
+          36.39931
+        ],
+        "rotation": [
+          1.5707964,
+          5.883186,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110652,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          9.809679,
+          -941.8437,
+          211.59671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110653,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -1.4030361,
+          -929.7243,
+          211.2881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110654,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -13.823137,
+          -936.44977,
+          211.2881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110655,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -48.142853,
+          -930.4086,
+          211.46922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110656,
+        "id": "misc_com_iron_ladle",
+        "temporary": true,
+        "translation": [
+          -8.50717,
+          -918.4506,
+          53.313663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.99999994
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110657,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          2.0494735,
+          -704.08124,
+          228.93828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110658,
+        "id": "bk_notetocalderamages",
+        "temporary": true,
+        "translation": [
+          -98.265,
+          -951.848,
+          176.07
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110659,
+        "id": "light_logpile10",
+        "temporary": true,
+        "translation": [
+          110.05361,
+          -621.50836,
+          488.19977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110660,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          192.0,
+          -576.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110661,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          -63.99951,
+          -576.0004,
+          31.999786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110662,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          -832.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110663,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          192.00049,
+          -832.0004,
+          31.999786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110664,
+        "id": "in_c_thatch_room_pcorner",
+        "temporary": true,
+        "translation": [
+          -196.77206,
+          -828.3967,
+          464.87665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110665,
+        "id": "in_c_thatch_room_pcorner",
+        "temporary": true,
+        "translation": [
+          -196.77206,
+          -572.3968,
+          464.87665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110666,
+        "id": "in_c_thatch_room_pcorner",
+        "temporary": true,
+        "translation": [
+          59.228058,
+          -572.3968,
+          464.87665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110667,
+        "id": "in_c_thatch_room_pcorner",
+        "temporary": true,
+        "translation": [
+          59.228058,
+          -828.3967,
+          464.87665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110668,
+        "id": "in_c_djamb_stone_square",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          -832.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110669,
+        "id": "furn_com_p_table_01",
+        "temporary": true,
+        "translation": [
+          62.928303,
+          -829.8111,
+          60.503788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110670,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          17.371096,
+          -833.9782,
+          50.623222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4707963
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110671,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          118.975975,
+          -839.02106,
+          50.62322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6707964
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110672,
+        "id": "furn_com_p_shelf_03",
+        "temporary": true,
+        "translation": [
+          -21.66169,
+          -937.3337,
+          180.08301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110673,
+        "id": "furn_com_p_shelf_03",
+        "temporary": true,
+        "translation": [
+          -21.66169,
+          -937.3337,
+          118.66177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110674,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          -13.246832,
+          -913.7601,
+          76.10087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110675,
+        "id": "in_c_doorframe_01",
+        "temporary": true,
+        "translation": [
+          -196.77206,
+          -460.39676,
+          592.8768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110676,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -247.23695,
+          -613.15753,
+          501.30096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5561947
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110677,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -262.61737,
+          -668.1101,
+          492.62164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110678,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          -98.15735,
+          -956.25446,
+          194.4592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999993
+        ],
+        "scale": 0.53000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110679,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          319.95123,
+          -821.3498,
+          177.36652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110680,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          132.79428,
+          -958.798,
+          175.97734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110681,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          134.39658,
+          -629.1952,
+          747.2478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110682,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          188.90472,
+          -767.2002,
+          560.7464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110683,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          186.39114,
+          -878.6,
+          559.7233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110684,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -730.07587,
+          -1104.8396,
+          681.9632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110685,
+        "id": "miner's pick",
+        "temporary": true,
+        "translation": [
+          -287.67776,
+          -674.7252,
+          521.0926
+        ],
+        "rotation": [
+          0.0,
+          0.034906585,
+          0.19987687
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 400,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110686,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          3.8013723,
+          -538.6875,
+          165.328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110687,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          251.0941,
+          -891.6163,
+          70.93177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.741593
+        ],
+        "scale": 1.1600001,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110688,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          251.0941,
+          -891.6163,
+          165.32849
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.741593
+        ],
+        "scale": 1.2,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110689,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          3.4268608,
+          -542.1019,
+          70.93177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2800001,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110690,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          88.83116,
+          -480.84796,
+          500.13107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.175
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110691,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          142.66254,
+          -504.91693,
+          506.4769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1800001,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110692,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -250.71834,
+          -898.1436,
+          510.43225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.591593
+        ],
+        "scale": 1.1600001,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110693,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          99.380325,
+          -892.1095,
+          511.0613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.525
+        ],
+        "scale": 1.1400001,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110694,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          100.135,
+          -891.419,
+          605.699
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "scale": 1.1400001,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110695,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -248.39915,
+          -896.5457,
+          605.6992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.741593
+        ],
+        "scale": 1.1800001,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110696,
+        "id": "com_chest_01_pos",
+        "temporary": true,
+        "translation": [
+          230.731,
+          -692.515,
+          48.67
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0839968
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110697,
+        "id": "com_chest_01_pos",
+        "temporary": true,
+        "translation": [
+          -153.99,
+          -631.152,
+          48.67
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7577677
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110698,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -157.82668,
+          -617.66455,
+          80.71228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110699,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -158.122,
+          -630.987,
+          79.491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6754424
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110700,
+        "id": "com_closet_01_g1",
+        "temporary": true,
+        "translation": [
+          -69.68565,
+          -898.78235,
+          546.679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110701,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          63.948174,
+          -718.78973,
+          30.222721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.44
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110702,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -71.780205,
+          -761.501,
+          463.0343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110703,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -193.59357,
+          -618.6942,
+          165.79462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110704,
+        "id": "ex_nord_win_02",
+        "temporary": true,
+        "translation": [
+          -193.28874,
+          -524.9519,
+          164.83167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110705,
+        "id": "bk_CalderaRecordBook1",
+        "temporary": true,
+        "translation": [
+          -248.1165,
+          -669.50433,
+          523.13165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 0.77000004,
+        "owner": "stlennius vibato",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110706,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -273.342,
+          -683.513,
+          555.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110707,
+        "id": "key_calderaslaves_01",
+        "temporary": true,
+        "translation": [
+          85.06117,
+          -768.4524,
+          88.07797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6299988
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Caldera, Barraca Minera",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -111,
+          -829,
+          31
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -66,
+          -666,
+          33
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          106,
+          -672,
+          33
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          159,
+          -550,
+          35
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -167,
+          -547,
+          465
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -126,
+          -801,
+          465
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          15,
+          -662,
+          465
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYJQEAyAwAAAABAAIDBgAAAAUAAAAEBAAAAAUAAAAEACAfyPeS2QDg"
+  }
+]

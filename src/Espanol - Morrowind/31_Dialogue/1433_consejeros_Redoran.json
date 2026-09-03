@@ -1,0 +1,295 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "consejeros Redoran",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "46662122842887030",
+    "prev_id": "",
+    "next_id": "25759346779414877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve a Ald'ruhn, la ciudad principal de los Redoran. Dicen que el consejo se reúne bajo el caparazón de un cangrejo Emperador gigante. Los Redoran son orgullosos y arrogantes, conocidos por ser grandes guerreros y grandes adoradores del Tribunal. Debido a que aman al  Templo y a Vivec, no pueden quererte a tí. Los guerreros del Templo odian las profecías Nerevarine y te matarán si te ven. Ten cuidado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25759346779414877",
+    "prev_id": "46662122842887030",
+    "next_id": "42414593202123354",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bolvyn venim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Incluso si consigues que los consejeros estén de tu parte, les vetaré. Preferiría morir que ver deshonrada  la Casa Redoran por un extranjero.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42414593202123354",
+    "prev_id": "25759346779414877",
+    "next_id": "313867236248843459",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quizás si consultas la edición reciente del Libro Rojo de la Gran Casa Redoran, verás que enumera a los actuales consejeros Redoran y sus residencias.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranBook",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "313867236248843459",
+    "prev_id": "42414593202123354",
+    "next_id": "207924979163721176",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los consejeros Redoran están entre los más distinguidos y honorables Dunmer de Morrowind. Aquí. Quizás te gustaría revisar una edición reciente del Libro Rojo de la Gran Casa Redoran. Enumera a los actuales consejeros Redoran y sus residencias.",
+    "filters": [],
+    "script_text": "Player->AddItem \"bk_RedBook426\" 1\r\nJournal B5_RedoranBook 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "207924979163721176",
+    "prev_id": "313867236248843459",
+    "next_id": "11560326981415026465",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has asesinado a uno de los Consejeros Redoran. No te prestaré ayuda alguna.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "RedoranMurdered",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11560326981415026465",
+    "prev_id": "207924979163721176",
+    "next_id": "104471515838016293",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Actualmente los Consejeros Redoran somos yo mismo, Athyn Sarethi, el Maestro Supremo Bolvyn Venim, Garisa Llethri, Hlaren Ramoran, Brara Morvayn y Miner Arobar. ¿No conseguistes un Libro Rojo de la Gran Casa Redoran?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranBook",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "104471515838016293",
+    "prev_id": "11560326981415026465",
+    "next_id": "27375101302218828398",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Actualmente los Consejeros Redoran somos yo mismo, Athyn Sarethi, el Maestro Supremo Bolvyn Venim, Garisa Llethri, Hlaren Ramoran, Brara Morvayn y Miner Arobar. Por favor toma esta copia del Libro Rojo. Enumera cada uno de los consejeros y dónde residen actualmente.",
+    "filters": [],
+    "script_text": "Player->AddItem \"bk_RedBook426\" 1\r\nJournal B5_RedoranBook 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27375101302218828398",
+    "prev_id": "104471515838016293",
+    "next_id": "22336237631390313514",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Deberías consultar la edición reciente del Libro Rojo de la Gran Casa Redoran. Enumera a los actuales consejeros Redoran y sus residencias.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranBook",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22336237631390313514",
+    "prev_id": "27375101302218828398",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes una edición reciente del Libro Rojo de la Gran Casa Redoran. Enumera a los actuales consejeros Redoran y sus residencias.",
+    "filters": [],
+    "script_text": "Player->AddItem \"bk_RedBook426\" 1\r\nJournal B5_RedoranBook 1"
+  }
+]

@@ -1,0 +1,1759 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "en libertad",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199641425381905494",
+    "prev_id": "",
+    "next_id": "981612079163648130",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eleedal_lei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, liberaré a los demás. Pronto volveremos al Pantano Negro.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_SlaveRebellion",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "981612079163648130",
+    "prev_id": "199641425381905494",
+    "next_id": "18195562447755",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eleedal_lei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ahora soy libre. Liberaré a los demás y les guiaré de vuelta al Pantano Negro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HT_SlaveRebellion 50\r\nPlayer->RemoveItem \"key_abebaalslaves_01\" 1\r\nAddItem \"key_abebaalslaves_01\" 1\r\nSet slaveStatus to 3\r\nSet FreedSlavesCounter to FreedSlavesCounter + 10\r\nModDisposition 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18195562447755",
+    "prev_id": "981612079163648130",
+    "next_id": "1313830142681810318",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eleedal_lei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si me liberas, liberaré al resto de esclavos que queden aquí y cuidaré de ellos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1313830142681810318",
+    "prev_id": "18195562447755",
+    "next_id": "1942430040302163712",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eleedal_lei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado la llave?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "key_abebaalslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres sus esposas y le das la llave.\" 1 \"Pasas del tema.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1942430040302163712",
+    "prev_id": "1313830142681810318",
+    "next_id": "626832206718828325",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eleedal_lei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres liberarnos busca la llave de nuestras esposas. Tiene que estar en algún lugar, aquí en la mina de huevos, o en Tel Branora.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "626832206718828325",
+    "prev_id": "1942430040302163712",
+    "next_id": "300681198467613390",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me liberaste, %PCName. ¿Estás en los Lámparas Gemelas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "FreedSlavesCounter",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "300681198467613390",
+    "prev_id": "626832206718828325",
+    "next_id": "2112269131757221074",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me liberaste, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2112269131757221074",
+    "prev_id": "300681198467613390",
+    "next_id": "2615847683142510678",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dahleena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí, %Name es libre! Eres un buen amigo de %Name. Dahleena se irá cuando las lunas estén en su lugar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Set slaveStatus to 3\r\nSet FreedSlavesCounter to FreedSlavesCounter + 1\r\nModDisposition 50\r\nJournal HR_CalderaDisrupt 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2615847683142510678",
+    "prev_id": "2112269131757221074",
+    "next_id": "57342934926223481",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí, %Name es libre! Eres un buen amigo de %Name.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Set slaveStatus to 3\r\nSet FreedSlavesCounter to FreedSlavesCounter + 1\r\nModDisposition 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "57342934926223481",
+    "prev_id": "2615847683142510678",
+    "next_id": "303214343264320459",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ahora soy libre. Gracias, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Set slaveStatus to 3\r\nSet FreedSlavesCounter to FreedSlavesCounter + 1\r\nModDisposition 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "303214343264320459",
+    "prev_id": "57342934926223481",
+    "next_id": "2847517866258810790",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%Name lo siente mucho. Por favor, no castigues al pobre %Name.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2847517866258810790",
+    "prev_id": "303214343264320459",
+    "next_id": "267091420155215554",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Por favor, perdóname.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "267091420155215554",
+    "prev_id": "2847517866258810790",
+    "next_id": "2590123069223445779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Hlormaren",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_hlormarenslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2590123069223445779",
+    "prev_id": "267091420155215554",
+    "next_id": "226398648182778706",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. No hay esperanza para nosotros.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "226398648182778706",
+    "prev_id": "2590123069223445779",
+    "next_id": "1720321173178261542",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Kudanat",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_kudanatslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1720321173178261542",
+    "prev_id": "226398648182778706",
+    "next_id": "2411283323124512985",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Yakanalit",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_yakanalitslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2411283323124512985",
+    "prev_id": "1720321173178261542",
+    "next_id": "2693921643411530513",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Posada Pasarela",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. No hay esperanza para nosotros.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2693921643411530513",
+    "prev_id": "2411283323124512985",
+    "next_id": "712011242789727655",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Sinsibadon",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_sinsibadonslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "712011242789727655",
+    "prev_id": "2693921643411530513",
+    "next_id": "530232165429289",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Minabi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_minabislaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "530232165429289",
+    "prev_id": "712011242789727655",
+    "next_id": "3072424924240316428",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Huevos Abebaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestro líder, Eleedal-Lei nos llevará a la libertad.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_SlaveRebellion",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3072424924240316428",
+    "prev_id": "530232165429289",
+    "next_id": "2772326544705429552",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Huevos Abebaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, no hay necesidad. Ya estamos todos libres. Habla con nuestro líder, Eleedal-Lei, y únete a nosotros en esta rebelión de esclavos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2772326544705429552",
+    "prev_id": "3072424924240316428",
+    "next_id": "19111110603127916876",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Zainsipilu",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_zainsipiluslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19111110603127916876",
+    "prev_id": "2772326544705429552",
+    "next_id": "11723330318197440",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hides_his_foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ahora soy libre.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps3",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11723330318197440",
+    "prev_id": "19111110603127916876",
+    "next_id": "22181768139641505",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hides_his_foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás aquí para liberarme? ¿Deberíamos viajar juntos?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps3",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22181768139641505",
+    "prev_id": "11723330318197440",
+    "next_id": "520421455239399130",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hides_his_foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dejarme en libertad? No, soy viejo y no podría valerme por mí mismo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "520421455239399130",
+    "prev_id": "22181768139641505",
+    "next_id": "20269221682313710349",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gah_julan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_drenplantationslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20269221682313710349",
+    "prev_id": "520421455239399130",
+    "next_id": "1511598931222410982",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Plantación Dren",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_drenplantationslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1511598931222410982",
+    "prev_id": "20269221682313710349",
+    "next_id": "1364230960270223245",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Habinbaes",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_habinbaesslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1364230960270223245",
+    "prev_id": "1511598931222410982",
+    "next_id": "19690135432027614893",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Assarnud",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_assarnudslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19690135432027614893",
+    "prev_id": "1364230960270223245",
+    "next_id": "79436122621222157",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. No hay esperanza para nosotros.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "79436122621222157",
+    "prev_id": "19690135432027614893",
+    "next_id": "807030795185926776",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Shushan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_shushanslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "807030795185926776",
+    "prev_id": "79436122621222157",
+    "next_id": "294747312583227810",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Rotheran, Coliseo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_rotheranslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "294747312583227810",
+    "prev_id": "807030795185926776",
+    "next_id": "219561677132301495",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Addamasartus",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_addamasartusslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "219561677132301495",
+    "prev_id": "294747312583227810",
+    "next_id": "1064131682241792852",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Zebabi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_zebabislaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1064131682241792852",
+    "prev_id": "219561677132301495",
+    "next_id": "28110259223086024144",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Hinnabi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_hinnabislaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28110259223086024144",
+    "prev_id": "1064131682241792852",
+    "next_id": "344923501556916651",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llaals ores",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, no hay escapatoria. Tendrás que hablar con el maestro esclavista si quieres liberar algún esclavo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_telaruhnslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "344923501556916651",
+    "prev_id": "28110259223086024144",
+    "next_id": "452829757792223617",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Aruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, no hay escapatoria.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_telaruhnslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "452829757792223617",
+    "prev_id": "344923501556916651",
+    "next_id": "30650113062954514459",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_calderaslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30650113062954514459",
+    "prev_id": "452829757792223617",
+    "next_id": "294360691158826692",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Planta de Canalización Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_vivectelvannislaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "294360691158826692",
+    "prev_id": "30650113062954514459",
+    "next_id": "41722152871713897",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Panat",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_panatslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "41722152871713897",
+    "prev_id": "294360691158826692",
+    "next_id": "624284792753415499",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Saturan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "key_saturanslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "624284792753415499",
+    "prev_id": "41722152871713897",
+    "next_id": "7242622142754312",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Suran, Mercado de Esclavos de Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, no hay escapatoria.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7242622142754312",
+    "prev_id": "624284792753415499",
+    "next_id": "5625301911022612026",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Branora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, no hay escapatoria.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5625301911022612026",
+    "prev_id": "7242622142754312",
+    "next_id": "28146221662688417841",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Shushishi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "key_shushishislaves",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28146221662688417841",
+    "prev_id": "5625301911022612026",
+    "next_id": "44754633117727424",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Sha-Adnius",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "key_shaadniusslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "44754633117727424",
+    "prev_id": "28146221662688417841",
+    "next_id": "619617600177165678",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Assarnud",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "key_assarnudslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "619617600177165678",
+    "prev_id": "44754633117727424",
+    "next_id": "31183117942325532704",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Aharunartus",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. ¿Me dejarás en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "key_aharunartusslaves_01",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Abres las esposas.\" 1 \"No le haces caso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31183117942325532704",
+    "prev_id": "619617600177165678",
+    "next_id": "306708653098526208",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿En libertad? ¿Dejas a %Name en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice \"Pones en libertad a tu esclavo.\" 1 \"No lo liberas.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "306708653098526208",
+    "prev_id": "31183117942325532704",
+    "next_id": "939528842654827543",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Libre? ¿Me estás dejando en libertad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice \"Pones en libertad a tu esclavo.\" 1 \"No lo liberas.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "939528842654827543",
+    "prev_id": "306708653098526208",
+    "next_id": "5161469619064654",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%Name no puede ser liberado sin la llave.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5161469619064654",
+    "prev_id": "939528842654827543",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes que encontrar la llave de estas esposas antes de que pueda ser liberado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

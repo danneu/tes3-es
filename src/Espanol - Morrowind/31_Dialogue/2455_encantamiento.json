@@ -1,0 +1,223 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "encantamiento",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234261118832512224",
+    "prev_id": "",
+    "next_id": "202642100038582712",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡¡¡No puedo esperar para poner mis manos alrededor del cuello de esa bruja!!!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_ParalyzedBarbarian",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "202642100038582712",
+    "prev_id": "234261118832512224",
+    "next_id": "311899330412314427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ahhh! ¡Bruja asquerosa! ¡Colgaré sus huesos de mi barba! ¡Me bañaré en sus lágrimas!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_ParalyzedBarbarian",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_ParalyzedBarbarian",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "311899330412314427",
+    "prev_id": "202642100038582712",
+    "next_id": "26937280761915621216",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes honor, %PCName. Soy un hombre de buena reputación entre mi gente. Mi padre y el padre de mi padre, y su padre antes que él,  habían hecho cantar canciones de sus proezas, y yo no seré diferente. En general desconfío de las pociones, pero tráeme una de un alquimista acreditado, libérame de este cautiverio y te daré una gratificación. ¡Entonces partiré a esa puta en dos!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "AddTopic \"poción de Curar Enfermedad Común\"\r\nJournal \"MV_ParalyzedBarbarian\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26937280761915621216",
+    "prev_id": "311899330412314427",
+    "next_id": "31356304912056132193",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes un hechizo para curar esta afección? Si es un truco, extraño, tuyo será el segundo cuello que parta en dos. No importa. Adelante con tu hechizo... No podría estar peor de lo que estoy ahora. Trátame justamente, %PCName, y te daré una gratificación. ¡Hisin Profundo-Raed tendrá su venganza!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "AddTopic \"hechizo de Curar Enfermedad\"\r\nJournal \"MV_ParalyzedBarbarian\" 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31356304912056132193",
+    "prev_id": "26937280761915621216",
+    "next_id": "2062532424175718236",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bah! ¡Me desharé de esta enfermedad a través de la pura fuerza de voluntad! Sería mejor que te fueses extraño, pues cuando me libere, querré probar el filo de mi hacha, y tu cuello me vendrá que ni pintado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_ParalyzedBarbarian\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2062532424175718236",
+    "prev_id": "31356304912056132193",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Una inmunda bruja me ha infectado con alguna enfermedad encantada, dejándome clavado en este punto. Ella lo llamó Embrujo Marchito. ¡Corrupta seductora! Yo era su escolta; ella era una gran mujer, amable... ya sabes. Entonces la condenada bruja me lanzó un conjuro, dejándome aquí parado, casi desnudo, para mostrar mi escarnio al mundo. ¡Hisin Profundo-Raed no está acostumbrado a que se burlen de él, extraño! ¡Mancharé el suelo con sus entrañas!",
+    "filters": [],
+    "script_text": "Journal \"MV_ParalyzedBarbarian\" 20\r\nChoice \"Puedo ayudarte. Encontraré una poción que cure tu paralización.\" 1 \"Debería poder curar tu paralización con un hechizo.\" 2 \"Lo siento, no hay nada que pueda hacer por tí. Simplemente tendrás que esperar hasta que se disipe.\" 3"
+  }
+]

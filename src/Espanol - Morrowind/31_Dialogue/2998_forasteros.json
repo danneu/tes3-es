@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "forasteros",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1318717699281111796",
+    "prev_id": "",
+    "next_id": "15178186931163915306",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No nos gustan mucho los forasteros en Morrowind. Este es nuestro país y no nos gusta que los forasteros vengan y saqueen nuestras tierras y nuestros tesoros y nos digan qué hacer o cómo vivir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15178186931163915306",
+    "prev_id": "1318717699281111796",
+    "next_id": "2296212524318044191",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No nos gustan mucho los forasteros en Morrowind. Los Dunmer somos un pueblo orgulloso y tenemos buenas razones para malquerer a las demás razas. Y, por ello, no nos gustan los Dunmer foráneos; Elfos Oscuros nacidos y criados con la costumbre Imperial que no saben qué es ser un Dunmer de pura casta. Algunos nos acostumbramos a los forasteros. Algunos hasta nos gustan y los adoptamos en nuestras Grandes Casas. Pero no es fácil. Lleva tiempo y esfuerzo ganarse la confianza de un nativo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2296212524318044191",
+    "prev_id": "15178186931163915306",
+    "next_id": "188656986213454511",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No nos gustan mucho los forasteros en Morrowind. Este es nuestro país y no nos gusta que los forasteros vengan y saqueen nuestras tierras y nuestros tesoros y nos digan qué hacer o cómo vivir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188656986213454511",
+    "prev_id": "2296212524318044191",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A la mayoría de nativos Dunmer no les gustan los forasteros. Los Dunmer son un pueblo orgulloso y miran por encima del hombro las demás razas y culturas. Particularmente les disgustan los Dunmer foráneos; Elfos Oscuros nacidos y criados a lo Imperial que no saben lo que es ser un Dunmer de pura casta. Los forasteros pueden ser aceptados en Morrowind, incluso adoptados en las Grandes Casas. Hay hasta un Nórdico en el Consejo de la Casa Hlaalu. Pero lleva tiempo y esfuerzo ganarse la confianza de un nativo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Balmora"
+  }
+]

@@ -1,0 +1,1733 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Casa de Tauryon",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        11609,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        58,
+        44,
+        31,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        89,
+        45,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 140099,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -11344.816,
+            53822.77,
+            2480.5732
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.5331855
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140100,
+        "id": "light_de_paper_lantern_01",
+        "temporary": true,
+        "translation": [
+          8.264966,
+          209.20918,
+          110.14307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140101,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          32.618782,
+          509.94293,
+          -88.55627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140102,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          98.76403,
+          492.43512,
+          -120.007614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140103,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          111.93931,
+          480.8814,
+          -118.31257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140104,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          104.62532,
+          486.3736,
+          -112.70351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140105,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          219.76353,
+          475.00574,
+          -78.54259
+        ],
+        "rotation": [
+          0.39999992,
+          6.0831857,
+          5.883186
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140106,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -212.80789,
+          372.61118,
+          -87.39267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "tauryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140107,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -172.41727,
+          422.50827,
+          -83.784966
+        ],
+        "rotation": [
+          5.782989,
+          0.30019662,
+          4.983628
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140108,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -45.655,
+          514.754,
+          -88.496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140109,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -49.054314,
+          530.4984,
+          -88.495766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140110,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -34.673874,
+          525.79663,
+          -88.495766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140111,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -4.000398,
+          520.72144,
+          -71.79891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140112,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -22.189241,
+          503.17813,
+          -72.34547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.400001
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140113,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          55.809574,
+          0.6944806,
+          -67.5699
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140114,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          59.00404,
+          15.6750555,
+          -67.5699
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140115,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          43.699867,
+          12.320666,
+          -67.5699
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000003
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140116,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          20.306448,
+          2.9352002,
+          -67.725464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 1.4000001,
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140117,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -22.383875,
+          20.57011,
+          -67.54756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 1.44,
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140118,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          3.023366,
+          130.19194,
+          -68.03207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140119,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          219.50717,
+          223.72493,
+          -55.804974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140120,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          210.61836,
+          324.0749,
+          -123.37958
+        ],
+        "rotation": [
+          0.0,
+          4.714134,
+          5.983186
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140121,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          218.5227,
+          292.96884,
+          -44.231377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140122,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          232.874,
+          366.079,
+          -123.57864
+        ],
+        "rotation": [
+          1.5184364,
+          0.0,
+          0.29670596
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140123,
+        "id": "de_drawers_02_fclothes4",
+        "temporary": true,
+        "translation": [
+          -271.578,
+          -71.255,
+          -78.115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283038
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140124,
+        "id": "light_de_candle_19",
+        "temporary": true,
+        "translation": [
+          -262.29788,
+          -132.57129,
+          -18.89941
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "tauryon",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140125,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          212.44827,
+          -182.32576,
+          17.03376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140126,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          277.556,
+          -74.993,
+          3.382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140127,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          259.78854,
+          -119.220184,
+          3.382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4838243
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140128,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          254.43942,
+          -91.96394,
+          3.382236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140129,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          233.06078,
+          -150.85393,
+          8.6392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140130,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          214.42795,
+          -178.93755,
+          -39.401608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140131,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          264.1292,
+          -79.75242,
+          -41.086243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140132,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          251.67787,
+          -109.747025,
+          -41.729828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140133,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          227.74393,
+          -143.97281,
+          -40.85664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140134,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          244.95645,
+          -138.89104,
+          -41.04483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140135,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          204.78029,
+          -177.83017,
+          -88.01808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140136,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          210.9618,
+          -166.20769,
+          -87.960045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140137,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          222.31747,
+          -182.358,
+          -88.13534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140138,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          214.97636,
+          -195.9246,
+          -87.67402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140139,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          223.9076,
+          -147.96547,
+          -86.841736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.68235
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140140,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          246.34044,
+          -145.45879,
+          -86.84502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140141,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          233.68652,
+          -168.65622,
+          -87.15213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140142,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          263.05676,
+          -92.73106,
+          -75.73305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140143,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -232.9315,
+          -186.24939,
+          -86.39983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1800001,
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140144,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -268.09915,
+          174.57574,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.633185
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140145,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          287.69684,
+          348.79956,
+          12.713615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140146,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          275.4589,
+          369.61636,
+          12.713615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140147,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          269.3262,
+          355.00693,
+          12.713615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140148,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          290.39163,
+          313.20486,
+          0.9942684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140149,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          292.38083,
+          327.12656,
+          0.9942684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140150,
+        "id": "Com_Sack_02_Gold_05",
+        "temporary": true,
+        "translation": [
+          260.06992,
+          446.76282,
+          -105.0554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140151,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          278.55695,
+          395.47104,
+          -121.04122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140152,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -9.24689,
+          -1.2379056,
+          -49.575
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140153,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -296.7319,
+          105.7182,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140154,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -110.363396,
+          -310.10297,
+          -110.20816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999996
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140155,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -148.73013,
+          -270.5213,
+          -66.91331
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140156,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140157,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -165.07254,
+          237.74533,
+          7.755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7840214
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140158,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -260.47684,
+          225.24698,
+          7.7546654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140159,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          84.2816,
+          225.18901,
+          193.12584
+        ],
+        "rotation": [
+          6.0831857,
+          0.1,
+          1.4707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140160,
+        "id": "furn_de_rope1_01",
+        "temporary": true,
+        "translation": [
+          2.729739,
+          214.94632,
+          170.5406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140161,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -83.50901,
+          233.80936,
+          187.79361
+        ],
+        "rotation": [
+          6.0831857,
+          0.1,
+          1.4707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140162,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          306.59912,
+          71.867485,
+          -115.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.00076055527
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140163,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          299.44342,
+          70.471,
+          -104.71123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.00076055527
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140164,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          292.29004,
+          70.96786,
+          -115.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.00076055527
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140165,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          277.88016,
+          70.91598,
+          -115.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.00076055527
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140166,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          285.0656,
+          69.70159,
+          -104.71123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.00076055527
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140167,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          265.30695,
+          81.92015,
+          -106.706
+        ],
+        "rotation": [
+          0.0,
+          3.8833575,
+          1.4992378
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140168,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140169,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140170,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          204.69989,
+          275.27313,
+          -93.82007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140171,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          295.19812,
+          269.80576,
+          -104.302635
+        ],
+        "rotation": [
+          4.7263517,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140172,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          313.71878,
+          154.30038,
+          -95.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8500004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140173,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          244.85643,
+          -133.04224,
+          -52.454506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140174,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -6.997471,
+          -136.39972,
+          -130.89595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140175,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          297.59354,
+          357.40796,
+          -13.306477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140176,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -147.43654,
+          -267.19324,
+          -97.58621
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140177,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          205.24452,
+          282.0428,
+          -45.05406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5250002
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140178,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          205.4019,
+          300.8829,
+          -44.63739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5250002
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140179,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          191.30272,
+          300.6153,
+          -58.683296
+        ],
+        "rotation": [
+          0.0,
+          4.908186,
+          0.425
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140180,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          205.13791,
+          264.46484,
+          -56.04422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140181,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -306.18182,
+          208.71991,
+          -71.34933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000004
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140182,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -320.19617,
+          154.14261,
+          -69.70377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.358185
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140183,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          114.652306,
+          317.94223,
+          -95.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140184,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -348.29565,
+          -460.0321,
+          -38.431366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.026991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140185,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -51.002,
+          4.695,
+          -66.1433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "tauryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140186,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          127.684044,
+          -288.07645,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140187,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          123.57295,
+          -288.62222,
+          -53.11515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 1.7400001
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Casa de Tauryon",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          0,
+          -292,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          156,
+          -77,
+          -118
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -132,
+          -81,
+          -118
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          180,
+          87,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -177,
+          105,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          25,
+          336,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYVQEA2A4AAAABAAAAAgACAAAAAwABAAAABAUFBAAAAAUAQ2U5Kt+hsgajDAAJ"
+  }
+]

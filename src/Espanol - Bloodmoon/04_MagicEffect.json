@@ -1,0 +1,89 @@
+[
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonWolf",
+    "icon": "s\\Tx_S_Smmn_Wolf.dds",
+    "texture": "vfx_summon.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 30.0,
+      "flags": "",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonBear",
+    "icon": "s\\Tx_S_Smmn_Bear.dds",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 30.0,
+      "flags": "",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonBoneWolf",
+    "icon": "s\\Tx_S_Smmn_Bonewolf.dds",
+    "texture": "vfx_summon.tga",
+    "bolt_sound": "conjuration bolt",
+    "cast_sound": "conjuration cast",
+    "hit_sound": "conjuration hit",
+    "area_sound": "conjuration area",
+    "cast_visual": "",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 30.0,
+      "flags": "",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  }
+]

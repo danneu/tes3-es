@@ -1,0 +1,92 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Intranquilidad en Cyrodiil",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1121113346871521373",
+    "prev_id": "",
+    "next_id": "165843760212649393",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "jobasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cosas están mal para los hombres y los Khajiitas. Las provincias guerrean unas con otras, sin oler nunca al enemigo común en su entorno. El Imperio extiende sus tropas por todas partes con las ordenes estrictas de no hacer nada. Los niños ya no respetan a sus mayores. La gente ya no respeta la ley. La corrupción está por todas partes. No hay héroes como había en los días de la abuela de Jobasha. Todo este alboroto acerca de la dolencia del Emperador es simplemente un síntoma.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "165843760212649393",
+    "prev_id": "1121113346871521373",
+    "next_id": "231787716240629886",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Uriel Septim nunca fue un Emperador fuerte. Y ahora por fin se muere de viejo y enfermo. La muerte de un cobarde. Dicen que Ocato es el que toma las decisiones, que los herederos de Uriel son en verdad Daedra o cambia-formas creados por Jagar Tharn, que el Emperador podría retirar las Legiones para tratar de protegerse. Algunos generales de las Legiones tiene un ojo puesto en Uriel Septim y el otro en el trono. En tiempos como éstos, sólo los Gremios Imperiales con firmes aliados sobrevivirán.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "231787716240629886",
+    "prev_id": "165843760212649393",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Uriel Septim está enfermo, y los magos dicen que su heredero, Geldall Septim, y los más jóvenes de los Septims, Enman y Ebel, no son más que dobles emplazados durante el mandato de Jagar Tharn como Mago de Combate Imperial. Dicen que la Guardia cargó contra una muchedumbre que demandaba la destrucción de los falsos herederos... muchos fueron asesinados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

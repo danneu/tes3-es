@@ -1,0 +1,224 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "asistirte",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11016256622464821366",
+    "prev_id": "",
+    "next_id": "8060462293325662",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es cosa tuya. Estaré aquí por si me necesitas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8060462293325662",
+    "prev_id": "11016256622464821366",
+    "next_id": "2591630579206528409",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Suena bien. Movámonos. Saenus tendrá que encargarse de esos otros recados que el Capitán Carius nos encargó. Estoy lista para algo de acción.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal BM_Smugglers 35\r\nset artoriachosen to 1\r\n\"saenus lusius\"->Disable\r\nAiFollow Player 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2591630579206528409",
+    "prev_id": "8060462293325662",
+    "next_id": "1928528572316672149",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, el Capitán dijo algo sobre algunos contrabandistas. ¿Te apetece aplastar algunos cráneos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Choice \"Me gustaría que trabajaras conmigo.\" 3 \"No estoy seguro de con quíen trabajaré.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1928528572316672149",
+    "prev_id": "2591630579206528409",
+    "next_id": "1148019762642926972",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como desees. Si cambias de opinión, por favor házmelo saber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1148019762642926972",
+    "prev_id": "1928528572316672149",
+    "next_id": "267842343004024640",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Gaea Artoria tendrá que llevar a cabo las otras tareas que el Capitán Carius tenía hoy para mí, pero no importa. ¡Encontremos a esos canallas!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal BM_Smugglers 30\r\nset luciuschosen to 1\r\n\"gaea artoria\"->Disable\r\nAiFollow Player 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "267842343004024640",
+    "prev_id": "1148019762642926972",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah sí, ese anillo de contrabando. El Capitán Carius mencionó algo. Me encantaría ayudar. Aunque admito que no soy el más hábil con la espada, creo que puedo guiarte en este enigma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Choice \"Me gustaría que trabajaras conmigo.\" 1 \"No estoy seguro de con quién trabajaré.\" 2"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Las Siete Maldiciones",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26247323472996427214",
+    "prev_id": "",
+    "next_id": "17130149481805813704",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu copia de 'Las Siete Maldiciones' apoya nuestras suposiciones al interpretar los versos. En breve: Siete maldiciones vienen de la Casa Dagoth, o la Casa Dwemer, o ambas. Fuego y ceniza vienen de la Montaña Roja. La carne es corprus. Fantasmas, Semilla y Desesperación son inciertos, pero la Maldición-de-Sueños parece referirse a casos recientes de enfermedad del alma y ataques de Durmientes en las ciudades.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; \r\nJournal \"A2_4_MiloGone\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17130149481805813704",
+    "prev_id": "26247323472996427214",
+    "next_id": "32192118222595624495",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "primera maldición, Maldición-de-Fuego\r\nsegunda maldición, Maldición-de-Ceniza\r\ntercera maldición, Maldición-de-Carne\r\ncuarta maldición, Maldición-de-Fantasmas\r\nquinta maldición, Maldición-de-Semilla\r\nsexta maldición, Maldición-de-Desesperanza\r\nséptima maldición, Maldición-de-Sueños",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32192118222595624495",
+    "prev_id": "17130149481805813704",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "'Las Siete Maldiciones' dice así:\r\n\r\na través de las puertas de la casa no compungida\r\ndonde los burlones se burlan y los conspiradores conspiran\r\nen los salones de la casa que rompió su juramento\r\nse ciernen las siete maldiciones de los dioses blasfemados",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; \r\nChoice \"Continúa.\" 1"
+  }
+]

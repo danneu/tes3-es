@@ -1,0 +1,1271 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Granja de Manat",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2502718,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        62,
+        48,
+        38,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 86448,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            29472.117,
+            -45534.656,
+            826.8709
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.9831853
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86449,
+        "id": "Misc_SoulGem_Common",
+        "temporary": true,
+        "translation": [
+          687.3085,
+          -67.185684,
+          -57.503975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86450,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          349.23788,
+          -301.49597,
+          -66.51297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "scale": 1.23,
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86451,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          336.3711,
+          -49.51934,
+          -91.000114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86452,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          689.9858,
+          -299.32565,
+          -89.7092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831863
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86453,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          332.82333,
+          -53.300304,
+          -25.629313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183185
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86454,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          623.3332,
+          -310.9265,
+          -89.70922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.72699
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86455,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          652.4145,
+          -249.58081,
+          -93.91439
+        ],
+        "rotation": [
+          4.7,
+          4.4123893,
+          1.2000005
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86456,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          644.2705,
+          -211.88142,
+          -114.983345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999996
+        ],
+        "scale": 1.24,
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86457,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          334.6183,
+          -3.270264,
+          -95.10185
+        ],
+        "rotation": [
+          1.616776e-06,
+          6.283184,
+          1.9000002
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86458,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          355.26535,
+          -6.266389,
+          -95.10187
+        ],
+        "rotation": [
+          1.616776e-06,
+          6.283184,
+          2.3
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86459,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          649.50085,
+          314.27243,
+          -87.82562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999944
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86460,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          599.3949,
+          303.64032,
+          -87.82559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4999993
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86461,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          544.5435,
+          310.94824,
+          -87.82567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86462,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          704.7712,
+          -4.433488,
+          -41.77196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86463,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          707.32074,
+          58.142376,
+          -42.733677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86464,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          574.54193,
+          -314.87338,
+          -105.28819
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999883
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86465,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          671.1225,
+          11.965379,
+          -55.1407
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          1.6000003
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86466,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          686.2335,
+          42.224113,
+          -56.695744
+        ],
+        "rotation": [
+          4.9831867,
+          0.90000004,
+          2.1000001
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86467,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          686.658,
+          -12.867715,
+          -53.65107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86468,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          673.04474,
+          -67.317116,
+          -118.37626
+        ],
+        "rotation": [
+          4.712389,
+          1.0853982,
+          1.6000003
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86469,
+        "id": "light_de_lantern_02_256_blue",
+        "temporary": true,
+        "translation": [
+          619.5883,
+          -315.95428,
+          -32.52896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86470,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          691.86835,
+          -53.097397,
+          -50.909218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86471,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          683.59186,
+          316.6904,
+          -61.752235
+        ],
+        "rotation": [
+          0.10000097,
+          0.2999999,
+          5.383186
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86472,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          384.0922,
+          583.9649,
+          68.54368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86473,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          384.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86474,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          383.99994,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86475,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          639.99994,
+          -256.00006,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86476,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          640.0,
+          -2.2888184e-05,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86477,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          640.0,
+          255.99988,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86478,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86479,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          687.625,
+          8.670271,
+          -93.01772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86480,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          682.5597,
+          -104.322495,
+          -98.62981
+        ],
+        "rotation": [
+          4.8831863,
+          0.100000486,
+          2.299164
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86481,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          705.47394,
+          303.5185,
+          -90.08581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86482,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          641.8788,
+          16.341114,
+          -104.47448
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86483,
+        "id": "active_de_p_bed_04",
+        "temporary": true,
+        "translation": [
+          350.8238,
+          -232.4075,
+          -91.35863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86484,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          376.32632,
+          363.19604,
+          83.36276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86485,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          389.23596,
+          -361.47455,
+          83.36276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86486,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          275.4204,
+          -246.6224,
+          83.36276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86487,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          275.4204,
+          -3.3683152,
+          83.36276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86488,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          632.1601,
+          -361.47455,
+          83.36276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86489,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          743.8191,
+          -240.67574,
+          83.36276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86490,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          513.786,
+          -43.67364,
+          -127.48194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.8100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86491,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          458.84973,
+          -314.40494,
+          -105.48719
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86492,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          441.49365,
+          -320.64288,
+          -73.79481
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4123893
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86493,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          459.97504,
+          -320.1956,
+          -73.66732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7081857
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86494,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          471.4471,
+          -321.77637,
+          -71.7705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6581855
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86495,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          474.59027,
+          -306.38312,
+          -84.790695
+        ],
+        "rotation": [
+          5.5081854,
+          1.6500001,
+          1.225
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86496,
+        "id": "ingred_ash_salts_01",
+        "temporary": true,
+        "translation": [
+          693.9181,
+          58.86764,
+          -60.04156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86497,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          698.7668,
+          40.44344,
+          -56.440033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4831865
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86498,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          685.0715,
+          69.3298,
+          -56.440033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.608186
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86499,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          676.9511,
+          81.13231,
+          -56.440033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083186
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86500,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          668.58466,
+          13.622047,
+          -58.513004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6581857
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86501,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          674.78735,
+          11.018995,
+          -59.48316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86502,
+        "id": "in_hlaalu_room_door1",
+        "temporary": true,
+        "translation": [
+          384.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86503,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          267.19894,
+          76.44854,
+          -7.3055573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86504,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          485.09158,
+          -325.5433,
+          -87.9896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86505,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          490.82266,
+          -321.64365,
+          -89.64749
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86506,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          743.8191,
+          -0.18766987,
+          83.36276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86507,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          743.8191,
+          250.6962,
+          83.36276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86508,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          634.4719,
+          363.19604,
+          83.36276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86509,
+        "id": "light_de_paper_lantern_01_200",
+        "temporary": true,
+        "translation": [
+          386.02115,
+          184.67662,
+          89.77407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86510,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          431.38712,
+          -308.4069,
+          -80.64788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "manat varnan-adda",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86511,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          330.777,
+          68.1123,
+          -123.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 86512,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          332.22104,
+          66.72229,
+          -60.935905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.48
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Granja de Manat",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          365,
+          242,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          601,
+          208,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          469,
+          -219,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          580,
+          -131,
+          -120
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          501,
+          37,
+          -122
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYJQEAwBQAAAABAAAAAgAAAAMAAAAEAAECAwAAAAQAIBGQ3EwUDCAM"
+  }
+]

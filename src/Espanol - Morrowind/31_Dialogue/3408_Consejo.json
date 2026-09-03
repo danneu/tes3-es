@@ -1,0 +1,587 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Consejo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11191247581222314061",
+    "prev_id": "",
+    "next_id": "1883427814164879709",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Necesitas saber... dónde está Dagoth Ur? ¿Cuáles son los planes de Dagoth Ur? ¿Quiénes son los sirvientes de Dagoth Ur? ¿Quién es Dagoth Ur? ¿Cuáles son los poderes de Dagoth Ur? ¿Qué se sabe acerca de las defensas de Dagoth Ur? ¿Cómo puedo prepararme para la batalla contra Dagoth Ur? ¿Quién puede ayudar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1883427814164879709",
+    "prev_id": "11191247581222314061",
+    "next_id": "1939114836169112427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo consejo que darte, Nerevarine. Ambos estamos viajando en la oscuridad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1939114836169112427",
+    "prev_id": "1883427814164879709",
+    "next_id": "3121826102868720049",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si esperas persuadir a Han-Ammu para convertirse en ashkhan, tienes que encontrar alguna manera de darle fuerza, inteligencia y fuerza de voluntad. Han-Ammu no es popular en la tribu y lo sabe. Pero si lleva consigo símbolos reconocidos por toda la tribu como fuerza, inteligencia y fuerza de voluntad otorgadas, le daría la confianza necesaria para aceptar las responsabilidades del liderazgo de la tribu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 10;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3121826102868720049",
+    "prev_id": "1939114836169112427",
+    "next_id": "14019196903151723658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora, con el Ashkhan Ulath-Pal y sus seguidores muertos, nosotros podemos tener presentes las profecías Nerevarine y cómo podrías ser nombrado Nerevarine Erabenimsun.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ulath-pal",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ahaz",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ashu-ahhe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ranabi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Manirai"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14019196903151723658",
+    "prev_id": "3121826102868720049",
+    "next_id": "7340228062460010366",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si pretendes enfrentarte al Ashkhan Ulath-Pal y sus seguidores, conoce a tu enemigo y ven preparado. Sus seguidores son los gulakhans Ahaz, Ranabi y Ashu-Ahhe. Son los más fuertes de los luchadores Erabenimsun. Creo que derrotarás a Ranabi y Ashu-Ahhe en combate individual. Pero si te enfrentas sólo contra Ulath-Pal y su guardaespaldas, Ahaz, puede que no te impongas. Si tienes habilidades y recursos ocultos, o eres un poderoso hechicero o encantador, quizás puedas derrotarles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7340228062460010366",
+    "prev_id": "14019196903151723658",
+    "next_id": "19181314282708623986",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si pretendes enfrentarte al Ashkhan Ulath-Pal y sus seguidores, conoce a tu enemigo y ven preparado. Sus seguidores son los gulakhans Ahaz, Ranabi y Ashu-Ahhe. Son los más fuertes de los luchadores Erabenimsun. Quizás puedas derrotar a Ranabi y Ashu-Ahhe en combate individual. Pero, a menos que tengas habilidades y recursos ocultos, o seas un poderoso hechicero o encantador, no sé cómo podrías derrotar a Ulath-Pal y su guardaespaldas, Ahaz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19181314282708623986",
+    "prev_id": "7340228062460010366",
+    "next_id": "1938199411544321286",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si pretendes enfrentarte al Ashkhan Ulath-Pal y sus seguidores, conoce a tu enemigo y ven preparado. Sus seguidores son los gulakhans Ahaz, Ranabi y Ashu-Ahhe. Son los más fuertes de los luchadores Erabenimsun, y mucho más fuertes que tú. A menos que tengas habilidades y recursos ocultos, o seas un poderoso hechicero o encantador, no sé cómo podrías derrotarles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcStrength",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1938199411544321286",
+    "prev_id": "19181314282708623986",
+    "next_id": "2416420111417724390",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si pretendes enfrentarte al Ashkhan Ulath-Pal y sus seguidores, conoce a tu enemigo y ven preparado. Sus seguidores son los gulakhans Ahaz, Ranabi y Ashu-Ahhe. Son los más fuertes de los luchadores Erabenimsun, y más experimentados que tú. A menos que tengas habilidades y recursos ocultos, o seas un poderoso hechicero o encantador, no sé cómo podrías derrotarles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2416420111417724390",
+    "prev_id": "1938199411544321286",
+    "next_id": "29574284372487118317",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te advierto. Mantente alerta con el Ashkhan Ulath-Pal y sus seguidores. Todos ellos odian a los Extranjeros, y no les encanta nada más que matarles y desvalijarlos. No respetan la costumbre o la hospitalidad, y no les importa matar a hombres desarmados, mujeres o niños. Son malos hombres, y malos líderes, y deberías temerles.",
+    "filters": [],
+    "script_text": "; Manirai;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29574284372487118317",
+    "prev_id": "2416420111417724390",
+    "next_id": "1821411532332019224",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ajá! Tú no necesitas mi consejo, Nerevarine. Pero te diré las palabras de mi sueño. 'Cuando el Nerevarine va a la Montaña Roja para enfrentarse a Dagoth Ur, lleva con él los corazones de sus parientes.' ¿Los corazones de quién? ¿Los parientes de quién? ¿Quién lo sabe? ¿Quién sabe quién habla en mis sueños?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sonummu Zabamat ; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1821411532332019224",
+    "prev_id": "29574284372487118317",
+    "next_id": "287577552860613661",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Kaushad quiere una prometida Telvanni? Ninguna Telvanni de alta cuna se casaría con un Ashlander. Tengo un plan. Ve a ver a mi amigo Savile Imayn, la esclavista de la Feria del Mercado de Esclavos en Tel Aruhn y dile que quieres una linda esclavo Dunmer para aparentar ser una dama Telvanni. Savile Imayn te dirá qué ropas comprar y la vestirá como una Telvanni de alta cuna. Escolta a la bonita esclava al campamento Zainab y preséntala al Ashkhan Kaushad como su prometida Telvanni. No notará la diferencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      }
+    ],
+    "script_text": ";Sonummu Zabamat ; Journal \"B3_ZainabBride\" >= 22; \r\nJournal \"B3_ZainabBride\" 25\r\nshowmap \"tel aruhn\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "287577552860613661",
+    "prev_id": "1821411532332019224",
+    "next_id": "15715246802758614941",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. Ya veo. El Ashkhan Kaushad no se tomará en serio tu petición de ser nombrado Nerevarine Zainab. Permite que te cuente un pequeño secreto sobre nuestro jefe. Kaushad no querría que se supiese, pero tiene debilidad por los caros ropajes extranjeros. Si le traes un par de zapatos exquisitos podrías caerle mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Sonummu Zabamat ; Journal \"B3_ZainabBride\" >= 1;  Journal \"B3_ZainabBride\" < 5;\r\naddtopic \"zapatos exquisitos\"\r\nJournal \"B3_ZainabBride\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15715246802758614941",
+    "prev_id": "287577552860613661",
+    "next_id": "2810612373138703173",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que tú eres el extranjero que afirma cumplir las profecías Nerevarine. Entonces mi consejo es sencillo y gratis. Habla con el Ashkahn Kaushad, pues él tiene una gran curiosidad por tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sonummu Zabamat ; Journal \"A2_6_Incarnate\" >= 30;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2810612373138703173",
+    "prev_id": "15715246802758614941",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para tí, extranjero, mi consejo es gratis, pues carece de valor para tí. Pero algún día, quizás, tendrás un problema que no podrás resolver. Entonces quizás lo traigas a mí, y quizás te ayudaré... por un precio.",
+    "filters": [],
+    "script_text": ";Sonummu Zabamat"
+  }
+]

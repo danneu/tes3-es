@@ -1,0 +1,928 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "doctrina del Templo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1924519053318415149",
+    "prev_id": "",
+    "next_id": "26979153932857923908",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio está muerto y la Plaga se ha extinguido. Alabado sea Almsivi y bendito tú, Nerevarine. Ahora debemos ponernos a trabajar en la reconciliación de los Sacerdotes Disidentes y la jerarquía del Templo. Será difícil. Hemos cometido muchos errores. Pero, con energía y buena voluntad debemos dar un primer paso. Aunque es extraño que no haya oído de Lord Vivec. De cuando en cuando desaparece, por sus propios motivos, pero parece raro que deba ausentarse ahora en el momento de su triunfo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "vivec_god",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26979153932857923908",
+    "prev_id": "1924519053318415149",
+    "next_id": "22523186191635524906",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio está muerto y la Plaga se ha extinguido. Alabado sea Almsivi y bendito tú, Nerevarine. Ahora debemos ponernos a trabajar en la reconciliación de los Sacerdotes Disidentes y la jerarquía del Templo. Será difícil. Hemos cometido muchos errores. Pero, con energía y buena voluntad debemos dar un primer paso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22523186191635524906",
+    "prev_id": "26979153932857923908",
+    "next_id": "718332585208131798",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que Lord Vivec y tú habéis conversado. Ahora parece que el Templo y los Sacerdotes Disidentes se reconciliarán y que todos estaremos trabajando juntos por un fin común. Es más de lo que habría esperado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "718332585208131798",
+    "prev_id": "22523186191635524906",
+    "next_id": "10658323971332023788",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Vivec te está esperando. Su Señoría es notablemente paciente, pero quizás sería mejor no hacerle esperar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10658323971332023788",
+    "prev_id": "718332585208131798",
+    "next_id": "2797614330243724767",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siento que sea esa la posición que optas por tomar. Es importante que confiemos el uno en el otro, y, en este momento, no siento que pueda confiar en tí. Quizás no estamos preparados aún para discutir el cambio de posición del Templo hacia tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; CHOICE 2; \r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2797614330243724767",
+    "prev_id": "10658323971332023788",
+    "next_id": "30632297411848924833",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Sé que son sólo palabras, y es ingenuo confiar en palabras, pero siento que es hora de arriesgarnos confiando el uno en el otro. Creo que estamos preparados para discutir el cambio de la doctrina del Templo con respecto a las profecías Nerevarine y tu reclamo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; CHOICE 1;\r\nJournal \"B8_MeetVivec\" 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30632297411848924833",
+    "prev_id": "2797614330243724767",
+    "next_id": "8316152461540717795",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has dicho todas las cosas correctas, y aún así... no siento que pueda confiar en tí. Quizás no estemos preparados aún para discutir el cambio de la posición del Templo hacia tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; CHOICE 1\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8316152461540717795",
+    "prev_id": "30632297411848924833",
+    "next_id": "14850115581371211982",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es muy deplorable que hayas matado a más de los fieles Ordenanzas del Templo. No es que no tuvieses motivos, pero el hecho de no hacer más que un esfuerzo para preservar las vidas de estos vehementes e inocentes sirvientes del Templo es lo que nos molesta. Seguramente está en tu poder evitarlos, o evitar matarlos. ¿Qué me dices a éso?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ordinator_high fane",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; dead \"Ordinator_High_Fane\" >= 1; \r\nChoice \"Te disculpas y prometes evitar el derramamiento de sangre en el futuro.\" 1 \"Insistes en tu derecho de defenderte cuando te atacan.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14850115581371211982",
+    "prev_id": "8316152461540717795",
+    "next_id": "2426176451479913065",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Aquí tienes dos llaves: una de la entrada trasera privada a mis cuarteles y la otra de una entrada cerrada con llave al palacio de Lord Vivec. Lamento que, en estos momentos, los Ordenanzas no están completamente bajo mi control, así que, por ahora, Te pediré que intentes evitar confrontaciones con ellos. Lord Vivec te está esperando. Su Señoría es notablemente paciente, pero quizás sería mejor no hacerle esperar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; CHOICE 4; \r\nplayer->additem \"key_Archcanon_private\" 1\r\nplayer->additem \"Key_Vivec_secret\" 1\r\nremoveitem \"Key_Vivec_secret\" 1\r\nJournal \"B8_MeetVivec\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2426176451479913065",
+    "prev_id": "14850115581371211982",
+    "next_id": "246461430041054536",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Entiendo. Entonces no tenemos nada más que discutir en este momento. No me disculparé por las acciones del Templo contra tí o contra los Sacerdotes Disidentes. Pero creo que es hora de que cesen tales hostilidades. Lamento que, ahora, los Ordenanzas no estén completamente bajo mi control, así que no puedo garantizar que no seas atacado. Pero si cambias de opinión y estás dispuesto a encontrarte con Vivec, por favor vuelve en cualquier momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; CHOICE 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "246461430041054536",
+    "prev_id": "2426176451479913065",
+    "next_id": "31552175137823012",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestra situación es desesperada. Pero preferiría que oyeses los detalles de nuestra situación y las circunstancias que nos están llevando a la misma del propio Lord Vivec. Él ha pedido verte. ¿Aceptarías una reunión privada con él, y oirías en persona lo que tiene que decir?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; CHOICE 3; \r\nChoice \"Sí, me reuniré con Vivec.\" 4 \"No, no confío en tí.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31552175137823012",
+    "prev_id": "246461430041054536",
+    "next_id": "2271520319176686029",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo debe proteger al pueblo de falsas doctrinas. Y tu asociación con la inteligencia Imperial hace sospechosas tus motivaciones e integridad. Pero has sido elegido Adalid y Nerevarine por el pueblo Dunmer. Y hemos alcanzado una crisis con Dagoth Ur. No podemos seguir defendiendo al pueblo contra la despertada Sexta Casa. Tú y tus profecías podéis reprensentar nuestra última esperanza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2271520319176686029",
+    "prev_id": "31552175137823012",
+    "next_id": "8324178951345231004",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Entiendo. Entonces no tenemos nada más que discutir en este momento. No me disculparé por las acciones del Templo contra tí o contra los Sacerdotes Disidentes. Pero creo que es hora de que cesen tales hostilidades. Lamento que, ahora, los Ordenanzas no estén completamente bajo mi control, así que no puedo garantizar que no seas atacado. Pero si cambias de opinión y estás dispuesto a encontrarte con Vivec, por favor vuelve en cualquier momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; ;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; CHOICE 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8324178951345231004",
+    "prev_id": "2271520319176686029",
+    "next_id": "1639989341758330774",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Aquí tienes dos llaves: una de la entrada trasera privada a mis cuarteles y la otra de una entrada cerrada con llave al palacio de Lord Vivec. Lamento que, en estos momentos, los Ordenanzas no están completamente bajo mi control, así que, por ahora, Te pediré que intentes evitar confrontaciones con ellos. Lord Vivec te está esperando. Su Señoría es notablemente paciente, pero quizás sería mejor no hacerle esperar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; ;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; CHOICE 4\r\nplayer->additem \"key_Archcanon_private\" 1\r\nplayer->additem \"Key_Vivec_secret\" 1\r\nremoveitem \"Key_Vivec_secret\" 1\r\nJournal \"B8_MeetVivec\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1639989341758330774",
+    "prev_id": "8324178951345231004",
+    "next_id": "2043824236701111823",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestra situación es desesperada. Pero preferiría que oyeses los detalles de nuestra situación y las circunstancias que nos están llevando a la misma del propio Lord Vivec. Él ha pedido verte. ¿Aceptarías una reunión privada con él, y oirías en persona lo que tiene que decir?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; ;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20\r\nChoice \"Sí, me reuniré con Vivec.\" 4 \"No, no confío en tí.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2043824236701111823",
+    "prev_id": "1639989341758330774",
+    "next_id": "18439160708791703",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo debe proteger al pueblo de falsas doctrinas. Y tu asociación con la inteligencia Imperial hace sospechosas tus motivaciones e integridad. Pero hemos llegado a una crisis con Dagoth Ur. No podemos seguir defendiendo al pueblo contra la despertada Sexta Casa. Tú y tus profecías podéis reprensentar nuestra última esperanza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; ;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20\r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18439160708791703",
+    "prev_id": "2043824236701111823",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La doctrina del Templo sobre el Nerevarine está clara. Las profecías Nerevarine son malas supersticiones, basadas en mentiras y farsas. Los ataques al  Templo no pueden tolerarse. La fe de la gente en el Tribunal es lo que nos protege de las huestes de Dagoth Ur. Tu conexión con el servicio de Inteligencia del Emperador hacen tus motivaciones e integridad sospechosas. Creemos que eres un Falso Encarnado y un peligro para el Templo y el pueblo Dunmer, y nuestros Ordenanzas te tratarán como un enemigo..",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"A2_6_Incarnate\" >= 50;"
+  }
+]

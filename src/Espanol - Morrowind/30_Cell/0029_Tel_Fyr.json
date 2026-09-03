@@ -1,0 +1,52 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Fyr",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        15,
+        1
+      ]
+    },
+    "region": "Azura's Coast Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 102895,
+        "id": "ex_t_door_01",
+        "temporary": false,
+        "translation": [
+          124387.836,
+          15688.698,
+          491.737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            108.0,
+            102.0,
+            54.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.0831873
+          ],
+          "cell": "Torre de Tel Fyr, Salón de Onyx"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,2867 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Dagoth Ur",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12092326703209018224",
+    "prev_id": "",
+    "next_id": "1703220502371112246",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hanarai assutlanipal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1703220502371112246",
+    "prev_id": "12092326703209018224",
+    "next_id": "1926254563774775",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1926254563774775",
+    "prev_id": "1703220502371112246",
+    "next_id": "759714111504811569",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth Fovon not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "759714111504811569",
+    "prev_id": "1926254563774775",
+    "next_id": "2045219413276165568",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10;; Dagoth Fovon not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2045219413276165568",
+    "prev_id": "759714111504811569",
+    "next_id": "8450306632351221",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8450306632351221",
+    "prev_id": "2045219413276165568",
+    "next_id": "2794116671175074785",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "hanarai assutlanipal",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Hanarai Assutlanipal not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2794116671175074785",
+    "prev_id": "8450306632351221",
+    "next_id": "2846845961886214110",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "hanarai assutlanipal",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10; Hanarai Assutlanipal not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2846845961886214110",
+    "prev_id": "2794116671175074785",
+    "next_id": "188555014119322894",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188555014119322894",
+    "prev_id": "2846845961886214110",
+    "next_id": "1097171743183222167",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth Fovon not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1097171743183222167",
+    "prev_id": "188555014119322894",
+    "next_id": "77241274620821358",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10;; Dagoth Fovon not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "77241274620821358",
+    "prev_id": "1097171743183222167",
+    "next_id": "12081297582034315164",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12081297582034315164",
+    "prev_id": "77241274620821358",
+    "next_id": "11010311511205318175",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth Fovon not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11010311511205318175",
+    "prev_id": "12081297582034315164",
+    "next_id": "236155256884916801",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10;; Dagoth Fovon not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "236155256884916801",
+    "prev_id": "11010311511205318175",
+    "next_id": "1615220692147626752",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1615220692147626752",
+    "prev_id": "236155256884916801",
+    "next_id": "37162473119839664",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth Fovon not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "37162473119839664",
+    "prev_id": "1615220692147626752",
+    "next_id": "65922119953922641",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10; Dagoth Fovon not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "65922119953922641",
+    "prev_id": "37162473119839664",
+    "next_id": "185623036471332180",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185623036471332180",
+    "prev_id": "65922119953922641",
+    "next_id": "794819980441023588",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "794819980441023588",
+    "prev_id": "185623036471332180",
+    "next_id": "8776304952224412533",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10;; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8776304952224412533",
+    "prev_id": "794819980441023588",
+    "next_id": "5336320652479622329",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5336320652479622329",
+    "prev_id": "8776304952224412533",
+    "next_id": "17043244473247132537",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17043244473247132537",
+    "prev_id": "5336320652479622329",
+    "next_id": "1623160421777730579",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10;; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1623160421777730579",
+    "prev_id": "17043244473247132537",
+    "next_id": "136252411430029224",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "136252411430029224",
+    "prev_id": "1623160421777730579",
+    "next_id": "325568552160024441",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "325568552160024441",
+    "prev_id": "136252411430029224",
+    "next_id": "1849438161154415989",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10;; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1849438161154415989",
+    "prev_id": "325568552160024441",
+    "next_id": "16410989231631142",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16410989231631142",
+    "prev_id": "1849438161154415989",
+    "next_id": "151227983342612528",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "151227983342612528",
+    "prev_id": "16410989231631142",
+    "next_id": "2054024116113302079",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10;; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2054024116113302079",
+    "prev_id": "151227983342612528",
+    "next_id": "15736289002564418510",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15736289002564418510",
+    "prev_id": "2054024116113302079",
+    "next_id": "159970802852018576",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "159970802852018576",
+    "prev_id": "15736289002564418510",
+    "next_id": "27623229023092931167",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27623229023092931167",
+    "prev_id": "159970802852018576",
+    "next_id": "2370328449896625333",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2370328449896625333",
+    "prev_id": "27623229023092931167",
+    "next_id": "8610175651661230370",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8610175651661230370",
+    "prev_id": "2370328449896625333",
+    "next_id": "2375793713139828070",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2375793713139828070",
+    "prev_id": "8610175651661230370",
+    "next_id": "294408132898125810",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "294408132898125810",
+    "prev_id": "2375793713139828070",
+    "next_id": "1567317852271643684",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1567317852271643684",
+    "prev_id": "294408132898125810",
+    "next_id": "14940325782851922327",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10; Dagoth_Hlevul not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14940325782851922327",
+    "prev_id": "1567317852271643684",
+    "next_id": "25700191442978117255",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Draven not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25700191442978117255",
+    "prev_id": "14940325782851922327",
+    "next_id": "3268218621158529590",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Draven not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3268218621158529590",
+    "prev_id": "25700191442978117255",
+    "next_id": "1100786323161511581",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10; Dagoth Draven not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1100786323161511581",
+    "prev_id": "3268218621158529590",
+    "next_id": "2307632419478917288",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2307632419478917288",
+    "prev_id": "1100786323161511581",
+    "next_id": "1723931364115259907",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Draven not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1723931364115259907",
+    "prev_id": "2307632419478917288",
+    "next_id": "14474261511955820098",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10; Dagoth Draven not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14474261511955820098",
+    "prev_id": "1723931364115259907",
+    "next_id": "6978317421541322049",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6978317421541322049",
+    "prev_id": "14474261511955820098",
+    "next_id": "945742012895524878",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Journal A2_2_6thHouse >= 50; Dagoth_Draven not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "945742012895524878",
+    "prev_id": "6978317421541322049",
+    "next_id": "72121090102358916",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él duerme, pero cuando despierte, nosotros nos levantaremos de nuestros sueños, sacaremos de nuestra tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. 'Todos le darán la bienvenida como carne, o como polvo.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10; Dagoth Draven not dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72121090102358916",
+    "prev_id": "945742012895524878",
+    "next_id": "6188310802152324078",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ash_ghoul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él no vendrá a tí, Lord Nerevar. Eres tú el que debe suplicar perdón. Ve a él, bajo la Montaña Roja, arrodíllate ante él, y él mostrará piedad hacia tí.",
+    "filters": [],
+    "script_text": ";ash ghoul [ash ghoul 14]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6188310802152324078",
+    "prev_id": "72121090102358916",
+    "next_id": "30723317541296328471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él era un dios y ahora está muerto. SI es que se puede realmente matar a un dios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30723317541296328471",
+    "prev_id": "6188310802152324078",
+    "next_id": "141337634473732608",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur es el anterior Gran Lord Consejero de la Casa Dagoth. Era de la generación de Lord Nerevar, más viejo que nosotros, y un poderoso hechicero y encantador en vida. En su inmortalidad llena de sombras, parece ser un monstruo inmortal sumamente inteligente y muy engañoso con habilidades sobrenaturales sin igual. Parece, por momentos, lúcido y trastornado, compasivo y bestial, profundamente sabio y en gran medida desordenado. En resumen, es un dios loco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "141337634473732608",
+    "prev_id": "30723317541296328471",
+    "next_id": "2839546141966526654",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth fervas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él no vendrá a tí, Lord Nerevar. Eres tú el que debe suplicar perdón. Ve a él, bajo la Montaña Roja, arrodíllate ante él, y él mostrará piedad hacia tí.",
+    "filters": [],
+    "script_text": ";ash ghouls; Kogoruhn; Dagoth Girer, Dagoth Delnus, Dagoth Baler, Dagoth Ralas, Dagoth Fervas"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2839546141966526654",
+    "prev_id": "141337634473732608",
+    "next_id": "8854268012120316016",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth ralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él no vendrá a tí, Lord Nerevar. Eres tú el que debe suplicar perdón. Ve a él, bajo la Montaña Roja, arrodíllate ante él, y él mostrará piedad hacia tí.",
+    "filters": [],
+    "script_text": ";ash ghouls; Kogoruhn; Dagoth Girer, Dagoth Delnus, Dagoth Baler, Dagoth Ralas, Dagoth Fervas"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8854268012120316016",
+    "prev_id": "2839546141966526654",
+    "next_id": "2179888502916522054",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth baler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él no vendrá a tí, Lord Nerevar. Eres tú el que debe suplicar perdón. Ve a él, bajo la Montaña Roja, arrodíllate ante él, y él mostrará piedad hacia tí.",
+    "filters": [],
+    "script_text": ";ash ghouls; Kogoruhn; Dagoth Girer, Dagoth Delnus, Dagoth Baler, Dagoth Ralas, Dagoth Fervas"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2179888502916522054",
+    "prev_id": "8854268012120316016",
+    "next_id": "17054195752231524292",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth delnus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él no vendrá a tí, Lord Nerevar. Eres tú el que debe suplicar perdón. Ve a él, bajo la Montaña Roja, arrodíllate ante él, y él mostrará piedad hacia tí.",
+    "filters": [],
+    "script_text": ";ash ghouls; Kogoruhn; Dagoth Girer, Dagoth Delnus, Dagoth Baler, Dagoth Ralas, Dagoth Fervas"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17054195752231524292",
+    "prev_id": "2179888502916522054",
+    "next_id": "2055925951363514623",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth girer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él no vendrá a tí, Lord Nerevar. Eres tú el que debe suplicar perdón. Ve a él, bajo la Montaña Roja, arrodíllate ante él, y él mostrará piedad hacia tí.",
+    "filters": [],
+    "script_text": ";ash ghouls; Kogoruhn; Dagoth Girer, Dagoth Delnus, Dagoth Baler, Dagoth Ralas, Dagoth Fervas"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2055925951363514623",
+    "prev_id": "17054195752231524292",
+    "next_id": "14148643117627102",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mientras que los Ordenanzas, Boyantes Armiger y el Tribunal pudieron contener la plaga y las criaturas de Dagoth Ur en el interior del Vallado Espiritual, la fe en el poder protector del Templo fue fuerte. Pero ahora los viajeros y poblaciones sufren tormentas de plaga y hay monstruos merodeando, y la gente teme que el Templo esté perdiendo su ancestral batalla con el Demonio Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; \r\nJournal \"A2_4_MiloGone\" 44"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14148643117627102",
+    "prev_id": "2055925951363514623",
+    "next_id": "272538181106332984",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth gares",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur es el Lord Despertado de la Sexta Casa, venido para derrocar a los falsos dioses, echar a los forasteros y restaurar la antigua gloria de Morrowind. Te propone que vengas a la Montaña Roja. Por la amistad y honor que una vez compartisteis, te dará consejo y poder, si aceptas de nuevo su amistad. El camino a la Montaña Roja es largo y está lleno de peligros, pero si eres digno, allí encontrarás sabiduría, un amigo fiel y todo el poder que necesites para encauzar el rumbo del mundo.",
+    "filters": [],
+    "script_text": "Journal \"A2_2_6thHouse\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "272538181106332984",
+    "prev_id": "14148643117627102",
+    "next_id": "870214545525920274",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dreamer_04",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él despierta, y la tierra se despierta con él. Toda la tierra, y todo su pueblo, se levantará de su sueño, y expulsarán de su tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. \"Todos le darán la bienvenida como carne o como polvo.\"",
+    "filters": [],
+    "script_text": "moddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "870214545525920274",
+    "prev_id": "272538181106332984",
+    "next_id": "12386198611142525550",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dreamer_05",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él despierta, y la tierra se despierta con él. Toda la tierra, y todo su pueblo, se levantará de su sueño, y expulsarán de su tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. \"Todos le darán la bienvenida como carne o como polvo.\"",
+    "filters": [],
+    "script_text": "moddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12386198611142525550",
+    "prev_id": "870214545525920274",
+    "next_id": "826279552648327963",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dreamer_04",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él es el Lord, y Padre de la Montaña. Él despierta, y la tierra se despierta con él. Toda la tierra, y todo su pueblo, se levantará de su sueño, y expulsarán de su tierra a los n'wah. ¿Por qué le has rechazado? Como Lord Dagoth ha dicho. \"Todos le darán la bienvenida como carne o como polvo.\"",
+    "filters": [],
+    "script_text": "moddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "826279552648327963",
+    "prev_id": "12386198611142525550",
+    "next_id": "376225401195419838",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Dreamers",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la Hora del Despertar. Él se alza en su gloria, y su pueblo se regocijará, y sus enemigos se dispersarán como el polvo.",
+    "filters": [],
+    "script_text": "moddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "376225401195419838",
+    "prev_id": "826279552648327963",
+    "next_id": "645884282651816915",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos, %PCName. Dagoth Ur y toda su progenie están muertos. Ya sabes. Tú les aniquilaste con tus propias manos, y la Plaga se ha ido de Morrowind. Y sería muy bueno si fuesen a permanecer muertos, para siempre, por esta vez. Pero soy un historiador, y por ello un pesimista. Espero que no nos hagamos demasiado complacientes.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "645884282651816915",
+    "prev_id": "376225401195419838",
+    "next_id": "2979541872896416232",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur era el líder de la extinta Sexta Casa, la Casa Dagoth, la casa traidora destruida en la Guerra del Primer Consejo. Dagoth Ur es el avieso enemigo inmortal del culto del Templo del Tribunal. El Templo culpa a Dagoth Ur y sus huestes de todos los males que asedian a los Dunmer y a Morrowind. Dagoth Ur mora en cavernas volcánicas bajo la Montaña Roja, servido por su progenie y legiones de monstruos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2979541872896416232",
+    "prev_id": "645884282651816915",
+    "next_id": "2763228473502270",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2763228473502270",
+    "prev_id": "2979541872896416232",
+    "next_id": "7697310882861119359",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur el el malvado enemigo inmortal del culto del Templo del Tribunal. El Templo culpa a Dagoth Ur y sus huestes de todos los males que mortifican a los Dunmer y a Morrowind. Dagoth Ur mora en las ardientes cavernas bajo la Montaña Roja, servido por su progenie y legiones de monstruos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7697310882861119359",
+    "prev_id": "2763228473502270",
+    "next_id": "20394262321576022436",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has aniquilado a Dagoth Ur y toda su progenie. Pero recuerda, %PCName. Antes, Lord Nerevar pensó que Dagoth Ur y toda su progenie estaban muertos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20394262321576022436",
+    "prev_id": "7697310882861119359",
+    "next_id": "15827219283130429127",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur es el Demonio y el Enemigo. Dagoth Ur y sus bestias y sirvientes son la fuente de muchas maldades que asedian a los Dunmer y a Morrowind. Dagoth Ur mora en cavernas volcánicas bajo la Montaña Roja, servido por su progenie, llamados los vampiro de ceniza, y por legiones de mosntruos deformados.",
+    "filters": [],
+    "script_text": ";Ashlander"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15827219283130429127",
+    "prev_id": "20394262321576022436",
+    "next_id": "1408322662320130499",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1408322662320130499",
+    "prev_id": "15827219283130429127",
+    "next_id": "15209341271869681",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur es el avieso enemigo inmortal del culto del Templo del Tribunal. El Templo considera a Dagoth Ur y sus huestes los responsables de todas las maldades que acucian a los Dunmer y a Morrowind. Dagoth Ur mora en cavernas volcánicas bajo la Montaña Roja, servido por su progenie, llamados los vampiro de ceniza, y por legiones de monstruos deformados.",
+    "filters": [],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15209341271869681",
+    "prev_id": "1408322662320130499",
+    "next_id": "3917242571796914214",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3917242571796914214",
+    "prev_id": "15209341271869681",
+    "next_id": "2760432481728924660",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur es el malvado enemigo inmortal del culto del Templo del Tribunal. El Templo considera a Dagoth Ur y sus huestes los responsables de todas las maldades que asedian a los Dunmer y a Morrowind. Dagoth Ur mora en cavernas volcánicas bajo la Montaña Roja, servido por su progenie, llamados los vampiro de ceniza, y por legiones de monstruos deformados.",
+    "filters": [],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2760432481728924660",
+    "prev_id": "3917242571796914214",
+    "next_id": "1506421160313037567",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1506421160313037567",
+    "prev_id": "2760432481728924660",
+    "next_id": "9263894074474156",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur es el avieso enemigo inmortal del culto del Templo del Tribunal. El Templo considera a Dagoth Ur y sus huestes los responsables de todas las maldades que acucian a los Dunmer y a Morrowind. Dagoth Ur mora en cavernas volcánicas bajo la Montaña Roja, servido por su progenie, llamados los vampiro de ceniza, y por legiones de monstruos deformados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9263894074474156",
+    "prev_id": "1506421160313037567",
+    "next_id": "9044241541225127057",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio Dagoth Ur está muerto, y toda su progenie. Y la Plaga ha desaparecido también, y los cielos están azules sobre la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9044241541225127057",
+    "prev_id": "9263894074474156",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur es el malvado enemigo inmortal del culto del Templo del Tribunal. El Templo considera a Dagoth Ur y sus huestes los responsables de todas las maldades que asedian a los Dunmer y a Morrowind. Dagoth Ur mora en cavernas volcánicas bajo la Montaña Roja, servido por su progenie, llamados los vampiro de ceniza, y por legiones de monstruos deformados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  }
+]

@@ -1,0 +1,1427 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Solstheim, Morada de Kolfinna",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3421214,
+        1056964608
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        35,
+        40,
+        0
+      ],
+      "fog_color": [
+        30,
+        52,
+        52,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 8912,
+        "id": "kolfinna",
+        "temporary": false,
+        "translation": [
+          -63.07086,
+          1090.8325,
+          -221.55716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8913,
+        "id": "BM_KA_door_dark_02",
+        "temporary": false,
+        "translation": [
+          -279.38815,
+          -425.41943,
+          -204.80525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -168097.19,
+            162577.64,
+            174.86594
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.9000001
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8914,
+        "id": "active_kolfinna_beddisable",
+        "temporary": true,
+        "translation": [
+          534.10474,
+          869.2818,
+          -136.32367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2539825
+        ],
+        "owner": "kolfinna",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8915,
+        "id": "active_kolfinna_bedenable",
+        "temporary": true,
+        "translation": [
+          534.10474,
+          869.2818,
+          -136.32367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.253982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8916,
+        "id": "com_chest_gustav",
+        "temporary": true,
+        "translation": [
+          621.2584,
+          1017.3215,
+          -147.55746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5727625
+        ],
+        "owner": "kolfinna",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 100,
+        "key": "key_gustav_chest"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8917,
+        "id": "BM_IC_cavern_04",
+        "temporary": true,
+        "translation": [
+          192.0,
+          1024.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8918,
+        "id": "BM_IC_stalag_08",
+        "temporary": true,
+        "translation": [
+          -245.85165,
+          895.4547,
+          54.163574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8919,
+        "id": "BM_IC_stalag_07",
+        "temporary": true,
+        "translation": [
+          -30.92212,
+          1241.6084,
+          109.30762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "scale": 0.52000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8920,
+        "id": "BM_IC_stalag_07",
+        "temporary": true,
+        "translation": [
+          -70.53096,
+          1284.2712,
+          87.33618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "scale": 0.76000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8921,
+        "id": "BM_IC_stalag_07",
+        "temporary": true,
+        "translation": [
+          -222.87729,
+          678.40955,
+          45.639893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783185
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8922,
+        "id": "BM_IC_stalag_07",
+        "temporary": true,
+        "translation": [
+          -16.471375,
+          485.00232,
+          65.72705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999991
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8923,
+        "id": "BM_IC_stalag_07",
+        "temporary": true,
+        "translation": [
+          -170.39554,
+          1043.124,
+          116.61084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999996
+        ],
+        "scale": 0.52000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8924,
+        "id": "BM_IC_stalag_07",
+        "temporary": true,
+        "translation": [
+          270.8424,
+          1089.2173,
+          85.59766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831855
+        ],
+        "scale": 0.68
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8925,
+        "id": "BM_IC_stalag_05",
+        "temporary": true,
+        "translation": [
+          -77.90544,
+          1150.1177,
+          72.00659
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8926,
+        "id": "BM_IC_stalag_08",
+        "temporary": true,
+        "translation": [
+          129.2406,
+          1175.6323,
+          103.22803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8927,
+        "id": "BM_IC_stalag_08",
+        "temporary": true,
+        "translation": [
+          -209.85971,
+          1097.4282,
+          80.46509
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.71000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8928,
+        "id": "BM_IC_stalag_07",
+        "temporary": true,
+        "translation": [
+          -162.03488,
+          898.3788,
+          87.33618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "scale": 0.76000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8929,
+        "id": "BM_IC_stalag_03",
+        "temporary": true,
+        "translation": [
+          283.46344,
+          1310.573,
+          85.54175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8930,
+        "id": "BM_IC_stalag_07",
+        "temporary": true,
+        "translation": [
+          6.308838,
+          1053.7961,
+          85.59766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "scale": 0.52000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8931,
+        "id": "BM_IC_stalag_06",
+        "temporary": true,
+        "translation": [
+          -51.362366,
+          1369.6094,
+          -133.18335
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.18539762
+        ],
+        "scale": 0.82000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8932,
+        "id": "BM_IC_stalag_06",
+        "temporary": true,
+        "translation": [
+          -111.297134,
+          834.71106,
+          -183.21556
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          1.2853982
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8933,
+        "id": "BM_IC_stalag_05",
+        "temporary": true,
+        "translation": [
+          -263.9142,
+          1170.4824,
+          -130.21965
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8934,
+        "id": "BM_IC_stalag_03",
+        "temporary": true,
+        "translation": [
+          -397.43057,
+          974.2388,
+          -112.96484
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          1.1561937
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8935,
+        "id": "BM_IC_stalag_06",
+        "temporary": true,
+        "translation": [
+          -27.8461,
+          939.32825,
+          -181.61763
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.18539762
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8936,
+        "id": "BM_IC_stalag_08",
+        "temporary": true,
+        "translation": [
+          -209.81265,
+          1267.823,
+          -175.15698
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          1.9146024
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8937,
+        "id": "BM_IC_stalag_06",
+        "temporary": true,
+        "translation": [
+          9.112915,
+          1447.3872,
+          -131.25415
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          4.512389
+        ],
+        "scale": 0.87000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8938,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          590.7732,
+          1252.472,
+          -115.02295
+        ],
+        "rotation": [
+          3.1831849,
+          0.0,
+          1.5999991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8939,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          786.41534,
+          838.03314,
+          -92.76416
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8940,
+        "id": "BM_IC_stalag_06",
+        "temporary": true,
+        "translation": [
+          319.17065,
+          1216.8198,
+          -190.40796
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.59000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8941,
+        "id": "BM_IC_stalag_06",
+        "temporary": true,
+        "translation": [
+          211.09131,
+          1378.9077,
+          -190.40796
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          1.229203
+        ],
+        "scale": 0.87000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8942,
+        "id": "BM_IC_stalag_08",
+        "temporary": true,
+        "translation": [
+          215.68805,
+          1448.752,
+          -142.32202
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8943,
+        "id": "BM_IC_stalag_05",
+        "temporary": true,
+        "translation": [
+          86.48175,
+          985.85144,
+          -142.77562
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8944,
+        "id": "BM_IC_stalag_07",
+        "temporary": true,
+        "translation": [
+          -145.3848,
+          635.8242,
+          45.639893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999993
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8945,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          221.42725,
+          690.08716,
+          -13.897217
+        ],
+        "rotation": [
+          5.983186,
+          5.883186,
+          0.19999966
+        ],
+        "scale": 1.5400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8946,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          79.56,
+          -154.26819,
+          2.192627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8947,
+        "id": "BM_IC_rock_05",
+        "temporary": true,
+        "translation": [
+          13.692505,
+          -204.70459,
+          -134.82056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8948,
+        "id": "BM_IC_rock_03",
+        "temporary": true,
+        "translation": [
+          -87.443344,
+          -210.52905,
+          -102.651855
+        ],
+        "rotation": [
+          0.70000035,
+          0.8000009,
+          5.2831864
+        ],
+        "scale": 1.23
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8949,
+        "id": "BM_IC_rock_03",
+        "temporary": true,
+        "translation": [
+          61.834778,
+          -96.43164,
+          -132.40796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8950,
+        "id": "BM_IC_rock_03",
+        "temporary": true,
+        "translation": [
+          64.46765,
+          -100.80444,
+          -75.9939
+        ],
+        "rotation": [
+          0.70000035,
+          0.8000009,
+          5.2831864
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8951,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          151.48413,
+          -38.568115,
+          -13.897217
+        ],
+        "rotation": [
+          0.6000001,
+          5.883186,
+          4.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8952,
+        "id": "BM_IC_stalag_03",
+        "temporary": true,
+        "translation": [
+          127.49823,
+          959.9407,
+          -182.7395
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          2.3561945
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8953,
+        "id": "BM_IC_brownish",
+        "temporary": true,
+        "translation": [
+          -213.45535,
+          -160.65907,
+          65.21067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8954,
+        "id": "in_cavern_ramp00",
+        "temporary": true,
+        "translation": [
+          460.1359,
+          844.35284,
+          -166.58595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8955,
+        "id": "in_cavern_ramp00",
+        "temporary": true,
+        "translation": [
+          588.3929,
+          845.76,
+          -166.58595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8956,
+        "id": "in_cavern_ramp00",
+        "temporary": true,
+        "translation": [
+          589.0298,
+          972.2043,
+          -166.58595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8957,
+        "id": "in_cavern_ramp00",
+        "temporary": true,
+        "translation": [
+          587.9493,
+          1098.9817,
+          -166.58595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8958,
+        "id": "in_cavern_stairs00",
+        "temporary": true,
+        "translation": [
+          336.51685,
+          972.41345,
+          -200.24535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8959,
+        "id": "in_cavern_ramp00",
+        "temporary": true,
+        "translation": [
+          459.9005,
+          970.9976,
+          -166.58595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8960,
+        "id": "in_cavern_beam40",
+        "temporary": true,
+        "translation": [
+          413.59406,
+          931.21686,
+          -437.22775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8961,
+        "id": "in_cavern_beam40",
+        "temporary": true,
+        "translation": [
+          410.2945,
+          810.15094,
+          -437.22775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8962,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          615.5437,
+          1125.6649,
+          -26.639889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8963,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          526.35504,
+          933.8138,
+          -161.2864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8964,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          719.00916,
+          1200.7648,
+          -92.76416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9999988
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8965,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          746.4183,
+          1073.438,
+          -92.76416
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8966,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          560.8319,
+          1136.0796,
+          -128.03688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8967,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          618.0581,
+          1081.1406,
+          -136.16931
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8968,
+        "id": "furn_com_fence_01",
+        "temporary": true,
+        "translation": [
+          512.1817,
+          1040.4589,
+          -99.036964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8969,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          512.2468,
+          1023.75116,
+          -57.18065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8970,
+        "id": "BM_IC_cavern_04_02",
+        "temporary": true,
+        "translation": [
+          192.0,
+          1024.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8971,
+        "id": "BM_KA_glo_dark",
+        "temporary": true,
+        "translation": [
+          -86.30182,
+          1187.6116,
+          -489.67212
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8972,
+        "id": "BM_KA_glo_dark",
+        "temporary": true,
+        "translation": [
+          -15.421482,
+          1183.9597,
+          318.53372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8973,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          623.6771,
+          962.0496,
+          -26.639889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8974,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          420.77963,
+          806.6057,
+          -26.639889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.797788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8975,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          -205.80019,
+          1053.6276,
+          -86.05079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.797788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8976,
+        "id": "light_pitfire01",
+        "temporary": true,
+        "translation": [
+          197.57298,
+          1198.5178,
+          -229.47073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8977,
+        "id": "barrel_01_arrows",
+        "temporary": true,
+        "translation": [
+          88.94989,
+          1164.2113,
+          -207.56277
+        ],
+        "rotation": [
+          0.0,
+          4.7831864,
+          5.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8978,
+        "id": "barrel_01_arrows",
+        "temporary": true,
+        "translation": [
+          54.253338,
+          1218.0148,
+          -200.85782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8979,
+        "id": "barrel_01_arrows",
+        "temporary": true,
+        "translation": [
+          109.63529,
+          1220.5912,
+          -200.85782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8980,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          612.2276,
+          1065.4781,
+          -108.68031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8981,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          605.0759,
+          1076.8662,
+          -102.103714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8982,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          629.0075,
+          1055.059,
+          -108.19335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8983,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          629.2684,
+          1082.5316,
+          -102.68793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8984,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          626.9808,
+          1020.8072,
+          -131.76184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8985,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -544.9845,
+          -234.1101,
+          148.44
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8986,
+        "id": "furn_coals_hot",
+        "temporary": true,
+        "translation": [
+          204.45332,
+          1193.0261,
+          -227.39845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8987,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          602.15466,
+          873.7308,
+          -109.68503
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8988,
+        "id": "Terrain_BM_ice_07",
+        "temporary": true,
+        "translation": [
+          -280.01767,
+          -431.77335,
+          336.30194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999997
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Solstheim, Morada de Kolfinna",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 10
+    },
+    "points": [
+      {
+        "location": [
+          -208,
+          -153,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          10,
+          76,
+          -157
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -28,
+          423,
+          -166
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -192,
+          634,
+          -232
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -219,
+          919,
+          -224
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -46,
+          1096,
+          -232
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          171,
+          1082,
+          -233
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          247,
+          1032,
+          -219
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          406,
+          979,
+          -162
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          551,
+          970,
+          -156
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYRQEAqBIAAAABAAIDBAUGBwgJAAAACAAAAAgAIAvIBzIDWUA+kNlLFgMoAg=="
+  }
+]

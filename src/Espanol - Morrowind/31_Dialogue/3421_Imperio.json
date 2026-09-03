@@ -1,0 +1,632 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Imperio",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2250770692576229666",
+    "prev_id": "",
+    "next_id": "29205294936762893",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio es el mayor logro de la civilización Tamriélica. Este crisol de culturas en contraste se mantiene unido por un fuerte emperador hereditario y la burocracia, por el control de la ley, por un poderoso ejército profesional y por la tolerancia religiosa. La educación y la riqueza está ampliamente distribuida por todas las clases sociales donde la cultura Imperial ha florecido; muchos ciudadanos son cultos y están protegidos por la ley Imperial.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29205294936762893",
+    "prev_id": "2250770692576229666",
+    "next_id": "1806422946233012774",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio es el mayor logro de la civilización Tamriélica. Este crisol de culturas en contraste se mantiene unido por un fuerte emperador hereditario y la burocracia, por el control de la ley, por un poderoso ejército profesional y por la tolerancia religiosa. La educación y la riqueza está ampliamente distribuida por todas las clases sociales donde la cultura Imperial ha florecido; muchos ciudadanos son cultos y están protegidos por la ley Imperial.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1806422946233012774",
+    "prev_id": "29205294936762893",
+    "next_id": "18576225031714718718",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio es el mayor logro de la civilización Tamriélica. Este crisol de culturas en contraste se mantiene unido por un fuerte emperador hereditario y la burocracia, por el control de la ley, por un poderoso ejército profesional y por la tolerancia religiosa. La educación y la riqueza está ampliamente distribuida por todas las clases sociales donde la cultura Imperial ha florecido; muchos ciudadanos son cultos y están protegidos por la ley Imperial.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18576225031714718718",
+    "prev_id": "1806422946233012774",
+    "next_id": "13147147122740218542",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio es el mayor logro de la civilización Tamriélica. Este crisol de culturas en contraste se mantiene unido por un fuerte emperador hereditario y la burocracia, por el control de la ley, por un poderoso ejército profesional y por la tolerancia religiosa. La educación y la riqueza está ampliamente distribuida por todas las clases sociales donde la cultura Imperial ha florecido; muchos ciudadanos son cultos y están protegidos por la ley Imperial.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13147147122740218542",
+    "prev_id": "18576225031714718718",
+    "next_id": "2403141452780817510",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio es el mayor logro de la civilización Tamriélica. Este crisol de culturas en contraste se mantiene unido por un fuerte emperador hereditario y la burocracia, por el control de la ley, por un poderoso ejército profesional y por la tolerancia religiosa. La educación y la riqueza está ampliamente distribuida por todas las clases sociales donde la cultura Imperial ha florecido; muchos ciudadanos son cultos y están protegidos por la ley Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2403141452780817510",
+    "prev_id": "13147147122740218542",
+    "next_id": "12362299351759712380",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio es el mayor logro de la historia. Gracias al Emperador, las legiones, y el gobierno de ley, hemos tenido paz y prosperidad durante siglos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12362299351759712380",
+    "prev_id": "2403141452780817510",
+    "next_id": "25853125481192430631",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ten en cuenta la ley y el poder del Emperador, pero dedícate en cuerpo y alma al sagrado suelo de Morrowind, y al Templo que educa, nutre y protege a su gente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25853125481192430631",
+    "prev_id": "12362299351759712380",
+    "next_id": "290468236262699109",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ten en cuenta la ley y el poder del Emperador, pero dedícate en cuerpo y alma al sagrado suelo de Morrowind, y al Templo que educa, nutre y protege a su gente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "290468236262699109",
+    "prev_id": "25853125481192430631",
+    "next_id": "119275059252111492",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo da al Emperador tu moneda y respeta sólo la ley que es justa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "119275059252111492",
+    "prev_id": "290468236262699109",
+    "next_id": "5888248922462924259",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo da al Emperador tu moneda y respeta sólo la ley que es justa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5888248922462924259",
+    "prev_id": "119275059252111492",
+    "next_id": "2779519662137216142",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo da al Emperador tu moneda y respeta sólo la ley que es justa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2779519662137216142",
+    "prev_id": "5888248922462924259",
+    "next_id": "13937176971946520601",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo da al Emperador tu moneda y respeta sólo la ley que es justa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13937176971946520601",
+    "prev_id": "2779519662137216142",
+    "next_id": "1206115909333632540",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quién puede oponerse a la ley e impuestos del Emperador? Su mano pesa sobre nuestra antigua tierra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1206115909333632540",
+    "prev_id": "13937176971946520601",
+    "next_id": "520226213109618385",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quién puede oponerse a la ley e impuestos del Emperador? Su mano pesa sobre nuestra antigua tierra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "520226213109618385",
+    "prev_id": "1206115909333632540",
+    "next_id": "2860344242282313842",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quién puede oponerse a la ley e impuestos del Emperador? Su mano pesa sobre nuestra antigua tierra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2860344242282313842",
+    "prev_id": "520226213109618385",
+    "next_id": "15273141691812719424",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quién puede oponerse a la ley e impuestos del Emperador? Su mano pesa sobre nuestra antigua tierra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15273141691812719424",
+    "prev_id": "2860344242282313842",
+    "next_id": "150281581197717824",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sus ejércitos son grandiosos y así es su deseo de fortuna.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "150281581197717824",
+    "prev_id": "15273141691812719424",
+    "next_id": "1951426193437110811",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sus ejércitos son grandiosos y así es su deseo de fortuna.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1951426193437110811",
+    "prev_id": "150281581197717824",
+    "next_id": "21295258373038332183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sus ejércitos son grandiosos y así es su deseo de fortuna.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21295258373038332183",
+    "prev_id": "1951426193437110811",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sus ejércitos son grandiosos y así es su deseo de fortuna.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  }
+]

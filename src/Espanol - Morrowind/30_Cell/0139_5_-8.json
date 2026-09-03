@@ -1,0 +1,75 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        5,
+        -8
+      ]
+    },
+    "region": "Ascadian Isles Region",
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 82094,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          42241.633,
+          -63928.965,
+          1028.2917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831609
+        ],
+        "destination": {
+          "translation": [
+            498.1442,
+            -4.2361426,
+            237.82474
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.0000002
+          ],
+          "cell": "Pequeña Granja"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 183501,
+        "id": "hlaalu_loaddoor_ 02",
+        "temporary": false,
+        "translation": [
+          48638.86,
+          -59452.484,
+          1224.746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ],
+        "destination": {
+          "translation": [
+            318.33292,
+            -47.680984,
+            -43.07998
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "cell": "Granja de Dirara"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,810 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "vampiros",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28134581168723745",
+    "prev_id": "",
+    "next_id": "14870871278879258",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los vampiros son monstruos que se alimentan de sangre humanoide. Una vez fueron humanos como tú y yo, pero contrayeron la enfermedad de sangre de otro vampiro, y ellos mismos se convirtieron en vampiros. Por eso es por lo que todavía existen. Todo el mundo les odia y nadie quiere estar cerca de uno de ellos. ¿Pero no dice la profecía que el Nerevarine no tiene nada que temer a la enfermedad? Así que no tienes nada por qué preocuparte, estoy seguro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14870871278879258",
+    "prev_id": "28134581168723745",
+    "next_id": "1899743161758025545",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Dreamers",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los vampiros son monstruos detestables, creaciones de los falsos dioses y nigromantes del Oeste. Los congéneres de Lord Dagoth han sido denominados 'vampiro de ceniza' por los ignorantes, pero no son vampiros de ninguna manera. Son sabios y poderosos, de larga vida y gran dominio de la brujería, pero son eternos e inmortales magos, como toda la progenie de Lord Dagoth, y no son vampiros.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1899743161758025545",
+    "prev_id": "14870871278879258",
+    "next_id": "24018181511513028052",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura Imperial considera a los vampiros de sangre monstruos destructivos que han de ser cazados y destruidos. No obstante, nociones románticas de nobles y virtuosos vampiros persisten en las tradiciones Imperiales, y se piensa que los vampiros pasan desapercibidos en el Gremio de Magos y la aristocracia Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial bards, savants, mages, sorcerers; ;Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24018181511513028052",
+    "prev_id": "1899743161758025545",
+    "next_id": "361123250460520643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sorcerer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura Imperial considera a los vampiros de sangre monstruos destructivos que han de ser cazados y destruidos. No obstante, nociones románticas de nobles y virtuosos vampiros persisten en las tradiciones Imperiales, y se piensa que los vampiros pasan desapercibidos en el Gremio de Magos y la aristocracia Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial bards, savants, mages, sorcerers; ;Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "361123250460520643",
+    "prev_id": "24018181511513028052",
+    "next_id": "2769029944593627111",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura Imperial considera a los vampiros de sangre monstruos destructivos que han de ser cazados y destruidos. No obstante, nociones románticas de nobles y virtuosos vampiros persisten en las tradiciones Imperiales, y se piensa que los vampiros pasan desapercibidos en el Gremio de Magos y la aristocracia Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Caverna del Encarnado",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Imperial bards, savants, mages, sorcerers; ;Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2769029944593627111",
+    "prev_id": "361123250460520643",
+    "next_id": "215011687984126597",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura Imperial considera a los vampiros de sangre monstruos destructivos que han de ser cazados y destruidos. No obstante, nociones románticas de nobles y virtuosos vampiros persisten en las tradiciones Imperiales, y se piensa que los vampiros pasan desapercibidos en el Gremio de Magos y la aristocracia Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial bards, savants, mages, sorcerers; ;Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215011687984126597",
+    "prev_id": "2769029944593627111",
+    "next_id": "3539264032092816621",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura Imperial considera a los vampiros de sangre monstruos destructivos que han de ser cazados y destruidos. No obstante, nociones románticas de nobles y virtuosos vampiros persisten en las tradiciones Imperiales, y se piensa que los vampiros pasan desapercibidos en el Gremio de Magos y la aristocracia Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Imperial bards, savants, mages, sorcerers; ;Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3539264032092816621",
+    "prev_id": "215011687984126597",
+    "next_id": "9496591091148345",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dunmer odian la necromancia, los no-muertos y a los vampiros de sangre. Son poderosas criaturas no-muertas que se alimentan de sangre humanoide. La maldición del vampiro se contrae de sangre enferma contaminada; las víctimas de sus ataques a veces se convierten en vampiros. No hay cura conocida para el vampirismo salvo la destrucción del vampiro. Los vampiro de ceniza no son vampiros; aunque ambos son poderosos inmortales, el primero no se alimenta de sangre y no tiene nada que ver con el de sangre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9496591091148345",
+    "prev_id": "3539264032092816621",
+    "next_id": "29795176531888832742",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dunmer odian la necromancia, los no-muertos y a los vampiros de sangre. Son poderosas criaturas no-muertas que se alimentan de sangre humanoide. La maldición del vampiro se contrae de sangre enferma contaminada; las víctimas de sus ataques a veces se convierten en vampiros. No hay cura conocida para el vampirismo salvo la destrucción del vampiro. Los vampiro de ceniza no son vampiros; aunque ambos son poderosos inmortales, el primero no se alimenta de sangre y no tiene nada que ver con el de sangre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29795176531888832742",
+    "prev_id": "9496591091148345",
+    "next_id": "231898841949512483",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dunmer odian la necromancia, los no-muertos y a los vampiros de sangre. Son poderosas criaturas no-muertas que se alimentan de sangre humanoide. La maldición del vampiro se contrae de sangre enferma contaminada; las víctimas de sus ataques a veces se convierten en vampiros. No hay cura conocida para el vampirismo salvo la destrucción del vampiro. Los vampiro de ceniza no son vampiros; aunque ambos son poderosos inmortales, el primero no se alimenta de sangre y no tiene nada que ver con el de sangre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "231898841949512483",
+    "prev_id": "29795176531888832742",
+    "next_id": "232197456230317774",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aundae vampire 1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "232197456230317774",
+    "prev_id": "231898841949512483",
+    "next_id": "19775194833249216472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aundae vampire 2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19775194833249216472",
+    "prev_id": "232197456230317774",
+    "next_id": "251321829664551443",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aundae vampire 3",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "251321829664551443",
+    "prev_id": "19775194833249216472",
+    "next_id": "1004822363188953983",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aundae vampire 4",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1004822363188953983",
+    "prev_id": "251321829664551443",
+    "next_id": "321136202890012615",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aundae vampire 5",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "321136202890012615",
+    "prev_id": "1004822363188953983",
+    "next_id": "771528636813126092",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berne vampire 1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "771528636813126092",
+    "prev_id": "321136202890012615",
+    "next_id": "387521471294276113",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berne vampire 2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "387521471294276113",
+    "prev_id": "771528636813126092",
+    "next_id": "291573274326553159",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berne vampire 3",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "291573274326553159",
+    "prev_id": "387521471294276113",
+    "next_id": "147188869406924347",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berne vampire 4",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "147188869406924347",
+    "prev_id": "291573274326553159",
+    "next_id": "24697110911108615006",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berne vampire 5",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24697110911108615006",
+    "prev_id": "147188869406924347",
+    "next_id": "206943384955114404",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "quarra vampire 1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "206943384955114404",
+    "prev_id": "24697110911108615006",
+    "next_id": "2694714379122715360",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "quarra vampire 2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2694714379122715360",
+    "prev_id": "206943384955114404",
+    "next_id": "152598349116099679",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "quarra vampire 3",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "152598349116099679",
+    "prev_id": "2694714379122715360",
+    "next_id": "3194796931789929630",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "quarra vampire 4",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3194796931789929630",
+    "prev_id": "152598349116099679",
+    "next_id": "43968095295613136",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "quarra vampire 5",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que somos y lo que siempre seremos. Vivimos apartados de los clanes: Aundae, Berne, y Quarra. No nos aceptan en su seno, así que vivimos bajo tierra, saliendo a la superficie para atacar a los sangre caliente que viven arriba. Aunque los clanes nos rehuyen, somos poderosos, y tenemos muy pocas debilidades.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "43968095295613136",
+    "prev_id": "3194796931789929630",
+    "next_id": "3457226791828626576",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Clan Aundae",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos los caminantes oscuros, aquellos que atacan a los de sangre caliente. Nuestros dones son muchos, y nuestras debilidades pocas. Hay tres clanes principales: Aundae, Berne, and Quarra. También hay otros en este mundo, viviendo como ganado en tumbas bajo tierra.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3457226791828626576",
+    "prev_id": "43968095295613136",
+    "next_id": "26303211681180729678",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Clan Berne",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos los caminantes oscuros, aquellos que atacan a los de sangre caliente. Nuestros dones son muchos, y nuestras debilidades pocas. Hay tres clanes principales: Aundae, Berne, and Quarra. También hay otros en este mundo, viviendo como ganado en tumbas bajo tierra.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26303211681180729678",
+    "prev_id": "3457226791828626576",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Clan Quarra",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos los caminantes oscuros, aquellos que atacan a los de sangre caliente. Nuestros dones son muchos, y nuestras debilidades pocas. Hay tres clanes principales: Aundae, Berne, and Quarra. También hay otros en este mundo, viviendo como ganado en tumbas bajo tierra.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,139 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "creencias",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31054217662323819692",
+    "prev_id": "",
+    "next_id": "224847952593319451",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno romari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestras creencias son muy sencillas. El sagrado Tribunal, antes lleno de gloria, ya no son los dioses que eran antiguamente. Como las mareas y las lunas de Tamriel, todos los poderes cósmicos crecerán y menguarán. Pero cuando los dioses mueran, se crearán ondulaciones a lo largo y ancho de las tierras. El paso de los Tres será el preludio del fin de esta era y el comienzo de la siguiente. Los seguidores del Final de los Tiempos nos estamos preparando para cuando esto ocurra.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "224847952593319451",
+    "prev_id": "31054217662323819692",
+    "next_id": "561418860136416777",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meralyn othan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Proclaman que el Tribunal ha perdido sus poderes, y que es una señal de que el apocalipsis está cercano. Eno Romari enseña a sus seguidores que nuestro tiempo en Tamriel ha llegado a su fin, y que las puertas de Oblivion pronto se abrirán y los daedra caminarán por la tierra. Sólo quedarán los ancestros que ya han abandonado este mundo, después de que el azote daédrico cubra la tierra. Así que promueve lo que él llama \"la Purificación\".",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "561418860136416777",
+    "prev_id": "224847952593319451",
+    "next_id": "194482867225876619",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este culto desaparecerá de mi ciudad pronto, %PCName. No puedo tolerar que semejante herejía envenene las mentes de mi gente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_ShowPower",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "194482867225876619",
+    "prev_id": "561418860136416777",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Se atreverían...? Así que el Tribunal ha perdido su poder, ¿no es así? ¡Esos idiotas osarían cuestionar el poder de Almalexia, aquí en su ciudad! Les daré una lección de poder, %PCName, y tu serás mi agente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_ShowPower",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_ShowPower",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

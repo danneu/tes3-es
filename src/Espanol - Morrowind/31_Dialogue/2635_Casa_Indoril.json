@@ -1,0 +1,242 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Casa Indoril",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16166129550895167",
+    "prev_id": "",
+    "next_id": "185649903810118615",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Indoril es una de las cinco Grandes Casas Dunmer y una de las dos casas sin posesiones de interés en Vvardenfell. La ciudad de Almalexia se encuentra en el Distrito Indoril, y los Indoril son ortodoxos y conservadores defensores de la autoridad del Templo. La Casa Indoril es abiertamente hostil a la religión y cultura Imperial, y preserva muchas costumbres tradicionales y prácticas Dunmer desafiando la ley Imperial.",
+    "filters": [],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185649903810118615",
+    "prev_id": "16166129550895167",
+    "next_id": "31300300293203428764",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Indoril es una de las cinco Grandes Casas Dunmer y una de las dos casas sin posesiones de interés en Vvardenfell. La ciudad de Almalexia se encuentra en el Distrito Indoril, y los Indoril son ortodoxos y conservadores defensores de la autoridad del Templo. La Casa Indoril es abiertamente hostil a la religión y cultura Imperial, y preserva muchas costumbres tradicionales y prácticas Dunmer desafiando la ley Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31300300293203428764",
+    "prev_id": "185649903810118615",
+    "next_id": "465170372761719236",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Indoril es abiertamente hostil a la religión y cultura Imperial, y preserva muchas costumbres y prácticas tradicionales Dunmer desafiando la ley Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "465170372761719236",
+    "prev_id": "31300300293203428764",
+    "next_id": "5679265125656223",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La ciudad de Almalexia está en el Distrito Indoril, en el continente, y los Indoril son ortodoxos y conservadores seguidores del Templo y su autoridad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5679265125656223",
+    "prev_id": "465170372761719236",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Indoril es una de las cinco Grandes Casas Dunmer y una de las dos casas sin posesiones de interés en Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  }
+]

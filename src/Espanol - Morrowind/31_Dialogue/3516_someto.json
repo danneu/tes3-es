@@ -1,0 +1,525 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "someto",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "114258073139804507",
+    "prev_id": "",
+    "next_id": "20024771124631493",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! Dices mentiras. Sé que no es verdad. ¿Por qué... podrías matarme de un simple golpe. Por eso tengo que ser un vampiro. Para tener esa fuerza y saber que posees. Claramente, no crees lo suficiente en mí como para permitirme este poder. Tú, que me matarías de un simple golpe, debes entender mi deseo por tu poder. ¡Muéstramelo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5\r\nModFight 2\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20024771124631493",
+    "prev_id": "114258073139804507",
+    "next_id": "847686501806225829",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Basta! Tú, que eres tan poderoso, ¿tienes que reírte de mí? Si sólo tuviese la fuerza para matarte... pero podrías matarme de un simple golpe. ¡Por eso tengo que ser vampiro! ¡Fuera! ¡No sigas burlándote de mí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": "ModDisposition -7\r\nModFight 5\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "847686501806225829",
+    "prev_id": "20024771124631493",
+    "next_id": "8243439107833085",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sé que eres fuerte! ¡Todos los vampiros son poderosos... y temibles... y personifican la muerte! Sé que eres fuerte. ¡Sé que no puedes ser vencido por un simple mortal! ¡Eso es todo lo que deseo! No descansaré hasta que el poder sea mío.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5\r\nModFight 2\r\nJournal \"VA_VampRich\" 60\r\nChoice \"¡No sabes nada!\" 9 \"Muchos vampiros son eliminados por mortales.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8243439107833085",
+    "prev_id": "847686501806225829",
+    "next_id": "2400831361214927528",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! ¡No no no no no! ¡No escuchas! Tengo la fuerza de mi decisión. ¡Tengo fuerza de voluntad! ¡No finalizaré mi búsqueda hasta que tenga los poderes físicos para aplastar a mis enemigos! Tú tienes ese poder. ¡Lo sé! Eres fuerte. ¡Tienes que serlo! ¡Ningún mortal puede aguantar contra tí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "ModDisposition -7\r\nModFight 5\r\nJournal \"VA_VampRich\" 60\r\nChoice \"¡No sabes nada!\" 9 \"Muchos vampiros son eliminados por mortales.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2400831361214927528",
+    "prev_id": "8243439107833085",
+    "next_id": "12981339121322322",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Hablas dando rodeos! ¡También hay soledad en esta vida! ¿Por qué no me escuchas? ¡Tú tienes la fuerza que necesito! ¡Déjame que me una a tí! Quiero poder para aplastar a hombres y mer, ¡como tú lo tienes!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5\r\nModFight 2\r\nChoice \"Eres demasiado débil para ser un vampiro.\" 7 \"Los vampiros no son tan fuertes como crees.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12981339121322322",
+    "prev_id": "2400831361214927528",
+    "next_id": "30742075127519401",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Pero... no! ¡No soy estúpido! ¿Por qué no me escuchas? ¡Conozco el poder que debes tener! ¡Tengo que poseer esa fuerza! ¡Sé que eres fuerte! ¡Quiero ser uno de los tuyos!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "ModDisposition -7\r\nModFight 5\r\nChoice \"Eres demasiado débil para ser un vampiro.\" 7 \"Los vampiros no son tan fuertes como crees.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30742075127519401",
+    "prev_id": "12981339121322322",
+    "next_id": "1672014651682310489",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dolor? Pero... claro, Oscuro. ¡El dolor para los mortales que devoraremos! Les despedazaré sin piedad. Caminaré en la noche con verdadero poder. Mataré a todos aquellos que no me muestren respeto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5\r\nModFight 2\r\nChoice \"Niño estúpido.\" 5 \"No comprendes la soledad de la no-vida.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1672014651682310489",
+    "prev_id": "30742075127519401",
+    "next_id": "89033079519326591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ridículo? ¡Tú...! No, ya veo. Quieres probarme. Soy digno, Oscuro. Por favor, tienes que creerme. Manejaré mi poder sin remordimientos. Haré temblar a los demás mortales sólo con verme. Quiero el poder que tú tienes. Podrías aplastarme con tus manos sin apenas esfuerzo. ¡Necesito este poder!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "ModDisposition -7\r\nModFight 5\r\nChoice \"Niño estúpido.\" 5 \"No comprendes la soledad de la no-vida.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "89033079519326591",
+    "prev_id": "1672014651682310489",
+    "next_id": "10190134643227725723",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por supuesto. Respeto, como el respeto que te tienen a tí. Como el respeto que todos los vampiros deben obtener de todos nosotros, ridículos mortales. Tengo que ser como tú. Es el poder que anhelo. ¡Poder para ser capaz de aplastar a cualquier hombre mortal que se atreva a oponerse a mí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5\r\nModFight 2\r\nJournal \"VA_VampRich\" 50\r\nChoice \"Eres un jovencito ridículo.\" 3 \"Este poder no es nada comparado con el dolor que trae.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10190134643227725723",
+    "prev_id": "89033079519326591",
+    "next_id": "27705168951333023459",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estúpido? Por supuesto. Comprendo que deba parecer así a alguien de tu categoría. Sé que debes vernos a nosotros los mortales como estúpidos, pero yo sé más. Sé que debería ser uno de tu hermandad oscura. Tu especie es mucho más poderosa de lo que yo nunca podría soñar ser.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -7\r\nModFight 5\r\nJournal \"VA_VampRich\" 50\r\nChoice \"Eres un chaval ridículo.\" 3 \"Este poder no es nada comparado con el dolor que conlleva.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27705168951333023459",
+    "prev_id": "10190134643227725723",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, éso es lo que deseo hacer. Para probar la sangre de los vivos. Para caminar en la noche a mi voluntad, sentir el poder corriendo por mis venas. Deseo unirme a tí, para llegar a ser verdaderamente poderoso y respetado. Deseo matar mortales y bañarme en su sangre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampRich",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Choice \"Eres un chico estúpido.\" 1 \"¿Crees que ésto te proporcionará respeto?\" 2"
+  }
+]

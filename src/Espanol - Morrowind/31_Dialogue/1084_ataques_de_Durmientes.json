@@ -1,0 +1,127 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ataques de Durmientes",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1503691121417012333",
+    "prev_id": "",
+    "next_id": "197699762599511014",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "\"Sirve a tu Lord, Dagoth Ur. La Sexta Casa ha emergido, y Dagoth es su gloria.\" Eso es lo que dicen. Han acaecido varios ataques recientemente y estos Durmientes siempre dicen lo mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "197699762599511014",
+    "prev_id": "1503691121417012333",
+    "next_id": "142962805281871053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 2,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Locos con garrotes han estado atacando a los no-Dunmer. Se llaman Durmientes. Algunos heridos. Unos pocos asesinados. Los Durmientes se vuelven locos cuando intentas arrestarles. Algunos son extraños que no conocemos. Otros son lugareños, enloquecidos. Unos que capturamos vivos tienen amnesia total, ni idea de dónde están o qué está pasando. Sólo balbucean sobre el despertar de la Sexta Casa, de servir a Lord Dagoth, de expulsar a los forasteros de Morrowind. Parece un nuevo culto de locos o algo así.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_SleepersAwake",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "142962805281871053",
+    "prev_id": "197699762599511014",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raesa pullia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Locos con garrotes han estado atacando a los no-Dunmer. Se llaman Durmientes. Algunos heridos. Unos pocos asesinados. Los Durmientes se vuelven locos cuando intentas arrestarles. Algunos son extraños que no conocemos. Otros son lugareños, enloquecidos. Unos que capturamos vivos tienen amnesia total, ni idea de dónde están o qué está pasando. Sólo balbucean sobre el despertar de la Sexta Casa, de servir a Lord Dagoth, de expulsar a los forasteros de Morrowind. Parece un nuevo culto de locos o algo así.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_SleepersAwake",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,950 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "picos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "211127351315818946",
+    "prev_id": "",
+    "next_id": "2008762411039019916",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De momento, tenemos todos los picos que necesitamos, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2008762411039019916",
+    "prev_id": "211127351315818946",
+    "next_id": "21050269031607131",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, ¡parece que has encontrado varios de ellos! Puedo permitirme quedarme con seis de ellos; espero que 500 piezas de oro por cada uno sea suficiente. Creo que es un poco más de su valor actual, pero los necesitamos. Gracias, %PCName. No voy a necesitar nada más, creo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 6\r\nplayer->additem \"gold_001\" 3000\r\nJournal CO_3a 20\r\nset \"Falco Galenus\".picks to 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21050269031607131",
+    "prev_id": "2008762411039019916",
+    "next_id": "91493172066125376",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes algunos más, ¿verdad? Bueno, estos cinco deberían servir. Al menos para comenzar. Gracias por tu ayuda, %PCName. Agradezco el esfuerzo. Aquí tienes el dinero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 5\r\nplayer->additem \"gold_001\" 2500\r\nset \"Falco Galenus\".picks to 6\r\nJournal co_3a 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "91493172066125376",
+    "prev_id": "21050269031607131",
+    "next_id": "1602720017183623863",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cinco, eh? Muy bien. Me los quedaré todos. Confío en que 500 piezas de oro por unidad sean un precio aceptable; es mucho más de lo que valen. Gracias, %PCName. Te pagaré por uno más, si puedes encontrarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 5\r\nplayer->additem \"gold_001\" 2500\r\nset \"Falco Galenus\".picks to 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1602720017183623863",
+    "prev_id": "91493172066125376",
+    "next_id": "25441215001211026262",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuatro picos más deberían servirnos, %PCName. Te agradezco que te hayas tomado la molestia de encontrarlos por nosotros. Aquí está el dinero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 4\r\nplayer->additem \"gold_001\" 2000\r\nset \"Falco Galenus\".picks to ( \"Falco Galenus\".picks + 4 )\r\nJournal CO_3a 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25441215001211026262",
+    "prev_id": "1602720017183623863",
+    "next_id": "22061212861990318666",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado cuatro más, verdad? Un trabajo excelente. Si puedes encontrar uno más, tendríamos suficientes durante un tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 4\r\nplayer->additem \"gold_001\" 2000\r\nset \"Falco Galenus\".picks to ( \"Falco Galenus\".picks + 4 )"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22061212861990318666",
+    "prev_id": "25441215001211026262",
+    "next_id": "185722745241113777",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que has encontrado cuatro? Bueno, son buenas noticias. Me alegraré de quedarme con ellos; confío en que 500 por unidad sea suficiente. Todavía podríamos emplear uno o dos más, si pudieras encontrarlos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 4\r\nplayer->additem \"gold_001\" 2000\r\nset \"Falco Galenus\".picks to 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185722745241113777",
+    "prev_id": "22061212861990318666",
+    "next_id": "109006611838123835",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tres picos son justo lo que necesitábamos, %PCName. Gracias por encontrarlos. Eso debería bastar por ahora; agradezco tus esfuerzos, y tardaré en olvidar lo que has hecho por nosotros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 3\r\nplayer->additem \"gold_001\" 1500\r\nset \"Falco Galenus\".picks to 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "109006611838123835",
+    "prev_id": "185722745241113777",
+    "next_id": "243832550282466773",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me quedaré con los tres picos, %PCName. Significarán una gran diferencia. Pero todavía podríamos utilizar más, si pudieras encontrarlos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 3\r\nplayer->additem \"gold_001\" 1500\r\nset \"Falco Galenus\".picks to ( \"Falco Galenus\".picks + 3 )"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "243832550282466773",
+    "prev_id": "109006611838123835",
+    "next_id": "410522081306694659",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dos picos rondarían lo que necesitamos, %PCName. Agradezco el esfuerzo que has hecho para conseguirlos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 2\r\nplayer->additem \"gold_001\" 1000\r\nset \"Falco Galenus\".picks to 6\r\nJournal CO_3a 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "410522081306694659",
+    "prev_id": "243832550282466773",
+    "next_id": "71162818190814684",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Más picos? Maravilloso. Son muy necesarios. Gracias, %PCName. Y toma, coge esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 2\r\nplayer->additem \"gold_001\" 1000\r\nset \"Falco Galenus\".picks to ( \"Falco Galenus\".picks + 2 )"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "71162818190814684",
+    "prev_id": "410522081306694659",
+    "next_id": "237691960036143899",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes dos? ¡Excelente! Me los quedaré, y puedo darte 500 por unidad. Un poco más de lo que valen, pero estoy deseando pagarte; los necesitamos desesperadamente. Gracias, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 2\r\nplayer->additem \"gold_001\" 1000\r\nset \"Falco Galenus\".picks to ( \"Falco Galenus\".picks + 2 )"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "237691960036143899",
+    "prev_id": "71162818190814684",
+    "next_id": "1698626848326386692",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un pico más debería ser todo lo que necesitamos, %PCName. Gracias por encontrarlos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "11111 test journal",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 1\r\nplayer->additem \"gold_001\" 500\r\nset \"Falco Galenus\".picks to 6\r\nJournal CO_3a 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1698626848326386692",
+    "prev_id": "237691960036143899",
+    "next_id": "309493597744113636",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cada pico hace nuestro trabajo más sencillo, %PCName. Gracias por traérme este.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 1\r\nplayer->additem \"gold_001\" 500\r\nset \"Falco Galenus\".picks to ( \"Falco Galenus\".picks + 1 )"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309493597744113636",
+    "prev_id": "1698626848326386692",
+    "next_id": "777912036768221150",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has encontrado uno! Temía que se hubieran perdido todos en el naufragio. Gracias, %PCName. Te daré 500 piezas de oro por él, aunque sólo sea por lo desesperado que estoy por tenerlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "miner's pick",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"miner's pick\" 1\r\nplayer->additem \"gold_001\" 500\r\nset \"Falco Galenus\".picks to ( \"Falco Galenus\".picks + 1 )"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "777912036768221150",
+    "prev_id": "309493597744113636",
+    "next_id": "156508933236602273",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cualquier pico que puedas traernos nos será de gran ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "picks",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "156508933236602273",
+    "prev_id": "777912036768221150",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, había varios picos de minero que se supone debían ser enviados. Podemos arreglárnoslas sin lo demás, pero realmente necesitamos progresar en la mina. ¿Has revisado los restos del naufragio? Siempre hay una posibilidad de que algunos suministros no se hayan perdido. Bien, si te encuentras con alguno estaré deseoso de pagarte por traérmelo aquí. Tenlo en cuenta, ¿quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3a",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_3a 10"
+  }
+]

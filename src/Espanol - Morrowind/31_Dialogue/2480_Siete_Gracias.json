@@ -1,0 +1,316 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Siete Gracias",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1519811956773023887",
+    "prev_id": "",
+    "next_id": "31232196492080230716",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Has completado las Peregrinaciones de las Siete Gracias.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_SevenGraces",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31232196492080230716",
+    "prev_id": "1519811956773023887",
+    "next_id": "865231401234484357",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "¿Oh? ¿Ya has acabado estas Peregrinaciones? El Templo debe ser tu verdadera vocación. Admiro tu dedicación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "completedGraces",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TT_SevenGraces",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_SevenGraces 100\r\nModPCFacRep 20 \"Temple\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "865231401234484357",
+    "prev_id": "31232196492080230716",
+    "next_id": "11300140492729029260",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Sí, has finalizado las Peregrinaciones de las Siete Gracias. Te alabo por ello. Ahora estás preparado para más desafiantes tareas y para tu ascenso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "completedGraces",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_SevenGraces",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TT_SevenGraces 100\r\nModPCFacRep 20 \"Temple\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11300140492729029260",
+    "prev_id": "865231401234484357",
+    "next_id": "1488680881899826057",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Sí, has finalizado las Peregrinaciones de las Siete Gracias. Te alabo por ello. Ahora estás preparado para más desafiantes tareas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "completedGraces",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_SevenGraces",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TT_SevenGraces 100\r\nModPCFacRep 20 \"Temple\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1488680881899826057",
+    "prev_id": "11300140492729029260",
+    "next_id": "35207929259296856",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Te han dado una copia de \"El Camino del Peregrino\". Simplemente sigue las direcciones de ese libro para cada santuario. Cuando hayas visitado todos estos santuarios, vuelve a hablar conmigo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_SevenGraces",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "35207929259296856",
+    "prev_id": "1488680881899826057",
+    "next_id": "19683932309994734",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Toma este libro, \"El Camino del Peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. El peregrinaje a la Puerta Espiritual es el más difícil, pero si ya has llegado hasta tan lejos, el resto no será problema para tí. Deberías comenzar visitando el santuario de la Puerta Espiritual, justo al norte de la puerta, mientras estés aquí.",
+    "filters": [],
+    "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Entrada Cueva Koal\"\r\nShowMap \"Campos de Kummu\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19683932309994734",
+    "prev_id": "35207929259296856",
+    "next_id": "1864757021296724248",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Toma este libro, \"El Camino del Peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. Debo advertirte de que mientras que la mayoría de éstas son sencillas, las peregrinaciones de la Puerta Espiritual y la del Hombre Rubicundo son más difíciles. Puede que quieras hacerlas las últimas.",
+    "filters": [],
+    "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Entrada Cueva Koal\"\r\nShowMap \"Campos de Kummu\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1864757021296724248",
+    "prev_id": "19683932309994734",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es costumbre que todo miembro del Templo haga las Peregrinaciones de las Siete Gracias. Si quieres saber más, lee \"El Camino del Peregrino\".",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TT_SevenGraces",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

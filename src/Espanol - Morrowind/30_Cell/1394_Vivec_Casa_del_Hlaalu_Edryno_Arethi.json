@@ -1,0 +1,1737 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Casa del Hlaalu Edryno Arethi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1975353,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        61,
+        53,
+        46,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        57,
+        36,
+        30,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 6322,
+        "id": "bratheru oran",
+        "temporary": false,
+        "translation": [
+          -217.17775,
+          -56.174923,
+          -119.14084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6323,
+        "id": "edryno arethi",
+        "temporary": false,
+        "translation": [
+          145.0,
+          -99.0,
+          -86.22948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6324,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            2012.3308,
+            515.1375,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.383186
+          ],
+          "cell": "Vivec, Planta Central Hlaalu"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6325,
+        "id": "active_com_bed_04",
+        "temporary": true,
+        "translation": [
+          271.58752,
+          -230.34248,
+          -96.7
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5459929
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6326,
+        "id": "apparatus_j_mortar_01",
+        "temporary": true,
+        "translation": [
+          -149.16061,
+          -148.87259,
+          -69.9581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6327,
+        "id": "ingred_bittergreen_petals_01",
+        "temporary": true,
+        "translation": [
+          -175.71416,
+          -134.45813,
+          -69.25199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5269916
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6328,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -160.06094,
+          -134.47377,
+          -67.259224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6329,
+        "id": "ingred_bittergreen_petals_01",
+        "temporary": true,
+        "translation": [
+          -174.75613,
+          -139.49129,
+          -69.25199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4269912
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6330,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -176.11864,
+          -136.60999,
+          -67.259224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6331,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          -166.48177,
+          -161.17003,
+          -69.06242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831843
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6332,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          -171.26517,
+          -161.47932,
+          -69.06242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6333,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          -168.73624,
+          -165.82497,
+          -69.06242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831848
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6334,
+        "id": "ingred_corkbulb_root_01",
+        "temporary": true,
+        "translation": [
+          -141.368,
+          -140.192,
+          -69.798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6335,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          -160.42943,
+          -140.23256,
+          -65.14837
+        ],
+        "rotation": [
+          0.7831856,
+          6.0831857,
+          2.2831867
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6336,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          -142.9517,
+          -115.706345,
+          -66.26464
+        ],
+        "rotation": [
+          5.583186,
+          6.1831856,
+          5.4831862
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6337,
+        "id": "chest_small_01_ingred10",
+        "temporary": true,
+        "translation": [
+          -226.702,
+          -321.524,
+          -68.078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.132866
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6338,
+        "id": "chest_small_01_ingred10",
+        "temporary": true,
+        "translation": [
+          -319.502,
+          -107.196,
+          -26.205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6339,
+        "id": "chest_small_02_ingfine4",
+        "temporary": true,
+        "translation": [
+          -148.017,
+          -318.702,
+          -26.205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0839968
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6340,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -188.1957,
+          -317.86032,
+          -97.91937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831865
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6341,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -229.50352,
+          -315.7896,
+          -109.69757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2331865
+        ],
+        "scale": 0.90000004,
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6342,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -322.60144,
+          -100.0279,
+          -68.966896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7334313
+        ],
+        "scale": 0.90000004,
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6343,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -317.48413,
+          -72.576805,
+          23.749973
+        ],
+        "rotation": [
+          1.1,
+          0.0,
+          4.583187
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6344,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -316.5931,
+          -163.18361,
+          -104.4113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5250001
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6345,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -311.68292,
+          -203.3763,
+          -103.7168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "scale": 1.1500001,
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6346,
+        "id": "barrel_01_de_pos1",
+        "temporary": true,
+        "translation": [
+          -303.76044,
+          -312.05844,
+          -91.95531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6347,
+        "id": "barrel_01_cheapfood20",
+        "temporary": true,
+        "translation": [
+          -294.7251,
+          -254.06784,
+          -94.629196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383186
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6348,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          274.581,
+          -298.846,
+          -72.589
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6582837
+        ],
+        "scale": 1.2700001,
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6349,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          301.69666,
+          52.984222,
+          5.97876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6350,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          -92.0653,
+          -291.32428,
+          5.715355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6351,
+        "id": "light_de_lantern_06",
+        "temporary": true,
+        "translation": [
+          -104.89741,
+          -74.1622,
+          -41.132828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6352,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6353,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6354,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6355,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6356,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6357,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6358,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6359,
+        "id": "in_velothismall_wall_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6360,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          -320.0,
+          -36.756866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6361,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -64.0,
+          -36.75686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6362,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          -139.78418,
+          -118.56087,
+          -98.95142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6363,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -116.69178,
+          -150.98076,
+          -91.5758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6364,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          229.664,
+          -354.35434,
+          90.18532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6365,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -224.0,
+          96.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6366,
+        "id": "p_cure_poison_s",
+        "temporary": true,
+        "translation": [
+          -184.306,
+          -322.96463,
+          -16.327785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6367,
+        "id": "p_cure_poison_s",
+        "temporary": true,
+        "translation": [
+          -201.69809,
+          -318.91092,
+          -16.327785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6368,
+        "id": "p_poison_resistance_c",
+        "temporary": true,
+        "translation": [
+          -237.08682,
+          -319.19498,
+          -18.107285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.89000005,
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6369,
+        "id": "p_poison_resistance_c",
+        "temporary": true,
+        "translation": [
+          -253.40213,
+          -327.01605,
+          -18.107285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.914602
+        ],
+        "scale": 0.89000005,
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6370,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          -132.52394,
+          -318.91675,
+          -63.718426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6371,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          -147.393,
+          -316.558,
+          -63.718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6372,
+        "id": "misc_flask_01",
+        "temporary": true,
+        "translation": [
+          -325.079,
+          -64.31992,
+          -32.63805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6373,
+        "id": "misc_flask_02",
+        "temporary": true,
+        "translation": [
+          -325.3866,
+          -43.455666,
+          -33.02639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6374,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -311.21027,
+          -56.599087,
+          -31.302858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1168149
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6375,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          15.165795,
+          515.7683,
+          71.735054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6376,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          2.496562,
+          -49.810024,
+          -131.2645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6377,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          176.618,
+          -309.11,
+          -110.512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0997047
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6378,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          352.0,
+          -203.26082,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6379,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          -4.654739,
+          -315.6535,
+          -70.707985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.375
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6380,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          4.8403873,
+          -256.5394,
+          -86.364296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500002
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6381,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          -54.9994,
+          -325.56232,
+          -86.364296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6382,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -64.274666,
+          -280.72638,
+          -105.91046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5249993
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6383,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -27.034887,
+          -280.24997,
+          -104.926834
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783185
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6384,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          188.08917,
+          -316.40652,
+          -81.58327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6385,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          -146.65254,
+          -96.316734,
+          -56.815605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6386,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          151.85373,
+          -317.43927,
+          -86.552895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6387,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          202.71156,
+          -299.79163,
+          -81.58328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6388,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -162.24353,
+          -111.627525,
+          -56.815617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6389,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          352.0,
+          -14.698062,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6390,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -161.98557,
+          -316.44257,
+          -108.779884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831865
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6391,
+        "id": "chest_small_01_ingred10",
+        "temporary": true,
+        "translation": [
+          -178.109,
+          -321.613,
+          -68.078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.132866
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6392,
+        "id": "p_poison_resistance_c",
+        "temporary": true,
+        "translation": [
+          -219.06248,
+          -323.69928,
+          -16.327785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6393,
+        "id": "apparatus_a_mortar_01",
+        "temporary": true,
+        "translation": [
+          -157.49301,
+          -321.96585,
+          10.310582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6394,
+        "id": "apparatus_a_mortar_01",
+        "temporary": true,
+        "translation": [
+          -136.90305,
+          -323.9857,
+          10.310582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6395,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          -188.66994,
+          -326.0753,
+          10.997911
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22500001
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6396,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          -174.49997,
+          -321.76227,
+          10.997911
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6397,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -230.51195,
+          -325.4593,
+          11.556963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.108186
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6398,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -202.14,
+          -318.745,
+          11.557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6399,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -215.8137,
+          -326.09918,
+          11.556963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6400,
+        "id": "misc_flask_01",
+        "temporary": true,
+        "translation": [
+          -253.81377,
+          -326.4277,
+          10.221767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.408185
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6401,
+        "id": "misc_flask_01",
+        "temporary": true,
+        "translation": [
+          -243.4235,
+          -327.0609,
+          10.221767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6402,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -319.19992,
+          -32.59579,
+          15.964169
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831854
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6403,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -317.83853,
+          -34.169964,
+          -68.35292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "bratheru oran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6404,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          200.30482,
+          47.621758,
+          -127.99998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6405,
+        "id": "flora_rm_scathecraw_02",
+        "temporary": true,
+        "translation": [
+          207.07573,
+          49.12085,
+          -61.88801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "scale": 0.5,
+        "owner": "bratheru oran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6406,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          168.87189,
+          -308.1047,
+          -77.496704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6407,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          -301.8427,
+          46.62751,
+          5.715355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6408,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          2.133453,
+          51.398777,
+          93.621025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6409,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          1.6373639,
+          53.120808,
+          112.74469
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Casa del Hlaalu Edryno Arethi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          -7,
+          32,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -210,
+          -2,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -218,
+          -254,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -9,
+          -148,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          85,
+          -59,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          275,
+          -47,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          166,
+          -232,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -100,
+          -226,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYnQEAZAIQAAAABAAAAAEAAAADAAcABAMAAAAGAAAABQQAAAACAAAAAwAAAAQAU+V7MRcMbABK"
+  }
+]

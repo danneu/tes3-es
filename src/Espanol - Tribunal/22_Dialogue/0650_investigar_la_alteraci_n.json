@@ -1,0 +1,390 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "investigar la alteración",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21645266432407629713",
+    "prev_id": "",
+    "next_id": "1079042642477725951",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tenemos nada más que discutir sobre ese tema.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 105
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1079042642477725951",
+    "prev_id": "21645266432407629713",
+    "next_id": "26070290481809827444",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que has dado informe sobre lo que has averiguado a Delitian. Una lástima, %PCName. Ésta es claramente una materia del Templo. Sin embargo, hemos obtenido la información nosotros mismos a pesar de tus esfuerzos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26070290481809827444",
+    "prev_id": "1079042642477725951",
+    "next_id": "137492898215841959",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has visto a éstas nuevas criaturas luchar contra las criaturas de los Dwemer? Esto es muy inquietante. Sólo alguien de gran poder puede controlar estas criaturas de los fabricantes. Almalexia estará interesada de escuchar estas noticias. Seguro que tiene alguna revelación sobre esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal TR_Bamz 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "137492898215841959",
+    "prev_id": "26070290481809827444",
+    "next_id": "19255192331651016779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Haz lo que sugirió Delitian: investiga las ruinas de la ciudad de los Dwemer que han aparecido en la Plaza Brindisi Dorom. Cuando hayas averiguado algo acerca de las criaturas regresa y dame un informe. El Templo se encargará de ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 17
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19255192331651016779",
+    "prev_id": "137492898215841959",
+    "next_id": "2045219824101164727",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos ataques son un insulto a la ciudad y a la Señora. Debemos averiguar más sobre ellos. Entiendo que un pasaje se ha abierto en la Plaza, y que lleva a unas ruinas Dwemer. La Estatua Conmemorativa está destrozada, y la entrada ha sido descubierta en los escombros de donde salieron las criaturas. Tal vez estas criaturas son de origen Dwemer. Me han informado que parecen ser, al menos parcialmente mecánicas. Investiga estas ruinas, %PCName, y dame un informe de lo que descubras inmediatamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_Bamz 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2045219824101164727",
+    "prev_id": "19255192331651016779",
+    "next_id": "15196870328037446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He escuchado que le has dado informe a Hler. Estoy decepcionado, %PCName. De todas formas, hemos logrado hacernos con la información también.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 105
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15196870328037446",
+    "prev_id": "2045219824101164727",
+    "next_id": "2624911578221222447",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te has ocupado de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2624911578221222447",
+    "prev_id": "15196870328037446",
+    "next_id": "307572029772125878",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Las criaturas Dwemer estaban luchando contra estos... fabricantes? Esta situación cada vez es más desesperante. Tu esfuerzo se aprecia, %PCName. De hecho, creo que el Rey quiere hablar contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal TR_Bamz 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "307572029772125878",
+    "prev_id": "2624911578221222447",
+    "next_id": "1645498724999491",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Haz lo que te ordenan. Investiga las ruinas de la ciudad de los Dwemer que han aparecido en la Plaza Brindisi Dorom. Cuando sepas de dónde provienen los ataques, dame un informe. Esta es una materia de la que se tiene que encargar el Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 17
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1645498724999491",
+    "prev_id": "307572029772125878",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oviamente no podemos permitir que éstos ataques continúen, pero debemos saber más sobre la fuente. Parece que los ataques se han originado en unas ruinas Dwemer enterradas debajo de Mournhold. La Estatua Conmemorativa está destrozada, y hemos despejado el pasaje de debajo. Mis informantes me dicen que las criaturas que han atacado eran parcialmente mecánicas, así que tal vez son de origen Dwemer. Quiero que explores esas ruinas, averigua de dónde han salido estas criaturas y dame un informe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_Bamz 15"
+  }
+]

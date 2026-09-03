@@ -1,0 +1,1108 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Casa de Caius Cosades",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2105374,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        30,
+        32,
+        32,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 114723,
+        "id": "caius cosades",
+        "temporary": false,
+        "translation": [
+          -35.290382,
+          -191.89256,
+          72.52469
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114724,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          128.0,
+          -384.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -15262.94,
+            -12789.999,
+            540.7222
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114725,
+        "id": "active_de_p_bed_04",
+        "temporary": true,
+        "translation": [
+          -153.94406,
+          -29.45375,
+          100.64136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.612389
+        ],
+        "blocked": 0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114726,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          181.68483,
+          55.85475,
+          73.319435
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114727,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          146.48404,
+          -43.38714,
+          129.61844
+        ],
+        "rotation": [
+          1.5707964,
+          3.7831862,
+          2.3561945
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114728,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          99.975204,
+          -2.2249444,
+          131.81583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4853982
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114729,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          186.47974,
+          -88.60648,
+          76.51395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.697788
+        ],
+        "scale": 1.1700001,
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114730,
+        "id": "com_sack_01_moon sugar5",
+        "temporary": true,
+        "translation": [
+          -137.75044,
+          30.190495,
+          75.68928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114731,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -150.41647,
+          -148.52582,
+          73.54583
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          4.712389
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114732,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -122.7012,
+          -16.33442,
+          73.48889
+        ],
+        "rotation": [
+          4.712389,
+          2.3561945,
+          5.4977875
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114733,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -110.628105,
+          3.976975,
+          69.650246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114734,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -141.84895,
+          -309.71286,
+          68.91998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114735,
+        "id": "apparatus_a_spipe_01",
+        "temporary": true,
+        "translation": [
+          -106.68711,
+          17.678068,
+          68.95739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831885
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114736,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -12.515482,
+          66.656746,
+          131.0469
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114737,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -54.376717,
+          44.616295,
+          137.47086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114738,
+        "id": "ingred_moon_sugar_01",
+        "temporary": true,
+        "translation": [
+          -30.29474,
+          65.21302,
+          131.032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "caius cosades",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114739,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -256.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114740,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114741,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          -256.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114742,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          128.0,
+          0.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114743,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -384.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114744,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          107.04814,
+          -185.3252,
+          68.38385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114745,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          111.98647,
+          -30.781834,
+          97.767975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6853976
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114746,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          -228.29636,
+          -245.05112,
+          162.92102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114747,
+        "id": "furn_de_p_bench_03",
+        "temporary": true,
+        "translation": [
+          -106.17583,
+          -324.73697,
+          91.65894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114748,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          72.32269,
+          47.561707,
+          92.639755
+        ],
+        "rotation": [
+          0.029670596,
+          1.5707964,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114749,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -29.208683,
+          50.585342,
+          99.98345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8000007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114750,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          170.96637,
+          40.04551,
+          101.85382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114751,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          476.0019,
+          -168.29388,
+          151.46465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114752,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -47.09086,
+          63.724125,
+          159.54771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "caius cosades",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114753,
+        "id": "light_de_candle_ivory_01",
+        "temporary": true,
+        "translation": [
+          -227.43103,
+          -215.56157,
+          181.60298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "caius cosades",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114754,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -160.76416,
+          36.584858,
+          127.75002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "scale": 1.19,
+        "owner": "caius cosades",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114755,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          235.05008,
+          -252.77257,
+          275.2323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114756,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -117.61339,
+          -362.44656,
+          275.0549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114757,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -235.92778,
+          -5.438593,
+          275.0549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114758,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -128.34598,
+          106.31958,
+          275.0549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114759,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          127.923454,
+          -10.063439,
+          125.23976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114760,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          126.4601,
+          -8.276006,
+          163.88983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114761,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          93.52048,
+          -42.56851,
+          146.14725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114762,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          117.30389,
+          106.31958,
+          275.0549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114763,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          235.05008,
+          0.38004303,
+          275.2323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114764,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          145.52951,
+          -317.81903,
+          307.53726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114765,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          11.432043,
+          55.923088,
+          86.79178
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9123893
+        ],
+        "owner": "caius cosades",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114766,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          73.807144,
+          -11.324682,
+          127.94564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7000004
+        ],
+        "owner": "caius cosades",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114767,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          69.515,
+          -12.567207,
+          129.54755
+        ],
+        "rotation": [
+          0.1,
+          6.1831856,
+          6.0831857
+        ],
+        "owner": "caius cosades",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114768,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          74.10088,
+          -26.299217,
+          132.89996
+        ],
+        "rotation": [
+          6.1831856,
+          4.683186,
+          0.4
+        ],
+        "owner": "caius cosades",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114769,
+        "id": "chest_small_02_rndgold",
+        "temporary": true,
+        "translation": [
+          -225.68878,
+          -274.10977,
+          178.94756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6
+        ],
+        "owner": "caius cosades",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114770,
+        "id": "probe_journeyman_01",
+        "temporary": true,
+        "translation": [
+          -236.61227,
+          -243.94637,
+          172.68839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "caius cosades",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114771,
+        "id": "probe_apprentice_01",
+        "temporary": true,
+        "translation": [
+          -229.73859,
+          -230.5361,
+          172.68839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "caius cosades",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114772,
+        "id": "probe_apprentice_01",
+        "temporary": true,
+        "translation": [
+          -224.74762,
+          -243.2782,
+          172.68839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "caius cosades",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114773,
+        "id": "probe_apprentice_01",
+        "temporary": true,
+        "translation": [
+          -223.088,
+          -237.81953,
+          172.68839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "caius cosades",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114774,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -233.68777,
+          -199.93774,
+          172.64755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114775,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -218.94456,
+          -205.34201,
+          172.03198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114776,
+        "id": "bk_WaroftheFirstCouncil",
+        "temporary": true,
+        "translation": [
+          -95.09364,
+          -47.138103,
+          72.00802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114777,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          -188.94072,
+          -261.86496,
+          107.077705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.197788
+        ],
+        "owner": "caius cosades",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114778,
+        "id": "de_p_chest_02_Caius",
+        "temporary": true,
+        "translation": [
+          -189.11195,
+          -239.31587,
+          88.95168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1700001,
+        "owner": "caius cosades",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 75,
+        "key": "key_caius_cosades",
+        "trap": "five fingers of pain"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114779,
+        "id": "key_caius_cosades",
+        "temporary": true,
+        "translation": [
+          128.96323,
+          -9.33272,
+          152.809
+        ],
+        "rotation": [
+          5.2123885,
+          1.0,
+          0.40000018
+        ],
+        "owner": "caius cosades",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Casa de Caius Cosades",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          133,
+          -259,
+          69
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -15,
+          -37,
+          69
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -76,
+          -242,
+          69
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6,
+          -160,
+          69
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY5QAAmAgAAAACAAAAAwMAAQAAAAIAAAADAGAQhHDmjg=="
+  }
+]

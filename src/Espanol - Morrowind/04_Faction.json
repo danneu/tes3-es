@@ -1,0 +1,3821 @@
+[
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Ashlanders",
+    "name": "Ashlanders",
+    "rank_names": [
+      "Amigo de la tribu",
+      "Amigo Leal",
+      "Hermano",
+      "Iniciado",
+      "Miembro de la tribu",
+      "Consejero",
+      "Campeón",
+      "Gulakhan",
+      "Visionario",
+      "Ashkhan"
+    ],
+    "reactions": [
+      {
+        "faction": "Ashlanders",
+        "reaction": 3
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -2
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": -2
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -3
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -1
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -1
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": -2
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -2
+      },
+      {
+        "faction": "Temple",
+        "reaction": -1
+      },
+      {
+        "faction": "Blades",
+        "reaction": -1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": -1
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": -1
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Agility",
+        "Endurance"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            40,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 20,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            45,
+            35
+          ],
+          "primary_skill": 40,
+          "favored_skill": 20,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            50,
+            40
+          ],
+          "primary_skill": 50,
+          "favored_skill": 25,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            55,
+            45
+          ],
+          "primary_skill": 60,
+          "favored_skill": 25,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            60,
+            50
+          ],
+          "primary_skill": 70,
+          "favored_skill": 30,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            65,
+            55
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            70,
+            60
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            75,
+            65
+          ],
+          "primary_skill": 100,
+          "favored_skill": 35,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            80,
+            70
+          ],
+          "primary_skill": 110,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Marksman",
+        "LightArmor",
+        "Mysticism",
+        "Alteration",
+        "Spear",
+        "MediumArmor",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Blades",
+    "name": "Espadas",
+    "rank_names": [
+      "Novato",
+      "Aprendiz",
+      "Oficial",
+      "Inspector",
+      "Viajero",
+      "Operario",
+      "Agente",
+      "Espía",
+      "Maestro Espía",
+      "Gran Maestro Espía"
+    ],
+    "reactions": [
+      {
+        "faction": "Blades",
+        "reaction": 3
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": 2
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -2
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -2
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -1
+      },
+      {
+        "faction": "Temple",
+        "reaction": -1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": 2
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Intelligence",
+        "Personality"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            40,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 20,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            45,
+            35
+          ],
+          "primary_skill": 40,
+          "favored_skill": 20,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            50,
+            40
+          ],
+          "primary_skill": 50,
+          "favored_skill": 25,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            55,
+            45
+          ],
+          "primary_skill": 60,
+          "favored_skill": 25,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            60,
+            50
+          ],
+          "primary_skill": 70,
+          "favored_skill": 30,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            65,
+            55
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            70,
+            60
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            75,
+            65
+          ],
+          "primary_skill": 100,
+          "favored_skill": 35,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            80,
+            70
+          ],
+          "primary_skill": 110,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Speechcraft",
+        "Marksman",
+        "LightArmor",
+        "Sneak",
+        "Restoration",
+        "LongBlade",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Camonna Tong",
+    "name": "Camonna Tong",
+    "rank_names": [
+      "Bravucón",
+      "Matón",
+      "Gamberro",
+      "Bruto",
+      "Asesino",
+      "Verdugo",
+      "Martillo",
+      "Hombre Viejo",
+      "Hombre Fuerte",
+      "Patrón"
+    ],
+    "reactions": [
+      {
+        "faction": "Camonna Tong",
+        "reaction": 3
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -1
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -3
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": -2
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -1
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": 1
+      },
+      {
+        "faction": "Blades",
+        "reaction": -2
+      },
+      {
+        "faction": "Temple",
+        "reaction": -1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": -1
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": -1
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Strength",
+        "Agility"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            40,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 20,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            45,
+            35
+          ],
+          "primary_skill": 40,
+          "favored_skill": 30,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            50,
+            40
+          ],
+          "primary_skill": 50,
+          "favored_skill": 25,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            55,
+            45
+          ],
+          "primary_skill": 60,
+          "favored_skill": 25,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            60,
+            50
+          ],
+          "primary_skill": 70,
+          "favored_skill": 30,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            65,
+            55
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            70,
+            60
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            75,
+            65
+          ],
+          "primary_skill": 100,
+          "favored_skill": 35,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            80,
+            70
+          ],
+          "primary_skill": 110,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Marksman",
+        "LightArmor",
+        "Acrobatics",
+        "Sneak",
+        "LongBlade",
+        "BluntWeapon",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Census and Excise",
+    "name": "Oficina del Censo e Impuestos",
+    "rank_names": [
+      "Novato",
+      "Aprendiz",
+      "Funcionario",
+      "Cobrador",
+      "Recaudador",
+      "Operario",
+      "Agente",
+      "Oficial de Impuestos",
+      "Inspector",
+      "Gran Inspector"
+    ],
+    "reactions": [
+      {
+        "faction": "Ashlanders",
+        "reaction": -3
+      },
+      {
+        "faction": "Blades",
+        "reaction": 2
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -1
+      },
+      {
+        "faction": "Census and Excise",
+        "reaction": 0
+      },
+      {
+        "faction": "Census and Excise",
+        "reaction": 0
+      },
+      {
+        "faction": "Census and Excise",
+        "reaction": 0
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": 0
+      },
+      {
+        "faction": "Census and Excise",
+        "reaction": -1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -1
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Intelligence",
+        "Personality"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            40,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 20,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            45,
+            35
+          ],
+          "primary_skill": 40,
+          "favored_skill": 20,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            50,
+            40
+          ],
+          "primary_skill": 50,
+          "favored_skill": 30,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            55,
+            45
+          ],
+          "primary_skill": 60,
+          "favored_skill": 45,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            60,
+            50
+          ],
+          "primary_skill": 70,
+          "favored_skill": 40,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            65,
+            55
+          ],
+          "primary_skill": 80,
+          "favored_skill": 45,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            70,
+            60
+          ],
+          "primary_skill": 90,
+          "favored_skill": 50,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            75,
+            65
+          ],
+          "primary_skill": 100,
+          "favored_skill": 55,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            80,
+            70
+          ],
+          "primary_skill": 110,
+          "favored_skill": 60,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Speechcraft",
+        "Mercantile",
+        "Marksman",
+        "LightArmor",
+        "Sneak",
+        "LongBlade",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Clan Aundae",
+    "name": "Clan Aundae",
+    "rank_names": [
+      "Ganado",
+      "Neonato",
+      "Siervo",
+      "Fámulo",
+      "Cazador",
+      "Pariente de sangre",
+      "Segador",
+      "Lord",
+      "Anciano",
+      "Antiguo"
+    ],
+    "reactions": [
+      {
+        "faction": "Clan Berne",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": 3
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": -2
+      },
+      {
+        "faction": "Imperial Knights",
+        "reaction": -2
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -3
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -3
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": 0
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -2
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": -2
+      },
+      {
+        "faction": "Blades",
+        "reaction": -2
+      },
+      {
+        "faction": "Temple",
+        "reaction": -3
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": -2
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": -1
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Willpower",
+        "Intelligence"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            40,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 20,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            45,
+            35
+          ],
+          "primary_skill": 40,
+          "favored_skill": 20,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            50,
+            40
+          ],
+          "primary_skill": 50,
+          "favored_skill": 25,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            55,
+            45
+          ],
+          "primary_skill": 60,
+          "favored_skill": 25,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            60,
+            50
+          ],
+          "primary_skill": 70,
+          "favored_skill": 30,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            65,
+            55
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            70,
+            60
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            75,
+            65
+          ],
+          "primary_skill": 100,
+          "favored_skill": 35,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            80,
+            70
+          ],
+          "primary_skill": 110,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Acrobatics",
+        "Unarmored",
+        "Mysticism",
+        "Conjuration",
+        "Illusion",
+        "Athletics",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Clan Berne",
+    "name": "Clan Berne",
+    "rank_names": [
+      "Ganado",
+      "Neonato",
+      "Siervo",
+      "Fámulo",
+      "Cazador",
+      "Pariente de sangre",
+      "Segador",
+      "Lord",
+      "Anciano",
+      "Antiguo"
+    ],
+    "reactions": [
+      {
+        "faction": "Clan Aundae",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": -2
+      },
+      {
+        "faction": "Temple",
+        "reaction": -3
+      },
+      {
+        "faction": "Blades",
+        "reaction": -2
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": -2
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -2
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": 0
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -3
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": -2
+      },
+      {
+        "faction": "Imperial Knights",
+        "reaction": -2
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": -2
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Willpower",
+        "Speed"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            40,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 20,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            45,
+            35
+          ],
+          "primary_skill": 40,
+          "favored_skill": 20,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            50,
+            40
+          ],
+          "primary_skill": 50,
+          "favored_skill": 25,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            55,
+            45
+          ],
+          "primary_skill": 60,
+          "favored_skill": 25,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            60,
+            50
+          ],
+          "primary_skill": 70,
+          "favored_skill": 30,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            65,
+            55
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            70,
+            60
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            75,
+            65
+          ],
+          "primary_skill": 100,
+          "favored_skill": 35,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            80,
+            70
+          ],
+          "primary_skill": 110,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Marksman",
+        "ShortBlade",
+        "Acrobatics",
+        "Sneak",
+        "Unarmored",
+        "Athletics",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Clan Quarra",
+    "name": "Clan Quarra",
+    "rank_names": [
+      "Ganado",
+      "Neonato",
+      "Siervo",
+      "Fámulo",
+      "Cazador",
+      "Pariente de sangre",
+      "Segador",
+      "Lord",
+      "Anciano",
+      "Antiguo"
+    ],
+    "reactions": [
+      {
+        "faction": "Clan Quarra",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": -2
+      },
+      {
+        "faction": "Temple",
+        "reaction": -3
+      },
+      {
+        "faction": "Blades",
+        "reaction": -2
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": -2
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -2
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": 0
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -3
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": -2
+      },
+      {
+        "faction": "Imperial Knights",
+        "reaction": -2
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": -2
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Strength",
+        "Endurance"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            40,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 20,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            45,
+            35
+          ],
+          "primary_skill": 40,
+          "favored_skill": 20,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            50,
+            40
+          ],
+          "primary_skill": 50,
+          "favored_skill": 25,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            55,
+            45
+          ],
+          "primary_skill": 60,
+          "favored_skill": 25,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            60,
+            50
+          ],
+          "primary_skill": 70,
+          "favored_skill": 30,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            65,
+            55
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            70,
+            60
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            75,
+            65
+          ],
+          "primary_skill": 100,
+          "favored_skill": 35,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            80,
+            70
+          ],
+          "primary_skill": 110,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "HandToHand",
+        "Acrobatics",
+        "Unarmored",
+        "Destruction",
+        "Athletics",
+        "LongBlade",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Fighters Guild",
+    "name": "Gremio de Luchadores",
+    "rank_names": [
+      "Afiliado",
+      "Aprendiz",
+      "Oficial",
+      "Espadachín",
+      "Protector",
+      "Defensor",
+      "Centinela",
+      "Guardián",
+      "Campeón",
+      "Maestro"
+    ],
+    "reactions": [
+      {
+        "faction": "Fighters Guild",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": 1
+      },
+      {
+        "faction": "Temple",
+        "reaction": -1
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": 1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": 1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -2
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -2
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": 2
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Strength",
+        "Endurance"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 35
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 90
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 110
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Axe",
+        "LongBlade",
+        "BluntWeapon",
+        "HeavyArmor",
+        "Armorer",
+        "Block",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Hlaalu",
+    "name": "Gran Casa Hlaalu",
+    "rank_names": [
+      "Secuaz",
+      "Simpatizante",
+      "Hombre de Juramento",
+      "Hombre de Ley",
+      "Pariente",
+      "Primo de la Casa",
+      "Hermano de la Casa",
+      "Padre de la Casa",
+      "Concejal",
+      "Gran Maestro"
+    ],
+    "reactions": [
+      {
+        "faction": "Hlaalu",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": 1
+      },
+      {
+        "faction": "Temple",
+        "reaction": 1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -1
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -2
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": 1
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -2
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": 1
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Speed",
+        "Agility"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Speechcraft",
+        "Mercantile",
+        "Marksman",
+        "ShortBlade",
+        "LightArmor",
+        "Security",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Imperial Cult",
+    "name": "Culto Imperial",
+    "rank_names": [
+      "Seglar",
+      "Novicio",
+      "Iniciado",
+      "Acólito",
+      "Adepto",
+      "Discípulo",
+      "Oráculo",
+      "Invocador",
+      "Taumaturgo",
+      "Cardenal"
+    ],
+    "reactions": [
+      {
+        "faction": "Imperial Cult",
+        "reaction": 3
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Knights",
+        "reaction": 2
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -2
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -2
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -1
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": 0
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": 1
+      },
+      {
+        "faction": "Blades",
+        "reaction": 2
+      },
+      {
+        "faction": "Morag Tong",
+        "reaction": 0
+      },
+      {
+        "faction": "Temple",
+        "reaction": -2
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": 1
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Personality",
+        "Willpower"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 5,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 8,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 10,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 12,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 40
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 18,
+          "reputation": 50
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 25,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 25,
+          "reputation": 100
+        }
+      ],
+      "favored_skills": [
+        "Speechcraft",
+        "Unarmored",
+        "Restoration",
+        "Mysticism",
+        "Conjuration",
+        "Enchant",
+        "BluntWeapon"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Imperial Knights",
+    "name": "Caballeros Imperiales",
+    "rank_names": [
+      "Aspirante",
+      "Escudero",
+      "Galán",
+      "Caballero",
+      "Guardián",
+      "Hermano Caballero",
+      "Comandante",
+      "Mariscal",
+      "Senescal",
+      "Paladín"
+    ],
+    "reactions": [
+      {
+        "faction": "Imperial Knights",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": 2
+      },
+      {
+        "faction": "Temple",
+        "reaction": -2
+      },
+      {
+        "faction": "Blades",
+        "reaction": 2
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": 1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": 1
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -2
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -2
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": 2
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Endurance",
+        "Personality"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            40,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 20,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            45,
+            35
+          ],
+          "primary_skill": 40,
+          "favored_skill": 20,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            50,
+            40
+          ],
+          "primary_skill": 50,
+          "favored_skill": 25,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            55,
+            45
+          ],
+          "primary_skill": 60,
+          "favored_skill": 25,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            60,
+            50
+          ],
+          "primary_skill": 70,
+          "favored_skill": 30,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            65,
+            55
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            70,
+            60
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            75,
+            65
+          ],
+          "primary_skill": 100,
+          "favored_skill": 35,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            80,
+            70
+          ],
+          "primary_skill": 110,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Athletics",
+        "LongBlade",
+        "BluntWeapon",
+        "HeavyArmor",
+        "Armorer",
+        "Block",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Imperial Legion",
+    "name": "Legión Imperial",
+    "rank_names": [
+      "Recluta",
+      "Lancero",
+      "Soldado",
+      "Agente",
+      "Campeón",
+      "Caballero Errante",
+      "Caballero Licenciado",
+      "Caballero Protector",
+      "Caballero de la Guirnalda",
+      "Caballero del Dragón Imperial"
+    ],
+    "reactions": [
+      {
+        "faction": "Imperial Legion",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": 2
+      },
+      {
+        "faction": "Temple",
+        "reaction": -1
+      },
+      {
+        "faction": "Blades",
+        "reaction": 2
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": 1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": 1
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -2
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -2
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": 2
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Endurance",
+        "Personality"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 70
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 100
+        }
+      ],
+      "favored_skills": [
+        "Athletics",
+        "Spear",
+        "LongBlade",
+        "BluntWeapon",
+        "HeavyArmor",
+        "Block",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Mages Guild",
+    "name": "Gremio de Magos",
+    "rank_names": [
+      "Afiliado",
+      "Aprendiz",
+      "Oficial",
+      "Evocador",
+      "Conjurador",
+      "Hechicero",
+      "Brujo",
+      "Mago",
+      "Mago Maestro",
+      "Mago Supremo"
+    ],
+    "reactions": [
+      {
+        "faction": "Mages Guild",
+        "reaction": 3
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": 1
+      },
+      {
+        "faction": "Temple",
+        "reaction": -2
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": 1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -1
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -3
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -1
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -1
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": 1
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Intelligence",
+        "Willpower"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Alchemy",
+        "Mysticism",
+        "Illusion",
+        "Alteration",
+        "Destruction",
+        "Enchant",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Morag Tong",
+    "name": "Morag Tong",
+    "rank_names": [
+      "Asociado",
+      "Esclavo Ciego",
+      "Esclavo",
+      "Esclavo Blanco",
+      "Pensador",
+      "Hermano",
+      "Sabio",
+      "Maestro",
+      "Maestro Sublime",
+      "Gran Maestro"
+    ],
+    "reactions": [
+      {
+        "faction": "Morag Tong",
+        "reaction": 3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Speed",
+        "Agility"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 40
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 50
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Marksman",
+        "ShortBlade",
+        "LightArmor",
+        "Acrobatics",
+        "Sneak",
+        "Illusion",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Nerevarine",
+    "name": "Nerevarine",
+    "rank_names": [
+      "Nerevarine",
+      "Nerevarine"
+    ],
+    "reactions": [],
+    "data": {
+      "favored_attributes": [
+        "Personality",
+        "Luck"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            1,
+            1
+          ],
+          "primary_skill": 1,
+          "favored_skill": 1,
+          "reputation": 1
+        },
+        {
+          "attributes": [
+            1,
+            1
+          ],
+          "primary_skill": 1,
+          "favored_skill": 1,
+          "reputation": 1
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        }
+      ],
+      "favored_skills": [
+        "Speechcraft",
+        "Marksman",
+        "Restoration",
+        "Mysticism",
+        "Spear",
+        "Block",
+        "None"
+      ],
+      "flags": "HIDDEN_FROM_PC"
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Redoran",
+    "name": "Gran Casa Redoran",
+    "rank_names": [
+      "Secuaz",
+      "Simpatizante",
+      "Hombre de Juramento",
+      "Hombre de Ley",
+      "Pariente",
+      "Primo de la Casa",
+      "Hermano de la Casa",
+      "Padre de la Casa",
+      "Concejal",
+      "Maestro Supremo"
+    ],
+    "reactions": [
+      {
+        "faction": "Redoran",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Temple",
+        "reaction": 2
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": -1
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -2
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -2
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -2
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": 1
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Nerevarine",
+        "reaction": -4
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Endurance",
+        "Strength"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Athletics",
+        "Spear",
+        "LongBlade",
+        "HeavyArmor",
+        "MediumArmor",
+        "Armorer",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Sixth House",
+    "name": "Sexta Casa",
+    "rank_names": [],
+    "reactions": [
+      {
+        "faction": "Sixth House",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": -3
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": -3
+      },
+      {
+        "faction": "Temple",
+        "reaction": -3
+      },
+      {
+        "faction": "Blades",
+        "reaction": -3
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": -3
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -3
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -3
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -3
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -3
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": -3
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": -3
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Strength",
+        "Strength"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        }
+      ],
+      "favored_skills": [
+        "None",
+        "None",
+        "None",
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Talos Cult",
+    "name": "Culto de Talos",
+    "rank_names": [],
+    "reactions": [],
+    "data": {
+      "favored_attributes": [
+        "Endurance",
+        "Personality"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        }
+      ],
+      "favored_skills": [
+        "Athletics",
+        "Spear",
+        "LongBlade",
+        "BluntWeapon",
+        "HeavyArmor",
+        "Block",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Telvanni",
+    "name": "Gran Casa Telvanni",
+    "rank_names": [
+      "Secuaz",
+      "Simpatizante",
+      "Hombre de Juramento",
+      "Hombre de Ley",
+      "Vocal",
+      "Hechicero",
+      "Mago",
+      "Maestro",
+      "Maestro Mayor",
+      "Maestro Supremo"
+    ],
+    "reactions": [
+      {
+        "faction": "Telvanni",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": -3
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": -1
+      },
+      {
+        "faction": "Temple",
+        "reaction": -1
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": -1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -1
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": -1
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Willpower",
+        "Intelligence"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Mysticism",
+        "Conjuration",
+        "Illusion",
+        "Alteration",
+        "Destruction",
+        "Enchant",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Temple",
+    "name": "Templo",
+    "rank_names": [
+      "Seglar",
+      "Novicio",
+      "Iniciado",
+      "Acólito",
+      "Adepto",
+      "Clérigo",
+      "Discípulo",
+      "Adivino",
+      "Maestro",
+      "Patriarca"
+    ],
+    "reactions": [
+      {
+        "faction": "Temple",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": -2
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": -2
+      },
+      {
+        "faction": "Blades",
+        "reaction": -1
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": 1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": 2
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -1
+      },
+      {
+        "faction": "Nerevarine",
+        "reaction": -8
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -3
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": -1
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Personality",
+        "Intelligence"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Unarmored",
+        "Alchemy",
+        "Restoration",
+        "Mysticism",
+        "Conjuration",
+        "BluntWeapon",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Thieves Guild",
+    "name": "Gremio de Ladrones",
+    "rank_names": [
+      "Ratero",
+      "Oreja Mojada",
+      "Bandolero",
+      "Compinche",
+      "Operario",
+      "Bandido",
+      "Capitán",
+      "Líder",
+      "Cabecilla",
+      "Maestro Ladrón"
+    ],
+    "reactions": [
+      {
+        "faction": "Thieves Guild",
+        "reaction": 3
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": 1
+      },
+      {
+        "faction": "Temple",
+        "reaction": -1
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": -1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -1
+      },
+      {
+        "faction": "Ashlanders",
+        "reaction": -2
+      },
+      {
+        "faction": "Camonna Tong",
+        "reaction": -3
+      },
+      {
+        "faction": "Clan Berne",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Aundae",
+        "reaction": -1
+      },
+      {
+        "faction": "Clan Quarra",
+        "reaction": -1
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": -1
+      },
+      {
+        "faction": "Sixth House",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Agility",
+        "Personality"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 10,
+          "favored_skill": 0,
+          "reputation": 5
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 20,
+          "favored_skill": 0,
+          "reputation": 10
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 30,
+          "favored_skill": 5,
+          "reputation": 20
+        },
+        {
+          "attributes": [
+            30,
+            30
+          ],
+          "primary_skill": 40,
+          "favored_skill": 10,
+          "reputation": 30
+        },
+        {
+          "attributes": [
+            31,
+            31
+          ],
+          "primary_skill": 50,
+          "favored_skill": 15,
+          "reputation": 45
+        },
+        {
+          "attributes": [
+            32,
+            32
+          ],
+          "primary_skill": 60,
+          "favored_skill": 20,
+          "reputation": 60
+        },
+        {
+          "attributes": [
+            33,
+            33
+          ],
+          "primary_skill": 70,
+          "favored_skill": 25,
+          "reputation": 80
+        },
+        {
+          "attributes": [
+            34,
+            34
+          ],
+          "primary_skill": 80,
+          "favored_skill": 30,
+          "reputation": 100
+        },
+        {
+          "attributes": [
+            35,
+            35
+          ],
+          "primary_skill": 90,
+          "favored_skill": 35,
+          "reputation": 125
+        }
+      ],
+      "favored_skills": [
+        "Marksman",
+        "ShortBlade",
+        "LightArmor",
+        "Acrobatics",
+        "Sneak",
+        "Security",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Twin Lamps",
+    "name": "Lámparas Gemelas",
+    "rank_names": [
+      "Lámpara Gemela"
+    ],
+    "reactions": [
+      {
+        "faction": "Telvanni",
+        "reaction": -3
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Speed",
+        "Intelligence"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        }
+      ],
+      "favored_skills": [
+        "Speechcraft",
+        "Sneak",
+        "Security",
+        "Unarmored",
+        "Athletics",
+        "None",
+        "None"
+      ],
+      "flags": ""
+    }
+  }
+]

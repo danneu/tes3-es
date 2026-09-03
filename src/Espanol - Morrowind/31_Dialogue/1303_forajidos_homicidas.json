@@ -1,0 +1,164 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "forajidos homicidas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "195281316563177139",
+    "prev_id": "",
+    "next_id": "3208032034350723826",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fjol",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Todavía estás aquí? Creo que sería mejor que siguieses tu camino. Odiaría que alguno de esos \"forajidos\" te encontrase. ¡Eh!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_Bastard",
+        "value": {
+          "type": "Integer",
+          "data": 105
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3208032034350723826",
+    "prev_id": "195281316563177139",
+    "next_id": "178153472462823046",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fjol",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una sabia elección, viajero. Como mencioné, vivimos tiempos peligrosos. Ahora sería mejor que siguieses tu camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_Bastard\" 105\r\nPlayer->RemoveItem \"Gold_001\" 100\r\nAddItem \"Gold_001\" 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178153472462823046",
+    "prev_id": "3208032034350723826",
+    "next_id": "1915129571230053201",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fjol",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Urmph. Parecía un pequeño precio a pagar por tu vida. No obstante, no importa. Tendré ese oro de una manera u otra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -40\r\nSetFight 100\r\nStartcombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1915129571230053201",
+    "prev_id": "178153472462823046",
+    "next_id": "30269227881530530954",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fjol",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, sí, vivimos tiempos peligrosos. Te robarán sin pensarlo y te rajarán la garganta sin darte tiempo a pensar. Es una mala idea llevar algo de valor contigo. De hecho, probablemente lo mejor es que me des ese oro tuyo... ¿100 septims, quizás? Creo que encontrarás el camino menos peligroso si lo haces.",
+    "filters": [],
+    "script_text": "Journal \"MV_Bastard\" 100\r\nChoice \"Le das a Fjol 100 septims.\" 1 \"Te niegas a darle a Fjol 100 septims.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30269227881530530954",
+    "prev_id": "1915129571230053201",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fjol",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ciertamente. Como yo. Me vas a dar 100 septims ahora si quieres acabar vivo el día. Sea lo que sea lo que elijas me irá bien.",
+    "filters": [],
+    "script_text": "Journal \"MV_Bastard\" 100\r\nChoice \"Le das a Fjol 100 septims\" 1 \"Te niegas a darle a Fjol 100 septims\" 2"
+  }
+]

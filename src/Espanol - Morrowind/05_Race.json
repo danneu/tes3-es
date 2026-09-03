@@ -1,0 +1,711 @@
+[
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "Argonian",
+    "name": "Argoniano",
+    "spells": [
+      "argonian breathing",
+      "immune to poison",
+      "resist disease_75"
+    ],
+    "description": "En su hogar, en el agua y sobre la tierra, los Argonianos del Pantano Negro están bien preparados para los traicioneros lodazales de su tierra natal, con inmunidades naturales que les protegen de la enfermedad y el veneno. Las féminas son muy inteligentes y tienen un don especial para las artes mágicas. Los más agresivos machos poseen los rasgos del cazador: sigilo, velocidad y agilidad. Los Argonianos son reservados con los forasteros, aunque ferozmente leales a aquéllos que aceptan como amigos.",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "Alchemy",
+        "bonus_0": 5,
+        "skill_1": "Athletics",
+        "bonus_1": 15,
+        "skill_2": "Illusion",
+        "bonus_2": 5,
+        "skill_3": "MediumArmor",
+        "bonus_3": 5,
+        "skill_4": "Mysticism",
+        "bonus_4": 5,
+        "skill_5": "Spear",
+        "bonus_5": 5,
+        "skill_6": "Unarmored",
+        "bonus_6": 5
+      },
+      "strength": [
+        40,
+        40
+      ],
+      "intelligence": [
+        40,
+        50
+      ],
+      "willpower": [
+        30,
+        40
+      ],
+      "agility": [
+        50,
+        40
+      ],
+      "speed": [
+        50,
+        40
+      ],
+      "endurance": [
+        30,
+        30
+      ],
+      "personality": [
+        30,
+        30
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        1.03,
+        1.0
+      ],
+      "weight": [
+        1.1,
+        1.0
+      ],
+      "flags": "PLAYABLE | BEAST_RACE"
+    }
+  },
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "Breton",
+    "name": "Bretón",
+    "spells": [
+      "magicka mult bonus_5",
+      "resist magicka_50",
+      "dragon skin"
+    ],
+    "description": "Apasionados y excéntricos, poéticos y extravagantes, inteligentes y voluntariosos, los Bretones se sienten innata e instintivamente vinculados a las volubles fuerzas de la magia y lo sobrenatural. Muchos grandes hechiceros han surgido de su provincia natal de Roca Alta y, además de su ágil y perspicaz comprensión de la hechicería, el encantamiento y la alquimia, incluso los Bretones más humildes pueden alardear de una gran resistencia a las destructivas y dominantes energías mágicas.",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "Alchemy",
+        "bonus_0": 5,
+        "skill_1": "Alteration",
+        "bonus_1": 5,
+        "skill_2": "Conjuration",
+        "bonus_2": 10,
+        "skill_3": "Illusion",
+        "bonus_3": 5,
+        "skill_4": "Mysticism",
+        "bonus_4": 10,
+        "skill_5": "Restoration",
+        "bonus_5": 10,
+        "skill_6": "None",
+        "bonus_6": 0
+      },
+      "strength": [
+        40,
+        30
+      ],
+      "intelligence": [
+        50,
+        50
+      ],
+      "willpower": [
+        50,
+        50
+      ],
+      "agility": [
+        30,
+        30
+      ],
+      "speed": [
+        30,
+        40
+      ],
+      "endurance": [
+        30,
+        30
+      ],
+      "personality": [
+        40,
+        40
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        1.0,
+        0.95
+      ],
+      "weight": [
+        1.0,
+        0.9
+      ],
+      "flags": "PLAYABLE"
+    }
+  },
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "Dark Elf",
+    "name": "Elfo Oscuro",
+    "spells": [
+      "ancestor guardian",
+      "resist fire_75"
+    ],
+    "description": "En el Imperio se les conoce como \"Elfos Oscuros\", pero en su tierra natal, Morrowind, ellos se llaman a sí mismos \"Dunmer\". Los Elfos Oscuros, de tez morena y ojos rojos, combinan un poderoso intelecto con un físico fuerte y ágil, lo que les convierte en guerreros y hechiceros excepcionales. En el campo de batalla, los Elfos Oscuros son célebres por su cualificada y equilibrada integración de espadachines, tiradores y magos de guerra. En cuanto a su carácter, son hoscos, recelosos y despectivos con las demás razas.",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "Athletics",
+        "bonus_0": 5,
+        "skill_1": "Destruction",
+        "bonus_1": 10,
+        "skill_2": "LightArmor",
+        "bonus_2": 5,
+        "skill_3": "LongBlade",
+        "bonus_3": 5,
+        "skill_4": "Marksman",
+        "bonus_4": 5,
+        "skill_5": "Mysticism",
+        "bonus_5": 5,
+        "skill_6": "ShortBlade",
+        "bonus_6": 10
+      },
+      "strength": [
+        40,
+        40
+      ],
+      "intelligence": [
+        40,
+        40
+      ],
+      "willpower": [
+        30,
+        30
+      ],
+      "agility": [
+        40,
+        40
+      ],
+      "speed": [
+        50,
+        50
+      ],
+      "endurance": [
+        40,
+        30
+      ],
+      "personality": [
+        30,
+        40
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        1.0,
+        1.0
+      ],
+      "weight": [
+        1.0,
+        0.9
+      ],
+      "flags": "PLAYABLE"
+    }
+  },
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "High Elf",
+    "name": "Alto Elfo",
+    "spells": [
+      "resist disease_75",
+      "weakness shock_25",
+      "weakness frost_25",
+      "weakness fire_50",
+      "weakness magicka_50",
+      "magicka mult bonus_15"
+    ],
+    "description": "Los Altos Elfos se consideran a sí mismos la cultura más civilizada de Tamriel; la lengua común del Imperio, el Tamriélico, está basada en la forma de hablar y escribir de los Altmer, y la mayoría de las artes, oficios y ciencias del Imperio provienen de las tradiciones de los Altos Elfos. Hábiles, inteligentes y de voluntad fuerte, los Altos Elfos a menudo están dotados para las artes arcanas, y presumen de que sus sublimes naturalezas físicas les hacen mucho más resistentes a las enfermedades que las \"razas inferiores.\"",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "Alchemy",
+        "bonus_0": 10,
+        "skill_1": "Alteration",
+        "bonus_1": 5,
+        "skill_2": "Conjuration",
+        "bonus_2": 5,
+        "skill_3": "Destruction",
+        "bonus_3": 10,
+        "skill_4": "Enchant",
+        "bonus_4": 10,
+        "skill_5": "Illusion",
+        "bonus_5": 5,
+        "skill_6": "None",
+        "bonus_6": 0
+      },
+      "strength": [
+        30,
+        30
+      ],
+      "intelligence": [
+        50,
+        50
+      ],
+      "willpower": [
+        40,
+        40
+      ],
+      "agility": [
+        40,
+        40
+      ],
+      "speed": [
+        30,
+        40
+      ],
+      "endurance": [
+        40,
+        30
+      ],
+      "personality": [
+        40,
+        40
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        1.1,
+        1.1
+      ],
+      "weight": [
+        1.0,
+        1.0
+      ],
+      "flags": "PLAYABLE"
+    }
+  },
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "Imperial",
+    "name": "Imperial",
+    "spells": [
+      "voice of the emperor",
+      "star of the west"
+    ],
+    "description": "Los muy educados y bien hablados nativos de Cyrodiil son conocidos por la disciplina y entrenamiento de su ejército. Aunque físicamente menos imponentes que las demás razas, los Imperiales son astutos diplomáticos y mercaderes, y estos rasgos, además de su notable habilidad y entrenamiento como infantería ligera, les ha permitido someter a todas las demás naciones y razas, y haber erigido el monumento a la paz y la prosperidad que constituye el Glorioso Imperio.",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "BluntWeapon",
+        "bonus_0": 5,
+        "skill_1": "HandToHand",
+        "bonus_1": 5,
+        "skill_2": "LightArmor",
+        "bonus_2": 5,
+        "skill_3": "LongBlade",
+        "bonus_3": 10,
+        "skill_4": "Mercantile",
+        "bonus_4": 10,
+        "skill_5": "Speechcraft",
+        "bonus_5": 10,
+        "skill_6": "None",
+        "bonus_6": 0
+      },
+      "strength": [
+        40,
+        40
+      ],
+      "intelligence": [
+        40,
+        40
+      ],
+      "willpower": [
+        30,
+        40
+      ],
+      "agility": [
+        30,
+        30
+      ],
+      "speed": [
+        40,
+        30
+      ],
+      "endurance": [
+        40,
+        40
+      ],
+      "personality": [
+        50,
+        50
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        1.0,
+        1.0
+      ],
+      "weight": [
+        1.25,
+        0.95
+      ],
+      "flags": "PLAYABLE"
+    }
+  },
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "Khajiit",
+    "name": "Khajiita",
+    "spells": [
+      "eye of fear",
+      "eye of night"
+    ],
+    "description": "Los Khajiitas de Elsweyr pueden variar en apariencia desde los casi Elfos, pasando por los \"hombres jaguar\" cathay-raht, hasta los grandes Tigre-Senche. La especie más común en Morrowind, los suthay-raht, son inteligentes, rápidos y ágiles. Los Khajiitas de todas las especies tienen una debilidad especial por los dulces, particularmente por la droga conocida como skooma. Muchos Khajiitas desprecian las armas en favor de sus propias garras naturales. Son excelentes ladrones debido a su agilidad innata y una habilidad acrobática sin igual.",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "Acrobatics",
+        "bonus_0": 15,
+        "skill_1": "Athletics",
+        "bonus_1": 5,
+        "skill_2": "HandToHand",
+        "bonus_2": 5,
+        "skill_3": "LightArmor",
+        "bonus_3": 5,
+        "skill_4": "Security",
+        "bonus_4": 5,
+        "skill_5": "ShortBlade",
+        "bonus_5": 5,
+        "skill_6": "Sneak",
+        "bonus_6": 5
+      },
+      "strength": [
+        40,
+        30
+      ],
+      "intelligence": [
+        40,
+        40
+      ],
+      "willpower": [
+        30,
+        30
+      ],
+      "agility": [
+        50,
+        50
+      ],
+      "speed": [
+        40,
+        40
+      ],
+      "endurance": [
+        30,
+        40
+      ],
+      "personality": [
+        40,
+        40
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        1.0,
+        0.95
+      ],
+      "weight": [
+        1.0,
+        0.95
+      ],
+      "flags": "PLAYABLE | BEAST_RACE"
+    }
+  },
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "Nord",
+    "name": "Nórdico",
+    "spells": [
+      "thunder fist",
+      "woad",
+      "resist shock_50",
+      "immune to frost"
+    ],
+    "description": "Los habitantes de Skyrim son agresivos y valientes en la guerra, trabajadores y emprendedores en el comercio y la exploración. Fuertes, obstinados y vigorosos, los Nórdicos son famosos por su resistencia al frío, incluso a la congelación mágica. La violencia es un aspecto aceptado y normal en la cultura Nórdica; los Nórdicos de todas las clases son diestros con gran variedad de estilos de armas y armaduras, y afrontan la batalla con entusiasmo y una frenética ferocidad que sorprende y horroriza a sus enemigos.",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "Axe",
+        "bonus_0": 10,
+        "skill_1": "BluntWeapon",
+        "bonus_1": 10,
+        "skill_2": "HeavyArmor",
+        "bonus_2": 5,
+        "skill_3": "LongBlade",
+        "bonus_3": 5,
+        "skill_4": "MediumArmor",
+        "bonus_4": 10,
+        "skill_5": "Spear",
+        "bonus_5": 5,
+        "skill_6": "None",
+        "bonus_6": 0
+      },
+      "strength": [
+        50,
+        50
+      ],
+      "intelligence": [
+        30,
+        30
+      ],
+      "willpower": [
+        40,
+        50
+      ],
+      "agility": [
+        30,
+        30
+      ],
+      "speed": [
+        40,
+        40
+      ],
+      "endurance": [
+        50,
+        40
+      ],
+      "personality": [
+        30,
+        30
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        1.06,
+        1.06
+      ],
+      "weight": [
+        1.25,
+        1.0
+      ],
+      "flags": "PLAYABLE"
+    }
+  },
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "Orc",
+    "name": "Orco",
+    "spells": [
+      "resist magicka_25",
+      "orc_beserk"
+    ],
+    "description": "Este extraño pueblo de bestias bárbaras de las Montañas Wrothgarianas y Cola de Dragón destacan por su inquebrantable valentía en la guerra y su incomparable resistencia frente a las adversidades. Los guerreros Orcos con armadura pesada están entre las mejores tropas de primera línea del Imperio. La mayoría de los ciudadanos Imperiales consideran la sociedad Orca cruel y violenta, aunque hay mucho que admirar de sus fieras lealtades tribales y generosa igualdad de rango y respeto entre los sexos.",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "Armorer",
+        "bonus_0": 10,
+        "skill_1": "Axe",
+        "bonus_1": 5,
+        "skill_2": "Block",
+        "bonus_2": 10,
+        "skill_3": "HeavyArmor",
+        "bonus_3": 10,
+        "skill_4": "MediumArmor",
+        "bonus_4": 10,
+        "skill_5": "None",
+        "bonus_5": 0,
+        "skill_6": "None",
+        "bonus_6": 0
+      },
+      "strength": [
+        45,
+        45
+      ],
+      "intelligence": [
+        30,
+        40
+      ],
+      "willpower": [
+        50,
+        45
+      ],
+      "agility": [
+        35,
+        35
+      ],
+      "speed": [
+        30,
+        30
+      ],
+      "endurance": [
+        50,
+        50
+      ],
+      "personality": [
+        30,
+        25
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        1.05,
+        1.05
+      ],
+      "weight": [
+        1.35,
+        1.1
+      ],
+      "flags": "PLAYABLE"
+    }
+  },
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "Redguard",
+    "name": "Guardia Rojo",
+    "spells": [
+      "adrenaline rush",
+      "resist poison_75",
+      "resist disease_75"
+    ],
+    "description": "Los guerreros con más talento natural de Tamriel. De piel oscura y crespo cabello, los Guardias Rojos de Hammerfell parecen haber nacido para la batalla, aunque su orgullo y fiera independencia de espíritu les hacen más aptos como exploradores o pendencieros, o como héroes por libre y aventureros, que como soldados rasos. Además de sus afinidades culturales con muchos estilos de arma y armadura, los Guardias Rojos también están dotados físicamente con una constitución vigorosa y rapidez de piernas.",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "Athletics",
+        "bonus_0": 5,
+        "skill_1": "Axe",
+        "bonus_1": 5,
+        "skill_2": "BluntWeapon",
+        "bonus_2": 5,
+        "skill_3": "HeavyArmor",
+        "bonus_3": 5,
+        "skill_4": "LongBlade",
+        "bonus_4": 15,
+        "skill_5": "MediumArmor",
+        "bonus_5": 5,
+        "skill_6": "ShortBlade",
+        "bonus_6": 5
+      },
+      "strength": [
+        50,
+        40
+      ],
+      "intelligence": [
+        30,
+        30
+      ],
+      "willpower": [
+        30,
+        30
+      ],
+      "agility": [
+        40,
+        40
+      ],
+      "speed": [
+        40,
+        40
+      ],
+      "endurance": [
+        50,
+        50
+      ],
+      "personality": [
+        30,
+        40
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        1.02,
+        1.0
+      ],
+      "weight": [
+        1.1,
+        1.0
+      ],
+      "flags": "PLAYABLE"
+    }
+  },
+  {
+    "type": "Race",
+    "flags": "",
+    "id": "Wood Elf",
+    "name": "Elfo del Bosque",
+    "spells": [
+      "beast tongue",
+      "resist disease_75"
+    ],
+    "description": "Los Elfos del Bosque son los diversos clanes bárbaros Élficos del Occidental Bosque de Valen. Estos primos lejanos de los Altos Elfos y los Elfos Oscuros son ágiles y rápidos en cuerpo e ingenio, y debido a sus curiosas naturalezas y agilidad innata, los Elfos del Bosque son especialmente aptos como exploradores, agentes y ladrones. Pero sobre todo, los Elfos del Bosque son conocidos por sus habilidades con los arcos; no hay arqueros mejores en todo Tamriel.",
+    "data": {
+      "skill_bonuses": {
+        "skill_0": "Acrobatics",
+        "bonus_0": 5,
+        "skill_1": "Alchemy",
+        "bonus_1": 5,
+        "skill_2": "LightArmor",
+        "bonus_2": 10,
+        "skill_3": "Marksman",
+        "bonus_3": 15,
+        "skill_4": "Sneak",
+        "bonus_4": 10,
+        "skill_5": "None",
+        "bonus_5": 0,
+        "skill_6": "None",
+        "bonus_6": 0
+      },
+      "strength": [
+        30,
+        30
+      ],
+      "intelligence": [
+        40,
+        40
+      ],
+      "willpower": [
+        30,
+        30
+      ],
+      "agility": [
+        50,
+        50
+      ],
+      "speed": [
+        50,
+        50
+      ],
+      "endurance": [
+        30,
+        30
+      ],
+      "personality": [
+        40,
+        40
+      ],
+      "luck": [
+        40,
+        40
+      ],
+      "height": [
+        0.9,
+        1.0
+      ],
+      "weight": [
+        0.95,
+        0.9
+      ],
+      "flags": "PLAYABLE"
+    }
+  }
+]

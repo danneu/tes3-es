@@ -1,0 +1,82 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "IC10_buckmoth_not",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1755870511963413531",
+    "prev_id": "",
+    "next_id": "32121301302352831139",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 1,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Le dije a Iulus Truptor que no puede reunir el oro suficiente para el Fondo Buckmoth para alcanzar el objetivo de recaudación de fondos de 100 de oro. Estaba decepcionado, y me dijo que decidiese si mis talentos y temperamento eran adecuados para recaudar fondos. Antes de volver a acercarme a él para una misión de asistente debo estar seguro de que quiero entregarme por completo al culto Imperial.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32121301302352831139",
+    "prev_id": "1755870511963413531",
+    "next_id": "13181248902951117288",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Culto Imperial: Fondo Buckmoth",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "DELETED",
+    "id": "13181248902951117288",
+    "prev_id": "32121301302352831139",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Culto Imperial: Limosnas de Buckmoth",
+    "filters": [],
+    "script_text": ""
+  }
+]

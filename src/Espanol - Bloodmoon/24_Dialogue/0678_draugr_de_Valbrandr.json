@@ -1,0 +1,210 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "draugr de Valbrandr",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2506015396958719911",
+    "prev_id": "",
+    "next_id": "27052172921276014819",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ingmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por fin ha muerto a manos mías.  Gracias de nuevo por la ayuda, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27052172921276014819",
+    "prev_id": "2506015396958719911",
+    "next_id": "67527044289794821",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ingmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bien! ¡Con tu ayuda tardaré menos en hacer el trabajo del draugr! Ve tú delante, %PCName. Yo te seguiré, y cuando encontremos a la bestia, distráela mientras yo le ataco. ¡Por favor, no ataques tú al draugr! Sólo yo debo atacarle y matarle. Al menos después, bueno... podré quedarme con una pizca de mi honor, y sentiré que me he ganado un sitio entre mi gente, aunque haya utilizado un poco de ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Ingmar\" 30\r\nmoddisposition 10\r\nAiFollow Player 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "67527044289794821",
+    "prev_id": "27052172921276014819",
+    "next_id": "85462554531125202",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ingmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes razón, ya lo sé. Es sólo que temo que si me vuelvo a enfrentar a la criatura, pueda ser mi final. Que así sea, pues. Adiós, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Ingmar\" 20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "85462554531125202",
+    "prev_id": "67527044289794821",
+    "next_id": "1355431797292587336",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ingmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, es el draugr que vive aquí en el Túmulo Valbrandr. Se supone que tengo que matarlo, ya ves. Con una sola mano. Acabar con un draugr es una tarea que todo muchacho Skaal tiene que llevar a cabo antes de convertirse en un hombre. Sólo que... yo no puedo. ¡Lo he intentado, y casi me rebana la garganta! Pero no puedo volver a mi pueblo hasta que lo mate. Esto... ¡quizá podrías ayudarme! ¡Podrías acompañarme y ayudarme a distraerlo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Less",
+        "id": "draugr_valbrandr",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Ingmar\" 10\r\nChoice \"Eso no estaría bien, Ingmar. Debes matarlo tú mismo.\" 1 \"Bien, te ayudaré. No tiene sentido el dejar que te mate.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1355431797292587336",
+    "prev_id": "85462554531125202",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ingmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, es el draugr que vive aquí en el Túmulo Valbrandr. ¡Una bestia no muerta y asquerosa!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

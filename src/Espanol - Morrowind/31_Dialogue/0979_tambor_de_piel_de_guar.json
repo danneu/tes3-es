@@ -1,0 +1,127 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "tambor de piel de guar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "956872517528464",
+    "prev_id": "",
+    "next_id": "194628832854511441",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uupse fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Parece que encuentran el tamborileo reconfortante, pobrecitos. Creo que ahora estarán mucho más tranquilos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_3_CorprusSafe",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Uupse Fyr;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "194628832854511441",
+    "prev_id": "956872517528464",
+    "next_id": "20563289352119022773",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uupse fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Ese tambor de piel de guar servirá. Lo cogeré y tocaré un pequeño ritmo tranquilizador, y creo que pacificaré a las pobres víctimas de corprus de manera que no serán tan salvajes y agresivas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_de_drum_02",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Uupse Fyr; Journal A2-3_CorprusCure >= 26; item = misc_de_drum_02; \r\nplayer->removeitem \"misc_de_drum_02\" 1\r\nadditem \"misc_de_drum_02\" 1\r\nJournal A2_3_CorprusSafe 100\r\nstartscript CorprusBeastSafe"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20563289352119022773",
+    "prev_id": "194628832854511441",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uupse fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Echa un vistazo. Hay un tambor de piel de guar en algún lugar. Si lo encuentras y me lo traes, aquietaré a las víctimas de corprus con un poco de música.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Uupse Fyr;"
+  }
+]

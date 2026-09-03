@@ -1,0 +1,613 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "minas de ébano de Caldera",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "697385751627413134",
+    "prev_id": "",
+    "next_id": "2639124211311913208",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi respaldo, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaDisrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2639124211311913208",
+    "prev_id": "697385751627413134",
+    "next_id": "406619611149120229",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Matar a Odral Helvi y a Stlennius Vibato ciertamente cerrará las minas de ebano, pero espero que hayas elegido un camino más sutil. Hay problemas políticos con... Bien, con asuntos de los que estoy seguro que no necesitas que te sermonee. Te respaldaré como Concejal de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "odral helvi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "stlennius vibato",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaCorrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HR_CalderaDisrupt 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "406619611149120229",
+    "prev_id": "2639124211311913208",
+    "next_id": "1506815143110037420",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, matar a la jefa esclavo Dahleena hará más difícil la minería de los Hlaalu. Es difícil encontrar buenos esclavos estos días... Espero que los Hlaalu no reanuden la minería hasta dentro de un mes por lo menos. Te has ganado mi respaldo en el Consejo, y quiero que tengas estas buenas botas hechas con el líquido vital de la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "dahleena",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaCorrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HR_CalderaDisrupt 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 20\r\nPlayer->AddItem Ebony_Boots 1\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1506815143110037420",
+    "prev_id": "406619611149120229",
+    "next_id": "3119125152216225678",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has liberado a la jefa esclavo Dahleena? Interesante alternativa. Es difícil encontrar buenos esclavos estos días... Espero que los Hlaalu no reanuden la minería hasta dentro de un mes por lo menos. Te has ganado mi respaldo en el Consejo, y quiero que te quedes estas buenas botas hechas con el líquido vital de la Montaña Roja.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaDisrupt",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaCorrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HR_CalderaDisrupt 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 20\r\nPlayer->AddItem Ebony_Boots 1\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3119125152216225678",
+    "prev_id": "1506815143110037420",
+    "next_id": "240069588124013849",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, encuentra una manera de hacer cesar la minería. El Imperio ha tomado suficiente sangre de la Montaña Roja. El ebano pertenece a los Dunmer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaDisrupt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaCorrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "240069588124013849",
+    "prev_id": "3119125152216225678",
+    "next_id": "2700957082518931132",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, sí, muy bien. Este libro muestra que los Hlaalu están cogiendo más ebano del que informan a el Imperio. Ahora que tengo esta evidencia, quiero cerradas las minas de Caldera. Vuelve allí y encuentra una manera de hacer cesar la minería. Si los Hlaalu se quejan al Duque o a el Imperio, les podemos enseñar estos libros para justificar nuestras acciones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HR_CalderaCorrupt 100\r\nJournal HR_CalderaDisrupt 10\r\nPlayer->RemoveItem \"bk_CalderaRecordBook2\" 1\r\nModPCFacRep 5 \"Redoran\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2700957082518931132",
+    "prev_id": "240069588124013849",
+    "next_id": "4314108323063113900",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Para qué te sirve? Si estás pensando en llevárselo a un guardia, probablemente te metan en la cárcel antes que ir en contra del Imperio y la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4314108323063113900",
+    "prev_id": "2700957082518931132",
+    "next_id": "1068221912308416567",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 5
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Ah, veo que encontraste las evidencias que estaba buscando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_CalderaRecordBook2",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaCorrupt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Le doy el libro de cuentas.\" 1 \"Me quedo el libro de cuentas.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1068221912308416567",
+    "prev_id": "4314108323063113900",
+    "next_id": "34119639678313906",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "En primer lugar quiero que encuentres evidencias de que hay corrupción en las minas. Desde que las minas las dirige la deshonrosa Casa Hlaalu y el Imperio, estoy seguro de que hay corrupción. No hagas ninguna otra cosa hasta que me hayas traído las evidencias de corrupción.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MadMilk",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Shurinbaal",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HR_CalderaCorrupt 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "34119639678313906",
+    "prev_id": "1068221912308416567",
+    "next_id": "15839273953247718242",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%Name vive aquí. %Name trabaja aquí.",
+    "filters": [],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15839273953247718242",
+    "prev_id": "34119639678313906",
+    "next_id": "3614114532609917037",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenido a las famosas minas de ébano de Caldera. ¿Para qué has venido?",
+    "filters": [],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3614114532609917037",
+    "prev_id": "15839273953247718242",
+    "next_id": "19815313942751812619",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "olumba gro-boglar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las minas de ébano de Caldera están al suroeste de Caldera. Hay una oficina, un edificio y torre de guardia cerca de la entrada de la mina. El trabajo es realizado por esclavos. Lo que nunca se permitiría en el Oeste, pero en Morrowind, la esclavitud es aún legal. Creo que es una desgracia. ¿Pero a quién le importa? Al oeste desde la ciudad, luego gira otra vez al sur hasta la mina a través de una brecha en el cerro. O ve derecho al sudoeste por el cerro, aunque es demasiado escarpado para la mayoría.",
+    "filters": [],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19815313942751812619",
+    "prev_id": "3614114532609917037",
+    "next_id": "1075292581314830",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las minas de ébano de Caldera están al suroeste de la villa de Caldera. ¿Sabías que los esclavos hacen el trabajo en las minas? No, quizás no. No hay nada que ver aquí en la ciudad. Nada que pueda ofenderte a simple vista. Lo que no se ve, no ofende, ¿sí? Pero quizás %Name no debería hablar de esto en público. ¿Y quién le oiría de todas formas? Importa lo que se hace, no lo que se dice.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1075292581314830",
+    "prev_id": "19815313942751812619",
+    "next_id": "10287309621206803",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las minas de ébano de Caldera están al suroeste de Caldera. Hay una oficina, un edificio y torre de guardia cerca de la entrada de la mina. El trabajo es realizado por esclavos. Lo que nunca se permitiría en el Oeste, pero en Morrowind, la esclavitud es aún legal. Creo que es una desgracia. ¿Pero a quién le importa lo que yo crea?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10287309621206803",
+    "prev_id": "1075292581314830",
+    "next_id": "50642333173479357",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las minas de ébano de Caldera están al suroeste de Caldera. Hay una oficina, un edificio y torre de guardia cerca de la entrada de la mina. Si estás pensando en echar un vistazo mientras estés aquí, ve derecho al oeste de la ciudad, entonces gira hacia la mina a través de una brecha en las montañas. Otrora, puedes tratar de escalar el cerro, pero es demasiado escarpado para la mayoría.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "50642333173479357",
+    "prev_id": "10287309621206803",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Están al suroeste de la ciudad de Caldera, creo. Pregunta por ahí cuando estés en Caldera. Te darán mejores indicaciones que yo.",
+    "filters": [],
+    "script_text": ""
+  }
+]

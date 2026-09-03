@@ -1,0 +1,316 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Punta Khartag",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1540714932160872394",
+    "prev_id": "",
+    "next_id": "1390727932311091905",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Punta Khartag? Te lo cuento, está en la costa, arriba al norte. Una enorme roca. Lleva el nombre de un famoso héroe orco. Se suicidó allí. Muy famoso. Una larga caída desde esa roca.",
+    "filters": [],
+    "script_text": "ShowMap \"Punta Khartag\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1390727932311091905",
+    "prev_id": "1540714932160872394",
+    "next_id": "1389924513146919942",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, aquí estamos en Punta Khartag. Un buen lugar. Montones de buenas rocas. Podría quedarme aquí una temporada.",
+    "filters": [],
+    "script_text": "ShowMap \"Punta Khartag\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1389924513146919942",
+    "prev_id": "1390727932311091905",
+    "next_id": "3286199062031024269",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, Punta Khartag ha cambiado; eso he oído. Ahora tienes que escalar una grande y fea estatua para saltar. Aún hace buen tiempo, no obstante. No puedo esperar a ver si la nueva estatua es tan alta como la roca a partir de la que se esculpió.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3286199062031024269",
+    "prev_id": "1389924513146919942",
+    "next_id": "953928140734416661",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Gloriosa Punta Khartag! Muy famosa entre los orcos. El gran héroe Khartag que había librado alguna batalla o algo así murió allí. Muy famoso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Punta Khartag\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "953928140734416661",
+    "prev_id": "3286199062031024269",
+    "next_id": "25021235412644411263",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, supongo que la nueva estatua no está mal, incluso para un escultor orco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25021235412644411263",
+    "prev_id": "953928140734416661",
+    "next_id": "7590169412547214474",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, está en la costa occidental, no muy lejos de aquí. Es un peñasco gigantesco. Algunos de los orcos lo consideran un lugar destacado. ¿Por qué?, no lo sé. Algún que otro orco saltó desde arriba en un desafío. No acabó bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Punta Khartag\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7590169412547214474",
+    "prev_id": "25021235412644411263",
+    "next_id": "10361265322760810859",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que hay varios cambios en Punta Khartag. Hay alguna estatua daédrica allí ahora. ¡Y fue tallada por unos orcos! Imagínatelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Punta Khartag\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10361265322760810859",
+    "prev_id": "7590169412547214474",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vas a Punta Khartag, ¿verdad? La encontrarás en la costa oeste, no muy lejos de Gnaar Mok. Allí no hay más que una gran roca. No sé por qué puede importarle a alguien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Punta Khartag\""
+  }
+]

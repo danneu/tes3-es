@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Pantano Negro",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28752302141094929250",
+    "prev_id": "",
+    "next_id": "1959545229861556",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de la población nativa Argoniana del Pantano Negro está confinada en los grandes canales tierra adentro y los impenetrables lodazales del interior sur. Hay pocos caminos aquí y la mayor parte de los viajes son en barco. Las costas y los bosques de la meseta noroeste están muy deshabitados. Desde siempre los Dunmer han asaltado el Pantano Negro en busca de esclavos; aunque el Imperio lo ha declarado ilegal, la práctica persiste y Dunmer y Argonianos se tienen un viejo y amargo odio mutuo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1959545229861556",
+    "prev_id": "28752302141094929250",
+    "next_id": "8842368299693925",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de la población nativa Argoniana del Pantano Negro está confinada en los grandes canales tierra adentro y los impenetrables lodazales del interior sur. Hay pocos caminos aquí y la mayor parte de los viajes son en barco. Las costas y los bosques de la meseta noroeste están muy deshabitados. Desde siempre los Dunmer han asaltado el Pantano Negro en busca de esclavos; aunque el Imperio lo ha declarado ilegal, la práctica persiste y Dunmer y Argonianos se tienen un viejo y amargo odio mutuo.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8842368299693925",
+    "prev_id": "1959545229861556",
+    "next_id": "30309282132350310024",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de la población nativa Argoniana del Pantano Negro está confinada en los grandes canales tierra adentro y los impenetrables lodazales del interior sur. Hay pocos caminos aquí y la mayor parte de los viajes son en barco. Las costas y los bosques de la meseta noroeste están muy deshabitados. Desde siempre los Dunmer han asaltado el Pantano Negro en busca de esclavos; aunque el Imperio lo ha declarado ilegal, la práctica persiste y Dunmer y Argonianos se tienen un viejo y amargo odio mutuo.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30309282132350310024",
+    "prev_id": "8842368299693925",
+    "next_id": "9918147643216027237",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de la población nativa Argoniana del Pantano Negro está confinada en los grandes canales tierra adentro y los impenetrables lodazales del interior sur. Hay pocos caminos aquí y la mayor parte de los viajes son en barco. Las costas y los bosques de la meseta noroeste están muy deshabitados. Desde siempre los Dunmer han asaltado el Pantano Negro en busca de esclavos; aunque el Imperio lo ha declarado ilegal, la práctica persiste y Dunmer y Argonianos se tienen un viejo y amargo odio mutuo.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9918147643216027237",
+    "prev_id": "30309282132350310024",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de la población nativa Argoniana del Pantano Negro está confinada en los grandes canales tierra adentro y los impenetrables lodazales del interior sur. Hay pocos caminos aquí y la mayor parte de los viajes son en barco. Las costas y los bosques de la meseta noroeste están muy deshabitados. Desde siempre los Dunmer han asaltado el Pantano Negro en busca de esclavos; aunque el Imperio lo ha declarado ilegal, la práctica persiste y Dunmer y Argonianos se tienen un viejo y amargo odio mutuo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  }
+]

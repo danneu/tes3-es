@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "echa un trago",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1507577853099212336",
+    "prev_id": "",
+    "next_id": "3262821943895818078",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therdon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por hablarme sobre el puesto de trabajo en la herrería, %PCName. Espero ir dentro de poco, cuando termine mi shein.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_JobHunt",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3262821943895818078",
+    "prev_id": "1507577853099212336",
+    "next_id": "215701612648988709",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therdon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¿Que Bols Indalen está en el Salón de los Artesanos buscando un nuevo aprendiz? Hmm...  Bueno, no es hacer almohadas, pero es un trabajo. Podría probar. Gracias, %PCRace. La próxima vez que nos veamos, a lo mejor tengo un trabajo en la herrería. ¡Tómate un trago a mi salud!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_JobHunt\" 20\r\nplayer->AddItem potion_cyro_brandy_01 1\r\nStartScript TherdonCellCheck"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215701612648988709",
+    "prev_id": "3262821943895818078",
+    "next_id": "22799846176459685",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therdon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No les llevó mucho tiempo a los niños ricos de arriba quemar todo nuestro capital de riesgo en almohadas. Las oficinas en las mejores torres Telvanni, sillas tapizadas con la mejor piel de scamp, y montones de matze almacenado. Pasábamos 16 horas al día o más por allí, haciendo lo que nos encantaba: fabricar almohadas artesanalmente. Era como un sueño hecho realidad. Desde que era joven he soñado con crear la almohada perfecta. Pero esos días ya han pasado. Ahora necesito encontrar un trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22799846176459685",
+    "prev_id": "215701612648988709",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therdon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, mi vida en estos momentos no es que sea exactamente super-radiantemente-feliz. Más bien es como la de un maldito holgazán y gorrón. Me despidieron de la fábrica de almohadas la semana pasada. El mercado para las almohadas realmente ha tocado fondo en los últimos años. Ahora resulta que el hogar de una familia media no necesita 25 almohadas como creíamos en un principio. ¿Quién iba a saber que el mercado iría a volverse tan rehacio y tan de repente?",
+    "filters": [],
+    "script_text": "Choice \"Continúa\" 1"
+  }
+]

@@ -1,0 +1,295 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Shishi",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3092611814237015968",
+    "prev_id": "",
+    "next_id": "804738973020830453",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faves andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te ocupaste de Brerama Selas, la única Redoran que me preocupaba. Vuelve a informar a Aryon y yo me ocuparé de cualquier otro Redoran que quede aquí a su tiempo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Shishi",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "804738973020830453",
+    "prev_id": "3092611814237015968",
+    "next_id": "2948081582918918336",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faves andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has matado a Brerama Selas? Excelente. Puedo manejar a los demás Redoran a mi antojo. Le contaré al Maestro Aryon que me ayudaste. Podrías encontrar estos libros de interés, %PCName. Ya los he estudiado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "brerama selas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HT_Shishi 50\r\nPlayer->AddItem BookSkill_Alteration5 1\r\nPlayer->AddItem bookskill_destruction3 1\r\nRemoveItem BookSkill_Alteration5 1\r\nRemoveItem bookskill_destruction3 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2948081582918918336",
+    "prev_id": "804738973020830453",
+    "next_id": "51635771838725669",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faves andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes matar a Brerama Selas. Una vez que esté muerta yo me ocuparé de los demás Redoran a su tiempo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "51635771838725669",
+    "prev_id": "2948081582918918336",
+    "next_id": "2273622215745215611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya has acabado con el asedio Redoran de Shishi.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Shishi",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2273622215745215611",
+    "prev_id": "51635771838725669",
+    "next_id": "4997302941717320239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, Faves Andas no puede seguir viviendo, pero los Redoran tampoco tendrán Shishi. Has salvado una situación potencialmente embarazosa, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "faves andas",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "brerama selas",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_Shishi 100\r\nModPCFacRep 5 \"Telvanni\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4997302941717320239",
+    "prev_id": "2273622215745215611",
+    "next_id": "17585208732668524324",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Así que Faves Andas está muerto? ¿Y los Redoran de Shishi? Vuelve a Shishi y asegúrate de que el líder de los Redoran está muerto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "faves andas",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17585208732668524324",
+    "prev_id": "4997302941717320239",
+    "next_id": "1795112152256244005",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me complace oír que Faves Andas está sano y salvo. Quizás ésto retenga a  la Casa Redoran a la hora de tomar cualquier otra imprudente decisión. Vvardenfell está lleno de tierras para las tres Grandes Casas. He preparado para tí un Bastón de Plata de la Guerra, otro obsequio tradicional de la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "brerama selas",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_Shishi 100\r\nPlayer->AddItem \"Silver Staff of War\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 5\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1795112152256244005",
+    "prev_id": "17585208732668524324",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Varios Redoran se han infiltrado en Shishi y el Telvanni Faves Andas ha tenido que esconderse. Shishi es una torre Velothiana en medio del Foyada Bani-Dad al noroeste de Maar Gan. Sal de Maar Gan, ve al este dejando atrás el zancador de ciénagas, después sigue el Foyada al norte y al oeste. Si no logras encontrar a Faves Andas, busca una calavera en un escritorio que abre una puerta a un espacio de almacenamiento secreto.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Monopoly",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HT_Shishi 10\r\nStartScript ShishiOdirniranFights"
+  }
+]

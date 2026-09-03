@@ -1,0 +1,260 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hassour Zainsubani",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23102264831892919083",
+    "prev_id": "",
+    "next_id": "15860259861510828192",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hannat zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, ¿entonces conoces a mi padre? Siempre puedes encontrarle en la Posada Ald Skar. Si puedes sacarme de esta caverna estoy seguro que te dará una gratificación gustosamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 31
+        }
+      }
+    ],
+    "script_text": ";Hannat Zainsubani ;Journal A1_11_ZainsubaniInformant >= 31"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15860259861510828192",
+    "prev_id": "23102264831892919083",
+    "next_id": "154091411927086161",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hannat zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encontrarás a mi padre en la Posada Ald Skar. Si puedes sacarme de esta caverna estoy seguro de que te dará una gratificación gustosamente.",
+    "filters": [],
+    "script_text": ";Hannat Zainsubani;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "154091411927086161",
+    "prev_id": "15860259861510828192",
+    "next_id": "26688294651470628854",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un mercader retirado. He viajado mucho, soy un hombre de letras, pero estoy orgulloso de mi origen y herencia Ashlander.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26688294651470628854",
+    "prev_id": "154091411927086161",
+    "next_id": "379892632688412121",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "codus callonus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. El mercader Ashlander. Un bibliófilo. Le gusta la poesía. Tengo unos cuantos volúmenes aquí, creo. 'Palabras del Viento', 'Himnos Ashland', 'Las Cinco Estrellas Lejanas\". Aquí, en alguna parte.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "379892632688412121",
+    "prev_id": "26688294651470628854",
+    "next_id": "31373291572926430002",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "boderi farano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un mercader, y uno de los ricos. Tiene su propia habitación aquí. Nació como Ashlander, y conoce su lengua y costumbres, y se ha hecho rico comerciando con ellos por las cosas apreciadas por los Occidentales. ¿Es éso lo que quería saber?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31373291572926430002",
+    "prev_id": "379892632688412121",
+    "next_id": "255232951172214272",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hassour Zainsubani es un Ashlander que dejó las Estepas para convertirse en un acaudalado mercader en Ald'ruhn. No estoy seguro de dónde encontrarle, pero lo intentaría en la Posada Ald Skar en Ald'ruhn primero. Ese es un lugar más respetable que La Rata en el Puchero o el Club del Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "255232951172214272",
+    "prev_id": "31373291572926430002",
+    "next_id": "1997525991704113271",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "merthierry laelippe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Hassour Zainsubani? ¿El mercader? Es aquel, allí.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1997525991704113271",
+    "prev_id": "255232951172214272",
+    "next_id": "2555255223232665",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuundir",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Hassour Zainsubani? ¿El mercader? Es aquel, allí.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2555255223232665",
+    "prev_id": "1997525991704113271",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Posada Ald Skar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Hassour Zainsubani? ¿El mercader? Estará leyendo escaleras abajo. O en la habitación de atrás, bajo la barra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,195 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Arena Robot",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "128171160425020127",
+    "prev_id": "",
+    "next_id": "17559194582420021213",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "venasa sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, la Arena Robot que Ignatius Flaccus dirige en su residencia. Solía ir regularmente, pero no he ido últimamente, puesto que consideraba la idea de arreglar sus robots de guerra. Me pasé por ahí para ver si había hecho algún progreso, pero la puerta estaba cerrada, y nadie respondió. Extraños zumbidos y chirridos provenían del interior. Confieso que temo por la seguridad de Ignatius. Sus robots de guerra parecían poco fiables en ocasiones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BattleBots1",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_BattleBots2",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BattleBots2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17559194582420021213",
+    "prev_id": "128171160425020127",
+    "next_id": "3043731135502121459",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "venasa sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, la Arena Robot que Ignatius Flaccus dirige en su residencia. Solía ir regularmente, pero no he ido últimamente, puesto que consideraba la idea de arreglar sus robots de guerra. En ocasiones, sus robots de guerra parecían poco fiables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BattleBots1",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_BattleBots2",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ignatius_flaccus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3043731135502121459",
+    "prev_id": "17559194582420021213",
+    "next_id": "338416340312527229",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "venasa sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, la Arena Robot que Ignatius Flaccus dirige en su residencia. Solía ir regularmente, pero no he ido últimamente, puesto que consideraba la idea de arreglar sus robots de guerra. Me pasé por ahí para ver si había hecho algún progreso, pero la puerta estaba cerrada, y nadie respondió. Extraños zumbidos y chirridos provenían del interior. Confieso que temo por la seguridad de Ignatius. Sus robots de guerra parecían poco fiables en ocasiones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BattleBots1",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_BattleBots2",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_BattleBots2\" 1\r\nEX_MH_door_02_ignatius->lock 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "338416340312527229",
+    "prev_id": "3043731135502121459",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias a mi maestría con encantamientos exóticos, fui capaz de reanimar algunos robots recuperados de las ruinas Dwemer. Ahora presento exhibiciones de robots siempre que puedo. Los ciudadanos de Mournhold se refieren a mis entretenimientos como 'la Arena Robot'.",
+    "filters": [],
+    "script_text": ""
+  }
+]

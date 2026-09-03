@@ -1,0 +1,318 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Tel Branora",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3076927222661129960",
+    "prev_id": "",
+    "next_id": "1029240032337126249",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "felisa ulessen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Branora es la torre de Therana. Está cerca del extremo sureste de la Costa de Azura en una isla. La marcaré en tu mapa. Creo que puedes coger un barco allí. Esa es probablemente la mejor manera de llegar.",
+    "filters": [],
+    "script_text": "ShowMap \"Tel Branora\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1029240032337126249",
+    "prev_id": "3076927222661129960",
+    "next_id": "2560614856282545045",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Branora es la torre y sede de la excéntrica maga Telvanni llamada Maestra Therana. La torre y su diminuto pueblo están situados en un promontorio rocoso en la parte más al sureste de la Costa de Azura.",
+    "filters": [],
+    "script_text": "ShowMap \"Tel Branora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2560614856282545045",
+    "prev_id": "1029240032337126249",
+    "next_id": "2709870112722113492",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Branora es la torre y sede de la excéntrica maga Telvanni llamada Maestra Therana. La torre y su diminuto pueblo están situados en un promontorio rocoso en la parte más al sureste de la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Branora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2709870112722113492",
+    "prev_id": "2560614856282545045",
+    "next_id": "6058264221450624157",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Branora es la torre y sede de la excéntrica maga Telvanni llamada Maestra Therana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Branora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6058264221450624157",
+    "prev_id": "2709870112722113492",
+    "next_id": "1833198523265814714",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Branora es la torre y sede de la excéntrica maga Telvanni llamada Maestra Therana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Branora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1833198523265814714",
+    "prev_id": "6058264221450624157",
+    "next_id": "138412253154034328",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Branora es la torre y sede de la excéntrica maga Telvanni llamada Maestra Therana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Branora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "138412253154034328",
+    "prev_id": "1833198523265814714",
+    "next_id": "35613241260476439",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La torre de Tel Branora y su minúsculo pueblo están situados en un promontorio rocoso en la parte más al sureste de la Costa de Azura.",
+    "filters": [],
+    "script_text": "ShowMap \"Tel Branora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "35613241260476439",
+    "prev_id": "138412253154034328",
+    "next_id": "327417864306611853",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La torre de Tel Branora y su minúsculo pueblo se encuentran en un promontorio rocoso en la parte más al sureste de la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Branora\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "327417864306611853",
+    "prev_id": "35613241260476439",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La torre de Tel Branora y su pequeño pueblo están situados en un promontorio rocoso en la parte más al sureste de la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Branora\"\r\n;scout; savant;"
+  }
+]

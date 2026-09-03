@@ -1,0 +1,82 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "IC7_netch_not",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "201423077248991072",
+    "prev_id": "",
+    "next_id": "878828054557622",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 1,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Le dije a Synnolian Tunifus que no sería capaz de llevarle la unidad de cuero de netch que pidió. Estaba decepcionado y me dijo que me tomase un día para reflexionar sobre mis deficiencias y que intentase enmendarlas antes de volver en busca de una misión de sanador seglar.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "878828054557622",
+    "prev_id": "201423077248991072",
+    "next_id": "203973308143612955",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Culto Imperial: Reunir Cuero de Netch",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "DELETED",
+    "id": "203973308143612955",
+    "prev_id": "878828054557622",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Culto Imperial: Recolectando Cuero de Netch",
+    "filters": [],
+    "script_text": ""
+  }
+]

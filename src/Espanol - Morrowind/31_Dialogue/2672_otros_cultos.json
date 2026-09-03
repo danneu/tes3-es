@@ -1,0 +1,392 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "otros cultos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "848511225348630444",
+    "prev_id": "",
+    "next_id": "2664824441312567304",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ashlanders tienen un primitivo culto que adora a los Daedra y a los antepasados tribales; esta es la fe de nuestros antiguos ancestros, y no es maligna, aunque su veneración es ignorante y poco ilustrada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2664824441312567304",
+    "prev_id": "848511225348630444",
+    "next_id": "17601564399566973",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ashlanders tienen un primitivo culto que adora a los Daedra y a los antepasados tribales; esta es la fe de nuestros antiguos ancestros, y no es maligna, aunque su veneración es ignorante y poco ilustrada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17601564399566973",
+    "prev_id": "2664824441312567304",
+    "next_id": "587631844938623835",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ashlanders tienen un primitivo culto que adora a los Daedra y a los antepasados tribales; esta es la fe de nuestros antiguos ancestros, y no es maligna, aunque su veneración es ignorante y poco ilustrada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "587631844938623835",
+    "prev_id": "17601564399566973",
+    "next_id": "2477517497442830449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ashlanders tienen un primitivo culto que adora a los Daedra y a los antepasados tribales; esta es la fe de nuestros antiguos ancestros, y no es maligna, aunque su veneración es ignorante y poco ilustrada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2477517497442830449",
+    "prev_id": "587631844938623835",
+    "next_id": "70883454216082828",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El culto Daédrico adora a los malos Daedra; estos cultos y sus adoradores son malignos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "70883454216082828",
+    "prev_id": "2477517497442830449",
+    "next_id": "5375235863010119242",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El culto Daédrico adora a los malos Daedra; estos cultos y sus adoradores son malignos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5375235863010119242",
+    "prev_id": "70883454216082828",
+    "next_id": "1206030318953910613",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El culto Daédrico adora a los malos Daedra; estos cultos y sus adoradores son malignos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1206030318953910613",
+    "prev_id": "5375235863010119242",
+    "next_id": "1208821652328818537",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El culto Daédrico adora a los malos Daedra; estos cultos y sus adoradores son malignos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1208821652328818537",
+    "prev_id": "1206030318953910613",
+    "next_id": "23567238522633113754",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El culto Imperial es la religión oficial del Imperio. Su devoción es falsa e indigna, pero sus creyentes no son ni más buenos ni más malvados que los de cualquier bárbara superstición.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23567238522633113754",
+    "prev_id": "1208821652328818537",
+    "next_id": "304212393258906639",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El culto Imperial es la religión oficial del Imperio. Su devoción es falsa e indigna, pero sus creyentes no son ni más buenos ni más malvados que los de cualquier bárbara superstición.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "304212393258906639",
+    "prev_id": "23567238522633113754",
+    "next_id": "2847828252635816302",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El culto Imperial es la religión oficial del Imperio. Su devoción es falsa e indigna, pero sus creyentes no son ni más buenos ni más malvados que los de cualquier bárbara superstición.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2847828252635816302",
+    "prev_id": "304212393258906639",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El culto Imperial es la religión oficial del Imperio. Su devoción es falsa e indigna, pero sus creyentes no son ni más buenos ni más malvados que los de cualquier bárbara superstición.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  }
+]

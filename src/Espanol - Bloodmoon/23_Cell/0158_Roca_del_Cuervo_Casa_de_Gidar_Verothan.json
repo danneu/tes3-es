@@ -1,0 +1,2422 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Roca del Cuervo, Casa de Gidar Verothan",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1449758,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        22,
+        32,
+        21,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        30,
+        31,
+        22,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 2778,
+        "id": "Ex_colony_door03 int",
+        "temporary": false,
+        "translation": [
+          24.06287,
+          268.2018,
+          0.07221925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -200227.39,
+            159516.62,
+            1008.36646
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.4977875
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2779,
+        "id": "BM_colony_house01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2780,
+        "id": "colony red MED",
+        "temporary": true,
+        "translation": [
+          -708.3672,
+          -9.814206,
+          137.12119
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2781,
+        "id": "colony red MED",
+        "temporary": true,
+        "translation": [
+          -86.95177,
+          -20.525064,
+          402.04852
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2782,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          398.4316,
+          37.56358,
+          470.86053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2783,
+        "id": "light_com_lantern_01_256",
+        "temporary": true,
+        "translation": [
+          397.54764,
+          227.45213,
+          201.80449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2784,
+        "id": "Furn_colony_hook01",
+        "temporary": true,
+        "translation": [
+          403.04562,
+          236.45335,
+          209.92944
+        ],
+        "rotation": [
+          4.712389,
+          3.926991,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2785,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          -93.16529,
+          -6.2926407,
+          506.47556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2786,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          -581.61194,
+          0.7041834,
+          210.6929
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2787,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          665.32477,
+          397.5702,
+          134.39331
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2788,
+        "id": "BM_colony_wall03",
+        "temporary": true,
+        "translation": [
+          -360.87802,
+          -318.96762,
+          0.08388901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2789,
+        "id": "BM_colony_wall04",
+        "temporary": true,
+        "translation": [
+          -360.6204,
+          -51.74231,
+          0.08387375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2790,
+        "id": "BM_colony_column01",
+        "temporary": true,
+        "translation": [
+          -366.16776,
+          250.0825,
+          43.838284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2791,
+        "id": "BM_colony_column01",
+        "temporary": true,
+        "translation": [
+          169.84058,
+          251.97551,
+          265.059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2792,
+        "id": "colony red MED",
+        "temporary": true,
+        "translation": [
+          -196.46475,
+          -9.814206,
+          137.12119
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2793,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -437.99136,
+          -151.51714,
+          286.82336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.726992
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2794,
+        "id": "active_com_bed_04",
+        "temporary": true,
+        "translation": [
+          -538.6249,
+          115.53721,
+          31.553226
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2795,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -550.0717,
+          -192.43532,
+          344.01215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.753983
+        ],
+        "scale": 1.22,
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2796,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -419.43652,
+          190.00156,
+          27.856787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4955754
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2797,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -437.5949,
+          184.69264,
+          76.019104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4955754
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2798,
+        "id": "com_closet_01_mclothes",
+        "temporary": true,
+        "translation": [
+          -513.2432,
+          150.90225,
+          376.14764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 1.1,
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2799,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          339.5305,
+          144.26297,
+          12.236155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.98539877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2800,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -221.42532,
+          -62.20306,
+          0.06714344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7269907
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2801,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          262.68845,
+          70.89519,
+          12.236162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853985
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2802,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          287.12848,
+          110.71941,
+          22.441795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2803,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          256.3975,
+          108.89529,
+          52.973442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3977885
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2804,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          329.57663,
+          102.50034,
+          52.973442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2805,
+        "id": "light_com_lamp_01_175",
+        "temporary": true,
+        "translation": [
+          385.94354,
+          206.68689,
+          388.95023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2806,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          32.25937,
+          -191.31927,
+          18.56
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.58000004,
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2807,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -305.09122,
+          212.10646,
+          57.843082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831854
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2808,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          76.000824,
+          -148.22627,
+          55.679996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 0.58000004,
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2809,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          54.68097,
+          -120.06156,
+          18.56
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.512389
+        ],
+        "scale": 0.58000004,
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2810,
+        "id": "Furn_colony_shelf03",
+        "temporary": true,
+        "translation": [
+          381.29495,
+          -162.03233,
+          285.55548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2811,
+        "id": "Furn_colony_shelf01",
+        "temporary": true,
+        "translation": [
+          310.1837,
+          -231.87465,
+          285.55548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2812,
+        "id": "Furn_colony_shelf05",
+        "temporary": true,
+        "translation": [
+          360.22128,
+          -206.21048,
+          285.4804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2813,
+        "id": "active_com_bed_04",
+        "temporary": true,
+        "translation": [
+          -547.6116,
+          -143.96275,
+          318.30103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2814,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -445.5528,
+          -213.69234,
+          314.6046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.568584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2815,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -443.47174,
+          -216.63914,
+          362.51752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.568584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2816,
+        "id": "Furn_colony_win01",
+        "temporary": true,
+        "translation": [
+          -352.5594,
+          139.72487,
+          135.04932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "scale": 0.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2817,
+        "id": "Furn_colony_wolfrug01",
+        "temporary": true,
+        "translation": [
+          298.88358,
+          135.06818,
+          282.7
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2818,
+        "id": "light_com_lamp_01_175",
+        "temporary": true,
+        "translation": [
+          144.43048,
+          -130.15776,
+          104.578156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2819,
+        "id": "Furn_colony_win01",
+        "temporary": true,
+        "translation": [
+          140.91103,
+          237.76025,
+          394.3742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2820,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          87.04157,
+          -151.46346,
+          18.56
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 0.58000004,
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2821,
+        "id": "light_com_lamp_01_175",
+        "temporary": true,
+        "translation": [
+          160.25624,
+          211.05302,
+          104.578156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2822,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -217.15758,
+          -265.9735,
+          231.98267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2823,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          300.56232,
+          117.60967,
+          67.34126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6859384
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2824,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          280.86234,
+          84.884705,
+          60.03562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 1.12,
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2825,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          417.34848,
+          68.79331,
+          231.98267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2826,
+        "id": "BM_colony_column01",
+        "temporary": true,
+        "translation": [
+          -605.41046,
+          1.435442,
+          -6.9440584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2827,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          417.34848,
+          -132.83713,
+          231.98267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2828,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -324.42053,
+          -211.92613,
+          56.650673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831854
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2829,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          292.26117,
+          251.52641,
+          231.98267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1123893
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2830,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -126.09388,
+          -223.01778,
+          57.843082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831854
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2831,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          303.16162,
+          -225.99532,
+          74.582535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2832,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          326.97455,
+          -226.11836,
+          80.84186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8415933
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2833,
+        "id": "com_hutch_01_misc",
+        "temporary": true,
+        "translation": [
+          285.58908,
+          -232.65074,
+          77.51874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2834,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          237.79073,
+          -255.24883,
+          103.751434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2835,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          239.76402,
+          -253.04935,
+          132.44542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2836,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          269.11774,
+          -252.27457,
+          103.751434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2837,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          252.37836,
+          -253.46518,
+          103.751434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2838,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          272.67105,
+          -252.61606,
+          132.44542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2839,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          256.89584,
+          -251.71777,
+          132.44542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2840,
+        "id": "furn_com_rm_stool_01",
+        "temporary": true,
+        "translation": [
+          -332.80713,
+          102.97238,
+          23.504192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "scale": 1.25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2841,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          238.32547,
+          -232.79291,
+          84.93647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2842,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          251.82408,
+          -221.83363,
+          82.73104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2843,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          260.26428,
+          -229.84413,
+          84.93647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2844,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          288.49066,
+          -235.67131,
+          81.865265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.787389
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2845,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          271.2974,
+          -233.01772,
+          83.03965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2846,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          279.382,
+          -232.16711,
+          82.641396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9123893
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2847,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          267.96445,
+          139.19276,
+          51.356384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8081856
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2848,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          317.04123,
+          93.23677,
+          52.22063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.81342304
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2849,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          319.14542,
+          110.86981,
+          53.877316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831874
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2850,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          340.0266,
+          91.04891,
+          52.015305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3834326
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2851,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          239.12634,
+          135.70563,
+          58.08856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2852,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          284.7433,
+          122.07432,
+          58.088562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2853,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          89.349976,
+          237.87317,
+          406.58267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000737
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2854,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          331.0109,
+          62.436882,
+          72.90508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8561947
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2855,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          123.78783,
+          -181.29456,
+          33.370804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2856,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          110.629456,
+          222.3785,
+          21.075249
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2857,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          106.721725,
+          234.07329,
+          19.843987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.775
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2858,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          119.61197,
+          233.18002,
+          19.843987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2859,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          136.27008,
+          230.01364,
+          20.025078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2860,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          -566.603,
+          -218.0355,
+          20.965569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4500003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2861,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -334.88022,
+          102.82419,
+          54.522247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7750003
+        ],
+        "scale": 0.92,
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2862,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          245.13412,
+          118.88237,
+          52.015305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4834313
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2863,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          266.82144,
+          99.94691,
+          53.877316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2864,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          268.1906,
+          117.65219,
+          52.22063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9134226
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2865,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          83.11323,
+          221.39386,
+          403.02264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2866,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          106.93811,
+          237.73148,
+          406.58267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000737
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2867,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          256.11905,
+          174.47705,
+          72.90508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6561946
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2868,
+        "id": "light_com_lamp_01_175",
+        "temporary": true,
+        "translation": [
+          314.8952,
+          -160.56775,
+          389.6416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2869,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          -301.95438,
+          69.54329,
+          236.77428
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2870,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          -596.28284,
+          37.56358,
+          470.86053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2871,
+        "id": "BM_colony_column01",
+        "temporary": true,
+        "translation": [
+          -366.16776,
+          1.1752114,
+          43.838284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2872,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          380.83057,
+          -129.17747,
+          437.13528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2873,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          360.90698,
+          -125.2224,
+          437.13528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2874,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          373.80072,
+          -99.80006,
+          354.66757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2875,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          260.39893,
+          -236.62227,
+          432.5764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707965
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2876,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          264.38538,
+          -212.05473,
+          432.5764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2539825
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2877,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          345.25027,
+          -194.2871,
+          394.02014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2878,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          365.55832,
+          -131.4885,
+          338.55112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2879,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          362.68802,
+          -47.345455,
+          353.69342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2880,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          368.7908,
+          -61.61067,
+          353.69342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2881,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          375.43094,
+          -39.88503,
+          353.69342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2882,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          371.84625,
+          -78.42054,
+          354.66757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2883,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          352.2697,
+          -200.91972,
+          364.30087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2884,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          231.12305,
+          -213.0933,
+          432.5764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707965
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2885,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          340.98657,
+          -213.98457,
+          394.02014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2886,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          364.54318,
+          -192.71709,
+          394.02014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2887,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          374.89862,
+          -68.513,
+          387.03052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2888,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          383.76117,
+          -79.59086,
+          387.03052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2889,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          374.42572,
+          -93.34546,
+          387.03052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2890,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          365.41058,
+          -79.95408,
+          387.03052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2891,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          362.43115,
+          -113.75519,
+          437.13528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2892,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          361.0608,
+          -137.55858,
+          437.13528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2893,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          380.18335,
+          -112.16858,
+          437.13528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2894,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          366.48105,
+          -122.43383,
+          380.60657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2895,
+        "id": "light_de_candle_09",
+        "temporary": true,
+        "translation": [
+          361.73032,
+          -41.09316,
+          400.15646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2896,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          368.65176,
+          -35.348923,
+          445.36017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Gidar Verothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2897,
+        "id": "light_com_lamp_01_175",
+        "temporary": true,
+        "translation": [
+          366.481,
+          -175.05518,
+          104.578156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2898,
+        "id": "light_de_candle_09",
+        "temporary": true,
+        "translation": [
+          402.69815,
+          -108.552635,
+          455.9707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2899,
+        "id": "light_de_candle_09",
+        "temporary": true,
+        "translation": [
+          348.75406,
+          -196.52565,
+          455.97025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2900,
+        "id": "light_de_candle_09",
+        "temporary": true,
+        "translation": [
+          219.4384,
+          -231.17549,
+          451.4879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Roca del Cuervo, Casa de Gidar Verothan",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 15
+    },
+    "points": [
+      {
+        "location": [
+          -40,
+          197,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -217,
+          197,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -237,
+          -93,
+          3
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -538,
+          -79,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -436,
+          120,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -424,
+          -214,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          269,
+          -18,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -37,
+          -204,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          100,
+          -207,
+          132
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          99,
+          151,
+          286
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          276,
+          186,
+          288
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          261,
+          -114,
+          286
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -378,
+          170,
+          286
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -467,
+          62,
+          286
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -438,
+          -121,
+          289
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYHQIAhAIcAAAAAQAAAAYAAAAHAAIDBQMAAAAEAAgJDAAAAAoLDQ4AAAANAAAACgA/s7yYOzPrS2ZXZYHbtcv3ktnNLAxACQ=="
+  }
+]

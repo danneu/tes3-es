@@ -1,0 +1,865 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Choza de Cabeza Buque",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1710624,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        32,
+        32,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        32,
+        26,
+        26,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 108323,
+        "id": "big head",
+        "temporary": false,
+        "translation": [
+          -9.126566,
+          28.605717,
+          36.91761
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1146013
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108324,
+        "id": "fork_horripilation_unique",
+        "temporary": false,
+        "translation": [
+          7.9600067,
+          -121.0321,
+          87.63494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108325,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          185.162,
+          -50.223,
+          122.916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -13749.372,
+            202194.33,
+            1798.425
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.4876113
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108326,
+        "id": "in_de_shack_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108327,
+        "id": "barrel_02_Ingred",
+        "temporary": true,
+        "translation": [
+          128.6331,
+          131.19118,
+          186.63342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108328,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          150.47748,
+          52.172997,
+          46.85873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "scale": 1.44,
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108329,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          153.35513,
+          53.744633,
+          58.372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.682915
+        ],
+        "scale": 1.44,
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108330,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          99.44826,
+          76.04623,
+          64.66406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "scale": 1.35,
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108331,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          80.54783,
+          131.39714,
+          60.89075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108332,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -9.807118,
+          -126.53345,
+          102.71459
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999996
+        ],
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108333,
+        "id": "light_de_lantern_03",
+        "temporary": true,
+        "translation": [
+          65.0839,
+          -70.25398,
+          242.06926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108334,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          174.40123,
+          -138.46765,
+          76.18975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108335,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          121.251,
+          -131.554,
+          56.404
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0824723
+        ],
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108336,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          21.68012,
+          -105.423004,
+          88.740166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3999999
+        ],
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108337,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -7.6283903,
+          -101.93384,
+          92.1292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108338,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -1.9245102,
+          -109.22429,
+          59.39867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108339,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          51.36626,
+          68.06773,
+          163.19829
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          0.014601707
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108340,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          65.027214,
+          -65.123856,
+          260.93625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108341,
+        "id": "barrel_02_Ingred",
+        "temporary": true,
+        "translation": [
+          128.6331,
+          131.19118,
+          101.97298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108342,
+        "id": "iron flameskewer",
+        "temporary": true,
+        "translation": [
+          -30.086,
+          -104.755,
+          35.596
+        ],
+        "rotation": [
+          6.2482786,
+          6.265732,
+          0.0
+        ],
+        "owner": "big head",
+        "charge_left": 1092616192,
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108343,
+        "id": "iron halberd",
+        "temporary": true,
+        "translation": [
+          -117.80961,
+          -131.68771,
+          72.167404
+        ],
+        "rotation": [
+          3.926991,
+          0.0,
+          0.0
+        ],
+        "owner": "big head",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108344,
+        "id": "silver sparkskewer",
+        "temporary": true,
+        "translation": [
+          -82.22373,
+          -147.10161,
+          84.04041
+        ],
+        "rotation": [
+          4.326991,
+          0.0,
+          6.1831856
+        ],
+        "owner": "big head",
+        "charge_left": 1101004800,
+        "health_left": 225,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108345,
+        "id": "steel halberd",
+        "temporary": true,
+        "translation": [
+          -175.63083,
+          -111.649284,
+          96.35281
+        ],
+        "rotation": [
+          4.683187,
+          1.7000003,
+          0.0
+        ],
+        "owner": "big head",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108346,
+        "id": "steel vipercleaver",
+        "temporary": true,
+        "translation": [
+          -161.7871,
+          -147.37303,
+          84.63829
+        ],
+        "rotation": [
+          1.2007865,
+          0.0,
+          0.0
+        ],
+        "owner": "big head",
+        "charge_left": 1101004800,
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108347,
+        "id": "steel shardskewer",
+        "temporary": true,
+        "translation": [
+          -154.92758,
+          -41.851044,
+          108.492065
+        ],
+        "rotation": [
+          4.783186,
+          0.0,
+          6.0831857
+        ],
+        "owner": "big head",
+        "charge_left": 1092616192,
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108348,
+        "id": "silver flameskewer",
+        "temporary": true,
+        "translation": [
+          -120.103,
+          -109.494,
+          37.153
+        ],
+        "rotation": [
+          0.0,
+          6.2308254,
+          4.982915
+        ],
+        "owner": "big head",
+        "charge_left": 1092616192,
+        "health_left": 225,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108349,
+        "id": "iron spear",
+        "temporary": true,
+        "translation": [
+          -157.12386,
+          -75.55976,
+          83.629585
+        ],
+        "rotation": [
+          1.982694,
+          1.0000737,
+          3.9828413
+        ],
+        "owner": "big head",
+        "health_left": 250,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108350,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          18.952072,
+          -129.41777,
+          105.10161
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.7831879
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108351,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          121.25081,
+          -131.55434,
+          44.261658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "big head",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108352,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          128.35289,
+          130.19415,
+          219.65503
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "big head",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108353,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          57.609184,
+          -108.903984,
+          50.81081
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108354,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          51.61654,
+          91.63226,
+          52.633575
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108355,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          46.847904,
+          85.64056,
+          200.40825
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          5.497788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108356,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          50.792217,
+          89.49291,
+          126.1707
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108357,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          44.053093,
+          104.29623,
+          163.19829
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          3.19779
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108358,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          52.099327,
+          90.560394,
+          88.99176
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          5.497788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108359,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          377.32675,
+          237.36778,
+          237.99998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108360,
+        "id": "misc_shears_01",
+        "temporary": true,
+        "translation": [
+          9.854616,
+          -88.1688,
+          87.606926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "big head",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108361,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -12.525613,
+          -113.85084,
+          87.66066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "big head",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108362,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          25.167006,
+          -121.98392,
+          86.7819
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831861
+        ],
+        "owner": "big head",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108363,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          21.104319,
+          -84.80792,
+          87.63198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "big head",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108364,
+        "id": "dwarven halberd",
+        "temporary": true,
+        "translation": [
+          -158.4284,
+          -66.29917,
+          91.08683
+        ],
+        "rotation": [
+          5.8831854,
+          5.083187,
+          5.0831866
+        ],
+        "owner": "big head",
+        "health_left": 400,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 108365,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -118.948944,
+          61.7484,
+          45.289413
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "scale": 1.2700001,
+        "owner": "big head",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Choza de Cabeza Buque",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 2
+    },
+    "points": [
+      {
+        "location": [
+          120,
+          -45,
+          36
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -6,
+          11,
+          37
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYYQAAAgAAAAEAAAAAAAAA"
+  }
+]

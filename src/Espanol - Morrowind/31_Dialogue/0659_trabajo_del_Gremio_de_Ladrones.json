@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "trabajo del Gremio de Ladrones",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18465187652110829356",
+    "prev_id": "",
+    "next_id": "12428113503172216584",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te lo dije, ¿verdad? ¿Eres retrasado o algo? No era un trabajo del Gremio de Ladrones. Y no hay más que agua bajo el puente, de todas formas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Telvanni_agents",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12428113503172216584",
+    "prev_id": "18465187652110829356",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te lo dije. Este problema de la Mina de Caldera no es un trabajo del Gremio de Ladrones. Sí. Son el Gremio de Ladrones. Y si perteneces al Gremio de Ladrones y asesinas a un miembro del Gremio de Ladrones acabas expulsado. Pero sólo es asesinato si se informa del crimen. Y tú no vas a informar de él, ¿verdad? Y, después de todo, soy tu Sobrecargo del Gremio de Luchadores y te estoy asignando un trabajo. No hagas que me cuestione tu lealtad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Egg_Poachers",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

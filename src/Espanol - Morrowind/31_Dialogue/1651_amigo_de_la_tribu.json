@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "amigo de la tribu",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "823416825709620729",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como un amigo de la tribu de los Urshilaku, puedes descansar en cualquier cama Urshilaku. Pero no puedes hacer daño a los demás Urshilaku, y no debes cojer sus cosas. No transgredas estas reglas de hospitalidad, o ya no serás más nuestro amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

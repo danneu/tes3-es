@@ -1,0 +1,428 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "dientes del viento",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29853163621318224312",
+    "prev_id": "",
+    "next_id": "1011327641124991334",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Llevas el Cinturón de Malipu-Ataman. Te diré lo que sé. Hmm. No conozco ningún lugar con ese nombre. Aunque hay un lugar llamado 'Dientes de Airan' en el Valle del Viento. Estas dos rocas en punta marcan la entrada al Valle del Viento, y llevan el nombre del vidente, Airan, bendecido por Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 22"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1011327641124991334",
+    "prev_id": "29853163621318224312",
+    "next_id": "442617686294542473",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Llevas el Cinturón de Malipu-Ataman. Te diré lo que sé. Hmm. No conozco ningún lugar con ese nombre. Aunque hay un lugar llamado 'Dientes de Airan' en el Valle del Viento. Estas dos rocas en punta marcan la entrada al Valle del Viento, y llevan el nombre del vidente, Airan, bendecido por Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 22\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "442617686294542473",
+    "prev_id": "1011327641124991334",
+    "next_id": "25647286282195531024",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Llevas el Cinturón de Malipu-Ataman. Te diré lo que sé. Hmm. No conozco ningún lugar con ese nombre. Aunque hay un lugar llamado 'Dientes de Airan' en el Valle del Viento. Estas dos rocas en punta marcan la entrada al Valle del Viento, y llevan el nombre del vidente, Airan, bendecido por Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 22"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25647286282195531024",
+    "prev_id": "442617686294542473",
+    "next_id": "3231928110159924606",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Llevas el Cinturón de Malipu-Ataman. Te diré lo que sé. Hmm. No conozco ningún lugar con ese nombre. Aunque hay un lugar llamado 'Dientes de Airan' en el Valle del Viento. Estas dos rocas en punta marcan la entrada al Valle del Viento, y llevan el nombre del vidente, Airan, bendecido por Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 22\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3231928110159924606",
+    "prev_id": "25647286282195531024",
+    "next_id": "312532307122331738",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No conozco ningún lugar con ese nombre. Aunque hay un lugar llamado 'Dientes de Airan' en el Valle del Viento. Estas dos rocas en punta marcan la entrada al Valle del Viento, y llevan el nombre del vidente, Airan, bendecido por Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 22"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "312532307122331738",
+    "prev_id": "3231928110159924606",
+    "next_id": "21981132201475424079",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No conozco ningún lugar con ese nombre. Aunque hay un lugar llamado 'Dientes de Airan' en el Valle del Viento. Estas dos rocas en punta marcan la entrada al Valle del Viento, y llevan el nombre del vidente, Airan, bendecido por Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 22"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21981132201475424079",
+    "prev_id": "312532307122331738",
+    "next_id": "15225178541694214529",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No conozco ningún lugar con ese nombre. Aunque hay un lugar llamado 'Dientes de Airan' en el Valle del Viento. Estas dos rocas en punta marcan la entrada al Valle del Viento, y llevan el nombre del vidente, Airan, bendecido por Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 22"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15225178541694214529",
+    "prev_id": "21981132201475424079",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No conozco ningún lugar con ese nombre. Aunque hay un lugar llamado 'Dientes de Airan' en el Valle del Viento. Estas dos rocas en punta marcan la entrada al Valle del Viento, y llevan el nombre del vidente, Airan, bendecido por Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; \r\nJournal \"A2_6_Incarnate\" 22"
+  }
+]

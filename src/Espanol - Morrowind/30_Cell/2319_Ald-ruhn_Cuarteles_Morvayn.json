@@ -1,0 +1,1843 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Cuarteles Morvayn",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        855349,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        53,
+        13,
+        13,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 138555,
+        "id": "brara morvayn",
+        "temporary": false,
+        "translation": [
+          -239.0783,
+          491.82452,
+          -91.481094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9531844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138556,
+        "id": "mondros balur",
+        "temporary": false,
+        "translation": [
+          -208.0,
+          -112.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138557,
+        "id": "nilos talds",
+        "temporary": false,
+        "translation": [
+          74.94595,
+          152.4167,
+          -102.0585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7131846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138558,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            0.0,
+            1648.0,
+            -288.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Ald-ruhn, Sala del Consejo Redoran"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138559,
+        "id": "active_de_pr_bed_07",
+        "temporary": true,
+        "translation": [
+          -416.613,
+          -122.731865,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08000021
+        ],
+        "owner": "brara morvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138560,
+        "id": "active_de_pr_bed_07",
+        "temporary": true,
+        "translation": [
+          -600.5227,
+          134.46692,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brara morvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138561,
+        "id": "de_r_chest_01_mcloth2",
+        "temporary": true,
+        "translation": [
+          -462.022,
+          128.585,
+          -105.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7525315
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138562,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -665.523,
+          135.467,
+          -74.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.223844
+        ],
+        "scale": 1.12,
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138563,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -677.37384,
+          345.90503,
+          -70.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.193185
+        ],
+        "scale": 1.12,
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138564,
+        "id": "active_de_r_bed_06",
+        "temporary": true,
+        "translation": [
+          -603.37384,
+          377.90503,
+          -97.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1631846
+        ],
+        "owner": "brara morvayn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138565,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -479.025,
+          -117.503,
+          -74.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20071286
+        ],
+        "scale": 1.12,
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138566,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -674.37384,
+          411.90503,
+          -70.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0600001,
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138567,
+        "id": "de_r_closet_01_fcloth02",
+        "temporary": true,
+        "translation": [
+          -412.083,
+          669.43,
+          -48.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2639866
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138568,
+        "id": "de_r_chest_01_mcloth2",
+        "temporary": true,
+        "translation": [
+          -547.65717,
+          -110.12956,
+          -105.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6631837
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138569,
+        "id": "de_r_chest_01_fcloth2",
+        "temporary": true,
+        "translation": [
+          -662.078,
+          527.149,
+          -105.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2028265
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138570,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138571,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.00073,
+          0.00048828125,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138572,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0005,
+          512.0005,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138573,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -0.00048828125,
+          512.0005,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138574,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -0.00048828125,
+          256.0005,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138575,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -512.00073,
+          256.0005,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138576,
+        "id": "furn_de_rug_01",
+        "temporary": true,
+        "translation": [
+          -492.25928,
+          5.595985,
+          -127.35484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05499964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138577,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -313.42993,
+          172.9071,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8231845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138578,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          85.93558,
+          547.2334,
+          -99.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5531852
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138579,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          164.649,
+          -118.61769,
+          -84.408875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7779988
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138580,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          9.121909,
+          626.3761,
+          -79.76848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4131846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138581,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          5.3741255,
+          2.4324365,
+          -131.26402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749999
+        ],
+        "scale": 1.6200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138582,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138583,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -13.273644,
+          499.63333,
+          -78.616974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3131847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138584,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -226.9051,
+          486.332,
+          -132.23766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581854
+        ],
+        "scale": 1.8800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138585,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -170.58302,
+          688.1765,
+          -71.34928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138586,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -116.9686,
+          685.2469,
+          -78.79025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138587,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -59.62363,
+          682.3464,
+          -86.36425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138588,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -215.73871,
+          670.5764,
+          -92.74558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80000013
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138589,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -147.74532,
+          643.702,
+          -92.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138590,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          89.290955,
+          549.1541,
+          -70.211105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1581855
+        ],
+        "scale": 0.85,
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138591,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          94.319244,
+          562.62885,
+          -70.211105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.825
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138592,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          103.123405,
+          549.0016,
+          -70.211105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8581865
+        ],
+        "scale": 0.95000005,
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138593,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          63.072105,
+          577.3663,
+          -69.2161
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.225
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138594,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          125.84924,
+          547.8756,
+          -63.62677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9250005
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138595,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          84.60325,
+          525.30493,
+          -63.62677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138596,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          75.26401,
+          553.12805,
+          -63.62677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1250002
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138597,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          53.868275,
+          527.53076,
+          -67.72472
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9331859
+        ],
+        "scale": 1.1600001,
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138598,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          60.687153,
+          578.21606,
+          -66.520905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.52500004
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138599,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          55.357307,
+          577.9544,
+          -66.520905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.358186
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138600,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          41.488983,
+          550.1983,
+          -69.68616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.958185
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138601,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          41.192223,
+          545.8749,
+          -69.823944
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.858186
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138602,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          90.887695,
+          593.46173,
+          -69.823944
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4250007
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138603,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          94.96194,
+          591.98486,
+          -69.68616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5250001
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138604,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          96.41159,
+          532.2977,
+          -54.541317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999995
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138605,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -607.2133,
+          -88.60942,
+          8.301086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0750002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138606,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          115.932915,
+          364.20572,
+          8.301056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0750002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138607,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -625.70703,
+          491.22858,
+          8.301086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0750002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138608,
+        "id": "furn_de_cushion_round_02",
+        "temporary": true,
+        "translation": [
+          -440.60828,
+          407.61575,
+          -127.83578
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0250001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138609,
+        "id": "furn_de_cushion_round_02",
+        "temporary": true,
+        "translation": [
+          -366.83017,
+          336.2951,
+          -127.83578
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17500001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138610,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -392.98767,
+          161.15282,
+          -128.08078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.633186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138611,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -443.6596,
+          307.829,
+          -125.751884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.55
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138612,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          -442.3826,
+          304.89972,
+          -119.73712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7581854
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138613,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -371.66632,
+          343.85406,
+          -97.84906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138614,
+        "id": "misc_de_drum_01",
+        "temporary": true,
+        "translation": [
+          -637.893,
+          580.494,
+          -112.535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138615,
+        "id": "misc_de_drum_02",
+        "temporary": true,
+        "translation": [
+          -634.2278,
+          601.49365,
+          -116.25354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138616,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -655.99066,
+          535.2512,
+          -84.53962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.358185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138617,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -661.4127,
+          534.5192,
+          -84.53962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138618,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -658.624,
+          539.43713,
+          -84.53962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.358185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138619,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -665.9595,
+          525.3514,
+          -84.56301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22499982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138620,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -653.20105,
+          539.90204,
+          -84.56301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138621,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -656.932,
+          544.17944,
+          -84.56301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138622,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -659.887,
+          527.5219,
+          -84.56301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22499982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138623,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -535.9612,
+          650.3656,
+          -88.09859
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138624,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -669.8764,
+          65.18435,
+          -110.124794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.72499996
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138625,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -680.2906,
+          54.389645,
+          -112.33021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138626,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -666.9146,
+          52.087658,
+          -112.021614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138627,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -657.2887,
+          59.836895,
+          -124.57932
+        ],
+        "rotation": [
+          0.0,
+          4.9581857,
+          6.2581854
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138628,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -551.7007,
+          -120.07249,
+          -71.391884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138629,
+        "id": "p_restore_endurance_c",
+        "temporary": true,
+        "translation": [
+          -548.353,
+          -101.38617,
+          -67.997055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138630,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -272.12323,
+          388.0177,
+          -122.28891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.633186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138631,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          150.45703,
+          475.33078,
+          -84.408875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4279988
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138632,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          163.96638,
+          110.27898,
+          -84.408875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0779986
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138633,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          179.11726,
+          -0.013562027,
+          147.86853
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081847
+        ],
+        "scale": 1.35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138634,
+        "id": "p_restore_fatigue_q",
+        "temporary": true,
+        "translation": [
+          167.50444,
+          47.51382,
+          -115.11137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138635,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -643.1998,
+          -24.57505,
+          -128.08078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.633186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138636,
+        "id": "misc_de_lute_01",
+        "temporary": true,
+        "translation": [
+          -324.848,
+          148.857,
+          -125.865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7334065
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138637,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -464.67752,
+          126.65161,
+          -84.539635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.058185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138638,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -462.00613,
+          114.89512,
+          -84.53964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138639,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -463.5691,
+          120.562454,
+          -84.539635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.058185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138640,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -464.26047,
+          138.36609,
+          -84.56302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.033185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138641,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -459.632,
+          123.428,
+          -84.56303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138642,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -460.3222,
+          129.41078,
+          -84.56303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.033185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138643,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -464.891,
+          131.99042,
+          -84.56302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.033185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138644,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          503.66428,
+          -123.9202,
+          -44.14917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138645,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -69.08329,
+          613.4659,
+          14.092987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0750002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138646,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -127.24027,
+          193.26389,
+          8.301078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0750002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138647,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          125.89009,
+          -176.71365,
+          8.301078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0750002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138648,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          53.948,
+          526.629,
+          -69.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0506881
+        ],
+        "owner": "brara morvayn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138649,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -512.47345,
+          236.85208,
+          190.07361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.48
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138650,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -512.47345,
+          271.1801,
+          190.07361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.48
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138651,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          98.68665,
+          508.34875,
+          -50.52941
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138652,
+        "id": "bookskill_speechcraft4",
+        "temporary": true,
+        "translation": [
+          -411.3969,
+          -126.374374,
+          -76.42405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0231843
+        ],
+        "owner": "brara morvayn",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Cuarteles Morvayn",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          9,
+          -137,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -473,
+          0,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          7,
+          435,
+          -122
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -392,
+          513,
+          -122
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -152,
+          46,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          7,
+          208,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYHQEAqAwAAAAEAAAABQMCAAECAAAABAAAAAUAIMDMfHEDXzJbVuQ="
+  }
+]

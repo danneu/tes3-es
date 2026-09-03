@@ -1,0 +1,163 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "burocracia",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22373205602026027035",
+    "prev_id": "",
+    "next_id": "5662230712990115962",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mevure hlen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Realmente quiero aprender más sobre cómo están fijando los precios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "EB_TradeSpy",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "EB_TradeSpy",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5662230712990115962",
+    "prev_id": "22373205602026027035",
+    "next_id": "17877397124430647",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mevure hlen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo culparte. Hay algo extraño allí, y podría no ser acertado mezclarse en el tema.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_TradeSpy\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17877397124430647",
+    "prev_id": "5662230712990115962",
+    "next_id": "2224711222298521084",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mevure hlen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, hay algo que podrías proporcionarme. Me gustaría saber quién está fijando los precios para la Compañía. Sé que muchos de los precios pasan por las manos de J'Zhirr en Ebonheart. Si puedes conseguir información de este tema para mí, lo apreciaría enormemente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_TradeSpy\" 30\r\ncom_chest_02_jzhirr->additem \"bk_letterfromllaalam2\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2224711222298521084",
+    "prev_id": "17877397124430647",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mevure hlen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es ridículo. Los hombres del Duque registran sus barcos y a menudo los tienen retenidos en las aduanas durante semanas. Por supuesto, los barcos de la Compañía no son objeto de los mismos registros. No sé de qué manera está el Duque involucrado en ésto, pero ciertamente me gustaría averiguarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "EB_TradeSpy",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_TradeSpy\" 20\r\nChoice \"Quizás pueda ayudarte.\" 1 \"No me entrometeré en ésto.\" 2"
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "nota de Bugrol",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "403322501421313164",
+    "prev_id": "",
+    "next_id": "604422173542215240",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bashuk gra-bat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ¡sé que tenía una nota! ¡Y tú le diste la mía! Bien por tí, Gran Héroe. ¡Le encuentro cuando estoy condenadamente bien!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "604422173542215240",
+    "prev_id": "403322501421313164",
+    "next_id": "2315126544231858736",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bashuk gra-bat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí, sí, tengo la nota de Bugrol, y tú tienes la mía para él! ¿Que no logras encontrarle? ¿No eres un buen buscador como yo?",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2315126544231858736",
+    "prev_id": "604422173542215240",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bashuk gra-bat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ese Bugrol siempre metiéndome en líos. No yo, no obstante. Soy demasiado lista. Se esconde bien, pero yo sé como encontrarle pues soy mejor buscadora. Le encontraré cerca de árbol y roca y otra roca. No hay problema. Se sentirá mejor si le llevas esta nota, si logras encontrarle. Apuesto a que no eres mejor buscador que yo. Ni de cerca, seguro. Pero, inténtalo, grandullón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": "player->addItem \"bk_NoteFromBashuk\" 1\r\nJournal \"MV_Bugrol\" 35\r\nGoodbye"
+  }
+]

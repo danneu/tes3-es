@@ -1,0 +1,1504 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sadrith Mora, Casa de Rolis Garvon",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1845301,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        53,
+        40,
+        28,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 44180,
+        "id": "rolis garvon",
+        "temporary": false,
+        "translation": [
+          1.7407658,
+          -63.515522,
+          111.88458
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44181,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          384.0,
+          0.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            150640.39,
+            40050.395,
+            1128.6871
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.0831847
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44182,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -164.08673,
+          -113.03967,
+          380.75278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831876
+        ],
+        "owner": "rolis garvon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44183,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -9.757283,
+          -237.47038,
+          419.49713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44184,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -37.79614,
+          -231.84404,
+          414.0488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44185,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -39.55073,
+          -204.5557,
+          406.67667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44186,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -7.081817,
+          -212.38461,
+          418.46692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44187,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          33.734463,
+          -253.02235,
+          373.09027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44188,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          87.39088,
+          -235.6501,
+          373.09027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44189,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -197.91135,
+          122.97552,
+          372.7086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44190,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -160.009,
+          117.42861,
+          360.992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9500004
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44191,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          186.43263,
+          -211.55536,
+          358.9467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44192,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          103.374504,
+          154.57545,
+          169.98843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44193,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          53.524063,
+          153.76445,
+          152.28091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44194,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          113.32503,
+          121.12657,
+          152.28091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44195,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          87.55646,
+          132.23845,
+          152.29123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44196,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          126.83679,
+          147.88799,
+          152.29123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44197,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          71.43792,
+          174.24347,
+          168.828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44198,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          109.64815,
+          185.8015,
+          154.78021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44199,
+        "id": "com_sack_02_msugar2",
+        "temporary": true,
+        "translation": [
+          -43.095722,
+          186.02373,
+          122.15464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "scale": 1.11,
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44200,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -95.21233,
+          102.93107,
+          102.95876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183188
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44201,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -100.63644,
+          99.716576,
+          115.89422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983188
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44202,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          98.59185,
+          -157.627,
+          190.51456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44203,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          103.61932,
+          -147.77666,
+          225.62674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831879
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44204,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          131.56625,
+          -136.21559,
+          226.1326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44205,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          69.383064,
+          -185.57524,
+          225.57468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44206,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          86.601395,
+          -180.62358,
+          225.57468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44207,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          138.00847,
+          -131.69228,
+          181.34692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44208,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          119.70601,
+          -144.2086,
+          182.12256
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44209,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          173.09683,
+          -111.73992,
+          233.76099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44210,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          94.67907,
+          -162.69185,
+          225.62674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44211,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          73.16402,
+          -180.13899,
+          136.55435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44212,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          172.46637,
+          -108.96225,
+          181.34692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44213,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          166.01366,
+          -130.64711,
+          181.347
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283038
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44214,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          77.741516,
+          -183.05092,
+          190.51456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44215,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          179.02585,
+          -99.55207,
+          142.38995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683186
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44216,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          191.33559,
+          -111.40351,
+          142.55531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44217,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          169.52283,
+          -128.30052,
+          142.55531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44218,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          180.94975,
+          -120.779366,
+          142.55531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44219,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          167.57248,
+          -110.646194,
+          142.55531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44220,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          147.71292,
+          -128.81898,
+          140.09624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44221,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          128.87506,
+          -148.05174,
+          139.59268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44222,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          96.95341,
+          -156.46861,
+          136.60254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44223,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          -184.5841,
+          80.55468,
+          472.65295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44224,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -202.4108,
+          -59.093975,
+          384.68628
+        ],
+        "rotation": [
+          2.9831884,
+          3.3000026,
+          4.2663736
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44225,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          32.0,
+          0.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44226,
+        "id": "in_t_railing_pole",
+        "temporary": true,
+        "translation": [
+          -180.66583,
+          209.76346,
+          340.8995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.78318894
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44227,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -117.5283,
+          131.47556,
+          340.31433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.88318896
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44228,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          132.91315,
+          6.700491,
+          340.31433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2663746
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44229,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          29.968994,
+          4.062079,
+          340.31433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48318902
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44230,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -58.235416,
+          53.021194,
+          340.31433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.88318896
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44231,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -26.08302,
+          -227.43156,
+          370.74652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44232,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          94.76315,
+          160.21143,
+          124.847946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44233,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          57.163895,
+          106.126144,
+          128.93378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44234,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          138.64322,
+          118.32616,
+          128.93378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44235,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          124.3598,
+          -145.75554,
+          170.98181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44236,
+        "id": "in_t_housepod_2flr_stair",
+        "temporary": true,
+        "translation": [
+          31.84096,
+          9.614186,
+          330.8824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44237,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          40.84821,
+          189.54128,
+          367.38132
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44238,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          -321.9934,
+          -262.10733,
+          235.5603
+        ],
+        "rotation": [
+          0.9000001,
+          5.683186,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44239,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          135.45659,
+          -496.4989,
+          434.23468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44240,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          153.91534,
+          -230.80261,
+          361.50104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8500003
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44241,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          46.288868,
+          -37.163723,
+          93.04365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44242,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          -21.347158,
+          -130.63513,
+          336.89005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44243,
+        "id": "com_sack_02_msugar2",
+        "temporary": true,
+        "translation": [
+          -71.654854,
+          153.56767,
+          118.95151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60000026
+        ],
+        "owner": "rolis garvon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44244,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -27.424606,
+          -245.30576,
+          400.98196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rolis garvon",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44245,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -21.164417,
+          -250.88957,
+          400.62848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ],
+        "owner": "rolis garvon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44246,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          127.95491,
+          -60.051678,
+          62.53267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44247,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          125.7852,
+          28.14262,
+          158.07889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44248,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -127.38775,
+          -123.67511,
+          460.054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44249,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -192.48558,
+          378.5405,
+          421.67532
+        ],
+        "rotation": [
+          5.4831862,
+          0.0,
+          2.3
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44250,
+        "id": "light_de_lantern_08",
+        "temporary": true,
+        "translation": [
+          205.20407,
+          -114.99661,
+          571.5517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44251,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          199.9054,
+          -104.30046,
+          415.04715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000022
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44252,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          209.64847,
+          -114.87875,
+          600.1031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.47
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44253,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          108.09877,
+          -77.93249,
+          568.23615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44254,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          148.79247,
+          -113.57561,
+          199.3019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sadrith Mora, Casa de Rolis Garvon",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 11
+    },
+    "points": [
+      {
+        "location": [
+          159,
+          15,
+          96
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -88,
+          -87,
+          96
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -149,
+          104,
+          146
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -40,
+          223,
+          210
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          134,
+          196,
+          274
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          258,
+          17,
+          340
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          91,
+          -107,
+          340
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -25,
+          -82,
+          341
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          215,
+          -105,
+          340
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2,
+          11,
+          96
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          43,
+          -88,
+          96
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYJQIAZAIcAAAAAQAAAAkAAAAKAAIBAAAAAwQFBgAAAAgHBgYBAAAACQAAAAsAWxD4YqAJ92Zm9pLFzKwgs5csbmadadgBKAE="
+  }
+]

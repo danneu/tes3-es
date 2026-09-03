@@ -1,0 +1,407 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Valenvaryon, Cabaña de Gashna",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1775632,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        21,
+        30,
+        30,
+        0
+      ],
+      "fog_color": [
+        16,
+        24,
+        27,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 39074,
+        "id": "gashna gro-mogduk",
+        "temporary": false,
+        "translation": [
+          32.08097,
+          513.1235,
+          -275.38348
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39075,
+        "id": "in_strong_vaultdoor00",
+        "temporary": false,
+        "translation": [
+          -30.0,
+          216.0,
+          -176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -4613.186,
+            152396.25,
+            2402.311
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.20071286
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39076,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -80.87827,
+          546.83606,
+          -275.93268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39077,
+        "id": "light_de_candle_10",
+        "temporary": true,
+        "translation": [
+          144.11533,
+          600.7336,
+          -222.76741
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39078,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          124.868,
+          578.967,
+          -223.245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39079,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          130.63391,
+          589.533,
+          -225.70038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999943
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39080,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          171.794,
+          524.4485,
+          -273.50702
+        ],
+        "rotation": [
+          0.10000002,
+          0.3,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39081,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          159.19623,
+          584.3967,
+          -210.58392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39082,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          168.39821,
+          521.5066,
+          -276.35754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39083,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          166.12915,
+          568.98505,
+          -211.78972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39084,
+        "id": "in_stronghold_roofext00",
+        "temporary": true,
+        "translation": [
+          32.0,
+          480.0,
+          -160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39085,
+        "id": "in_stronghold_wall10",
+        "temporary": true,
+        "translation": [
+          32.0,
+          672.0,
+          -160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39086,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          83.17844,
+          578.2504,
+          -267.67145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39087,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          151.011,
+          584.095,
+          -256.35703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39088,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -271.18365,
+          69.45946,
+          -202.26805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39089,
+        "id": "Light_tikilamp",
+        "temporary": true,
+        "translation": [
+          -106.15686,
+          431.30368,
+          -184.04509
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39090,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          147.97049,
+          593.709,
+          -225.19147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39091,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          148.31876,
+          587.4452,
+          -226.98969
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 39092,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          142.97943,
+          590.32697,
+          -226.63872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Valenvaryon, Cabaña de Gashna",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          34,
+          292,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          123,
+          445,
+          -283
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -52,
+          428,
+          -284
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          16,
+          522,
+          -288
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY9QAAoAwAAAACAAAAAQAAAAMAAgECAAAAAwCgy4u5BqAE"
+  }
+]

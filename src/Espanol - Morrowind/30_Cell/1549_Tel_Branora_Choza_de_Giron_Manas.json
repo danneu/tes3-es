@@ -1,0 +1,918 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Branora, Choza de Giron Manas",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        1973790,
+        1061158912
+      ]
+    },
+    "water_height": -150.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        30,
+        30,
+        30,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 28515,
+        "id": "giron manas",
+        "temporary": false,
+        "translation": [
+          51.46108,
+          42.7083,
+          25.123182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28516,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          190.993,
+          -60.838,
+          94.523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            118591.05,
+            -102848.984,
+            369.096
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.7000244
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28517,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -88.336,
+          -53.115,
+          58.82
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.21497
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28518,
+        "id": "barrel_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -148.89072,
+          123.16437,
+          82.988396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28519,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -90.25562,
+          118.72621,
+          23.68359
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.599999
+        ],
+        "scale": 0.85,
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28520,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -88.878,
+          116.41562,
+          35.19639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999995
+        ],
+        "scale": 0.85,
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28521,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -105.704384,
+          78.07288,
+          43.348705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0999994
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28522,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -162.40689,
+          69.26774,
+          44.90144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28523,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          0.7352555,
+          115.08725,
+          97.3153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8999987
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28524,
+        "id": "light_de_lantern_03",
+        "temporary": true,
+        "translation": [
+          78.761185,
+          18.207716,
+          223.59964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28525,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -46.614223,
+          142.63808,
+          44.753674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28526,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          -41.268406,
+          85.58085,
+          25.27703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28527,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          32.685658,
+          -142.4619,
+          50.01343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0918124
+        ],
+        "scale": 0.84000003,
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28528,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          168.37144,
+          64.11268,
+          51.902897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0168121
+        ],
+        "scale": 0.84000003,
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28529,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          161.25865,
+          119.54298,
+          50.01343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0168123
+        ],
+        "scale": 0.84000003,
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28530,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          38.068447,
+          -150.0066,
+          93.794495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.82500005
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28531,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          26.041224,
+          104.8126,
+          82.82003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28532,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          20.8475,
+          121.38142,
+          83.419815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000004
+        ],
+        "owner": "giron manas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28533,
+        "id": "in_de_shack_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28534,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          13.715026,
+          100.49829,
+          50.273502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8999987
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28535,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          57.01601,
+          117.900024,
+          38.934002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.199999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28536,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          36.656925,
+          137.75212,
+          252.27917
+        ],
+        "rotation": [
+          0.20071286,
+          0.90071297,
+          4.117429
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28537,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          75.88877,
+          22.458687,
+          242.46667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28538,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -19.693983,
+          56.393463,
+          218.27997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.03362512
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28539,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          87.30808,
+          -152.98677,
+          52.464222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28540,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          93.91287,
+          147.33557,
+          24.250307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28541,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          21.599945,
+          -347.82922,
+          99.79547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28542,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          111.11798,
+          113.42063,
+          51.902897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1168122
+        ],
+        "scale": 0.84000003,
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28543,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          130.99666,
+          65.66101,
+          44.462868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8331847
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28544,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          27.596434,
+          103.07088,
+          81.86972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983185
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28545,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          23.24346,
+          110.675316,
+          81.86972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.558185
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28546,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          12.37587,
+          77.76593,
+          83.98153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "scale": 0.81000006,
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28547,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          12.981301,
+          90.75287,
+          84.66359
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28548,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -4.5465493,
+          91.97025,
+          84.66359
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.975
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28549,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          23.184639,
+          -148.7838,
+          92.74433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28550,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          38.853565,
+          -135.25284,
+          93.794495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6249999
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28551,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          45.728336,
+          -156.62804,
+          93.794495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.42499992
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28552,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          30.43449,
+          -127.80673,
+          92.563225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28553,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -152.05414,
+          -88.84223,
+          47.884377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28554,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -147.77509,
+          -141.92989,
+          54.21488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28555,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          174.815,
+          33.354,
+          44.463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2586036
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28556,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          21.3253,
+          -132.68323,
+          76.89165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28557,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          17.346382,
+          -137.93909,
+          76.89165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28558,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -53.410725,
+          -114.70621,
+          65.05155
+        ],
+        "rotation": [
+          0.10000002,
+          0.1,
+          1.1999999
+        ],
+        "owner": "giron manas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28559,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          149.81339,
+          139.79947,
+          -74.7164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Branora, Choza de Giron Manas",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          -1,
+          11,
+          20
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          129,
+          -45,
+          20
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          39,
+          -66,
+          20
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYtQAAcAYAAAABAAAAAgABAAAAAgArBAwACQ=="
+  }
+]

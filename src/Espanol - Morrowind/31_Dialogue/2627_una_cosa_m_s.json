@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "una cosa más",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "315389227486817344",
+    "prev_id": "",
+    "next_id": "343621443375821492",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mastrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Fuera de aquí! ¡Ya no me sirves para nada más!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "VA_VampCurse",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "343621443375821492",
+    "prev_id": "315389227486817344",
+    "next_id": "6541224493213219367",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mastrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vendrías hasta tan lejos y no me dejarías completar el hechizo? ¡Idiota! ¡Enclenque! ¡Debería haber sabido que eras un sirviente imperfecto! Vete. Déjame con mi miseria. Otro vendrá a sacarme de este lugar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCurse\" 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6541224493213219367",
+    "prev_id": "343621443375821492",
+    "next_id": "12020956056429542",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mastrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces comenzaré. Pronto los mortales volverán a temblar con sólo oír mi nombre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCurse\" 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12020956056429542",
+    "prev_id": "6541224493213219367",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mastrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este hechizo necesitará una gran cantidad de fuerza para disiparlo. Azura me ha dejado debilitado, y no tendré la fuerza suficienta para hacerlo yo sólo. Debes cederme tu fuerza, tu resistencia, toda tu esencia vital para poder tener éxito. ¡Haz ésto, y estaré libre de este lugar, y comenzaré mi conquista del mundo de ahí arriba!",
+    "filters": [],
+    "script_text": "Journal \"VA_VampCurse\" 60\r\nChoice \"Sí. Drena mi poder para que puedas completar tu escapada.\" 1 \"No. no permitiré ésto.\" 2"
+  }
+]

@@ -1,0 +1,2245 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Casa de Ienas Sarandas",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4010789,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        37,
+        51,
+        61,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 136938,
+        "id": "ienas sarandas",
+        "temporary": false,
+        "translation": [
+          3845.419,
+          4753.093,
+          13722.624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136939,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          3840.0,
+          4096.0,
+          13824.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -13698.0,
+            55511.0,
+            2452.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.08726646
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136940,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3968.0,
+          13824.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136941,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4480.0,
+          13952.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136942,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          3839.3308,
+          4577.8945,
+          13824.409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136943,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          3577.2654,
+          4825.9595,
+          13736.59
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8250002
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136944,
+        "id": "de_p_desk_01_pos5",
+        "temporary": true,
+        "translation": [
+          4136.7495,
+          4422.256,
+          13746.894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.966593
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136945,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          3525.9832,
+          4478.751,
+          13840.605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1581857
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136946,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          3542.6416,
+          4467.678,
+          13841.328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.858185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136947,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          3530.6772,
+          4457.763,
+          13841.328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.858185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136948,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3531.6482,
+          4482.9565,
+          13781.607
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.858185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136949,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3549.14,
+          4424.723,
+          13780.456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5331845
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136950,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          3529.0024,
+          4468.2866,
+          13733.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3581855
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136951,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          3523.2258,
+          4481.716,
+          13733.633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.858185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136952,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          3539.0679,
+          4477.826,
+          13733.44
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.858185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136953,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          3536.1672,
+          4457.215,
+          13733.358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.858185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136954,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          3535.7231,
+          4434.546,
+          13734.281
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.858185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136955,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          3554.7695,
+          4425.2,
+          13734.585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.358185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136956,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          3543.3098,
+          4411.9194,
+          13734.838
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4581854
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136957,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          3565.1387,
+          4398.2935,
+          13741.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9081848
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136958,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          3551.1533,
+          4414.8623,
+          13768.98
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1581856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136959,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          3787.1016,
+          4414.0967,
+          13719.936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.625
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136960,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3540.845,
+          4454.268,
+          13781.401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0581846
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136961,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3871.2466,
+          4460.5244,
+          13757.58
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0081844
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136962,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          3576.2468,
+          4341.7773,
+          13741.608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3081849
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136963,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          3585.7683,
+          4366.4126,
+          13741.757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3081849
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136964,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          3557.3857,
+          4372.026,
+          13741.611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1581845
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136965,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          4142.395,
+          4459.741,
+          13782.131
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2749999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136966,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          3828.0647,
+          4328.422,
+          13694.318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136967,
+        "id": "de_p_closet_02_de_mclot",
+        "temporary": true,
+        "translation": [
+          4127.6,
+          4684.8447,
+          13775.304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.45
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136968,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          4035.4756,
+          4900.345,
+          13724.848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136969,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          3996.359,
+          4829.1074,
+          13721.291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1581855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136970,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          4119.3438,
+          4854.407,
+          13715.724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136971,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          3954.997,
+          4956.102,
+          13715.724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136972,
+        "id": "light_de_lamp_02",
+        "temporary": true,
+        "translation": [
+          3647.2952,
+          4251.5615,
+          13827.507
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136973,
+        "id": "light_de_lamp_02",
+        "temporary": true,
+        "translation": [
+          3541.593,
+          4703.528,
+          13830.314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.808185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136974,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          4112.829,
+          4330.5913,
+          13740.151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136975,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          4075.4944,
+          4291.044,
+          13754.297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331857
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136976,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          4045.8062,
+          4244.9443,
+          13737.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.025
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136977,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4013.7346,
+          4192.2993,
+          13724.717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5076933
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136978,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4011.4094,
+          4195.522,
+          13702.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331855
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136979,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4011.409,
+          4195.522,
+          13713.806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4576936
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136980,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4073.5022,
+          4331.617,
+          13718.3
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136981,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3575.362,
+          4367.79,
+          13785.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6510814
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136982,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3572.199,
+          4342.751,
+          13785.9375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136983,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3568.3755,
+          4352.0933,
+          13785.9375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.275
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136984,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3853.3938,
+          4473.841,
+          13763.288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.97583556
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136985,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3559.0347,
+          4371.557,
+          13785.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10083562
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136986,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3584.1814,
+          4347.4126,
+          13785.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10083562
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136987,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3579.336,
+          4357.5894,
+          13785.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77583563
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136988,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3569.735,
+          4376.9766,
+          13785.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1258357
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136989,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          3534.338,
+          4435.045,
+          13840.144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7499998
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136990,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          3539.5403,
+          4447.3936,
+          13840.144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136991,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3571.2644,
+          4401.862,
+          13780.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0581846
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136992,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3782.3474,
+          4465.5303,
+          13758.282
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0581846
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136993,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          4095.1904,
+          4451.9644,
+          13715.724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136994,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          3883.6802,
+          4407.3325,
+          13719.936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136995,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3563.0154,
+          4362.058,
+          13785.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10083562
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136996,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3802.835,
+          4472.617,
+          13763.288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10083562
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136997,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          3839.7102,
+          4468.3047,
+          13756.813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136998,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          3871.4263,
+          4460.383,
+          13757.154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331855
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 136999,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          3851.3066,
+          4459.8657,
+          13757.17
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137000,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          3890.268,
+          4470.4097,
+          13772.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1749997
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137001,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          4014.3757,
+          4865.3335,
+          13756.001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137002,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3854.8489,
+          4616.0923,
+          13748.421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6081843
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137003,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          4002.5254,
+          4884.4604,
+          13759.186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3508356
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137004,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          4049.312,
+          4916.7646,
+          13781.4
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137005,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          3885.65,
+          5014.688,
+          13751.823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17499994
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137006,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          3868.7869,
+          5016.3926,
+          13750.978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5581856
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137007,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          3831.0178,
+          5012.781,
+          13752.116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.358185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137008,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          3852.4128,
+          5015.0244,
+          13752.116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331856
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137009,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          3841.956,
+          5013.325,
+          13752.116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.358185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137010,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          3848.0454,
+          5002.616,
+          13751.333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.108185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137011,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          3797.7363,
+          5015.391,
+          13747.1875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.525
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137012,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          3816.1824,
+          5015.367,
+          13747.1875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137013,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          3806.971,
+          4999.6235,
+          13749.477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137014,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3668.4138,
+          4860.3223,
+          13705.728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8840213
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137015,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3875.5518,
+          4998.5654,
+          13741.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35083553
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137016,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3865.2915,
+          4998.175,
+          13741.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9590216
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137017,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3885.608,
+          4999.6294,
+          13741.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6840205
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137018,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3881.1687,
+          4990.3853,
+          13741.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6840205
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137019,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          4014.2605,
+          4865.531,
+          13753.396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831844
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137020,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          3848.3047,
+          4568.9653,
+          13760.672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137021,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3838.372,
+          4566.5454,
+          13766.182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137022,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3832.1448,
+          4564.165,
+          13759.163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137023,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          3838.4473,
+          4784.766,
+          13693.82
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.7800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137024,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          3553.8367,
+          4392.249,
+          13824.296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.45
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137025,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          3543.332,
+          4422.184,
+          13824.296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137026,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          3554.3215,
+          4409.53,
+          13824.296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.45
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137027,
+        "id": "de_p_chest_02_pos3",
+        "temporary": true,
+        "translation": [
+          3518.0679,
+          4649.2827,
+          13713.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8328166
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137028,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          3519.2686,
+          4649.0093,
+          13729.353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.808185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137029,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          3521.7913,
+          4654.0767,
+          13729.353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137030,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          3520.7065,
+          4639.244,
+          13729.329
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0331855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137031,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          3520.4456,
+          4633.4937,
+          13729.329
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.458185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137032,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          3516.5195,
+          4644.563,
+          13729.329
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137033,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          4126.9663,
+          4415.669,
+          13764.23
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.15
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137034,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          4132.8047,
+          4437.5854,
+          13764.23
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137035,
+        "id": "ingred_bonemeal_01",
+        "temporary": true,
+        "translation": [
+          4133.065,
+          4437.9106,
+          13764.216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137036,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          4128.6187,
+          4418.296,
+          13764.555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137037,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          4121.143,
+          4370.885,
+          13766.836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19181529
+        ],
+        "scale": 0.84000003,
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137038,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          4126.7764,
+          4392.112,
+          13767.37
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.27500004
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137039,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          4123.6826,
+          4381.3193,
+          13767.831
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4999995
+        ],
+        "scale": 1.1,
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137040,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          4121.8135,
+          4737.878,
+          13867.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583308
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137041,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          3715.212,
+          4963.0903,
+          13699.609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2,
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137042,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          3716.1025,
+          4964.2256,
+          13706.227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3331857
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137043,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          3716.0117,
+          4966.373,
+          13712.2295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.958185
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137044,
+        "id": "bk_DoorsOfTheSpirit",
+        "temporary": true,
+        "translation": [
+          3663.396,
+          4813.973,
+          13701.746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8744836
+        ],
+        "scale": 0.62,
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137045,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3871.0955,
+          4989.5737,
+          13741.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8840213
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137046,
+        "id": "common_pants_01",
+        "temporary": true,
+        "translation": [
+          4114.0225,
+          4694.4717,
+          13853.367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.65
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137047,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          4119.269,
+          4673.9546,
+          13853.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4748032
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137048,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          4124.051,
+          4629.612,
+          13853.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4749999
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137049,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          4119.2114,
+          4651.835,
+          13853.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4749999
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137050,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3670.0698,
+          3955.9768,
+          13780.212
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137051,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          3593.5422,
+          4892.8203,
+          13742.3125
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          1.9000012
+        ],
+        "owner": "ienas sarandas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137052,
+        "id": "light_de_lamp_02",
+        "temporary": true,
+        "translation": [
+          3660.2065,
+          4896.1333,
+          13830.314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 137053,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          4063.0144,
+          4882.1025,
+          13757.256
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Casa de Ienas Sarandas",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          3844,
+          4162,
+          13696
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3985,
+          4353,
+          13700
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3690,
+          4351,
+          13700
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4028,
+          4595,
+          13696
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3625,
+          4597,
+          13696
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3796,
+          4855,
+          13702
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYVQEA2A4AAAABAAAAAgACAAAAAwABAAAABAUFBAAAAAUAQ2U5Kt+hsgajDAAJ"
+  }
+]

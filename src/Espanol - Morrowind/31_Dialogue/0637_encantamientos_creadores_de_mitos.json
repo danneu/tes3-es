@@ -1,0 +1,1817 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "encantamientos creadores de mitos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2845710623916928470",
+    "prev_id": "",
+    "next_id": "45972471020234242",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te has puesto el Guardamano Espectral y vives para contarlo. ¡Felicidades!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "wraithguardEquipped",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; wraithguardEquipped =1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "45972471020234242",
+    "prev_id": "2845710623916928470",
+    "next_id": "1334831192170672138",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ni siquiera consideraré este procedimiento hasta que estés en perfecto estado de salud. Vuelve cuando estés completamente curado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcHealthPercent",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; PC Health < 200\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1334831192170672138",
+    "prev_id": "45972471020234242",
+    "next_id": "30217118852444410281",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Incluso si estuvieses en perfecto estado de salud, y fortalecieses tu salud todo lo posible, hay una gran probabilidad de que acabases matado la primera vez que te equipes el Guardamano Espectral. No correré ese riesgo en tu condición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; PC Health < 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30217118852444410281",
+    "prev_id": "1334831192170672138",
+    "next_id": "324665435678532435",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si estás en perfecto estado de salud, y has fortalecido tu salud todo lo posible, hay una gran probabilidad de que sobrevivas la primera vez que te equipes el Guardamano Espectral. Y después, el Guardamano trabajará según fue diseñado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; PC Health >= 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "324665435678532435",
+    "prev_id": "30217118852444410281",
+    "next_id": "27361183731171819737",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si estás en perfecto estado de salud, y has fortalecido tu salud todo lo posible, hay una probabilidad muy grande de que sobrevivas la primera vez que te equipes el Guardamano Espectral. Y después, el Guardamano trabajará según fue diseñado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 220
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; PC Health >= 220"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27361183731171819737",
+    "prev_id": "324665435678532435",
+    "next_id": "28099256531717215469",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si estás en perfecto estado de salud, y has fortalecido tu salud todo lo posible, confío en que sobrevivirás la primera vez que te equipes el Guardamano Espectral. Y después, el Guardamano trabajará según fue diseñado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 230
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; PC Health >= 230"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28099256531717215469",
+    "prev_id": "27361183731171819737",
+    "next_id": "19483327353095112999",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Cuando estés preparado, vuelve, y realizaremos los procedimientos necesarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; CHOICE 2;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19483327353095112999",
+    "prev_id": "28099256531717215469",
+    "next_id": "146715092567610044",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. [Yagrum Bagarn coge el artefacto Dwemer único y realiza una serie de manipulaciones. Después lo devuelve.] Ahora, la primera vez que te equipes el Guardamano Espectral, experimentarás una terrible conmoción. Si estás en perfecto estado de salud confío en que sobrevivirás. Pero quizás quieras fortalecer tu salud tanto como sea posible antes, sólo por si acaso. Después el Guardamano debería trabajar según fue diseñado y todo irá bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 230
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 230; CHOICE 1; \r\nplayer->removeitem \"misc_wraithguard_no_equip\" 1\r\nplayer->additem \"Wraithguard_jury_rig\" 1\r\nJournal CX_BackPath 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "146715092567610044",
+    "prev_id": "19483327353095112999",
+    "next_id": "24014121971005721154",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estudiado los Diarios y Agenda de Kagrenac. Sé qué hacer. El artefacto simplemente debe ser armonizado con tu sintonía personal de magia. No obstante, el proceso es peligroso. Ciertamente terminarás herido. Estoy seguro, sin embargo, de que sobrevivirás al proceso. ¿Estás preparado para que active el Guardamano Espectral y lo armonice con tu sintonía de magia?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 230
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 230;\r\nChoice \"Por favor, activa el Guardamano.\" 1 \"Ahora mismo no. Me gustaría prepararme.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24014121971005721154",
+    "prev_id": "146715092567610044",
+    "next_id": "1302815713280699658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. [Yagrum Bagarn coge el artefacto Dwemer único y realiza una serie de manipulaciones. Después lo devuelve.] Ahora, la primera vez que te equipes el Guardamano Espectral, experimentarás una terrible conmoción. Si estás en perfecto estado de salud y has fortalecido tu salud todo lo posible, creo que sobrevivirás. Pero DEBES fortalecer tu salud tanto como sea posible antes. Después, el Guardamano debería trabajar según fue diseñado y todo irá bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 220
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 220; CHOICE 1; \r\nplayer->removeitem \"misc_wraithguard_no_equip\" 1\r\nplayer->additem \"Wraithguard_jury_rig\" 1\r\nJournal CX_BackPath 55"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1302815713280699658",
+    "prev_id": "24014121971005721154",
+    "next_id": "1110225700824911657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estudiado los Diarios y Agenda de Kagrenac. Sé qué hacer. El artefacto debe armonizarse con tu sintonía personal de magia. No obstante, el proceso es peligroso. Acabarás herido. No te aseguro que sobrevivas al proceso. Ahora no hay riesgo aunque armonice el artefacto con tu magia, pero cuando te equipes el Guardamano Espectral por primera vez, debes fortalecer tu salud todo lo posible. ¿Estás preparado para que active el Guardamano y lo armonice con tu sintonía de magia?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 220
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 220\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1110225700824911657",
+    "prev_id": "1302815713280699658",
+    "next_id": "31123226972147412041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. [Yagrum Bagarn coge el artefacto Dwemer único y realiza una serie de manipulaciones. Después lo devuelve.] Ahora, la primera vez que te equipes el Guardamano Espectral, experimentarás una terrible conmoción. Si estás en perfecto estado de salud y has fortalecido tu salud todo lo posible, hay una gran probabilidad de que sobrevivas. El riesgo es grande y DEBES fortalecer tu salud todo lo posible. Después, el Guardamano debería trabajar según fue diseñado y todo irá bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 200; CHOICE 1; \r\nplayer->removeitem \"misc_wraithguard_no_equip\" 1\r\nplayer->additem \"Wraithguard_jury_rig\" 1\r\nJournal CX_BackPath 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31123226972147412041",
+    "prev_id": "1110225700824911657",
+    "next_id": "112352034470979734",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estudiado los Diarios y Agenda de Kagrenac. Sé qué hacer. El artefacto debe armonizarse con tu sintonía personal de magia. No obstante, el proceso es peligroso. Acabarás herido. Puede que muerto. Ahora no hay riesgo, aunque armonice el artefacto con tu magia, pero cuando te equipes el Guardamano Espectral por primera vez, DEBES fortalecer tu salud todo lo posible para aumentar tus posibilidades de sobrevivir. ¿Estás preparado para que active el Guardamano y lo armonice con tu sintonía de magia?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 220
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 200\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "112352034470979734",
+    "prev_id": "31123226972147412041",
+    "next_id": "1178226943322409071",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. [Yagrum Bagarn coge el artefacto Dwemer único y realiza una serie de manipulaciones. Después lo devuelve.] Ahora, la primera vez que te equipes el Guardamano Espectral, experimentarás una terrible conmoción. Si estás en perfecto estado de salud y has fortalecido tu salud todo lo posible, hay una leve probabilidad de que sobrevivas. Si lo haces el Guardamano irá bien. Si comes bien, haces ejercicio y mejoras tu salud, cuando estés MÁS sano, entonces PODRÍAS arriesgarte a equiparte el Guardamano.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health < 200; CHOICE 1; \r\nplayer->removeitem \"misc_wraithguard_no_equip\" 1\r\nplayer->additem \"Wraithguard_jury_rig\" 1\r\nJournal CX_BackPath 65"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1178226943322409071",
+    "prev_id": "112352034470979734",
+    "next_id": "1372531018226522665",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estudiado los Diarios y Agenda de Kagrenac. Sé qué hacer. Simplemente el artefacto debe armonizarse con tu sintonía personal de magia. No obstante, el proceso es peligroso y creo que equiparte el Guardamano Espectral te mataría. Ahora no hay riesgo, mientras armonizo el artefacto con tu magia, pero cuando te lo pongas por primera vez, podrías acabar malherido y probablemente muerto. ¿Estás preparado para que active el Guardamano y lo armonice con tu sintonía mágica?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health < 200\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1372531018226522665",
+    "prev_id": "1178226943322409071",
+    "next_id": "1933917492483724592",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy preparado, pero no tienes el artefacto Dwemer único.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item != misc_wraithguard_no_equip;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1933917492483724592",
+    "prev_id": "1372531018226522665",
+    "next_id": "24468292803119319792",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Paciencia! ¡Estas cosas llevan tiempo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed < 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24468292803119319792",
+    "prev_id": "1933917492483724592",
+    "next_id": "261302534280554131",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has encontrado los Diarios de Kagrenac y la Agenda de Kagrenac! Bien. Me los quedaré para estudiarlos. No debería llevarme mucho tiempo. Dame un día, vuelve después, y creo que podré restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_kagrenac'sjournal_excl",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_kagrenac'splans_excl",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 1;  item = Kagrenac's Planbook; item = Kagrenac's Journals; ; item = misc_wraithguard_no_equip; \r\nJournal CX_BackPath 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "261302534280554131",
+    "prev_id": "24468292803119319792",
+    "next_id": "19308297451500115388",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has encontrado los Diarios de Kagrenac y la Agenda de Kagrenac. ¿Pero dónde está el artefacto Dwemer único?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_kagrenac'sjournal_excl",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_kagrenac'splans_excl",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 1;  item = Kagrenac's Planbook; item = Kagrenac's Journals; ; item != misc_wraithguard_no_equip"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19308297451500115388",
+    "prev_id": "261302534280554131",
+    "next_id": "678691301388722624",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes que encontrar la Agenda de Kagrenac y los Diarios de Kagrenac y traérmelos antes de que pueda intentar restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bk_kagrenac'sjournal_excl",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bk_kagrenac'splans_excl",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 1;  item != Kagrenac's Planbook; item != Kagrenac's Journals"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "678691301388722624",
+    "prev_id": "19308297451500115388",
+    "next_id": "11608262112405915076",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bien! ¡Muy bien! ¡Has encontrado los Diarios de Kagrenac! Ahora también debes encontrar la Agenda de Kagrenac y traérmela antes de que pueda intentar restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bk_kagrenac'splans_excl",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_kagrenac'sjournal_excl",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 1;  item != Kagrenac's Planbook; item = Kagrenac's Journals"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11608262112405915076",
+    "prev_id": "678691301388722624",
+    "next_id": "29696248251241315591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bien! ¡Muy bien! ¡Has encontrado la Agenda de Kagrenac! Ahora también debes encontrar los Diarios de Kagrenac y traérmelos antes de que pueda intentar restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_kagrenac'splans_excl",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bk_kagrenac'sjournal_excl",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; ; Journal CX_BackPath >= 1; item = Kagrenac's Planbook; item != Kagrenac's Journals"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29696248251241315591",
+    "prev_id": "11608262112405915076",
+    "next_id": "1246726461338024716",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Lee 'Plan para Derrotar a Dagoth Ur' y 'Los Planes de Dagoth Ur'.] Ya veo. El uso por parte de Dagoth Ur de los encantamientos sobre el Corazón de Lorkhan presenta un gran peligro. Y tú necesitas este artefacto, el Guardamano Espectral, para destruir esos encantamientos, y a Dagoth Ur. Ésta es una buena causa. Si puedes encontrar la Agenda de Kagrenac y los Diarios de Kagrenac y traérmelos, haré lo que pueda para restablecer las funciones del Guardamano Espectral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; CHOICE 5; \r\nJournal CX_BackPath 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1246726461338024716",
+    "prev_id": "29696248251241315591",
+    "next_id": "23299862174328418",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya veo. Creí haber oído de tí. Pero no me había dado cuenta que todas estas buenas obras que describes eran cosa tuya. Sí. Estoy satisfecho de tus motivaciones y carácter. Creo que puedo confiar en tí. Si logras encontrar la Agenda de Kagrenac y los Diarios de Kagrenac y me los traes, haré todo lo que pueda para restablecer las funciones propias del Guardamano Espectral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; PC Reputation >= 100; CHOICE 4; \r\nJournal CX_BackPath 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23299862174328418",
+    "prev_id": "1246726461338024716",
+    "next_id": "76283258947049393",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Quizás tu reputación no es tan buena como podría ser. Pero me gustas, y confío en mis instintos. Si logras encontrar la Agenda de Kagrenac y los Diarios de Kagrenac y me los traes, haré todo lo que esté en mi mano para restablecer las funciones propias del Guardamano Espectral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; CHOICE 4; \r\nJournal CX_BackPath 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "76283258947049393",
+    "prev_id": "23299862174328418",
+    "next_id": "2887796473754183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Tu reputación no es tan grande como para que me arriesgue poniendo un artefacto tan poderoso en tus manos sin una razón muy convincente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; CHOICE 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2887796473754183",
+    "prev_id": "76283258947049393",
+    "next_id": "67772165342107496",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éste no es un asunto de beneficio personal. Es un asunto de lo que está bien y lo que está mal, y el riesgo del daño potencial... y la duda de tus motivaciones y personalidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; CHOICE 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "67772165342107496",
+    "prev_id": "2887796473754183",
+    "next_id": "522617362283137940",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy seguro. Déjame ver. [Examina el artefacto.] No. No lo creo. No sin la Agenda de Kagrenac ni los Diarios de Kagrenac. Pero, si aún existen los originales, y pudiera estudiarlos, entonces, sí, quizás podría restaurar el artefacto. Si debo o quiero, por otro lado, es otro asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_vivecs_plan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_Dagoth_Urs_Plans",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; item = Vivecs_Plan; item = Dagoth_Urs_Plans; CHOICE 2; \r\nChoice \"Me ofrezco a pagarle o prestarle servicio.\" 3 \"Le suplico en base a mi reputación.\" 4 \"Le enseño el 'Plan para Derrotar a Dagoth Ur' y los 'Planes de Dagoth Ur'.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "522617362283137940",
+    "prev_id": "67772165342107496",
+    "next_id": "2724721000246001129",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy seguro. Déjame ver. [Examina el artefacto.] No. No lo creo. No sin la Agenda de Kagrenac ni los Diarios de Kagrenac. Pero, si aún existen los originales, y pudiera estudiarlos, entonces, sí, quizás podría restaurar el artefacto. Si debo o quiero, por otro lado, es otro asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; CHOICE 2; \r\nChoice \"Me ofrezco a pagarle o prestarle servicio.\" 3 \"Le suplico en base a mi reputación.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2724721000246001129",
+    "prev_id": "522617362283137940",
+    "next_id": "724727630200344225",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Probablemente es muy peligroso. No podías saberlo, pero corriste un gran riesgo manipulándolo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "724727630200344225",
+    "prev_id": "2724721000246001129",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy seguro de poder explicarlo. En su búsqueda de los secretos de inmortalidad, Kagrenac quiso controlar las fuerzas sobrenaturales que podrías llamar 'divinas'. Este artefacto, llamado 'Guardamano Espectral', fue una de las herramientas que creó para este propósito. Algunos creían que su intromisión con tales fuerzas era profana y terriblemente peligrosa. ¿Sabes que los Dwemer desaparecieron? Su uso de estas herramientas pudo haber sido responsable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; \r\nChoice \"Me suena peligroso. Gracias.\" 1 \"No creo que este artefacto funcione. ¿Puedes restaurar el artefacto?\" 2"
+  }
+]

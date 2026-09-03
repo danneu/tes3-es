@@ -1,0 +1,3514 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Caldera, Irgola: Prestamista",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4160,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        79,
+        66,
+        51,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        64,
+        16,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 110364,
+        "id": "irgola",
+        "temporary": false,
+        "translation": [
+          504.73077,
+          30.22095,
+          -112.317566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110365,
+        "id": "Imperial Guard",
+        "temporary": false,
+        "translation": [
+          249.23169,
+          -67.06656,
+          -106.58932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110366,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          608.0,
+          512.0,
+          -16.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -11608.225,
+            19249.451,
+            1409.736
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110367,
+        "id": "crate_01_apparatus",
+        "temporary": true,
+        "translation": [
+          553.438,
+          -75.482,
+          -91.686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "scale": 0.62,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110368,
+        "id": "light_com_candle_01_off",
+        "temporary": true,
+        "translation": [
+          174.322,
+          -35.261,
+          34.324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110369,
+        "id": "imperial_greaves",
+        "temporary": true,
+        "translation": [
+          174.61084,
+          -13.429173,
+          -96.76554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1835046
+        ],
+        "owner": "irgola",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110370,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          174.25366,
+          -55.489784,
+          -8.745663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110371,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          144.91957,
+          283.8425,
+          45.52003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110372,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          151.32475,
+          259.409,
+          -22.172106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831868
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110373,
+        "id": "chest_small_02_gold_10",
+        "temporary": true,
+        "translation": [
+          398.72794,
+          85.11938,
+          -104.45591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110374,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          385.00266,
+          342.69806,
+          -37.699047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.93539816
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110375,
+        "id": "active_com_bed_06",
+        "temporary": true,
+        "translation": [
+          250.93562,
+          -22.594639,
+          229.67
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "irgola",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110376,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          258.738,
+          512.2748,
+          327.68582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110377,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          332.18628,
+          256.03586,
+          327.61313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110378,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          568.5136,
+          851.0167,
+          200.3486
+        ],
+        "rotation": [
+          3.106686,
+          0.0,
+          6.213223
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110379,
+        "id": "com_hutch_01_g1",
+        "temporary": true,
+        "translation": [
+          264.021,
+          337.70224,
+          222.55513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110380,
+        "id": "common_amulet_04",
+        "temporary": true,
+        "translation": [
+          228.21988,
+          350.3804,
+          241.75298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110381,
+        "id": "common_belt_03",
+        "temporary": true,
+        "translation": [
+          220.19543,
+          355.38403,
+          270.75873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0835047
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110382,
+        "id": "common_belt_03",
+        "temporary": true,
+        "translation": [
+          243.84277,
+          354.91977,
+          270.75803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999981
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110383,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          466.882,
+          860.629,
+          290.427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.8,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110384,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          452.33948,
+          864.3164,
+          289.6473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.8,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110385,
+        "id": "misc_com_plate_06",
+        "temporary": true,
+        "translation": [
+          622.8203,
+          265.03903,
+          282.05914
+        ],
+        "rotation": [
+          0.0,
+          1.0000737,
+          1.6000001
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110386,
+        "id": "p_fortify_health_c",
+        "temporary": true,
+        "translation": [
+          541.179,
+          119.178955,
+          -30.8
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110387,
+        "id": "expensive_pants_01",
+        "temporary": true,
+        "translation": [
+          175.28531,
+          -63.651062,
+          -98.06184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110388,
+        "id": "P_Levitation_Q",
+        "temporary": true,
+        "translation": [
+          525.09,
+          134.64394,
+          -34.088165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110389,
+        "id": "crate_01_armor_iron",
+        "temporary": true,
+        "translation": [
+          442.54285,
+          -82.984726,
+          -87.7159
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2079887
+        ],
+        "scale": 0.72,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110390,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          654.3156,
+          -8.685276,
+          -35.699993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0082603
+        ],
+        "scale": 0.91,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110391,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          542.768,
+          -76.72,
+          -55.344
+        ],
+        "rotation": [
+          0.099483766,
+          0.7993608,
+          3.3004177
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110392,
+        "id": "steel axe",
+        "temporary": true,
+        "translation": [
+          593.8171,
+          136.06386,
+          -45.084106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269907
+        ],
+        "owner": "irgola",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110393,
+        "id": "light_com_candle_05_off",
+        "temporary": true,
+        "translation": [
+          173.58937,
+          -60.619717,
+          34.47233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110394,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          164.37048,
+          -66.068115,
+          -9.061675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6004174
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110395,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          165.78033,
+          -40.85881,
+          -8.7456665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999508
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110396,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          176.41933,
+          26.027699,
+          44.048134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20071286
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110397,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          175.233,
+          28.003,
+          33.229797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110398,
+        "id": "misc_imp_silverware_pitcher",
+        "temporary": true,
+        "translation": [
+          146.883,
+          182.873,
+          -14.092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000737
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110399,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          157.781,
+          277.06,
+          42.130688
+        ],
+        "rotation": [
+          1.4992378,
+          5.1993356,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110400,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          150.399,
+          302.416,
+          45.519688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110401,
+        "id": "Misc_Imp_Silverware_Cup_01",
+        "temporary": true,
+        "translation": [
+          155.798,
+          293.116,
+          45.519688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110402,
+        "id": "misc_imp_silverware_plate_02",
+        "temporary": true,
+        "translation": [
+          148.155,
+          182.205,
+          -28.037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110403,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          156.73895,
+          234.62337,
+          -27.782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110404,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          149.87094,
+          208.01036,
+          -27.782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110405,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          153.071,
+          273.7569,
+          -22.172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58468527
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110406,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          149.66681,
+          307.50342,
+          -22.172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483751
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110407,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          147.85597,
+          343.94,
+          -18.287722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.59000003,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110408,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          149.75125,
+          327.38504,
+          -15.124781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.76000005,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110409,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          331.247,
+          64.180954,
+          -31.126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.399754
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110410,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          346.842,
+          80.04596,
+          -29.102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110411,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          347.272,
+          56.171955,
+          -30.076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110412,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          170.63612,
+          96.09605,
+          -70.399765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.07436083
+        ],
+        "scale": 1.1800001,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110413,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          384.534,
+          122.843956,
+          -43.969
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7993608
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110414,
+        "id": "bookskill_mercantile1",
+        "temporary": true,
+        "translation": [
+          198.65488,
+          122.262665,
+          201.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4001474
+        ],
+        "scale": 0.58000004,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110415,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          510.91306,
+          -67.27118,
+          -55.56714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.100344
+        ],
+        "scale": 1.0400001,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110416,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          586.637,
+          830.769,
+          199.903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48520154
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110417,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          596.831,
+          814.321,
+          199.765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9006635
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110418,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          570.739,
+          815.431,
+          204.676
+        ],
+        "rotation": [
+          1.4992378,
+          6.0824723,
+          1.7994344
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110419,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          571.116,
+          791.465,
+          200.897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9006635
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110420,
+        "id": "common_shirt_01_u",
+        "temporary": true,
+        "translation": [
+          303.60397,
+          329.76877,
+          212.124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.61612713
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110421,
+        "id": "common_shoes_02",
+        "temporary": true,
+        "translation": [
+          288.48254,
+          350.60864,
+          212.10799
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20071286
+        ],
+        "scale": 0.83000004,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110422,
+        "id": "common_shoes_02",
+        "temporary": true,
+        "translation": [
+          273.96893,
+          341.87195,
+          212.108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.83000004,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110423,
+        "id": "common_pants_01_u",
+        "temporary": true,
+        "translation": [
+          262.2558,
+          342.55408,
+          211.401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1085043
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110424,
+        "id": "common_amulet_01",
+        "temporary": true,
+        "translation": [
+          240.10875,
+          350.82706,
+          241.93825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3002703
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110425,
+        "id": "com_cupboard_01_gavin",
+        "temporary": true,
+        "translation": [
+          448.557,
+          880.5782,
+          249.017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110426,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          526.74,
+          791.718,
+          215.356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110427,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          460.241,
+          874.607,
+          291.796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110428,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          476.505,
+          878.149,
+          291.977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7715828
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110429,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          447.209,
+          874.348,
+          293.028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110430,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          428.111,
+          862.404,
+          282.698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110431,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          436.448,
+          869.898,
+          282.698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110432,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          424.152,
+          874.39,
+          282.698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110433,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          626.103,
+          293.264,
+          282.041
+        ],
+        "rotation": [
+          0.0,
+          1.0000737,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110434,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          624.072,
+          238.487,
+          281.718
+        ],
+        "rotation": [
+          0.0,
+          1.0000737,
+          6.1829886
+        ],
+        "scale": 1.1,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110435,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          624.086,
+          214.329,
+          281.675
+        ],
+        "rotation": [
+          0.0,
+          1.0000737,
+          0.0
+        ],
+        "scale": 1.09,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110436,
+        "id": "com_drawers_01_g1",
+        "temporary": true,
+        "translation": [
+          513.878,
+          -88.375,
+          193.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110437,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          464.666,
+          -94.207,
+          260.33026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110438,
+        "id": "cruel flamesword",
+        "temporary": true,
+        "translation": [
+          139.04097,
+          54.64801,
+          188.29573
+        ],
+        "rotation": [
+          2.1707964,
+          4.3415933,
+          5.683186
+        ],
+        "owner": "irgola",
+        "charge_left": 1092616192,
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110439,
+        "id": "shadowweave ring",
+        "temporary": true,
+        "translation": [
+          170.47498,
+          -28.403822,
+          -16.173597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.982915
+        ],
+        "owner": "irgola",
+        "charge_left": 1120403456,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110440,
+        "id": "p_disease_resistance_e",
+        "temporary": true,
+        "translation": [
+          548.978,
+          134.99593,
+          -30.79953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110441,
+        "id": "nordic claymore",
+        "temporary": true,
+        "translation": [
+          148.1199,
+          182.30223,
+          40.02969
+        ],
+        "rotation": [
+          0.0,
+          6.2831855,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110442,
+        "id": "p_lightning shield_c",
+        "temporary": true,
+        "translation": [
+          443.31,
+          132.84846,
+          -30.79953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110443,
+        "id": "p_restore_fatigue_q",
+        "temporary": true,
+        "translation": [
+          432.05957,
+          143.38496,
+          -34.088165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110444,
+        "id": "expensive_robe_02",
+        "temporary": true,
+        "translation": [
+          174.976,
+          28.53,
+          -98.76132
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283038
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110445,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          502.617,
+          -71.006,
+          -86.07993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999507
+        ],
+        "scale": 0.81000006,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110446,
+        "id": "cruel flameblade",
+        "temporary": true,
+        "translation": [
+          170.87347,
+          15.189217,
+          -57.446217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "charge_left": 1092616192,
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110447,
+        "id": "in_c_rich_room_pside",
+        "temporary": true,
+        "translation": [
+          512.0,
+          512.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110448,
+        "id": "in_c_stair_rich_pend_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110449,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110450,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110451,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          512.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110452,
+        "id": "in_c_rich_room_pcorner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          768.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110453,
+        "id": "in_c_wall_rich",
+        "temporary": true,
+        "translation": [
+          260.0,
+          388.0,
+          600.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110454,
+        "id": "in_c_wall_rich",
+        "temporary": true,
+        "translation": [
+          256.0,
+          392.0,
+          140.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110455,
+        "id": "in_c_rich_room_pside",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110456,
+        "id": "in_c_rich_room_pcorner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110457,
+        "id": "in_c_rich_room_pside",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110458,
+        "id": "in_c_rich_room_pcorner",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110459,
+        "id": "in_c_rich_room_pcorner",
+        "temporary": true,
+        "translation": [
+          256.0,
+          768.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110460,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110461,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          384.0,
+          128.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110462,
+        "id": "in_c_wall_plain",
+        "temporary": true,
+        "translation": [
+          384.0,
+          512.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110463,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          384.0,
+          384.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110464,
+        "id": "in_c_doorframe_01",
+        "temporary": true,
+        "translation": [
+          608.0,
+          512.0,
+          16.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110465,
+        "id": "Furn_Com_RM_Bar_02",
+        "temporary": true,
+        "translation": [
+          331.09753,
+          63.341946,
+          -80.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110466,
+        "id": "Furn_Com_RM_Bar_01",
+        "temporary": true,
+        "translation": [
+          523.09753,
+          127.34194,
+          -80.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110467,
+        "id": "Furn_Com_RM_Bar_01",
+        "temporary": true,
+        "translation": [
+          459.09753,
+          127.34194,
+          -80.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110468,
+        "id": "Furn_Com_RM_Bar_03",
+        "temporary": true,
+        "translation": [
+          331.09753,
+          127.34194,
+          -80.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110469,
+        "id": "Furn_Com_RM_Bar_01",
+        "temporary": true,
+        "translation": [
+          395.09753,
+          127.34194,
+          -80.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110470,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          186.67802,
+          128.48682,
+          171.74496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099999905
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110471,
+        "id": "in_c_plain_r_cwin_bay_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          -112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110472,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          482.00897,
+          30.202316,
+          -113.28215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 0.82000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110473,
+        "id": "furn_com_rm_shelf_02",
+        "temporary": true,
+        "translation": [
+          149.822,
+          258.746,
+          17.75669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110474,
+        "id": "furn_com_rm_shelf_02",
+        "temporary": true,
+        "translation": [
+          149.822,
+          258.746,
+          -50.265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110475,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          435.22427,
+          259.67966,
+          -113.75846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110476,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          512.1931,
+          623.93646,
+          90.82895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110477,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          144.0,
+          640.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110478,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          386.26608,
+          331.62357,
+          -83.733795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.258186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110479,
+        "id": "furn_com_rm_table_03",
+        "temporary": true,
+        "translation": [
+          557.153,
+          804.195,
+          171.745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1152654
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110480,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          496.2285,
+          779.0025,
+          180.42426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.256194
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110481,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          592.3209,
+          754.7537,
+          180.42426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.685398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110482,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          513.6175,
+          569.09235,
+          142.44328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110483,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          622.86957,
+          514.4976,
+          340.19986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110484,
+        "id": "furn_com_rm_shelf_01",
+        "temporary": true,
+        "translation": [
+          618.36945,
+          250.61676,
+          251.26823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110485,
+        "id": "in_c_pillar_wood_tall",
+        "temporary": true,
+        "translation": [
+          384.0,
+          640.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110486,
+        "id": "in_c_pillar_wood_tall",
+        "temporary": true,
+        "translation": [
+          384.0,
+          128.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110487,
+        "id": "in_c_pillar_wood_tall",
+        "temporary": true,
+        "translation": [
+          384.0,
+          384.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110488,
+        "id": "in_c_djamb_rich_arched",
+        "temporary": true,
+        "translation": [
+          256.0,
+          640.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.94000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110489,
+        "id": "in_c_wall_rich",
+        "temporary": true,
+        "translation": [
+          256.0,
+          632.0,
+          600.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110490,
+        "id": "in_c_wall_rich",
+        "temporary": true,
+        "translation": [
+          252.0,
+          644.0,
+          604.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110491,
+        "id": "in_c_wall_rich",
+        "temporary": true,
+        "translation": [
+          388.0,
+          512.0,
+          604.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110492,
+        "id": "in_c_wall_rich",
+        "temporary": true,
+        "translation": [
+          380.0,
+          512.0,
+          136.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110493,
+        "id": "in_c_wall_rich",
+        "temporary": true,
+        "translation": [
+          376.0,
+          512.0,
+          600.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110494,
+        "id": "in_c_wall_rich",
+        "temporary": true,
+        "translation": [
+          388.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110495,
+        "id": "index_hlor",
+        "temporary": true,
+        "translation": [
+          634.3419,
+          54.522034,
+          -56.11051
+        ],
+        "rotation": [
+          4.5883484,
+          3.456736,
+          0.1
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110496,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          851.9832,
+          915.49133,
+          316.49838
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110497,
+        "id": "Furn_Com_RM_Bar_04",
+        "temporary": true,
+        "translation": [
+          587.098,
+          127.34194,
+          -80.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110498,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          172.8695,
+          -9.784808,
+          -20.40638
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110499,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          545.2997,
+          842.061,
+          233.55238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110500,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          531.85315,
+          -99.89281,
+          254.17502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110501,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          492.84122,
+          -100.250114,
+          254.17502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110502,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          510.82547,
+          -99.43685,
+          254.17502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110503,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          501.0406,
+          -83.07401,
+          254.17502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110504,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          539.564,
+          -81.945,
+          242.401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1573744
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110505,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          544.858,
+          -84.48,
+          242.401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1573744
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110506,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          544.1409,
+          -77.69043,
+          242.40138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3331842
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110507,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          543.20685,
+          -72.441475,
+          242.378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7086287
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110508,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          550.2154,
+          -79.15652,
+          242.378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.408185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110509,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          554.57935,
+          -84.78393,
+          242.378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.408185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110510,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          557.05664,
+          -78.26477,
+          242.378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6086283
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110511,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          533.40027,
+          -82.75666,
+          242.378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6836283
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110512,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          538.109,
+          -76.371,
+          242.378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1084313
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110513,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          548.55414,
+          -72.84743,
+          242.378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1086283
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110514,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          514.28546,
+          133.24403,
+          142.44328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110515,
+        "id": "common_pants_01_u",
+        "temporary": true,
+        "translation": [
+          245.88339,
+          336.19324,
+          211.401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0003194809
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110516,
+        "id": "common_shirt_01_u",
+        "temporary": true,
+        "translation": [
+          222.86754,
+          343.69452,
+          212.124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2743118
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110517,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          173.41302,
+          263.6337,
+          179.25441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0581846
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110518,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          175.04282,
+          207.31577,
+          179.25441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.15
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110519,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          575.054,
+          -33.468,
+          -87.388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000737
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110520,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          630.56036,
+          -39.4156,
+          -33.63931
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5582595
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110521,
+        "id": "iron club",
+        "temporary": true,
+        "translation": [
+          625.7224,
+          90.49366,
+          -88.40054
+        ],
+        "rotation": [
+          1.6750002,
+          0.37500003,
+          5.833186
+        ],
+        "owner": "irgola",
+        "health_left": 400,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110522,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          174.14914,
+          149.46712,
+          -80.27102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7993608
+        ],
+        "scale": 0.90000004,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110523,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          198.1701,
+          236.68552,
+          166.28511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3999999
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110524,
+        "id": "light_com_candle_05_64",
+        "temporary": true,
+        "translation": [
+          515.3208,
+          115.11497,
+          -39.12939
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "irgola",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110525,
+        "id": "key_irgola",
+        "temporary": true,
+        "translation": [
+          626.053,
+          46.658,
+          -57.316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4838243
+        ],
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110526,
+        "id": "in_c_door_arched",
+        "temporary": true,
+        "translation": [
+          192.0,
+          632.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 0.94000006,
+        "owner": "irgola",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 20,
+        "key": "key_irgola"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110527,
+        "id": "silver dagger",
+        "temporary": true,
+        "translation": [
+          622.133,
+          62.191,
+          -56.902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5498524
+        ],
+        "owner": "irgola",
+        "health_left": 80,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110528,
+        "id": "light_com_candle_09_64",
+        "temporary": true,
+        "translation": [
+          176.36037,
+          143.89558,
+          208.80788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "irgola",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110529,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          147.6507,
+          292.98117,
+          -22.172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483751
+        ],
+        "owner": "irgola",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110530,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          152.33847,
+          330.01318,
+          45.88377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110531,
+        "id": "light_com_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          382.16846,
+          -83.6451,
+          27.52941
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110532,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          511.65787,
+          -113.431206,
+          98.15775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110533,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          400.00433,
+          510.71704,
+          90.82895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110534,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          441.5926,
+          583.5997,
+          -96.63724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110535,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          440.61868,
+          582.5397,
+          -70.5818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110536,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          443.19717,
+          583.8274,
+          -70.5818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110537,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          267.4241,
+          353.32382,
+          241.72076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "irgola",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110538,
+        "id": "common_ring_01",
+        "temporary": true,
+        "translation": [
+          298.21255,
+          350.11047,
+          241.6915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110539,
+        "id": "common_ring_05",
+        "temporary": true,
+        "translation": [
+          268.26773,
+          355.30475,
+          270.33948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "irgola",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110540,
+        "id": "crimson despair amulet",
+        "temporary": true,
+        "translation": [
+          284.92343,
+          354.42548,
+          270.48434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "irgola",
+        "charge_left": 1106247680,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110541,
+        "id": "common_glove_right_01",
+        "temporary": true,
+        "translation": [
+          297.4866,
+          356.15414,
+          270.73795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483187
+        ],
+        "owner": "irgola",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110542,
+        "id": "common_glove_left_01",
+        "temporary": true,
+        "translation": [
+          312.7707,
+          355.08167,
+          270.73795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "irgola",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110543,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          623.6055,
+          -0.47250283,
+          341.25232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110544,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          372.16296,
+          512.9587,
+          335.42667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110545,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          257.06622,
+          400.24988,
+          335.00778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110546,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          142.9442,
+          510.7093,
+          333.90906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110547,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          323.6929,
+          768.5125,
+          319.57806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110548,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          396.6282,
+          512.5594,
+          333.30884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110549,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          464.08173,
+          511.85004,
+          89.96238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Caldera, Irgola: Prestamista",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 14
+    },
+    "points": [
+      {
+        "location": [
+          513,
+          226,
+          -111
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          513,
+          507,
+          -111
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          252,
+          223,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          244,
+          -16,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          427,
+          -10,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          252,
+          355,
+          -111
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          249,
+          496,
+          1
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          255,
+          624,
+          131
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          264,
+          804,
+          145
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          462,
+          708,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          504,
+          502,
+          145
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          503,
+          279,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          285,
+          195,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          511,
+          16,
+          145
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBY5QEANAIaAAAAAgAAAAEAAwAAAAUEAgAAAAYHCAkKCw0AAAAMCwAAAAoAM7OCzEAWkA9k9pLFzqwzM9uZ3wa6"
+  }
+]

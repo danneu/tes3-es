@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Diez-Lenguas Weerhat",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1224445531737619852",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ahnia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lagartija Gusano ha dicho demasiado, no es así?  Ahnia lo hará callar, pero antes, ¡Ahina te hará callar a tí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_ScrollSales",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Goodbye\r\nSetFight 100\r\nStartCombat Player"
+  }
+]

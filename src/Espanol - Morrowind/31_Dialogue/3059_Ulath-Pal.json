@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ulath-Pal",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2317232378731975",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ulath-Pal está siempre en su yurt, protegido por su guardaespaldas, el Gulakhan Ahaz. Yo sólo soy una débil mujer, y estoy segura de que sabrías vencerme, pero yo mataría primero a Ahaz, el más débil de los dos, y si tuviese magias y poderes secretos los usaría para protegerme mientras me defiendo de dos enemigos a la vez.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "ulath-pal",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  }
+]

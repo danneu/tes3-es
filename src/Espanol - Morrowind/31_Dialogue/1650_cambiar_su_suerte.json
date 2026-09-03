@@ -1,0 +1,235 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "cambiar su suerte",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1600124741954018392",
+    "prev_id": "",
+    "next_id": "3188110543824626258",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "balen andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te atraparon? ¡Esto es terrible! Bien, al menos no saben que yo estaba involucrado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "EB_Bone",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Bone\" 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3188110543824626258",
+    "prev_id": "1600124741954018392",
+    "next_id": "10631322421040914",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "balen andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo has hecho? ¡Excelente! Ahora seguro que consigo más negocios. Gracias, amigo. Aquí está tu paga, como prometí. Permitirá a los demás dormir profundamente, cuando tu lo lleves.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "EB_Bone",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Bone\" 60\r\nRemoveItem \"sleep amulet\" 1\r\nPlayer->AddItem \"sleep amulet\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10631322421040914",
+    "prev_id": "3188110543824626258",
+    "next_id": "19137596875425415",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "balen andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo que hacer algo. Su éxito está arruinando mi negocio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "EB_Bone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "EB_Bone",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19137596875425415",
+    "prev_id": "10631322421040914",
+    "next_id": "9978313482967729044",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "balen andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, si no fuese por mi mala suerte, no tendría suerte en absoluto. Quizás algún otro se ocupe de esta labor por mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Bone\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9978313482967729044",
+    "prev_id": "19137596875425415",
+    "next_id": "26332456098521435",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "balen andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aprecio tu ayuda. El hueso debe ponerse en un cofre cerca de donde ella duerme. Entonces, mientras descansa, el hueso debería poner en marcha su magia y ocasionarle algunos problemas. Quizás entonces empezaré a conseguir algunos negocios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Bone\" 20\r\nPlayer->AddItem \"misc_dwarfbone_unique\" 1\r\nStartScript boneScript"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26332456098521435",
+    "prev_id": "9978313482967729044",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "balen andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, creo que puede haber una manera, si estás interesado en ayudarme. Recientemente me encontré un objeto; algunos dicen que tiene ciertas propiedades mágicas. Es un hueso de un algún enano muerto hace mucho tiempo. Si pudieras ponerlo en un sitio específico de la tienda de Jeanne, no debería traerle nada más que miseria.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "EB_Bone",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Bone\" 15\r\nChoice \"Puedo ayudarte.\" 1 \"Lo siento. No puedo ayudarte.\" 2"
+  }
+]

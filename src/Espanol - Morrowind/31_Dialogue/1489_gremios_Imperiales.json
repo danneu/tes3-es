@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "gremios Imperiales",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "327111580245019527",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el  Imperio Occidental, mercenarios y aventureros se han organizado en gremios para fomentar el bienestar de los miembros, servir como centro coordinador de información y oportunidades de empleo y proporcionar servicios y entrenamiento a los miembros. El Gremio de Luchadores y el Gremio de Magos son gremios comerciales oficiales, autorizados por el Emperador. El Gremio de Ladrones es una organización semisecreta e informal. Cada Gremio proporciona entrenamiento en lo que se llaman disciplinas de Gremio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

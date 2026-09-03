@@ -1,0 +1,1885 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Servicios",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9706194263037723833",
+    "prev_id": "",
+    "next_id": "1814954861644214188",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vendo pociones y hechizos, fetiches y maravillas. Y puedo enseñarte algo de lo que sé, si puedes pagar.",
+    "filters": [],
+    "script_text": ";Sonummu Zabamat"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1814954861644214188",
+    "prev_id": "9706194263037723833",
+    "next_id": "2590612561104779013",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos nuestros propios Instructores Espadas, por supuesto. Y hay muchos servicios públicos disponibles en Balmora. Los miembros consiguen mejores precios en su Gremio. El Gremio de Luchadores de Balmora y el Gremio de Magos de Balmora están al otro lado del rio. Encontrarás contactos del Gremio de Ladrones de Balmora en el Muro Sur calle arriba. Y hay un santuario del Culto Imperial en el cercano Fuerte de la Legión Moonmoth.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2590612561104779013",
+    "prev_id": "1814954861644214188",
+    "next_id": "27080241158521748",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ladia flarugrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mebestien Ence, el Breton, es un mercader, comercia con un poco de todo. Uulernil es un Alto Elfo y buen armero. El Fuerte Pelagiad tiene los servicios de la Legión Imperial. Algunos ofrecen entrenamiento, pero tienes que conocer a la gente adecuada. ¿Y quiénes son? Si no lo sabes no puedo decírtelo. Dicen que el Gremio de Ladrones tiene algo de gente en Pelagiad. ¿Pero por qué iba yo a saber algo sobre eso?",
+    "filters": [],
+    "script_text": "; Ladia Flarugrius"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27080241158521748",
+    "prev_id": "2590612561104779013",
+    "next_id": "15704190732332513789",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encontrar servicios del culto Imperial en el Fuerte Buckmoth, Fuerte Moonmoth, Fuerte Pelagiad, Fuerte Darius, Pabellón del Carcayú en Sadrith Mora, Cuartel Extranjero de Vivec y capillas Imperiales en Ebonheart. Busca entrenamiento en el Pabellón del Carcayú, Fuerte Buckmoth, Fuerte Moonmoth, Capillas Imperiales de Ebonheart, Pabellón del Gobernador en Caldera y el Puesto Avanzado de Ald Velothi. Muchos emplazamientos del culto Imperial tienen un altar de curación.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15704190732332513789",
+    "prev_id": "27080241158521748",
+    "next_id": "1753611349875127229",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "syloria siruliulus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encontrar servicios del culto Imperial en el Fuerte Buckmoth, Fuerte Moonmoth, Fuerte Pelagiad, Fuerte Darius, Pabellón del Carcayú en Sadrith Mora, Cuartel Extranjero de Vivec y capillas Imperiales en Ebonheart. Busca entrenamiento en el Pabellón del Carcayú, Fuerte Buckmoth, Fuerte Moonmoth, Capillas Imperiales de Ebonheart, Pabellón del Gobernador en Caldera y el Puesto Avanzado de Ald Velothi. Muchos emplazamientos del culto Imperial tienen un altar de curación.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1753611349875127229",
+    "prev_id": "15704190732332513789",
+    "next_id": "11667242002648626060",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "somutis vunnis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encontrar servicios del culto Imperial en el Fuerte Buckmoth, Fuerte Moonmoth, Fuerte Pelagiad, Fuerte Darius, Pabellón del Carcayú en Sadrith Mora, Cuartel Extranjero de Vivec y capillas Imperiales en Ebonheart. Busca entrenamiento en el Pabellón del Carcayú, Fuerte Buckmoth, Fuerte Moonmoth, Capillas Imperiales de Ebonheart, Pabellón del Gobernador en Caldera y el Puesto Avanzado de Ald Velothi. Muchos emplazamientos del culto Imperial tienen un altar de curación.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11667242002648626060",
+    "prev_id": "1753611349875127229",
+    "next_id": "20756263672251718048",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ruccia Conician",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encontrar servicios del culto Imperial en el Fuerte Buckmoth, Fuerte Moonmoth, Fuerte Pelagiad, Fuerte Darius, Pabellón del Carcayú en Sadrith Mora, Cuartel Extranjero de Vivec y capillas Imperiales en Ebonheart. Busca entrenamiento en el Pabellón del Carcayú, Fuerte Buckmoth, Fuerte Moonmoth, Capillas Imperiales de Ebonheart, Pabellón del Gobernador en Caldera y el Puesto Avanzado de Ald Velothi. Muchos emplazamientos del culto Imperial tienen un altar de curación.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20756263672251718048",
+    "prev_id": "11667242002648626060",
+    "next_id": "691324607602111370",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encontrar servicios del culto Imperial en el Fuerte Buckmoth, Fuerte Moonmoth, Fuerte Pelagiad, Fuerte Darius, Pabellón del Carcayú en Sadrith Mora, Cuartel Extranjero de Vivec y capillas Imperiales en Ebonheart. Busca entrenamiento en el Pabellón del Carcayú, Fuerte Buckmoth, Fuerte Moonmoth, Capillas Imperiales de Ebonheart, Pabellón del Gobernador en Caldera y el Puesto Avanzado de Ald Velothi. Muchos emplazamientos del culto Imperial tienen un altar de curación.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "691324607602111370",
+    "prev_id": "20756263672251718048",
+    "next_id": "18464205812393025930",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "adusamsi assurnarairan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encontrar servicios del culto Imperial en el Fuerte Buckmoth, Fuerte Moonmoth, Fuerte Pelagiad, Fuerte Darius, Pabellón del Carcayú en Sadrith Mora, Cuartel Extranjero de Vivec y capillas Imperiales en Ebonheart. Busca entrenamiento en el Pabellón del Carcayú, Fuerte Buckmoth, Fuerte Moonmoth, Capillas Imperiales de Ebonheart, Pabellón del Gobernador en Caldera y el Puesto Avanzado de Ald Velothi. Muchos emplazamientos del culto Imperial tienen un altar de curación.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18464205812393025930",
+    "prev_id": "691324607602111370",
+    "next_id": "557317861225515026",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pregunta por ahí como todo el mundo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "557317861225515026",
+    "prev_id": "18464205812393025930",
+    "next_id": "6576280624618253",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad, Fuerte Pelagiad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mebestien Ence, el Breton, es un mercader y trata con un poco de todo. Uulernil es un Alto Elfo, y buen herrero. Shadbak gra-Burbug es el herrero aquí en el Fuerte Pelagiad. El santuario del culto Imperial aquí tiene un altar de curación, y Ygfa la sanadora vende pociones curativas. Ladia Flarugrius y Ahnassi son instructores; les puedes encontrar normalmente en la Taberna A Medio Camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "shadbak gra-burbug",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ygfa",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Pelagiad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6576280624618253",
+    "prev_id": "557317861225515026",
+    "next_id": "23586308352637424733",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad, Taberna A Medio Camino",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mebestien Ence el Breton, es un mercader y trata con un poco de todo. Uulernil es un Alto Elfo y buen herrero. Shadbak gra-Burbug es el herrero en el Fuerte Pelagiad. El santuario del culto Imperial está en el Fuerte Pelagiad, con un altar de curación y Ygfa la sanadora vende pociones curativas. Ladia Flarugrius y Ahnassi son instructores; normalmente les puedes encontrar aquí en la Taberna A Medio Camino. Dicen que el Gremio de Ladrones tiene gente en Pelagiad. ¿Pero por qué tendría que saber algo de eso?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ladia flarugrius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Pelagiad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23586308352637424733",
+    "prev_id": "6576280624618253",
+    "next_id": "1529690363068611610",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mebestien Ence, el Breton, es un mercader y trata con un poco de todo. Uulernil es un Alto Elfo, y buen herrero. Shadbak gra-Burbug es el herrero en el Fuerte Pelagiad. El santuario del culto Imperial está en el Fuerte Pelagiad, con un altar de curación, y Ygfa la sanadora vende pociones curativas. Ladia Flarugrius y Ahnassi son instructores; normalmente les puedes encontrar en la Taberna A Medio Camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "mebestian ence",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "a shady smuggler",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pelagiad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1529690363068611610",
+    "prev_id": "23586308352637424733",
+    "next_id": "31644168978961655",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los servicios como los de instructores y comerciantes están en la torre noroeste. La llamamos la Torre de Servicios. Milar Maryon es nuestro sanador. Alenus Vendu es una encantadora. Un Altmer, Andil, es nuestro apotecario, y Mirvon Andrethi es un monje. Si necesitas mercaderes, herreros u otros servicios, el pueblo de Vos está cerca, hacia el este, y Tel Mora, la torre de la Maestra Dratha, tiene una extensa población con muchos comerciantes y mercaderes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "mirvon andrethi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "milar maryon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "alenus vendu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "andil",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "turedus talanian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31644168978961655",
+    "prev_id": "1529690363068611610",
+    "next_id": "2749718563149568542",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias al Maestro Aryon ahora tenemos un sacerdote del Tribunal, Eldrilu Dalen, en la Capilla de Vos, y una nueva tienda, la Tienda de Varo. Burcanius Varo puede alquilarte camas allí, y venderte comida y artículos diversos. Y en Tel Vos, el Maestro Aryon tiene un sanador, una encantadora, un apotecario y un monje que ofrecen servicios a los Telvanni. El Maestro Aryon dice que todos somos sus clientes, y que podemos venir en busca de servicios a Tel Vos cuando queramos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "eldrilu dalen",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "burcanius varo",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2749718563149568542",
+    "prev_id": "31644168978961655",
+    "next_id": "1291253561123713562",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cada cantón tiene sus propios servicios. Si estás con un Gremio Imperial, ve al Cuartel Extranjero. Si sirves a una Gran Casa, ve al Complejo Hlaalu, el Complejo Redoran o el Complejo Telvanni. Si perteneces al  Templo, ve a la Gran Catedral. Aparte de eso, hay muchos herreros, mercaderes, alquimistas, roperos, libreros, artesanos, comerciantes y entrenadores independientes de todo tipo en todos los cantones. Sólo tienes que encontrarlos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1291253561123713562",
+    "prev_id": "2749718563149568542",
+    "next_id": "22674205512708112924",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay un mago Telvanni, un hechicero, un cuchilla oscura y un alquimista en Tel Mora. Fuera de la torre también tenemos a Berwen la mercader, Radras la herrera, Elegnan la ropera y Jolda la apotecaria. Thaeril en el Convenio puede alquilarte una habitación y venderte comida y artículos diversos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Mora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22674205512708112924",
+    "prev_id": "1291253561123713562",
+    "next_id": "510325816219678438",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Fyr",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hay mucho en lo que se refiere a servicios aquí. Lord Fyr no ofrece entrenamiento, ni siquiera a simpatizantes o parientes Telvanni, y tampoco lo hace sus mujeres magas. Alfe Fyr, Beyte Fyr, Delte Fyr y Uupse Fyr. Las cuatro idénticas salvo por su pelo. Muy extraño por cierto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Fyr;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "510325816219678438",
+    "prev_id": "22674205512708112924",
+    "next_id": "2976914359150945474",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Branora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Consigue comida y habitaciones en la Tienda de Sethan. Galen Berer vende y repara armaduras y armas. La torre tiene un hechicero, un alquimista, un cuchilla oscura y un monje, de la Casa Telvanni, por supuesto. Unos cuantos más en el pueblo pueden ofrecerte entrenamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Branora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2976914359150945474",
+    "prev_id": "510325816219678438",
+    "next_id": "322422437341418749",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Aruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Servicios públicos, incluidos un encantador, un herrero, un mercader y un apotecario, están al nordeste de la torre. Hay un cantinero en la tienda Puchero y Argamasa, y hay un miembro del Gremio de Magos residiendo allí que ofrece entrenamiento. Savile Imayn lleva la Feria del Mercado de Esclavos al noroeste de la torre. En la misma torre Tel Aruhn, tenemos apotecario, alquimista, encantador y sanador, todos simpatizantes de la Casa Telvanni. Daynas Darys es la capitana de barco en los muelles al sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "savile imayn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Daynas Darys",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Drarayne Girith",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "emusette bracques",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Suran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322422437341418749",
+    "prev_id": "2976914359150945474",
+    "next_id": "11076147282210315417",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para servicios del Templo ve al  Templo de Suran. Para los de la Casa Hlaalu ve al Feudo Oran. La Tienda de Suran y la Casa de las Delicias Terrenales de Desele tienen cantineros que alquilan camas y venden comida y artículos diversos. Entre nuestros mercaderes y entrenadores están Dranas Sarathram en el Mercado de Esclavos de Suran, Garothmuk gro-Muzgúb el herrero, Ibarnadad Assirnarari el apotecario, Goldyn Belaram el prestamista, Verara Rendo la ropera, Ranosa Gilvayn la mercader y Ralds Oril, mercader.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Suran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11076147282210315417",
+    "prev_id": "322422437341418749",
+    "next_id": "168717852551231052",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Consigue comida, habitaciones y artículos diversos en la Tienda de Arrille. Allí es también donde encontrarás a alguien que te ofrezca entrenamiento. No hay muchos más servicios en esta húmeda aldea.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "arrille",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Seyda Neen;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "168717852551231052",
+    "prev_id": "11076147282210315417",
+    "next_id": "11144107502954827501",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni, Cámaras",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Niras Farys es un sacerdote, Galero Andaram es una sanadora y Hloris Farano es un monje. Y, por supuesto, puedes recibir alguna que otra bendición del santuario del Tribunal aquí, como en los Templos y cualquier otro lugar sagrado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11144107502954827501",
+    "prev_id": "168717852551231052",
+    "next_id": "279211377419581643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Algunos servicios Telvanni y del Templo están disponibles en la Sala del Consejo; otros servicios Telvanni tienen casas en la ciudad. Se ofrecen muchos servicios en el Gran Mercado. Busca los servicios del Gremio de Luchadores, el Gremio de Magos y el culto Imperial en el Pabellón del Carcayú. Los del Gremio de Ladrones pasan el rato en el Club de la Sucia Muriel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "279211377419581643",
+    "prev_id": "11144107502954827501",
+    "next_id": "168363113941948225",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saetring el Nórdico es nuestro herrero independiente local y Vasesius Viciulus es un mercader. El tratante de esclavos es Zabarbael. Los fieles del Templo encontrarán un monje, un sanador y un apotecario en el Templo de Molag Mar. Los simpatizantes y parientes Redoran tienen su propio herrero, su instructor, su mercader y su sabio con la guarnición Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Molag Mar;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "168363113941948225",
+    "prev_id": "279211377419581643",
+    "next_id": "22717215581011324700",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos varios sacerdotes, dos en el santuario de la Torre y otro en el Puesto Avanzado de Maar Gan. También tenemos un herrero, un maestro de armas, un instructor y un explorador Redoran en el Puesto Avanzado. Manse Andus en la Tienda de Andus alquila habitaciones y vende comida y artículos diversos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Maar Gan;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22717215581011324700",
+    "prev_id": "168363113941948225",
+    "next_id": "3106740491031930021",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Khuul",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Servicios? No tienes suerte. Thongar alquila camas y puede venderte algo de comida y artículos diversos. Pero si tienes necesidad de algo más podrías intentarlo en el puesto avanzado Redoran de Ald Velothi Redoran por la costa hacia el oeste. Tienen un herrero y un mercader, y un pequeño santuario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Khuul;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3106740491031930021",
+    "prev_id": "22717215581011324700",
+    "next_id": "840468963001823562",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Unas cuantas personas ofrecen servicios en la ciudad, pero o son independientes, como Perien Aurelie el Prestamista y  Pallia Ceno, o son de la Camonna Tong, y sólo ofrecen servicios a su propia gente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hla Oad;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "840468963001823562",
+    "prev_id": "3106740491031930021",
+    "next_id": "2327160341901424594",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el centro del pueblo, prueba con los comerciantes en los alrededores del Templo, o visita a Mehra Drora en el Templo si estás interesado en los servicios del Templo. Consigue los servicios de la Legión Imperial y del culto Imperial en el Fuerte Darius al este del pueblo. Madach es el cantinero de la Tienda de Madach, aquí en el pueblo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "fenas madach",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "mehra drora",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Gnisis;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2327160341901424594",
+    "prev_id": "840468963001823562",
+    "next_id": "30684416329734873",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si eres simpatizante o pariente de la Casa Hlaalu, consigue tus servicios en el Feudo Arenim. Si eres gremial, entonces buscas a Wadarkhu, Balan o Hinald en el Descanso de Druegh-jigger. Podrías conseguir servicios en la choza de Nadene Rotheran. Y puede que no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "wadarkhu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "balan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "hinald",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Gnaar Mok, Choza de Nadene Rotheran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Gnaar Mok;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30684416329734873",
+    "prev_id": "2327160341901424594",
+    "next_id": "716021976685527181",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran mantiene un hostal con camas, comida y artículos diversos en la Torre del Anochecer. Los Redoran también ofrecen servicios aquí para simpatizantes y parientes. El Templo tiene sanadores y otros servicios en la Torre del Amanecer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "716021976685527181",
+    "prev_id": "30684416329734873",
+    "next_id": "25879152062699229239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Agning es cantinero de los Seis Peces; alquila camas y vende comida y artículos. Los servicios del santuario del culto Imperial incluyen sacerdote, sanador, monje, encantador, apotecario, mercader y sabio. Los de la Legión Imperial de la Guarnición Hawkmoth incluyen sanador, herrero, maestro de armas, explorador, mercader, capellán y mago de combate. Para otros servicios ve a Vivec, al Cuartel Extranjero, para los del Gremio de Luchadores y Gremio de Magos, y a los complejos de las Grandes Casas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25879152062699229239",
+    "prev_id": "716021976685527181",
+    "next_id": "18035100401834022913",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Plantación Dren",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta es una plantación privada. Pero algunos puede que estén dispuestos a entrenarte de modo extraoficial. El instructor Arver Rethul, el Explorador Suvryn Doves, la Maestra-de-Armas Ivrosa Verethi y el Sabio Guldrise Dralor tienen chozas en la parte oeste del complejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Plantación Dren, Villa de Dren",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18035100401834022913",
+    "prev_id": "25879152062699229239",
+    "next_id": "26241148101455412669",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fryfnhild es la cantinera; alquila camas y vende comida y artículos diversos. Hjotra la Pava Real, también en el Fin del Mundo, es una prestamista; compra y vende muchas cosas. No tenemos ni herrero ni sanador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagon Fel;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26241148101455412669",
+    "prev_id": "18035100401834022913",
+    "next_id": "17088166803242222430",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Pala de Shenk, la tienda cerca de la Puerta Sur, tiene camas, comida y artículos diversos. Hodlismod el Nórdico es nuestro herrero, Verick Gemain nuestro mercader, Irgola nuestro prestamista y Falanaamo nuestro ropero. Los servicios de la Casa Hlaalu están disponibles en el gran Pabellón del Gobernador en la colina al nordeste. El Gremio de Magos está en la esquina suroeste de la ciudad; tienen alquimista, encantador, mago y cuchilla oscura. Otras cuantas personas en la ciudad ofrecen entrenamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17088166803242222430",
+    "prev_id": "26241148101455412669",
+    "next_id": "315271751263117992",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los servicios de la Casa Redoran están en el Distrito Feudal, bajo Skar. El Templo de Ald'ruhn está en el lado este de la ciudad. Ve al Fuerte Buckmoth al sur por los servicios de la Legión Imperial y el culto Imperial. El Gremio de Luchadores y Gremio de Magos están junto a la Puerta Sur. Buenas tiendas de ropero, alquimista y encantador están bajo Skar también. Puedes conseguir mejores precios, pero una menor selección, donde el herrero, ropero, mercader, prestamista y librero cerca de la entrada a Skar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ald'ruhn;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "315271751263117992",
+    "prev_id": "17088166803242222430",
+    "next_id": "238503076378412623",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los únicos servicios ofrecidos aquí están en el Puesto Avanzado Ald Velothi. Tienen una cantinera, Trivura Arenim, y a Orero Omothan, un herrero Redoran, y a Sedam Omalen, un mercader Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ald Velothi;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "238503076378412623",
+    "prev_id": "315271751263117992",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve al Feudo del Consejo Hlaalu para los servicios de la Casa Hlaalu. Los fieles del Templo van al  Templo de Balmora. Los extranjeros van al Fuerte Moonmoth por la Legión Imperial y el culto Imperial al sureste de la ciudad. Ve  al Gremio de Luchadores de Balmora o el Gremio de Magos de Balmora. La Morag Tong ofrece servicios. Las mejores tiendas están en la Ciudad Alta, en la colina. El Distrito Comercial está lleno de mercaderes, al este del rio. Y unos cuantos más en la Ciudad Obrera, al oeste del rio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Balmora"
+  }
+]

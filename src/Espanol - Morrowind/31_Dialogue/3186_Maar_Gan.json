@@ -1,0 +1,534 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Maar Gan",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24755120612880226698",
+    "prev_id": "",
+    "next_id": "230855541116248489",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que eres un Falso Encarnado. Aún no estoy convencido, pero ya no confío en tí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "230855541116248489",
+    "prev_id": "24755120612880226698",
+    "next_id": "1934925693795626210",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado del Templo, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1934925693795626210",
+    "prev_id": "230855541116248489",
+    "next_id": "4291603098312320",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya hiciste el Peregrinaje a Maar Gan.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_MaarGan",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4291603098312320",
+    "prev_id": "1934925693795626210",
+    "next_id": "574580391613828057",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Hiciste el Peregrinaje a Maar Gan? Parece que manejaste bien a Anhaedra. Puesto que has aprendido otra de las lecciones de Vivec, por favor toma este libro como obsequio.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_MaarGan",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal TT_MaarGan 100\r\nPlayer->AddItem BookSkill_Block1 1\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "574580391613828057",
+    "prev_id": "4291603098312320",
+    "next_id": "372525092159529284",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si mataste al Daedra en el santuario antes de provocarle, debes esperar a que su cuerpo se regenere. Vuelve, provócale para que te ataque y después reza en el santuario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "dremora_ttmg",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_MaarGan",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "372525092159529284",
+    "prev_id": "574580391613828057",
+    "next_id": "24728322841593024942",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve al santuario en Maar Gan. Lee la inscripción de la roca e imita las acciones de Vivec. Si tienes problemas, habla con el sacerdote. Te ayudará.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_FalseIncarnate",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Maar Gan\"\r\nJournal TT_MaarGan 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24728322841593024942",
+    "prev_id": "372525092159529284",
+    "next_id": "1129427758221420033",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El camino lleva al norte desde la puerta oeste de Ald'ruhn. Gira al nordeste, a la derecha, cuando el camino se bifurque, y dirígete al pueblo de Maar Gan. La senda discurre bajo las laderas altas de la Montaña Roja en el este. Maar Gan es el único asentamiento a lo largo del camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Maar Gan\"\r\n;scout, Ald'ruhn"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1129427758221420033",
+    "prev_id": "24728322841593024942",
+    "next_id": "31295116372823213211",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maar Gan es una pequeña villa al norte de Ald'ruhn. Un camino lleva de Ald'ruhn hacia Gnisis al noroeste y a Maar Gan al norte. Toma el ramal correcto en la bifurcación para llegar a Maar Gan. Aunque es un camino largo y difícil, y los extranjeros pueden perderse. El zancador de ciénagas va desde Ald'ruhn a Maar Gan. Cuesta poco y no te arriesgas a perderte.",
+    "filters": [],
+    "script_text": "ShowMap \"Maar Gan\"\r\n;Hassour Zainsubani; new topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31295116372823213211",
+    "prev_id": "1129427758221420033",
+    "next_id": "1524914885736721452",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maar Gan es un pueblo Redoran minero de huevos en las Ashlands boreales, al norte de Ald'ruhn, cerca de Foyada Bani-Dad, el Vallado Espiritual, en las llanuras bajo la Montaña Roja. Monstruos han estado atravesando el Vallado Espiritual aquí y atacado a los aldeanos. Afortunadamente, luchadores voluntarios han venido a ayudar a proteger Maar Gan. Los peregrinos del Templo del Tribunal vienen a visitar el santuario de la Torre de Maar Gan donde Lord Vivec aventajó a uno de los Malos Daedra Mehrunes Dagon.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Maar Gan\"\r\n;Maar Gan;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1524914885736721452",
+    "prev_id": "31295116372823213211",
+    "next_id": "279671404270616993",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maar Gan es un pequeño pueblo aislado en una remota región al norte de Ald'ruhn. El santuario de Maar Gan s un importante lugar de peregrinaje del Templo.",
+    "filters": [],
+    "script_text": "ShowMap \"Maar Gan\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "279671404270616993",
+    "prev_id": "1524914885736721452",
+    "next_id": "1873326709214753273",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maar Gan es un pequeño pueblo aislado en una remota región al norte de Ald'ruhn. El santuario de Maar Gan s un importante lugar de peregrinaje del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Maar Gan\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1873326709214753273",
+    "prev_id": "279671404270616993",
+    "next_id": "10181186361158731946",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maar Gan es un pequeño pueblo aislado en una remota región al norte de Ald'ruhn. El santuario de Maar Gan s un importante lugar de peregrinaje del Templo.",
+    "filters": [],
+    "script_text": "ShowMap \"Maar Gan\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10181186361158731946",
+    "prev_id": "1873326709214753273",
+    "next_id": "2879430882321259064",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte de la Legión Buckmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maar Gan es un pequeño pueblo aislado en una remota región al norte de Ald'ruhn. El santuario de Maar Gan s un importante lugar de peregrinaje del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Maar Gan\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2879430882321259064",
+    "prev_id": "10181186361158731946",
+    "next_id": "14648712045282628",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maar Gan es un pequeño pueblo aislado en una remota región al norte de Ald'ruhn. El santuario de Maar Gan s un importante lugar de peregrinaje del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Maar Gan\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14648712045282628",
+    "prev_id": "2879430882321259064",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Maar Gan es un pequeño pueblo aislado en una remota región al norte de Ald'ruhn. El santuario de Maar Gan s un importante lugar de peregrinaje del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Maar Gan\"\r\n;scout; savant;"
+  }
+]

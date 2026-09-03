@@ -1,0 +1,904 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "asesinato de Processus Vitellius",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1616720351991631356",
+    "prev_id": "",
+    "next_id": "30336310151096819196",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué lástima! Era un buen hombre y un sirviente leal al Emperador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30336310151096819196",
+    "prev_id": "1616720351991631356",
+    "next_id": "222445677129166576",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué lástima! Era un buen hombre y un sirviente leal al Emperador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "222445677129166576",
+    "prev_id": "30336310151096819196",
+    "next_id": "2614031951113657720",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que has estado preguntando por aquí acerca de su asesinato. Me complace ver que este asunto llegó a su fin. Aquí tienes tu gratificación, %PCName. Es bueno ver que todavía hay algunos ciudadanos que entienden su lealtad a nuestro Emperador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "foryn gilnith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 100\r\nRemoveItem \"Gold_001\" 500\r\nPlayer->AddItem \"Gold_001\" 500\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2614031951113657720",
+    "prev_id": "222445677129166576",
+    "next_id": "25291171762992117179",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que ajusticies pronto a ese asesino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 48
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 85
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "foryn gilnith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25291171762992117179",
+    "prev_id": "2614031951113657720",
+    "next_id": "4145450230103435",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No vuelvas hasta que hayas recuperado el oro del Emperador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4145450230103435",
+    "prev_id": "25291171762992117179",
+    "next_id": "1932910257292029503",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me alegro de haberte visto capaz de recuperar la moneda del Emperador. Aprecio ese tipo de honestidad. Puesto que has probado tu responsabilidad, aquí tienes algo en lo que podrías estar interesado. Me gustaría ver castigado al asesino de Processus. Matar a un cobrador de tasas del Emperador es punible con la muerte. Encuentra a su asesino, ajustícialo, y la oficina del Censo e Impuestos te pagará 500 septims.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 46\r\nPlayer->RemoveItem \"Gold_001\" 200\r\nAddItem \"Gold_001\" 200\r\nJournal \"MV_DeadTaxman\" 48"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1932910257292029503",
+    "prev_id": "4145450230103435",
+    "next_id": "1023211710410632024",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo lograste? ¡Qué raro que fuese asesinado pero no robado. Aprecio tu honestidad, puedo decírtelo. No olvidaré ésto, %PCName. De hecho, si estás buscando dinero para tí, me gustaría ver castigado al asesino de Processus. Matar a un cobrador de tasas del Emperador es punible con la muerte. Encuentra a su asesino, ajustícialo, y la Oficina del Censo e Impuestos te pagará 500 septims.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 30\r\nPlayer->RemoveItem \"Gold_001\" 200\r\nAddItem \"Gold_001\" 200\r\nJournal \"MV_DeadTaxman\" 48"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1023211710410632024",
+    "prev_id": "1932910257292029503",
+    "next_id": "2415317921348916706",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Es lógico, supongo. Bien, gracias por dejarme saber lo que ocurrió.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2415317921348916706",
+    "prev_id": "1023211710410632024",
+    "next_id": "4412256843171812107",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya te lo has gastado? No es bueno oír éso. Era dinero Imperial de impuestos, después de todo. Harías bien recuperando ese dinero y devolviéndomelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 45"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4412256843171812107",
+    "prev_id": "2415317921348916706",
+    "next_id": "242392067944577534",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Asesinado? ¡Qué pérdida! Processus era un buen hombre. Me preguntaba por qué no habíamos oído hablar de él en unos días. Aún así, vivimos en tiempos peligrosos, y esta clase de cosas seguirán ocurriendo. ¿Encontraste el dinero de los impuestos que había recaudado? Odio ser tan insensible, pero tengo un trabajo que hacer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_seydaneentaxrecord",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 20\r\nChoice \"Sí, encontré 200 septims en su cuerpo.\" 1 \"No, no llevaba nada encima.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "242392067944577534",
+    "prev_id": "4412256843171812107",
+    "next_id": "2734215869117771702",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Asesinado? ¡Qué pérdida! Processus era un buen hombre. Me preguntaba por qué no habíamos oído hablar de él en unos días. Aún así, vivimos en tiempos peligrosos, y esta clase de cosas seguirán ocurriendo. ¿Encontraste el dinero de los impuestos que había recaudado? Odio ser tan insensible, pero tengo un trabajo que hacer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_seydaneentaxrecord",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 20\r\nChoice \"Sí, pero ya no tengo el dinero.\" 3 \"No, no llevaba nada encima.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2734215869117771702",
+    "prev_id": "242392067944577534",
+    "next_id": "22120232663078810153",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Asesinado dices? Ha estado desaparecido por algún tiempo. Necesitaré pruebas de eso antes de iniciar una investigación oficial, no obstante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bk_seydaneentaxrecord",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22120232663078810153",
+    "prev_id": "2734215869117771702",
+    "next_id": "3110614074281018896",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thavere vedrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía no puedo creer que haya muerto.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3110614074281018896",
+    "prev_id": "22120232663078810153",
+    "next_id": "11335257311729916544",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thavere vedrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Processus asesinado! ¡No! Dime que no es verdad. Era el hombre más gentil que he conocido nunca. Él y yo nos hicimos íntimos los últimos meses... No sé que haré sin él. Sólo le he visto enojarse una o dos veces; y nunca levantó una mano a nadie. Ésto es tan triste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 48
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "AddTopic \"Anillo de Processus\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11335257311729916544",
+    "prev_id": "3110614074281018896",
+    "next_id": "215421237372325771",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "foryn gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú eres uno de ellos, ¿eh? ¿Vienes a matarme? Bien, lanza tu mejor golpe, %PCRace. ¡No tengo problema en derramar más sangre de los lacayos del Emperador!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 85\r\nSetFight 100\r\nAddTopic \"Anillo de Processus\"\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215421237372325771",
+    "prev_id": "11335257311729916544",
+    "next_id": "321671945225437535",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "foryn gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, es la verdad. Ellos han estado estafándonos durante años. Toda la oficina está corrupta, te lo digo. Uno de estos días, todo se sabrá, ¡lo juro! Aquí, si bien. Este era su anillo. Parece ser que su mujer se lo dio. Probablemente ella debería tenerlo. No debía estar involucrada en todo ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 80\r\nRemoveItem \"Exquisite_Ring_Processus\" 1\r\nPlayer->AddItem \"Exquisite_Ring_Processus\" 1\r\nAddTopic \"Anillo de Processus\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "321671945225437535",
+    "prev_id": "215421237372325771",
+    "next_id": "14173191683162810366",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "foryn gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ese entrometido? Vaya si es verdad que yo lo hice, y más que me alegro. Se estaba quedando un montón de dinero nuestro, gente honesta; subiendo de más nuestros impuestos y quedándose la diferencia. Siempre estaba alardeando del dinero que tenía, luciendo sus joyas y ropas nuevas. Así que maté a ese bastardo, y deje su cuerpo ahí afuera para que se pudriese, con todo su oro mal ganado todavía con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 70\r\nChoice \"Creo lo que dices. No diré nada a las autoridades.\" 5 \"Lo siento, eso no es una excusa para matar y tu castigo se ha decidido.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14173191683162810366",
+    "prev_id": "321671945225437535",
+    "next_id": "2182878901212026068",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen, Oficina del Censo e Impuestos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo oímos. Era un buen hombre y debemos vengarnos de su asesino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2182878901212026068",
+    "prev_id": "14173191683162810366",
+    "next_id": "1181614601662221205",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Finalmente alguien lo eliminó, ¿uh? Bien, no es una sorpresa, supongo. A nadie le gusta un recaudador de impuestos, especialmente uno que hace ostentación de su riqueza mientras coge nuestro dinero ganado con el sudor de nuestra frente. La única que podía aguantarle todo el tiempo era Thavere en el faro. Los dos pasaban algún tiempo juntos. Una pena, de verdad. Ella parecía una buena mujer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 48
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_DeadTaxman\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1181614601662221205",
+    "prev_id": "2182878901212026068",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encontraste su cuerpo, ¿uh? Bien, es cosa tuya qué hacer con esa información. Supongo que Socucius Ergalla en la Oficina del Censo e Impuestos podría ser con el que tienes que hablar, si es lo que pretendes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_DeadTaxman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

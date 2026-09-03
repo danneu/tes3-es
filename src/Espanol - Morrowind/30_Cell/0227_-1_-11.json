@@ -1,0 +1,76 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        -1,
+        -11
+      ]
+    },
+    "region": "Bitter Coast Region",
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 70752,
+        "id": "ex_cave_door_01",
+        "temporary": false,
+        "translation": [
+          -3820.766,
+          -82976.16,
+          -262.2092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.982841
+        ],
+        "destination": {
+          "translation": [
+            -5856.0,
+            1920.0,
+            -296.115
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Gruta Akimaes"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 313075,
+        "id": "Ex_DE_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          -8014.322,
+          -84740.29,
+          -84.921
+        ],
+        "rotation": [
+          5.6967545,
+          1.0716321,
+          2.7017696
+        ],
+        "scale": 1.01,
+        "destination": {
+          "translation": [
+            94.8184,
+            164.15096,
+            -44.806793
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.7052603
+          ],
+          "cell": "Naufragio Lejano, Camarote"
+        }
+      }
+    ]
+  }
+]

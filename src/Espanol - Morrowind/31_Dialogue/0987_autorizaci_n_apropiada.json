@@ -1,0 +1,123 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "autorización apropiada",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30608182281366221362",
+    "prev_id": "",
+    "next_id": "24745743588027036",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "grand inquisitor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En efecto es un relato muy curioso. Nunca he oído algo así. Pero sigue adelante mientras estés aquí. Te daré mi llave, pero necesitarás conseguir la llave de la celda del escritorio de la prisión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "indoril helmet",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "indoril cuirass",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "indoril pauldron left",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "indoril pauldron right",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "RemoveItem key_ministry_sectors 1\r\nPlayer->AddItem key_ministry_sectors 1\r\nJournal A2_4_MiloPrisonSafe 100\r\nStartScript PrisonSafe"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24745743588027036",
+    "prev_id": "30608182281366221362",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "grand inquisitor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Se supone que tengo que creerme ese cuento? ¡GUARDIAS! ¡COGÉDLE!",
+    "filters": [],
+    "script_text": "SetDisposition 0\r\nSetFight 100\r\nGoodbye"
+  }
+]

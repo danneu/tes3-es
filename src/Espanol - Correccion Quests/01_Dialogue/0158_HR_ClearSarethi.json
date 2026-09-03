@@ -1,0 +1,107 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "HR_ClearSarethi",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "DELETED",
+    "id": "178553275847284",
+    "prev_id": "2340317191134797593",
+    "next_id": "2138581353121119655",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Casa Redoran: Limpia el nombre de Varvur Sarethi",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2217967581718628042",
+    "prev_id": "261062157177445094",
+    "next_id": "25311205027667809",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Athyn Sarethi me dio las gracias por limpiar el nombre de su hijo. Él sugirió que hablase con Lloros Sarano de nuevo sobre la estatua de ceniza.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25311205027667809",
+    "prev_id": "2217967581718628042",
+    "next_id": "13899136951622825174",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 110,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lloros Sarano dijo que Varvur Sarethi dejaría de ser sospechoso del asesinato de Bralen Carvaren.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13899136951622825174",
+    "prev_id": "25311205027667809",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Casa Redoran: Limpiar el nombre de Varvur Sarethi",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  }
+]

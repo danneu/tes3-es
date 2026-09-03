@@ -1,0 +1,763 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Seyda Neen, Choza de Indrele Rathryon",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 50861,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          260.0,
+          -32.0,
+          112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -13014.395,
+            -70735.39,
+            125.39916
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.1123896
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50862,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          226.92513,
+          84.8106,
+          33.95316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50863,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          186.47583,
+          117.70631,
+          50.960396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50864,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          163.56499,
+          155.66107,
+          51.6494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1700001,
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50865,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          69.10245,
+          -118.70122,
+          95.52527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50866,
+        "id": "light_de_lantern_03",
+        "temporary": true,
+        "translation": [
+          128.754,
+          -57.929,
+          235.414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50867,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          244.41214,
+          -115.20266,
+          61.495163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1600001,
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50868,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          185.585,
+          -112.71532,
+          32.08097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.23,
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50869,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -80.55,
+          -104.886,
+          55.4181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50870,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -18.641,
+          -115.162,
+          59.111015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.982989
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50871,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -80.178,
+          -107.001,
+          107.83036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1836276
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50872,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          128.69746,
+          -52.798714,
+          254.28127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50873,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -121.05775,
+          6.5027595,
+          55.646004
+        ],
+        "rotation": [
+          4.7683716e-07,
+          5.8831863,
+          1.0955772
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50874,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          19.689457,
+          90.452835,
+          92.92254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5105457
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50875,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          143.6904,
+          183.80757,
+          77.83164
+        ],
+        "rotation": [
+          6.0831857,
+          0.20000002,
+          1.5955778
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50876,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          220.43973,
+          150.04066,
+          57.561855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50877,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          84.549,
+          -101.84349,
+          49.103645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50878,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          91.09483,
+          -120.59841,
+          96.87251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50879,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          73.529434,
+          -83.67556,
+          82.09442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50880,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -89.162735,
+          -50.35519,
+          45.071354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000008
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50881,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -88.78897,
+          -24.729197,
+          95.00752
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          0.0
+        ],
+        "scale": 1.2600001,
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50882,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          109.127625,
+          -107.20137,
+          94.729576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50883,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          52.65627,
+          -107.40895,
+          87.4059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.499999
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50884,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          89.63984,
+          -101.30166,
+          83.41697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50885,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          91.35009,
+          -80.79887,
+          81.71815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50886,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          56.63007,
+          -88.30178,
+          80.8092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50887,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          71.91958,
+          -75.12027,
+          38.324165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50888,
+        "id": "crate_02_empty",
+        "temporary": true,
+        "translation": [
+          -69.68408,
+          135.50034,
+          51.725384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831867
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50889,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          198.76259,
+          106.71743,
+          73.46065
+        ],
+        "rotation": [
+          0.90000004,
+          6.0831857,
+          0.0
+        ],
+        "scale": 1.1600001,
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50890,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -69.00181,
+          149.0717,
+          116.59696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50891,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -70.28809,
+          111.07891,
+          99.57629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50892,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          228.07,
+          140.804,
+          113.764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50893,
+        "id": "in_de_shack_03",
+        "temporary": true,
+        "translation": [
+          67.43012,
+          21.555054,
+          117.2164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50894,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          187.56207,
+          -363.19992,
+          105.56145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50895,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          225.307,
+          82.662,
+          45.874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.982915
+        ],
+        "owner": "indrele rathryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50896,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          233.55638,
+          162.91325,
+          59.67019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50897,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          64.83794,
+          -131.80386,
+          62.0069
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Seyda Neen, Choza de Indrele Rathryon",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          195,
+          -11,
+          26
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          83,
+          7,
+          26
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -8,
+          -34,
+          26
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYoQAABAAAAAEAAAAAAAAAAgAAAAEAAAA="
+  }
+]

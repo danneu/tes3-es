@@ -1,0 +1,91 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "armero",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "292710844167279040",
+    "prev_id": "",
+    "next_id": "980152002279329508",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miles gloriosus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La disciplina de armero es el mantenimiento de armas y armaduras en su máxima eficiencia. Las armas deterioradas hacen menos daño. La armadura estropeada protege menos contra los ataques. Conforme aumenta el desgaste, la disminución de efectividad de armas y armaduras es dramática.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Fighters Guild; Mages Guild; Thieves Guild; warrior;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "980152002279329508",
+    "prev_id": "292710844167279040",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La disciplina de armero es el mantenimiento de armas y armaduras en su máxima eficiencia. Las armas deterioradas hacen menos daño. La armadura estropeada protege menos contra los ataques. Conforme aumenta el desgaste, la disminución de efectividad de armas y armaduras es dramática.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Fighters Guild; Mages Guild; Thieves Guild;"
+  }
+]

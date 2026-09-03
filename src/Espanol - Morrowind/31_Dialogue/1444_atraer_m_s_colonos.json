@@ -1,0 +1,224 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "atraer más colonos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2495197041127214592",
+    "prev_id": "",
+    "next_id": "7984216862523425252",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galsa gindu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Feudo Indarys tendrá más colonos bastante pronto.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 270
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7984216862523425252",
+    "prev_id": "2495197041127214592",
+    "next_id": "27792235692012361",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galsa gindu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces el Cacique Guls está satisfecho. Daré las ordenes para comenzar la útima etapa de tu fortaleza.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 250
+        }
+      }
+    ],
+    "script_text": "Journal HR_Stronghold 270\r\nStartScript Strong_Build3_R\r\nPlayer->ModReputation 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27792235692012361",
+    "prev_id": "7984216862523425252",
+    "next_id": "1770530849447717108",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "galsa gindu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Entonces, el Cacique Guls cree que debería haber más mujeres allí. Me inclino a darle la razón. Una fortaleza no puede crecer y prosperar con tan pocas mujeres. Es sólo una idea, por supuesto, pero si los hombres en el Feudo Indarys necesitan esposas, hay unas cuantas aquí en la ciudad.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 220
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1770530849447717108",
+    "prev_id": "27792235692012361",
+    "next_id": "850775252952223238",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "galsa gindu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Sí, habla con el Cacique Guls en tu fortaleza del Feudo Indarys. Él puede hablarte de cualquier cosa que preocupe a tus colonos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "850775252952223238",
+    "prev_id": "1770530849447717108",
+    "next_id": "22013240734418870",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viras guls",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, has encontrado esposas para nosotros. Ahora el asentamiento alrededor del Feudo Indarys crecerá y prosperará.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 250
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22013240734418870",
+    "prev_id": "850775252952223238",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viras guls",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos felices aquí, pero la ciudad prosperaría si hubiera más mujeres. La mayoría de los hombres de aquí son solteros y necesitan esposas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": "Journal HR_Stronghold 220"
+  }
+]

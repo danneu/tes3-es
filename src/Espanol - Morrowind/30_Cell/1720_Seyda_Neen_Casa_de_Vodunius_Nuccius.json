@@ -1,0 +1,1307 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Seyda Neen, Casa de Vodunius Nuccius",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 51028,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          48.0,
+          -240.0,
+          -16.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -10690.568,
+            -70791.96,
+            338.716
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.2123895
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51029,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          42.709,
+          -39.247,
+          85.906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51030,
+        "id": "com_cupboard_wood_bowls",
+        "temporary": true,
+        "translation": [
+          21.64764,
+          127.86789,
+          1.4766023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51031,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          0.43778777,
+          122.433754,
+          45.48735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51032,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -162.56903,
+          -80.757225,
+          -134.85439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4123893
+        ],
+        "scale": 1.34,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51033,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -118.31949,
+          -31.762619,
+          -132.9164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.899999
+        ],
+        "scale": 1.4000001,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51034,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -170.38434,
+          -208.054,
+          -115.65851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 1.4100001,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51035,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -95.70601,
+          -211.43028,
+          -117.76915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6561944
+        ],
+        "scale": 1.13,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51036,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -135.73723,
+          -209.46162,
+          -110.210075
+        ],
+        "rotation": [
+          0.0,
+          0.3,
+          3.1415927
+        ],
+        "scale": 1.32,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51037,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -2.6264887,
+          89.40206,
+          -109.81317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51038,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -23.9418,
+          103.138695,
+          -60.912113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51039,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          -22.172337,
+          82.57006,
+          -71.24209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51040,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          187.90028,
+          -202.22626,
+          -109.81317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51041,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          170.7621,
+          -13.566271,
+          -55.08975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51042,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          129.12738,
+          31.157614,
+          -69.93381
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1600001,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51043,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          143.89198,
+          5.314085,
+          -64.84579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51044,
+        "id": "light_com_candle_02_64",
+        "temporary": true,
+        "translation": [
+          159.25185,
+          63.44286,
+          -54.612934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51045,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          171.15683,
+          38.129692,
+          -67.94424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 1.33,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51046,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          154.72954,
+          -5.720708,
+          -71.41687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51047,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -169.70651,
+          -158.38228,
+          -119.638214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9999999
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51048,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -141.4823,
+          79.12834,
+          -85.77416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.2600001,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51049,
+        "id": "in_nord_house_01",
+        "temporary": true,
+        "translation": [
+          48.0,
+          -96.0,
+          112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51050,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -122.78663,
+          -262.09467,
+          12.920565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51051,
+        "id": "furn_com_p_table_01",
+        "temporary": true,
+        "translation": [
+          154.38177,
+          32.314323,
+          -104.21727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51052,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          95.01538,
+          29.56854,
+          -124.11987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51053,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          215.54433,
+          40.436523,
+          -124.11987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51054,
+        "id": "furn_com_p_shelf_03",
+        "temporary": true,
+        "translation": [
+          292.79324,
+          -58.012848,
+          -16.518625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51055,
+        "id": "in_nord_doorf_01",
+        "temporary": true,
+        "translation": [
+          32.0,
+          -256.0,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51056,
+        "id": "active_com_bed_03",
+        "temporary": true,
+        "translation": [
+          -143.44107,
+          9.001847,
+          -113.024315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51057,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          182.75134,
+          0.22667146,
+          -58.685898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51058,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          129.55563,
+          48.943905,
+          -70.46884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51059,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          131.48785,
+          13.928688,
+          -70.90831
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51060,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          125.02531,
+          9.103846,
+          -70.75047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51061,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -49.045948,
+          115.773186,
+          -77.06216
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "scale": 1.25,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51062,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -71.218445,
+          80.00516,
+          -124.02134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083186
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51063,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          5.2915983,
+          102.85368,
+          -71.998665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51064,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -1.1046706,
+          77.406204,
+          -77.60657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "scale": 1.69,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51065,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -8.3855505,
+          75.03972,
+          -74.66915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1
+        ],
+        "scale": 0.77000004,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51066,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          2.7428665,
+          79.515625,
+          -74.179016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51067,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -3.6982665,
+          102.73101,
+          -68.91774
+        ],
+        "rotation": [
+          6.0831857,
+          5.783186,
+          0.0
+        ],
+        "scale": 1.5100001,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51068,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -10.297756,
+          116.93487,
+          45.48735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51069,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          47.69959,
+          125.32613,
+          39.663048
+        ],
+        "rotation": [
+          5.1831865,
+          0.0,
+          1.1
+        ],
+        "scale": 1.0500001,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51070,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          19.92202,
+          125.32613,
+          39.663048
+        ],
+        "rotation": [
+          5.1831865,
+          0.0,
+          5.583186
+        ],
+        "scale": 1.0500001,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51071,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          154.09068,
+          121.96587,
+          81.44504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51072,
+        "id": "furn_crate_lid_01",
+        "temporary": true,
+        "translation": [
+          48.427933,
+          90.92567,
+          -111.37271
+        ],
+        "rotation": [
+          0.0,
+          5.2123885,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51073,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          249.05461,
+          -200.3879,
+          -108.44237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51074,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          185.00201,
+          -202.08992,
+          -66.46573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.65000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51075,
+        "id": "flora_bc_fern_04",
+        "temporary": true,
+        "translation": [
+          184.30989,
+          -202.6013,
+          -43.691906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51076,
+        "id": "Light_Com_Candle_11",
+        "temporary": true,
+        "translation": [
+          252.66,
+          -208.48,
+          -58.246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7993608
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51077,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          291.55826,
+          37.45607,
+          80.4076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51078,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -109.995445,
+          121.89395,
+          80.4076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51079,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          291.55826,
+          -154.44136,
+          80.4076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51080,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          189.53362,
+          -245.79683,
+          80.4076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51081,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -205.85689,
+          -150.17493,
+          80.4076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51082,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -205.85689,
+          32.15813,
+          80.4076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51083,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          105.4151,
+          -60.723747,
+          -142.5921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51084,
+        "id": "furn_com_pm_stool_02",
+        "temporary": true,
+        "translation": [
+          -130.78445,
+          -166.00989,
+          -127.738884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51085,
+        "id": "light_com_candle_05_64",
+        "temporary": true,
+        "translation": [
+          -130.10843,
+          -167.52536,
+          -102.50792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51086,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -83.798676,
+          -447.86023,
+          -59.080017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51087,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          121.761,
+          -206.431,
+          -96.688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0699606
+        ],
+        "scale": 1.2800001,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51088,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          -190.96669,
+          -227.35866,
+          -112.8699
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51089,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          -193.08493,
+          113.78926,
+          -143.33871
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51090,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          267.80844,
+          103.36432,
+          -107.736404
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51091,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          263.7141,
+          -240.82574,
+          -157.9514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51092,
+        "id": "Light_Com_Candle_12_Off",
+        "temporary": true,
+        "translation": [
+          287.93118,
+          -83.869774,
+          2.4338567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51093,
+        "id": "Light_Com_Candle_12_Off",
+        "temporary": true,
+        "translation": [
+          287.7556,
+          -31.333733,
+          2.4338567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831858
+        ],
+        "owner": "vodunius nuccius",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51094,
+        "id": "chest_small_02_silverwa",
+        "temporary": true,
+        "translation": [
+          288.007,
+          -57.476,
+          0.022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.85,
+        "owner": "vodunius nuccius",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 20
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Seyda Neen, Casa de Vodunius Nuccius",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          -1,
+          -153,
+          -142
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          184,
+          -107,
+          -139
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -16,
+          -12,
+          -139
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYhQAAUAQAAAABAAAAAgABABtAAg=="
+  }
+]

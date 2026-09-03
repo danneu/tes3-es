@@ -1,0 +1,308 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ienas Sarandas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "204442021767187994",
+    "prev_id": "",
+    "next_id": "31251988922137046",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daynes redothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has oído que le ha dado su casa al Templo y está estudiando para ser un sacerdote del Templo de Ald'ruhn? La noticia está en boca de todos en la ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Aldruhn",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ";Daynes Redothril; Journal Town_Ald'ruhn >= 45;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31251988922137046",
+    "prev_id": "204442021767187994",
+    "next_id": "2851931011379817244",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daynes redothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La familia del joven ha vivido en Ald'ruhn mucho tiempo. Sus padres murieron recientemente y le dejaron su casa y sus bienes. Pero Ienas va por mal camino. Creo que se ha dado a beber licor caro y que tiene algunas deudas de juego. Es un chaval encantador, gusta a todo el mundo, pero no es muy sensato, y hacerse rico de repente parece haberle hecho un botarate irresponsable.",
+    "filters": [],
+    "script_text": ";Daynes Redothril;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2851931011379817244",
+    "prev_id": "31251988922137046",
+    "next_id": "25130163061327112280",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has oído que le ha dado su casa al Templo y está estudiando para ser un sacerdote del Templo de Ald'ruhn? La noticia está en boca de todos en la ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Aldruhn",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ";Tiras Sadus; Journal Town_Ald'ruhn >= 45;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25130163061327112280",
+    "prev_id": "2851931011379817244",
+    "next_id": "469069459424480",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La familia del joven ha vivido en Ald'ruhn mucho tiempo. Sus padres murieron recientemente y le dejaron su casa y sus bienes. Pero Ienas va por mal camino. Creo que se ha dado a beber licor caro y que tiene algunas deudas de juego. Es un chaval encantador, gusta a todo el mundo, pero no es muy sensato, y hacerse rico de repente parece haberle hecho un botarate irresponsable.",
+    "filters": [],
+    "script_text": ";Tiras Sadus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "469069459424480",
+    "prev_id": "25130163061327112280",
+    "next_id": "474208531546126478",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bevene releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has oído que le ha dado su casa al Templo y está estudiando para ser un sacerdote del Templo de Ald'ruhn? La noticia está en boca de todos en la ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Aldruhn",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ";Bevene Releth; Journal Town_Ald'ruhn >= 45;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "474208531546126478",
+    "prev_id": "469069459424480",
+    "next_id": "1625423683051224287",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bevene releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La familia del joven ha vivido en Ald'ruhn mucho tiempo. Sus padres murieron recientemente y le dejaron su casa y sus bienes. Pero Ienas va por mal camino. Creo que se ha dado a beber licor caro y que tiene algunas deudas de juego. Es un chaval encantador, gusta a todo el mundo, pero no es muy sensato, y hacerse rico de repente parece haberle hecho un botarate irresponsable.",
+    "filters": [],
+    "script_text": ";Bevene Releth;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1625423683051224287",
+    "prev_id": "474208531546126478",
+    "next_id": "1739777222538620304",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llether vari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has oído que le ha dado su casa al Templo y está estudiando para ser un sacerdote del Templo de Ald'ruhn? La noticia está en boca de todos en la ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Aldruhn",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": " ;Llether Vari: Enchanter; Journal Town_Ald'ruhn >= 45;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1739777222538620304",
+    "prev_id": "1625423683051224287",
+    "next_id": "796224132973416272",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llether vari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La familia del joven ha vivido en Ald'ruhn mucho tiempo. Sus padres murieron recientemente y le dejaron su casa y sus bienes. Pero Ienas va por mal camino. Creo que se ha dado a beber licor caro y que tiene algunas deudas de juego. Es un chaval encantador, gusta a todo el mundo, pero no es muy sensato, y hacerse rico de repente parece haberle hecho un botarate irresponsable.",
+    "filters": [],
+    "script_text": " ;Llether Vari: Enchanter;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "796224132973416272",
+    "prev_id": "1739777222538620304",
+    "next_id": "8473916517284975",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has oído que le ha dado su casa al Templo y está estudiando para ser un sacerdote del Templo de Ald'ruhn? La noticia está en boca de todos en la ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Aldruhn",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes]; Journal Town_Ald'ruhn >= 45;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8473916517284975",
+    "prev_id": "796224132973416272",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La familia del joven ha vivido en Ald'ruhn mucho tiempo. Sus padres murieron recientemente y le dejaron su casa y sus bienes. Pero Ienas va por mal camino. Creo que se ha dado a beber licor caro y que tiene algunas deudas de juego. Es un chaval encantador, gusta a todo el mundo, pero no es muy sensato, y hacerse rico de repente parece haberle hecho un botarate irresponsable.",
+    "filters": [],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes];"
+  }
+]

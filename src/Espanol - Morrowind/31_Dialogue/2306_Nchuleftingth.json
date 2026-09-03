@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Nchuleftingth",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3034714944355910117",
+    "prev_id": "",
+    "next_id": "68713470236177426",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes llegar allí rodeando las montañas cercanas a Suran y dirigiéndote al nordeste a lo largo del Foyada Nadanat, o puedes empezar en Molag Mar y dirigirte al noroeste hacia el Monte Kand. Ve al norte alrededor del Monte Kand y a lo largo del borde norte del Foyada.",
+    "filters": [],
+    "script_text": "ShowMap Nchuleftingth"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "68713470236177426",
+    "prev_id": "3034714944355910117",
+    "next_id": "3377130542535119081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, oí que Anes Vendu estaba muerto. Aparte de eso, ¿marcha bien la expedición? ¿Encontraron la clave de traducción de los Dwemer?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Excavation",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3377130542535119081",
+    "prev_id": "68713470236177426",
+    "next_id": "30149342957665081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te animo a que visites a Senilias Cadiusus. Asegúrate de llevar la carta de presentación que te dí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Excavation",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30149342957665081",
+    "prev_id": "3377130542535119081",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi amigo, Senilias Cadiusus, es el cabecilla de la expedición Nchuleftingth, y está acompañado por su cautivadora hija, Pania Cadiusus. El lenguaje Dwemer nunca ha sido traducido, y están buscando en Nchuleftingth un libro que pueda ser una clave de traducción Dwemer. Aquí. Permíteme que te dé una carta de presentación. Podrían estar dispuestos a contratarte.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MG_Excavation 1\r\nPlayer->AddItem, \"bk_A1_2_IntroToCadiusus\", 1\r\nShowMap Nchuleftingth"
+  }
+]

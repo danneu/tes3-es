@@ -1,0 +1,722 @@
+[
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "BAR_packrat_scr",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 4,
+      "bytecode_length": 287,
+      "variables_length": 28
+    },
+    "variables": "KLUv/QBYAQEAHAAAAGNvbXBhbmlvbgB0aW1lcgBteXgAbXl5AG15egA=",
+    "bytecode": "KLUv/QBYJQYA4gsoKqAn6f7/rRqQqmos0XbCYjtveDXH3GSFeDC2/MBnuVO/BTQhe8mXhJCdZLaVQlyeQx1E5TXUQUxv1WFP0RfN4iy4BuzR7wv9zDAWfXFGSq7eCwC4MQHEXtkN9LBX6DS4c9eJvXqcVlZGlWB2tjv3BUX7pTgdS0PB1bVPTM+MJOLwWGBIP+0JPTHDWrv7pCHCgDwOFBIQFuQasVconIgeCA0ACYyMn+eMaXjrCQUzRgBfA3fymHvBPjAwcAQMl5GbUA==",
+    "text": "begin BAR_packrat_scr\r\n\r\nshort companion\r\nfloat timer\r\nfloat myx\r\nfloat myy\r\nfloat myz\r\n\r\nif ( getjournalindex MS_BadPets = 110 )\r\n\tset companion to 1\r\n\r\n\tset myx to ( Player->GetPos x )\r\n\tset myy to ( Player->GetPos y )\r\n\tset myz to ( Player->GetPos z )\r\n\r\n\tif ( Player->GetEffect, sEffectLevitate == 1 )\r\n  \t\tif ( GetEffect, sEffectLevitate == 0 )\r\n    \t\t\tAIWander 0 0 0 0\r\n  \t\tendif\r\n\tendif\r\n\r\n; WARPING TO PLAYER (  Used to improve \"following\" ability)\r\n; Companion will automatically \"warp\" to the player when specified\r\n; distance has been exceeded and specified amount of time has elapsed.\r\n\r\n\tif ( GetCurrentAiPackage == 3 )\r\n \t \tif ( GetWeaponDrawn == 1 )\r\n    \t\telseif ( GetSpellReadied == 1 )\r\n    \t\treturn\r\n      \telseif ( GetDistance Player > 800 )\r\n      \tset timer to timer + GetSecondsPassed\r\n        \t\tif ( timer > 8 )\r\n        \t\t\tset timer to 0\r\n        \t\t\tSetPos x myx\r\n        \t\t\tSetPos y myy\r\n        \t\t\tSetPos z myz\r\n    \t\t\tendif\r\n  \t\tendif\r\n\tendif\r\n\r\n\r\nendif\r\n\r\nend packrat"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ExitBlockMessage",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 101,
+      "variables_length": 9
+    },
+    "variables": "KLUv/QBYaQAACQAAAG5vdGlmaWVkAA==",
+    "bytecode": "KLUv/QBY9QIAIkYVHKApHf8/APlZ7FIuf5FmHC9EaNBkdJdXcNkeklK2a7EFrtZwDgctfpCUTzwePgzFr3HnGoTNJe4pMZ/H0aGFQZkndXJgudnr9EqsMDc7IYJ4Aay0zQEAnZCFKA==",
+    "text": "begin ExitBlockMessage\r\n\r\nshort notified\r\n\r\nif ( GetCollidingPC == 1 )\r\n\tif ( notified == 0 )\r\n\t\tset notified to 1\r\n\t\tMessageBox \"No puedes abandonar la ciudad de esta forma.\"\r\n\tendif\r\nelse\r\n\tset notified to 0\r\nendif\r\n\r\nend"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "GaenorTimer",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 388,
+      "variables_length": 30
+    },
+    "variables": "KLUv/QBYEQEAHgAAAG15ZGF5AGRvb25jZQB0aW1lcgBkYXlzZ29uZWJ5AA==",
+    "bytecode": "KLUv/QBYLQcAskssMnBr0gH8/8lwDFVVVdUDYul24NdqGsCOf/Mkc9w86OfbRIdOCJYPIUV/fX9ExhJLdpIBttc7oSZjCWgJFBfJkAfJnYM+Hz1oGpJPbOZt+CQ5has5H1hm3ulLF8aRKsaDeFAuqTmOdGG+ayKw3sbRMeUGPgozJHLnLuOFBloeYXWZ6TyJO1RRWmymR1YQKk5QQJ0BMovENz2dF3GZqABUbxvUDSIzrxemO/d26mszVWcEEwAwDIM9mGANDIkJjWSINVqJYWA0JuZKTlfCHVD3uLoFhoNkcLifcw0aqzHgVmiVHg==",
+    "text": "Begin GaenorTimer\r\n\r\n;used to set the time between the appearance of Gaenor's first and second incarnations...\r\n\r\n\r\nfloat timer\r\nfloat daysgoneby\r\n\r\nshort myday\r\nshort doonce\r\n\r\n\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\n\r\n\r\n\r\nif ( GetJournalIndex \"MS_Natural\" == 10 )\r\n\tif ( GetPCCell \"Mournhold, Patio del Templo\" == 0 )\r\n\t\tif ( \"Gaenor\"->GetDisabled == 0 )\r\n\t\t\t\"Gaenor\"->Disable\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nif ( GetJournalIndex \"MS_Natural\" >= 10 )\r\n\tif ( daysgoneby == 0 )\r\n\t\tset myDay to Day\r\n\t\tset daysgoneby to 1\r\n\tendif\r\n\r\n\tif ( myDay != Day )\r\n\t\t;presumably it went up...\r\n\t\tset daysgoneby to daysgoneby + 1\r\n\t\tset myDay to Day\r\n\tendif\r\n\r\n\tif ( GetPCCell \"Mournhold, Patio del Templo\" == 0 )\r\n\t\tif ( daysgoneby > 2 )\r\n\t\t\tJournal MS_Natural 25\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex \"MS_Natural\" == 25 )\r\n\tif ( \"Gaenor_b\"->GetDisabled == 0 )\r\n\t\tStopScript GaenorTimer\r\n\tendif\r\nendif\r\n\r\n\r\nEnd GaenorTimer\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MHCityGates",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 58,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBY8QEAOgAAAAYBAQkgWBgQID09IDEAECMATGFzIHB1ZXJ0YXMgbm8gcHVlZGVuIHNlciBhYmllcnRhcy4AAAkBAQE=",
+    "text": "Begin MHCityGates\r\n\r\nif ( OnActivate == 1 )\r\n\tMessageBox \"Las puertas no pueden ser abiertas.\"\r\nendif\r\n\r\n\r\nEnd MHCityGates"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MHTransportScript",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 119,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBY2QMAdwAAAAYBAQkgWCAQID09IDEkAQkBAhAPY29uanVyYXRpb24gaGl0DAEGcGxheWVyBRBSuC5AidFvRE6i08IAADRDIk1vdXJuaG9sZCwgUGFsYWNpbyBSZWFsOiBSZWNlcGNp824cEBFNSFRyYW5zcG9ydFNjcmlwdAEB",
+    "text": "Begin MHTransportScript\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nplaysound \"conjuration hit\"\r\nPlayer->PositionCell 2.730 959.274 -105.817 180 \"Mournhold, Palacio Real: Recepción\"\r\n\r\nStopScript MHTransportScript\r\n\r\nEnd MHTransportScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MatchMakeFons",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 583,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYZQgAck00NlBt0wGEtMDMLEEYM4iiIlKbaZriLz43b5PaG2ETl+7MuKf7y4oNqsyBwq45PJPnXhnipSctyf+jRV3WdbkeH/kAEg1dqqrGNEUxRypouvLDiJ6zaU+UQ8jCFqZot3ZUrL166YRRMGcfXIJWQEEmLiQL1XT4CNHQpXPE0sR+JfXWiradeyvWDRwN23l3w24HWSQykn0YZsjHA0NzCLCQ0gceIqox7XGXw/rzbEbAtjzR9PTDx8+zmYpEsHrO7jaeDscFl1G3buOpGwFtgx8yQzQWAGDrAyBE0DGAs0EnkAAilHbjY8n9IhQI9jC+B8ZCdydWczzMATDGGYNcTwnCcFuoxU5RJ9XmEw==",
+    "text": "Begin MatchMakeFons\r\n\r\n\r\nIf ( MatchMakeSwitch == 4 )\r\n\tStopScript MatchMakeFons\r\nendif\r\n\r\n;if he's dead, make sure this doesn't continue\r\n\r\nif ( GetDeadCount \"Fons Beren\" > 0 )\r\n\tStopScript MatchMakeFons\r\nendif\r\n\r\n\r\n\r\n\r\nIf ( MatchMakeSwitch == 1 )\r\n\t\"Fons Beren\"->PositionCell 700.13,-1140.73,284.33,131.8 \"Mournhold, Barrio Paraíso\"\r\n\t\"Fons Beren\"->AiWander 0 0 0 0 0 0 0\t\r\n\tset MatchMakeSwitch to 2\r\nendif\r\n\r\nif (MatchMakeSwitch == 3)\r\n\t\"Fons Beren\"->PositionCell 2958.76,581.12,336.79,50 \"Mournhold, Gran Bazar\"\r\n\t\"Fons Beren\"->AiWander 512 0 0 40 20 20 0 0\r\n\tif ( MatchMakeFons == 6 )\r\n\t\tif ( Random 100 > 33 )\r\n\t\t\tset MatchMakeFons to 7\r\n\t\telse set MatchMakeFons to 8\r\n\t\tendif\r\n\tendif\r\n\tif ( MatchMakeFons == 5 )\r\n\t\tif ( Random 100 > 85 )\r\n\t\t\tset MatchMakeFons to 7\r\n\t\t\telse set MatchMakeFons to 8\r\n\t\tendif\r\n\tendif\r\n\tif ( MatchMakeFons == 4 )\r\n\t\tif ( Random 100 > 50 )\r\n\t\t\tset MatchMakeFons to 7\r\n\t\t\telse set MatchMakeFons to 8\r\n\t\tendif\r\n\tendif\r\n\tset MatchMakeSwitch to 4\r\nendif\r\n\t\r\n\r\nEnd MatchMakeFons"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MatchMakeGoval",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 839,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYjQoAFBBHAwAABgEBFyBHD01hdGNoTWFrZVN3aXRjaCA9PSA0HBAOR292YWwJAQYBARYgWP4QIG8LIFJhbGVuID4gMAsxBgEFFiBHID09IDYMAQUQUggvRFyXjsQ9KpFDzcwDQxlNb3VybmhvbGQsIEJhcnJpbyBQYXJh7XNv+RAAAwAB1BASZXhwZW5zaXZlX3BhbnRzXzAxAQBzaG9laXJ0BwECjgkBBQECIDIJAQYBFTOgPGnFShjnxGYmeEMAAAAAG1BhdGlvIGRlbCBUZW1wbEQEABQAFAIGAQQGAQENIFghEGQAMDAgPiAzMwUBAiA5BwEACQEJATU4NTc0NTA0CQEBASAg4AKRsdoBbj6AQToWF2h8x5Qs/ToSyknNJ1QEq5bWE4OLESGomp+ZKRo9qrlQK0dhQJIPG5VXYcyMwT65dOB2XWce6gvnkYIWpFomAw==",
+    "text": "Begin MatchMakeGoval\r\n\r\nIf ( MatchMakeSwitch == 4 )\r\n\tStopScript MatchMakeGoval\r\nendif\r\n\r\n;if he's dead, make sure this doesn't continue\r\n\r\nif ( GetDeadCount \"Goval Ralen\" > 0 )\r\n\tStopScript MatchMakeGoval\r\nendif\r\n\r\n\r\n\r\nif ( MatchMakeSwitch == 1 )\r\n\tif ( MatchMakeGoval == 6 )\r\n\t\t\"Goval Ralen\"->PositionCell 700.13,-1140.73,290.33,131.8 \"Mournhold, Barrio Paraíso\"\r\n\t\t\"Goval Ralen\"->AiWander 0 0 0 0 0 0 0\t\r\n\t\t\"Goval Ralen\"->additem \"expensive_pants_01\" 1\r\n\t\t\"Goval Ralen\"->additem \"expensive_shoes_01\" 1\r\n\t\t\"Goval Ralen\"->additem \"expensive_shirt_01\" 1\r\n\telse\r\n\t\t\"Goval Ralen\"->PositionCell 700.13,-1140.73,284.33,131.8 \"Mournhold, Barrio Paraíso\"\r\n\t\t\"Goval Ralen\"->AiWander 0 0 0 0 0 0 0\t\r\n\tendif\r\n\tset MatchMakeSwitch to 2\r\nendif\r\n\r\n\r\nif (MatchMakeSwitch == 3)\r\n\t\"Goval Ralen\"->PositionCell -3731.789,-1848.759,248.15,0 \"Mournhold, Patio del Templo\"\r\n\t\"Goval Ralen\"->AiWander 512 0 0 40 20 20 0 0\r\n\tif ( MatchMakeGoval == 6 )\r\n\t\tif ( Random 100 > 33 )\r\n\t\t\tset MatchMakeGoval to 9\r\n\t\telse set MatchMakeGoval to 8\r\n\t\tendif\r\n\tendif\r\n\tif ( MatchMakeGoval == 5 )\r\n\t\tif ( Random 100 > 85 )\r\n\t\t\tset MatchMakeGoval to 7\r\n\t\telse set MatchMakeGoval to 8\r\n\t\tendif\r\n\tendif\r\n\tif ( MatchMakeGoval == 4 )\r\n\t\tif ( Random 100 > 50 )\r\n\t\t\tset MatchMakeGoval to 7\r\n\t\telse set MatchMakeGoval to 8\r\n\t\tendif\r\n\tendif\r\n\tset MatchMakeSwitch to 4\r\nendif\r\n\r\n\r\nEnd MatchMakeGoval"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MatchMakeSunel",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 778,
+      "variables_length": 5
+    },
+    "variables": "KLUv/QBYSQAABQAAAEZhdGUA",
+    "bytecode": "KLUv/QBYNQkAQk87OUBv0wEkB4NdnSFAPvDrQDolAYWov7InF1hTfRWxKnkZH/iIcuh15xmCyOT0BxowwUDYX//DLX6Sdv/rp8Iu7IO9vv7g6ql2yJGK0GJDWExsgAsGNb3xC8FP6xt2+W6cbx56+rSsBrW82BXg1KGzrLXu0NOqkiPKgOuMvPjZjeH9RLnTwLZjLylJQLiQTbHggBBR8bA8p68NPX1iceXmS9H4y/lGtMIIxF6YSXgrsJgTFFtKyEpKHxcSC5kQNb9hmKoGtXjBidbgpl64HvjpK9iFJA7luTrL2hON30ZFl3E3TzTeTUBrgp9KidEEFABYq4jkogECCUHMAoA2METFlqvaDHow9nMUYZdNd4Gx0N03am4qZhEidl2oxVN/1mxLCs8n",
+    "text": "Begin MatchMakeSunel\r\n\r\nshort Fate\r\n\r\nIf ( MatchMakeSwitch == 4 )\r\n\tStopScript MatchMakeSunel\r\nendif\r\n\r\n;if he's dead, make sure this doesn't continue\r\n\r\nif ( GetDeadCount \"Sunel Hlas\" > 0 )\r\n\tStopScript MatchMakeSunel\r\nendif\r\n\r\n\r\n\r\nIf ( MatchMakeSwitch == 1 )\r\n\t\"Sunel Hlas\"->PositionCell 700.13,-1140.73,284.33,131.8 \"Mournhold, Barrio Paraíso\"\r\n\tset MatchMakeSwitch to 2\r\nendif\r\n\r\nif (MatchMakeSwitch == 3)\r\n\t\"Sunel Hlas\"->PositionCell 5.56,430.66,-306.69,180 \"Mournhold, Comerciante\"\r\n\tset fate to Random 100 \r\n\tif ( MatchMakeSunel == 6 )\r\n\t\tif ( fate > 33 )\r\n\t\t\tset MatchMakeSunel to 7\r\n\t\t\t\"Marena Gilnith\"->PositionCell 141.978,343.881,-34.290,137.5 \"Mournhold, Comerciante\"\r\n\t\t\tSet MatchMakeSwitch to 4\r\n\t\t\treturn\r\n\t\tendif\r\n\tendif\r\n\tif ( MatchMakeSunel == 5 )\r\n\t\tif ( fate > 85 )\r\n\t\t\tset MatchMakeSunel to 7\r\n\t\t\t\"Marena Gilnith\"->PositionCell 141.978,343.881,-34.290,137.5 \"Mournhold, Comerciante\"\r\n\t\t\tset MatchMakeSwitch to 4\r\n\t\t\treturn\r\n\t\tendif\r\n\tendif\r\n\tif ( MatchMakeSunel == 4 )\r\n\t\tif ( fate > 50 )\r\n\t\t\tset MatchMakeSunel to 7\r\n\t\t\t\"Marena Gilnith\"->PositionCell 141.978,343.881,-34.290,137.5 \"Mournhold, Comerciante\"\r\n\t\t\tset MatchMakeSwitch to 4\r\n\t\t\treturn\r\n\t\tendif\r\n\tendif\r\n\tSet MatchMakeSunel to 8\r\n\tset MatchMakeSwitch to 4\r\nendif\r\n\t\r\n\t\r\n\r\nEnd MatchMakeSunel"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MatchMakerTimer",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 564,
+      "variables_length": 20
+    },
+    "variables": "KLUv/QBYwQAAFAAAAHRpbWVyZGF5AGRheXNnb25lYnkA",
+    "bytecode": "KLUv/QBYHQoAFhFBOWBV1AEwVAYAoI80AFg+GDFfAC1UIwRjtPWzGReRgAmi1QRQ80z9As16dMqCw82y+iFGoq6tJWEypTAAMAA0AO+RUK+4b1MZn9P5XY+vYUebWWwSFYngcF0+p9us4jFNRHqMAoRNRi5HQm51Q+bXECDqlthQ4w8CDTXRZ/aOKnWGEVe1zpYqZiBygoKQ+6RhxwW/qpng3Ncrlz9+tylmjJmKe1OlFGll6gXw9j9eN2ufc+nMS0dnAzNBOCwTHquKkJRG2jpuo/5dZh+j9MDlrynSdhHdHTu2gv2M53j3lh4wM3M+Anh0NDAz5MOb04lNUkQjabiBDTverkJMpNUdwGVdCRQXAICxQF+G/QjxkgdUgjdv5LjgTOHgYFMxCEWmskK9D/HbObFSR0IGzxA4Aof2cSWnK+ECdVxI3eLbJhk=",
+    "text": "Begin MatchMakerTimer\r\n\r\nshort timerday\r\nshort daysgoneby\r\n\r\nif ( GetJournalIndex MS_MatchMaker == 118 )\r\n\tStopScript MatchMakerTimer\r\nendif\r\n\r\nif ( daysgoneby == 0 )\r\n\t\tset timerDay to Day\r\n\t\tset daysgoneby to 1\r\nendif\r\n\r\nif ( timerDay != Day )\r\n\t;presumably it went up...\r\n\tset daysgoneby to daysgoneby + 1\r\n\tset timerDay to Day\r\nendif\r\n\r\nif ( GetPCCell \"Mournhold, Godsreach\" == 0 )\r\n\tif ( daysgoneby > 2 )\r\n\t\tif ( MatchMakeSwitch == 0 )\r\n\t\t\tset MatchMakeSwitch to 1\r\n\t\t\t\"Marena Gilnith\"->PositionCell 620.13,-1160.73,284.33,189.1 \"Mournhold, Barrio Paraíso\"\r\n\t\t\tif ( GetJournalIndex MS_MatchMaker == 110 )\r\n\t\t\t\tStartScript MatchMakeGoval\r\n\t\t\telseif ( GetJournalIndex MS_MatchMaker == 100 )\r\n\t\t\t\tStartScript MatchMakeSunel\r\n\t\t\telse \r\n\t\t\t\tStartScript MatchMakeFons\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( daysgoneby > 3)\r\n\tif ( MatchMakeSwitch == 2 )\r\n\t\tJournal MS_MatchMaker 118\r\n\t\tset MatchMakeSwitch to 3\r\n\t\t\"Marena Gilnith\"->PositionCell -3328.02,280.33,85.97,0 \"Mournhold, Gran Bazar\"\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\n\r\nEnd MatchMakerTimer"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "Mercenary_Calvus",
+    "header": {
+      "num_shorts": 5,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 722,
+      "variables_length": 74
+    },
+    "variables": "KLUv/QBYHQIA4sQPFKA1bUS2v+z9X1PbXdyyKer//2tSVruv90YqceeOPxeyYm5A2UGskNa82JxBgEixRbqYZcwjCS7Lpjkk2hYCAA==",
+    "bytecode": "KLUv/QBYHQ0AtpdTPkBtkw4P7ybGscGqyT/DMAwjpghggxoJaBPVxrCNWECFInpovAjH7mvddUB1r5zgiOdkjuG//CJaYndbspMMPgBCAEEA1sYvXJoKFtijqSOwn/w0/QMe+YZN2hGCzYtWGK1QaNhFb+uq3Qjq8FlXD6VHDtQh+xkaI/o0PZ46tN9uCxHQ7m4ED7uU3Y0l5KWvM4ee31MPK/yiS880HAuXygGxJuVSYbQSMY8gqF9MoHxwwH4RZBhJB5LBJ+kYMlotunGONWcJnILHCmpiW8Yu49K3ZQ41ua0adjo7sSWdzk7EDzK6dAAE7Cfxg5YYI4qQb/tUu6yaWHZtKAFiAfm2rdq1nayBDbZhBKFOkFPMRQJzCR2WIkNDhgWRlBWOywaLgqVi4bBsPiYCLiL1sBnKt41UOykbWNhvaXXNrGom0Eqz+aB4dESNS8doyLQ8Xh8AZiI/hBl6Qyr4wvWjFD3lHXh8jRbzLpgLYiKIC3JEwSkbm9zA3J0NVAsImFECMGQXOCdc2CF8u9oVQAGhxqIm00JSfLojwCNXNR5R5j3FzAM=",
+    "text": "Begin Mercenary_Calvus\r\n\r\n;local script\r\n;note: make sure Mercenary has Hello 0\r\n\r\n\r\nshort noLore\r\nshort companion\r\nshort contract_Calvus\r\nfloat minimumProfit\r\nfloat timer\r\nshort distanceCheck\r\nshort isdead\r\n\r\n\r\n\r\nif ( MenuMode == 1 )\r\n\tReturn\r\nendif\r\n\r\n\r\nif ( gethealth < 1 )\r\n\treturn\r\nendif\r\n\r\nif ( isdead == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( ondeath == 1 )\r\n\tset isdead to 1\r\n\tset MercenaryNear to 0\r\n\treturn\r\nendif\r\n\r\n;this section handles getting rid of Calvus during the Karrod duel\r\nif ( MercenaryNear == 0 )\r\n\tif ( GetDistance \"King Hlaalu Helseth\" <= 2080 )\r\n\t\tset MercenaryNear to 1\r\n\tendif\r\nelseif ( MercenaryNear == 1 )\r\n\tif (GetDistance \"King Hlaalu Helseth\" > 2080 )\r\n\t\tset MercenaryNear to 0\r\n\tendif\r\nendif\r\n\r\n\r\n;this section handles changes in state when Calvus leaves a contract, either because the contract expires, or because the player has taken Calvus' stuff\r\n\r\nif ( GetJournalIndex Merc_Calvus_Quit < 1 )\t\t;if Calvus has already quit, don't do this\r\n\r\n       if ( Contract_Calvus == 1 )\t\t\t\t;if Calvus doesn't have a contract, don't do this\r\n\r\n              if ( minimumProfit < 0 )\t\t\t\t\t;handles Calvus quitting because player took his stuff\r\n \r\n                \tAiWander 128 6 0 40 30 20 0 0 0 0 0 0\t;pushing this AI package on removes the follow package\r\n\t\t\t\tSet Companion to 0\r\n                \tStopScript Contract_Calvus\r\n                    Set Contract_Calvus to 0\r\n\t\t\t\tForceGreeting\r\n\t\t\t\treturn\r\n\t\t\telse\r\n\r\n              \t\tif ( Contract_Calvus == 0 )\t\t\t;handles Calvus after a contract expires\r\n\r\n\t              \t\tAiWander 128 6 0 40 30 20 0 0 0 0 0 0\t;pushing this AI package on removes the follow package\r\n\t\t\t\t\tSet Companion to 0\r\n\r\n          \t          if ( GetJournalIndex Merc_Calvus < 10 )\r\n\t                    \tJournal Merc_Calvus 10\t\t;tells player the first mercenary contract is expired\r\n\t                    else\r\n\t                    \tJournal Merc_Calvus 20\t\t;tells player the most recent mercenary contract is expired\r\n\t\t\t\t\tendif\r\n\r\n                    endif\t\r\n\r\n              endif\r\n\r\n       endif\r\n\r\nendif\r\n\r\nif ( companion == 0 )\r\n\treturn\r\nendif\r\n\r\n\r\nif ( timer < 3 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\treturn\t\r\nendif\r\n\r\nif ( GetDistance Player < NPCVoiceDistance )\r\n\tif ( GetDistance Player < 500 )\r\n\t\tset distanceCheck to 0\r\n\tendif\r\n\tset timer to 0\r\n\treturn\r\nendif\r\n\r\nif ( distanceCheck == 0 )\r\n\tSay \"Vo\\I\\M\\Flw_IM001.mp3\" \"¿A dónde vas?\"\r\n\tset distanceCheck to 1\r\nendif\r\n\r\n\r\nend Mercenary_Calvus"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MerynScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 170,
+      "variables_length": 34
+    },
+    "variables": "KLUv/QBYMQEAIgAAAG1pc3Rha2VzAG5vbG9yZQB0aW1lcgBtaXNzQ291bnRlcgA=",
+    "bytecode": "KLUv/QBYnQQAwgggKKBFjQH//wkG4DqoymsNAHlZlpIFPjx6FGFIfgG7glfWDcQQsEuITCm2W7uQUcr3S+axsmCeFSuflIemCdforJ52oEsvgx+UQTv1fAu06yrCAUQN6ZOjYD/Q3YF6DU+ooZ1oymfJCOWLTCQQQ3UXQF0h8ONmhvRpujv1Zj9tNwEFAEhIwcKlsZJ8TGEllyoD",
+    "text": "begin MerynScript\r\n\r\nfloat timer\r\nshort mistakes\r\nfloat missCounter\r\nshort nolore\r\n\r\nif ( MenuMode == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex \"MS_Performers\" == 10 )\r\n\tset timer to timer + GetSecondsPassed\r\n\tif ( timer >= 120 )\r\n\t\tJournal \"MS_Performers\" 20\r\n\tendif\r\nendif\r\n\r\nif ( mistakes == 1 )\r\n\tset missCounter to missCounter + 1\r\n\tset mistakes to 0\r\n\tMessageBox, \"¡Has cometido un error!\"\r\nendif\r\n\r\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "MuseumScript",
+    "header": {
+      "num_shorts": 37,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 3469,
+      "variables_length": 433
+    },
+    "variables": "KLUv/QBY1QgAdtc9HpAlSRv//7+20iwRGU1oy0aSEEubcKzMu3Z3d7nRDjMANQA0AJjj8mg6j5yslJe43RyaN/VEvYMVZ8frxIZz1Gh31A9N8+LAuhJN+3izjo3os4fPVwEoEFdN7JlpYkeljWK5emJa6FzLJQIGbX5QxI5yTMAvxa7OV+uCDanjJdp4aKqC8JWPEI4qB+8E6RRTFPbeZgQCQ118wc4j80MX33RikpmELj5qO4UZykGun+U4wSIsCdvvGI/LLfWz42wxDiU4mgEDAgqdtESPsM6be0ogNwOa3ilAadHFrgzB/FguvqoZtjtHzZY7MKdsgWyyEQQZB7VBBwsAeAxNt9Ehcwam8QKLMmKG+c+PXUvIW0sN6TybplVQ",
+    "bytecode": "KLUv/QBYFSQAmkGQDD5QjdIBZCLOsjNLzMzMzCwxQyGQuHfS2EnuBuTulqScjkaAF9gA7zusr9JCEILdt/RX+3Z8QloT9lAnu4hetrkAtwC1ABzL1nel0CYx2rPWUaMSzNrJfalWr3ispVxBsaMFUdACPGuvl7QVcsRClnzl3JevVqt8vNUdrdMqroX5CADgqQhWXlilcpJ4QxH6HBMAF8+aN4ptSd6XOkK9VzL/6vBy0D9v3uQFy2AZDfJBWqB8DniQFxbsWYuQ+7IZVtcFjszJg4QAIfcKAeMFxX5weaHHC6f39bQV0plZ0SEXAGAYvh/lCoNhHCQECGnBPjMaw3CQFxYoz5qFhQaJkC9F6eTqSQf9rT6PEwMbzlM2PB1lRjY0njVrKY3W9LLxoxMYUtwrUlQXyFeS9GkUiCgNqU+rj4BRj6gLet6el2Kzx0kBAs+aSq5USj59Cy+kckat8HG+FOS61XeQEMh41tT7qbQr+fRB17wbUgTEh7dbfUoRvgg5SpfOkgYZA561lHe5j5DhhX4p9IkdraZkgIBnbV2K2pLKUf+SkE3xegCheCeI8va8bo44JgIwnjVu61NUKckBylXKxvSXuw+UAx7P2oWYolnrNX6mCpIidI6JB+ZZWyHgS+l/fHIhCzCcZ02da+xO8sLlSFtCnnK0DkLrTX2U3QcKZ/Os9VtwVwkZP+sWcp+IR9m5brTJjeZZ06feLKnOtYN5UT163BKkUS19OZBA0/GsxRSSOsvvNSFBYkexJfXXweER1S35ypr39NPpIU9HJxyZZ41VpZMdDtYoJeWm0qVznVIfKBkDz9pkNe8G6OBF4UmWFYxZFXTXQl37VweTGTF51lokZeGYnFLU5/NfWULAwCSftZ0crKAORhUZMpODDG3UnhlJd31xrRbLtbPJnJA8axtPWSVduSuoogFCggA6pdQFsqQyR4rQ/eLPjCAYedY4JO/reHHNrh5NyYjIs9YO+omK0g0OOqwoFbFJkZBnrXM5EyqZK0pKaUpCQJ61mMJ6VemAL/32dYJcXNR6jgnIxwg4uZ22ohqDxouuRxDzVr/JjwPP2vdGE+7U+oC5qDF8QpAxNCMjJE0yzAHQIhE5ET0RpEClCBE0I8GKoqTw9GFDzbAEC4LaeBZ67m7iAH2WWadIrnCuYe7PfmUkB7PfuH7PhHDXJEh79p6OH3yUvB1VcytrIKaoqQcPPxXmKCgt1WtBACPTWkKn0XjiBrDtoUKjoxnRoIJxRONJK59ZI9Qpn2U7pfhj6L4MdXMrqqQHWRcNRC+TCtGQB0APN3dPOHey/cDYMny+4W2qHUMYo2h6TfJCI55TSXt+4vszDeZqoEvgf05MSJGEPxTuhkGyfsyJc4YCBROCRHnJGCCeeNGH3EyJKEMS/xNFGprWMWHxNTiKCa1nq1EiiXGCktu7UNl7yQLWN6XUn6jWUgjeLlM4e4lNbrzwDnh5afrlIXkjdi4eVzjI+xsVuRrQnJq1kFbJhH4wHHiogBL2mM5J2BIEtjYgc4VEFUit62KK8TlPpDZgUQU=",
+    "text": "Begin MuseumScript\r\n\r\nshort eleidonsward\r\nshort lordsmail\r\nshort saviorshide\r\nshort bootstenpace\r\nshort ebonymail\r\nshort bootsapostle\r\nshort helmbloodworm\r\nshort aurielshield\r\nshort bootsblinding\r\nshort bittermercy\r\nshort umbrasword\r\nshort chrysamere\r\nshort daggerfang\r\nshort aurielbow\r\nshort velothjudgment\r\nshort macemolagbal\r\nshort bowshadows\r\nshort dragonbone\r\nshort goldbrand\r\nshort helmbearclaw\r\nshort iceblade\r\nshort ringphynaster\r\nshort skullcrusher\r\nshort spellbreaker\r\nshort staffhasedoki\r\nshort staffmagnus\r\nshort ringvampiric\r\nshort ringwarlock\r\nshort maceslurring\r\nshort bipolarblade\r\nshort stendarhammer\r\nshort robelich\r\nshort dagsym\r\nshort MuseumCheck\r\nshort nolore\r\nshort itemcount\r\nshort PCThief\r\n\r\n\r\n\r\n\r\nset itemcount to 0\r\n\r\nif (eleidonsward == 0)\r\n\tif player->(GetItemCount \"towershield_eleidon_unique\")  == 1\r\n\t\taddtopic \"Pupilo de Eleidon\"\r\n\t\tset eleidonsward to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( lordsmail == 0 )\r\n\tif player->(GetItemCount \"lords_cuirass_unique\")  == 1\r\n\t\taddtopic \"Coraza del Señor\"\r\n\t\tset lordsmail to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( saviorshide == 0 )\r\n\tif  player->(GetItemCount \"cuirass_savior_unique\") == 1\r\n\t\taddtopic \"Coraza de la piel del Salvador\"\r\n\t\tset saviorshide to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( bootstenpace == 0 )\r\n\tif player->(GetItemCount \"tenpaceboots\") == 1\r\n\t\taddtopic \"Botas de las Diez Leguas\"\r\n\t\tset bootstenpace to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( ebonymail == 0 )\r\n\tif player->(GetItemCount \"ebon_plate_cuirass_unique\") == 1\r\n\t\taddtopic \"Cota de Malla de Ébano\"\r\n\t\tset ebonymail to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( bootsapostle == 0 )\r\n\tif player->(GetItemCount \"boots_apostle_unique\") == 1\r\n\t\taddtopic \"Botas del Apóstol\"\r\n\t\tset bootsapostle to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif (  helmbloodworm == 0 )\r\n\tif player->(GetItemCount \"bloodworm_helm_unique\") == 1\r\n\t\taddtopic \"Yelmo Gusano de la Sangre\"\r\n\t\tset helmbloodworm to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( aurielshield == 0 )\r\n\tif player->(GetItemCount \"ebony_shield_auriel\") == 1\r\n\t\taddtopic \"Escudo de Auriel\"\r\n\t\tset aurielshield to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( bootsblinding == 0 )\r\n\tif player->(GetItemCount \"boots of blinding speed[unique]\") == 1\r\n\t\taddtopic \"Botas de Velocidad Cegadora\"\r\n\t\tset bootsblinding to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( bittermercy == 0 )\r\n\tif player->(GetItemCount \"spear_mercy_unique\") == 1\r\n\t\taddtopic \"Lanza de la Piedad Amarga\"\r\n\t\tset bittermercy to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( umbrasword == 0 )\r\n\tif player->(GetItemCount \"longsword_umbra_unique\") == 1\r\n\t\taddtopic \"Espada Umbra\"\r\n\t\tset umbrasword to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( daggerfang == 0 )\r\n\tif player->(GetItemCount \"dagger_fang_unique\") == 1\r\n\t\taddtopic \"Colmillo de Haynekhtnamet\"\r\n\t\tset daggerfang to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( aurielbow == 0 )\r\n\tif player->(GetItemCount \"ebony_bow_auriel\") == 1\r\n\t\taddtopic \"Arco de Auriel\"\r\n\t\tset aurielbow to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( velothjudgment == 0 )\r\n\tif player->(GetItemCount \"daedric warhammer_ttgd\") == 1\r\n\t\taddtopic \"Juicio de Veloth\"\r\n\t\tset velothjudgment to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( macemolagbal == 0 )\r\n\tif player->(GetItemCount \"mace of molag bal_unique\") == 1\r\n\t\taddtopic \"Maza de Molag Bal\"\r\n\t\tset macemolagbal to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( bowshadows == 0 )\r\n\tif player->(GetItemCount \"longbow_shadows_unique\") == 1\r\n\t\taddtopic \"Arco de las Sombras\"\r\n\t\tset bowshadows to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( dragonbone == 0 )\r\n\tif player->(GetItemCount \"dragonbone_cuirass_unique\") == 1\r\n\t\taddtopic \"Coraza de Hueso de Dragón\"\r\n\t\tset dragonbone to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( goldbrand == 0 )\r\n\tif player->(GetItemCount \"katana_goldbrand_unique\") == 1\r\n\t\taddtopic \"Marca Dorada\"\r\n\t\tset goldbrand to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( helmbearclaw == 0 )\r\n\tif player->(GetItemCount \"helm_bearclaw_unique\") == 1\r\n\t\taddtopic \"Yelmo de Oreyn Garra de Oso\"\r\n\t\tset helmbearclaw to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( iceblade == 0 )\r\n\tif player->(GetItemCount \"claymore_iceblade_unique\") == 1\r\n\t\taddtopic \"Sable de Hielo del Monarca\"\r\n\t\tset iceblade to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( chrysamere == 0 )\r\n\tif player->(GetItemCount \"claymore_chrysamere_unique\") == 1\r\n\t\taddtopic \"Chrysamere\"\r\n\t\tset chrysamere to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( ringphynaster == 0 )\r\n\tif player->(GetItemCount \"ring_phynaster_unique\") == 1\r\n\t\taddtopic \"Anillo de Phynaster\"\r\n\t\tset ringphynaster to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( skullcrusher == 0 )\r\n\tif player->(GetItemCount \"warhammer_crusher_unique\") == 1\r\n\t\taddtopic \"Aplastacráneos\"\r\n\t\tset skullcrusher to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( spellbreaker == 0 )\r\n\tif player->(GetItemCount \"spell_breaker_unique\") == 1\r\n\t\taddtopic \"Rompehechizos\"\r\n\t\tset spellbreaker to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( staffhasedoki == 0 )\r\n\tif player->(GetItemCount \"staff_hasedoki_unique\") == 1\r\n\t\taddtopic \"Bastón de Hasedoki\"\r\n\t\tset staffhasedoki to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( staffmagnus == 0 )\r\n\tif player->(GetItemCount \"staff_magnus_unique\") == 1\r\n\t\taddtopic \"Báculo de Magnus\"\r\n\t\tset staffmagnus to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( ringvampiric == 0 )\r\n\tif player->(GetItemCount \"ring_vampiric_unique\") == 1\r\n\t\taddtopic \"Anillo Vampírico\"\r\n\t\tset ringvampiric to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( ringwarlock == 0 )\r\n\tif player->(GetItemCount \"ring_warlock_unique\") == 1\r\n\t\taddtopic \"Anillo del Warlock\"\r\n\t\tset ringwarlock to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( maceslurring == 0 )\r\n\tif player->(GetItemCount \"mace of slurring\")  == 1\r\n\t\taddtopic \"Maza de la Difamación\"\r\n\t\tset maceslurring to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( bipolarblade == 0 )\r\n\tif player->(GetItemCount \"Bipolar Blade\")  == 1\r\n\t\taddtopic \"Espada Bipolar\"\r\n\t\tset bipolarblade to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\naddtopic \"Martillo de Stendarr\"\r\n\r\nif ( robelich == 0 )\r\n\tif player->(GetItemCount \"robe_lich_unique\")  == 1\r\n\t\taddtopic \"Túnica del Liche\"\r\n\t\tset robelich to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\nif ( dagsym == 0 )\r\n\tif player->(GetItemCount \"glass dagger_symmachus_unique\")  == 1\r\n\t\taddtopic \"Daga de Symmachus\"\r\n\t\tset dagsym to 1\r\n\t\tset itemcount to ( itemcount + 1 )\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nStopScript MuseumScript\r\n\r\n\r\n\r\n\r\nEnd MuseumScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "PlagueWarning",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 140,
+      "variables_length": 7
+    },
+    "variables": "KLUv/QBYWQAABwAAAGRvb25jZQA=",
+    "bytecode": "KLUv/QBY9QMAkkgdI6A3Hf////9c45K0XQG7vyI8CTlaj+d+cCfmb+9QkndiokkZmbnkQnCC6TKAqNQ1x7qveVLIEUitlPrbRw/r8p91u7sx/7mE1aX1SGL3n5vDYbre9hwyY+CCwYOh4Abh/aRLoayZbFiQpDJw0xjTeQGkgoiQAQDXylQU",
+    "text": "Begin PlagueWarning\r\n\r\nshort doonce\r\n\r\n\r\nif ( doonce == 0 )\r\n\tif ( GetDistance Player <= 256 )\r\n\t\tMessageBox \"Un hedor rancio te envuelve. Este no es el hedor de la muerte... ahí hay otra cosa.\"\r\n\t\tset doonce to 1\r\n\tendif\r\nendif\r\n\r\n\r\nEnd PlagueWarning"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "SadriThief",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 377,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYHQkAxtA/N1DlpgN4WFuOa4gjZihRVQQFNYBhIx6QpDcJEFE7BVBoGKM3zTjI/gSoZnti5Z4KgJCbxfWCTAExADAALgAqKygkD+ASALlYBBsMjuqPfAGxDL6XmHZ817RqNQYa+iNXuMCB7x4hlsGMiE2rdtspVatciwIHzskhEMsg7U2rtj2X+qNF9Z2od8iMY9ldV/JogK6Us4cQp5PomzwrsE4Ccpoi9Tx+GTmUaZXXGH4GPe9/tgyufhldIrsfGI79cHYdVU/Pk+JRBpkepnL6RK2NZJNCAe6gysktojJ2lRaveuQ5+7lEWTQ97+G5h2yMBGuk07lMNhoJiIqXgjmAHFUDCwAbKwZvA7iK6dAIDU8Zc5oLWhx+oB+eF4oO4SNzrTID",
+    "text": "Begin SadriThief\r\n\r\n\r\n\"EX_MH_door_02_sadri\"->Lock 90\r\n\"ordinator_mh_sadri\"->PositionCell 37.592,141.316,-274.898,85.9 \"Mournhold, Mansión Sadri\"\r\n\"ordinator_mh_sadri\"->sethealth 0\r\n\"ordinator_mh_sadri\"->removeitem \"ebony scimitar\" 1\r\n\"in_MH_wall_01_sadri\"->Disable\r\n\"Golena Sadri\"->Disable\r\n\"Alvan Llarys\"->PositionCell 704,1891,250,233.9 \"Mournhold, Barrio Paraíso\"\r\n\"Tadera Andules\"->PositionCell -3203.457,11987.781,340.149,67.1 \"Viejo Mournhold: Alcantarillados Residenciales\"\r\n\"Tadera Andules\"->sethealth 0\r\nStopScript SadriThief\r\n\r\n\r\n\r\nEnd\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "Shunari_Plague",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 395,
+      "variables_length": 20
+    },
+    "variables": "KLUv/QBYwQAAFAAAAG5vbG9yZQBjdXJlZABkb29uY2UA",
+    "bytecode": "KLUv/QBY7QcAAk41NmBNmgOhcGSgCftmJQiCCbAMHEq7drb3QqwHvf1SCwi0ngINwhplGHhJAirRGTzsgN3dupEkAd0NL/OuudySg0Rr0ePzaTeKBExMh1G/5vLh6yflPG2oNJx3DcotYdu5qsVtrZ7rtSqMovhCZTHnYhnWHG9U6+KSKTjJ+AjhMACxWJSHzoUQpQblQ9dPntJ7bMRB9UDcwqibcTYA+DFlukDUL0E+hWlpGEnmKX00mQ67n8ScUgKoX8NYIjFneM00KFtxcb4sLIOx0cTqcWT6QPdrrTsCDgDVEMLVzkYwEoNLYV2wNHMC89LgBBioQQBYHQgCc5UgeEClBw==",
+    "text": "Begin Shunari_Plague\r\n\r\nshort nolore\r\nshort cured\r\nshort doonce\r\n\r\n;for MS_CrimsonPlague\r\n; disable her until she's needed\r\n\r\nif ( GetJournalIndex \"MS_CrimsonPlague\" < 80 )\r\n\tDisable\r\nendif\r\n\r\nif ( GetJournalIndex \"MS_CrimsonPlague\" == 80 )\r\n\tif ( GetDisabled == 1 )\r\n\t\tEnable\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex \"MS_CrimsonPlague\" == 170 )\r\n\tif ( GetDisabled == 0 )\r\n\t\tDisable\r\n\tendif\r\nendif\r\n\r\n;moves her to Temple Gardens after initial meeting\r\n;checks to make sure she's not dead, in case player felt like killing her\r\n\r\nif ( GetJournalIndex \"MS_CrimsonPlague\" == 105 )\r\n\tif ( GetDeadCount \"Shunari Eye-Fly\" == 0 )\r\n\t\tif ( doonce == 0 )\r\n\t\t\tPositionCell 961.706,-2534.809,-25.316,170.9 \"Viejo Mournhold: Jardines del Templo\"\r\n\t\t\tset doonce to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n;checks to see if Shunari has common disease\r\n\r\nif ( GetJournalIndex \"MS_CrimsonPlague\" >= 100 )\r\n\tif ( cured == 0 )\r\n\t\tif ( GetCommonDisease == 0 )\r\n\t\t\tJournal MS_CrimsonPlague 110\r\n\t\t\tModDisposition 50\r\n\t\t\tset cured to 1\r\n\t\t\tReturn\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\nEnd Shunari_Plague"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "SothaImperfectDoor",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 110,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYXQMAkoYYIrAnHQyzJEmSZCB2S0b2YnEIWrqxGUubaFO3SaMCBZhwkwy20YgGduBOYXfo81HPndy2VDFniiuQVbvIq3O2nm310TwTd0BXeEpvDG2sNgwC2VFkucBODE/piLAcAU7ubgUBAFpQhCg=",
+    "text": "begin SothaImperfectDoor\r\n\r\n;door can only be opened after imperfect dies\r\n\r\nif ( Onactivate == 1 )\r\n\r\n\tif ( getDeadCount \"Imperfect\" == 0 )\r\n\t\tMessageBox \"La puerta no se abrirá. No mientras viva el Imperfecto.\"\r\n\telse\r\n\t\tactivate\r\n\tendif\r\n\r\nendif\r\n\r\n\r\nend"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "SothaOilLever",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 318,
+      "variables_length": 11
+    },
+    "variables": "KLUv/QBYeQAACwAAAHN0YXRlAG1vdmUA",
+    "bytecode": "KLUv/QBYHQcAEg8yLXBp0wH8//////8nEaKk7aIWekT76GW3ylBNrNsBzpj4dRa0pWYpgTa2Sm8pA6q6ZA40hjbMAD24EL2WLIXqKKHcBsATrIYDuxEgbnANWbQFoIrnKzXqkqmN4Wg8s5TlimcaZcoo83zlirqoKrSR6egIslvKF+70rrQ7UxI/9yZV/EpAribf6Myxp/ODNuEOfuCqco5v6Vw5fKGFHkRfWuoTVOSvkzba6QtJhZaO89zgrSDyxVIGOWKjiWnz/PF4E4icYcoy9SAIACSTga5AE5RinPAGiKYRMsO0ffIITwo=",
+    "text": "begin SothaOilLever\r\n\r\n;moves oil bridge, checks state of bridge local state \r\n;sounds should be tagged in animations\r\n\r\nshort state\t\t;the state of the lever, 0 down, 1 up\r\nshort move\t\t;tells the lever and door to move\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\r\n\tif ( player->getstrength < 100 )\r\n\t\tmessagebox \"La palanca está tan oxidada que no se mueve. Nadie posee la fuerza suficiente como para hacerlo.\"\r\n\t\treturn\r\n\telse\r\n\t\tset move to 1\r\n\tendif\r\n\r\nendif\r\n\r\nif  ( move == 1 )\r\n\t\r\n\t;animate the lever\r\n\tif ( state == 0 )\r\n\t\t\tplaygroup \"idle2\"\r\n\t\t\tset state to 1\r\n\telse\r\n\t\t\tplaysound \"LockedDoor\"\r\n\t\t\tset move to 0\r\n\t\t\treturn\r\n\tendif\r\n\r\n\t;animate the bride\r\n\tif (  \"act_sotha_oilbridge\".state == 0 )\r\n\t\t\t\"act_sotha_oilbridge\"->playgroup \"death1\"\r\n\t\t\tset  \"act_sotha_oilbridge\".state to 1\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "SothaSilTeleport",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 123,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBY+QMAewAAAAYBAQkgWCAQID09IDEkAQkBAhAPY29uanVyYXRpb24gaGl0DAEGcGxheWVyBRAAAEjCAAD4wgAAFMIAALRCJ1NvdGhhIFNpbCwgU2Fsb25lcyBFeHRlcmlvcmVzIEludW5kYWRvcxwQEFNvdGhhU2lsVGVsZXBvcnQBAQ==",
+    "text": "begin SothaSilTeleport\r\n\r\n;global script that teleports the player to sotha sil flooded halls\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nplaysound \"conjuration hit\"\r\nPlayer->PositionCell -50, -124, -37, 90, \"Sotha Sil, Salones Exteriores Inundados\"\r\n;Journal TR_SothaSil 20\r\n\r\nstopscript SothaSilTeleport\r\n\r\n\r\n\r\nend"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "Sotha_Alma",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 2416,
+      "variables_length": 22
+    },
+    "variables": "KLUv/QBY0QAAFgAAAHN0YXRlAE9uUENIaXRNZQB0aW1lcgA=",
+    "bytecode": "KLUv/QBYlSYA2lRQD0Igj5MOIQIWUkGERQDACASCFAwMFoANwjQK6Eb2CrJy24DbtsndpEuG9h4FHUB5HYEUj9roEAVYV6ekc9ZxOh+ucbcBAdYA2wDaoT/rUk+9KC+v4gP9mtdTr7y2F0ttTe7UXS/DdUqSVxqf1Tt/ulouvNr4Wknbe5JBETKyKs+Ki6sW1JWeIJp8FggmKfBo4OGAcsHBOCKcOpDSkWEgthEC6ng6BjABbNPxHECGSbZBtZhP9Mhval8skZsBSoNqQcHoiIC8wntdFHLQ9DkUSzmCDab5hmPTuUZGQ7INioFHQ36jwTSdjucVnmHyHQEoF7MtCETy1h2NLlwteOEKGAHKRecjI88w2enAJ1dUNFmuxFegvwBAZ8JHLNydYpFyBTNmZBx8KCqajLLSwcMAaoVnZORUjJQLYEzDNuyB5yMjp57yDWOaTGYzCvxarbtsH5K8clloAl3jdQ5DGPl4nVn0cxFLuvbkUr94bd/lemoLgqXe2XtZvzy80l6nrpd0l5ir5Oeu8ByecR/Us/UmjPk1H7m9pqJHmNeYtO7X/E6plsLGPTpbMO074+pN/dy35BU7/WjTm6bcs4t6tetrnvKJrvCm1hm5nVVeSbV2nk/YBwQA03RANkBIKIzIUCQ612AbDy//kEt6pMfMcy+Hl1fwoZwbw8N1d/GF4G42eW9oJ/fo2jo6O55nyC6W2gO9birPObcH0ys6JPlHv9kl6zEqOsfzjGtpySuekefjde19W9L78IojOap1ec3HvVzJz637digy3EvEToSMrEpFFng06NzCHYdW2pIeacPnUDJSnoAxDQfTdEQ2IiUyFImPCPPaJW+CLM8qL/9g+Nlr9Gd93bXZKQmqdJBFsS82edTWplO/V4vcGbW9/qiGS4bXm64WJkVuetNU63S16HVKFb2VRR/p7N58Vu/oKvpa1/ZmPPV+tOQ648twLcmkCAkJqSS709VTrnss9cpHDanoDM/xe7VcMoR7tehVXj3rO6O+1Arhc9ytX3mdGwOMsQ3baIBwzz0SzoEhRSbjkaFeaDwdTEOAcbBNp+N5ALZRecWhN9mpi4qg6etuah1djb8mHJ3Lo8frcg9VvHrxnGuWep/TE2biwxhHxe3F63Bdg0pT7jnaLNI3c3gFdTZb58hS63wdeszk7fbBr8WFT3KDgX19vvKcuGd5wRY3vLzifiN5vZNXemq2LrVn3Gdd+6NQRy+eWZ47n7ziXpYrpN8p93G/kl0sdW+Lyy6WIruoHz1Hck+WHL/uzSxrHe61F8Zlu317ZO2Tr6pX8r2kk0jPTqfc934CXqhhMEgMQggZCUQCIaGROA9QIiFSCs8DEsBQqwwzCJVISYqKbCz7G0AgPMmRwibWJT8jq6LEvuiqKN/peF0P4TS8bEQRsZCauCF+MRPcriuT0pDxft6k1d5EPljhfyPA6MbIuEzuqqCMpaF4HisVyINq4htqY+tRuDdBZVRFgyVBhrd93nt6LyrMTfwiqRAG5l9RjQnZqZYVDVj8Im3lFP6HmuzjvKvfdGufkNBcGTV6r9hQpZO1VwqOd5FDZvfz4IB3weBNx+HjT8pY3RL/3WSc8Pbvxyyi2gGIBRyLDq7DuyYqMaLhc9CxehwA5YCACesDzvozmFFXVA==",
+    "text": "begin Sotha_Alma\r\n\r\n;script on Alamexia who appears and talks\r\n\r\nshort state\r\nfloat timer\r\nshort OnPCHitMe\r\n\r\nif ( menuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnDeath ==1 )\r\n\tJournal TR_SothaSil 100\r\nendif\r\n\r\nif ( GetJournalIndex TR_SothaSil >= 70 )\r\n\treturn\r\nendif\r\n\r\nif ( \"in_sotha_sil00\".state == 0 )\r\n\tdisable\r\n\t\"sotha alma appear effect\"->disable\r\n\treturn\r\nendif\r\n\r\nif ( state < 100 )\r\n\tif ( OnPCHitMe == 1 )\r\n\t\tStopCombat Player\r\n\t\tset OnPCHitMe to 0\r\n\tendif\r\nendif\r\n\r\nif ( state == 0 )\r\n\tif ( GetDistance, Player < 240 )\r\n\t\tDisablePlayerControls\r\n\t\tenable\r\n\t\tPlaySound \"conjuration hit\"\r\n\t\t\"sotha alma appear effect\"->enable\r\n\t\tset state to 10\r\n\tendif\r\n\r\nelseif ( state == 10 )\r\n\tif ( timer < 3 )\r\n\t\tset timer to ( timer + getsecondspassed )\r\n\telse\r\n\t\t\"sotha alma appear effect\"->disable\r\n\t\tif ( SayDone == 1)\r\n\t\t\tSay \"vo\\misc\\tr_almaend_1.mp3\" , \"Nerevarine. Aquí termina. Esta Ciudad Mecánica sería tu fin. ¡Serías mi gran mártir! El heróico Nerevarine, sacrificándolo todo para proteger Morrowind del loco Sotha Sil. ¡Pero tú vives! ¡Tú vives!\"\r\n\t\tendif\r\n\t\tset timer to 0\r\n\t\tSetHealth 3000\r\n\t\tset state to 20\r\n\tendif\r\n\r\nelseif ( state == 20 )\r\n\tif ( SayDone == 1)\r\n\t\tSay \"vo\\misc\\tr_almaend_2.mp3\" , \"No temas. Yo contaré la historia cuando esto esté acabado. Le diré a mi gente cómo proclamaste tu devoción hacia mi con tu último aliento, la diosa única y verdadera. Tu muerte terminará con la profecía y reunirá a mi gente otra vez bajo un sólo dios, una fé, una ley. El rey marioneta se arrodillará ante mi. Y aquellos que no lo hagan serán destruídos.\"\r\n\t\tSetHealth 3000\r\n\t\tset state to 30\r\n\tendif\r\n\r\n\r\nelseif ( state == 30 )\r\n\tif ( SayDone == 1)\r\n\t\tSay \"vo\\misc\\tr_almaend_3.mp3\" , \"La Cinta Laberíntica me ha permitido viajar hasta aquí. Aquí maté a Sotha Sil. Aquí convoqué a los Fabricantes para que atacaran Mournhold. ¡Seré la salvadora de mi pueblo! ¡Yo sola seré su salvación!\"\r\n\t\tSetHealth 3001\r\n\t\tset state to 40\r\n\tendif\r\n\r\nelseif ( state == 40 )\r\n\tif ( SayDone == 1)\r\n\r\n\t\tif ( GetDeadCount, vivec_god > 0 )\r\n\t\t\tSay \"vo\\misc\\tr_almaend_4a.mp3\" , \"Pero huelo la sangre de los dioses en tus manos, Nerevarine. Vivec era un tonto. Lamento no haber estado ahí para ver su muerte. Pero Sotha Sil... siempre creyó que era el mejor de nosotros, abandonándonos, encerrándose en este agujero. No dijo ni una palabra mientras moría. Ni un suspiro. ¡Incluso en su muerte, se burló de mi con su silencio! Pero creo que tú gritarás, mortal. Por ahora, estás en frente del unico dios verdadero.\"\r\n\t\telse\r\n\t\t\tSay \"vo\\misc\\tr_almaend_4b.mp3\" , \"Nadie me hará frente. Ni tu, ni Vivec. Él es un poeta, un tonto. Me ocuparé de él cuando haya terminado contigo. Y Sotha Sil... siempre creyó que era el mejor de nosotros, abandonándonos, encerrándose en este agujero. No dijo ni una palabra mientras moría. Ni un suspiro. ¡Incluso en su muerte, se burló de mi con su silencio! Pero creo que tú gritarás, mortal. Por ahora, estás en frente del unico dios verdadero.\"\r\n\t\tendif\r\n\t\tSetHealth 3000\r\n\t\tset state to 100\r\n\r\n\tendif\r\n\r\nelse ( state == 100 )\r\n\tif ( SayDone == 1)\r\n\t\tif ( timer < 1 )\r\n\t\t\tset timer to ( timer + getsecondspassed )\r\n\t\telse\r\n\t\t\tEnablePlayerControls\r\n\t\t\tSetHealth 3000\r\n\t\t\tsetfight 100\r\n\t\t\tset timer to 0\r\n\t\t\tset state to -1\r\n\t\t\tJournal TR_SothaSil 70\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nend"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "Sotha_SothaSil",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 341,
+      "variables_length": 13
+    },
+    "variables": "KLUv/QBYiQAADQAAAHN0YXRlAGRvT25jZQA=",
+    "bytecode": "KLUv/QBYRQgAlhA6M2BFmw5QURQBAH2GYRgGBkHg9fdufyv7I95/ZdsWpaO+7yX4BIXUpBJUkt5UWyoHnW1SBi4ALAAqAAzQwEH0aboy8c9inSiSPin8OYpZsqkHSINAO0QROaNZZ59tSJ+mQ4/82XVU1yE8qz9+N3ZJ2BXkR7agEpBuQeTPI51RJm6j21BVbQIIGgMGbCdhyNtrC16zA487ehLd5K/iV1PeVsXW2+Kki02Jrh3OBpnkdXXWnOXQxRmP8Bz1c3tTrrsbt7lcNAGa0IjHYtURQJ5n5ZElZAcwK+zdmIx8Zh2ym5LHzhLyhDkLRAoAXSNY+1h8NNXAzou4PEFgyBYD8DHIGgbvgKfO",
+    "text": "begin Sotha_SothaSil\r\n\r\nshort state\r\nshort doOnce\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\n;this part sets the weather back to normal after endgame\r\n\r\nif ( GetJournalIndex TR_SothaSil >= 100 )\r\n\tif ( doOnce == 0 )\r\n\t\tModRegion \"Mournhold Region\" 25 35 5 20 10 5 0 0\r\n\t\tChangeWeather \"Mournhold Region\" 1\r\n\t\tset doOnce to 1\r\n\tendif\r\nendif\r\n\r\n;this part sets up endgame\r\nif ( OnActivate == 1 )\r\n\tif ( state == 0 )\r\n\t\tmessagebox \"Has encontrado el cuerpo de Sotha Sil, su cuerpo sin vida colgando de un dispositivo hecho por él mismo. Obviamente alguien ha estado aquí antes que tú.\" \"Ok\"\r\n\t\tJournal TR_SothaSil 50\r\n\t\tset state to 1\t\r\n\tendif\r\nendif\r\n\r\n\r\nend"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "TribEnd",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 2790,
+      "variables_length": 29
+    },
+    "variables": "KLUv/QBYCQEAHQAAAHN0YXRlAGdhbWVTdGF0ZQBkb09uY2UAdGltZXIA",
+    "bytecode": "KLUv/QBYJSMAOkOkDEEwb5oOrbZbN/cYLwM5DwMDAwMDAwM6Udtuu7/JPsObWCu7kb/bRyzouPLp6967j8y2VMyd2uwR52XGEY89Vr/tFs8AqwCqAGsytxAXhRlC9IcEBhQ4yXlkLmJxUWUFcJEFQW7imFpUIZiLfDLKxg3R/MfkNufQcFGIdAm5JUVVWddoOiwusgBMKqrKusgj9LDY1h5MOpQMSOBc5CQnVSDXgBx1l0lFdcuKzSUNF004BQEXF0X4dGBzyHW+AbmOu1QZSQLJaDQWGFycACdhnAtg3QJZqLtU12j+2mNy8Qd+pP4kY3MEzkVVyEWObe3ZEZSeG+URk8w1vU8nNl9wkXCN5pCj33AucpLzsK7RfPrmknMRBG28CNjfPhgDvsnaI8mpCD38s7VTnh3jWwOEAmNgweaSxUUWxsKcWgnr5KP8Q8aAF3xxs1f6lNr5bpTk1HI223M9oY8RI7+zvt6b3O2TM1lHTjt+329lwwvu3L4qk7PYN0aSU5Of5E3yXczdaF/neiLr/uNJOKLn7Azv19t3rvbZn+1c1lP+QhIcN4sVzu+8Ta7ZF8OpuNvs7JIh541djJ0u9sYAqWS0jLKe5J21RJ/vbKyC3Nmp9C1PVzadrJ1y5XCKushegj9fWU97brwuXWyUz++0I8PrtDGc6gc9HPl0sSeZfuOuSLjJtnCqZ91q53XbbHZHZb7WHvkDP7/4Az+cmrM1ubLfx/XkXOIGZLSM2kwHZKEFQCwOajLT1s6Pq/YVj4Ry8mt+b8raI1/2ddmT4Qd+Tpk2fKcdUxp+YNw3DK4nrF3WlpXurB6mR+nWMobbG7tqdr42zjkJwq1bEh7gssFxcdDhJOdRZTZAogyLGTMgOZlwkoZlMrYtgyBwwV0g5wE92dDDHf5iY3LWzjAZeFBp0EsAXARB0MRBwEUW5oCTaEf2pDz46rWU31M633iUuLJy4Cx5JGnwQOjOyXB7kmGHR07xJtlzmH3PInjrueEU0zfP6z1ZkyvLEs798GQN/+i3nL32i72l5LeI5ezcXkvcr8yqRE6hkrX+6OBgBFQYyZzDjD8SbpTf6/YtsZNT4YMDfaiBNMgMMoqMiIjIaJNWDnACEaGpMwcSAAGqmmcZM8EEI0ITRPlbUqk5qW5AP1sJFNdJuglkHnqnYXI0l/RDTsLeBX9kLhEMML2hnA7bKLNb7q0DjXM7kAoIoVeWlMN4SVX4ofv4IqZclWTK9Uek6NiXVw6s5EOCOiVUtxKpQn8C701T0YVKw2lvgzfN4XVhTW2on59ECjVJXEKc4etw/0G0CxGl9hqqTo0H3KzEO/TR0JLFLvyGAw1PStzaeqtpok0EciS37y3wYXcDaoUryHBfIpygkACzoBwBjOyZcMdY3jeCfNjHYz3QnjKx5RlOswFiF2oP+2itjACtbkfmH6tRAXyWj1E3bY3TQ57Q+5/vqQ8i/YEg5UwS61YGjjO/vsVPwKblisJWYEk7HDWiEQUHUqoQ/gM=",
+    "text": "begin TribEnd\r\n;Goes on disabled version of Azura outside Temple to tell you you've finished expansion.\r\n;enabled when journal TR_SothaSil = 100\r\n;animated activator that disables controls and does its thing\r\n;sets journal TR_SothaSil == 110\r\n\r\nshort state\r\nfloat timer\r\nshort gameState\r\nshort doOnce\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( state == -1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex c3_DestroyDagoth < 50 )\r\n\tif ( GetDeadCount vivec_god == 0 )\r\n\t\tset gameState to 1\r\n\telse\r\n\t\tset gameState to 2\r\n\tendif\r\nelseif ( GetJournalIndex C3_DestroyDagoth == 50 )\r\n\tif ( GetDeadCount vivec_god == 0 )\r\n\t\tset gameState to 3\r\n\telse\r\n\t\tset gameState to 4\r\n\tendif\r\nendif\r\n\r\nif ( state == 30 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer > 9 )\r\n\t\tif ( GetDisabled == 0 )\r\n\t\t\tset timer to 0\r\n\t\t\tDisable\r\n\t\t\tset state to 40\r\n\t\tendif\r\n\tendif\r\n\treturn\r\nendif\r\n\r\nif ( GetDisabled == 0 )\r\n\tif ( GetJournalIndex TR_SothaSil < 100 )\t;gets set when Almalexia dies\r\n\t\tdisable\r\n\tendif\r\nendif\r\n\r\nif ( GetDisabled == 1 )\r\n\tif (\tGetJournalIndex TR_SothaSil == 100 )\t\t;gets set when Almalexia dies\r\n\t\tenable\r\n\t\tset state to 5\r\n\tendif\r\nendif\r\n\r\n;show up\r\n;if ( State == 2 )\r\n;\t\tif ( GetDistance, Player < 800 )\r\n;\t\t\tPlayGroup, Idle2\t;fading in/appearing\r\n;\t\t\t;MessageBox \"TEST: WITHIN DISTANCE TO APPEAR\"\r\n;\t\t\tset state to 5\r\n;\t\tendif\r\n;endif\r\n\r\n;wait till pc gets closer\r\nif ( state == 5 )\r\n\t\t;wait till player gets close\r\n\t\tif ( GetDistance, Player < 250 )\r\n\t\t\tDisablePlayerControls\r\n\t\t\tPlayGroup, Idle2\t;fading in/appearing\r\n\t\t\t;MessageBox \"TEST: WITHIN DISTANCE FOR MOVIE\"\r\n\t\t\tset state to 10\r\n\t\tendif\r\nendif\r\n\r\n;has appeared, start talking\r\nif ( state == 10 )\r\n\tif ( timer < 3 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\treturn\r\n\tendif\r\n\r\n\t\tSay \"Vo\\Misc\\tr_azuraend1.mp3\", \"Lo has hecho bien mortal. La muerte de Almalexia es un favor para todo Morrowind, aunque costará entender. Ella habría traicionado a los Dunmer tanto como ella traicionó a todos los que amaba. Esta fué su maldición, y esta fué su ruina. \"\r\n\t\tset timer to 0\r\n\t\t;MessageBox \"TEST: PLAY MOVIE\"\r\n\t\tset state to 12\r\n\r\nendif\r\n\r\nif ( state == 12 )\r\n\tif ( timer < 1 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\treturn\r\n\tendif\r\n\tset timer to 0\r\n\tif ( SayDone == 1 )\r\n\t\tSay \"Vo\\Misc\\tr_azuraend2.mp3\", \"No llores por Sotha Sil. El perdió su mortalidad hace mucho tiempo, y estoy segura que su muerte no fué un pequeño alivio para él. Estos dioses vivieron con el peso de un poder que ningún mortal puede poseer.\"\r\n\t\tset state to 14\r\n\tendif\r\nendif\r\n\r\nif ( state == 14 )\r\n\tif ( timer < 1 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\treturn\r\n\tendif\r\n\tset timer to 0\r\n\tif ( SayDone == 1 )\r\n\t\tif ( gameState == 1 )\r\n\t\t\tSay \"Vo\\Misc\\tr_azuraend3a.mp3\", \"Te queda aún mucho por hacer. Vivec vive, y el podría aún formar parte de tu futuro. Continúa por la senda que has elegido. Los cielos de Morrowind están claros una vez más. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.\"\t\r\n\t\t\tset state to 20\r\n\t\telseif ( gameState == 2 )\r\n\t\t\tSay \"Vo\\Misc\\tr_azuraend3b.mp3\", \"Te queda aún mucho por hacer. Vivec, está muerto, aunque pensé que el formaría parte de tu futuro. Continúa por la senda que has elegido. Los cielos de Morrowind están claros una vez más. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.\"\t\r\n\t\t\tset state to 20\t\r\n\t\telseif ( gameState == 3 )\r\n\t\t\tSay \"Vo\\Misc\\tr_azuraend3c.mp3\", \"Tu trabajo en Morrowind no ha acabado, Nerevarine. Vivec aún vive, pero creo que su tiempo se acaba. Proteje a mi gente. Defiende estas tierras. Los cielos de Morrowind están claros una vez más. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.\"\t\r\n\t\t\tset state to 20\r\n\t\telseif ( gameState == 4 )\r\n\t\t\tSay \"Vo\\Misc\\tr_azuraend3d.mp3\", \"Tu trabajo en Morrowind no ha acabado, Nerevarine. El Tribunal está muerto, y la fé de mi gente está sacudida. Protégelos. Defiende estas tierras. Los cielos de Morrowind están claros una vez más. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.\"\t\r\n\t\t\tset state to 20\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( state == 20 )\r\n\tif ( timer < 1 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\treturn\r\n\tendif\r\n\tif ( SayDone == 1 )\r\n\t\tset timer to 0\r\n\t\tPlayGroup, Idle, 0\r\n\t\t;play group for disappearing\r\n\t\tif ( doOnce == 0 )\r\n\t\t\tModRegion \"Mournhold Region\" 100 0 0 0 0 0 0 0\r\n\t\t\tChangeWeather \"Mournhold Region\" 1\r\n\t\t\tset MournWeather to 0\r\n\t\t\tset doOnce to 1\r\n\t\tendif\r\n\t\tjournal TR_SothaSil 110\t\t\t;the end\r\n\t\tEnablePlayerControls\r\n\t\tset state to 30\r\n\t\tset timer to 0\r\n\tendif\r\nendif\r\n\r\nif ( state == 40 )\r\n\tif ( timer < 300 )\r\n\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\treturn\r\n\tendif\r\n\tModRegion \"Mournhold Region\" 25 35 5 20 10 5 0 0\r\n\tset state to -1\r\nendif\r\n\r\nend TribEnd\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "VVTransportScript",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 120,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBY4QMAeAAAAAYBAQkgWCAQID09IDEkAQkBAhAPY29uanVyYXRpb24gaGl0DAEGcGxheWVyBRAfqZJE/EkZRKqx8cIAAAAAI0Vib25oZWFydCwgQ+FtYXJhcyBkZWwgR3JhbiBDb25zZWpvHBARVlZUcmFuc3BvcnRTY3JpcHQBAQ==",
+    "text": "Begin VVTransportScript\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nplaysound \"conjuration hit\"\r\nPlayer->PositionCell 1173.285 613.156 -120.847 0 \"Ebonheart, Cámaras del Gran Consejo\"\r\n\r\nStopScript VVTransportScript\r\n\r\nEnd VVTransportScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "Warlord_aScript",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 580,
+      "variables_length": 34
+    },
+    "variables": "KLUv/QBYMQEAIgAAAG5vbG9yZQBkYXlzZ29uZWJ5AHRpbWVyZGF5AGRvb25jZQA=",
+    "bytecode": "KLUv/QBYFQsAFtRJPFClOAcQMnZWNmQTcBj4KdVXVVV14braoE/oRJGFp7F8MgdN2P5St0F2ttKZFUxHFwbg+aHGq/i/bEtSCjkAPQA2AJKS5mdha4TMR0Nc2KLUvjBs8RXRm0rHoXdSG0OxxdemqaUqV7smxygXXdlJ5UrTnU4vVfui2NqlsK7RUCFgd0CAkBIMYzJBIIHHAKxEHSc/o6V78S0ubNndhQDkU1DT6U2sgC0cA7a+k755R0sEXJX+aYlQnKLeH7vOtY7/XYUcTfbapFknHcQ9p13pGeDHH5IuPX72JW/qI22SU3sF+MXf6AFPU0T/jZ7c5jHMfPFFqVydTvvgWQ3RGal7ZByfCyywfED9RWonwG/EyfdI2Si+KKPvRa5m4EdCXZtYvzR5EWQpBRQAcpAxEisbyJhSFibFXDXmI8KxACMU7X1ZEBaqdxOOeSgC3SvDbIiV68AuycIguZKuK0EQOBQU",
+    "text": "Begin Warlord_aScript\r\n\r\nshort nolore\r\nshort daysgoneby\r\nshort timerday\r\nshort doonce\r\n\r\n\r\n\r\nif ( daysgoneby == 0 )\r\n\t\tset timerDay to Day\r\n\t\tset daysgoneby to 1\r\nendif\r\n\r\nif ( timerDay != Day )\r\n\t;presumably it went up...\r\n\tset daysgoneby to daysgoneby + 1\r\n\tset timerDay to Day\r\nendif\r\n\r\nif ( doonce == 0 )\r\n\tif ( GetPCCell \"Mournhold, Mansión Vacante\" == 0 )\r\n\t\tif ( daysgoneby == 2 )\r\n\t\t\t\"Dovor Oren\"->Sethealth 0\r\n\t\t\t\"Felvan Ienith\"->PositionCell -490.53,800.05,-88.71,90 \"Mournhold, Palacio Real: Cárcel\"\r\n\t\t\t\"Felvan Ienith\"->removeitem \"ebony war axe_elanande\" 1\r\n\t\t\t\"Felvan Ienith\"->removeitem \"extravagant_robe_02_elanande\" 1\r\n\t\t\t\"Felvan Ienith\"->removeitem \"steel battle axe\" 1\r\n\t\t\t\"Olvyne Dobar\"->PositionCell -490.53,1020.05,-88.71,90 \"Mournhold, Palacio Real: Cárcel\"\r\n\t\t\t\"Olvyne Dobar\"->removeitem \"silver_helm_uvenim\" 1\r\n\t\t\t\"Olvyne Dobar\"->removeitem \"silver spear_uvenim\" 1\r\n\t\t\t\"Olvyne Dobar\"->removeitem \"silver war axe\" 1\r\n\t\t\tJournal MS_Warlords_a 35\r\n\t\t\tset doonce to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd Warlord_aScript\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "almaScript",
+    "header": {
+      "num_shorts": 5,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 655,
+      "variables_length": 45
+    },
+    "variables": "KLUv/QBYiQEALQAAAGRvT25jZQBPblBDSGl0TWUAdGFsa2luZwByYW5kZ3JlZXQAZG9udGdyZWV0AA==",
+    "bytecode": "KLUv/QBYjQ0ARhtcO1CJkw6AdJl6gwjnZmZmKqKqD1pL7EG7cbFFWdaSsq0P4oHKy5rnjnT2U5YC1w0X5WFMDMTW2xApNiJ3TgBIAEwAL+5nO+992xH6MDnCYg+kSUB1y3qD+s6ppE7d9EEtuNXgGMTYK5MYmouMSWT6oBj88he34rHHYjQXGQ/vE4XMJVQl6pb1qULmLlKpNUhCERX13UQliwKKW5fPT5p5AAg1UE1A+hJVSR2CV68m7tAgrRF1qEGt0dyNfBG+sZ0P4sp48pW9N86NgJM/bxnlJy52fcrPtqQ5Uz74mdxnbCPjE8DsPDeyH5cDLofnm6OEHPgib96LnT0WzVLp6FCqjHlydLDVzGyD0xCzITUkAAyoVG5d3hr6EkglimpvIpB5pDW0Bqrq1FGVqgRRB3XqHEgMnUsI8Jqy45M5e10+9nT8gsdiQitQoahqsvBNyYGTG2IOMed3Dw/2xR75nG0GCxWnRNZoBygslkh1qEWtESUYAD9ZAFFBGdKxe9dg3aRRA8TVF7gAS4DCnA12er3KCZlpckRQXeLfUGaas2iAZ6H05AoYKCf339NACIWCAg==",
+    "text": "Begin almaScript\r\n\r\nshort doOnce\r\nshort OnPCHitMe\r\nshort talking\r\nshort randgreet\r\nshort dontgreet\r\n\r\nif ( GetDisabled == 0 )\r\n\tif ( GetJournalIndex TR_MazedBand < 90 )\r\n\t\tDisable\r\n\telseif ( GetJournalIndex TR_SothaSil >= 70 )\r\n\t\tDisable\r\n\tendif\r\nendif\r\n\r\n\r\nif ( OnPCHitMe == 1 )\r\n\tStartCombat Player\r\n\t\"sadas mavandes\"->StartCombat Player\r\n\t\"savor hlan\"->StartCombat Player\r\n\t\"vonos veri\"->StartCombat Player\r\n\t\"arnas therethi\"->StartCombat Player\r\n\t\"drals indobar\"->StartCombat Player\r\n\tStartCombat Player\r\n\tSet OnPCHitMe to 0\r\n\tset talking to -1\r\nendif\r\n\r\n\r\nif ( talking == -1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetDisabled == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetDistance Player <= 256 )\r\n\tif ( dontgreet == 0 )\r\n\t\tset randgreet to Random 100\r\n\t\tif ( randgreet <= 33 )\r\n\t\t\tSay \"Vo\\Misc\\tr_almgreet1.mp3\"\t\"Que las bendiciones recaigan sobre ti, noble servidor.\"\r\n\t\t\tset dontgreet to 1\r\n\t\telseif ( randgreet <= 66 )\r\n\t\t\tSay \"Vo\\Misc\\tr_almgreet2.mp3\" \"Ven. Báñate en la luz de Mi Misericordia.\"\r\n\t\t\tset dontgreet to 1\r\n\t\telseif ( randgreet <= 100 )\r\n\t\t\tSay \"Vo\\Misc\\tr_almgreet3.mp3\" \"¿Qué puedo hacer por ti, hijo mío?\"\r\n\t\t\tset dontgreet to 1\r\n\t\tendif\r\n\tendif\r\nelse\r\n\tif ( dontgreet == 1 )\r\n\t\tset dontgreet to 0\r\n\tendif\r\nendif\r\n\r\n\t\r\n\r\nEnd almaScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "bardoor3Script",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 157,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYtQQAwkkjKpCn6X99d9e/O1mlbRva/t+BkEgriY64fllSxrMYbKnyBywNW2gIOLaUAZm55LIWzRVmQSJUKogMXXAN4cqmBBax80YHesd9Xp6kN3aGN/cY73mb97rqHEN/eM3X53iSrq8BUGChay2yrAC1gMRSDccfbxZ1azfEYIBAsV8OzxmVSXPH+WKeL0omiNgQAQA2FVQU",
+    "text": "Begin bardoor3Script\r\n\r\n\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\r\n\tif ( GetJournalIndex TR_Assassins < 50  )\r\n\t\tPlaySound \"LockedDoor\"\r\n\t\tMessageBox \"Esta puerta está cerrada desde dentro y no puede ser abierta de ninguna forma.\"\r\n\telse\r\n\t\tset done to 1\r\n\t\tActivate\r\n\tendif\r\n\t\r\n\r\n\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd bardoor3Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "bardoor4Script",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 135,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYLQQAskggKJBF6X/57u5u/3SVRuxANmHr1YbcRMigQ0/Gmj5MwH5vKdo6OfiIlAGq6qizCqqCTMS+6CK05we5hpTk3nyAb9v3uM/VxNJGjjIgHTbX38q3inyhvlU/krEyQuhobIkgZLAYxeKMvSfXvd2NSURCaF8Czw+MNokz9mV47jTaZGZAAA==",
+    "text": "Begin bardoor4Script\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( GetJournalIndex TR_Assassins == 85 )\r\n\t\tPlaySound \"LockedDoor\"\r\n\t\tMessageBox \"Esta puerta ha sido mágicamente sellada y es imposible abrirla.\"\r\n\telse\r\n\t\tActivate\r\n\tendif\r\nendif\r\n\t\t\r\n\r\nend bardoor4Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "cavein_script",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 5,
+      "bytecode_length": 641,
+      "variables_length": 58
+    },
+    "variables": "KLUv/QBY8QEAOgAAAGluaXRpYWxpemVkAHN0YXRlAGJ1dHRvbgBsYXN0c2VjAG15WABteVkAbXlaAG15Um90WgB0aW1lcgA=",
+    "bytecode": "KLUv/QBYfQoAttI9MnBFTQd86PSvf1ZVVeHiMT620hfF4Y2w7oCGXVBiNCva3uQePZsQoE1AK3tNGtptbScZLQA3AC0A8VH0B5nfxg4G2HltALHraztvPFNfjsaBaWCUm87XmHdqyg0+iq6+vs1OlVkEDAzTBKuqSBLVZarckiiVpVLA0MfTeKbscoOfHELLBEG5SNeDNUVMFJVX/QWYjzA7a6qQLBPOjp84tjv4E5jXRr2hjXJ7IPuo/r/k/3Wfql8GZOzAyOgjmG/KXG7R8Xq1WmAUQLYXirwBr6rqu4DyCLf+PP+wnWzeCMX4yOeRj5Re6EybCD0quDbXl9lBjR0pCSkgICOhqQ5GWXxXbu00exUGcHCPEJdjDnEOwXDyOIchBPitjaFcKIg6JwRrjqGx9KbX8OLd5eBESzVDl8wmyyY+cKbcaGMccsXKq1vsWQzKsjcfzhM=",
+    "text": "begin cavein_script\r\n\r\nshort initialized\r\nshort state\r\nshort button\r\nshort lastsec\r\n\r\nfloat myX\r\nfloat myY\r\nfloat myZ\r\nfloat myRotZ\r\nfloat timer\r\n\r\nif ( initialized == 0 )\r\n\tset myX to GetPos X\r\n\tset myY to GetPos Y\r\n\tset myZ to GetPos Z\r\n\tset myRotZ to GetAngle Z\r\n\tset initialized to 1\r\nendif\r\n\r\n;done\r\nif ( state == 4 )\r\n\treturn\r\nendif\r\n\r\n;waiting for activation\r\nif ( state == 0 )\r\n\tif ( OnActivate == 1 )\r\n\t\tif ( player->GetItemCount \"dwemer_satchel00\" > 0 )\r\n\t\t\tset state to 1\t\r\n\t\t\tMessageBox \"¿Colocar detonador?\" \"Sí\" \"No\"\r\n\t\tendif\r\n\tendif\r\n\treturn\r\nendif\r\n\r\n;waiting for response\r\nif ( state == 1 )\r\n\tset button to GetButtonPressed\r\n\tif ( button == 1 )\r\n\t\tset state to 0\r\n\telseif ( button == 0 )\r\n\t\tplayer->RemoveItem \"dwemer_satchel00\" 1\r\n\t\tMessageBox \"    5    \"\r\n\t\tset state to 2\r\n\tendif\r\nendif\r\n\r\n;count down\r\nif ( state == 2 )\r\n\tset timer to timer + GetSecondsPassed\r\n\tif ( timer > 5 )\r\n\t\tset state to 3\r\n\telseif ( timer > 4 )\r\n\t\tif ( lastsec != 4 )\r\n\t\t\tMessageBox \"    1    \"\r\n\t\t\tset lastsec to 4\r\n\t\tendif\r\n\telseif ( timer > 3 )\r\n\t\tif ( lastsec != 3 )\r\n\t\t\tMessageBox \"    2    \"\r\n\t\t\tset lastsec to 3\r\n\t\tendif\r\n\telseif ( timer > 2 )\r\n\t\tif ( lastsec != 2 )\r\n\t\t\tMessageBox \"    3    \"\r\n\t\t\tset lastsec to 2\r\n\t\tendif\r\n\telseif ( timer > 1 )\r\n\t\tif ( lastsec != 1 )\r\n\t\t\tMessageBox \"    4    \"\r\n\t\t\tset lastsec to 1\r\n\t\tendif\r\n\tendif\t\r\nendif\r\n\r\n;explosion\r\nif ( state == 3 )\r\n\tif ( GetDistance player < 300 )\r\n\t\tplayer->sethealth 0\r\n\tendif\r\n\tPlayGroup \"Death1\"\r\n\tset state to 4\r\nendif\r\n\r\nend"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "chapeldoorScript",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 183,
+      "variables_length": 5
+    },
+    "variables": "KLUv/QBYSQAABQAAAGRvbmUA",
+    "bytecode": "KLUv/QBYJQUAYgsnKYBL0gEzwxiJEYaDmx35RO6OjIpEsg77G4EJqbijeqGXauAfwh16hi1liJgwqQGI0WFDAISOu4I3GLpOWQl+2yb95Wcdb57ZC7aMr81aqXBbphTfZxOX+Gs1zhf85fv5Y8HUmlpxrE3e4SLUPbsMqRTMNgQoZHBgBCe7QmrGJRIPEAJptTHxA+GiHhMnBy6YkADiSMSHzQlxuTuNAQCRMJ0=",
+    "text": "Begin chapeldoorScript\r\n\r\nshort done\r\n\r\nif (done == 1)\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\r\n\tif ( GetJournalIndex TR_MazedBand < 90  )\r\n\t\tPlaySound \"LockedDoor\"\r\n\t\tMessageBox \"Nadie puede entrar a la Capilla Magna a menos que sea convocado por la diosa Almalexia.\"\r\n\telse\r\n\t\tset done to 1\r\n\t\tActivate\r\n\tendif\r\n\t\r\n\r\n\r\nendif\r\n\r\n\r\n\r\nEnd chapeldoorScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "dbattackScript",
+    "header": {
+      "num_shorts": 8,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 1332,
+      "variables_length": 87
+    },
+    "variables": "KLUv/QBYTQIAogQPFLAX2gCaZCOt7LKIU8ohLcAwDFhSPuEMEkV+K5jc13pxBUW58vRj05VnNxygP4wRAs3u+IQBG9SSA9uCAwDQSjyd6bktTQ==",
+    "bytecode": "KLUv/QBYhQ4AltpVOEBrmw7/P2PGMQzDMAzDcP8WEdPQGO+99O7KZzklFs/1u97S/P6UMEfER+c4aNYmDIt/d9uNcScZSwBDAEUA1caUEMEcAmD6Yz9HaTdQBJ2bibwjuomgKOGG8qYPa/dMLlUOqTDdYb/M3KAwZDw/HB15KJcqv4ChskzBpbqIMCGiuqNhugD7qboo+6gQa/c8WjkU06HaspNvCtfO0RHobJgeLfg5VlxeSt6o1069j/ZzdERekj4xl2VB+NwLk6HBK4z6aiw2LbfA5nxwKtAb9Ir9Clxe3x7qWztVA1SWmVfGzuozO0Z1YRj7mWWmhnWMghJw1OGg6vZSgqutPyB+kivE/kHwqG7tKA/7GMCv4o+8trbj86awtYsEJCdkBA1oDYqUycPPYnIgsrhxlG8LGEAHljigtrVzhOQSqi2qqo6wa5fapS4u1cPp8FyiuDb72OxQfXunTTYgAAORqXEOhqQB5QY5NWgPLEZPLLhjyWQCdwBlGEncQxnHZzZrmSURXyo58FzNZrEgOB0hZc0E3XIuwiAa12/CSojExAXHjycdo9SmPS2uz3XXYSKIL2wwq7HfrwHyzZSxM+Q0ZzYT5KQkOGPgSRDWTIzCaTM=",
+    "text": "Begin dbattackScript\r\n\r\nfloat dbchance\r\nshort journalOnce\r\nshort attackOnce\r\nshort playerLevel\r\nshort attackmod\r\nshort othermod\r\nshort dbnumber\r\nshort temp\r\nshort sleepOnce\r\n\r\nif ( GetJournalIndex TR_dbAttack >= 50 )\r\n\treturn\r\nendif\r\n\r\nif ( player->GetLevel >= 30 )\r\n\tset playerLevel to 5\r\nelse\r\n\tif ( player->GetLevel >=20 )\r\n\t\tset playerLevel to 4\r\n\telse\r\n\t\tif ( player->GetLevel >= 10 )\r\n\t\t\tset playerLevel to 3\r\n\t\telse\r\n\t\t\tif ( player->GetLevel >=4 )\r\n\t\t\t\tset playerLevel to 2\r\n\t\t\telse\r\n\t\t\t\tset playerLevel to 1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( GetPCCell \"Seyda Neen, Census and Excise Office\" == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( journalOnce == 1 )\r\n\t;Journal TR_DBAttack 10\r\n\tset journalOnce to -1\r\nendif\r\n\r\nif ( GetPCSleep == 1 )\r\n\tif ( sleepOnce == 1 )\r\n\t\treturn\r\n\tendif\r\n\tset sleepOnce to 1\r\n\tset dbchance to Random 100\r\n\tset attackmod to ( attackonce * 10 )\r\n\tif ( playerlevel == 5 )\r\n\t\tset othermod to ( 90- attackmod )\r\n\t\tif ( dbchance <= othermod )\r\n\t\t\tWakeUpPC\r\n\t\t\tMessageBox \"Un fuerte sonido te despierta.\"\r\n\t\t\tset dbnumber to ( dbnumber + 1 )\r\n\t\t\tif ( dbnumber > 2 )\r\n\t\t\t\tset dbnumber to 2\r\n\t\t\tendif\r\n\t\t\tset temp to dbnumber\r\n\t\t\twhile ( temp != 0 )\r\n\t\t\t\tPlaceAtPC \"db_assassin4\" 1 128 1\r\n\t\t\t\tset temp to ( temp - 1 )\r\n\t\t\tendwhile\r\n\t\t\tset attackonce to ( attackonce + 1 )\r\n\t\t\t\tif ( journalOnce == -1 )\r\n\t\t\t\t\treturn\r\n\t\t\t\tendif\r\n\t\t\t\tset journalOnce to 1\r\n\t\t\t\tset DBAttack to 1\r\n\t\tendif\r\n\telse\r\n\t\tif ( playerLevel == 4 )\r\n\t\t\tset othermod to ( 70 - attackmod )\r\n\t\t\tif ( dbchance <= othermod )\r\n\t\t\t\tWakeUpPC\r\n\t\t\t\tMessageBox \"Un fuerte sonido te despierta.\"\r\n\t\t\t\tset dbnumber to ( dbnumber + 1 )\r\n\t\t\t\tif ( dbnumber > 2 )\r\n\t\t\t\t\tset dbnumber to 2\r\n\t\t\t\tendif\r\n\t\t\t\tset temp to dbnumber\r\n\t\t\t\twhile ( temp != 0 )\r\n\t\t\t\t\tPlaceAtPC \"db_assassin3\" 1 128 1\r\n\t\t\t\t\tset temp to ( temp - 1 )\r\n\t\t\t\tendwhile\r\n\t\t\t\tset attackonce to ( attackonce + 1 )\r\n\t\t\t\t\tif ( journalOnce == -1 )\r\n\t\t\t\t\t\treturn\r\n\t\t\t\t\tendif\r\n\t\t\t\t\tset journalOnce to 1\r\n\t\t\t\t\tset DBAttack to 1\r\n\t\t\tendif\r\n\t\telse\r\n\t\t\tif ( playerLevel == 3 )\r\n\t\t\t\tset othermod to ( 50 - attackmod )\r\n\t\t\t\tif ( dbchance <= othermod )\r\n\t\t\t\t\tWakeUpPC\r\n\t\t\t\t\tMessageBox \"Un fuerte sonido te despierta.\"\r\n\t\t\t\t\tPlaceAtPC \"db_assassin2\" 1 128 1\r\n\t\t\t\t\tset attackonce to ( attackonce + 1 )\r\n\t\t\t\t\t\tif ( journalOnce == -1 )\r\n\t\t\t\t\t\t\treturn\r\n\t\t\t\t\t\tendif\r\n\t\t\t\t\t\tset journalOnce to 1\r\n\t\t\t\t\t\tset DBAttack to 1\r\n\t\t\t\tendif\r\n\t\t\telse\r\n\t\t\t\tif ( playerLevel == 2 )\r\n\t\t\t\t\tset othermod to ( 40 - attackmod )\r\n\t\t\t\t\tif ( dbchance <= othermod )\r\n\t\t\t\t\t\tWakeUpPC\r\n\t\t\t\t\t\tMessageBox \"Un fuerte sonido te despierta.\"\r\n\t\t\t\t\t\tPlaceAtPC \"db_assassin1\" 1 128 1\r\n\t\t\t\t\t\tset attackonce to ( attackonce + 1 )\r\n\t\t\t\t\t\t\tif ( journalOnce == -1 )\r\n\t\t\t\t\t\t\t\treturn\r\n\t\t\t\t\t\t\tendif\r\n\t\t\t\t\t\t\tset journalOnce to 1\r\n\t\t\t\t\t\t\tset DBAttack to 1\r\n\t\t\t\t\tendif\r\n\t\t\t\telse\r\n\t\t\t\t\tif ( playerLevel == 1 )\r\n\t\t\t\t\t\tset othermod to ( 20 - attackmod )\r\n\t\t\t\t\t\tif ( dbchance <= othermod )\r\n\t\t\t\t\t\t\tWakeUpPC\r\n\t\t\t\t\t\t\tMessageBox \"Un fuerte sonido te despierta.\"\r\n\t\t\t\t\t\t\tPlaceAtPC \"db_assassin1b\" 1 128 1\r\n\t\t\t\t\t\t\tset attackonce to ( attackonce + 1 )\r\n\t\t\t\t\t\t\t\tif ( journalOnce == -1 )\r\n\t\t\t\t\t\t\t\t\treturn\r\n\t\t\t\t\t\t\t\tendif\r\n\t\t\t\t\t\t\t\tset journalOnce to 1\r\n\t\t\t\t\t\t\t\tset DBAttack to 1\r\n\t\t\t\t\t\tendif\r\n\t\t\t\t\tendif\r\n\t\t\t\tendif\t\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nelse\r\n\tset sleepOnce to 0\r\nendif\r\n\r\n\r\n\r\nEnd\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "denegorScript",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 441,
+      "variables_length": 29
+    },
+    "variables": "KLUv/QBYCQEAHQAAAG1lc3NhZ2UAam91cm5hbABkZWF0aABub2xvcmUA",
+    "bytecode": "KLUv/QBYhQgA0k4zMYBL0gHmYejkQ+gYBPEgkOYi0jYb2l7LtJJkrHWZ2oxDRSPOya0OzXC/fCQL2aSRLWW7EY+1TnPQzLPTAc+P4yiA501oEDIZJXAaEWOqDoPNM9vmAc8QXo7OdOc6qhGJy3hpNcUlfYldTTPKKVZvqi/L+7LcQqpgHumKkuKlz75IE5fxEktWSBC3JAPmk4k6OI1OeZTVnF155N0HvADbBv29684zZBsERX+Uuwv4gAb93eopXlLhoWEBgLrbgB/YbctrEP29u8PzblPdjBoAQ9uAaod6zWAwCBwHqCwFwNBA9MMG5sMouAwMgXGHyIRgGQiUwZWeGQDoRr3EY8M4bbSeuXpolQ3JJNtgUHo=",
+    "text": "begin denegorScript\r\n\r\nshort message\r\nshort journal\r\nshort death\r\nshort nolore\r\n\r\nif ( MenuMode == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex MS_Bouncer = 0 )\r\n\treturn\r\nendif\r\n\r\n\r\nif ( GetHealth <= 100 )\r\n\tif ( message == 0 )\r\n\t\tif ( GetDeadCount Hession < 1 )\r\n\t\t\tMessageBox \"Hession -- ¡Por favor, no mates a nadie! ¡Haz que quede inconsciente, pero no lo mates!\"\r\n\t\t\tset message to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( OnKnockout == 1 )\r\n\tif ( journal == 0 )\r\n\t\tSetFatigue 0\r\n\t\tset journal to 1\r\n\tendif\r\nendif\r\n\r\nif ( journal == 1 )\r\n\tif ( GetDeadCount Hession < 1 )\r\n\t\tJournal \"MS_Bouncer\" 30\r\n\t\tset journal to 2\r\n\tendif\r\nendif\r\n\r\nif ( journal >= 1 )\r\n\tif ( CellChanged == 1 )\r\n\t\tdisable\r\n\tendif\r\nendif\r\n\r\nif ( OnDeath == 1 )\r\n\tif ( death == 0 )\r\n\t\tif ( GetDeadCount Hession < 1 )\r\n\t\t\tJournal \"MS_Bouncer\" 40\r\n\t\t\tset death to 1\r\n\t\tendif\r\n\t\tset hession.HessDeath to 1\r\n\tendif\r\nendif\r\n\r\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "dravilScript",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 291,
+      "variables_length": 24
+    },
+    "variables": "KLUv/QBY4QAAGAAAAHVwZGF0ZQBhdHRhY2tpbmcAbm9sb3JlAA==",
+    "bytecode": "KLUv/QBYZQYAUswsMHBr0gF8rip2D4AESBCq+jdx+1PDxohQcWcLIxqBf5lbUFv0QpaX8K7DZ466LdgyBZm5clGenGJGbJtlNGzYEu/jaMaiWEFCiagYcEIvjoHrnjoJ84g0uk4Dn4EWum4gA+yJ7iYqxDeqwOgTlPO3b1PRMAEzlOKXSpULenLGjHQ6pjCO563dGb9SKuitnX1cviCpHoU3BgOV6lmA3iaP+yg2ithneXCoCLizjssPAFLZiRAHADrn0nO+Qik3VLUtx1SkIL+LTz0B",
+    "text": "begin dravilScript\r\n\r\nshort update\r\nshort attacking\r\nshort nolore\r\n\r\nif ( GetJournalIndex MS_Performers != 150 )\r\n\tif ( GetJournalIndex MS_Performers >= 30 )\r\n\t\tif ( OnDeath == 1 )\r\n\t\t\tif ( update == 0 )\r\n\t\t\t\tJournal \"MS_Performers\" 50\r\n\t\t\t\tset update to 1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( attacking == 1 )\r\n\t\t\tMessageBox \"¡Muere ya, actor basura!\"\r\n\t\t\t\"dravil indrano\"->AddItem \"daedric wakizashi\" 1\r\n\t\t\t\"dravil indrano\"->StartCombat Player\r\n\t\t\t\"dravil indrano\"->SetFight 90\r\n\t\t\t\"dravil indrano\"->SetDisposition 0\r\n\t\t\tset attacking to 2\r\nendif\r\n\r\nendif\r\n\r\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "fab_attack_helseth",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 278,
+      "variables_length": 18
+    },
+    "variables": "KLUv/QBYsQAAEgAAAHN0YXRlAGpvdXJuYWxPbmNlAA==",
+    "bytecode": "KLUv/QBYLQcAIo4yMYA56TMwA5IyIuBAZ4Au1PY9tKeoKGgvIYiiTxVafS1Dw5yAWMDzoDXjjzD2Nnw8STu2nZ2dpxt2B58+SQ7AnulGRgaDQBfSM+8et/fegws5GesywokIEeHn5oqYyFBrrX9vruTQzUjrczXfw7WWVmplCxOKK0HhotnORl4ktVgzc1k2FZGIICqo7pqbJGNnNQ9NHgFydYjDTZqcshHXRdIAeAij+sDDbTpFXcJaSiuYbXAOjwROOWRR3WE3OxtMklPUmecfdmPMkQgAZYwmeh6opgVFqcQh3KGzNfrEL5PNJw==",
+    "text": "begin fab_attack_helseth\r\n\r\n;guards during the attack\r\n\r\nshort state\r\nshort journalOnce\r\n\r\nif state == -1\r\n\treturn\r\nendif\r\n\r\nif ( GetHealth < 1 )\r\n\treturn\r\nendif\r\n\r\nif ( FabAttack == 1 )\r\n\tif ( getjournalindex \"tr_mhattack\" < 30 )\r\n\t\tif ( GetDistance, Player < 300 )\r\n\t\t\tif ( saydone == 1 )\r\n\t\t\t\tSay \"vo\\misc\\tr_royal_4.mp3\" , \"¡¡Atacad a las criaturas!! ¡¡¡¡Debemos defender a la ciudad!!!!\"\r\n\t\t\t\tif ( journalOnce == 0 )\r\n\t\t\t\t\tjournal \"tr_mhattack\" 20\r\n\t\t\t\t\tset journalOnce to -1\r\n\t\t\t\tendif\r\n\t\t\t\tset state to -1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\nend"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "fab_attack_highord",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 248,
+      "variables_length": 18
+    },
+    "variables": "KLUv/QBYsQAAEgAAAHN0YXRlAGpvdXJuYWxPbmNlAA==",
+    "bytecode": "KLUv/QBYrQYAAs0vMXBL0wHkqqqOoapK+v+fin7cNgmbtwZ1SQmx1K/kyw+vcRkhdmPYYFLnMIqe/qkhaQe2oaGh1xHDhUePJgdwzDpyubiD5gNi9pDxe55nVW5MzWT11b1uqYdi1VWxbduf1Sj1q5ZbGjWLzTlQNGLDA2VJDcPIMErOSrVZrGgcBg6CkzAdPj9IXh1qoXjyDI2nEwT4QZRDKBYpOQWsNyDTCyR+0SXpGZXOGXGhEnDizoCfoRWiySXpznuJ/ZxzIQEGAGWMRnmeyWbNDEEknVewD3MP",
+    "text": "begin fab_attack_highord\r\n\r\n;guards during the attack\r\n\r\nshort state\r\nshort journalOnce\r\n\r\nif state == -1\r\n\treturn\r\nendif\r\n\r\nif ( FabAttack == 1 )\r\n\tif ( getjournalindex \"tr_mhattack\" < 30 )\t\r\n\t\tif ( GetDistance, Player < 300 )\r\n\t\t\tif ( saydone == 1 )\r\n\t\t\t\tSay \"vo\\misc\\tr_highord_4.mp3\" , \"¡Tomad las armas! ¡¡¡Rechazad esas criaturas!!!\"\r\n\t\t\t\tif ( journalOnce == 0 )\r\n\t\t\t\t\tjournal \"tr_mhattack\" 25\r\n\t\t\t\t\tset journalOnce to -1\r\n\t\t\t\tendif\r\n\t\t\t\tset state to -1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nend\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "helsMoveScript",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 152,
+      "variables_length": 9
+    },
+    "variables": "KLUv/QBYaQAACQAAAG1vdmVPbmNlAA==",
+    "bytecode": "KLUv/QBY4QQAmAAAAAYBBxkgWM0QIGQLVFJfQ2hhbXBpb24gPj0gMTAwBgEFNyBYEhEgYytNb3VybmhvbGQsIFNhbPNuIGRlbCBUcm9ubyBkZWwgUGFsYWNpbyBSZWFsICE9IDEGAQMJIHMBACA9PSAwBBAAAIBAAADCwgAAysIAAAAABQFzAQACIDEcEA5oZWxzTW92ZVNjcmlwdAkBCQEJAQEB",
+    "text": "Begin helsMoveScript\r\n\r\nshort moveOnce\r\n\r\n\r\nif ( GetJournalIndex TR_Champion >= 100 )\r\n\tif ( GetPCCell \"Mournhold, Salón del Trono del Palacio Real\" != 1 )\r\n\t\tif ( moveOnce == 0 )\r\n\t\t\tPosition 4 -97 -101 0\r\n\t\t\tset moveOnce to 1\r\n\t\t\tstopScript helsMoveScript\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\nEnd helsMoveScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "helsdoorScript",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 169,
+      "variables_length": 5
+    },
+    "variables": "KLUv/QBYSQAABQAAAGRvbmUA",
+    "bytecode": "KLUv/QBY7QQAMkokKpA36X99d/LdXfBVkH0bshNKgZAUUhLDr3i65o/FvUnyP2C0UfYgyLeUAaq6dDEFc5UK9aB0yWxs9JzBt00HDWpvhgr2r+Gbe5Lu2hPuXmzNb4bNX973+nlDhP2NryfpG+EkA1g+5yTcCI8DQDDleBxyhWgjBAIDC58xOE8oVdjC+VpU0aUM5k3zVPilqmTmQgIAIFUSo2s6AQ==",
+    "text": "Begin helsdoorScript\r\n\r\nshort done\r\n\r\nif (done == 1)\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\r\n\tif ( GetJournalIndex TR_Bamz < 50  )\r\n\t\tPlaySound \"LockedDoor\"\r\n\t\tMessageBox \"Esta puerta está cerrada desde dentro y no puede ser abierta de ninguna forma.\"\r\n\telse\r\n\t\tset done to 1\r\n\t\tActivate\r\n\tendif\r\n\t\r\n\r\n\r\nendif\r\n\r\n\r\n\r\nEnd helsdoorScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "karrodDoorScript",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 162,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYRQQAkgkfIJArHf//a5Fdxo6sDImQWMzI3cDmigvA7nc0Nj3xFJAymZkyKUJmALHQGEd7xlfGWrc63rO7034QP5NrcxTR8zre62o3Q972cVfn+pojyvU5BTIUGr7WIX7KCUHzQeaC+Fp/rc/xHMmz2NatDdWcAeRy+FpXzOMp5YKIlQIAoUqO9MOEAg==",
+    "text": "Begin karrodDoorScript\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( KarrodFightStart == 3 )\r\n\t\tif ( KarrodBeaten == 0 )\r\n\t\t\tMessageBox \"Esta puerta ha sido cerrada desde afuera mientras se desarrolla el duelo.\"\r\n\t\telse\r\n\t\t\tActivate\r\n\t\tendif\r\n\telse\r\n\t\tActivate\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\nEnd karrodDoorScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "karrodMovement",
+    "header": {
+      "num_shorts": 13,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 2939,
+      "variables_length": 139
+    },
+    "variables": "KLUv/QBYFQMAEsYSF6CnOY+ICCFJBqHFk6xNtsPvWVVVAUsBvBr/hOABr8bnISOFUb/xglWDy/B9/Ba9cS50ZakFJRelhE0GOPV5/UFGNJlhBSdgRfIQCABYw5xwGjQCcPRsAwgJLsOi1AE=",
+    "bytecode": "KLUv/QBYBR4A1qyYRgDPNgf/I/ums9wA/K6b1QCd/f//v+6o6/MqAM/eDartOMIfBbsMzfZP7DO8Og4nogA9RaM8heJ+7lzjKwz3vW1lbxGzO6WBAIcAjwAyLdZNqAKOJGlbupRI6b+PhmD5N68g770X8llv2SfWW28doLXu7hML3agW3V3Plr9iTkUW/Gfy4hhKwLGsE4SYmRD4XQjVj0BOvTZZjisXx6a01HMtyj4bvDnbl5xjUVvqMZrLPr3HOpR9ivz3fYfy149Tr/7h/fd996qv7rQ7VCGetWefJVJ39wsDCxEvDSQcUEoY6OD568dHH+7U++8bhUT5P9NveDeX/+Nwp6T3vrn8pu+gTktv6tC8eo/5HEGLGzxpy9TjlNGJpPtEbQ6cSBjovDg2qLoZgTrn/efx2N6YH8OVxfZlFEdy5vEFX1SBrcwjAPHIEslydCGtPkND9Qowpy3StgIuOyGBGN7cGnxLkGaVQxea8QFHBoHSdOoVyz5PdEZsOxgkVliVD8ULWjJEAXjlsmXJ1OcylyRKhMroRgEx4kuyWg5+dKWIPLygYGIULcny4sWli4Xb4bo/XOjueFitm/Fd+RJbi1f+RgxbNpzrF4rukwsmBWrjRIaOR7RhK8QX9bkMxRvOdM6NZE5Fah1xUO5ea9W0LKN0Tq8gXwrZMKelUa2almWUzkl6rz/ZJ6jkTZpWq6ZlGaVzgrLPjBqvc6EC5a8gpx4tPebVP0jfaai2xmx8em/6xmxew5x6Jf+ZfH/y18yp15Z4ca5rdMHoCpA3x+IX2g1wrLu76/EY8S3Bx/fvSrwhzrj6W8K0gICfqGHJmakRkSRJklSGA5ACEZmj8hJAEIEQTUIcQ0NKKmKgGbEoSlqPDuhjtmySfNtua75Cdxbj66dp9yTCPYjZ91zCCxHzh1h3I/f1SmgGv+D/UlJuRZClKPG6ZSpKv6dOTd3EZva8aLIRlfjzvol9qJRm/Z8yrUQZD5bVTwSkYnbpoTbG8JNxqU+nmUGUTj4rXse5PQCw5WpJvsMikEHh8JRK19nroAhf5oS1UtSb7EJpKq03q8B+UeQaKbrtsA0yaRhL1eZgg1VtXCqVeez8+OHVryLoV/J3kA+JIh5aKi+6BBBJXx3w18IE8hiJ2F2f4PdtBwwOzo1t0oA4q5foMinByZ30JepztMwCiTRcJ+W2qzB9g6S1noigpKA9SQJZQTLKqh4d8ejWns69OxMWxNHu7unrUGZVkuw25YKJfhy/dZy29w9bdsYmvE8rzFDfDBIFQNWc7lQB",
+    "text": "Begin karrodMovement\r\n\r\nshort doOnce\r\nfloat timer\r\nshort moveOnce\r\nshort moveCounter\r\nshort tienMove\r\nshort helsMove\r\nshort ivulMove\r\nshort evoMove\r\nshort drusMove\r\nshort diraMove\r\nshort resetOnce\r\nfloat fighttimer\r\nshort initialized\r\nshort startday\r\nshort starthour\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( initialized == 0 )\r\n\tset initialized to 1\r\n\tset startday to DaysPassed\r\n\tset starthour to GameHour\r\nendif\r\n\r\nif ( GetJournalIndex TR_Champion >= 80 )\r\n\tif ( resetOnce == 0 )\r\n\t\tAiWander 2000 1 0 60 20 10 10 0 0 0 0 0\r\n\t\tset resetOnce to -1\r\n\tendif\r\nendif\r\n\r\nif ( moveOnce == -1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex TR_Champion == 20 )\r\n\tif ( KarrodFightStart == 0 )\r\n\t\tif ( GetPCCell \"Mournhold, Salón del Trono del Palacio Real\" != 1 )\r\n\t\t\t;when player leaves room, send Karrod to bar\r\n\t\t\tKarrod->PositionCell -37.431 180.252 134.399 180 \"Mournhold, El Guar Alado\"\r\n\t\t\tSet KarrodFightStart to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n;wait for one day to pass\r\nif ( KarrodFightStart < 2 )\r\n\tif ( DaysPassed < ( startday + 1 ) )\r\n\t\tif ( DaysPassed <= startday )\r\n\t\t\treturn\r\n\t\tendif\r\n\t\tif ( GameHour <= starthour )\r\n\t\t\treturn\r\n\t\tendif\r\n\tendif\t\r\nendif\r\n\r\n;if karrod at bar...\r\nif ( KarrodFightStart == 1 )\r\n\t;...do not move him back if PC is at bar\r\n\tif ( GetPCCell \"Mournhold, El Guar Alado\" == 1 )\r\n\t\treturn\r\n\tendif\r\n\r\n\t;...do not move him back if PC in throne room\r\n\tif ( GetPCCell \"Mournhold, Salón del Trono del Palacio Real\" == 1 )\r\n\t\treturn\r\n\tendif\r\n\r\n\t;...otherwise, move him back and prep for fight\r\n\tif ( doOnce == 0 )\r\n\t\tKarrod->PositionCell 111.062 -76.603 -68.484 0 \"Mournhold, Salón del Trono del Palacio Real\" \r\n\t\tset KarrodFightStart to 2\r\n\t\tset doOnce to 1\r\n\tendif\r\nelse\r\n\t;...otherwise, just prep for fight\r\n\tif ( doOnce == 0 )\r\n\t\tset KarrodFightStart to 2\r\n\t\tset doOnce to 1\r\n\tendif\r\nendif\r\n\r\n;wait until helseth starts fight\r\nif ( KarrodFightStart < 3 )\r\n\treturn\r\nendif\r\n\r\n\r\n;***THIS SECTION WILL MOVE EVERYONE ELSE IN THE ROOM OUT OF THE WAY AND MAKE HELSETH YELL \"GO!'\r\n\r\nif ( moveOnce == 0 )\r\n\tif ( KarrodFightStart == 3 )\r\n\t\t\"Tienius Delitian\"->AiTravel 591.54 246.32 -116\r\n\t\t\"King Hlaalu Helseth\"->AiTravel -260 -560 -116\r\n\t\t\"Ivulen Irano\"->AiTravel 591.54 -31.56 -116\r\n\t\t\"Evo Othreloth\"->AiTravel 100 580 -116\r\n\t\t\"Drusus Gratus\"->AiTravel -100 580 -116\r\n\t\t\"Diradeni Farano\"->AiTravel -571.39 1.03 -116\r\n\t\tset moveOnce to 1\r\n\tendif\r\nendif\r\n\r\nif ( moveOnce == 2 )\r\n\t\"King Hlaalu Helseth\"->Say \"Vo\\Misc\\duelbegin.wav\", \"Que comience el duelo!\"\r\n\tAiWander 0 0 0 0 0 0\r\n\tkarrod->StartCombat Player\r\n\tset moveOnce to -1\r\n\tStopScript KarrodMovement\r\nendif\r\n\r\n\r\nif ( moveCounter >= 6 )\r\n\tif ( moveOnce == 1 )\r\n\t\tif ( fighttimer < 1 )\r\n\t\t\tset fighttimer to fighttimer + GetSecondsPassed\r\n\t\t\treturn\r\n\t\tendif\r\n\t\tset moveOnce to 2\r\n\tendif\r\nendif\r\n\r\nif ( moveOnce == 1 )\r\n\tif ( tienMove == 0 )\r\n\t\tif ( \"Tienius Delitian\"->GetAiPackageDone == 1 )\r\n\t\t\t\"Tienius Delitian\"->Face 0 0 -116\r\n\t\t\tset tienMove to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveOnce == 1 )\r\n\tif ( helsMove == 0 )\r\n\t\tif ( \"King Hlaalu Helseth\"->GetAiPackageDone == 1 )\r\n\t\t\t\"King Hlaalu Helseth\"->Face 0 0 -116\r\n\t\t\tset helsMove to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveOnce == 1 )\r\n\tif ( ivulMove == 0 )\r\n\t\tif ( \"Ivulen Irano\"->GetAiPackageDone == 1 )\r\n\t\t\t\"Ivulen Irano\"->Face 0 0 -116\r\n\t\t\tset ivulMove to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveOnce == 1 )\r\n\tif ( evoMove == 0 )\r\n\t\tif ( \"Evo Othreloth\"->GetAiPackageDone == 1 )\r\n\t\t\t\"Evo Othreloth\"->Face 0 0 -116\r\n\t\t\tset evoMove to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveOnce == 1 )\r\n\tif ( drusMove == 0 )\r\n\t\tif ( \"Drusus Gratus\"->GetAiPackageDone == 1 )\r\n\t\t\t\"Drusus Gratus\"->Face 0 0 -116\r\n\t\t\tset drusMove to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveOnce == 1 )\r\n\tif ( diraMove == 0 )\r\n\t\tif ( \"Diradeni Farano\"->GetAiPackageDone == 1 )\r\n\t\t\t\"Diradeni Farano\"->Face 0 0 -116\r\n\t\t\tset diraMove to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveCounter < 6 )\r\n\tif ( moveOnce == 1 )\r\n\t\tif ( tienMove == 1 )\r\n\t\t\tif ( \"Tienius Delitian\"->GetAiPackageDone == 1 )\r\n\t\t\t\tset tienMove to -1\r\n\t\t\t\tset moveCounter to ( moveCounter + 1 )\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveCounter < 6 )\r\n\tif ( moveOnce == 1 )\r\n\t\tif ( helsMove == 1 )\r\n\t\t\tif ( \"King Hlaalu Helseth\"->GetAiPackageDone == 1 )\r\n\t\t\t\tset helsMove to -1\r\n\t\t\t\tset moveCounter to ( moveCounter + 1 )\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveCounter < 6 )\r\n\tif ( moveOnce == 1 )\r\n\t\tif ( ivulMove == 1 )\r\n\t\t\tif ( \"Ivulen Irano\"->GetAiPackageDone == 1 )\r\n\t\t\t\tset ivulMove to -1\r\n\t\t\t\tset moveCounter to ( moveCounter + 1 )\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveCounter < 6 )\r\n\tif ( moveOnce == 1 )\r\n\t\tif ( evoMove == 1 )\r\n\t\t\tif ( \"Evo Othreloth\"->GetAiPackageDone == 1 )\r\n\t\t\t\tset evoMove to -1\r\n\t\t\t\tset moveCounter to ( moveCounter + 1 )\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveCounter < 6 )\r\n\tif ( moveOnce == 1 )\r\n\t\tif ( drusMove == 1 )\r\n\t\t\tif ( \"Drusus Gratus\"->GetAiPackageDone == 1 )\r\n\t\t\t\tset drusMove to -1\r\n\t\t\t\tset moveCounter to ( moveCounter + 1 )\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveCounter < 6 )\r\n\tif ( moveOnce == 1 )\r\n\t\tif ( diraMove == 1 )\r\n\t\t\tif ( \"Diradeni Farano\"->GetAiPackageDone == 1 )\r\n\t\t\t\tset diraMove to -1\r\n\t\t\t\tset moveCounter to ( moveCounter + 1 )\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( moveOnce == 2 )\r\n\tif ( tienmove == -1 )\r\n\t\t\"Tienius Delitian\"->AiWander 0 0 0 0 0 0\r\n\t\tset tienmove to -2\r\n\tendif\r\n\r\n\tif ( helsmove == -1 )\r\n\t\t\"King Hlaalu Helseth\"->AiWander 0 0 0 0 0 0\r\n\t\tset helsmove to -2\r\n\tendif\r\n\r\n\tif ( ivulmove == -1 )\r\n\t\t\"Ivulen Irano\"->AiWander 0 0 0 0 0 0\r\n\t\tset ivulmove to -2\r\n\tendif\r\n\t\r\n\tif ( evomove == -1 )\r\n\t\t\"Evo Othreloth\"->AiWander 0 0 0 0 0 0\r\n\t\tset evomove to -2\r\n\tendif\r\n\r\n\tif ( drusmove == -1 )\r\n\t\t\"Drusus Gratus\"->AiWander 0 0 0 0 0 0\r\n\t\tset drusmove to -2\r\n\tendif\r\n\t\r\n\tif ( diramove == -1 )\r\n\t\t\"Diradeni Farano\"->AiWander 0 0 0 0 0 0\r\n\t\tset diramove to -2\r\n\tendif\r\nendif\r\n\r\n\r\nEnd karrodMovement"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "mazedbandEnd_Script",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 1333,
+      "variables_length": 33
+    },
+    "variables": "KLUv/QBYKQEAIQAAAGJ1dHRvbgBtZXNzYWdlT24AcmVzZXQAT25QY0VxdWlwAA==",
+    "bytecode": "KLUv/QBYxQ4AJttbPUBtmg4bJpij6OhC+hmGgXUM1FhgDMPuC9ve5kLWztKIuTxrwEb0G9HGHUYuYOuJHw7x7KSzFP/92IQskTJHAEwATQARZvJxnM21eY6cPfLGdWQHb9fZ6vlCxHaBI5zna8rZPbKc4EErk1J39JELURIbVdJGK+1FFVmJuqMRuRD1jIzrIy/tRqqQggUuh3TlQo68FEBaqdqVkNxRRy5EUa4tFiR0VFyfQFw+YDdS2LPlXwjm9buGhbq2nLEJLRR6OYi9qIEcFGo1DU0herRBu96I6/w2I88PPwxznJ3rjClf8HYduizTOg58MDBREBGqqtVE1R5XjmEawjEmVVWQkA+lVFDVmKhOUGwe7LJoAczG/mBPjpoMD1oWk0OtvBRxGFx3CrsSqFJFwG0x9p7X49jzHpvGrIbdtcPrtc4ymhjbfH2WMLYLZudNbBoM56e5bPO1tuib9JEISODsxF5k4INjEKhMLrrBoYNubPiQBCsgwCIZIrsB2t6QhJ4FW3JFiRyGAu23MdTlJbdMKB9QtcEwi4j6zH6Ect8kiopOwqhA/NU6iw3mQqIvtLuWqHnQacyqaWnk/NOmiTcRDUJhRo2m6ku4+XtsA7JSyKBCFsVx2TosPA==",
+    "text": "Begin mazedbandEnd_Script\r\n\r\nshort button\r\nshort messageOn\r\nshort reset\r\nshort OnPcEquip\r\n\r\n;if ( MenuMode == 1 )\r\n;\tReturn\r\n;endif\r\n\r\n\r\nif ( OnPCEquip == 0 )\r\n\tset reset to 0\r\nendif\r\n\r\nif ( reset == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnPCEquip == 1 )\r\n\tif ( reset == 0 )\r\n\t\tSet OnPCEquip to 0\r\n\t\tMessageBox \"¿Usar la Cinta Laberíntica de Barilzar para teletransportarte a dónde?\" \"Vivec\" \"Mournhold\" \"Sotha Sil\" \"A ningún sitio\"\r\n\t\tif ( GetJournalIndex TR_SothaSil == 100 )\r\n\t\t\tset messageOn to 2\r\n\t\telse\r\n\t\t\tset messageOn to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( messageOn == 1 )\r\n\r\n\tset button to GetButtonPressed\r\n\r\n\tif ( button >= 0 )\r\n\t\tset messageOn to 0\r\n\tendif\r\n\r\n\t;vivec\r\n\tif ( button == 0 )\r\n\t\tplaysound \"conjuration hit\"\r\n\t\tPlayer->PositionCell 12, 219, -501, 0 \"Vivec, High Fane\"\r\n\t\tset reset to 1\t\t\r\n\r\n\t;mournhold\r\n\telseif ( button == 1 )\r\n\t\tplaysound \"conjuration hit\"\r\n\t\tPlayer->PositionCell 0, -478, -645, 0 \"Templo de Mournhold: Capilla Magna\"\r\n\t\tset reset to 1\t\t\r\n\r\n\t;sotha sil\r\n\telseif ( button == 2 )\r\n\t\tplaysound \"conjuration hit\"\r\n\t\tPlayer->PositionCell 3976, 4179, 12310, 0 \"Sotha Sil, Domo de Sotha Sil\"\r\n\t\tset reset to 1\r\n\t\treturn\r\n\r\n\telseif ( button == 3 )\r\n\t\tset reset to 1\r\n\t\treturn\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nif ( messageOn == 2 )\r\n\r\n\tset button to GetButtonPressed\r\n\r\n\tif ( button >= 0 )\r\n\t\tset messageOn to 0\r\n\tendif\r\n\r\n\t;vivec\r\n\tif ( button == 0 )\r\n\t\tMessageBox \"Sientes una fuerza poderosa interrumpiendo el hechizo de la Cinta Laberíntica y tirando de ti hacia Mournhold.\"\r\n\t\tplaysound \"conjuration hit\"\r\n\t\tPlayer->PositionCell 0, -478, -645, 0 \"Templo de Mournhold: Capilla Magna\"\r\n\t\tset reset to 1\t\t\r\n\r\n\t;mournhold\r\n\telseif ( button == 1 )\r\n\t\tMessageBox \"Sientes una fuerza poderosa interrumpiendo el hechizo de la Cinta Laberíntica y tirando de ti hacia Mournhold.\"\r\n\t\tplaysound \"conjuration hit\"\r\n\t\tPlayer->PositionCell 0, -478, -645, 0 \"Templo de Mournhold: Capilla Magna\"\r\n\t\tset reset to 1\t\t\r\n\r\n\t;sotha sil\r\n\telseif ( button == 2 )\r\n\t\tMessageBox \"Sientes una fuerza poderosa interrumpiendo el hechizo de la Cinta Laberíntica y tirando de ti hacia Mournhold.\"\r\n\t\tplaysound \"conjuration hit\"\r\n\t\tPlayer->PositionCell 0, -478, -645, 0 \"Templo de Mournhold: Capilla Magna\"\r\n\t\tset reset to 1\r\n\t\treturn\r\n\r\n\telseif ( button == 3 )\r\n\t\tset reset to 1\r\n\t\treturn\r\n\r\n\tendif\r\n\r\nendif\r\n\r\n\r\nEnd\r\n\r\n\t\r\n\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "passageScript",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 171,
+      "variables_length": 17
+    },
+    "variables": "KLUv/QBYqQAAEQAAAGJ1dHRvbgBtZXNzYWdlT24A",
+    "bytecode": "KLUv/QBYPQQAkogcIrAnHYAkThRhmDa4+5dB4wVCKcVW5zwvzkRR7eltEEZkSgG2kZEL6ogGJIH6Wkp9HV7nkb00EZordVop5lHAixFzLKaVPoqkkUWCRTzOc/LtZXtjPCEN5t7Z23PMvWTOsSdr2RKPGlKZr/U0aI7QS1tHBgBBGEBmOZ0JwF6k5uCmNkQB",
+    "text": "Begin passageScript \r\nshort button \r\nshort messageOn \r\n; this part gives you your choice on activating the door \r\nif ( OnActivate == 1 ) \r\nMessageBox \"¿Deseas arrastrarte a través de este sitio?\" \"Sí\" \"No\" \r\nset messageOn to 1 \r\nendif \r\nif ( messageOn == 1 ) \r\nset button to GetButtonPressed \r\n;resets the variable so you can use the door multiple times \r\nif ( button >= 0 ) \r\nset messageOn to 0 \r\nendif \r\n;should send you through the door normally \r\nif ( button == 0 ) \r\nActivate \r\n; should just reset the script, allowing you to do it again \r\nelseif ( button == 1 ) \r\nset button to 0 \r\nreturn \r\nendif \r\nendif \r\nEnd passageScript\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "playScript",
+    "header": {
+      "num_shorts": 5,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 5309,
+      "variables_length": 59
+    },
+    "variables": "KLUv/QBY+QEAOwAAAGRpc2FibGVkAGNvbnRyb2wAcXVlc3Rpb25Bc2tlZABidXR0b24AZG9vcgB0aW1lcgBkb29ydGltZXIA",
+    "bytecode": "KLUv/QBYTTMAWl6oEUQQc5MOoGAFDKT5AQC3AIQAAAAAyjYAAMpvYCPk1VZuPrpmrVxCfspk9c+pqHWfWe3/7t9YIQIzo0H8UBEtdfll9tbuHRgB/wAGAV0bVfmb9n3DuVjdSFe1Vvmf2nCTO5rgRFsX++R3tpf8HlpdWd2aoHHLM0Z+5dkU5Yoj4HGaTH1nRJMpCbk4T+R6xmnq27yO1Sso138ga3X7vvIJ6/m6k7cOzkEJKrMu1EvNVGA1Zio6tWCEwUgDl5YxJbmep4oy3UweTX0n5HFC1+tcnh0g0PWUDQc0T+R1QM+ErnGZ+jahZ9yrbxMkiKPhwZHhegqHkMe5cE8Bl7tXegD3Sm8DAl3ncMqqlS0ces9zuQEAj/PqOwMe53WuZ9ymvo1HgWol6iUEeqHd8AUEiZcZosATAHpKyt2mvpN5HFDJU1JeKWe0S5RbXkYkBsB7crh8QYTHeZ0n4XpKyj13eec9jnMHbAS1KWNMS007taXTbrk1z1uLN13pwamUYMAQ+gYMIVFTbfJj/Wq0UVk8n1jdYm1yxpIUa7dIcFZlbLY2+T1jtthjdhgaNxOPbsnNDrOVmOBEm9EufedmkpKuhq02G5OwaSUiGc1GJIraaaPeJrmnjO3pDXlrWd3qSTmmZjzDzx+xzs2+1U9+D6pyeUkupA3icc5NST7xnSziSzfIo38620cSt1r1lj9qs7gYoczrvI5pxm7SoYummABP5qorl560/lRRzgjQtwGdg8jmiYRC6juax3GeBy7fuJD6NgKcRRcDAmPP8I016nM7XfgaYWCjztljPeXU922ajOLWygZh4qw94lZrlLcMRcETua5xGc2GOcKd3zcGo2djb5ZbJCagK8B1DWjuBxK6naoKXLgmSDa5UsGJthTpnkSQyG30hpThXHmqKoz1bA+rCxpGNLTcbOu2rG5JmM/GPnfFxtQnw8lR27OsnVqJVb7qlbXJMUVjfe2RMXxt+dqwT0gZtbrYJX/yV3ZXbqrthp0htiBcjQwoKChwmyo/aYuNznDTzlvpXN9w9tiw1T8fZ/UJ27KvVjfTOXtPrisPnNVanE167ZGdKSnreZitxK0HJyMnS3equAEYTEImHZOrwGbZrtjqm3IsMUX90ywJXN2ILTX90ywOnKhutlKetXf2w8MnZvQMCjLMKEsB772OR8d7AJ4EAE/k6rkUzngZU0shAfo2Hh0ooY1H++z6mLr/9GR52i2XsyrTlVuVKb8lCwRnfSpjEb7lYbYWnHqzWDhBcMJyWb6y3EgZlYV47axHtyjD2VjlhTtfO+PJWl3KcWvBKZcCxcTEpE5uuJUpazN+SavVlRWJE8H5A37PGY0Yw9eNoaQdrSY4EfxirHWUpEj6ytOlMfvGUNgtKwolIyW1TTHbz6W8lZhi7/mP7FQMLXGtOxtS5o30T10PUNVwckT9c9ov5ZihXtk0G7WNbrWPpdoL/ocFpyh0cDxOQqHOdU1nuzGYvBHBzbCoys2wJrvIuOozZPSKCLOoSSAPgNWo0UiEkBGZEZEJZDRJ0gGQQpmhKfMSoKCJkkZJBBkmMERAiBEIkRiRsTgSUg+8koZTQmXdMkwrIkb7KfgqkwUOzNzVzmaEgG0w9eg89103y5muey68mlQnUoQayIN9mZS6hybTHVsYYzQxjM4ElHdXLJR6iQvPoa5JHQG1vfXnvs8HUnNYlGrpbGJrfj4AE7dR5lLNtw10qNdbrHBwz8BSF/g3TnNjODdeRXzCHBSoTybfEgfwMP5RKUGlwzPRXK0GcWEtFz1A2nUGYRnc9nUA5UcJEQ83G7qZEe0K3hI5pT6ioaGTt7gUKzpEMw681FE48JMeOqg4tdwyOyGTUPt0tmwZiaZ5HO65tfdU47UnvM8eXH5SldSdeCEnXeAb7yKqxuDoSKAHXegzYPggnQd2K2BxwOJwZGFI88lWKehDW3QSJ05kCA2N+QozmHlBd40neLUnHp5axOaVkB8Fu+oLiuhjQrxTizFMEZwfUVENu2DbTLrwCh/PzAp6lg9UBML3Uo5RhfD0I0c0gl2hGYeuSSATMHGPJmpwg8LuseEezObiQv2x4Muh+RlQR59/FnsA6y7AtO4GHfXDh5q1qKf9XVwAdyr/5eWVh9XV5vb+Y28kZFWpYzRkBdeDduh6yW1m9BRp+W/8LDQ27k7CY3SjCcFRgfnRCH5V",
+    "text": "Begin playScript\r\n\r\nshort disabled\r\nshort control\r\nfloat timer\r\nshort questionAsked\r\nshort button\r\nshort door\r\nfloat doortimer\r\n\r\nif ( MenuMode == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex \"MS_Performers\" == 30 )\r\n\r\n\tif ( door == 0 )\r\n\t\t;set doortimer to doortimer + GetSecondsPassed\r\n\t\t;\tif ( doortimer <= 1 )\r\n\t\t\t\t;\"in_MH_door_02_play\"->rotate, z, -90\r\n\t\t;\telse\r\n\t\t;\t\tset doortimer to 0\r\n\t\t\"in_MH_door_02_play\"->activate\r\n\t\tset door to 1\r\n\t\t;\tendif\r\n\tendif\r\n\r\n\tif ( disabled == 0 )\r\n\t\tif ( GetDistance Player > 100 )\r\n\t\t\tset timer to timer + GetSecondsPassed\r\n\t\t\tif ( timer >= 15 )\r\n\t\t\t\tJournal \"MS_Performers\" 150\r\n\t\t\t\tset disabled to 2\r\n\t\t\t\tset control to 20\r\n\t\t\t\tset timer to 0\r\n\t\t\tendif\r\n\t\telseif ( GetDistance Player <= 100 )\r\n\t\t\tDisablePlayerControls\r\n\t\t\tset disabled to 1\r\n\t\t\tset timer to 0\r\n\t\tendif\r\n\tendif\r\n\r\n\tif ( disabled == 1 )\r\n\t\t;set doortimer to doortimer + GetSecondsPassed\r\n\t\t;\tif ( doortimer <= 1 )\r\n\t\t;\t\t\"in_MH_door_02_play\"->rotate, z, 90\r\n\t\t;\telse\r\n\t\t;\t\tset doortimer to 0\r\n\t\t\t\tset disabled to 2\r\n\t\t;\tendif\r\n\tendif\r\n\t\r\n\tif ( disabled == 2 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t\t\"gureryne selvilo\"->Say \"vo\\misc\\ms_performers1.mp3\" , \"Buenas noches a usted, serjo.\"\r\n\t\t\t\tendif\r\n\t\t\t\t;MessageBox \"ANARA: Good evening to you, serjo.\", \"Ok\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t;set button to GetButtonPressed\r\n\t\t\t\t;if ( button == 0 )\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset disabled to 3\r\n\t\t\t\t\tset control to 1\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\tendif\r\n\r\n\tif ( control == 1 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tMessageBox \"Elige la línea\", \"Buenas noches. ¿Está el amo en casa?\", \"Saludos, estoy buscando a tu esposo.\", \"Hola. Vengo a ver si me podéis dar un poco de azúcar.\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tset button to GetButtonPressed\r\n\t\t\t\tif ( button == 0 )\r\n\t\t\t\t\tset control to 2\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\telseif ( button > 0 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 2\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\t;endif\r\n\t\tendif\r\n\r\n\telseif ( control == 2 )\r\n\t\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t\t\"gureryne selvilo\"->Say \"vo\\misc\\ms_performers2.mp3\" , \"No, serjo, estoy sólo yo. Mi amo, Sedura Kena Telvanni Hordalf Xyr, está en su mansión de invierno. ¿Puedo hacer algo por ti??\"\r\n\t\t\t\tendif\r\n\t\t\t\t;MessageBox \"ANARA: No, serjo, it's only me here. My master, Sedura Kena Telvanni Hordalf Xyr, is at his winter estate. Is there something I can do for you?\", \"Ok\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t;set button to GetButtonPressed\r\n\t\t\t\t;if ( button == 0 )\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset control to 3\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\r\n\telseif ( control == 3 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tMessageBox, \"Elige tu línea\", \"¿Puedo contactarlo de alguna forma?\", \"Qué mal. Seguiré mi camino entonces.\", \"Posiblemente. ¿Te importa si entro?\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tset button to GetButtonPressed\r\n\t\t\t\tif ( button == 2 )\r\n\t\t\t\t\tset control to 4\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\telseif ( button < 2 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 4\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\t\r\n\telseif ( control == 4 )\r\n\t\t;\tset timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t\t\"gureryne selvilo\"->Say \"vo\\misc\\ms_performers3.mp3\" , \"Claro que no, serjo. Por favor. ¿Puedo ofreceros un poco de flin?\"\r\n\t\t\t\tendif\r\n\t\t\t\t;MessageBox \"ANARA: Not at all, serjo. Please. May I offer you some flin?\", \"Ok\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t;set button to GetButtonPressed\r\n\t\t\t\t;if ( button == 0 )\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset control to 5\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\r\n\telseif ( control == 5 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tMessageBox, \"Elige tu línea\", \"Sí, por favor. ¿Cómo te llamas?\", \"No, gracias. ¿Cómo te llamas\", \"No, prefiero sujamma.\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tset button to GetButtonPressed\r\n\t\t\t\tif ( button == 1 )\r\n\t\t\t\t\tset control to 6\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\telseif ( button == 0 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 6\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\telseif ( button == 2 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 6\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\r\n\telseif ( control == 6 )\r\n\t\t;\tset timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t\t\"gureryne selvilo\"->Say \"vo\\misc\\ms_performers4.mp3\" , \"Anara, serjo.\"\r\n\t\t\t\tendif\r\n\t\t\t\t;MessageBox \"ANARA:  Anara, serjo.\", \"Ok\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\t\t\t\t\r\n\t\t\t\t;set button to GetButtonPressed\r\n\t\t\t\t;if ( button == 0 )\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset control to 7\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\t\r\n\r\n\t\telseif ( control == 7 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tMessageBox, \"Elige tu línea\", \"Anara. Qué nombre más bonito.\", \"Ese nombre no me gusta mucho.\", \"Anara, ¿cuándo se fue tu amo de Scath Anud?\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tset button to GetButtonPressed\r\n\t\t\t\tif ( button == 2 )\r\n\t\t\t\t\tset control to 8\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\telseif ( button < 2 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 8\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\t\r\n\telseif ( control == 8 )\r\n\t\t;\tset timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t\t\"gureryne selvilo\"->Say \"vo\\misc\\ms_performers5.mp3\" , \"Hace más de cuatro noches. Por eso estoy sola en el castillo, serjo. Todos los demás sirvientes y esclavos que le atienden viajan con él. ¿Pasa algo malo?\"\r\n\t\t\t\tendif\r\n\t\t\t\t;MessageBox \"ANARA:  More than a fortnight ago. That's why it's only me in the castle, serjo. Todos los demás sirvientes y esclavos que le atienden viajan con él. Is there something wrong?\", \"Ok\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t;set button to GetButtonPressed\r\n\t\t\t\t;if ( button == 0 )\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset control to 9\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\r\n\t\telseif ( control == 9 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tMessageBox, \"Elige tu línea\", \"¿Conoces un Ashlander llamado Sul-Kharifa?\", \"¿Conoces un Ashlander llamado Elu-Radad?\", \"¿Conoces un Ashlander llamado Ashur-Dan?\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tset button to GetButtonPressed\r\n\t\t\t\tif ( button == 0 )\r\n\t\t\t\t\tset control to 10\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\telseif ( button > 0 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 10\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\t\r\n\telseif ( control == 10 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t\t\"gureryne selvilo\"->Say \"vo\\misc\\ms_performers6.mp3\" , \"No, serjo. No conozco a nadie con ese nombre.\"\r\n\t\t\t\tendif\r\n\t\t\t\t;MessageBox \"ANARA: No, serjo. I know no one by that name.\", \"Ok\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t;set button to GetButtonPressed\r\n\t\t\t\t;if ( button == 0 )\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset control to 11\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\t\r\n\telseif ( control == 11 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tMessageBox, \"Elige tu línea\", \"Está muerto. Lo último que dijo fue “castillo” y “Xen.”\", \"Está muerto. Lo último que dijo fue “castillo” y “Xyr.”\", \"Está muerto. Él conocía a tu amo.\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tset button to GetButtonPressed\r\n\t\t\t\tif ( button == 1 )\r\n\t\t\t\t\tset control to 12\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\telseif ( button == 0 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 12\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\telseif ( button == 2 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 12\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\r\n\telseif ( control == 12 )\r\n\t\t;\tset timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t\t\"gureryne selvilo\"->Say \"vo\\misc\\ms_performers7.mp3\" , \"B'vek, eso es extraño. Supongo que es posible que mi amo conociera a ese hombre, pero siendo un Ashlander y mi amo siendo de la Casa Telvanni, bueno, si me perdonas por ser un poco frívola, serjo, no creo que fueran amigos.\"\r\n\t\t\t\tendif\r\n\t\t\t\t;MessageBox \"ANARA:  B'vek, that's strange. I suppose it's possible that my master knew this man, but being an Ashlander and my master being of the House of Telvanni, well, if you'll pardon me for being flippant, serjo, I don't think they would be friends.\", \"Ok\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t;set button to GetButtonPressed\r\n\t\t\t\t;if ( button == 0 )\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset control to 13\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\r\n\telseif ( control == 13 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tMessageBox, \"Elige tu línea\", \"¿Podría mirar la biblioteca de tu amo?\", \"¿Sabrías decirme a dónde fue tu amo?\", \"¿Estaba interesado tu amo en los Ashlanders?\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tset button to GetButtonPressed\r\n\t\t\t\tif ( button == 0 )\r\n\t\t\t\t\tset control to 16\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\telseif ( button > 0 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 16\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\r\n\telseif ( control == 16 )\r\n\t\t;\tset timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t\t\"gureryne selvilo\"->Say \"vo\\misc\\ms_performers8.mp3\" , \"Por favor, serjo, ve dónde quieras. No tenemos nada que esconder. Somos Imperiales leales.\"\r\n\t\t\t\tendif\r\n\t\t\t\t;MessageBox \"ANARA:  Please, serjo, go wherever you want. We have nothing to hide. We're loyal Imperial subjects.\", \"Ok\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tif ( \"gureryne selvilo\"->SayDone == 1)\r\n\t\t\t\t;set button to GetButtonPressed\r\n\t\t\t\t;if ( button == 0 )\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset control to 17\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\r\n\telseif ( control == 17 )\r\n\t\t;set timer to timer + GetSecondsPassed\r\n\t\t;if ( timer >= 3 )\r\n\t\t\tif ( questionAsked == 0 )\r\n\t\t\t\tMessageBox, \"Elige tu línea\", \"No veo por qué lo dices, siendo Telvanni.\", \"No, no lo eres. Eres Telvanni.\", \"Por lo que entiendo, así son todos los Telvanni.\"\r\n\t\t\t\tset questionAsked to 1\r\n\t\t\telseif ( questionAsked == 1 )\r\n\t\t\t\tset button to GetButtonPressed\r\n\t\t\t\tif ( button == 2 )\r\n\t\t\t\t\tset control to 18\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\t\tEnablePlayerControls\r\n\t\t\t\t\tset \"dravil indrano\".attacking to 1\r\n\t\t\t\telseif ( button < 2 )\r\n\t\t\t\t\tset \"meryn othralas\".mistakes to 1\r\n\t\t\t\t\tPlaySound, \"crowd booing\"\r\n\t\t\t\t\tset control to 18\r\n\t\t\t\t\tset timer to 0\r\n\t\t\t\t\tset questionAsked to 0\r\n\t\t\t\t\tEnablePlayerControls\r\n\t\t\t\t\tset \"dravil indrano\".attacking to 1\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\t;endif\r\n\tendif\r\n\tReturn\r\nelse\r\n\tEnablePlayerControls\r\nendif\r\n\r\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "powerboxScript",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 303,
+      "variables_length": 25
+    },
+    "variables": "KLUv/QBY6QAAGQAAAG1lc3NhZ2VPbgBidXR0b24AUG93ZXJPbgA=",
+    "bytecode": "KLUv/QBY9QYAck0vL4Cp6aaFKZnMiIzIiPJo/NYK3ITUBi/ZBdBo+IaG4yKQCAYqHI/x4wfMdqVPdpIBthtzRGfJrJuNjYSIesHIBSnJ5PDwOIu0u3AYCQJ+oGQLQYc82d5hO+kKpDfJ1k16354WnaXXTcIGJjMkDEuFfRdronKl/FXe5K+6pY9q0YvhEa5ScOGVPqoFI3ngEjrkUanL02uiiBdlmmyEJQDeaUgnYHaiVrxKwvHjBqQ3ADtuNoj+eDyZfbOdTCMECwCwwo5tXc88LloxOmYIsHEZd0/lGki1AHMmamce",
+    "text": "Begin powerboxScript\r\n\r\nshort messageOn\r\nshort button\r\nshort PowerOn\r\n\r\nif ( PowerOn == 1 )\r\n\treturn\r\nendif\r\n\r\nIf ( OnActivate == 1 )\r\n\tIf ( player->GetItemCount misc_dwrv_weather > 0 )\r\n\t\tMessageBox \"Poner el Cohesor Dwemer en la caja de juntas?\" \"Sí\" \"No\"\r\n\t\tset messageOn to 1\r\n\tendif\r\nendif\r\n\r\nif ( messageOn == 1 )\r\n\t\r\n\tset button to GetButtonPressed\r\n\t\r\n\tif ( button > 0 )\r\n\t\tset messageOn to 0\r\n\tendif\r\n\r\n\tif ( button == 0 )\r\n\t\t\"misc_dwrv_weather2\"->enable\r\n\t\tPlayer->RemoveItem misc_dwrv_weather 1\r\n\t\tJournal TR_ShowPower 90\r\n\t\tset PowerOn to 1\r\n\t\t\r\n\telseif ( button == 1 )\r\n\t\treturn\r\n\tendif\r\n\r\nendif\r\n\r\nEnd powerboxScript\r\n\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "raiseWaterToOpen",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 152,
+      "variables_length": 35
+    },
+    "variables": "KLUv/QBYOQEAIwAAAHN0YXJ0aGVpZ2h0AGhlaWdodGRpZmYAaW5pdGlhbGl6ZWQA",
+    "bytecode": "KLUv/QBY7QMA0ogcHnCJc+Sq0jO72i+gXmCM7xVqfsQ8HDh8nAVllxtJKbabW1twUITxcZeeAlIR/KvuIAhSkYvVXZXvLz5TPp80LVziOSFqUGonimBhfmg2Qnid78oDulaaVRk4Z4kRN+arR5o1wHDO6jRb3jTvkW/LSNtGAgBjijVhU1A=",
+    "text": "begin raiseWaterToOpen\r\n\r\nshort startheight\r\nshort heightdiff\r\nshort initialized\r\n\r\nif ( initialized == 0 )\r\n\tset startheight to GetWaterLevel\r\n\tset initialized to 1\r\nendif\r\n\r\nif ( OnActivate )\r\n\tset heightdiff to GetWaterLevel\r\n\tset heightdiff to ( heightdiff - startheight )\r\n\tif ( heightdiff > 10 )\r\n\t\tActivate\r\n\telse\r\n\t\tMessageBox \"Los cajones sobre esta trampilla te impiden abrirla.\"\r\n\tendif\r\nendif\r\n\r\nend"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "rockslide",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 192,
+      "variables_length": 21
+    },
+    "variables": "KLUv/QBYyQAAFQAAAGRvT25jZQBkaXNPbmNlAHRpbWVyAA==",
+    "bytecode": "KLUv/QBYbQUAQoomLWBpmwMhKSqCIAiCICzHzIbuaZzoZmdBhrUucasoTM2e5RAkelD6eXm7tf87ybYvL7SaIKTUHtuVPMhziFm4Uf6a+DX1xpry4ucQXk5J66QyQeDSoaGyCB4wGaoCtR5q9LowVQcT6Y8mvsK42dnZPWfLLi+P4lXEO+bmABxCn1QOzClCRggFBo75NxEfYbg5h/DLrrvmtrsSAQUA9bBMzMaAT+DDHGuX2gM=",
+    "text": "Begin rockslide\r\n\r\nshort doOnce\r\nshort disOnce\r\nfloat timer\t\r\n\r\nif  (disOnce == 0 )\r\n\tif ( GetJournalIndex TR_MazedBand >= 20 )\r\n\t\tif ( GetDisabled == 0 )\r\n\t\tdisable\r\n\t\tset disOnce to 1\r\n\t\tEndif\r\n\tEndif\r\nEndif\r\n\r\n\r\nIf ( GetPCCell \"Viejo Mournhold: Cripta Abandonada\" == 1 )\r\n\r\n\r\n\tif ( doOnce == 0 )\r\n\t\tset timer to timer + GetSecondsPassed\r\n\t\tif ( timer > 1 )\r\n\t\t\tPlaygroup \"death1\"\r\n\t\t\tPlaySound \"cavein\" \r\n\t\t\tSet DoOnce to 1\r\n\r\n\t\tendif\r\n\tendif\r\nEndif\r\n\r\n\t\r\n\r\nEnd"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "sotha_machine1",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 994,
+      "variables_length": 36
+    },
+    "variables": "KLUv/QBYQQEAJAAAAHN0YXRlAG1vdmUAbWFrZQBpbnNpZGUAdGltZXIAdGltZXIyAA==",
+    "bytecode": "KLUv/QBYVQ4AhldPOHBJkw78u/r//38fCVcJEJqkim0PWaO0m3R5NzuG6/8BUDq+W7uaUjL0x4J/X9uVTdNuRBJCZJIBPgA4AEcAzRbOZ2eWlBKWyGCSCaK2P3T2enXnn2Y2+9m1JLV+PiwpLZTLBCso8HLJSbkm6LB6QHN+LUndHCbNoLNqQyFSJCJwPivQLcAk+iHXq6f+uNeNNvMPxOtI66lm++Dz4hyduX1nvD2fuW2OPfR69fOP6puj2Z7fzgs0AwFjRUlHS8sKKdEGMJWkBTxKzFRXBk6VVYEUQ0MCpCMLPrtH9FDWt4YZKw4uKz6QDWKmukxQQQVSwMslJQtt3Yuas3sd/5lbZzZzzs4fIBrB4uelOgJw6A+vV535x/XqUn8aDJNmzTlaKgxGTo0zDjTODtJwhqg2R0RElSKigk5McNCJCAE3IFACIUOVdR9QMHgXNzRx4EDd9tywQZwxe8LBjBX3xp4ONZIZjkQJU5Jbe2znid6mmJrx9fno5zB0H1AYBNCgARZ+b/UKFGq1p4ASKWNcOrNlwMM6oZP5L4nHjLm719zwNdTDJjwNw0spgt3ZvDmAK2Qa4HsBZ3ZTo8jLFFPhibaICNb9JQtD2AM=",
+    "text": "begin sotha_machine1\r\n\r\n;controls act_sotha_monster1\r\n;this is the main script for the fabricant machine\r\n;it decides if fabricants are made and plays the anims for everything, opens the doors, etc\r\n\r\n;sotha_machine2 script controls the second lever and the second door only\r\n\r\nshort state\t\t;the state of the lever, 0 down, 1 up\r\nshort move\t\t;tells the lever and door to move\r\nfloat timer\t\t;for timing the creature making and such\r\nshort make\t\t;true when making creature and controlling door #1\r\nfloat timer2\t\t;for timing player getting stuck in machine\r\nshort inside\t\t;for making sure player isn't inside\r\n\r\n;******************************************\r\n;  turn lever and open the door\r\n;\r\n;******************************************\r\n\r\nif ( OnActivate == 1 )\r\n\r\n\t;can only move this lever if the second other door is shut and no creature is being made\r\n\t;otherwise, play sound\r\n\r\n\tif (  \"act_sotha_mach_door2\".state == 0 )\r\n\t\tif ( make == 0 )\r\n\t\t\tset move to 1\r\n\t\tendif\r\n\telse\r\n\t\tplaysound \"LockedDoor\"\r\n\tendif\r\n\r\nendif\r\n\r\nif  ( move == 1 )\r\n\t\r\n\t;animate the lever\r\n\tif ( state == 0 )\r\n\t\t\tplaygroup \"idle2\"\r\n\t\t\tset state to 1\r\n\telse\r\n\t\t\tplaygroup \"idle3\"\r\n\t\t\tset state to 0\r\n\tendif\r\n\r\n\t;animate the door\r\n\tif (  \"act_sotha_mach_door1\".state == 0 )\r\n\r\n\t\t\t;push anims on to open\r\n\t\t\t\"act_sotha_mach_door1\"->playgroup \"idle2\"\r\n\t\t\tset  \"act_sotha_mach_door1\".state to 1\r\n\r\n\telse\t\r\n\t\t\t;push anims on to close\r\n\t\t\t\"act_sotha_mach_door1\"->playgroup \"idle3\"\r\n\t\t\tset  \"act_sotha_mach_door1\".state to 0\r\n\r\n\tendif\r\n\r\n\tset move to 0\r\n\r\nendif\r\n\r\n\r\n;******************************************\r\n;  make creatures, open door, etc\r\n;\r\n;******************************************\r\n\r\n;check status of doors and the state of making fabs\r\n\r\nif ( make == 0 )\r\n\tif (  \"act_sotha_mach_door1\".state == 0 )\r\n\t\tif (  \"act_sotha_mach_door2\".state == 0 )\t\r\n\t\t\tif ( timer > 15 )\t\t;only makes them every 10 seconds\r\n\t\t\t\tset make to 10\t\r\n\t\t\t\tset timer to 0\t\r\n\t\t\telse\r\n\t\t\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( make >= 10 )\r\n\r\n\t;play the anim and sound\r\n\tif ( make == 10 )\r\n\t\tplaysound \"SothaFabMachine\"\r\n\t\t\"act_sotha_powertubes\"->loopgroup idle2 6\r\n\t\tset make to 20\r\n\tendif\r\n\r\n\t;open door for creature after 5 secs\r\n\tif ( make == 20 )\r\n\t\tif ( timer > 3 )\t\t;door opens in 3 seconds and creature is made, it is in these 3 seconds you can open other door\r\n\r\n\t\t\tPlaceItemCell, \"fabricant_machine_1\", \"Sotha Sil, Domo de Serlyn\" 4364, 5091, 12541, 190\r\n\t\t\t\"act_sotha_mach_door1\"->playgroup \"idle2\"\r\n\t\t\tset  \"act_sotha_mach_door1\".state to 1\r\n\t\t\t\"act_sotha_powertubes\"->playgroup idle\r\n\t\t\tset make to 30\t\r\n\t\t\tset timer to 0\t\r\n\r\n\t\telse\r\n\t\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\tendif\r\n\r\n\tendif\r\n\r\n\t;close the door behind the creature and reset\r\n\tif ( make == 30 )\r\n\t\tif ( timer > 7 )\t\t;door closes in 7 seconds\r\n\r\n\t\t\t;push anims on to close\r\n\t\t\tif ( act_sotha_collide->GetStandingPC == 1 )\r\n\t\t\t\tset timer2 to 0\r\n\t\t\t\tset inside to 1\r\n\t\t\t\treturn\r\n\t\t\telse\r\n\t\t\t\tset timer2 to ( timer2 + GetSecondsPassed )\r\n\t\t\t\tif ( timer2 < 5 )\r\n\t\t\t\t\treturn\r\n\t\t\t\tendif\r\n\t\t\t\tset inside to 0\r\n\t\t\t\tif ( inside == 0 )\r\n\t\t\t\t\t\"act_sotha_mach_door1\"->playgroup \"idle3\"\r\n\t\t\t\t\tset  \"act_sotha_mach_door1\".state to 0\r\n\t\t\t\t\tset make to 0\t\t;can now make again\r\n\t\t\t\t\tset timer to 0\t\r\n\t\t\t\tendif\r\n\t\t\tendif\r\n\t\telse\r\n\t\t\tset timer to ( timer + GetSecondsPassed )\r\n\t\tendif\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "tarenScript",
+    "header": {
+      "num_shorts": 7,
+      "num_longs": 0,
+      "num_floats": 2,
+      "bytecode_length": 1705,
+      "variables_length": 78
+    },
+    "variables": "KLUv/QBYDQIAgoQNEsClDQDk2iQkCW65pV2qqgKcAiUeliUelib8qya/Y11+9GcFWSATTharlssXDLrOySJuhrZAAgB/St66JhM=",
+    "bytecode": "KLUv/QBYZRUABuJyQzCNkw5EcQJlJLb7B6A8rl46gMBmGpCFgChBjYwVTWpXh10W1F8EMz891tt3xH+iSG5HCR9jUUEdZX7atUvsbkS2lAFgAFwAYAAemDes2ZMLVAIlxgbLrBbCsuuZ1a6tojXZpdn7KzsBWRNN6PKE9YvX8AIDMoDeMeb2kyvz9Yy5n1zDjnJlVvSVc81qdgOJsJAIEBxosEsQ1gl0w46tQV/r5a3HbsgMUQIZV0eznZ+IKvxe213ADCTPWb1yzn0/Ubz7CC0oesdBTXoQC6nhnNU5fwC1y7Ye4DWkMoP16eWFL8gPsoWilzYNrEd3+8kQk75WDNdwvtazu48Ucd5x337MzHKDSJ5nuD39KOmOOUFoux+TXxNut4eyg+wRZPYjwheSqYNMUsPXGEmCql45MdPwwCUA6+w8z7Dz9KMVDTu+jBCW2Y9Iwuf+jtiufQh0bZkVdc6C3d5bkYVfu2XX7XZRYAGFPN0dO0oMKhWYc1KvJQK6IWw4aWbqiWUJTGqo4PU06SUNzCqcFB5ZHxqUh0dHR1PmEYqIquLgcCMkzCoGWnjUIYWly4brqeOGCWqieoSEeaTCgUcRA0uXTadGqePGHUu330d1zuQ6XqjRSIkQkYiMgsKCpDIckAIJZtC6ARJIhEQJghBSDHESUEXKD6PCA90lo6SgtSFkvIVPWLfuiVfFdHeWCNy41x2re45nSjRwH1eKdAO7vJHatl1V6abke/hD7CNJWbqeotUzsE0BCTIUBLNbLyWjz97ttQaYl+XZY+LWSw5MEjO0JvX1izWL3HucV8oAFQjhAN9CYvL690ZOgQNix6Gnh2Cea6R7fKSrrgR2zkRXa4Notzos+CpQz7l7WsgcOEoKizlko7s/qoK/LK7AMFJS0QTHU+MHrOAOxkTTN7QK",
+    "text": "begin tarenScript\r\n\r\nshort walkstate\r\nshort enabled\r\nfloat walktimer\r\nfloat timer\r\nshort walked\r\nshort distancecheck\r\nshort tooclose\r\nshort nolore\r\nshort doonce\r\n\r\nif ( MenuMode == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex \"MS_Adulterer\" >= 150 )\r\n\tdisable\r\nendif\r\n\r\nif ( doonce = 0 )\r\n\tdisable\r\n\tset doonce to 1\r\nendif\r\n\r\nif ( GetJournalIndex \"MS_Adulterer\" < 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex \"MS_Adulterer\" >= 1 )\r\n\tif ( getdeadcount \"velyna seran\" >= 1 )\r\n\t\t\"taren andoren\"->ClearForceSneak\r\n\t\tstartcombat player\r\n\t\tsetfight 100\r\n\t\tsetdisposition 0\r\n\t\tset walkstate to 0\r\n\tendif\r\nendif\r\n\r\nif ( enabled == 0 )\r\n\tif ( GetJournalIndex \"MS_Adulterer\" == 10 )\r\n\t\tEnable\r\n\t\tset enabled to 1\r\n\tendif\r\nendif\r\n\r\nif ( GetAttacked == 1 )\r\n\tset walkstate to 12\r\nendif\r\n\r\nif ( OnDeath == 1 )\r\n\tJournal \"MS_Adulterer\" 120\r\nendif\r\n\r\nif ( gethealth < 1 )\r\n\treturn\r\nendif\r\n\r\nif ( enabled == 1 )\r\n\tif ( GetDistance Player > 500 )\r\n\t\tif ( GetDistance Player < 1024 )\r\n\t\t\tset walkstate to 1\r\n\t\t\tset enabled to 2\r\n\t\t\tJournal \"MS_Adulterer\" 20\r\n\t\tendif\r\n\tendif\r\nendif \r\n\r\nif ( tooclose == 0 )\r\n\tif ( walkstate > 0 )\r\n\t\tif ( GetDistance Player <= 500 )\r\n\t\t\tMessageBox, \"Estas muy cerca! Aléjate antes que se dé cuenta que lo estás siguiendo!\"\r\n\t\t\tset tooclose to 1\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( tooclose == 1 )\r\n\tset timer to ( timer + GetSecondsPassed )\r\n\tif ( timer >= 5 )\r\n\t\tif ( GetDistance Player <= 500 )\r\n\t\t\tset tooclose to 2\r\n\t\t\tForceGreeting\r\n\t\telse \r\n\t\t\tif ( tooclose < 2 )\r\n\t\t\tMessageBox, \"Bien, el no te ha visto.\"\r\n\t\t\tset timer to 0\r\n\t\t\tset tooclose to 0\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( walked == 2 )\r\n\tset walktimer to ( walktimer + GetSecondsPassed )\r\n\tif ( walktimer > 5 )\r\n\t\tset walkstate to 8\r\n\t\tset walked to 3\r\n\tendif\r\n\tReturn\r\nendif\r\n\t\r\n\r\nif ( walkstate == 1 )\r\n\t\"taren andoren\"->ForceSneak\r\n\t\"taren andoren\"->AiTravel -550, -1581, 218, 0\r\n\tset walkstate to 2\r\nelseif ( walkstate == 2 )\r\n\tif ( \"taren andoren\"->GetAiPackageDone == 1 )\r\n\t\tset walkstate to 3\r\n\tendif\r\nelseif ( walkstate == 3 )\r\n\t\"taren andoren\"->AiTravel -1462, -2607, 218, 90\r\n\tset walkstate to 4\r\nelseif ( walkstate == 4 )\r\n\tif ( \"taren andoren\"->GetAiPackageDone == 1 )\r\n\t\tset walkstate to 5\r\n\tendif\r\nelseif ( walkstate == 5 )\r\n\t\"taren andoren\"->AiTravel -1359, -2832, 218, 0\r\n\tset walkstate to 6\r\nelseif ( walkstate == 6 )\r\n\tif ( \"taren andoren\"->GetAiPackageDone == 1 )\r\n\t\tset walkstate to 7\r\n\tendif\r\nelseif ( walkstate == 7 )\r\n\tset walked to 2\r\n\tReturn\r\nelseif ( walkstate == 8 )\r\n;\t\"taren andoren\"->AiTravel 1153, -2610, -96, 270\r\n\t\"taren andoren\"->AiTravel -866, -3052, 282, 0\r\n\tset walkstate to 10\r\nelseif ( walkstate == 9 )\r\n\tif ( \"taren andoren\"->GetAiPackageDone == 1 )\r\n\t\t\"taren andoren\"->ClearForceSneak\r\n\t\t\"taren andoren\"->AiFollow \"velyna seran\" 0, 0, 0, 0\r\n\t\tset walkstate to 0\r\n\tendif\r\nelseif ( walkstate == 10 )\r\n\tif ( \"taren andoren\"->GetAiPackageDone == 1 )\r\n\t\t;messagebox \"Checking Distance to Player\"\r\n\t\tIf ( getdistance player <= 2000 )\r\n\t\t\tJournal \"MS_Adulterer\" 30\r\n\t\tendif\r\n\t\t\"taren andoren\"->ClearForceSneak\r\n\t\t\"taren andoren\"->AiFollow \"velyna seran\" 0, 0, 0, 0\r\n\t\tset walkstate to 0\r\n\tendif\r\nelseif ( walkstate == 11 )\r\n\t\t\"taren andoren\"->ClearForceSneak\r\n\t\t\"taren andoren\"->AiFollow \"velyna seran\" 0, 0, 0, 0\r\n\t\tset walkstate to 0\r\nelseif ( walkstate == 10 )\r\n\tif ( \"taren andoren\"->GetAiPackageDone == 1 )\r\n\t\t\"taren andoren\"->ClearForceSneak\r\n\t\t\"taren andoren\"->AiFollow \"velyna seran\" 0, 0, 0, 0\r\n\t\tset walkstate to 0\r\n\t\tStartCombat Player\r\n\t\tsetfight 100\r\n\t\tsetdisposition 0\r\n\tendif\r\nendif\r\nEnd "
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "torch_lever",
+    "header": {
+      "num_shorts": 5,
+      "num_longs": 0,
+      "num_floats": 3,
+      "bytecode_length": 460,
+      "variables_length": 77
+    },
+    "variables": "KLUv/QBYDQIAYoQNErCnDUQSD23vkbadongwDKPwFD0bH2NTsLuTTpFYlm9BbYhRJ+XRv1TxJQukV8/G5wGJqLZAAgCDOc+4phM=",
+    "bytecode": "KLUv/QBY1QcA0s4yMGBr0wEwbGGLoigGYKUAt9q0XXf3WNtJ5kgGa+gPVgJ0apsKFUnKFacQWfV3299JBrahIYRBiNCnAqoMXLJcG/IAzS/Sh2K604a0U23ysZhok5NHgekQRPlDm7QztMTSsJqaywWxmQlrrcHlQjVOVCi3PEpMh/abD9ZCwbO5mDNQaxFEBxiqrmapa2f2jAyrvtS11jp8MxqJajuiN7W0i97Uwexmtakyq5A1HDxiU3WEQJekq4MdOn7RJekxMh1C/Awt0fjpzn6qxggSAAA3dxEJFK4WlBLOTL5DdFpTtwEZuAJgCCiAC4BQgQa4AGCIV0iBjERJAQ==",
+    "text": "begin torch_lever\r\n\r\nshort changelevel\r\nfloat direction\r\nfloat waterlift\r\nshort crankturn\r\nshort currcrank\r\nfloat newwaterlevel\r\nshort state\r\nshort move\r\n\r\nif ( MenuMode )\r\n\treturn\r\nendif\r\n\r\n\r\nif ( OnActivate == 1 )\r\n\r\n\t\r\n\r\n\r\n\r\n\r\n\t\r\n\t\tif ( state == 0 )\t\t\t\t\t;state 1 is down, state 0 is up\r\n\t\t\tplaygroup \"idle2\"\t\t\t;moves lever down\r\n\r\n\t\t\tPlaySound \"SothaLever\" \r\n\r\n\t\t\tset state to 1\r\n\t\t\tset direction to 1\r\n\t\telse\r\n\t\tMessageBox \"La palanca está trancada\"\t\r\n\t\tendif\r\n\r\nif ( \"Black Dart Gilur\"->GetHealth > 25 )\r\n\t\"Black Dart Gilur\"->SetHealth 25\r\nendif\r\n\r\nif ( \"Black Dart Malar\"->GetHealth > 25 )\r\n\t\"Black Dart Malar\"->SetHealth 25\r\nendif\r\n\r\nif ( \"Black Dart Urvyn\"->GetHealth > 25 )\r\n\t\"Black Dart Urvyn\"->SetHealth 25\r\nendif\r\n\r\nif ( \"Black Dart Adren\"->GetHealth > 25 )\r\n\t\"Black Dart Adren\"->SetHealth 25\r\nendif\r\n\r\n\r\nendif\r\n\r\nif ( direction == 0 ) \r\n\treturn\r\nendif\r\n\r\nset waterlift to 200 * GetSecondsPassed\r\nset waterlift to waterlift * direction\r\nModWaterLevel waterlift\r\n\r\nset newwaterlevel to GetWaterLevel\r\nif  (  direction == 1 )\r\n\tif  (  newwaterlevel >= 850  )\r\n\t\tSetWaterLevel 850\r\n\t\tset direction to 0\r\n\tendif\r\nendif\r\n\r\nend torch_lever"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "tr_weathlev1",
+    "header": {
+      "num_shorts": 2,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 362,
+      "variables_length": 11
+    },
+    "variables": "KLUv/QBYeQAACwAAAHN0YXRlAG1vdmUA",
+    "bytecode": "KLUv/QBYxQgA5tI+MHDFSQfE/SGt/////2cEksnetXaXGUS0ySXEpy0iZQMDqoblN5d9rPjTtXuMFtGWMjIAMwAxAO2auvzwnaPHFb6cp5xQBkfbIegaIFuLgJPYFbxIunKSGXFB/MFu8xyC7jgiZ4xtVBcilQnC0oQQicMDw90BELlDYJvFLlQf0D1+cIoeRXmAKfv8JgqTsZwrbwpznpKls2NJPbZ8qg+WiE1RzhJOsaecLOdHnQ/dNGl3dhw9jvOZKTvB0daeQwuPXcGGCkoDBmub1p4rPLvLWmuxpcldEcRVLGvLaaxdPF+6chWq6zTayrO1zbPkGdtm2bLnS5dcxbJlixAJAGNksMU4NosYM4vBHCPsb4+GEQuYED02pQ==",
+    "text": "begin tr_weathlev1\r\n;lever for weather machine, same script on all three levers.\r\n\r\nshort state\t\t;the state of the lever, 0 down, 1 up\r\nshort move\r\n\r\nif ( OnActivate == 1 )\r\n\tif (act_dwe_powerbox00.PowerOn == 0 )\r\n\t\tMessageBox \"Ésta palanca no  puede ser usada hasta que la máquina esté funcionando.\"\r\n\telse\r\n\t\tif ( GetJournalIndex TR_SothaSil < 100 )\r\n\t\t\tif ( GetJournalIndex TR_ShowPower >= 100 )\r\n\t\t\t\tMessageBox \"Ésta palanca está trancada debido a una misteriosa fuerza.\"\r\n\t\t\t\treturn\r\n\t\t\tendif\r\n\t\tendif\t\t\r\n\t\tset move to 1\r\n\tendif\r\nendif\r\n\r\nif  ( move == 1 )\r\n\t\r\n\t;animate the lever\r\n\tif ( state == 0 )\r\n\t\t\tplaygroup \"idle2\"\r\n\t\t\tset state to 1\r\n\telse\r\n\t\t\tplaygroup \"idle3\"\r\n\t\t\tset state to 0\r\n\tendif\r\n\r\n\tset \"act_dwe_weather00\".crankReset to 1\r\n\tset move to 0\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "weatherpowerScript",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 184,
+      "variables_length": 7
+    },
+    "variables": "KLUv/QBYWQAABwAAAGRvT25jZQA=",
+    "bytecode": "KLUv/QBYnQQAYkkhJ5C16evrvruyqqpKzbxd89vElivZthDiW7NueJXVV/58Kyps7VtLMrab23JEPT1QApx6viFmTmDm5qZ6oAYi6FXUTpGE+MI/x2v+pC98hAJPVtde7vw+Cx+py53WUlzGuY3YXFpoQlGlwHiz2XKGuSbTuSs+cq34cNaCTgU9grwhMVNVgAMAENzTh2sKwtQD",
+    "text": "Begin weatherpowerScript\r\n\r\nshort doOnce\r\n\r\nif ( act_dwe_powerbox00.PowerOn == 1 )\r\n\tif ( OnActivate == 1 )\r\n\t\tMessageBox \"El Cohesor Dwemer no debe ser extraído de la Caja de Alimentación.\"\r\n\tendif\r\nendif\r\n\r\nif ( act_dwe_powerbox00.PowerOn == 0 )\r\n\tif ( doOnce == 0 )\r\n\t\tDisable\r\n\t\tset doOnce to 1\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd weatherpowerScript"
+  }
+]

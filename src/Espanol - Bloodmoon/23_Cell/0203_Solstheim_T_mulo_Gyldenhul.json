@@ -1,0 +1,3110 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Solstheim, Túmulo Gyldenhul",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        1184274,
+        1056964608
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        17,
+        17,
+        17,
+        0
+      ],
+      "sunlight_color": [
+        18,
+        18,
+        18,
+        0
+      ],
+      "fog_color": [
+        18,
+        18,
+        18,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 7917,
+        "id": "Ex_BM_tomb_door_02",
+        "temporary": false,
+        "translation": [
+          4350.955,
+          -1312.9276,
+          34176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2288597
+        ],
+        "destination": {
+          "translation": [
+            -135923.64,
+            203861.06,
+            273.98846
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.6000001
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7918,
+        "id": "In_BM_tomb_4way_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          -640.0,
+          34176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7919,
+        "id": "In_BM_tomb_cap_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          -128.0,
+          34176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7920,
+        "id": "In_BM_tomb_cap_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          -640.0,
+          34176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7921,
+        "id": "Terrain_rock_BM_48",
+        "temporary": true,
+        "translation": [
+          3773.2551,
+          -669.68536,
+          34076.203
+        ],
+        "rotation": [
+          4.6831865,
+          6.1831856,
+          3.1288593
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7922,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          3901.2522,
+          -685.26074,
+          34081.684
+        ],
+        "rotation": [
+          5.483186,
+          4.683187,
+          2.32886
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7923,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          3952.598,
+          -702.28503,
+          34070.824
+        ],
+        "rotation": [
+          0.29147,
+          4.5410275,
+          4.0677724
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7924,
+        "id": "Terrain_rock_BM_48",
+        "temporary": true,
+        "translation": [
+          4352.502,
+          -69.336655,
+          34083.793
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          3.1415927
+        ],
+        "scale": 0.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7925,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          4430.7905,
+          -339.99283,
+          34053.13
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4288585
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7926,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          4431.2407,
+          -311.49774,
+          34050.785
+        ],
+        "rotation": [
+          0.1,
+          4.783187,
+          6.2120442
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7927,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          4417.339,
+          -314.87967,
+          34050.53
+        ],
+        "rotation": [
+          4.9831862,
+          5.546656,
+          0.7288605
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7928,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          4453.302,
+          -305.27362,
+          34050.29
+        ],
+        "rotation": [
+          0.1,
+          4.783187,
+          1.1288581
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7929,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          4431.848,
+          -288.52487,
+          34050.734
+        ],
+        "rotation": [
+          0.29147,
+          4.5410275,
+          1.6677719
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7930,
+        "id": "In_BM_tomb_entrance_02",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          -1152.0,
+          34176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7931,
+        "id": "Terrain_rock_BM_71",
+        "temporary": true,
+        "translation": [
+          4853.8066,
+          -670.10565,
+          34147.207
+        ],
+        "rotation": [
+          0.70000005,
+          5.983186,
+          3.9288588
+        ],
+        "scale": 0.53000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7932,
+        "id": "Terrain_rock_BM_48",
+        "temporary": true,
+        "translation": [
+          4904.031,
+          -635.9359,
+          34067.72
+        ],
+        "rotation": [
+          4.6831865,
+          6.1831856,
+          3.1288593
+        ],
+        "scale": 0.64000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7933,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4945.139,
+          -1047.1548,
+          34344.168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7934,
+        "id": "Furn_BM_T_torchstand",
+        "temporary": true,
+        "translation": [
+          4459.8535,
+          -257.8411,
+          34046.797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7935,
+        "id": "Light_BM_tomb",
+        "temporary": true,
+        "translation": [
+          4459.883,
+          -256.30832,
+          34100.57
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7936,
+        "id": "Terrain_rock_BM_48",
+        "temporary": true,
+        "translation": [
+          4366.854,
+          -133.21803,
+          34029.934
+        ],
+        "rotation": [
+          4.712389,
+          4.7996554,
+          3.1415927
+        ],
+        "scale": 0.71000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7937,
+        "id": "Furn_BM_T_torchstand",
+        "temporary": true,
+        "translation": [
+          4237.3247,
+          -1138.887,
+          34046.195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7938,
+        "id": "Light_BM_tomb",
+        "temporary": true,
+        "translation": [
+          4237.354,
+          -1137.3542,
+          34099.97
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7939,
+        "id": "Terrain_rock_BM_48",
+        "temporary": true,
+        "translation": [
+          3898.719,
+          -643.0405,
+          34036.383
+        ],
+        "rotation": [
+          1.4831877,
+          6.1831856,
+          3.0288594
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7940,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          3946.5168,
+          -680.7409,
+          34073.4
+        ],
+        "rotation": [
+          0.8918632,
+          4.447418,
+          0.54596835
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7941,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          3959.0735,
+          -721.95013,
+          34074.195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5456718
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7942,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          3975.2534,
+          -749.73145,
+          34070.53
+        ],
+        "rotation": [
+          2.9,
+          4.383187,
+          5.8120446
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7943,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          3953.3591,
+          -739.3441,
+          34074.062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5288587
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7944,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          3945.8542,
+          -712.5687,
+          34073.406
+        ],
+        "rotation": [
+          1.4901161e-08,
+          4.683187,
+          0.42885795
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7945,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          3914.2852,
+          -666.64075,
+          34080.445
+        ],
+        "rotation": [
+          1.5000002,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7946,
+        "id": "Furn_BM_T_torchstand",
+        "temporary": true,
+        "translation": [
+          4023.791,
+          -537.5451,
+          34047.637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7947,
+        "id": "Light_BM_tomb",
+        "temporary": true,
+        "translation": [
+          4023.8203,
+          -536.01227,
+          34101.41
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7948,
+        "id": "contain_corpse00",
+        "temporary": true,
+        "translation": [
+          3807.77,
+          -629.14575,
+          34128.457
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7949,
+        "id": "contain_corpse00",
+        "temporary": true,
+        "translation": [
+          4349.7373,
+          -89.7281,
+          34126.16
+        ],
+        "rotation": [
+          0.0,
+          0.10000002,
+          1.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7950,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          3964.4465,
+          -549.73474,
+          34077.91
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7951,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          3921.5828,
+          -577.7654,
+          34079.227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7952,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          3937.9097,
+          -588.4715,
+          34077.87
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7953,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          3954.6147,
+          -566.1517,
+          34078.035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7954,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          3905.7896,
+          -586.1401,
+          34085.324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7955,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          3929.5964,
+          -520.1862,
+          34085.324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7956,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          3931.3323,
+          -555.5138,
+          34083.477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7957,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          3907.9014,
+          -562.60474,
+          34083.945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7958,
+        "id": "In_BM_tomb_cap_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          -640.0,
+          34176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7959,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          3909.1016,
+          -593.2593,
+          34081.82
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7960,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          3921.3066,
+          -550.1825,
+          34084.965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80000013
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7961,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          3934.69,
+          -529.4975,
+          34081.375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7962,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          3915.4763,
+          -515.6574,
+          34085.324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80000013
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7963,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          3957.5015,
+          -630.75867,
+          34071.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7964,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          3953.8188,
+          -608.82086,
+          34074.215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7965,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          3901.036,
+          -536.79266,
+          34087.34
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7966,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          3937.2305,
+          -642.90216,
+          34074.926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7967,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          3925.6934,
+          -596.0732,
+          34081.883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7968,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          3941.436,
+          -622.91833,
+          34076.44
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7969,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          3935.9216,
+          -598.9066,
+          34076.27
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7970,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          3912.6072,
+          -603.0469,
+          34080.8
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7971,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          3917.708,
+          -628.13104,
+          34078.277
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7972,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          4758.6406,
+          -594.519,
+          34050.965
+        ],
+        "rotation": [
+          0.3,
+          4.483187,
+          3.428859
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7973,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          4765.253,
+          -641.76556,
+          34050.312
+        ],
+        "rotation": [
+          0.29147,
+          4.8410273,
+          5.1677713
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7974,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4724.837,
+          -641.3759,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7975,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4735.937,
+          -663.3711,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7976,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4757.584,
+          -653.7737,
+          34048.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7977,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4707.363,
+          -637.60693,
+          34048.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7978,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4768.06,
+          -602.49976,
+          34048.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7979,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          4746.629,
+          -630.638,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.699999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7980,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          4724.1396,
+          -620.96674,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7981,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4705.3096,
+          -645.1857,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7982,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4742.3945,
+          -620.1013,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7983,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4765.957,
+          -612.9025,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7984,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4760.1787,
+          -589.9397,
+          34048.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7985,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4718.1704,
+          -705.0474,
+          34048.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7986,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4729.487,
+          -685.896,
+          34048.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7987,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          4735.5176,
+          -596.80176,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7988,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          4694.8433,
+          -701.2762,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7989,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4716.187,
+          -658.0267,
+          34048.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7990,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4710.9336,
+          -688.70105,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7991,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4722.1846,
+          -666.7832,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7992,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4701.686,
+          -654.93036,
+          34048.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7993,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          4689.427,
+          -677.40155,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7994,
+        "id": "ebony_cuirass",
+        "temporary": true,
+        "translation": [
+          3797.3557,
+          -744.3401,
+          34118.363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7995,
+        "id": "glass_helm",
+        "temporary": true,
+        "translation": [
+          3836.6687,
+          -698.08344,
+          34124.32
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7996,
+        "id": "ebony longsword",
+        "temporary": true,
+        "translation": [
+          4712.126,
+          -597.4423,
+          34048.953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7997,
+        "id": "glass frostsword",
+        "temporary": true,
+        "translation": [
+          4657.839,
+          -718.40564,
+          34049.13
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7998,
+        "id": "p_restore_magicka_e",
+        "temporary": true,
+        "translation": [
+          4263.56,
+          -185.98997,
+          34093.17
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7999,
+        "id": "p_restore_magicka_e",
+        "temporary": true,
+        "translation": [
+          4289.3647,
+          -193.27043,
+          34091.66
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8000,
+        "id": "p_restore_health_e",
+        "temporary": true,
+        "translation": [
+          4412.1055,
+          -200.69128,
+          34084.215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8001,
+        "id": "p_restore_health_e",
+        "temporary": true,
+        "translation": [
+          4440.402,
+          -189.80553,
+          34083.562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8002,
+        "id": "p_restore_health_e",
+        "temporary": true,
+        "translation": [
+          4425.5615,
+          -173.26569,
+          34086.168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8003,
+        "id": "p_disease_resistance_e",
+        "temporary": true,
+        "translation": [
+          4254.808,
+          -200.6551,
+          34093.17
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8004,
+        "id": "p_levitation_e",
+        "temporary": true,
+        "translation": [
+          4217.418,
+          -187.8703,
+          34094.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8005,
+        "id": "p_night-eye_e",
+        "temporary": true,
+        "translation": [
+          4375.634,
+          -185.52733,
+          34086.684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8006,
+        "id": "Contain_BM_stalhrim_01",
+        "temporary": true,
+        "translation": [
+          4355.6943,
+          -85.7595,
+          34109.508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999999
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8007,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4665.6357,
+          -560.31775,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3168135
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8008,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4682.28,
+          -529.27136,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7168133
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8009,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4734.1475,
+          -542.295,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8010,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4722.7515,
+          -565.1576,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.116813555
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8011,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4091.5657,
+          -538.20386,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4168133
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8012,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4149.5337,
+          -752.7334,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8013,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4070.363,
+          -523.9569,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8168133
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8014,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4123.63,
+          -514.56256,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8015,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4490.86,
+          -997.9032,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3168144
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8016,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4467.47,
+          -871.16675,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1168141
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8017,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4441.7295,
+          -894.3101,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8336291
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8018,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4464.291,
+          -838.57404,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9168136
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8019,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4631.451,
+          -547.09125,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9168134
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8020,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4672.519,
+          -516.22235,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8021,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4619.6743,
+          -524.42426,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3168132
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8022,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4670.926,
+          -541.71783,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8023,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4178.2285,
+          -789.80145,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7168131
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8024,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4126.6587,
+          -546.2923,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8168131
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8025,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4167.8125,
+          -496.33014,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8026,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4594.4644,
+          -538.5248,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1168133
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8027,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4476.2173,
+          -454.0263,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3168132
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8028,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4544.9395,
+          -549.7828,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3168141
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8029,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4555.268,
+          -484.27728,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8030,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4463.09,
+          -871.2175,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1168146
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8031,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4230.435,
+          -954.66626,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7168145
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8032,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4507.6724,
+          -802.4373,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.516812
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8033,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4445.822,
+          -1083.0386,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9168136
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8034,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4478.22,
+          -1038.9691,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5168136
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8035,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4432.43,
+          -1029.0968,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.716814
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8036,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4238.669,
+          -866.2266,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5168138
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8037,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4524.49,
+          -800.60065,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0336285
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8038,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4486.8765,
+          -1048.7686,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9168143
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8039,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4434.0444,
+          -1060.3696,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3168137
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8040,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4254.7485,
+          -831.5928,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3168144
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8041,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4458.4546,
+          -931.76904,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6336289
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8042,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4466.1997,
+          -939.08,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9168136
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8043,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4456.06,
+          -954.4449,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1168146
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8044,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4442.0776,
+          -975.82104,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.23362862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8045,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4222.2964,
+          -997.3719,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9168134
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8046,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4257.7427,
+          -945.86523,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1168144
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8047,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4507.4585,
+          -833.7512,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6336291
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8048,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4494.9946,
+          -818.99677,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5168133
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8049,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4253.362,
+          -945.916,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1168146
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8050,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4242.3984,
+          -1042.154,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1168144
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8051,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4253.603,
+          -996.67145,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.03362894
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8052,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4256.472,
+          -1013.77875,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9168139
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8053,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4246.332,
+          -1029.1442,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1168146
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8054,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4232.35,
+          -1050.5204,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.23362863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8055,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4449.4463,
+          -1025.7297,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3168136
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8056,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4465.1006,
+          -1035.416,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5168147
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8057,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4452.1255,
+          -967.45496,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1168141
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8058,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4487.994,
+          -476.69333,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9168134
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8059,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4570.3774,
+          -552.1199,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9168144
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8060,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4142.4937,
+          -492.9371,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8061,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4170.38,
+          -536.08624,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.41681364
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8062,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4151.182,
+          -777.42163,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8063,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4183.2363,
+          -817.5715,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.31681317
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8064,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4237.6406,
+          -901.0837,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9168134
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8065,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4235.3135,
+          -884.327,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7168145
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8066,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4268.9473,
+          -900.3833,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.03362894
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8067,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4254.563,
+          -913.2726,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9168139
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8068,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4219.54,
+          -798.91064,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7168126
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8069,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4229.9395,
+          -785.56683,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.23362848
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8070,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4241.8545,
+          -820.88074,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8336289
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8071,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4222.586,
+          -819.54236,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.716814
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8072,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4186.6943,
+          -457.18753,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8073,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4162.0527,
+          -463.92172,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7000008
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8074,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4186.898,
+          -511.27814,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.41681316
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8075,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4204.541,
+          -492.80545,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.016813181
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8076,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4227.4243,
+          -432.9709,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8077,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4201.9365,
+          -434.67538,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8078,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4216.878,
+          -486.02386,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6168131
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8079,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4237.8394,
+          -471.4244,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.21681318
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8080,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4237.8306,
+          -383.50006,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8081,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4217.7573,
+          -399.29837,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8082,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4259.0825,
+          -433.24142,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.016813137
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8083,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4268.139,
+          -409.35645,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.899999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8084,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4505.421,
+          -496.71677,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3168135
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8085,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4527.4688,
+          -471.31995,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8086,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4529.062,
+          -445.82446,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8087,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4578.782,
+          -508.77267,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8088,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          4555.597,
+          -498.04907,
+          34048.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8089,
+        "id": "ingred_diamond_01",
+        "temporary": true,
+        "translation": [
+          4435.0327,
+          -131.39487,
+          34125.227
+        ],
+        "rotation": [
+          0.0,
+          0.8,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8090,
+        "id": "ingred_diamond_01",
+        "temporary": true,
+        "translation": [
+          4291.5723,
+          -207.21317,
+          34076.824
+        ],
+        "rotation": [
+          0.0,
+          5.2831855,
+          0.60000086
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8091,
+        "id": "ingred_emerald_01",
+        "temporary": true,
+        "translation": [
+          4432.9746,
+          -123.12109,
+          34124.766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8092,
+        "id": "ingred_emerald_01",
+        "temporary": true,
+        "translation": [
+          4285.0327,
+          -211.19176,
+          34076.42
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8093,
+        "id": "ingred_pearl_01",
+        "temporary": true,
+        "translation": [
+          4440.5923,
+          -127.30246,
+          34125.99
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8094,
+        "id": "ingred_diamond_01",
+        "temporary": true,
+        "translation": [
+          4280.733,
+          -200.87158,
+          34077.836
+        ],
+        "rotation": [
+          0.0,
+          0.8,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8095,
+        "id": "ingred_emerald_01",
+        "temporary": true,
+        "translation": [
+          4428.27,
+          -130.19218,
+          34124.434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8096,
+        "id": "ingred_ruby_01",
+        "temporary": true,
+        "translation": [
+          4440.6294,
+          -116.24128,
+          34125.1
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8097,
+        "id": "ingred_ruby_01",
+        "temporary": true,
+        "translation": [
+          4271.2163,
+          -205.21597,
+          34077.54
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8098,
+        "id": "ingred_ruby_01",
+        "temporary": true,
+        "translation": [
+          4274.7544,
+          -195.80746,
+          34077.723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8099,
+        "id": "exquisite_ring_01",
+        "temporary": true,
+        "translation": [
+          4302.0566,
+          -209.48965,
+          34074.457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8100,
+        "id": "exquisite_amulet_01",
+        "temporary": true,
+        "translation": [
+          4449.5376,
+          -122.20007,
+          34124.62
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8101,
+        "id": "Contain_BM_stalhrim_01",
+        "temporary": true,
+        "translation": [
+          3790.2415,
+          -617.0719,
+          34109.82
+        ],
+        "rotation": [
+          0.0,
+          0.3,
+          2.8999994
+        ],
+        "scale": 1.09
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Solstheim, Túmulo Gyldenhul",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          4370,
+          -1112,
+          34048
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4372,
+          -879,
+          34048
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4384,
+          -626,
+          34048
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4371,
+          -378,
+          34048
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4691,
+          -639,
+          34048
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4107,
+          -631,
+          34048
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3937,
+          -656,
+          34087
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4361,
+          -215,
+          34084
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYhQEAwBYAAAABAAUAAAAEAAAAAgMFBwIGAwAAAAkAR2XywuGofENlfiF2M7OZWdzMZwBF"
+  }
+]

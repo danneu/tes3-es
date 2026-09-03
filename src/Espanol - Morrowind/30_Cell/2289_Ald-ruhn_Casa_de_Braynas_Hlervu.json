@@ -1,0 +1,1862 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Casa de Braynas Hlervu",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2298375,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        7,
+        18,
+        35,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 133755,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -7308.7915,
+            52845.797,
+            2450.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.808187
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133756,
+        "id": "active_de_p_bed_10",
+        "temporary": true,
+        "translation": [
+          255.02805,
+          326.64627,
+          -226.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.446264
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133757,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          49.618595,
+          507.3517,
+          -197.70905
+        ],
+        "rotation": [
+          6.1784654,
+          6.265732,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133758,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          -57.513138,
+          509.32886,
+          -198.3
+        ],
+        "rotation": [
+          6.1784654,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133759,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -240.0,
+          455.0,
+          -167.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.096361
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133760,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -266.0,
+          412.0,
+          -173.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.769911
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133761,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -266.0,
+          405.0,
+          -173.00677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6826446
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133762,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -269.0,
+          398.0,
+          -173.5
+        ],
+        "rotation": [
+          6.2308254,
+          0.0,
+          3.6826446
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133763,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -299.0,
+          276.0,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.886922
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133764,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          216.0,
+          -156.0,
+          -200.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133765,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -251.0,
+          -147.0,
+          -172.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9741883
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133766,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          243.0,
+          -147.0,
+          -200.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7854958
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133767,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -40.0,
+          91.0,
+          -185.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.378466
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133768,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          69.0,
+          85.0,
+          -196.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133769,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -309.0,
+          239.0,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133770,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -300.0,
+          214.0,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133771,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -296.0,
+          239.0,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133772,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -310.0,
+          227.0,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133773,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -297.0,
+          226.0,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133774,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -313.0,
+          215.0,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133775,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -322.0,
+          143.0,
+          -166.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133776,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -311.0,
+          153.0,
+          -166.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133777,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          -308.0,
+          141.0,
+          -166.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133778,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -319.0,
+          165.0,
+          -172.665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999999
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133779,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -302.44867,
+          189.86461,
+          -166.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133780,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -259.0,
+          -116.0,
+          -172.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5850534
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133781,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -238.14929,
+          -204.04187,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133782,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -218.14929,
+          -197.04187,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.877041
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133783,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -239.14929,
+          -188.04187,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3770404
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133784,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -287.0,
+          -86.0,
+          -173.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133785,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -238.57437,
+          441.09,
+          -244.64255
+        ],
+        "rotation": [
+          1.8499998,
+          1.7499998,
+          5.8482294
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133786,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          237.0,
+          -169.0,
+          -199.3
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          5.1836276
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133787,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          188.0,
+          -140.0,
+          -201.5
+        ],
+        "rotation": [
+          6.2308254,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133788,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          -192.01357,
+          494.5637,
+          -237.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.145304
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133789,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          -303.5174,
+          331.98013,
+          -221.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9916415
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133790,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -324.41696,
+          183.21883,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2623644
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133791,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -320.84076,
+          220.49457,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0176253
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133792,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -333.0,
+          151.0,
+          -238.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4783676
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133793,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -332.0,
+          127.0,
+          -205.0
+        ],
+        "rotation": [
+          0.0,
+          0.38397244,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133794,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          21.0,
+          87.0,
+          -195.05
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.694936
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133795,
+        "id": "de_p_chest_02_pos3",
+        "temporary": true,
+        "translation": [
+          -287.317,
+          -101.485,
+          -239.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1887903
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133796,
+        "id": "de_p_chest_02_pos3",
+        "temporary": true,
+        "translation": [
+          -239.866,
+          -181.812,
+          -239.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.134685
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133797,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          236.68994,
+          396.3416,
+          -199.98434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3499999
+        ],
+        "scale": 1.1800001,
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133798,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -300.01282,
+          163.52724,
+          -155.28645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133799,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -219.53435,
+          -174.60887,
+          -155.15569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133800,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          227.19177,
+          -90.749664,
+          -182.56555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133801,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133802,
+        "id": "furn_redoran_shelf1_01",
+        "temporary": true,
+        "translation": [
+          -268.5036,
+          -147.28719,
+          -180.75516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5963361
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133803,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -32.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133804,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133805,
+        "id": "furn_redoran_shelf1_01",
+        "temporary": true,
+        "translation": [
+          -319.0,
+          222.0,
+          -180.77194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2595615
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133806,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -262.9566,
+          439.84274,
+          -180.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7643313
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133807,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          231.0,
+          -120.0,
+          -227.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.24434575
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133808,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          210.39238,
+          -178.32089,
+          -223.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5255647
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133809,
+        "id": "furn_de_cushion_round_02",
+        "temporary": true,
+        "translation": [
+          3.0766406,
+          425.07858,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8817596
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133810,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -247.0,
+          425.0,
+          -249.08101
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6057029
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133811,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -0.21165931,
+          250.03017,
+          -259.31494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133812,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          316.58307,
+          146.41628,
+          -199.34933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.208183
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133813,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          293.2072,
+          100.88854,
+          -211.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.658186
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133814,
+        "id": "urn_02_ingred",
+        "temporary": true,
+        "translation": [
+          309.82947,
+          -50.651237,
+          -197.70378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7250003
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133815,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          323.80243,
+          4.7687054,
+          -206.79028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.825
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133816,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          275.07477,
+          -11.272649,
+          -220.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133817,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          267.52515,
+          143.9251,
+          -220.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.358186
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133818,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          302.59793,
+          62.211964,
+          -233.17749
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1750002
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133819,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -29.583315,
+          -69.098206,
+          -203.97484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1249999
+        ],
+        "scale": 0.94000006,
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133820,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          30.053387,
+          -70.89112,
+          -203.97484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ],
+        "scale": 0.94000006,
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133821,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          2.3346314,
+          -72.86119,
+          -203.97484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.65
+        ],
+        "scale": 0.94000006,
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133822,
+        "id": "common_shoes_01",
+        "temporary": true,
+        "translation": [
+          186.25134,
+          399.015,
+          -252.94855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5581846
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133823,
+        "id": "common_shoes_01",
+        "temporary": true,
+        "translation": [
+          181.38824,
+          391.72647,
+          -252.94855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9331856
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133824,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          125.67803,
+          456.54724,
+          -224.97298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133825,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          141.87434,
+          469.39536,
+          -195.81743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8500009
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133826,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          120.15638,
+          464.94492,
+          -179.93393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500005
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133827,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          129.49548,
+          459.75446,
+          -179.93393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133828,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          118.00509,
+          450.24747,
+          -180.12987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133829,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          132.35764,
+          444.0105,
+          -195.81743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000093
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133830,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -276.54034,
+          401.7385,
+          -155.53204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5707965
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133831,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -259.5732,
+          425.544,
+          -155.22345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999883
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133832,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -268.54587,
+          421.8822,
+          -154.30078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133833,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -271.75034,
+          411.36905,
+          -155.22345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999884
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133834,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -261.9792,
+          413.37802,
+          -155.22345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999932
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133835,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -230.0712,
+          440.6506,
+          -167.77486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.033185
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133836,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -247.81902,
+          421.08487,
+          -167.77486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133837,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -249.0,
+          440.0,
+          -167.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3982296
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133838,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -262.53296,
+          420.79507,
+          -245.8811
+        ],
+        "rotation": [
+          0.0,
+          5.958185,
+          2.3482296
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133839,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -230.35759,
+          416.55664,
+          -245.90695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8732295
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133840,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -246.42622,
+          408.01706,
+          -245.90695
+        ],
+        "rotation": [
+          0.6000002,
+          5.8581853,
+          0.5900447
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133841,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -248.2638,
+          427.82812,
+          -245.90695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.59823
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133842,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -279.21045,
+          275.69092,
+          -238.02812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999996
+        ],
+        "scale": 0.81000006,
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133843,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -311.2455,
+          255.95479,
+          -232.35162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6249998
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133844,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -309.8706,
+          296.28815,
+          -232.35162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999996
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133845,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          -192.00456,
+          491.41568,
+          -249.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1959186
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133846,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -442.14978,
+          -401.01407,
+          -176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.512389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133847,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          -194.009,
+          496.148,
+          -225.111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.145304
+        ],
+        "owner": "braynas hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133848,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -263.8081,
+          392.3483,
+          -153.96956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Casa de Braynas Hlervu",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -2,
+          -315,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          113,
+          -124,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -140,
+          -127,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          194,
+          161,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -202,
+          171,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          95,
+          351,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -110,
+          379,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY1QEARAIWAAAAAQAAAAIAAgAAAAMAAQAAAAQFAAAABgMGBAAAAAUAAAAIACDLznw3SRxFwMysh8oajDIAJA=="
+  }
+]

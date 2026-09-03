@@ -1,0 +1,307 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Orcos en una ruina Daédrica",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3424284351505723033",
+    "prev_id": "",
+    "next_id": "20236901688267200",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has impedido que el Bárbaro Burub gra-Bamog se convierta en una amenaza para Vvardenfell y por ello tienes mi gratitud.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_AlofsFarm",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20236901688267200",
+    "prev_id": "3424284351505723033",
+    "next_id": "5057204923192519674",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo razón alguna para odiar a los Orcos. De hecho, admiro al Rey Gortwog por su habilidad política. En el caso de los Orcos de la granja de Alof, sin embargo, he oído que su líder es la Bárbara Burub gra-Bamog. Se la busca por asesinato, robo y bandolerismo. Si Burub está reuniendo fuerzas en Ashunartes, quiero que alguien ponga fin a éso.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5057204923192519674",
+    "prev_id": "20236901688267200",
+    "next_id": "1092511116141117629",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alof the easterner",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me complace que te ocupases de esos Orcos, %PCName. Mejor ve a informar a Eydis Ojo-de-Fuego antes de que decida quedarse el dinero del contrato.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "burub gra-bamog",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_AlofsFarm 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1092511116141117629",
+    "prev_id": "5057204923192519674",
+    "next_id": "2434116231228025753",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alof the easterner",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Orcos vienen de lo que los Dunmer locales llaman Ashunartes. Es una ruina Daédrica al nordeste de aquí y justo al oeste de una vieja fortaleza Dunmer. He oído que estos Orcos están liderados por el Bárbaro Burub gra-Bamog. Si matas al líder, el resto podrían dejarnos a los granjeros en paz.",
+    "filters": [],
+    "script_text": "Journal FG_AlofsFarm 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2434116231228025753",
+    "prev_id": "1092511116141117629",
+    "next_id": "25848321311334010551",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado del Gremio de Luchadores. Hasta que no logres expiar tus culpas, no puedo discutir contratos contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25848321311334010551",
+    "prev_id": "2434116231228025753",
+    "next_id": "992166221107817690",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hiciste que el Gremio de Luchadores le parezca bien al Duque, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_AlofsFarm",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "992166221107817690",
+    "prev_id": "25848321311334010551",
+    "next_id": "17551309881956830497",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si ya mataste a esos Orcos, ¿por qué conseguí este contrato? Bien, las reglas son las reglas. Aquí tienes los 500 septims, tu parte de lo que pagó el Duque.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_AlofsFarm",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "burub gra-bamog",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_AlofsFarm 100\r\nModPCFacRep 10 \"Fighters Guild\"\r\nModDisposition 10\r\nPlayer->AddItem Gold_001 500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17551309881956830497",
+    "prev_id": "992166221107817690",
+    "next_id": "3247855861755325863",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Alof dice que los Orcos se han ido. Aquí tienes 500 septims del contrato del Duque.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "burub gra-bamog",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_AlofsFarm 100\r\nModPCFacRep 10 \"Fighters Guild\"\r\nModDisposition 10\r\nPlayer->AddItem Gold_001 500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3247855861755325863",
+    "prev_id": "17551309881956830497",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El propio Duque Vedam Dren nos dio un contrato para ocuparnos del problema. Ve a la Granja de Alof, al nordeste de Pelagiad y justo al norte de la Plantación Arvel. Alof puede decirte dónde están los Orcos y qué ha de hacerse.",
+    "filters": [],
+    "script_text": "Journal FG_AlofsFarm 10"
+  }
+]

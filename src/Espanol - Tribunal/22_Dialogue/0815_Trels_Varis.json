@@ -1,0 +1,726 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Trels Varis",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "172346824200022327",
+    "prev_id": "",
+    "next_id": "3052820791859021213",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, sí, claro. Te oí la p-p-primera vez.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3052820791859021213",
+    "prev_id": "172346824200022327",
+    "next_id": "44150071766112894",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "44150071766112894",
+    "prev_id": "3052820791859021213",
+    "next_id": "1790011178127663233",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Trels Varis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ese soy yo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1790011178127663233",
+    "prev_id": "44150071766112894",
+    "next_id": "176817386118212416",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ten-Tongues_Weerhat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No lo conozco en persona. Sólo sé que existe.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "176817386118212416",
+    "prev_id": "1790011178127663233",
+    "next_id": "404929052446021264",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Granny Varis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mi marido dice que está en Kragenmoor? Viejo idiota. Qué sabrá él. Olvidaría su cabeza en cualquier sitio de no ser porque está bien enganchada a su cuello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Gee-Pop",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TR09_Granny 20\r\nJournal TR09_Varis 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "404929052446021264",
+    "prev_id": "176817386118212416",
+    "next_id": "19523282091015129845",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Granny Varis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno. Sí. Ese es el nombre de uno de mis hijos. Trels Varis. Pero no tengo ni idea de donde está en este mismo instante. No lo he visto recientemente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal TR09_Granny 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19523282091015129845",
+    "prev_id": "404929052446021264",
+    "next_id": "2009623342195823810",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gee-Pop Varis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mi esposa dice que no sabe donde está? Bueno, la Abuela se está volviendo muy olvidadiza a su avanzada edad. Desde luego que Trels sí está en Kragenmoor, como dije.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Granny",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TR09_Gee-Pop 20\r\nJournal TR09_Varis 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2009623342195823810",
+    "prev_id": "19523282091015129845",
+    "next_id": "111251901813018167",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gee-Pop Varis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mi hijo?, ¿Trels Varis? Está en Kragenmoor, al oeste, cerca de Cyrodiil. Es estudiante en un colegio propiedad del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal TR09_Gee-Pop 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "111251901813018167",
+    "prev_id": "2009623342195823810",
+    "next_id": "15589156702312211491",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Salón de los Artesanos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo el mundo por aquí respeta mucho a Trels Varis. Tendrás mucha suerte si alguien te habla, después de lo que has hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Trels Varis",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -30\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15589156702312211491",
+    "prev_id": "111251901813018167",
+    "next_id": "303730262203830602",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Salón de los Artesanos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Permíteme que sea totalmente directo. Aquí no hay nadie llamado Trels Varis. Pregúntame de nuevo y te contestaré lo mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal TR09_Journalist 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "303730262203830602",
+    "prev_id": "15589156702312211491",
+    "next_id": "268221787945723402",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Salón de los Artesanos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Trels Varis. No. Aquí no hay nadie llamado Trels Varis.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "268221787945723402",
+    "prev_id": "303730262203830602",
+    "next_id": "1480018242213609997",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, El Guar Alado",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No conozco a nadie con ese nombre. Pero espera un minuto, déjame pesar.... Sabes, quizá sea uno de la familia Varis. Pensaba que todos habían dejado Mournhold en busca de fortuna en el mundo exterior. Menuda panda de críos, eran -- listos y ambiciosos. Pero quizá deberías preguntar a la Abuela Varis o Gee-Pop Varis arriba en el templo. Quizá lo sepan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1480018242213609997",
+    "prev_id": "268221787945723402",
+    "next_id": "1109116703117544476",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No conozco a nadie con ese nombre. Pero espera un minuto, déjame pesar.... Sabes, quizá sea uno de la familia Varis. Pensaba que todos habían dejado Mournhold en busca de fortuna en el mundo exterior. Menuda panda de críos, eran -- listos y ambiciosos. Pero quizá deberías preguntar a la Abuela Varis o Gee-Pop Varis arriba en el templo. Quizá lo sepan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1109116703117544476",
+    "prev_id": "1480018242213609997",
+    "next_id": "16230125471076123655",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Plaza Brindisi Dorom",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No conozco a nadie con ese nombre. Pero espera un minuto, déjame pesar.... Sabes, quizá sea uno de la familia Varis. Pensaba que todos habían dejado Mournhold en busca de fortuna en el mundo exterior. Menuda panda de críos, eran -- listos y ambiciosos. Pero quizá deberías preguntar a la Abuela Varis o Gee-Pop Varis arriba en el templo. Quizá lo sepan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16230125471076123655",
+    "prev_id": "1109116703117544476",
+    "next_id": "14527248842740817522",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Patio del Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No conozco a nadie con ese nombre. Pero espera un minuto, déjame pesar.... Sabes, quizá sea uno de la familia Varis. Pensaba que todos habían dejado Mournhold en busca de fortuna en el mundo exterior. Menuda panda de críos, eran -- listos y ambiciosos. Pero quizá deberías preguntar a la Abuela Varis o Gee-Pop Varis arriba en el templo. Quizá lo sepan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14527248842740817522",
+    "prev_id": "16230125471076123655",
+    "next_id": "7372310402022425347",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Templo de Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No conozco a nadie con ese nombre. Pero espera un minuto, déjame pesar.... Sabes, quizá sea uno de la familia Varis. Pensaba que todos habían dejado Mournhold en busca de fortuna en el mundo exterior. Menuda panda de críos, eran -- listos y ambiciosos. Pero quizá deberías preguntar a la Abuela Varis o Gee-Pop Varis arriba en el templo. Quizá lo sepan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7372310402022425347",
+    "prev_id": "14527248842740817522",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Trels Varis? No conozco a nadie con ese nombre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

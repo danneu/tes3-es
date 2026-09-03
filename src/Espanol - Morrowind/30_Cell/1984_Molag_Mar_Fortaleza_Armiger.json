@@ -1,0 +1,5394 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Molag Mar, Fortaleza Armiger",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1973790,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        30,
+        30,
+        30,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 89441,
+        "id": "vuvil senim",
+        "temporary": false,
+        "translation": [
+          4182.0083,
+          2812.303,
+          15748.745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89442,
+        "id": "ulms drathen",
+        "temporary": false,
+        "translation": [
+          4091.3567,
+          5064.692,
+          15875.523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89443,
+        "id": "tidros indaram",
+        "temporary": false,
+        "translation": [
+          3942.0015,
+          3782.233,
+          16131.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89444,
+        "id": "giras indaram",
+        "temporary": false,
+        "translation": [
+          3632.0242,
+          4066.5544,
+          15874.2705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89445,
+        "id": "odron omoran",
+        "temporary": false,
+        "translation": [
+          4472.617,
+          3708.162,
+          15874.957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89446,
+        "id": "dreyns nelas",
+        "temporary": false,
+        "translation": [
+          4399.895,
+          3994.4026,
+          15878.881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89447,
+        "id": "llevena sendas",
+        "temporary": false,
+        "translation": [
+          3553.7827,
+          4534.9272,
+          15875.086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.783188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89448,
+        "id": "ervesa romandas",
+        "temporary": false,
+        "translation": [
+          4111.653,
+          4497.9614,
+          15875.125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89449,
+        "id": "birer indaram",
+        "temporary": false,
+        "translation": [
+          4368.2744,
+          3988.2678,
+          16129.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89450,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          4160.0,
+          3648.0,
+          16128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -1778.3182,
+            128.91937,
+            -840.1467
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Molag Mar, Planta Central"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89451,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          4352.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89452,
+        "id": "active_de_p_bed_03",
+        "temporary": true,
+        "translation": [
+          4568.319,
+          3502.2722,
+          15935.743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89453,
+        "id": "active_de_p_bed_03",
+        "temporary": true,
+        "translation": [
+          4573.7056,
+          4051.8833,
+          15935.743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89454,
+        "id": "active_de_p_bed_04",
+        "temporary": true,
+        "translation": [
+          4629.5947,
+          3785.4502,
+          15903.722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89455,
+        "id": "de_drawers_02_mclothes4",
+        "temporary": true,
+        "translation": [
+          4299.577,
+          4026.3845,
+          15921.885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89456,
+        "id": "de_drawers_02_mclothes4",
+        "temporary": true,
+        "translation": [
+          4299.562,
+          3528.3252,
+          15921.885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.670797
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89457,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          4240.7383,
+          5282.14,
+          15902.806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89458,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          3949.4426,
+          5282.4165,
+          15902.806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89459,
+        "id": "de_r_closet_01_g1",
+        "temporary": true,
+        "translation": [
+          4095.7048,
+          5356.1147,
+          15940.607
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "scale": 0.86,
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89460,
+        "id": "light_de_candle_07",
+        "temporary": true,
+        "translation": [
+          4162.502,
+          5342.257,
+          16028.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89461,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          3743.906,
+          4274.408,
+          15931.947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89462,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          3738.9697,
+          4499.7266,
+          15931.947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89463,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          3739.1218,
+          4186.0137,
+          15931.947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89464,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          3681.7053,
+          4404.9316,
+          15931.947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89465,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          3693.0186,
+          4512.819,
+          15931.97
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89466,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          3691.3665,
+          4280.4897,
+          15931.97
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89467,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          3684.4407,
+          4177.636,
+          15931.97
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89468,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          3731.2083,
+          4410.65,
+          15931.97
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89469,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          3723.9534,
+          4456.9385,
+          15946.328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89470,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3725.5085,
+          4202.274,
+          15936.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89471,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3702.4565,
+          4498.321,
+          15936.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89472,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3729.8376,
+          4517.353,
+          15936.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89473,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3720.2603,
+          4426.039,
+          15936.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89474,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3697.2874,
+          4393.0537,
+          15936.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89475,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3704.391,
+          4291.9956,
+          15936.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89476,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3728.1643,
+          4265.1294,
+          15936.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89477,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3699.6785,
+          4169.889,
+          15936.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89478,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3684.325,
+          4192.671,
+          15930.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11681423
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89479,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3687.4895,
+          4162.581,
+          15931.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11681368
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89480,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3690.6035,
+          4157.944,
+          15930.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1999993
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89481,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3690.1836,
+          4260.246,
+          15930.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89482,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3692.9885,
+          4264.8613,
+          15931.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89483,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3688.986,
+          4297.641,
+          15930.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89484,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3737.483,
+          4258.771,
+          15930.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89485,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3743.0647,
+          4289.322,
+          15931.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000001
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89486,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3739.3591,
+          4293.6514,
+          15930.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89487,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3743.2153,
+          4207.1143,
+          15930.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89488,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3742.526,
+          4201.362,
+          15931.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89489,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3741.4116,
+          4171.1274,
+          15930.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89490,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3688.4265,
+          4419.4155,
+          15930.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89491,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3682.0688,
+          4391.0635,
+          15931.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89492,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3680.9648,
+          4386.1025,
+          15930.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4901161e-08
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89493,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3694.0183,
+          4529.143,
+          15930.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11681434
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89494,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3688.1487,
+          4499.4634,
+          15931.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.31681406
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89495,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3685.5547,
+          4495.0933,
+          15930.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11681407
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89496,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3735.4387,
+          4395.64,
+          15930.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000003
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89497,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3744.2336,
+          4420.2324,
+          15931.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89498,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3734.9211,
+          4430.7227,
+          15930.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9000008
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89499,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3744.6477,
+          4519.3247,
+          15930.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000004
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89500,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3741.8735,
+          4515.067,
+          15931.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89501,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3734.7747,
+          4485.6567,
+          15930.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89502,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          3674.1116,
+          3971.7356,
+          15998.258
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1269913
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89503,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          3721.9758,
+          3966.9438,
+          15999.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0438056
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89504,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          3682.9941,
+          3968.135,
+          15913.018
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.227261
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89505,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          3664.7224,
+          3970.817,
+          15913.018
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6269903
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89506,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3777.2295,
+          3980.1047,
+          15907.34
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831863
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89507,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3801.4993,
+          3963.1885,
+          15907.34
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89508,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3798.6516,
+          3976.5557,
+          15907.34
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89509,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3778.0486,
+          3960.3506,
+          15907.34
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89510,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3731.9988,
+          3967.0488,
+          15903.634
+        ],
+        "rotation": [
+          0.1,
+          1.4000008,
+          1.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89511,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3734.8584,
+          3972.795,
+          15906.3545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89512,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          3714.3132,
+          3966.792,
+          15949.565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89513,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          3661.8806,
+          3967.698,
+          15949.588
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89514,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          3742.8628,
+          3971.3003,
+          15949.565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89515,
+        "id": "misc_com_plate_08",
+        "temporary": true,
+        "translation": [
+          3687.6074,
+          3973.9536,
+          15949.588
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89516,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3777.8032,
+          3972.7231,
+          15948.698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.700467
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89517,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3772.2112,
+          3974.8438,
+          15948.3545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89518,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3810.989,
+          3972.3086,
+          15948.493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.500467
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89519,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3786.5261,
+          3972.2212,
+          15948.698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89520,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3781.4902,
+          3970.4548,
+          15948.698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89521,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3805.5176,
+          3973.1184,
+          15948.493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89522,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3801.8198,
+          3970.5798,
+          15948.493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.500467
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89523,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3768.2512,
+          3970.586,
+          15948.354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4992378
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89524,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          3803.4954,
+          3966.4998,
+          16014.108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89525,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          3781.5117,
+          3966.2734,
+          16014.108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89526,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          3759.0652,
+          3966.7793,
+          16014.108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000011
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89527,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          3717.9426,
+          4226.88,
+          15944.266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89528,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          3708.9321,
+          4445.437,
+          15944.266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89529,
+        "id": "light_de_candle_red_01_64",
+        "temporary": true,
+        "translation": [
+          3714.579,
+          4185.7607,
+          15938.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89530,
+        "id": "light_de_candle_red_01_64",
+        "temporary": true,
+        "translation": [
+          3704.1204,
+          4465.2305,
+          15938.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89531,
+        "id": "light_de_candle_red_01_64",
+        "temporary": true,
+        "translation": [
+          3721.518,
+          4325.779,
+          15938.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89532,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          4290.8984,
+          5118.312,
+          15994.777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3415926
+        ],
+        "scale": 0.88000005,
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89533,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          4296.305,
+          5075.0186,
+          15995.142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9247794
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89534,
+        "id": "steel longsword",
+        "temporary": true,
+        "translation": [
+          3846.57,
+          3890.724,
+          16199.802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "birer indaram",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89535,
+        "id": "iron longsword",
+        "temporary": true,
+        "translation": [
+          3843.97,
+          3912.268,
+          16199.227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "birer indaram",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89536,
+        "id": "iron claymore",
+        "temporary": true,
+        "translation": [
+          3773.8184,
+          3936.4639,
+          16199.33
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "birer indaram",
+        "health_left": 1400,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89537,
+        "id": "chitin shortsword",
+        "temporary": true,
+        "translation": [
+          3840.113,
+          3937.137,
+          16199.676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "birer indaram",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89538,
+        "id": "light_de_candle_blue_01_64",
+        "temporary": true,
+        "translation": [
+          4347.387,
+          3782.6157,
+          16194.584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89539,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          4381.2334,
+          3798.0542,
+          16203.453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5477867
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89540,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          4373.263,
+          3774.6396,
+          16189.978
+        ],
+        "rotation": [
+          4.712389,
+          2.3561945,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89541,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          4368.015,
+          3795.4233,
+          16192.987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89542,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          4325.794,
+          3748.5195,
+          16192.987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.375
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89543,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4800.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89544,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          4163.6416,
+          2765.17,
+          15753.135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000002
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89545,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          4215.6436,
+          2857.0103,
+          15748.732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.7900001,
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89546,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          4229.263,
+          2815.6658,
+          15745.987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 1.34,
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89547,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          4250.749,
+          2755.4707,
+          15748.196
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "birer indaram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89548,
+        "id": "in_v_s_jaildoor_01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3136.0,
+          15743.995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 55,
+        "key": "key_armigers_stronghold",
+        "trap": "poisonous touch"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89549,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4160.0,
+          16128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89550,
+        "id": "in_velothismall_ramp_02",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4288.0,
+          16256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89551,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4544.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89552,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4288.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89553,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          4288.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89554,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3519.999,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89555,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          3519.9995,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89556,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3775.9995,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89557,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          3775.9995,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89558,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4032.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89559,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4031.9995,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89560,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3648.0,
+          16128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89561,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4032.0,
+          16256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89562,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3776.0,
+          16256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89563,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3776.0,
+          16256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89564,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3776.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89565,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4544.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89566,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4288.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89567,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3839.9998,
+          4032.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89568,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          3584.0002,
+          4288.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89569,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0002,
+          4544.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89570,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4032.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89571,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          3711.851,
+          4250.9097,
+          15901.175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89572,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          3712.914,
+          4463.588,
+          15901.175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89573,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          4416.0,
+          15904.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89574,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          4512.0,
+          15904.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89575,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3776.0,
+          4512.0,
+          15904.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6123888
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89576,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          4288.0,
+          15904.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89577,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          4192.0,
+          15904.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89578,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3776.0,
+          4192.0,
+          15904.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89579,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3776.0,
+          4288.0,
+          15904.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89580,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3776.0,
+          4416.0,
+          15904.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89581,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4800.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89582,
+        "id": "in_velothismall_room_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          5184.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89583,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          3938.9739,
+          5069.171,
+          15901.175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89584,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          4017.285,
+          5087.192,
+          15909.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1853969
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89585,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          4300.278,
+          5081.3345,
+          16002.781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89586,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          3733.561,
+          3968.29,
+          15952.368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89587,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          3806.4888,
+          3898.6392,
+          16163.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89588,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          4094.0212,
+          4061.8652,
+          16163.257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89589,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          4362.9937,
+          3764.1577,
+          16156.789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89590,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          4267.9634,
+          3733.121,
+          16166.796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831857
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89591,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          4385.0522,
+          3851.702,
+          16166.796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89592,
+        "id": "in_velothismall_4way_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3776.0,
+          16256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89593,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          4093.527,
+          3773.7812,
+          16128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89594,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4032.0,
+          16256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89595,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4544.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89596,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4032.0,
+          16256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89597,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4800.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89598,
+        "id": "in_velothismall_room_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          2880.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89599,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3136.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89600,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4032.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89601,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3520.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89602,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          3732.708,
+          4345.3755,
+          15868.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89603,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3937.4758,
+          4046.8374,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89604,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3810.308,
+          3936.126,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89605,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3937.4758,
+          4524.223,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89606,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          4327.2197,
+          4640.311,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89607,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3601.2886,
+          4640.311,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89608,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3488.4785,
+          4511.405,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89609,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3488.4785,
+          4289.2935,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89610,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3488.4785,
+          4076.2021,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89611,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3614.5037,
+          3936.126,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89612,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          3897.9727,
+          3975.4856,
+          15928.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3373895
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89613,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          3896.9165,
+          4027.392,
+          15913.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0331855
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89614,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3903.3762,
+          4065.3728,
+          15894.406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89615,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3521.0222,
+          4054.6143,
+          15891.135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94999963
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89616,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3526.7554,
+          4019.774,
+          15907.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500003
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89617,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3596.8745,
+          3981.467,
+          15907.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331857
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89618,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3526.3457,
+          3970.518,
+          15907.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4500002
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89619,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3862.5947,
+          4010.1948,
+          15897.151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89620,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3561.7935,
+          4007.3232,
+          15891.135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22499962
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89621,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3803.1821,
+          4640.311,
+          16093.504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89622,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4331.0957,
+          4608.9497,
+          15999.745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89623,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3875.0293,
+          5072.432,
+          16099.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89624,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4316.626,
+          5277.853,
+          16099.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89625,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          3938.438,
+          5128.044,
+          15958.015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "birer indaram",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89626,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4200.5454,
+          5404.519,
+          16099.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89627,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          4102.0034,
+          5176.9126,
+          15867.008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.47
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89628,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          4293.429,
+          5022.3457,
+          15916.979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9331865
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89629,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          4293.839,
+          5128.621,
+          15913.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5581855
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89630,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          4286.5645,
+          5073.422,
+          15913.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89631,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4295.454,
+          5168.035,
+          15891.966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831846
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89632,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4250.1035,
+          5065.194,
+          15893.051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.558185
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89633,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4260.122,
+          5105.121,
+          15894.354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.908185
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89634,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          3923.638,
+          5020.6084,
+          15936.363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32499987
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89635,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          3956.4683,
+          5079.863,
+          15936.363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89636,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3907.3008,
+          5036.706,
+          15947.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2581854
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89637,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          3905.2932,
+          5045.804,
+          15947.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383186
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89638,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          3913.8289,
+          5060.8633,
+          15946.2
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.758185
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89639,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          3915.9492,
+          5081.78,
+          15943.437
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89640,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          3928.5654,
+          5071.1777,
+          15943.437
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89641,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3875.0293,
+          5281.698,
+          16099.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89642,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3989.7554,
+          5404.519,
+          16099.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89643,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4243.322,
+          5350.392,
+          15924.62
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6957965
+        ],
+        "scale": 1.1500001,
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89644,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          3949.2002,
+          5350.5776,
+          15924.62
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1,
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89645,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          3944.5725,
+          5052.6577,
+          15929.409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583185
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89646,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          3949.87,
+          5059.301,
+          15930.664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8581853
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89647,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          4474.4946,
+          3769.3535,
+          15869.759
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749999
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89648,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4637.4062,
+          3504.694,
+          16004.746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025001144
+        ],
+        "scale": 1.1600001,
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89649,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4646.43,
+          4053.4395,
+          16003.136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "scale": 1.12,
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89650,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4644.837,
+          4049.242,
+          15923.042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "scale": 1.11,
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89651,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4633.569,
+          3854.9797,
+          15928.478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8081865
+        ],
+        "scale": 1.1700001,
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89652,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4635.1377,
+          3505.8591,
+          15922.732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.050001144
+        ],
+        "scale": 1.1600001,
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89653,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4366.5557,
+          4126.7983,
+          16096.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89654,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4379.3022,
+          3425.351,
+          16096.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89655,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4704.8115,
+          3785.572,
+          16096.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89656,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4704.8115,
+          3546.917,
+          16096.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89657,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4583.754,
+          3425.351,
+          16096.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89658,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4704.8115,
+          4020.555,
+          16096.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89659,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4576.504,
+          4126.7983,
+          16096.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89660,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          4294.364,
+          4068.9392,
+          15984.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89661,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4288.0586,
+          4003.0918,
+          15984.547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0185833
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89662,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4296.1123,
+          4050.124,
+          15984.933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89663,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4379.386,
+          3497.2974,
+          15999.163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.433185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89664,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4372.3467,
+          4076.4001,
+          15999.485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.433185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89665,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4287.9346,
+          4031.013,
+          15984.547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.18539819
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89666,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          4443.6465,
+          3501.4292,
+          15889.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999998
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89667,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          4441.0693,
+          4050.9983,
+          15890.056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4749998
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89668,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          4626.919,
+          3656.2197,
+          15890.485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.02499981
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89669,
+        "id": "p_restore_health_c",
+        "temporary": true,
+        "translation": [
+          4287.538,
+          3485.9775,
+          15986.021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89670,
+        "id": "p_restore_fatigue_b",
+        "temporary": true,
+        "translation": [
+          4291.078,
+          3500.0544,
+          15983.344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9581857
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89671,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4293.0776,
+          3522.5642,
+          15984.078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.72,
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89672,
+        "id": "Light_Com_Candle_11_77",
+        "temporary": true,
+        "translation": [
+          4255.6533,
+          2771.9976,
+          15765.751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89673,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          3800.233,
+          2891.2827,
+          15895.318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89674,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4327.644,
+          3682.8228,
+          16356.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89675,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3869.34,
+          3686.1216,
+          16356.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89676,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3857.9448,
+          4125.9546,
+          16356.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89677,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3746.657,
+          3998.0806,
+          16356.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89678,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4094.2803,
+          4125.9546,
+          16356.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89679,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4446.762,
+          4006.049,
+          16356.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89680,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4446.762,
+          3804.1296,
+          16356.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89681,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          3817.4526,
+          3772.1929,
+          16256.153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.25
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89682,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3712.0,
+          3584.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89683,
+        "id": "light_de_candle_blue_01_64",
+        "temporary": true,
+        "translation": [
+          4095.9055,
+          4083.1106,
+          16207.187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "birer indaram",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89684,
+        "id": "steel longbow",
+        "temporary": true,
+        "translation": [
+          4057.6152,
+          4047.2966,
+          16200.324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5168152
+        ],
+        "owner": "birer indaram",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89685,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          4153.219,
+          4070.1792,
+          16199.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89686,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          4134.0034,
+          4077.1428,
+          16199.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89687,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          4137.721,
+          4074.6719,
+          16199.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89688,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          4143.3525,
+          4074.4082,
+          16199.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89689,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          4147.6934,
+          4070.4382,
+          16199.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89690,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          4174.46,
+          4066.154,
+          16199.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89691,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          4170.119,
+          4070.124,
+          16199.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89692,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          4164.488,
+          4070.3877,
+          16199.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89693,
+        "id": "steel arrow",
+        "temporary": true,
+        "translation": [
+          4157.895,
+          4068.8096,
+          16199.908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89694,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          3985.5215,
+          2692.0012,
+          15761.792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89695,
+        "id": "light_de_paper_lantern_128_01",
+        "temporary": true,
+        "translation": [
+          3898.6138,
+          4293.471,
+          16090.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89696,
+        "id": "in_v_l_int_pillar_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          2939.291,
+          15783.577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89697,
+        "id": "in_v_l_int_pillar_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          2711.2688,
+          15784.295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89698,
+        "id": "Light_Com_Candle_11_77",
+        "temporary": true,
+        "translation": [
+          4250.7603,
+          2704.9065,
+          15862.236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89699,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          2416.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89700,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4032.0,
+          2416.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89701,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          2416.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89702,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          2416.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89703,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          2416.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89704,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          2624.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89705,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4032.0,
+          2624.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89706,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          2832.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89707,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          2864.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89708,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4032.0,
+          2832.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89709,
+        "id": "Light_Com_Candle_11_77",
+        "temporary": true,
+        "translation": [
+          3940.5425,
+          3055.4841,
+          15862.237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.497789
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89710,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          4093.5256,
+          4734.616,
+          16090.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89711,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          4093.5256,
+          4861.552,
+          16090.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89712,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          3807.3223,
+          4025.891,
+          16256.153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89713,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3746.657,
+          3795.6655,
+          16356.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89714,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3547.5933,
+          4576.47,
+          15999.781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89715,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3560.2214,
+          3974.1567,
+          15999.781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89716,
+        "id": "light_de_paper_lantern_128_01",
+        "temporary": true,
+        "translation": [
+          4093.5256,
+          3917.1768,
+          16090.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89717,
+        "id": "in_v_s_int_lrail_01",
+        "temporary": true,
+        "translation": [
+          3952.0,
+          3264.0,
+          15743.309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89718,
+        "id": "in_v_s_int_lrail_01",
+        "temporary": true,
+        "translation": [
+          4240.0,
+          3264.0,
+          15743.309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89719,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          2864.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89720,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3264.0,
+          15872.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89721,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          4205.11,
+          3263.4468,
+          15839.153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89722,
+        "id": "light_de_lantern_06_64",
+        "temporary": true,
+        "translation": [
+          4197.9883,
+          3307.2231,
+          15877.188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "birer indaram",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89723,
+        "id": "key_armigers_stronghold",
+        "temporary": true,
+        "translation": [
+          4197.728,
+          3283.897,
+          15848.719
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 1.3900001,
+        "owner": "birer indaram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 89724,
+        "id": "light_de_paper_lantern_128_01",
+        "temporary": true,
+        "translation": [
+          4093.5256,
+          4364.0264,
+          16090.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Molag Mar, Fortaleza Armiger",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 33
+    },
+    "points": [
+      {
+        "location": [
+          4367,
+          4127,
+          16128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4127,
+          3942,
+          16128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4369,
+          3968,
+          16128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4106,
+          3773,
+          16129
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3900,
+          3756,
+          16128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3879,
+          4015,
+          16128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4356,
+          4264,
+          16026
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4346,
+          4404,
+          15874
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4335,
+          4526,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4090,
+          4551,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4087,
+          4282,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4092,
+          4930,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4086,
+          5247,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4182,
+          5102,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3875,
+          4284,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3810,
+          4080,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3594,
+          4087,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3554,
+          4291,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3562,
+          4498,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3853,
+          4563,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4089,
+          3776,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4343,
+          3779,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4517,
+          3928,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4517,
+          3697,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4395,
+          3605,
+          15872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4090,
+          3639,
+          15871
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4106,
+          3407,
+          15756
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4098,
+          3132,
+          15744
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4174,
+          2990,
+          15744
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4031,
+          2991,
+          15744
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4030,
+          2785,
+          15744
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4155,
+          2774,
+          15762
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4286,
+          3845,
+          16128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYRQQAEsYPFjCRzgHAwMDAQA0iauNx0DZF2//y2xRHz732+Ltzb47GmSLxBeOIZSgQDh88qcAF7Es9AR7n0QJ5Ep1prjwSISCAAlHZxTNlkcCQ78x+FuczZf0zm+UfyA7x8z3OelPWZ2ZkOflGmc2zHKdgwc/6ZT3OKrNnFsNZTyTO+U5mo/lxwGVZDg=="
+  }
+]

@@ -1,0 +1,390 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "angustia de un viejo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166732917199053141",
+    "prev_id": "",
+    "next_id": "68638707563712202",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te doy de nuevo las gracias por ayudarme, %PCRace. Viniste en mi ayuda cuando nadie más podía, y por eso siempre te estaré agradecido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "68638707563712202",
+    "prev_id": "166732917199053141",
+    "next_id": "31471204431327532508",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muerto. Así que ha ocurrido lo que me temía. Bueno, por lo menos ahora sé la verdad. Muchas gracias, %PCRace. Sin la compañía de mi hijo, pronto me atrofiaré. Pero que así sea. Pronto estaré con mi esposa e hijo en el más allá. De nuevo, mi agradecimiento. No puedo ofrecerte mucho como premio, pero quiero que cojas esto. Son las pieles de un oso de las nieves que maté hace muchos años. Brynjolfr en Thirsk puede forjarte una armadura especial con ellas. Gracias de nuevo, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal BM_Tymvaul 100\r\nremoveitem \"ingred_snowbear_pelt_unique\" 2\r\nplayer->additem \"ingred_snowbear_pelt_unique\" 2\r\nmoddisposition 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31471204431327532508",
+    "prev_id": "68638707563712202",
+    "next_id": "2116306101942320417",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tú... has matado a mi hijo? Te envié a que lo encontraras, a que lo salvaras, ¿y has terminado con su vida? ¡No! ¡Pagarás por esto! ¡Has matado a mi único hijo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Setfight 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2116306101942320417",
+    "prev_id": "31471204431327532508",
+    "next_id": "32413320302898422611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sabía que estaba vivo! ¡Oh, gracias, %PCName! Aunque odio verle partir, sé que Tymvaul regresará algún día y traerá el orgullo y el honor a nuestra familia. No puedo ofrecerte mucho como premio, pero quiero que cojas esto. Son las pieles de un oso de las nieves que maté hace muchos años. Brynjolfr en Thirsk puede forjar una armadura especial con ellas. Gracias de nuevo, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal BM_Tymvaul 100\r\nremoveitem \"ingred_snowbear_pelt_unique\" 5\r\nplayer->additem \"ingred_snowbear_pelt_unique\" 5\r\nmoddisposition 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32413320302898422611",
+    "prev_id": "2116306101942320417",
+    "next_id": "2333872501180215620",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor, date prisa %PCRace. Mi hijo puede estar vivo aún, pero no podrá sobrevivir ahí durante mucho tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2333872501180215620",
+    "prev_id": "32413320302898422611",
+    "next_id": "102742449538519346",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vas a ayudarme? Oh, ¡gracias, %PCRace! Desde que my hijo cayó al pozo lo he mantenido cerrado, para evitar más accidentes. Aquí tienes la llave. El pozo está en la parte trasera. Las aguas del pozo van a parar a Rimhull, pero se cree que hay otra entrada más directa a las cuevas de hielo, en alguna parte de las afueras de la ciudad. Yo no sé por dónde puede estar esa entrada, aunque probablemente esté oculta en algún lugar cercano. ¡Ahora date prisa! ¡Regresa cuando tengas noticias de mi hijo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Tymvaul\" 30\r\nremoveitem \"key_Lassnr_well\" 1\r\nplayer->additem \"key_Lassnr_well\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "102742449538519346",
+    "prev_id": "2333872501180215620",
+    "next_id": "25493254482820312492",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es que nadie va ayudar a un pobre anciano? ¿Debo pasar el resto de mis días solo, sin saber si habría podido salvar la vida de mi hijo? Déjame en paz, %PCRace. No quiero hablar más contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Tymvaul\" 20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25493254482820312492",
+    "prev_id": "102742449538519346",
+    "next_id": "15757206613042113444",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi hijo Tymvaul iba a traer agua y se cayó dentro del pozo. Ahora estoy muy solo sin él. Desde que su madre murió Tymvaul ha sido mi única compañía. El estanque bajo el pozo lleva a unas cuevas de hielo llamadas Rimhull. Así que a lo mejor mi chico todavía vive. Pero yo estoy demasiado débil como para buscar en las cuevas, y todos los demás están convencidos de que Tymvaul ya está muerto. ¡Debo saber si sigue vivo! Por favor %PCRace, ¿entrarás en Rinhull y averiguarás el destino de mi hijo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Less",
+        "id": "tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Tymvaul\" 10\r\nChoice \"No puedo ayudarte, Lassnr.\" 1 \"Te ayudaré, Lassnr. Es posible que Tymvaul aún viva.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15757206613042113444",
+    "prev_id": "25493254482820312492",
+    "next_id": "1060215707914418359",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor, %PCRace, ¿qué noticias traes de mi hijo Tymvaul?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"¡Tymvaul está vivo! Ha dejado de estudiar las artes oscuras, y se va a marchar de Solstheim para estudiar magia legítima. Dijo que algún día volvería y te haría sentir orgulloso de él.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1060215707914418359",
+    "prev_id": "15757206613042113444",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor, %PCRace, ¿qué noticias traes de mi hijo Tymvaul?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Choice \"Tymvaul estaba vivo, pero se topó con una magia oscura que en Rimhull y se volvió loco. Habló de levantar a los muertos, y después me atacó. Lo siento Lassnr, no tuve más elección que matar a Tymvaul.\" 4 \"(Matar) Encontré el cuerpo de Tymvaulen el fondo del pozo. Le di sepultura en las cuevas de hielo. Lo siento mucho, Lassnr.\" 5"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "una tarea más",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22907504756187992",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja_outside",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes ir a las montañas y encontrar la tumba de Hrothmund el Rojo, el primer jefe de Thirsk. Sólo  una persona puede ser líder del Salón del Aguamiel si el espíritu de Hrothmund lo aprueba. Dentro de la tumba descansa el hacha de Hrothmund. Pon tus manos sobre ella y pronuncia tu intención de gobernar Thirsk. Si se te considera una persona digna, Hrothmund te dará su bendición. Ve. Busca la tumba en el ojo del lobo. Mientras estés fuera, yo estaré al tanto de las reparaciones del Salón del Aguamiel.",
+    "filters": [],
+    "script_text": "Journal BM_MeadHall 60\r\nGoodbye"
+  }
+]

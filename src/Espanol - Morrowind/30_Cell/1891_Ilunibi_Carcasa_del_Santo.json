@@ -1,0 +1,5887 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ilunibi, Carcasa del Santo",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER",
+      "grid": [
+        1842966,
+        1065353216
+      ]
+    },
+    "water_height": 700.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        20,
+        20,
+        30,
+        0
+      ],
+      "sunlight_color": [
+        13,
+        13,
+        13,
+        0
+      ],
+      "fog_color": [
+        22,
+        31,
+        28,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 75816,
+        "id": "dreamer",
+        "temporary": false,
+        "translation": [
+          4067.6636,
+          197.11256,
+          782.60974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75817,
+        "id": "dead random female",
+        "temporary": false,
+        "translation": [
+          3663.2402,
+          134.74219,
+          701.96204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75818,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          3906.0,
+          6202.0,
+          1600.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -68233.195,
+            34894.438,
+            317.953
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75819,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          8124.0,
+          -842.0,
+          826.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            3812.0,
+            8526.0,
+            858.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Ilunibi, Médula Impura"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75820,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          -68.0,
+          -842.0,
+          828.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -348.0,
+            8782.0,
+            312.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Ilunibi, Espinazo de Marowak"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75821,
+        "id": "in_pycave_exit00",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          6144.0,
+          1632.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75822,
+        "id": "in_pycave2_s_00",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          3712.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75823,
+        "id": "in_pycave2_00",
+        "temporary": true,
+        "translation": [
+          5504.0,
+          2176.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75824,
+        "id": "in_pycave2_01",
+        "temporary": true,
+        "translation": [
+          1920.0,
+          2176.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75825,
+        "id": "in_pycave2_02",
+        "temporary": true,
+        "translation": [
+          6016.0,
+          2176.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75826,
+        "id": "in_pycave2_03",
+        "temporary": true,
+        "translation": [
+          6528.0,
+          2176.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75827,
+        "id": "in_pycave2_06",
+        "temporary": true,
+        "translation": [
+          8064.0,
+          1152.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75828,
+        "id": "in_pycave_13",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          -640.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75829,
+        "id": "in_pytrans_00",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          640.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75830,
+        "id": "in_pycave4_00",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          1152.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75831,
+        "id": "in_pycave2_04",
+        "temporary": true,
+        "translation": [
+          5504.0,
+          2176.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75832,
+        "id": "in_pycave2_00",
+        "temporary": true,
+        "translation": [
+          2432.0,
+          2176.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75833,
+        "id": "in_pycave2_02",
+        "temporary": true,
+        "translation": [
+          1408.0,
+          2176.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75834,
+        "id": "in_pycave2_03",
+        "temporary": true,
+        "translation": [
+          896.0,
+          2176.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75835,
+        "id": "in_pytrans_00",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          3712.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75836,
+        "id": "in_pycave_14",
+        "temporary": true,
+        "translation": [
+          8064.0,
+          -384.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75837,
+        "id": "in_pycave2_s_01",
+        "temporary": true,
+        "translation": [
+          8064.0,
+          -640.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75838,
+        "id": "in_pytrans_00",
+        "temporary": true,
+        "translation": [
+          8064.0,
+          640.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75839,
+        "id": "in_pytrans_00",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          640.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75840,
+        "id": "in_pycave_26",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          640.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75841,
+        "id": "in_pycave2_06",
+        "temporary": true,
+        "translation": [
+          896.0,
+          2176.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75842,
+        "id": "in_pyboulder00",
+        "temporary": true,
+        "translation": [
+          4209.2974,
+          1742.6068,
+          672.2661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75843,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          4287.4663,
+          3067.67,
+          668.37317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75844,
+        "id": "in_pyboulder02",
+        "temporary": true,
+        "translation": [
+          3249.3157,
+          2522.7473,
+          675.22473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75845,
+        "id": "in_pyboulder03",
+        "temporary": true,
+        "translation": [
+          3747.1406,
+          899.5951,
+          703.91425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75846,
+        "id": "in_pyboulder04",
+        "temporary": true,
+        "translation": [
+          3606.1616,
+          -288.92993,
+          716.7193
+        ],
+        "rotation": [
+          4.3831873,
+          4.4831862,
+          4.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75847,
+        "id": "in_pyboulder04",
+        "temporary": true,
+        "translation": [
+          3591.5706,
+          -65.40227,
+          716.7193
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75848,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4328.5747,
+          -173.36453,
+          729.7761
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75849,
+        "id": "in_pyboulder00",
+        "temporary": true,
+        "translation": [
+          2122.6838,
+          1999.656,
+          659.75146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75850,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          926.33936,
+          2008.3345,
+          633.7389
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75851,
+        "id": "in_pyboulder02",
+        "temporary": true,
+        "translation": [
+          1145.4434,
+          1734.576,
+          689.6776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75852,
+        "id": "in_pyboulder03",
+        "temporary": true,
+        "translation": [
+          186.14455,
+          1148.1925,
+          682.66345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75853,
+        "id": "in_pyboulder04",
+        "temporary": true,
+        "translation": [
+          -318.51492,
+          -154.98499,
+          733.5294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75854,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          62.293854,
+          -142.49454,
+          756.7438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75855,
+        "id": "in_pyboulder04",
+        "temporary": true,
+        "translation": [
+          8281.191,
+          -153.48814,
+          750.25793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75856,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          8379.794,
+          1093.0369,
+          675.5289
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75857,
+        "id": "in_pyboulder00",
+        "temporary": true,
+        "translation": [
+          7728.0776,
+          2298.7854,
+          648.92773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75858,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          6729.5337,
+          1886.2949,
+          633.81116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75859,
+        "id": "in_pyboulder02",
+        "temporary": true,
+        "translation": [
+          5970.708,
+          2437.3164,
+          675.5178
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75860,
+        "id": "in_pycave_stal00",
+        "temporary": true,
+        "translation": [
+          4497.458,
+          -37.510204,
+          1445.6919
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75861,
+        "id": "in_pycave_stal10",
+        "temporary": true,
+        "translation": [
+          4043.2273,
+          -206.86908,
+          1432.5181
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75862,
+        "id": "in_pycave_stal20",
+        "temporary": true,
+        "translation": [
+          4026.714,
+          156.5933,
+          1602.3556
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75863,
+        "id": "in_pycave_stal30",
+        "temporary": true,
+        "translation": [
+          4257.715,
+          36.389977,
+          677.16394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75864,
+        "id": "in_pycave_stal00",
+        "temporary": true,
+        "translation": [
+          4029.293,
+          1959.7919,
+          1145.0321
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75865,
+        "id": "in_pycave_stal10",
+        "temporary": true,
+        "translation": [
+          3747.9644,
+          2216.2607,
+          1131.5519
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75866,
+        "id": "in_pycave_stal20",
+        "temporary": true,
+        "translation": [
+          2296.5435,
+          2380.6152,
+          1172.392
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75867,
+        "id": "in_pycave_stal30",
+        "temporary": true,
+        "translation": [
+          1013.2755,
+          2447.5854,
+          610.1713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75868,
+        "id": "in_pycave_stal40",
+        "temporary": true,
+        "translation": [
+          1282.9697,
+          1990.3254,
+          1141.7094
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75869,
+        "id": "in_pycave_stal50",
+        "temporary": true,
+        "translation": [
+          -91.99383,
+          1997.2833,
+          610.9896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75870,
+        "id": "in_pycave_stal00",
+        "temporary": true,
+        "translation": [
+          244.45465,
+          1634.1979,
+          625.67896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75871,
+        "id": "in_pycave_stal00",
+        "temporary": true,
+        "translation": [
+          -104.18116,
+          145.99158,
+          1465.2253
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75872,
+        "id": "in_pycave_stal10",
+        "temporary": true,
+        "translation": [
+          2.1343675,
+          -272.78046,
+          1407.0513
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75873,
+        "id": "in_pycave_stal20",
+        "temporary": true,
+        "translation": [
+          -477.60547,
+          -194.7966,
+          1396.3262
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75874,
+        "id": "in_pycave_stal30",
+        "temporary": true,
+        "translation": [
+          -288.6316,
+          9.3029375,
+          684.8858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75875,
+        "id": "in_pycave_stal50",
+        "temporary": true,
+        "translation": [
+          8177.5483,
+          -418.30734,
+          1025.2026
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75876,
+        "id": "in_pycave_stal00",
+        "temporary": true,
+        "translation": [
+          7929.173,
+          -395.92868,
+          601.8138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75877,
+        "id": "in_pycave_stal00",
+        "temporary": true,
+        "translation": [
+          8174.893,
+          40.07445,
+          1353.0646
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75878,
+        "id": "in_pycave_stal10",
+        "temporary": true,
+        "translation": [
+          8003.2007,
+          313.18195,
+          1367.6394
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75879,
+        "id": "in_pycave_stal20",
+        "temporary": true,
+        "translation": [
+          8236.0205,
+          68.33303,
+          654.6531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75880,
+        "id": "in_pycave_stal30",
+        "temporary": true,
+        "translation": [
+          7879.4253,
+          30.283577,
+          658.9767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75881,
+        "id": "in_pycave_stal40",
+        "temporary": true,
+        "translation": [
+          7889.3604,
+          -43.641636,
+          669.8724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75882,
+        "id": "in_pycave_stal50",
+        "temporary": true,
+        "translation": [
+          8244.198,
+          821.24255,
+          660.3246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75883,
+        "id": "in_pycave_stal00",
+        "temporary": true,
+        "translation": [
+          7897.198,
+          925.31177,
+          1107.1335
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75884,
+        "id": "in_pycave_stal10",
+        "temporary": true,
+        "translation": [
+          8268.705,
+          1232.9646,
+          599.83875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75885,
+        "id": "in_pycave_stal20",
+        "temporary": true,
+        "translation": [
+          8212.343,
+          1378.5859,
+          1180.3
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75886,
+        "id": "in_pycave_stal30",
+        "temporary": true,
+        "translation": [
+          7555.217,
+          1859.4507,
+          617.84906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75887,
+        "id": "in_pycave_stal40",
+        "temporary": true,
+        "translation": [
+          7870.4673,
+          2064.4832,
+          1138.3162
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75888,
+        "id": "in_pycave_stal50",
+        "temporary": true,
+        "translation": [
+          7197.851,
+          2261.2861,
+          1160.3751
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75889,
+        "id": "in_pycave_stal00",
+        "temporary": true,
+        "translation": [
+          7252.833,
+          1819.5509,
+          653.6178
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75890,
+        "id": "in_pycave_stal10",
+        "temporary": true,
+        "translation": [
+          6630.304,
+          2603.9753,
+          586.4564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75891,
+        "id": "in_pycave_stal20",
+        "temporary": true,
+        "translation": [
+          6723.677,
+          2026.2462,
+          1167.9838
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75892,
+        "id": "in_pycave_stal30",
+        "temporary": true,
+        "translation": [
+          6092.181,
+          2321.635,
+          592.0197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75893,
+        "id": "in_pycave_stal40",
+        "temporary": true,
+        "translation": [
+          5933.214,
+          2301.7764,
+          1137.2849
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75894,
+        "id": "in_pycave_stal50",
+        "temporary": true,
+        "translation": [
+          5915.73,
+          1913.5524,
+          607.07635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75895,
+        "id": "in_pycave_stal00",
+        "temporary": true,
+        "translation": [
+          5691.541,
+          2395.268,
+          579.3183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75896,
+        "id": "in_pycave_stal10",
+        "temporary": true,
+        "translation": [
+          5530.45,
+          2282.9443,
+          1210.4001
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75897,
+        "id": "in_pycave_stal20",
+        "temporary": true,
+        "translation": [
+          5128.4307,
+          2391.9248,
+          499.09167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75898,
+        "id": "in_pycave_stal30",
+        "temporary": true,
+        "translation": [
+          4542.7397,
+          2012.0479,
+          1116.0737
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75899,
+        "id": "in_pycave_nat_exit00",
+        "temporary": true,
+        "translation": [
+          8064.0,
+          -768.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75900,
+        "id": "in_pycave_nat_exit00",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          -768.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75901,
+        "id": "in_py_rock_12",
+        "temporary": true,
+        "translation": [
+          4447.8125,
+          1773.2961,
+          920.7143
+        ],
+        "rotation": [
+          3.1831884,
+          3.1499991,
+          0.25000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75902,
+        "id": "in_py_rock_12",
+        "temporary": true,
+        "translation": [
+          3796.8416,
+          341.70322,
+          1264.92
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          0.25000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75903,
+        "id": "in_py_rock_12",
+        "temporary": true,
+        "translation": [
+          7203.738,
+          1940.4127,
+          995.71387
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          0.25000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75904,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          3433.9517,
+          2612.1467,
+          762.1052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75905,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          3013.3833,
+          1898.9572,
+          699.3907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75906,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          8377.932,
+          900.59357,
+          798.5606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75907,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          3484.041,
+          2508.0786,
+          723.435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0824723
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75908,
+        "id": "in_py_rock_05",
+        "temporary": true,
+        "translation": [
+          6888.89,
+          2553.4055,
+          767.066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.049999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75909,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          8339.597,
+          1604.4674,
+          722.3903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5499992
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75910,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          6380.0137,
+          1780.1821,
+          789.55347
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75911,
+        "id": "in_py_rock_08",
+        "temporary": true,
+        "translation": [
+          7686.163,
+          1392.7648,
+          895.55273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75912,
+        "id": "in_py_rock_09",
+        "temporary": true,
+        "translation": [
+          4414.58,
+          2871.1404,
+          737.5159
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75913,
+        "id": "in_py_rock_10",
+        "temporary": true,
+        "translation": [
+          4282.2485,
+          2679.7905,
+          700.11554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75914,
+        "id": "in_py_rock_11",
+        "temporary": true,
+        "translation": [
+          8282.964,
+          457.83087,
+          871.3772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75915,
+        "id": "in_py_rock_12",
+        "temporary": true,
+        "translation": [
+          4521.365,
+          -248.01897,
+          933.80884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75916,
+        "id": "in_py_rock_13",
+        "temporary": true,
+        "translation": [
+          4104.734,
+          553.773,
+          1115.9052
+        ],
+        "rotation": [
+          0.0,
+          3.1500006,
+          1.5999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75917,
+        "id": "in_py_rock_15",
+        "temporary": true,
+        "translation": [
+          3007.345,
+          2512.4133,
+          848.67834
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75918,
+        "id": "in_py_rock_16",
+        "temporary": true,
+        "translation": [
+          7885.9673,
+          1232.0413,
+          1020.5131
+        ],
+        "rotation": [
+          0.0,
+          3.1999996,
+          1.5499998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75919,
+        "id": "in_py_rock_17",
+        "temporary": true,
+        "translation": [
+          8058.762,
+          -177.56053,
+          984.0967
+        ],
+        "rotation": [
+          0.0,
+          3.1999998,
+          5.500001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75920,
+        "id": "in_py_rock_18",
+        "temporary": true,
+        "translation": [
+          7706.9673,
+          2264.6365,
+          780.5103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9499995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75921,
+        "id": "in_py_rock_19",
+        "temporary": true,
+        "translation": [
+          5250.782,
+          1813.3201,
+          790.38416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75922,
+        "id": "in_py_rock_05",
+        "temporary": true,
+        "translation": [
+          2347.0115,
+          2576.2515,
+          681.51794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.35
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75923,
+        "id": "in_py_rock_12",
+        "temporary": true,
+        "translation": [
+          2997.7158,
+          1757.0156,
+          809.74194
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          0.050000038
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75924,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          1912.794,
+          1753.4122,
+          749.6421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75925,
+        "id": "in_pyboulder02",
+        "temporary": true,
+        "translation": [
+          1079.5397,
+          2559.852,
+          660.1768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75926,
+        "id": "in_pycave_stal20",
+        "temporary": true,
+        "translation": [
+          569.5553,
+          1986.0323,
+          470.93002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75927,
+        "id": "in_py_rock_19",
+        "temporary": true,
+        "translation": [
+          655.2353,
+          1682.8262,
+          836.41235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.35
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75928,
+        "id": "in_py_rock_12",
+        "temporary": true,
+        "translation": [
+          307.2088,
+          1242.6818,
+          741.21436
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          0.050000038
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75929,
+        "id": "in_py_rock_18",
+        "temporary": true,
+        "translation": [
+          3618.9712,
+          2830.4834,
+          844.9074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75930,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          -505.4076,
+          1638.2307,
+          797.14954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9500006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75931,
+        "id": "in_py_rock_17",
+        "temporary": true,
+        "translation": [
+          -153.70958,
+          301.40665,
+          1223.7094
+        ],
+        "rotation": [
+          0.0,
+          3.1999998,
+          5.500001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75932,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          4178.9116,
+          5645.178,
+          1502.5049
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75933,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          4327.4663,
+          3536.8906,
+          887.7647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75934,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          4456.204,
+          3167.9495,
+          858.45496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75935,
+        "id": "in_py_rock_05",
+        "temporary": true,
+        "translation": [
+          4399.704,
+          2585.087,
+          850.2615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75936,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          4422.008,
+          2452.207,
+          706.37244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75937,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          4929.524,
+          2635.3257,
+          780.7617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75938,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          5448.7974,
+          2608.276,
+          806.714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75939,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          6065.914,
+          2648.2214,
+          799.3673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75940,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          6739.489,
+          2570.722,
+          703.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75941,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          8293.814,
+          -259.19516,
+          837.8409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75942,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          8273.248,
+          -570.8723,
+          860.07166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75943,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          7838.682,
+          -489.9696,
+          848.52106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75944,
+        "id": "in_py_rock_05",
+        "temporary": true,
+        "translation": [
+          7806.719,
+          527.2793,
+          914.5558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75945,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          7588.498,
+          1048.165,
+          779.01465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75946,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          6939.4653,
+          1652.3936,
+          838.4072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75947,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          5777.6445,
+          1657.3259,
+          858.37573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75948,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          4181.0366,
+          1946.7887,
+          690.44214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75949,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          4452.466,
+          1281.384,
+          837.36597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75950,
+        "id": "in_py_rock_05",
+        "temporary": true,
+        "translation": [
+          4358.5903,
+          939.5789,
+          834.5411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75951,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          4225.223,
+          544.94147,
+          822.6875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75952,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          4616.112,
+          203.9428,
+          870.4272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75953,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          4196.122,
+          -575.9821,
+          842.0131
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75954,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          3773.928,
+          -559.2706,
+          858.29706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75955,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          3407.6714,
+          162.74799,
+          892.70306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75956,
+        "id": "in_py_rock_05",
+        "temporary": true,
+        "translation": [
+          3722.0422,
+          560.2294,
+          844.9762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75957,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          3535.0212,
+          921.2075,
+          818.2724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75958,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          3590.3643,
+          1046.6132,
+          746.4664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75959,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          3424.2842,
+          1377.5138,
+          769.2619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75960,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          3516.9053,
+          1669.123,
+          697.95844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75961,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          2572.9636,
+          1675.8026,
+          806.2138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75962,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          1466.9498,
+          1716.8134,
+          859.5047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75963,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          303.55978,
+          1060.0533,
+          742.6832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75964,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          111.32337,
+          572.9223,
+          848.8403
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75965,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          187.0469,
+          221.46274,
+          867.9514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75966,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          270.67477,
+          -120.619064,
+          872.0669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75967,
+        "id": "in_py_rock_05",
+        "temporary": true,
+        "translation": [
+          128.94241,
+          -511.94025,
+          925.3732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75968,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          -355.36276,
+          -553.45123,
+          872.6778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75969,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          -578.99786,
+          -62.306946,
+          923.7291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75970,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          -491.2895,
+          139.97583,
+          827.3796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75971,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          -393.42957,
+          583.9089,
+          855.1287
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75972,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          -588.4684,
+          973.6439,
+          830.8249
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75973,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          -149.72351,
+          2227.6353,
+          765.3934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75974,
+        "id": "in_py_rock_05",
+        "temporary": true,
+        "translation": [
+          143.63199,
+          2330.0503,
+          764.1179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75975,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          586.27856,
+          2516.9592,
+          747.48254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75976,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          896.9494,
+          2647.902,
+          830.2942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75977,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          1478.3162,
+          2666.6155,
+          853.31976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75978,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          1793.6488,
+          2601.7468,
+          795.7947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75979,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          2120.161,
+          2587.9973,
+          724.68787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75980,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          2703.2449,
+          2636.5652,
+          744.5601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75981,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          3540.3408,
+          3393.1377,
+          787.3052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75982,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          3713.1738,
+          3698.6338,
+          873.9856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75983,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          3766.4639,
+          5682.2505,
+          1461.8755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75984,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          4002.4324,
+          5347.8745,
+          1370.6969
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75985,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          3992.599,
+          428.53577,
+          946.51324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75986,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          925.0224,
+          2215.179,
+          596.6089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75987,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          -168.12137,
+          787.7537,
+          878.9185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75988,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          7136.4766,
+          2108.0527,
+          844.4553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75989,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          8084.335,
+          80.82007,
+          907.8987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75990,
+        "id": "in_6th_ash_lev+2",
+        "temporary": true,
+        "translation": [
+          8049.486,
+          -285.2777,
+          755.66003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75991,
+        "id": "in_6th_ash_lev+2",
+        "temporary": true,
+        "translation": [
+          -180.1696,
+          46.794216,
+          693.69385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75992,
+        "id": "in_pycave_15",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          3968.0,
+          864.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75993,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          4175.9844,
+          1940.6288,
+          818.8927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75994,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          4212.278,
+          1747.5831,
+          798.96686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75995,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          -497.22604,
+          150.93474,
+          915.7869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75996,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          247.45384,
+          -7.5993185,
+          893.0788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75997,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          239.8629,
+          2.2859387,
+          804.6713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75998,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          228.45749,
+          -242.6773,
+          882.76025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999987
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 75999,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          229.22906,
+          -230.2377,
+          794.3529
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76000,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          137.91502,
+          720.47144,
+          852.2727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76001,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          138.47737,
+          732.92236,
+          763.86536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76002,
+        "id": "Furn_De_Firepit_F_400",
+        "temporary": true,
+        "translation": [
+          3985.256,
+          -8.255134,
+          855.56305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76003,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          3585.474,
+          3079.3308,
+          785.49475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76004,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          3585.4297,
+          3066.868,
+          697.08746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76005,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          3601.8853,
+          3317.2695,
+          802.75214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76006,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          3606.1,
+          3328.9995,
+          714.3448
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76007,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          7475.491,
+          2060.5989,
+          823.4037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76008,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          6131.3765,
+          2295.1892,
+          793.56384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76009,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          3918.2317,
+          -128.20337,
+          1072.2014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76010,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          2682.206,
+          2185.1912,
+          824.98157
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76011,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          886.3726,
+          2136.94,
+          808.09314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76012,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          -172.23912,
+          -85.613,
+          888.0889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76013,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          -269.41757,
+          1429.1798,
+          803.4815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76014,
+        "id": "in_pycave2_s_04",
+        "temporary": true,
+        "translation": [
+          3968.0,
+          6016.0,
+          1632.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76015,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          2048.0,
+          896.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76016,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          3936.0,
+          1120.0,
+          864.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76017,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          4453.8843,
+          2212.5884,
+          857.9485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76018,
+        "id": "in_pycave2_s_04",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          4992.0,
+          1248.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76019,
+        "id": "in_pycave2_s_04",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          4992.0,
+          1248.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76020,
+        "id": "ex_vivec_waterfall_01",
+        "temporary": true,
+        "translation": [
+          4291.379,
+          5181.841,
+          766.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2146013
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76021,
+        "id": "Ex_Vivec_waterfall_03",
+        "temporary": true,
+        "translation": [
+          3292.4814,
+          5009.282,
+          909.0742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76022,
+        "id": "Ex_waterfall_mist_01",
+        "temporary": true,
+        "translation": [
+          3613.483,
+          4950.344,
+          701.4835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76023,
+        "id": "in_py_rock_27",
+        "temporary": true,
+        "translation": [
+          3669.4023,
+          4898.8633,
+          -57.87072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76024,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          3528.8533,
+          4783.9146,
+          718.07556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76025,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          3546.0447,
+          5158.782,
+          700.95776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76026,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          3435.0974,
+          4806.419,
+          925.0555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76027,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          3660.134,
+          5029.6787,
+          648.7406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76028,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          3490.2358,
+          4860.367,
+          846.04956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76029,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          3330.373,
+          4995.499,
+          1007.877
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          4.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76030,
+        "id": "in_py_rock_11",
+        "temporary": true,
+        "translation": [
+          3631.7812,
+          4679.6787,
+          764.16205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76031,
+        "id": "in_py_rock_18",
+        "temporary": true,
+        "translation": [
+          3571.311,
+          5061.2495,
+          1171.1619
+        ],
+        "rotation": [
+          0.0,
+          3.1999989,
+          6.083183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76032,
+        "id": "in_py_rock_25",
+        "temporary": true,
+        "translation": [
+          3159.6733,
+          4930.156,
+          1135.0999
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76033,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          3362.7036,
+          4923.0127,
+          1106.4238
+        ],
+        "rotation": [
+          0.0,
+          5.683186,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76034,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          3401.0154,
+          5111.322,
+          1106.4238
+        ],
+        "rotation": [
+          0.0,
+          5.683186,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76035,
+        "id": "Ex_Vivec_waterfall_03",
+        "temporary": true,
+        "translation": [
+          4741.0957,
+          4937.3564,
+          1067.3883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7415941
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76036,
+        "id": "Ex_waterfall_mist_01",
+        "temporary": true,
+        "translation": [
+          4420.0938,
+          4996.2944,
+          859.7974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76037,
+        "id": "in_py_rock_27",
+        "temporary": true,
+        "translation": [
+          4364.1743,
+          5047.7754,
+          100.44302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76038,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          4318.423,
+          5041.3267,
+          827.9024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76039,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          4487.532,
+          4787.8564,
+          859.27167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7415931
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76040,
+        "id": "in_py_rock_03",
+        "temporary": true,
+        "translation": [
+          4598.48,
+          5140.2197,
+          1083.3695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8415935
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76041,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          4373.443,
+          4916.96,
+          851.4532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76042,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          4543.3413,
+          5086.2715,
+          1004.36346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.941593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76043,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          4703.204,
+          4951.1396,
+          1128.7461
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          1.7415941
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76044,
+        "id": "in_py_rock_11",
+        "temporary": true,
+        "translation": [
+          4401.7954,
+          5266.96,
+          922.4759
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76045,
+        "id": "in_py_rock_18",
+        "temporary": true,
+        "translation": [
+          4462.2656,
+          4885.3887,
+          1303.7712
+        ],
+        "rotation": [
+          0.0,
+          3.1999989,
+          2.9415903
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76046,
+        "id": "in_py_rock_25",
+        "temporary": true,
+        "translation": [
+          4841.1143,
+          5020.607,
+          1248.7673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76047,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          4623.634,
+          5061.8086,
+          1264.7377
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          3.941593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76048,
+        "id": "in_py_rock_02",
+        "temporary": true,
+        "translation": [
+          4526.8984,
+          4838.2163,
+          1264.7377
+        ],
+        "rotation": [
+          0.0,
+          0.81460166,
+          3.9269907
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76049,
+        "id": "ex_vivec_waterfall_01",
+        "temporary": true,
+        "translation": [
+          4304.865,
+          4813.745,
+          761.3046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1146014
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76050,
+        "id": "ex_vivec_waterfall_01",
+        "temporary": true,
+        "translation": [
+          4522.554,
+          5182.348,
+          1043.601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3146014
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76051,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          4504.724,
+          5162.724,
+          876.3894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.941593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76052,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          4290.9775,
+          5261.1094,
+          703.8985
+        ],
+        "rotation": [
+          1.3000002,
+          0.6,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76053,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          4366.57,
+          5179.1787,
+          931.82324
+        ],
+        "rotation": [
+          5.783186,
+          0.6,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76054,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          4223.199,
+          5157.311,
+          750.2194
+        ],
+        "rotation": [
+          5.783186,
+          1.0000001,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76055,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          4209.8794,
+          4853.5605,
+          766.70197
+        ],
+        "rotation": [
+          5.783186,
+          0.8000001,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76056,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          4251.0757,
+          4834.8804,
+          736.641
+        ],
+        "rotation": [
+          0.10000002,
+          0.8000001,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76057,
+        "id": "in_py_rock_01",
+        "temporary": true,
+        "translation": [
+          4250.9575,
+          4787.9043,
+          700.3039
+        ],
+        "rotation": [
+          6.1831856,
+          0.8000001,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76058,
+        "id": "Ex_waterfall_mist_01",
+        "temporary": true,
+        "translation": [
+          4235.4834,
+          4779.205,
+          762.51733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76059,
+        "id": "Ex_waterfall_mist_01",
+        "temporary": true,
+        "translation": [
+          4232.663,
+          5183.1113,
+          758.92535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76060,
+        "id": "Ex_waterfall_mist_01",
+        "temporary": true,
+        "translation": [
+          4439.8164,
+          5132.5327,
+          938.4407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5415936
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76061,
+        "id": "in_py_rock_27",
+        "temporary": true,
+        "translation": [
+          3973.9268,
+          52.36918,
+          13.884104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3415928
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76062,
+        "id": "in_py_rock_06",
+        "temporary": true,
+        "translation": [
+          4313.761,
+          5411.8594,
+          837.89246
+        ],
+        "rotation": [
+          6.0831857,
+          1.6000003,
+          3.0415936
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76063,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          3853.1614,
+          5550.7817,
+          1251.9764
+        ],
+        "rotation": [
+          4.383187,
+          4.9831862,
+          6.0831857
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76064,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          4138.3784,
+          5587.716,
+          936.0047
+        ],
+        "rotation": [
+          4.8831863,
+          0.6,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76065,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          3891.6702,
+          5477.954,
+          1022.46625
+        ],
+        "rotation": [
+          4.8831863,
+          5.883186,
+          0.20000002
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76066,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3354.8499,
+          5911.3267,
+          1527.2451
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76067,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          4290.105,
+          1829.3657,
+          701.99677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76068,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          4300.264,
+          1838.8489,
+          797.6127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000046
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76069,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          5912.884,
+          1769.5741,
+          783.66235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76070,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          5904.788,
+          1780.8702,
+          688.04645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9000003
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76071,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          5756.1934,
+          1775.3926,
+          799.81824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000181
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76072,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          5753.162,
+          1761.8291,
+          704.20233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60000104
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76073,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          6041.5913,
+          2531.6292,
+          799.3672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76074,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          6031.4136,
+          2541.0925,
+          703.7513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999998
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76075,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          5929.2266,
+          2525.7634,
+          741.20703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76076,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          5922.299,
+          2537.8113,
+          645.5911
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999998
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76077,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          1706.9485,
+          1854.5626,
+          795.99524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76078,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          1706.6453,
+          1868.4567,
+          700.37933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.499999
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76079,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          1995.247,
+          1829.7765,
+          778.5691
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76080,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          1981.3676,
+          1829.068,
+          682.9532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000003
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76081,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          325.2654,
+          1641.0187,
+          792.56177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76082,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          323.5772,
+          1654.8136,
+          696.94586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76083,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          -20.326256,
+          2304.737,
+          821.9784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3168132
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76084,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          -16.284851,
+          2318.035,
+          726.36255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.816813
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76085,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          10.421227,
+          2221.8354,
+          771.4109
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76086,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          22.553743,
+          2228.6128,
+          675.795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76087,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          231.74136,
+          2375.955,
+          878.83954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76088,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          218.00159,
+          2373.8638,
+          783.22363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999995
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76089,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          2230.626,
+          2499.4038,
+          781.4961
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76090,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          2234.4678,
+          2486.0483,
+          685.8802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099999905
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76091,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          2338.3262,
+          2536.5205,
+          928.8879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76092,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          2324.4448,
+          2537.2012,
+          833.272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76093,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          2918.819,
+          1863.4518,
+          799.68945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76094,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          2914.45,
+          1850.2594,
+          704.07355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.700001
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76095,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          3390.7998,
+          1748.8165,
+          770.45526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76096,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          3397.2197,
+          1736.4906,
+          674.8394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76097,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          3525.3367,
+          2568.7441,
+          811.905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76098,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          3516.1536,
+          2579.1763,
+          716.2891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999997
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76099,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          3652.6724,
+          2610.6035,
+          789.9873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76100,
+        "id": "in_pyboulder01",
+        "temporary": true,
+        "translation": [
+          3664.8057,
+          2617.3809,
+          694.3714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76101,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          3485.5823,
+          1727.4136,
+          865.30707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76102,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          3502.5889,
+          1587.6134,
+          860.39954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76103,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          6295.92,
+          1801.7686,
+          949.6106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76104,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          6473.7373,
+          1758.9802,
+          953.2257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76105,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          6710.905,
+          2567.6272,
+          849.85144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.966373
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76106,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          8304.219,
+          1652.4297,
+          839.1801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08318718
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76107,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          8343.754,
+          1584.7655,
+          850.3695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76108,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          7596.9023,
+          1079.218,
+          903.6352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76109,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          7605.672,
+          1042.6672,
+          901.6263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76110,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          8044.817,
+          -796.4975,
+          941.6173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.283187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76111,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          8108.2207,
+          -819.5987,
+          943.7198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76112,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          7956.9014,
+          -743.47723,
+          753.1446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76113,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          8157.6064,
+          -746.459,
+          749.5214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831869
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76114,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          8118.646,
+          -806.7507,
+          760.35205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9831868
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76115,
+        "id": "Light_Com_Candle_13_77",
+        "temporary": true,
+        "translation": [
+          7900.659,
+          -792.60583,
+          885.16003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76116,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          8021.7964,
+          1271.0338,
+          835.0016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76117,
+        "id": "blue water ref 128",
+        "temporary": true,
+        "translation": [
+          8032.736,
+          108.09577,
+          783.35535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76118,
+        "id": "blue water ref 256_ripple",
+        "temporary": true,
+        "translation": [
+          3998.4836,
+          3078.0195,
+          887.8251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76119,
+        "id": "blue water ref 512_ripple",
+        "temporary": true,
+        "translation": [
+          4007.7402,
+          5095.2256,
+          887.84406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76120,
+        "id": "in_py_rock_07",
+        "temporary": true,
+        "translation": [
+          3750.04,
+          5356.1465,
+          1170.217
+        ],
+        "rotation": [
+          4.8831863,
+          5.783186,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76121,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4204.1646,
+          4377.6714,
+          560.79297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76122,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4295.7354,
+          5305.0176,
+          858.6878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76123,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4217.6235,
+          4916.518,
+          823.70734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76124,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4261.904,
+          4424.5547,
+          578.5975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76125,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4372.6045,
+          4619.6294,
+          655.99335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76126,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4364.3496,
+          4693.545,
+          673.7979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76127,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4329.749,
+          4558.108,
+          626.6961
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76128,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4294.825,
+          4492.4414,
+          608.8916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76129,
+        "id": "in_py_rock_04",
+        "temporary": true,
+        "translation": [
+          4293.859,
+          4752.4155,
+          728.3478
+        ],
+        "rotation": [
+          5.783186,
+          0.6,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76130,
+        "id": "in_pyboulder05",
+        "temporary": true,
+        "translation": [
+          4193.9644,
+          4997.927,
+          858.6878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76131,
+        "id": "p_fortify_magicka_s",
+        "temporary": true,
+        "translation": [
+          3930.5164,
+          5128.008,
+          183.87991
+        ],
+        "rotation": [
+          0.0,
+          0.8000001,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76132,
+        "id": "torch",
+        "temporary": true,
+        "translation": [
+          3885.221,
+          6161.492,
+          1618.4288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76133,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          3884.9797,
+          6169.7095,
+          1630.8315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76134,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          4048.559,
+          6169.8506,
+          1630.8315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76135,
+        "id": "torch_256",
+        "temporary": true,
+        "translation": [
+          4048.9758,
+          6162.1904,
+          1618.6484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76136,
+        "id": "flora_bc_vine_02",
+        "temporary": true,
+        "translation": [
+          4103.334,
+          6042.024,
+          1879.8474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.399999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76137,
+        "id": "flora_bc_vine_02",
+        "temporary": true,
+        "translation": [
+          4138.3296,
+          5987.7075,
+          1432.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76138,
+        "id": "flora_bc_vine_05",
+        "temporary": true,
+        "translation": [
+          3917.3362,
+          5300.79,
+          1531.4879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76139,
+        "id": "flora_bc_vine_05",
+        "temporary": true,
+        "translation": [
+          4101.8335,
+          5882.0527,
+          1624.8372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76140,
+        "id": "flora_bc_vine_02",
+        "temporary": true,
+        "translation": [
+          4049.1577,
+          5318.421,
+          1576.4211
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76141,
+        "id": "flora_bc_vine_02",
+        "temporary": true,
+        "translation": [
+          3837.7776,
+          5145.013,
+          1358.679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76142,
+        "id": "flora_bc_vine_02",
+        "temporary": true,
+        "translation": [
+          4130.997,
+          5226.0376,
+          1319.4161
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76143,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          2916.23,
+          1978.2979,
+          718.16016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76144,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          3808.893,
+          2066.377,
+          875.237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76145,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          3972.0305,
+          3244.4023,
+          820.0097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76146,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          3904.417,
+          -157.06422,
+          1086.6792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76147,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          6330.2744,
+          2031.312,
+          937.6518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76148,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          7914.3447,
+          1170.5021,
+          829.7446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76149,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          40.6496,
+          1716.0552,
+          825.1566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76150,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          -188.92711,
+          -0.62689734,
+          1067.0405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76151,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3996.0007,
+          -18.602697,
+          807.9218
+        ],
+        "rotation": [
+          2.8000002,
+          3.6999998,
+          4.5831885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76152,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3983.4685,
+          -14.486634,
+          802.75006
+        ],
+        "rotation": [
+          0.10000002,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76153,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3971.5747,
+          -17.295473,
+          801.2316
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          3.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 76154,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3992.0479,
+          -2.0531018,
+          808.33575
+        ],
+        "rotation": [
+          6.183186,
+          2.6999996,
+          5.1831865
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ilunibi, Carcasa del Santo",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 39
+    },
+    "points": [
+      {
+        "location": [
+          3962,
+          3899,
+          733
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3979,
+          3361,
+          647
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4057,
+          2794,
+          625
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3948,
+          2222,
+          609
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3980,
+          1475,
+          598
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4001,
+          554,
+          734
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4052,
+          322,
+          697
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4294,
+          -24,
+          698
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4091,
+          -403,
+          690
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4783,
+          2212,
+          619
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5617,
+          2198,
+          618
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7160,
+          2156,
+          617
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6345,
+          2187,
+          602
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7552,
+          2042,
+          607
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7761,
+          1715,
+          630
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8047,
+          1400,
+          604
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8079,
+          532,
+          735
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8030,
+          66,
+          671
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8069,
+          -542,
+          741
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3098,
+          2204,
+          598
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2393,
+          2127,
+          609
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2009,
+          2302,
+          611
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1074,
+          2203,
+          617
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          465,
+          2187,
+          612
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          36,
+          1821,
+          608
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -137,
+          1280,
+          615
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -129,
+          639,
+          1023
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -224,
+          303,
+          705
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -153,
+          -79,
+          699
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -150,
+          -545,
+          738
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3752,
+          -236,
+          696
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3732,
+          175,
+          703
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4043,
+          4161,
+          714
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4212,
+          4412,
+          618
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4311,
+          4563,
+          682
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4306,
+          4698,
+          772
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4230,
+          4801,
+          801
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4198,
+          4901,
+          877
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4197,
+          5025,
+          913
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYNQQAYoQPFxDTlgMAAAAAANi7yaqqqgSAf0ef/ZYCf6e8iSQC2bUGY6FIIA6GAuFMEABc1lRRkmuOQ4/TPPqAMR9fXgkjIPCCMVt4ssynzH6yWEhOf9vtRMZJdxzDSXcd4+Tufsce3MMJdzl2O7lwdxy7cHK6++bY46TuTqd37HTidve6G45hrgs="
+  }
+]

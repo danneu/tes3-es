@@ -1,0 +1,210 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Cuarta prueba",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7498322952864617715",
+    "prev_id": "",
+    "next_id": "23482305962378510414",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has completado la Cuarta Prueba de la profecía de las Siete Visiones. Eres Adalid de las tres Grandes Casas, Redoran, Hlaalu y Telvanni. Te saludo, %PCName, Adalid y Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"B8_All_Hortator\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23482305962378510414",
+    "prev_id": "7498322952864617715",
+    "next_id": "6287125583265526398",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Cuarta Prueba es unir las tres Grandes Casas de Vvardenfell bajo un Adalid. Debes ser nombrado Adalid por la Casa Redoran, la Casa Hlaalu y la Casa Telvanni. No sé mucho de las costumbres de las Grandes Casas. Pero en primer lugar probaría con los Redoran, pues son guerreros, de voluntad férrea, pero honestos. Después con los Hlaalu, pues aunque son débiles y malcriados, son astutos y ladinos. Deja a los Telvanni para el final. Cualquiera que no tema a un mago de 2000 años es un idiota.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6287125583265526398",
+    "prev_id": "23482305962378510414",
+    "next_id": "28758149961788717676",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres Adalid de las tres Grandes Casas, Redoran, Hlaalu y Telvanni. Has completado esa parte de la profecía. Has completado la Cuarta Prueba de las Siete Visiones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa; Journal \"B5_RedoranHort\" >= 50; \"B6_HlaaluHort\" >= 50; \"B7_TelvanniHort\" >= 50; \r\nJournal \"B8_All_Hortator\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28758149961788717676",
+    "prev_id": "6287125583265526398",
+    "next_id": "1855530296200537147",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Cuarta Prueba es: 'La voz de un extraño une las Casas./Tres Salas le nombran Adalid.' Cuando hayas sido nombrado  'Adalid' por cada una de las tres Grandes Casas de Vvardenfell, ven a verme para que siga guiándote, pues habrás pasado la Cuarta Prueba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50; \r\nJournal \"A2_6_Incarnate\" 60\r\naddtopic \"Adalid Telvanni\"\r\naddtopic \"Adalid Redoran\"\r\naddtopic \"Adalid Hlaalu\"\r\naddtopic \"consejeros Redoran\"\r\naddtopic \"consejeros Hlaalu\"\r\naddtopic \"consejeros Telvanni\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1855530296200537147",
+    "prev_id": "28758149961788717676",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un \"Adalid\" es un jefe de guerra elegido cuando las grandes casas Dunmer deben dejar a un lado sus típicas desavenencias para unirse contra un enemigo común. Ésto no ha ocurrido desde que el Imperio invadió nuestras tierras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

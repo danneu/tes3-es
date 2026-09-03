@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Santuario de Boethiah",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "304717208245646250",
+    "prev_id": "",
+    "next_id": "259448362299015550",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "m'aiq",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Buscas el santuario que ya no está aquí? Un concepto interesante. Mira en los mares al Oeste. Allí yace lo que un una vez fue el santuario. Coge aire y comienza tu búsqueda.",
+    "filters": [],
+    "script_text": "Journal \"DA_Boethiah\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259448362299015550",
+    "prev_id": "304717208245646250",
+    "next_id": "239284322237354035",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vamos a comenzar el trabajo pronto. ¡Déjame sólo para que pueda pensar en el santuario! Vamos a construirlo en la costa. Debería estar bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "239284322237354035",
+    "prev_id": "259448362299015550",
+    "next_id": "1305698352055929442",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El santuario está construido. No es un mal trabajo, creo que yo mismo hice un trabajo realmente bueno. Yo, una leyenda en mi propio santuario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 61
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1305698352055929442",
+    "prev_id": "239284322237354035",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aún no está hecho. Aunque pronto lo estará. Ahora vete y déjame trabajar. No puedo trabajar con gente mirando. A veces ni siquiera miro. Una gran roca, ya sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

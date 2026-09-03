@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Problemas para la Casa Redoran",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2716216651891729188",
+    "prev_id": "",
+    "next_id": "13705148281386710780",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Warrior",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Redoran no vamos a quedarnos quietos viendo a los Telvanni estableciendo esas bases sin una autorización. Desde que permitimos a los Telvanni salirse con la suya con Tel Vos, han estado enviando magos y mercenarios para afianzar sus pretensiones en sitios prometedores. Y si no hacemos algo al respecto, esos malditos nigromantes acabarán en el umbral de nuestras puertas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13705148281386710780",
+    "prev_id": "2716216651891729188",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Redoran está realmente furiosa con la polémica de las tierras de Caldera. Dicen que Caldera está en su territorio, y que deberían haber conseguido la cédula. Aún peor, dicen que los Hlaalu se están haciendo con los peces gordos de la compañía Imperial que consiguió la cédula. Puesto que es una compañía Imperial, los Redoran ni siquiera pueden conseguir un contrato de Guerra entre Casas contra ella. Ésto estallará en violencia, acuérdate de lo que digo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

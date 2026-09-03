@@ -1,0 +1,1657 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Gnisis, Cabaña de Dinadad",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4160,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        64,
+        16,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 67805,
+        "id": "vabbar dinadad",
+        "temporary": false,
+        "translation": [
+          342.58286,
+          -135.34007,
+          -256.9659
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67806,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          128.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -88221.46,
+            92364.195,
+            1096.7758
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67807,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          352.9899,
+          -3.061072,
+          -191.32706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67808,
+        "id": "light_de_paper_lantern_01",
+        "temporary": true,
+        "translation": [
+          123.21268,
+          226.46426,
+          -15.494614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67809,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          307.43964,
+          -221.61224,
+          -192.21924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2293991
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67810,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          123.743034,
+          528.42267,
+          -215.13075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67811,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          403.8841,
+          7.105331,
+          -191.58153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000015
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67812,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          422.29327,
+          -2.8210409,
+          -188.86758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000015
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67813,
+        "id": "light_de_paper_lantern_01",
+        "temporary": true,
+        "translation": [
+          128.35059,
+          -264.78876,
+          -26.28816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67814,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          401.03934,
+          297.50363,
+          -187.833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999998
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67815,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          167.37271,
+          -48.990902,
+          -199.0469
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999997
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67816,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          172.81844,
+          -39.48731,
+          -198.71416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0840225
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67817,
+        "id": "active_de_p_bed_10",
+        "temporary": true,
+        "translation": [
+          357.33963,
+          192.58266,
+          -223.3611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831846
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67818,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          431.50787,
+          198.65147,
+          -196.23878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "scale": 1.1400001,
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67819,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -94.069,
+          -223.939,
+          -248.124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67820,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -125.53959,
+          -173.28639,
+          -228.928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30039293
+        ],
+        "scale": 1.2800001,
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67821,
+        "id": "chest_small_02_gold_05",
+        "temporary": true,
+        "translation": [
+          288.19,
+          439.499,
+          -149.956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67822,
+        "id": "de_p_desk_01_pos5",
+        "temporary": true,
+        "translation": [
+          -164.05806,
+          -43.526863,
+          -201.98935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67823,
+        "id": "light_de_candle_13_64",
+        "temporary": true,
+        "translation": [
+          -169.36993,
+          -84.693886,
+          -145.587
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183554
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67824,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          336.40616,
+          411.8739,
+          -148.60805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67825,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          296.38586,
+          -263.01495,
+          -240.7035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67826,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          72.44328,
+          133.88663,
+          -247.83276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67827,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          -146.1542,
+          -116.49285,
+          -240.70348
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67828,
+        "id": "de_drawers_02_fclothes4",
+        "temporary": true,
+        "translation": [
+          314.59338,
+          421.649,
+          -206.11488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58318603
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67829,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -113.88248,
+          346.61044,
+          -89.86993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67830,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -48.044987,
+          -277.4882,
+          -247.83276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67831,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          456.03308,
+          6.130902,
+          -247.83276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67832,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          -13.193,
+          486.214,
+          -240.703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8328905
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67833,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          17.004782,
+          439.67624,
+          -247.83276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.733186
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67834,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          175.90364,
+          522.9414,
+          -199.45193
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67835,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -141.12248,
+          -77.33016,
+          -176.97311
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67836,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          265.31873,
+          82.5404,
+          -247.83276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67837,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          0.25577605,
+          -308.73273,
+          -240.7035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67838,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          172.15382,
+          103.98862,
+          -186.97232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500015
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67839,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          126.23958,
+          94.706436,
+          -180.24564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500015
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67840,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          34.46294,
+          480.51907,
+          -247.83276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3500013
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67841,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -94.06854,
+          -223.93907,
+          -235.20293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0999995
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67842,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          344.0158,
+          34.16763,
+          -180.5465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67843,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          364.9409,
+          44.07123,
+          -197.92526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67844,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          154.48323,
+          -53.97972,
+          -192.20612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67845,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          345.4676,
+          -27.259037,
+          -196.97981
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67846,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          335.36374,
+          -15.8731,
+          -197.25887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67847,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          358.00943,
+          -37.67574,
+          -197.3927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67848,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          352.87115,
+          -26.82654,
+          -195.6545
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          3.2831883
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67849,
+        "id": "light_de_candle_18_64",
+        "temporary": true,
+        "translation": [
+          392.08,
+          304.766,
+          -185.626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999507
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67850,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          103.464676,
+          500.67636,
+          -210.37416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67851,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          380.16235,
+          296.81354,
+          -192.11371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67852,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67853,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67854,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          212.19644,
+          245.92038,
+          65.677895
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          1.4999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67855,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          45.495434,
+          230.25325,
+          71.21226
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          1.5999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67856,
+        "id": "furn_de_rope1_01",
+        "temporary": true,
+        "translation": [
+          128.51414,
+          222.22726,
+          44.544052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.782645
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67857,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          356.1853,
+          119.590034,
+          -255.18593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67858,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -201.54498,
+          154.12537,
+          -227.83531
+        ],
+        "rotation": [
+          6.265732,
+          5.4105206,
+          0.3996804
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67859,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          218.73354,
+          -283.98474,
+          34.558487
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67860,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          47.33098,
+          -283.0996,
+          38.772964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67861,
+        "id": "furn_de_rope1_01",
+        "temporary": true,
+        "translation": [
+          134.54439,
+          -269.24,
+          33.892372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67862,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          375.48257,
+          4.582247,
+          -226.23451
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000009
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67863,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          329.78854,
+          -46.762413,
+          -218.67723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67864,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          427.8585,
+          -77.98003,
+          -218.67725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7000012
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67865,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          312.53876,
+          -224.99908,
+          -224.01894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67866,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          310.68967,
+          68.00937,
+          -218.67725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.100000225
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67867,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          275.0474,
+          -121.02802,
+          -255.94781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67868,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          122.232544,
+          -18.223871,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999973
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67869,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          -131.03006,
+          -13.238082,
+          -217.75966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7000015
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67870,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          77.73129,
+          285.03317,
+          -258.60657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ],
+        "scale": 1.35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67871,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          246.27974,
+          -304.17545,
+          -247.99008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67872,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          407.73444,
+          6.8808312,
+          -190.14188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000136
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67873,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          389.50525,
+          307.65182,
+          -224.97298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67874,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          552.1228,
+          -515.7073,
+          -176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67875,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -176.66283,
+          253.53645,
+          -199.34932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.55
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67876,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -167.288,
+          309.205,
+          -214.364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0073495
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67877,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -139.81306,
+          272.70932,
+          -231.7082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9250003
+        ],
+        "scale": 1.1700001,
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67878,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -193.74477,
+          219.44319,
+          -231.7082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2250001
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67879,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          65.204796,
+          85.231926,
+          -178.65
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2250001
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67880,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          80.89036,
+          85.61734,
+          -179.68948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.44999975
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67881,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          95.724106,
+          83.08577,
+          -178.65033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67882,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          67.671875,
+          97.28291,
+          -179.48505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67883,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          41.35368,
+          86.57115,
+          -179.77814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2081857
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67884,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          54.393036,
+          85.214554,
+          -179.77814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75000006
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67885,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          43.681015,
+          102.16263,
+          -189.39032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.87499976
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67886,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          89.09893,
+          104.044785,
+          -189.39032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67887,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          77.77796,
+          109.074295,
+          -189.39032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.058185
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67888,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          55.11272,
+          101.435104,
+          -189.39032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.058185
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67889,
+        "id": "de_p_closet_02_de_mclot",
+        "temporary": true,
+        "translation": [
+          -75.09,
+          384.649,
+          -176.696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ],
+        "owner": "vabbar dinadad",
+        "health_left": 1,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Gnisis, Cabaña de Dinadad",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          125,
+          -287,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -18,
+          -117,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -90,
+          146,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          254,
+          -124,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          277,
+          302,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          118,
+          400,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYVQEAyA4AAAABAAAAAwACAQAAAAQAAAAFAgQAAAAGACDAzHxHTch57yXfASAB"
+  }
+]

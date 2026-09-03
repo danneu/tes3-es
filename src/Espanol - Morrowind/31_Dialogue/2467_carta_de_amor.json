@@ -1,0 +1,282 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "carta de amor",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25844256041796632373",
+    "prev_id": "",
+    "next_id": "69042503158164759",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gadayn andarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, nada de eso importa ya. He oído que Eraldil está muerta. Ahora nunca estaremos juntos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "eraldil",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "EB_Unrequited",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "69042503158164759",
+    "prev_id": "25844256041796632373",
+    "next_id": "2550619780345925168",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gadayn andarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya se la has enseñado? Entonces, ¿Has hablado con Eraldil? ¿Qué dijo ella?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "EB_Unrequited",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2550619780345925168",
+    "prev_id": "69042503158164759",
+    "next_id": "21855822017907145",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gadayn andarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una día será mía. Estoy seguro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "EB_Unrequited",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "EB_Unrequited",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21855822017907145",
+    "prev_id": "2550619780345925168",
+    "next_id": "26713184502154919613",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gadayn andarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Bien, quizás un día tenga el coraje suficiente para hablar con ella yo mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Unrequited\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26713184502154919613",
+    "prev_id": "21855822017907145",
+    "next_id": "1050611042202885739",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gadayn andarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo harás? Maravilloso. Si sólo le dices lo que siento, lo feliz que me haría, estoy seguro de que le interesaría. Probablemente la encontrarás en la Planta Central. Es donde la he observado... visto a veces.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Unrequited\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1050611042202885739",
+    "prev_id": "26713184502154919613",
+    "next_id": "9208160352001232312",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gadayn andarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que encontraste qué? Oh, dios. Realmente quise tirarla. Aunque todo es cierto. La he amado desde el mismo instante en que puse mis ojos en ella. Solo que no he tenido el coraje suficiente para hablar con ella todavía. ¿Hablarías con ella por mí? ¿Me ayudarías? Te estaría muy agradecido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "EB_Unrequited",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Unrequited\" 10\r\nChoice \"Hablaré con ella en tu favor.\" 1 \"Lo siento. Estás sólo en ésto.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9208160352001232312",
+    "prev_id": "1050611042202885739",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eraldil",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cree que podría estar interesado en él? ¡Ja! Eso es ridículo. Sólo el pensarlo... de locos. A ver, ¿se ha mirado en un espejo últimamente? Estoy seguro que es un tipo decente, pero éso es ridículo. Podría ser más adecuado para mi prima Glathel. Es bajita, simple y está desesperada por encontrar un esposo. ¿Pero yo? ¡Puedes decirle a Gadayn que has hablado con Eraldil, y que no está interesada!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "EB_Unrequited",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Unrequited\" 40"
+  }
+]

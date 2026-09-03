@@ -1,0 +1,371 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Mora",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        13,
+        14
+      ]
+    },
+    "region": "Azura's Coast Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 162881,
+        "id": "ex_t_door_01",
+        "temporary": false,
+        "translation": [
+          107520.3,
+          119064.0,
+          1921.914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9355701
+        ],
+        "destination": {
+          "translation": [
+            -645.128,
+            110.685,
+            161.165
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.2008603
+          ],
+          "cell": "Tel Mora, Torre Superior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 162885,
+        "id": "ex_t_door_01",
+        "temporary": false,
+        "translation": [
+          108291.74,
+          119462.24,
+          740.052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5255651
+        ],
+        "destination": {
+          "translation": [
+            -298.42996,
+            -96.19117,
+            209.169
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.6144292
+          ],
+          "cell": "Tel Mora, Torre Inferior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 162888,
+        "id": "ex_t_door_01",
+        "temporary": false,
+        "translation": [
+          108299.9,
+          118318.88,
+          1587.65
+        ],
+        "rotation": [
+          0.28448868,
+          0.0,
+          0.40666172
+        ],
+        "destination": {
+          "translation": [
+            566.97,
+            624.4081,
+            721.8
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.6977882
+          ],
+          "cell": "Tel Mora, Torre Inferior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 162934,
+        "id": "ex_t_door_01",
+        "temporary": false,
+        "translation": [
+          108536.56,
+          116171.734,
+          732.369
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.180211
+        ],
+        "destination": {
+          "translation": [
+            -256.95914,
+            -7.729475,
+            196.82597
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.6000001
+          ],
+          "cell": "Tel Mora, El Convenio"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177206,
+        "id": "ex_t_door_02",
+        "temporary": false,
+        "translation": [
+          110229.84,
+          118860.05,
+          638.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6092672
+        ],
+        "destination": {
+          "translation": [
+            175.72867,
+            -1.6138389,
+            208.16988
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.6831865
+          ],
+          "cell": "Tel Mora, Jolda: Apotecario"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177207,
+        "id": "ex_t_door_02",
+        "temporary": false,
+        "translation": [
+          110622.516,
+          119758.945,
+          660.497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.705113
+        ],
+        "destination": {
+          "translation": [
+            208.18555,
+            -8.471294,
+            209.04707
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.683186
+          ],
+          "cell": "Tel Mora, Radras: Herrero"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177209,
+        "id": "ex_t_door_02",
+        "temporary": false,
+        "translation": [
+          109917.914,
+          119772.49,
+          601.549
+        ],
+        "rotation": [
+          0.0,
+          6.04233,
+          4.8275805
+        ],
+        "destination": {
+          "translation": [
+            168.146,
+            39.999,
+            200.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.098107
+          ],
+          "cell": "Tel Mora, Casa de Liette"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177211,
+        "id": "ex_t_door_02",
+        "temporary": false,
+        "translation": [
+          109728.914,
+          118206.63,
+          652.768
+        ],
+        "rotation": [
+          0.0,
+          0.40491638,
+          1.9792033
+        ],
+        "destination": {
+          "translation": [
+            131.88417,
+            -633.0737,
+            427.98297
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.783186
+          ],
+          "cell": "Tel Mora, Casa de Nona"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177213,
+        "id": "ex_t_door_02",
+        "temporary": false,
+        "translation": [
+          109606.53,
+          116993.19,
+          495.084
+        ],
+        "rotation": [
+          5.969026,
+          0.15009831,
+          0.705113
+        ],
+        "destination": {
+          "translation": [
+            189.7812,
+            -4.706601,
+            202.81802
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.6831865
+          ],
+          "cell": "Tel Mora, Casa de Kirsty"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177215,
+        "id": "ex_t_door_02",
+        "temporary": false,
+        "translation": [
+          109225.83,
+          116456.04,
+          635.419
+        ],
+        "rotation": [
+          0.22514747,
+          0.0,
+          3.9147735
+        ],
+        "destination": {
+          "translation": [
+            164.11653,
+            -12.773953,
+            208.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.683185
+          ],
+          "cell": "Tel Mora, Elegnan: Ropero"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177226,
+        "id": "ex_t_door_02",
+        "temporary": false,
+        "translation": [
+          109074.09,
+          118650.51,
+          597.5678
+        ],
+        "rotation": [
+          5.9079394,
+          0.015707964,
+          0.25481808
+        ],
+        "destination": {
+          "translation": [
+            -228.05322,
+            -3.7814298,
+            218.94449
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.6000001
+          ],
+          "cell": "Tel Mora, Berwen: Mercader"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177242,
+        "id": "ex_t_door_01",
+        "temporary": false,
+        "translation": [
+          107929.484,
+          118783.57,
+          2884.218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.34557518
+        ],
+        "destination": {
+          "translation": [
+            -518.041,
+            -457.038,
+            1058.715
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.699877
+          ],
+          "cell": "Tel Mora, Torre Superior"
+        }
+      }
+    ]
+  }
+]

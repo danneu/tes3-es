@@ -1,0 +1,1794 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Andilu Drothan: Alquimista",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 226,
+        "id": "andilu drothan",
+        "temporary": false,
+        "translation": [
+          -215.42043,
+          163.54836,
+          -101.51075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5495555
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 227,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            2303.774,
+            4087.602,
+            13545.338
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Cuartel Extranjero, Planta Central Inferior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 228,
+        "id": "apparatus_j_calcinator_01",
+        "temporary": true,
+        "translation": [
+          -107.51626,
+          132.07137,
+          -69.9259
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2292037
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 229,
+        "id": "apparatus_j_retort_01",
+        "temporary": true,
+        "translation": [
+          -114.673355,
+          199.58336,
+          -69.827675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 230,
+        "id": "apparatus_j_alembic_01",
+        "temporary": true,
+        "translation": [
+          -136.59322,
+          123.81883,
+          -70.307144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5269904
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 231,
+        "id": "apparatus_a_mortar_01",
+        "temporary": true,
+        "translation": [
+          -82.67437,
+          312.20172,
+          -31.438976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 232,
+        "id": "chest_small_02_ingredie",
+        "temporary": true,
+        "translation": [
+          8.432,
+          313.606,
+          -24.933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099483766
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 233,
+        "id": "chest_small_02_ingredie",
+        "temporary": true,
+        "translation": [
+          -45.237,
+          314.454,
+          -24.933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 234,
+        "id": "chest_small_01_ingred10",
+        "temporary": true,
+        "translation": [
+          -17.835,
+          314.133,
+          18.135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 235,
+        "id": "chest_small_01_ingred10",
+        "temporary": true,
+        "translation": [
+          -71.829,
+          313.602,
+          18.135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 236,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -119.04222,
+          84.49394,
+          -41.133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4853982
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 237,
+        "id": "light_de_lantern_07_128",
+        "temporary": true,
+        "translation": [
+          -309.66104,
+          231.75003,
+          89.53449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 238,
+        "id": "active_de_r_bed_02",
+        "temporary": true,
+        "translation": [
+          -225.15771,
+          -202.10553,
+          -76.01637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 239,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -301.54572,
+          -286.17975,
+          1.7104797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 240,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          -109.37959,
+          173.95938,
+          -70.05849
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 241,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -86.61832,
+          306.51617,
+          -71.338615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.808186
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 242,
+        "id": "misc_flask_02",
+        "temporary": true,
+        "translation": [
+          -67.77555,
+          317.17157,
+          -72.282036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831854
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 243,
+        "id": "misc_flask_01",
+        "temporary": true,
+        "translation": [
+          -55.06877,
+          306.5134,
+          -72.67381
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 244,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -15.801731,
+          306.3572,
+          -71.98731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 245,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -12.325884,
+          322.3613,
+          -71.98731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 246,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -43.825302,
+          317.42615,
+          -72.64953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 247,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -33.564228,
+          308.016,
+          -72.64953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 248,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          23.60576,
+          316.6212,
+          -72.60388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 249,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          6.1046557,
+          310.93787,
+          -73.19907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 250,
+        "id": "potion_skooma_01",
+        "temporary": true,
+        "translation": [
+          -271.94757,
+          287.48596,
+          19.605846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 251,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -241.03714,
+          307.06033,
+          21.423311
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1732317
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 252,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -280.8601,
+          271.60995,
+          20.58488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 253,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -288.0178,
+          254.62318,
+          20.58488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.197787
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 254,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -263.6089,
+          285.35413,
+          -21.761353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 255,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -275.43317,
+          271.5144,
+          -21.761349
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 256,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -291.766,
+          261.30984,
+          -21.761356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.347787
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 257,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -304.27863,
+          248.72542,
+          -21.761353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 258,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          -312.00922,
+          236.29243,
+          -23.312265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 259,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          -311.6068,
+          224.7513,
+          -23.312262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 260,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -305.40567,
+          247.14453,
+          21.876892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 261,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -314.35196,
+          232.47208,
+          21.876892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 262,
+        "id": "potion_t_bug_musk_01",
+        "temporary": true,
+        "translation": [
+          -323.83447,
+          234.1139,
+          -24.427965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 263,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -300.0692,
+          0.39986897,
+          -70.144066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 264,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -305.21542,
+          0.02611567,
+          -68.523415
+        ],
+        "rotation": [
+          0.0,
+          5.897787,
+          0.3
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 265,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          -316.5133,
+          14.937064,
+          -66.301254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 266,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -293.575,
+          18.41245,
+          -56.80932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 267,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          -313.65164,
+          37.289257,
+          -53.797787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 268,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -256.64496,
+          283.8294,
+          -69.35461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2668145
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 269,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -305.51886,
+          234.2262,
+          -75.7372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 270,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -235.13715,
+          304.41156,
+          -115.57336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 271,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -0.5826645,
+          313.60147,
+          -96.685486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1750004
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 272,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 273,
+        "id": "in_velothismall_cap_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 274,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 275,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 276,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 277,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 278,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -271.04144,
+          272.2244,
+          -37.422215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 279,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -34.674374,
+          312.20172,
+          -34.69008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 280,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -298.87253,
+          16.708862,
+          -100.255104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 281,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -299.18738,
+          -6.778792,
+          -91.5758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 282,
+        "id": "p_fortify_health_c",
+        "temporary": true,
+        "translation": [
+          -293.44388,
+          260.25473,
+          -58.975407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831854
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 283,
+        "id": "p_fortify_fatigue_c",
+        "temporary": true,
+        "translation": [
+          -275.6286,
+          269.98892,
+          -58.9754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 284,
+        "id": "p_fortify_magicka_c",
+        "temporary": true,
+        "translation": [
+          -95.630424,
+          163.46283,
+          -53.725178
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 285,
+        "id": "p_restore_fatigue_c",
+        "temporary": true,
+        "translation": [
+          -153.21664,
+          101.98336,
+          -53.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 286,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          400.81323,
+          182.68878,
+          -89.482086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 287,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          -121.35284,
+          147.47815,
+          -98.951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0123887
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 288,
+        "id": "apparatus_j_mortar_01",
+        "temporary": true,
+        "translation": [
+          -92.31096,
+          181.81822,
+          -69.958
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8832345
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 289,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          -119.52205,
+          124.52939,
+          -130.50134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          9.536743e-07
+        ],
+        "scale": 1.3700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 290,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -233.59578,
+          305.00366,
+          -69.35461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 291,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -257.07852,
+          287.5184,
+          -115.57336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 292,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -1.2110635,
+          311.09576,
+          -105.94956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 293,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -235.91882,
+          307.66083,
+          -32.36948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331856
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 294,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -249.44646,
+          294.04752,
+          -32.36948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8081856
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 295,
+        "id": "ingred_fire_salts_01",
+        "temporary": true,
+        "translation": [
+          -249.62344,
+          293.1063,
+          -32.94314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 296,
+        "id": "ingred_heather_01",
+        "temporary": true,
+        "translation": [
+          -235.91649,
+          305.8123,
+          -32.391785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 297,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -263.4682,
+          279.132,
+          20.58488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.331417
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 298,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -96.37643,
+          318.30963,
+          -71.338615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 299,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -82.02266,
+          320.71332,
+          -71.338615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.533186
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 300,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          -136.208,
+          320.443,
+          -71.349
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47472954
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 301,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          63.961716,
+          313.7701,
+          -102.825134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.383186
+        ],
+        "scale": 1.09,
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 302,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -291.3359,
+          251.88193,
+          -101.29718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3500001
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 303,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -289.9217,
+          249.72003,
+          -111.360176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ],
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 304,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -67.85738,
+          309.59982,
+          -97.1307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000003
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 305,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -68.548225,
+          307.11053,
+          -106.040955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 306,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -143.71375,
+          280.92166,
+          -102.825134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7081857
+        ],
+        "scale": 1.09,
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 307,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -218.96217,
+          265.59103,
+          -101.718475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.458186
+        ],
+        "scale": 1.13,
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 308,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -253.7094,
+          -352.4419,
+          92.391975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 309,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -351.74335,
+          148.25035,
+          92.391975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 310,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          96.89485,
+          36.86614,
+          92.391975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 311,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -351.74335,
+          -16.776249,
+          92.391975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 312,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          96.89485,
+          215.74806,
+          92.391975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 313,
+        "id": "chest_01_v_potion_al_02",
+        "temporary": true,
+        "translation": [
+          -310.088,
+          89.146,
+          -104.11
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "scale": 1.33,
+        "owner": "andilu drothan",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 314,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -231.84978,
+          -274.47235,
+          -68.07614
+        ],
+        "rotation": [
+          0.40000084,
+          0.0,
+          1.6
+        ],
+        "owner": "andilu drothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 315,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -351.74335,
+          -189.4883,
+          92.391975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 316,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -157.97963,
+          -189.51245,
+          92.391975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 317,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -183.65678,
+          293.1416,
+          -86.364265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.033186
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Andilu Drothan: Alquimista",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 0,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          -218,
+          -19,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -230,
+          168,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -4,
+          -41,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1,
+          234,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -10,
+          87,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY3QAAmAgAAAACAAAAAQAEAgAAAAMAAAACALssNoAE"
+  }
+]

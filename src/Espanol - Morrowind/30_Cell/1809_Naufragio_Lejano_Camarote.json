@@ -1,0 +1,181 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Lejano, Camarote",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        2631703,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        35,
+        54,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 63274,
+        "id": "in_de_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          73.33549,
+          259.12555,
+          -31.504
+        ],
+        "rotation": [
+          5.689773,
+          1.0646509,
+          2.7052603
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            -8115.9175,
+            -84528.93,
+            -33.595314
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 63275,
+        "id": "In_DE_shipcabin",
+        "temporary": true,
+        "translation": [
+          -12.798784,
+          -94.35908,
+          -173.80742
+        ],
+        "rotation": [
+          5.689773,
+          1.0646509,
+          2.7052603
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 63276,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          13.99704,
+          103.648865,
+          -308.88474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 63277,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          0.088134766,
+          153.85652,
+          -323.6891
+        ],
+        "rotation": [
+          4.883187,
+          4.383186,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 63278,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -2.3269417,
+          29.005482,
+          -280.8883
+        ],
+        "rotation": [
+          0.0,
+          4.2000003,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 63279,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -32.83326,
+          165.68285,
+          -208.51369
+        ],
+        "rotation": [
+          0.0,
+          3.9831877,
+          0.0
+        ],
+        "scale": 0.63000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 63280,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          353.5993,
+          324.00916,
+          49.84039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 63281,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          152.67809,
+          99.55936,
+          -155.25467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

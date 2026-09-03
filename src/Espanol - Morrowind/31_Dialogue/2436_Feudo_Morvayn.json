@@ -1,0 +1,176 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Feudo Morvayn",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4340163421565210051",
+    "prev_id": "",
+    "next_id": "25594112161587625312",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado de la Casa Redoran. Tienes que expiar tus culpas, si puedes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25594112161587625312",
+    "prev_id": "4340163421565210051",
+    "next_id": "227435610686626587",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Contrataré sacerdotes para limpiar y purificar el Feudo Morvayn. Una vez finalice esta crisis, podremos empezar a reparar lo que todos hemos perdido.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MorvaynManor",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "227435610686626587",
+    "prev_id": "25594112161587625312",
+    "next_id": "567812891061226127",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has destruido la estatua y estoy agradecida. Sabes que tienes mi respaldo en el Consejo, y aunque perdí mucha de mi riqueza cuando cayó el Feudo Morvayn, por favor, toma este amuleto.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MorvaynManor",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal HR_MorvaynManor 100\r\nPlayer->AddItem \"amulet of mighty blows\" 1\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 25\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "567812891061226127",
+    "prev_id": "227435610686626587",
+    "next_id": "2103910864334612641",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he dado una llave de mi feudo, que está justo al este de Skar. Ve allí y encuentra la estatua de ceniza que nos ha causado tanto misterio. Lleva la estatua a Lloros Sarano en el Templo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MorvaynManor",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2103910864334612641",
+    "prev_id": "567812891061226127",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una viuda. Mi esposo murió defendiendo el Feudo Morvayn de bestias deformes que llegaron a través del Vallado Espiritual. Él creía que las bestias eran atraídas por una estatua que recibimos unas semanas antes de que comenzasen los ataques. Ve al Feudo Morvayn, justo al este de Skar, aquí tienes la llave. Consigue la estatua y llévasela a Lloros Sarano en el Templo. Una vez la estatua sea destruida te respaldaré en el Consejo.",
+    "filters": [],
+    "script_text": "Journal HR_MorvaynManor 10\r\nPlayer->AddItem \"key_morvaynmanor\" 1"
+  }
+]

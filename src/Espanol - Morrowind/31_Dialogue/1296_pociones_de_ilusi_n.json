@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pociones de ilusión",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "227722611142530578",
+    "prev_id": "",
+    "next_id": "2393312951267096073",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nalion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de ilusión proporcionan efectos mágicos beneficiosos desde el dominio de la Arcana Escuela de Ilusión. Entre las pociones de ilusión se encuentran: visión nocturna, invisibilidad y luz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2393312951267096073",
+    "prev_id": "227722611142530578",
+    "next_id": "2472021831295911416",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de ilusión proporcionan efectos mágicos beneficiosos desde el dominio de la Arcana Escuela de Ilusión. Entre las pociones de ilusión se encuentran: visión nocturna, invisibilidad y luz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2472021831295911416",
+    "prev_id": "2393312951267096073",
+    "next_id": "18526101624629359",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de ilusión proporcionan efectos mágicos beneficiosos desde el dominio de la Arcana Escuela de Ilusión. Entre las pociones de ilusión se encuentran: visión nocturna, invisibilidad y luz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18526101624629359",
+    "prev_id": "2472021831295911416",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de ilusión proporcionan efectos mágicos beneficiosos desde el dominio de la Arcana Escuela de Ilusión. Entre las pociones de ilusión se encuentran: visión nocturna, invisibilidad y luz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  }
+]

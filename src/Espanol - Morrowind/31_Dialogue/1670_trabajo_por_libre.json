@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "trabajo por libre",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24506143413272312924",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siempre puedes simplemente pasear de aquí para allá y pedir trabajo. Caza monstruos y vende sus pieles. Recoge ingredientes para los alquimistas. Ataca a bandidos y contrabandistas. Busca tesoros en las ruinas. Todo lo que necesitas son mejores habilidades y ponerte en forma, además de tener conocimientos de Morrowind. Y gasta lo que ganes en equipamiento y entrenamiento. Entonces vuelve un poco menos verde, y no tendré que preocuparme demasiado cuando te mande en una misión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

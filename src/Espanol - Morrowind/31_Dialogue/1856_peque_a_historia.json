@@ -1,0 +1,248 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pequeña historia",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "157518667362132713",
+    "prev_id": "",
+    "next_id": "2073611673121213608",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que la pequeña historia tiene un final feliz. Toda la mala gente se ha ido. Ésto casi te hace creer en el poder de la plegaria.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; ; Journal town_balmora >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2073611673121213608",
+    "prev_id": "157518667362132713",
+    "next_id": "10487264542732116629",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quizás la historia tenga un final feliz. Aún no ha acabado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; ; Journal town_balmora >= 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10487264542732116629",
+    "prev_id": "2073611673121213608",
+    "next_id": "16124219811729521868",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que el buen oficial hizo una pequeña y especial plegaria para que hubiese un pequeño baño de sangre y la mala gente desapareciese. ¡Vaya!. ¿No es ésa una bonita pequeña historia? Quizás no una historia perfecta. Porque acaba con una plegaria y no con un baño de sangre. Pero quizás la historia aún no haya acabado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; ; CHOICE 4; \r\nJournal town_balmora 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16124219811729521868",
+    "prev_id": "10487264542732116629",
+    "next_id": "28956259792824512752",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "E incluso mejor, el buen oficial sospechaba que la mala gente que estaba sobornando al mal magistrado eran probablemente criminales. Así que el buen oficial decidió que sería bueno que la mala gente que estaba sobornando al mal magistrado se fuese. Para siempre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; CHOICE 3; \r\nChoice \"Continúa.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28956259792824512752",
+    "prev_id": "16124219811729521868",
+    "next_id": "136439944193813255",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Durante mucho tiempo, el buen oficial suspiraba y decía, '¿Qué puedo hacer? Porque el mal magistrado tiene amigos importantes, y no puedo hacer nada contra él.' Pero entonces, el buen oficial dijo, 'Se me ocurre... ¿Qué pasa con la mala gente que está SOBORNANDO al mal magistrado? ELLOS no tienen amigos importantes. Y si ellos no están por aquí, entonces el mal magistrado no puede aceptar ningún soborno más.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; CHOICE 2; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "136439944193813255",
+    "prev_id": "28956259792824512752",
+    "next_id": "18193258797136311",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Al mismo tiempo había un buen oficial que hacía cumplir las leyes porque pensaba que las leyes hacían sentirse feliz y segura a la gente. Y molestaba al buen oficial que el cumplimiento de las leyes no se hiciera bien, porque el mal magistrado dejaba ir a los criminales tan pronto como el oficial los capturaba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; CHOICE 1; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18193258797136311",
+    "prev_id": "136439944193813255",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Había una vez un mal magistrado que aceptaba oro de organizaciones criminales para reducir las sentencias y multas de los criminales. Todo el mundo sabía que estaba haciendo ésto, pero nadie podía probarlo. Porque incluso si hubiese podido ser probado, el mal magistrado tenía amigos importantes, y las pruebas no son tan poderosas como los amigos importantes.",
+    "filters": [],
+    "script_text": ";Larrius Varro; \r\nChoice \"Continúa.\" 1"
+  }
+]

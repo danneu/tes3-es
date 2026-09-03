@@ -1,0 +1,66 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Orders",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7182300462392120168",
+    "prev_id": "67952379338665913",
+    "next_id": "13405161733617114",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo tu informe, y he hecho copias de tus notas sobre Huleeya y el 'Avance de la verdad'. Dame tiempo para que lo lea y lo digiera. Entre tanto, te asciendo a Oficial. Estás haciendo un buen trabajo. Aquí tienes 200 drakes. Ve y cómprate un nuevo par de zapatos. Y haz algunos trabajitos para los gremios, u otro trabajo independiente. O busca entrenamiento. Y cuando hayas descansado y estés en forma, vuelve, tendré nuevas órdenes para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_10_MehraMilo",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"A1_V_VivecInformants\" 50\r\nmoddisposition 10\r\nPCRaiseRank\r\nplayer->additem gold_001 200"
+  }
+]

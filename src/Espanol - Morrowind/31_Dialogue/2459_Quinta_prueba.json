@@ -1,0 +1,221 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Quinta prueba",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2664515124226204483",
+    "prev_id": "",
+    "next_id": "6591144992537117246",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así están unidas las cuatro tribus de los Ashlanders bajo un líder, %PCName, el Nerevarine. Los Ahemmusa, Zainab, Erabenimsun y Urshilaku, juntos, cazarán las criaturas de Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6591144992537117246",
+    "prev_id": "2664515124226204483",
+    "next_id": "28005266921576122606",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Quinta Prueba es unir a las cuatro tribus de los Ashlanders bajo el mando del Nerevarine. Deben dejar a un lado el orgullo y las disputas tribales y juntos enfrentarse a las huestes infestadas con la plaga de Dagoth Ur. Los Urshilaku aceptarán nombrarte Nerevarine, pero debes ocuparte de las demás tribus: los mansos Ahemmusa, los astutos Zainab y los belicosos Erabenimsun. Puede que no sean tan raudos a la hora de nombrar al Nerevarine como los Urshilaku.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28005266921576122606",
+    "prev_id": "6591144992537117246",
+    "next_id": "28489239331556417029",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido nombrado Nerevarine por las cuatro tribus de Vvardenfell. Has completado esa parte de la profecía. Urshilaku, Ahemmusa, Zainab y Erabenimsun, todos te han nombrado Nerevarine. Has completado la Quinta Prueba de las Siete Visiones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28489239331556417029",
+    "prev_id": "28005266921576122606",
+    "next_id": "243942581231727101",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Quinta Prueba es: 'La mano de un extraño une a los Velothi/Cuatro Tribus le llaman Nerevarine.'  Las Cuatro Tribus son las cuatro tribus de Vvardenfell, los Urshilaku, los Ahemmusa, los Zainab y los Erabenimsun. Cuando hayas sido nombrado 'Nerevarine' por cada una de las cuatro tribus Ashlander de Vvardenfell, vuelve para que te guíe, pues habrás pasado la Quinta Prueba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50; \r\nJournal \"A2_6_Incarnate\" 64"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "243942581231727101",
+    "prev_id": "28489239331556417029",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A los Ashlanders se les llama a veces los Velothianos, pues fue el profeta Veloth quién nos guió a esta tierra hace muchos, muchos siglos. Y las Cuatro Tribus son las cuatro tribus de Vvardenfell, los Urshilaku, los Ahemmusa, los Zainab y los Erabenimsun. Realmente sería un milagro unir estas cuatro tribus que se han agredido y luchado unas con otras durante tanto tiempo. Pero el Nerevarine tiene que ser capaz de hacer milagros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

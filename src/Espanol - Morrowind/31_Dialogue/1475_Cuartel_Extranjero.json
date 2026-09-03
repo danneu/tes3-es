@@ -1,0 +1,55 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Cuartel Extranjero",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5024239721273824353",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Cuartel Extranjero es el gran cantón de tres niveles al norte. Al principio, a los forasteros no se les permitía entrar en Vivec más allá del Cuartel Extranjero pero ahora un extranjero sí puede entrar en Vivec. Los Gremios Imperiales tienen sucursales y servicios completos aquí y un santuario del culto Imperial cubre las necesidades espirituales de los fieles Imperiales. También hay varios mercaderes independentes, artesanos y entrenadores. El Club del Shalk Negro alquila camas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Vivec, Cuartel Extranjero",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  }
+]

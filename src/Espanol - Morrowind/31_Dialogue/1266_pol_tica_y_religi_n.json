@@ -1,0 +1,151 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "política y religión",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "302356162951420496",
+    "prev_id": "",
+    "next_id": "7022303201609527301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los colonos Imperiales y la Casa Hlaalu encuentran causa común en sus gustos compartidos por el progreso, el politeismo tolerante, el comercio libre y la vigorosa explotación de los recursos naturales de Vvardenfell. Las conductas de los lord-hechiceros de la Casa Telvanni son completamente impredecibles, aliándose o oponiéndose caprichosamente a una facción u otra por sus propias y oscuras razones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; CHOICE 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7022303201609527301",
+    "prev_id": "302356162951420496",
+    "next_id": "882021571193614081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gran Consejo del Distrito de Vvardenfell, presidido por el soberano Lord Vedam Dren, Duque de Ebonheart y Vvardenfell, está dominado por tres grupos: las tres Grandes Casas, el Templo y los colonos Imperiales. El Templo y la Casa Redoran son campeones de ancestrales costumbres y privilegios Dunmer, e intransigentes e intolerantes adoradores de la religión nativa del Templo del Tribunal, que venera a tres dioses-reyes inmortales: Lord Vivec, Lord Sotha Sil y Lady Almalexia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";bard, bookseller, savant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "882021571193614081",
+    "prev_id": "7022303201609527301",
+    "next_id": "4676632922705519",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los colonos Imperiales y la Casa Hlaalu encuentran causa común en sus gustos compartidos por el progreso, el politeismo tolerante, el comercio libre y la vigorosa explotación de los recursos naturales de Vvardenfell. Las conductas de los lord-hechiceros de la Casa Telvanni son completamente impredecibles, aliándose o oponiéndose caprichosamente a una facción u otra por sus propias y oscuras razones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; CHOICE 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4676632922705519",
+    "prev_id": "882021571193614081",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gran Consejo del Distrito de Vvardenfell, presidido por el soberano Lord Vedam Dren, Duque de Ebonheart y Vvardenfell, está dominado por tres grupos: las tres Grandes Casas, el Templo y los colonos Imperiales. El Templo y la Casa Redoran son campeones de ancestrales costumbres y privilegios Dunmer, e intransigentes e intolerantes adoradores de la religión nativa del Templo del Tribunal, que venera a tres dioses-reyes inmortales: Lord Vivec, Lord Sotha Sil y Lady Almalexia.",
+    "filters": [],
+    "script_text": ";bard, bookseller, savant; \r\nChoice \"Continúa.\" 1"
+  }
+]

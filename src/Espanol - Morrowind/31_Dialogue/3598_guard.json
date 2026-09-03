@@ -1,0 +1,128 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "guard",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "651722256588122624",
+    "prev_id": "",
+    "next_id": "47554637406118853",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Guardias? ¿Dónde? No puedes engañarme.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "47554637406118853",
+    "prev_id": "651722256588122624",
+    "next_id": "2248215152682921955",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los guardias mantienen la paz y persiguen a los criminales. Cada distrito tiene sus propios guardias. Los soldados de la Legión en los distritos Imperiales, los Ordenanzas en los distritos del Templo, los guardias Redoran, Hlaalu y Telvanni en sus propios distritos de Gran Casa. Los guardias cobran multas y compensación o te arrastran a prisión si no puedes pagar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2248215152682921955",
+    "prev_id": "47554637406118853",
+    "next_id": "18561147542048010687",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Barbarian",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los guardias mantienen la paz y persiguen a los criminales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";this is here to stop bad things from happening with the topic \"guar\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18561147542048010687",
+    "prev_id": "2248215152682921955",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los guardias mantienen la paz y persiguen a los criminales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";this is here to stop bad things from happening with the topic \"guar\""
+  }
+]

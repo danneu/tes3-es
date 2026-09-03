@@ -1,0 +1,398 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Disculpas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "212731722754717191",
+    "prev_id": "",
+    "next_id": "555269681678010982",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarer braryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Supongo que no hay nada más que decir al respecto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Apologies",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "555269681678010982",
+    "prev_id": "212731722754717191",
+    "next_id": "7668540395945674",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarer braryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que todo está perdonado. ¿Te dio algo para mí? Excelente. Ya me siento mejor. Ya que hiciste un trabajo tan bueno aquí tienes 50 de oro extras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Apologies",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_Apologies",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_cure_common_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"p_cure_common_unique\" 1\r\nPlayer->AddItem \"Gold_001\" 100\r\nAddItem \"p_cure_common_unique\" 1\r\nRemoveItem \"Gold_001\" 100\r\nModDisposition 10\r\nJournal MS_Apologies 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7668540395945674",
+    "prev_id": "555269681678010982",
+    "next_id": "15506300582587925179",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Este libro es de Tarer? Bien, ya era hora de que aprendiese a tener algo de humildad. No obstante, estoy conmovido por el gesto. Aquí hay algo para ese salpullido y una cosita para tí",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Apologies",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_Aedra_Tarer_Unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MS_Apologies 10\r\nPlayer->RemoveItem \"bk_Aedra_Tarer_Unique\" 1\r\nAdditem \"bk_Aedra_Tarer_Unique\" 1\r\nPlayer-> AddItem \"P_Levitation_E\" 1 \r\nPlayer->AddItem \"p_cure_common_unique\" 1\r\nModDisposition 10\r\nJournal MS_Apologies 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15506300582587925179",
+    "prev_id": "7668540395945674",
+    "next_id": "10281264153056623114",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarer braryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo nada más que decir al respecto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Apologies",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10281264153056623114",
+    "prev_id": "15506300582587925179",
+    "next_id": "27869415257855512",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarer braryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Trebonius está muerto? Oh... ese salpullido no se irá así como así.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "p_cure_common_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Apologies",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "trebonius artorius",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nJournal MS_Apologies 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27869415257855512",
+    "prev_id": "10281264153056623114",
+    "next_id": "2952021996223231169",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarer braryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, %PCName,  pensé que dijiste que ibas a ayudar. No pago por un favor no hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "p_cure_common_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Apologies",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2952021996223231169",
+    "prev_id": "27869415257855512",
+    "next_id": "3682258062850715304",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarer braryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmmm... bien, haz lo que quieras. Estoy seguro de que se irá por sí sólo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal MS_Apologies 7\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3682258062850715304",
+    "prev_id": "2952021996223231169",
+    "next_id": "1359219556106738155",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarer braryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Llévale este libro y dile que de veras lo siento. Le encontrarás en el Gremio de Magos, aquí en Vivec. Es un mago bastante poderoso, por lo que he podido comprobar.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_Apologies 5\r\nPlayer->AddItem \"bk_Aedra_Tarer_Unique\" 1\r\nRemoveItem \"bk_Aedra_tarer_unique\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1359219556106738155",
+    "prev_id": "3682258062850715304",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarer braryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me temo que estaba bastante borracho anoche cuando entré en la casa de Trebonius Artorius, ese bobo arrogante. Parece ser que la bebida me soltó la lengua y le llamé Cabeza Hueca. Ahora tengo un horrible salpullido. No importa cuántas pociones use o hechizos lance, no se irá. ¡Lo he probado todo! Si le das mis más sinceras disculpas, quizás él lo haga ir. Lo haría yo mismo pero me siento un poco indispuesto. Te pagaré 50 de oro por las molestias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_Apologies",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_Apologies 1\r\nChoice \"Claro, ¿por qué no?\" 1 \"Ya tengo problemas suficientes, gracias\" 2"
+  }
+]

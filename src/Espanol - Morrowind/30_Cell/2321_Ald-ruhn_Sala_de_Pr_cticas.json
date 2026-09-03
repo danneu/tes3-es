@@ -1,0 +1,1054 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Sala de Prácticas",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        861527,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        45,
+        45,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        87,
+        37,
+        13,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 138826,
+        "id": "vonden mano",
+        "temporary": false,
+        "translation": [
+          -48.0,
+          240.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.893184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138827,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            -1024.0,
+            640.0,
+            96.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Ald-ruhn, Sala del Consejo Redoran"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138828,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          256.0,
+          64.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -624.0,
+            1024.0,
+            96.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Ald-ruhn, Sala del Consejo Redoran"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138829,
+        "id": "steel staff",
+        "temporary": true,
+        "translation": [
+          -316.5124,
+          338.80707,
+          -74.802475
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          6.1959186
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138830,
+        "id": "steel staff",
+        "temporary": true,
+        "translation": [
+          -343.16116,
+          194.06674,
+          -74.81072
+        ],
+        "rotation": [
+          1.6580628,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138831,
+        "id": "steel staff",
+        "temporary": true,
+        "translation": [
+          -337.63715,
+          186.79643,
+          -74.802
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          6.1959186
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138832,
+        "id": "chitin_shield",
+        "temporary": true,
+        "translation": [
+          -224.00049,
+          328.0,
+          -111.0
+        ],
+        "rotation": [
+          1.3089969,
+          5.7595863,
+          0.12217305
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138833,
+        "id": "chitin_shield",
+        "temporary": true,
+        "translation": [
+          -315.0005,
+          305.0,
+          -110.5
+        ],
+        "rotation": [
+          1.3089969,
+          0.7679449,
+          6.0737457
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138834,
+        "id": "in_redoran_l_4way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138835,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0005,
+          -0.00024414062,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138836,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0005,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138837,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -0.00048828125,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138838,
+        "id": "Furn_Uni_Spearholder_01",
+        "temporary": true,
+        "translation": [
+          -323.0005,
+          340.0,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7976891
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138839,
+        "id": "Furn_Uni_Spearholder_01",
+        "temporary": true,
+        "translation": [
+          -344.0005,
+          187.0,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7976891
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138840,
+        "id": "Furn_Uni_Spearholder_01",
+        "temporary": true,
+        "translation": [
+          -174.00049,
+          346.0,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.79769
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138841,
+        "id": "Furn_Uni_Spearholder_01",
+        "temporary": true,
+        "translation": [
+          -190.00049,
+          168.0,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.79769
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138842,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -523.21783,
+          -145.5745,
+          -109.26431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.203185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138843,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -674.2564,
+          -2.4347935,
+          -109.26432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7131853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138844,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          142.9302,
+          526.7384,
+          -109.37274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7131834
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138845,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          8.378479,
+          653.41547,
+          -109.37272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2031803
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138846,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -562.55145,
+          647.33624,
+          -109.26432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.173178
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138847,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -649.95514,
+          540.34265,
+          -109.26431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6731777
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138848,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138849,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138850,
+        "id": "Furn_de_practice_mat",
+        "temporary": true,
+        "translation": [
+          11.320862,
+          217.86235,
+          -127.91608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 1.9200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138851,
+        "id": "Furn_de_practice_mat",
+        "temporary": true,
+        "translation": [
+          -518.8241,
+          231.36177,
+          -127.91608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 1.9200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138852,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -358.6421,
+          648.94635,
+          -99.211136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138853,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -360.436,
+          647.241,
+          -54.752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.87441
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138854,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -362.03226,
+          663.8014,
+          -54.75245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138855,
+        "id": "p_restore_fatigue_b",
+        "temporary": true,
+        "translation": [
+          -391.02,
+          637.076,
+          -56.059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9079394
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138856,
+        "id": "p_restore_fatigue_b",
+        "temporary": true,
+        "translation": [
+          -381.91895,
+          649.70636,
+          -56.058968
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22500001
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138857,
+        "id": "p_restore_fatigue_b",
+        "temporary": true,
+        "translation": [
+          -375.1445,
+          635.6747,
+          -56.058968
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138858,
+        "id": "p_restore_health_q",
+        "temporary": true,
+        "translation": [
+          -339.0507,
+          666.11725,
+          -57.533615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7581854
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138859,
+        "id": "p_restore_health_q",
+        "temporary": true,
+        "translation": [
+          -341.1866,
+          647.30774,
+          -57.533615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138860,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -593.0684,
+          590.4536,
+          8.301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138861,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -289.2011,
+          404.64307,
+          8.301067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138862,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -447.327,
+          684.715,
+          -69.704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138863,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -502.35468,
+          686.0368,
+          -86.36427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138864,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -497.09485,
+          653.5856,
+          -121.849815
+        ],
+        "rotation": [
+          1.5500001,
+          5.6831856,
+          1.575
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138865,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -472.6982,
+          664.6113,
+          -112.330215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138866,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -477.3818,
+          644.69525,
+          -120.591095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138867,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -338.08078,
+          610.641,
+          -63.013344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.15
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138868,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -338.45016,
+          624.14795,
+          -63.013344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138869,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -354.6867,
+          620.72766,
+          -63.013344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.15
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138870,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -352.0887,
+          604.43005,
+          -63.013344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.15
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138871,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          394.21838,
+          -395.98337,
+          -42.000977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138872,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -221.39062,
+          111.73382,
+          8.301075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138873,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -584.4439,
+          -74.627686,
+          8.301075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138874,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          70.70461,
+          586.6822,
+          8.301092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138875,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          138.98453,
+          -135.38681,
+          8.301086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138876,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          182.5449,
+          328.14212,
+          -110.20819
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138877,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -632.6256,
+          -48.43482,
+          -110.208176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 138878,
+        "id": "bookskill_long blade5",
+        "temporary": true,
+        "translation": [
+          -315.70395,
+          647.3536,
+          -67.41417
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Redoran",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Sala de Prácticas",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          5,
+          -12,
+          -122
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -26,
+          487,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -493,
+          8,
+          -122
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -508,
+          484,
+          -122
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYvQAAaAgAAAABAAAAAgADAAMDADuNAAMPAAk="
+  }
+]

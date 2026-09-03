@@ -1,0 +1,505 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "encontrar al Capitán",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1523054162401711599",
+    "prev_id": "",
+    "next_id": "583144432474031469",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía no se sabe nada del Capitán. Ya se le da por muerto. Es una gran pérdida para todos los que estamos en el Fuerte Frostmoth, y una pérdida para la Legión en general.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "falx carius2",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "583144432474031469",
+    "prev_id": "1523054162401711599",
+    "next_id": "23828124612916014712",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias a los dioses que ha regresado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "falx carius",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23828124612916014712",
+    "prev_id": "583144432474031469",
+    "next_id": "19767219443136019210",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debe ser encontrado, y es posible que esos Skaal sepan algo de su desaparición, aunque aseguren que no. Averigua lo que puedas de ellos. No parecen peligrosos, pero creo que saben mucho más de lo que aparentan. Quédate entre ellos hasta que sepas algo más. Yo me ocuparé de los soldados aquí en el fuerte. Cuento contigo. Buena suerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 105
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19767219443136019210",
+    "prev_id": "23828124612916014712",
+    "next_id": "178252230532693838",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que los Skaal dicen no saber nada del ataque? Interesante. No tengo dudas de que ellos no fueron los culpables de este horror, pero creo que saben mucho más de lo que te han dicho. De momento, regresa con ellos. Vive entre elllos durante algún tiempo, y mira qué puedes averiguar. Ten cuidado con ellos, %PCName. Se rigen por un estricto código de conducta, y se espera que lo sigas mientras estés entre ellos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal BM_CariusGone 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178252230532693838",
+    "prev_id": "19767219443136019210",
+    "next_id": "16322177472872429441",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes encontrar a Carius. Y el poblado Nórdico sería un buen sitio en el que empezar a buscar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16322177472872429441",
+    "prev_id": "178252230532693838",
+    "next_id": "18337294023232823091",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hubo una terrible batalla. Fuimos cogidos totalmente por sorpresa. Y después nos dimos cuenta de que el Capitán Carius había desaparecido. Busqué meticulosamente, y no encontré ni rastro de su cuerpo, así que no creo que esté muerto. Y esas criaturas lobunas... eran horribles y feroces. Tienes que encontrarle, %PCName. Hay un poblado Nórdico en el extremo norte de esta isla. Puede que sepan algo sobre lo ocurrido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal BM_CariusGone 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18337294023232823091",
+    "prev_id": "16322177472872429441",
+    "next_id": "315502302890473103",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos suspendido la búsqueda. Puede que aún esté vivo, pero yo no confiaría en ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "falx carius2",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "315502302890473103",
+    "prev_id": "18337294023232823091",
+    "next_id": "14630292681040120928",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ha vuelto! Sabía que lo conseguiría. Todos estamos mejor con él al mando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "falx carius",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14630292681040120928",
+    "prev_id": "315502302890473103",
+    "next_id": "313189015207905749",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esos Nórdicos pueden decir que no saben nada, ¡pero yo no me lo creo! Pégate a ellos durante algún tiempo. Mira a ver si puedes descubrir algo. Aunque ellos no lo hayan capturado, ¡apuesto a que saben quién lo hizo! Vive con ellos. Me ocuparé de todo aquí en el fuerte. Cuento contigo, %PCName. Tenemos que encontrar al Capitán. ¡Ahora vete!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 105
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "313189015207905749",
+    "prev_id": "14630292681040120928",
+    "next_id": "49481578831127375",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que no saben nada? ¡Lo dudo! Necesitas acercarte más. Son una banda de pillos. Ve y vive entre ellos, mira qué puedes averiguar. Puede que tengas que pegarte a ellos durante mucho tiempo, pero debes hacerlo. Yo me ocuparé de todo aquí, tú no les quites ojo a esos Nórdicos. Haz amistad con ellos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal BM_CariusGone 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "49481578831127375",
+    "prev_id": "313189015207905749",
+    "next_id": "22666110383233510841",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes que encontrarle. Estoy seguro de que el poblado Nórdico es un buen sitio por el que empezar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22666110383233510841",
+    "prev_id": "49481578831127375",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hubo un ataque... una especie de criaturas lobunas. No sé exactamente cómo ocurrió. Nadie nos guiaba, pero los soldados luchamos valientemente, especialmente el Capitán. Cuando todo término, él había desaparecido. Yo no le vi caer, así que supongo que está vivo. Imagino que esos salvajes del poblado Nórdico tienen algo que ver con esto. Tienes que econtrarle, %PCName.",
+    "filters": [],
+    "script_text": "Journal BM_CariusGone 10"
+  }
+]

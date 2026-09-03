@@ -1,0 +1,452 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "campamento Zainab",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "692718076337411945",
+    "prev_id": "",
+    "next_id": "295012563730813030",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Zainab está al suroeste del pueblo de Vos, cerca de las estribaciones de la Montaña Roja. Aquí. Deja que lo marque en tu mapa. Ve al suroeste a través de las Grazelands hasta que llegues a las estribaciones, entonces dirígete al sur, manteniendo las laderas a tu derecha. Cuando dejes atrás las ruinas Dwemer de Nchuleft en el borde oeste de las Grazelands, cruzarás un camino este-oeste; el Campamento Zainab son ocho o diez yurts al este de las colinas y al sur de ese camino.",
+    "filters": [],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "295012563730813030",
+    "prev_id": "692718076337411945",
+    "next_id": "10639268581278929200",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Los Zainab son los Ashlanders de las verdes Grazelands, entre la Montaña Roja y la costa oriental. El campamento Zainab está tierra adentro, a medio camino entre la costa y la Montaña Roja. Aquí. Deja que lo marque en tu mapa. La población más cercana es el pueblo de Vos. Puedes coger un barco desde Sadrith Mora a Tel Mora. En Tel Mora, pide a los lugareños que te digan cómo ir a Vos o al campamento Zainab.",
+    "filters": [],
+    "script_text": "ShowMap \"campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10639268581278929200",
+    "prev_id": "295012563730813030",
+    "next_id": "11960240381817931376",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Zainab tiene un asentamiento permanente en el campamento Zainab, al suroeste del pueblo de Vos, en la región de las Grazelands.",
+    "filters": [],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11960240381817931376",
+    "prev_id": "10639268581278929200",
+    "next_id": "3115312795585126716",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edryno arethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Zainab está al suroeste de Vos, en la región de las Grazelands. Lo marcaré en tu mapa ya que es fácil perderse en las Grazelands.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3115312795585126716",
+    "prev_id": "11960240381817931376",
+    "next_id": "19400799886201709",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Campamento Zainab está en el nordeste de Vvardenfell, al suroeste del pueblo de Vos, en las llanas planicies de las Grazelands. Aquí. Lo marcaré en tu mapa. Ve al suroeste desde Vos a través de las Grazelands hasta que llegues a las laderas, entonces ve al sur, manteniendo las estribaciones a tu derecha. Cuando pases las ruinas Dwemer de Nchuleft en el borde oeste de las Grazelands, cruzarás un camino este-oeste; el Campamento Zainab son 8 o 10 yurts al este de las colinas y al sur de ese camino.",
+    "filters": [],
+    "script_text": ";Sul-Matuul;\r\nShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19400799886201709",
+    "prev_id": "3115312795585126716",
+    "next_id": "1963532244148622597",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Zainab tiene un asentamiento permanente en el campamento Zainab, al suroeste del pueblo de Vos, en la región de las Grazelands.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1963532244148622597",
+    "prev_id": "19400799886201709",
+    "next_id": "2644229442298405848",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Campamento Zainab está en el continente, al suroeste del pueblo de Vos, cerca de las laderas de la Montaña Roja. Aquí. Deja que lo marque en tu mapa. Ve al suroeste a través de las Grazelands hasta que llegues a las laderas, entonces ve al sur, manteniendo las estribaciones a tu derecha. Cuando pases las ruinas Dwemer de Nchuleft en el borde oeste de las Grazelands, cruzarás un camino este-oeste; el Campamento Zainab son ocho o diez yurts al este de las colinas y al sur de ese camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2644229442298405848",
+    "prev_id": "1963532244148622597",
+    "next_id": "1806771553248012160",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Zainab son los Ashlanders de las verdes Grazelands, entre la Montaña Roja y la costa oriental. El campamento Zainab está tierra adentro, a medio camino entre la costa y la Montaña Roja. Aquí. Deja que lo marque en tu mapa. La población más cercana es el pueblo de Vos. Puedes coger un barco desde Sadrith Mora a Tel Mora. En Tel Mora, pide a los lugareños que te digan cómo ir a Vos o al campamento Zainab.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1806771553248012160",
+    "prev_id": "2644229442298405848",
+    "next_id": "3233164663060828298",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Zainab son los Ashlanders de las verdes Grazelands, entre la Montaña Roja y la costa oriental. El campamento Zainab está tierra adentro, a medio camino entre la costa y la Montaña Roja. Aquí. Deja que lo marque en tu mapa. La población más cercana es el pueblo de Vos. Puedes coger un barco desde Sadrith Mora a Tel Mora. En Tel Mora, pide a los lugareños que te digan cómo ir a Vos o al campamento Zainab.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3233164663060828298",
+    "prev_id": "1806771553248012160",
+    "next_id": "229122149996224571",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Zainab son los Ashlanders de las verdes Grazelands, entre la Montaña Roja y la costa oriental. El campamento Zainab está tierra adentro, a medio camino entre la costa y la Montaña Roja. Aquí. Deja que lo marque en tu mapa. La población más cercana es el pueblo de Vos. Puedes coger un barco desde Sadrith Mora a Tel Mora. En Tel Mora, pide a los lugareños que te digan cómo ir a Vos o al campamento Zainab.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "229122149996224571",
+    "prev_id": "3233164663060828298",
+    "next_id": "983922866170826849",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Zainab son los Ashlanders de las verdes Grazelands, entre la Montaña Roja y la costa oriental. El campamento Zainab está tierra adentro, a medio camino entre la costa y la Montaña Roja. Aquí. Deja que lo marque en tu mapa. La población más cercana es el pueblo de Vos. Puedes coger un barco desde Sadrith Mora a Tel Mora. En Tel Mora, pide a los lugareños que te digan cómo ir a Vos o al campamento Zainab.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "983922866170826849",
+    "prev_id": "229122149996224571",
+    "next_id": "25100369777811987",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestra tribu tiene un asentamiento permanente en el campamento Zainab. El pueblo de Vos está al nordeste.",
+    "filters": [],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25100369777811987",
+    "prev_id": "983922866170826849",
+    "next_id": "188022579590899893",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Zainab está al suroeste del pueblo de Vos, cerca de las estribaciones de la Montaña Roja. Aquí. Deja que lo marque en tu mapa. Ve al suroeste a través de las Grazelands hasta que llegues a las estribaciones, entonces dirígete al sur, manteniendo las laderas a tu derecha. Cuando dejes atrás las ruinas Dwemer de Nchuleft en el borde oeste de las Grazelands, cruzarás un camino este-oeste; el Campamento Zainab son ocho o diez yurts al este de las colinas y al sur de ese camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188022579590899893",
+    "prev_id": "25100369777811987",
+    "next_id": "14739264813139017854",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Campamento Zainab está en el nordeste de Vvardenfell, al suroeste del pueblo de Vos, en las llanas planicies de las Grazelands. Aquí. Lo marcaré en tu mapa. Ve al suroeste desde Vos a través de las Grazelands hasta que llegues a las laderas, entonces ve al sur, manteniendo las estribaciones a tu derecha. Cuando pases las ruinas Dwemer de Nchuleft en el borde oeste de las Grazelands, cruzarás un camino este-oeste; el Campamento Zainab son 8 o 10 yurts al este de las colinas y al sur de ese camino.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Zainab\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14739264813139017854",
+    "prev_id": "188022579590899893",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Campamento Zainab está en el nordeste de Vvardenfell, al suroeste del pueblo de Vos, en las llanas planicies de las Grazelands. Aquí. Lo marcaré en tu mapa. Ve al suroeste desde Vos a través de las Grazelands hasta que llegues a las laderas, entonces ve al sur, manteniendo las estribaciones a tu derecha. Cuando pases las ruinas Dwemer de Nchuleft en el borde oeste de las Grazelands, cruzarás un camino este-oeste; el Campamento Zainab son 8 o 10 yurts al este de las colinas y al sur de ese camino.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Zainab\""
+  }
+]

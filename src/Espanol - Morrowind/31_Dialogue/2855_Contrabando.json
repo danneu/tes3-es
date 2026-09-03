@@ -1,0 +1,377 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Contrabando",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26756162662642716675",
+    "prev_id": "",
+    "next_id": "106811641614921792",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Addhiranirr no hablará de éso contigo porque Addhiranirr está muy enojada contigo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 56
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "106811641614921792",
+    "prev_id": "26756162662642716675",
+    "next_id": "1432727438394131043",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El contrabando es un gran negocio. El Imperio dice que no podemos comerciar con skooma, azúcar lunar, ebano, artefactos Dwemer, armas y armaduras Dunmer exóticas y esclavos. Así que los contrabandistas comercian con estas cosas. Los contrabandistas también hacen contrabando de greef, shein y sujamma para evitar las tasas Imperiales. Y ahora la Sexta Casa contrata contrabandistas, aunque con lo que hacen contrabando Addhiranirr no lo puede decir.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1432727438394131043",
+    "prev_id": "106811641614921792",
+    "next_id": "31415260861314125302",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El contrabando es un gran negocio. El Imperio dice que no podemos comerciar con skooma, azúcar lunar, ebano, artefactos Dwemer, armas y armaduras Dunmer exóticas y esclavos. Así que los contrabandistas comercian con estas cosas. Los contrabandistas también hacen contrabando de greef, shein y sujamma para evitar las tasas Imperiales. Y ahora la Sexta Casa contrata contrabandistas, aunque con lo que hacen contrabando Addhiranirr no lo puede decir.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31415260861314125302",
+    "prev_id": "1432727438394131043",
+    "next_id": "3107423086252112662",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Addhiranirr no hablará de éso contigo porque Addhiranirr está muy agobiada por un molesto recaudador de impuestos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3107423086252112662",
+    "prev_id": "31415260861314125302",
+    "next_id": "27862243491937322208",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Addhiranirr no hablará de éso contigo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27862243491937322208",
+    "prev_id": "3107423086252112662",
+    "next_id": "3097025203260441180",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es peligroso pero hay bastante dinero de por medio. Nuestros nuevos aliados pueden ocuparse de éllo. Te aconsejaría que te mantuvieses al margen.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3097025203260441180",
+    "prev_id": "27862243491937322208",
+    "next_id": "2779827621802622864",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Robar a los contrabandistas es difícil y peligroso, pero legal (ya que los contrabandistas son forajidos) y lucrativo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2779827621802622864",
+    "prev_id": "3097025203260441180",
+    "next_id": "597667293145128342",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El contrabando local a bajo nivel incluye las bebidas alcohólicas locales; el Imperio impone una tasa baja sobre el flin y una alta sobre el alcohol local, y muchos comerciantes y ciudadanos particulares intentar evadir estas tarifas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "597667293145128342",
+    "prev_id": "2779827621802622864",
+    "next_id": "1533124976301628639",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría del contrabando de alto valor se hace con skooma, azúcar lunar, ebano, artefactos Dwemer, armaduras y armas exóticas Dunmer y esclavos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1533124976301628639",
+    "prev_id": "597667293145128342",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El contrabando es la más rentable y peligrosa de las actividades criminales en Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion;"
+  }
+]

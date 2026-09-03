@@ -1,0 +1,887 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "al Culto Imperial",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "635218764820424505",
+    "prev_id": "",
+    "next_id": "24463198842591620919",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres un %NextPCRank en el Culto Imperial. Bienvenido, %PCName, a nuestra comunidad y regocíjate en su bendición. ¿Puedo hablarte de nuestros servicios? O, si puedes contribuir con más tiempo y esfuerzo, ¿te gustaría convertirte en sirviente seglar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Piernette",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC_guide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Imperial cult\"\r\nJournal IC0_ImperialCult 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24463198842591620919",
+    "prev_id": "635218764820424505",
+    "next_id": "2162127882539027671",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres un %NextPCRank en el Culto Imperial. Bienvenido, %PCName, a nuestra comunidad y regocíjate en su bendición. ¿Puedo hablarte de nuestros servicios? O, si puedes contribuir con más tiempo y esfuerzo, ¿te gustaría convertirte en sirviente seglar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Piernette",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Imperial cult\"\r\nJournal IC0_ImperialCult 1\r\nplayer->additem bk_formygodsandemperor 1\r\njournal IC_guide 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2162127882539027671",
+    "prev_id": "24463198842591620919",
+    "next_id": "72131109139413990",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres un %NextPCRank en el Culto Imperial. Bienvenido, %PCName, a nuestra comunidad y regocíjate en su bendición. ¿Puedo hablarte de nuestros servicios? O, si puedes contribuir con más tiempo y esfuerzo, ¿te gustaría convertirte en sirviente seglar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC_guide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem gold_001 50\r\nPCJoinFaction \"Imperial cult\"\r\nJournal IC0_ImperialCult 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72131109139413990",
+    "prev_id": "2162127882539027671",
+    "next_id": "25257250481672719256",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres un %NextPCRank en el Culto Imperial. Bienvenido, %PCName, a nuestra comunidad y regocíjate en su bendición. ¿Puedo hablarte de nuestros servicios? O, si puedes contribuir con más tiempo y esfuerzo, ¿te gustaría convertirte en sirviente seglar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "player->removeitem gold_001 50\r\nPCJoinFaction \"Imperial cult\"\r\nJournal IC0_ImperialCult 1\r\nplayer->additem bk_formygodsandemperor 1\r\njournal IC_guide 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25257250481672719256",
+    "prev_id": "72131109139413990",
+    "next_id": "931645952895514436",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En este momento tú no tienes la única fianza de 50 de oro que requerimos. Estaremos encantados de reconsiderar tu petición cuando tengas el oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "931645952895514436",
+    "prev_id": "25257250481672719256",
+    "next_id": "1171026857307445138",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestras reglas son simples. Está prohibido atacar a otra persona del culto Imperial, y por supuesto, matar a otro miembro del culto. Está prohibido robar a otro miembro, tanto un robo flagrante como robar bolsillos encubiertamente. Está prohibido entrar a la fuerza en la propiedad privada de otro miembro, entendiendo propiedad privada como lo que hay detrás de una puerta cerrada con llave. Quebranta cualquiera de estas reglas y serás expulsado del culto. Ahora, %PCName. ¿Deseas unirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, deseo unirme.\" 1 \"No, no en este momento.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1171026857307445138",
+    "prev_id": "931645952895514436",
+    "next_id": "1351230495117214619",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestras doctrinas son sencillas. Aceptamos la deidad de los Nueve Divinos: Akatosh, Dibella, Arkay, Zenithar, Mara, Stendarr, Kynareth, Julianos y Tiber Septim. Predicamos las Nueve Virtudes: Humildad, Inspiración, Piedad, Trabajo, Compasión, Justicia, Ambición, Aprendizaje y Urbanidad. Nuestro Emperador es el Defensor de la Fe, y el Imperio es el trabajo terrenal del Plan Divino. Prometemos ayudar y reconfortar a todos los ciudadanos necesitados, y servimos al Emperador y al Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1351230495117214619",
+    "prev_id": "1171026857307445138",
+    "next_id": "12408259581540119541",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para servir y glorificar a los Nueve Divinos debes cultivar una personalidad noble y una voluntad fuerte. Respeta las artes mágicas, especialmente de las escuelas de Restauración, Misticismo y Conjuración. Aquellos que juran evitar el derramamiento de sangre, entrar en combate desprotegidos y luchar sólo con armas contundentes, son especialmente loables. El conocimiento de encantamientos y el don del discurso diplomático son otras cualidades que buscamos en nuestros iniciados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12408259581540119541",
+    "prev_id": "1351230495117214619",
+    "next_id": "2196898952846710261",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos los mortales son débiles. Pero tu deseo de expiar tus culpas es admirable. Ahora vuelves a ser un miembro del culto. Pero te advierto. No vuelvas a olvidarte, pues no hay más recurso si te expulsan una vez más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "PCClearExpelled\r\nSet ExpImperialCult to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2196898952846710261",
+    "prev_id": "12408259581540119541",
+    "next_id": "1068023481210125110",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor, reconsidéralo, %PCName, y vuelve con nosotros. Hay una gran fuerza y bienestar en el consuelo de los Nueve.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1068023481210125110",
+    "prev_id": "2196898952846710261",
+    "next_id": "2037310632894118071",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con gran pesar, tenermos que darte la espalda. Has hecho lo imperdonable, y de ahora en adelante estás fuera de nuestra comunidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ExpImperialCult",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2037310632894118071",
+    "prev_id": "1068023481210125110",
+    "next_id": "2454416001137612162",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado del culto Imperial. Si te arrepientes sinceramente de tus fechorías, te daremos una segunda oportunidad, sólo una segunda oportunidad, para volver a ser un miembro de nuestra comunidad. ¿Deseas enmendar tus culpas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, por favor, perdóname.\" 3 \"No.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2454416001137612162",
+    "prev_id": "2037310632894118071",
+    "next_id": "3075047641370210028",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya eres un miembro del Culto Imperial, %PCRank %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3075047641370210028",
+    "prev_id": "2454416001137612162",
+    "next_id": "1699416384765524239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aceptamos a todo ciudadano de buen carácter y vehemente fe. Pedimos 50 draques a los nuevos miembros, pero ya que has sido tan amable con Piernette, olvidémoslo. El único coste adicional de ser miembro es cuando usas nuestros santuarios de salud, curación y bendición, módicas tarifas que nos ayudan a llevar la bendición de los Nueve a aquellos menos afortunados que nosotros. ¿Deseas unirte al Culto Imperial? ¿O prefieres que te recuerde la doctrina del culto Imperial antes de unirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Piernette",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice \"Unirte al Culto Imperial.\" 1 \"Revisar las doctrinas.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1699416384765524239",
+    "prev_id": "3075047641370210028",
+    "next_id": "1017330103221051829",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aceptamos a todo ciudadano de buen carácter y vehemente fe. Sólo pedimos un único donativo de 50 draques para ayudarnos en nuestras buenas obras. En lo sucesivo, el único coste de ser miembro es cuando uses nuestros santuarios de salud, curación y bendición, módicas tarifas que nos ayudan a llevar la bendición de los Nueve a aquellos menos afortunados que nosotros. ¿Deseas unirte al Culto Imperial? ¿O prefieres que repasemos los requisitos y doctrinas del culto Imperial antes de unirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Unirte al Culto Imperial.\" 1 \"Revisar los requisitos y doctrinas.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1017330103221051829",
+    "prev_id": "1699416384765524239",
+    "next_id": "31986419155198072",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento por tí y por tus desventuras. Quizás tus atributos se han reducido tanto debido a una maldición o enfermedad. Pero en tu caso, me temo que no podemos ofrecerte compañía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31986419155198072",
+    "prev_id": "1017330103221051829",
+    "next_id": "2585332132899910599",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla con Ygfa en el Fuerte Pelagiad, Syloria Siruliulus en el Fuerte Buckmoth, Somutis Vunnis en el Fuerte Moonmoth, Ruccia Conician en las Cámaras del Gran Consejo en Ebonheart o con Lalatia Varian en las Capillas Imperiales de Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ygfa",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "somutis vunnis",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "syloria siruliulus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Ruccia Conician",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC_guide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2585332132899910599",
+    "prev_id": "31986419155198072",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla con Ygfa en el Fuerte Pelagiad, Syloria Siruliulus en el Fuerte Buckmoth, Somutis Vunnis en el Fuerte Moonmoth, Ruccia Conician en las Cámaras del Gran Consejo en Ebonheart o con Lalatia Varian en las Capillas Imperiales de Ebonheart. Y aquí tienes mi copia de 'Por mis Dioses y Emperador'. Es un manual para miembros del culto Imperial. Quédatelo. Puede ayudarte a decidir si debes unirte al culto Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "ygfa",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "somutis vunnis",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "syloria siruliulus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Ruccia Conician",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Lalatia Varian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->additem bk_formygodsandemperor 1\r\njournal IC_guide 1"
+  }
+]

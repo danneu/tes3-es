@@ -1,0 +1,7401 @@
+[
+  {
+    "type": "Cell",
+    "flags": "DELETED",
+    "name": "Mournhold, The Winged Guar",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.0
+    },
+    "references": [
+      {
+        "mast_index": 2,
+        "refr_index": 8803,
+        "id": "Soscean",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 12510,
+        "id": "therdon",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 12511,
+        "id": "denegor",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 14402,
+        "id": "holmar",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 14403,
+        "id": "galms seles",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 14404,
+        "id": "hession",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 18048,
+        "id": "bakh gro-sham",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 18049,
+        "id": "ra'tesh",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21162,
+        "id": "Rent_MH_Guar_Door",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0200001,
+        "owner": "hession",
+        "owner_global": "Rent_MH_Guar",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 20,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 22249,
+        "id": "mitanne limax",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8804,
+        "id": "In_MH_door_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.01,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8805,
+        "id": "In_MH_door_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8806,
+        "id": "bk_commontongue",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8807,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8808,
+        "id": "in_MH_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8809,
+        "id": "in_MH_int_stairs_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8810,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8811,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8812,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8814,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8818,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8819,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8820,
+        "id": "in_MH_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8821,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8822,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8823,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8824,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8825,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8826,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8827,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8828,
+        "id": "in_MH_int_rail_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8829,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8830,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8831,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8832,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.97,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8833,
+        "id": "in_MH_int_corner_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8834,
+        "id": "in_MH_int_corner_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8835,
+        "id": "in_MH_int_corner_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 8836,
+        "id": "in_MH_int_corner_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16057,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16058,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16059,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16060,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16061,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16062,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16063,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16064,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16065,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16066,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16067,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16068,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3800001,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16069,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16070,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16071,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16072,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16073,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16074,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16075,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16076,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16077,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16078,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16079,
+        "id": "light_de_candle_03_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 1123024896,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16080,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16081,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16082,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16083,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16084,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16085,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16086,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16087,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16088,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16089,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16090,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16091,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16092,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16093,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16094,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16095,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16096,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16097,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16098,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16099,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16100,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16101,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16102,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16103,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16104,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16105,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16106,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16107,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16108,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16109,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16110,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16111,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16112,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16113,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16114,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16115,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16116,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16117,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16118,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16119,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16120,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16121,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16122,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16123,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16124,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16125,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16126,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16127,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16128,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16129,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16130,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16131,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16132,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16133,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16134,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16135,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16136,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16137,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16138,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16139,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16140,
+        "id": "chest_small_02_rndgold",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 60,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16141,
+        "id": "key_dulnea_ralaal",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16142,
+        "id": "Furn_de_rug_big_08",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6400001,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16143,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16144,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16145,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16146,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16147,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16148,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16149,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16150,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16151,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16152,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16153,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16154,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16155,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16156,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16157,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16158,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16159,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16160,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16161,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16162,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16163,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16164,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16165,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16166,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16167,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16168,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16169,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16170,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16171,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16172,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16173,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16174,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16175,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16176,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16177,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16178,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16179,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16180,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16181,
+        "id": "Active_De_Bar_Door",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16182,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16183,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16184,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16185,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16186,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16187,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16188,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16189,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16190,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16191,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16192,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16193,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16194,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16195,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16196,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16197,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16198,
+        "id": "Furn_de_rug_big_08",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6400001,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16199,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16200,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16201,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16202,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16203,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16204,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16205,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16206,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16207,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16208,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16215,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16216,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16217,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16218,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16219,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16220,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.33,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16222,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16223,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16225,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16226,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16227,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16228,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16229,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16230,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16231,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16232,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 16233,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21111,
+        "id": "in_MH_int_stairs_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21112,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21113,
+        "id": "in_MH_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21114,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21115,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21116,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21117,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21118,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21119,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21120,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21121,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21122,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21123,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21124,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21125,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21126,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21127,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21128,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21129,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21130,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21131,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21132,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21133,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21134,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21135,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21136,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21137,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21138,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21139,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21140,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21141,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21142,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21143,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21144,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21145,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21146,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21147,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21148,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21149,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21150,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21151,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21152,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21153,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21154,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21155,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21156,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21157,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21158,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21159,
+        "id": "in_MH_doorjamb_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21160,
+        "id": "in_MH_doorjamb_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21161,
+        "id": "in_MH_doorjamb_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21163,
+        "id": "In_MH_door_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.01,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 10,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21164,
+        "id": "In_MH_door_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 10,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21165,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21166,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21167,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21168,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21169,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21170,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21171,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21172,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21173,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21174,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21175,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21176,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21177,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21178,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21179,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21180,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21181,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21182,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21183,
+        "id": "Furn_de_rug_big_08",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6400001,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21184,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21185,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21186,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.83,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21187,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "owner_global": "Rent_MH_Guar",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21188,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "owner_global": "Rent_MH_Guar",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21189,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "owner_global": "Rent_MH_Guar",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21190,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21191,
+        "id": "Furn_De_r_Table_09",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.85,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21192,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21193,
+        "id": "Furn_De_r_Table_09",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.85,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21194,
+        "id": "sack_small_(scale)00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21195,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21196,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21197,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21198,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21199,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21200,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21201,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21202,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21203,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21204,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21205,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21206,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21207,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21208,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21209,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21210,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21211,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21212,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21213,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21214,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21215,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21216,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21217,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21218,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21219,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21220,
+        "id": "sack_small_(scale)00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21221,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21222,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21223,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21224,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21225,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21226,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21227,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21228,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21229,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21230,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21231,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21232,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21233,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21234,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21235,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21236,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21237,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21238,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21239,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21240,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.33,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21241,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.33,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21242,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21243,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21244,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21245,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21246,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21247,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21248,
+        "id": "Furn_De_rm_Winerack",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21249,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21250,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21251,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21252,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21253,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21254,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21255,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21256,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21257,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21258,
+        "id": "Furn_De_rm_Winerack",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21259,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21260,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21261,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21262,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21263,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21264,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21265,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21266,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21267,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.87000006,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21268,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21269,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.87000006,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21270,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.87000006,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21271,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21272,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21273,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21274,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21275,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21276,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21277,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21278,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21279,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21280,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 21281,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 22227,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.98,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 22228,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.98,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 22229,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.98,
+        "owner": "hession",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25325,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25326,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25327,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25328,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25329,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25330,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25331,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25332,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25333,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25533,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galms seles",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25534,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galms seles",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 25535,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "galms seles",
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      }
+    ]
+  }
+]

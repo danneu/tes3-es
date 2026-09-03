@@ -1,0 +1,82 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Seyda Neen",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        -2,
+        -10
+      ]
+    },
+    "region": "Bitter Coast Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 114036,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          -12194.208,
+          -74208.766,
+          911.057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.082325
+        ],
+        "destination": {
+          "translation": [
+            116.0,
+            56.0,
+            -76.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Seyda Neen, Faro"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 114038,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          -12182.086,
+          -74450.46,
+          369.255
+        ],
+        "rotation": [
+          6.218608,
+          6.2482786,
+          5.682792
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            -72.0,
+            -44.0,
+            -692.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Seyda Neen, Faro"
+        }
+      }
+    ]
+  }
+]

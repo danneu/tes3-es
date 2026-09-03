@@ -1,0 +1,138 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ser un dios",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "258573422202101721",
+    "prev_id": "",
+    "next_id": "1969311510528528742",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es bueno nunca estar muerto. Cuando muero en el mundo del tiempo estoy completamente dormido. Soy muy consciente de que todo lo que tengo que hacer es optar por despertar. Y vuelvo a vivir. Muchas veces he intentado deliberadamente esperar pacientemente, mucho, mucho tiempo antes de despertar. Y no importa cuánto espere, siempre parece, cuando despierto, que no ha pasado el tiempo. Ese es el sitio de un dios. El sitio fuera del tiempo, cuando todo está siempre ocurriendo, todo a la vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50; CHOICE 2;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1969311510528528742",
+    "prev_id": "258573422202101721",
+    "next_id": "2161912051916828248",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un poco como estar despierto y dormido a la vez. Despierto, estoy aquí contigo, pensando y hablando. Dormido, estoy muy, muy ocupado. Quizás para otros dioses, los totalmente inmortales, sea sólo como estar dormido. Fuera del tiempo. Yo, yo existo a la vez dentro del tiempo y fuera de él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50; CHOICE 1; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2161912051916828248",
+    "prev_id": "1969311510528528742",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es como ser un malabarista. Las cosas están siempre moviéndose y tú aprendes a saber dónde están sin ni siquiera pensarlo. Sólo hay muchas, muchas cosas moviéndose. Y a veces, como a cualquier malabarista, se te cae algo. Me temo que últimamente se ha convertido en algo más que cosas que caen. Hay mucho por hacer, y no hay tiempo suficiente, y estoy perdiendo mi toque. Quizás me estoy haciendo viejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50; \r\nChoice \"Continúa.\" 1"
+  }
+]

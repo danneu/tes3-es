@@ -1,0 +1,5291 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald Velothi, Puesto Avanzado",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3748128,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        39,
+        48,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        11,
+        49,
+        70,
+        0
+      ],
+      "fog_color": [
+        32,
+        49,
+        57,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 144339,
+        "id": "theldyn virith",
+        "temporary": false,
+        "translation": [
+          584.8775,
+          -103.24954,
+          -80.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144340,
+        "id": "trivura arenim",
+        "temporary": false,
+        "translation": [
+          548.49,
+          -249.78285,
+          -340.42194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144341,
+        "id": "sedam omalen",
+        "temporary": false,
+        "translation": [
+          -206.06868,
+          306.57587,
+          -62.20464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144342,
+        "id": "lauravenya",
+        "temporary": false,
+        "translation": [
+          104.282906,
+          -18.937193,
+          -321.77573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144343,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          768.0,
+          -672.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -84137.875,
+            124104.88,
+            1465.757
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.700098
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144344,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -160.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -84645.81,
+            124681.99,
+            1396.7572
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.283185
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144345,
+        "id": "in_redoran_ladder_01",
+        "temporary": false,
+        "translation": [
+          768.0,
+          224.0,
+          165.646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -83853.87,
+            124579.95,
+            2514.767
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.8833575
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144346,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          319.69373,
+          57.295628,
+          -305.39572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "scale": 1.25,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144347,
+        "id": "active_de_pr_bed_24",
+        "temporary": true,
+        "translation": [
+          346.6268,
+          113.69962,
+          -314.41245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1415925
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144348,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -390.30322,
+          108.875206,
+          -325.8141
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0292044
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144349,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -400.2147,
+          126.846214,
+          -227.4862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9292047
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144350,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          -396.488,
+          69.121,
+          -277.41
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.499459
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144351,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -409.04337,
+          186.0,
+          -325.185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9292047
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144352,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -410.7184,
+          164.80682,
+          -325.185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9292047
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144353,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -228.68597,
+          585.7959,
+          63.81798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144354,
+        "id": "de_r_chest_01_fcloth1",
+        "temporary": true,
+        "translation": [
+          -0.376,
+          126.464,
+          -329.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144355,
+        "id": "de_r_closet_01_fcloth01",
+        "temporary": true,
+        "translation": [
+          362.637,
+          373.304,
+          -272.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144356,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          277.0602,
+          470.02383,
+          -1.9200234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144357,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          283.92487,
+          461.35318,
+          33.192123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283188
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144358,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          282.80737,
+          431.13004,
+          33.698013
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144359,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          263.8019,
+          508.214,
+          33.14006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144360,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          261.13916,
+          490.4967,
+          33.14006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144361,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          284.23944,
+          423.3897,
+          -11.087658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144362,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          278.7952,
+          471.03156,
+          -55.83206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144363,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          285.55753,
+          380.83142,
+          41.3264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144364,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          274.08298,
+          475.68942,
+          33.192123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144365,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          267.17172,
+          502.51367,
+          -55.880234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144366,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          290.56827,
+          382.59818,
+          -11.087658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144367,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          296.2882,
+          401.11127,
+          -11.087658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144368,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          262.619,
+          499.56308,
+          -1.9200234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144369,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          285.10437,
+          403.51907,
+          -51.409813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144370,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          282.81372,
+          413.36978,
+          -51.54502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144371,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          292.43335,
+          387.14554,
+          -49.28997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144372,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          281.5507,
+          395.89325,
+          -49.28997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144373,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          397.79916,
+          -313.4917,
+          -285.78793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5663733
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144374,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          416.03497,
+          -362.3438,
+          -275.2908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144375,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          436.66534,
+          -364.91907,
+          -287.80212
+        ],
+        "rotation": [
+          1.5707964,
+          0.82030475,
+          4.166569
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144376,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          396.82065,
+          -344.80396,
+          -285.78793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5663733
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144377,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          419.30377,
+          -336.88208,
+          -277.52704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.826991
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144378,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          346.61615,
+          -457.49673,
+          -344.83496
+        ],
+        "rotation": [
+          1.5,
+          3.412389,
+          6.183308
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144379,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          459.56256,
+          -352.29785,
+          -292.24884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144380,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          450.5572,
+          -322.0693,
+          -292.53046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144381,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          445.5406,
+          -318.09644,
+          -292.6883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999992
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144382,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          453.7237,
+          -337.09863,
+          -291.67752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8999996
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144383,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          375.15634,
+          -378.26117,
+          -291.67752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144384,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          366.993,
+          -364.17322,
+          -292.24884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144385,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          380.65427,
+          -392.60248,
+          -292.53046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144386,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          386.2347,
+          -395.73456,
+          -292.6883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144387,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          286.00284,
+          161.45445,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123885
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144388,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          255.3196,
+          105.2892,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123885
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144389,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          316.68607,
+          217.61978,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6415927
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144390,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          224.63632,
+          49.12391,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999997
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144391,
+        "id": "de_p_chest_02_empty",
+        "temporary": true,
+        "translation": [
+          893.82587,
+          -680.7724,
+          -334.524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5288095
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144392,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          776.3244,
+          -356.36444,
+          -272.97183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000002
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144393,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          684.2876,
+          -691.23846,
+          -300.1665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0837016
+        ],
+        "scale": 1.24,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144394,
+        "id": "active_de_p_bed_03",
+        "temporary": true,
+        "translation": [
+          753.1866,
+          -688.0788,
+          -288.38904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999994
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144395,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          686.64856,
+          -688.599,
+          -218.25362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0005159527
+        ],
+        "scale": 1.23,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144396,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          614.467,
+          -678.456,
+          -334.524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999507
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144397,
+        "id": "de_p_chest_02_empty",
+        "temporary": true,
+        "translation": [
+          1176.462,
+          -408.665,
+          -334.524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.429351
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144398,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          1171.15,
+          -202.124,
+          -300.166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.399754
+        ],
+        "scale": 1.1700001,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144399,
+        "id": "active_de_p_bed_03",
+        "temporary": true,
+        "translation": [
+          1178.3901,
+          -266.77536,
+          -288.389
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144400,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -170.67683,
+          631.2811,
+          -52.59137
+        ],
+        "rotation": [
+          5.9917154,
+          0.2268928,
+          2.2008603
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144401,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          1155.438,
+          -127.084,
+          -334.524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.000221
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144402,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          443.10385,
+          -126.606,
+          -214.41188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999987
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144403,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          403.91656,
+          -152.01617,
+          -221.50772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144404,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          416.03036,
+          -136.38255,
+          -221.50772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999987
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144405,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          352.61685,
+          -187.58803,
+          -222.56107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9999999
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144406,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          336.68146,
+          -189.7891,
+          -222.56107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0999999
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144407,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          341.6904,
+          -173.50781,
+          -222.56107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144408,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          437.13303,
+          -118.1664,
+          -261.0438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144409,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          430.73553,
+          -132.98776,
+          -261.30627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144410,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          447.35342,
+          -133.41135,
+          -261.0433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144411,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          451.88684,
+          -119.968704,
+          -260.8246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3999999
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144412,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          349.091,
+          -173.346,
+          -264.919
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699877
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144413,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          340.73032,
+          -191.68323,
+          -264.9189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999987
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144414,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          389.19263,
+          -161.39949,
+          -266.43375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999987
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144415,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          352.4757,
+          -191.66855,
+          -298.84177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144416,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          410.509,
+          -151.485,
+          -293.58328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699877
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144417,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          457.02914,
+          -126.673256,
+          -294.11346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999987
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144418,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          435.16,
+          -132.82411,
+          -294.11346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999987
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144419,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          443.86618,
+          -119.981,
+          -294.11346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999987
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144420,
+        "id": "crate_01_steel_weapons",
+        "temporary": true,
+        "translation": [
+          598.4697,
+          72.03191,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831603
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144421,
+        "id": "barrel_01_arrows",
+        "temporary": true,
+        "translation": [
+          1015.6548,
+          -51.079655,
+          -62.629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144422,
+        "id": "barrel_01_arrows",
+        "temporary": true,
+        "translation": [
+          758.97314,
+          190.15323,
+          -62.629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144423,
+        "id": "barrel_01_arrows",
+        "temporary": true,
+        "translation": [
+          702.9449,
+          102.40198,
+          -62.629196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144424,
+        "id": "barrel_01_arrows",
+        "temporary": true,
+        "translation": [
+          767.1139,
+          132.06938,
+          -62.629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144425,
+        "id": "Iron Long Spear",
+        "temporary": true,
+        "translation": [
+          446.68744,
+          -292.79654,
+          -40.15
+        ],
+        "rotation": [
+          4.834562,
+          2.5028021,
+          0.17453292
+        ],
+        "owner": "theldyn virith",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144426,
+        "id": "iron spear",
+        "temporary": true,
+        "translation": [
+          450.12048,
+          -304.2921,
+          -40.030445
+        ],
+        "rotation": [
+          4.712389,
+          1.6057029,
+          0.12217305
+        ],
+        "owner": "theldyn virith",
+        "health_left": 250,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144427,
+        "id": "steel spear",
+        "temporary": true,
+        "translation": [
+          441.06345,
+          -253.35852,
+          -31.647
+        ],
+        "rotation": [
+          4.729842,
+          1.9355701,
+          0.06981317
+        ],
+        "owner": "theldyn virith",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144428,
+        "id": "steel halberd",
+        "temporary": true,
+        "translation": [
+          438.83945,
+          -247.70746,
+          -34.61
+        ],
+        "rotation": [
+          4.764749,
+          2.1293018,
+          0.19198622
+        ],
+        "owner": "theldyn virith",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144429,
+        "id": "iron spear",
+        "temporary": true,
+        "translation": [
+          446.96613,
+          -252.58105,
+          -40.030388
+        ],
+        "rotation": [
+          4.712389,
+          0.6806784,
+          0.12217305
+        ],
+        "owner": "theldyn virith",
+        "health_left": 250,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144430,
+        "id": "de_p_chest_02_pos3",
+        "temporary": true,
+        "translation": [
+          427.3178,
+          -169.72374,
+          -78.512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.782718
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144431,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          3.8,
+          -78.039,
+          -351.921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4838243
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144432,
+        "id": "misc_de_bellows10",
+        "temporary": true,
+        "translation": [
+          -38.47336,
+          383.6477,
+          -35.25823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000001
+        ],
+        "scale": 1.2,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144433,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          82.824,
+          440.678,
+          -38.91453
+        ],
+        "rotation": [
+          6.28144,
+          0.0,
+          6.2831855
+        ],
+        "owner": "sedam omalen",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144434,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          40.312298,
+          413.06985,
+          -78.20816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144435,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -121.93023,
+          -91.64134,
+          -61.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3250002
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144436,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -164.93378,
+          -51.746292,
+          -52.989666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999998
+        ],
+        "scale": 1.22,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144437,
+        "id": "Light_De_Lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -225.01337,
+          2.1074972,
+          -0.46900177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69968045
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144438,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          151.13567,
+          -70.00287,
+          -46.790253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081864
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144439,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          -328.63544,
+          216.90042,
+          -39.349297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144440,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          179.722,
+          -21.924,
+          -37.704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1836276
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144441,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -283.6133,
+          172.04907,
+          -46.790253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144442,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -271.99777,
+          113.869385,
+          -37.703743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8999999
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144443,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -292.4682,
+          282.6553,
+          -74.34522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999998
+        ],
+        "scale": 1.45,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144444,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -292.4682,
+          282.6553,
+          -87.910614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831877
+        ],
+        "scale": 1.45,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144445,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -299.8542,
+          425.91907,
+          -83.164474
+        ],
+        "rotation": [
+          1.4,
+          5.4831862,
+          4.783186
+        ],
+        "scale": 1.6,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144446,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -308.3747,
+          369.07047,
+          -59.914303
+        ],
+        "rotation": [
+          0.1,
+          0.4,
+          3.3831868
+        ],
+        "scale": 1.6,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144447,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -342.32184,
+          383.81067,
+          -48.3032
+        ],
+        "rotation": [
+          0.0999999,
+          0.0,
+          3.283187
+        ],
+        "scale": 1.6,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144448,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -205.74759,
+          578.3559,
+          -55.410194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144449,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          253.128,
+          120.65,
+          67.757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144450,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          230.4729,
+          81.275185,
+          59.495766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000002
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144451,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          224.50699,
+          96.7248,
+          51.49168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144452,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          211.01198,
+          83.26481,
+          59.49577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000006
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144453,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          221.299,
+          70.666,
+          59.496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999014
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144454,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          246.75223,
+          103.04032,
+          51.49168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144455,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          239.84222,
+          91.79444,
+          51.49168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144456,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          229.48851,
+          109.046234,
+          51.49168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144457,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          286.03067,
+          185.48479,
+          53.869785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999995
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144458,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          270.8895,
+          158.05827,
+          52.086872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999994
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144459,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          249.34529,
+          565.41925,
+          40.24579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000006
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144460,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          217.46034,
+          628.12683,
+          49.900055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144461,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          219.7896,
+          600.08765,
+          31.861452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.100001
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144462,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          236.24098,
+          589.11005,
+          31.861452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144463,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          187.30528,
+          636.2784,
+          30.808107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144464,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          183.98247,
+          652.0182,
+          30.808107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144465,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          200.57729,
+          648.1734,
+          30.808107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144466,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          250.74995,
+          578.40967,
+          -6.823189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144467,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          235.51317,
+          583.74274,
+          -6.8233414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144468,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          236.26595,
+          567.1364,
+          -6.8233414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144469,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          249.99583,
+          563.5655,
+          -6.8233414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144470,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          189.4806,
+          662.3278,
+          -11.549774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144471,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          170.59792,
+          669.3707,
+          -11.549774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144472,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          206.93358,
+          620.2388,
+          -12.422215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144473,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          171.443,
+          657.656,
+          -44.561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30019662
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144474,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          215.63155,
+          602.61017,
+          -39.909187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144475,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          243.67177,
+          557.96185,
+          -40.7443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144476,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          235.98943,
+          579.341,
+          -40.7443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144477,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          249.41612,
+          571.56506,
+          -40.7443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144478,
+        "id": "steel mace",
+        "temporary": true,
+        "translation": [
+          428.2812,
+          -180.1158,
+          -60.766
+        ],
+        "rotation": [
+          6.1837015,
+          0.0,
+          6.182472
+        ],
+        "owner": "theldyn virith",
+        "health_left": 1200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144479,
+        "id": "steel shortsword",
+        "temporary": true,
+        "translation": [
+          418.1813,
+          -109.17468,
+          -53.65807
+        ],
+        "rotation": [
+          6.083185,
+          5.083186,
+          1.8000002
+        ],
+        "owner": "theldyn virith",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144480,
+        "id": "steel katana",
+        "temporary": true,
+        "translation": [
+          429.91724,
+          -89.551384,
+          -44.780247
+        ],
+        "rotation": [
+          6.183185,
+          4.7831864,
+          1.6999998
+        ],
+        "owner": "theldyn virith",
+        "health_left": 1200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144481,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          632.4566,
+          125.74169,
+          -64.00006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144482,
+        "id": "crate_02_de_weapons",
+        "temporary": true,
+        "translation": [
+          571.1987,
+          62.58274,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9001967
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144483,
+        "id": "crate_01_misc01",
+        "temporary": true,
+        "translation": [
+          687.66907,
+          195.09933,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144484,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          273.27222,
+          109.0515,
+          -24.392456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000004
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144485,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          308.04727,
+          210.55167,
+          -30.028757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3999987
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144486,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          301.08292,
+          194.24448,
+          -29.379444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144487,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          248.16599,
+          108.65663,
+          -29.379444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144488,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          323.85803,
+          204.79825,
+          -24.392452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9000008
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144489,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          295.71234,
+          178.63461,
+          -30.82353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999895
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144490,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          287.56516,
+          176.18127,
+          -30.166506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999838
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144491,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          252.46542,
+          121.60381,
+          -30.028753
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099998474
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144492,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          268.9003,
+          134.16714,
+          70.529625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8994344
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144493,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          255.46715,
+          100.59351,
+          -27.57179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831846
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144494,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          233.48506,
+          96.21834,
+          -30.166506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999984
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144495,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          1177.6362,
+          -201.27028,
+          -218.25359
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6005158
+        ],
+        "scale": 1.1800001,
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144496,
+        "id": "chest_small_02_gold_25",
+        "temporary": true,
+        "translation": [
+          -265.341,
+          613.854,
+          3.572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1836276
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144497,
+        "id": "light_de_candle_15_off",
+        "temporary": true,
+        "translation": [
+          -250.31049,
+          644.2955,
+          6.291276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0831866
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144498,
+        "id": "light_de_candle_15_off",
+        "temporary": true,
+        "translation": [
+          -276.01526,
+          578.24335,
+          6.291276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831855
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144499,
+        "id": "light_de_lantern_09_128",
+        "temporary": true,
+        "translation": [
+          774.9509,
+          871.3609,
+          -143.33365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4137905
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144500,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          754.32104,
+          -349.83966,
+          -269.00467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144501,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          2.9145036,
+          -114.958206,
+          -343.00513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144502,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          402.25256,
+          258.5845,
+          -223.50967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144503,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -436.3417,
+          305.4367,
+          -220.15898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144504,
+        "id": "light_de_lantern_09_128",
+        "temporary": true,
+        "translation": [
+          587.89777,
+          -621.4362,
+          -174.64818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083135
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144505,
+        "id": "light_de_lantern_09_128",
+        "temporary": true,
+        "translation": [
+          1089.3231,
+          -107.33019,
+          -174.67305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999507
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144506,
+        "id": "in_redoran_hut_topfloor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          224.0,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144507,
+        "id": "in_r_s_int_stairs_06",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -288.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144508,
+        "id": "in_redoran_tower_01",
+        "temporary": true,
+        "translation": [
+          767.68097,
+          97.91529,
+          416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144509,
+        "id": "in_redoran_hut_bfloor_02",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -288.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144510,
+        "id": "in_r_s_int_stairs_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          224.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144511,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -800.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144512,
+        "id": "in_redoran_hut_bfloor_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          224.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144513,
+        "id": "in_redoran_s_corner_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          864.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144514,
+        "id": "in_redoran_s_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          864.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144515,
+        "id": "in_redoran_s_hall_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          608.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144516,
+        "id": "in_redoran_s_hall_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          864.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144517,
+        "id": "in_redoran_s_hall_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          352.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144518,
+        "id": "in_redoran_s_hall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          864.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144519,
+        "id": "Furn_shrine_Tribunal_cure_01",
+        "temporary": true,
+        "translation": [
+          6.505759,
+          -185.11716,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144520,
+        "id": "furn_redoran_hearth_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          352.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144521,
+        "id": "furn_velothi_prayer_stool_01",
+        "temporary": true,
+        "translation": [
+          6.2882814,
+          -43.059654,
+          -346.81924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144522,
+        "id": "furn_de_cushion_square_01",
+        "temporary": true,
+        "translation": [
+          -85.99966,
+          -95.97159,
+          -351.80713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144523,
+        "id": "furn_de_cushion_square_01",
+        "temporary": true,
+        "translation": [
+          99.20286,
+          -98.57264,
+          -352.16718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144524,
+        "id": "furn_de_lecturn",
+        "temporary": true,
+        "translation": [
+          -380.32928,
+          369.3566,
+          -294.34528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.412389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144525,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          245.22499,
+          204.65063,
+          -351.3547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144526,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -406.60526,
+          145.70871,
+          -272.78098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144527,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -340.02542,
+          221.14738,
+          -354.69037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144528,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          567.51215,
+          -467.7257,
+          112.78923
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144529,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          958.77106,
+          -471.96378,
+          114.16632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144530,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          277.13156,
+          441.65283,
+          -21.452774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144531,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          413.16656,
+          -355.47437,
+          -321.50613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144532,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          361.2193,
+          -293.9917,
+          -320.58502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0101767
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144533,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          470.07346,
+          -314.35876,
+          -320.58502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9269915
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144534,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          452.09024,
+          -428.49234,
+          -320.58502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6269925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144535,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          364.2498,
+          -395.66507,
+          -320.58502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926992
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144536,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          756.39276,
+          -365.93423,
+          -320.93637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.697788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144537,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          1097.8463,
+          -81.813,
+          -197.3798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144538,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          394.40225,
+          -155.4281,
+          -277.59683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144539,
+        "id": "Furn_Uni_Spearholder_01",
+        "temporary": true,
+        "translation": [
+          449.85315,
+          -298.6004,
+          -51.301872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831884
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144540,
+        "id": "Furn_Uni_Spearholder_01",
+        "temporary": true,
+        "translation": [
+          444.63,
+          -245.89241,
+          -51.30181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3839965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144541,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          563.39636,
+          -632.1074,
+          -197.3798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144542,
+        "id": "furn_anvil00",
+        "temporary": true,
+        "translation": [
+          79.08911,
+          445.86566,
+          -71.00108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144543,
+        "id": "furn_coalpile00",
+        "temporary": true,
+        "translation": [
+          -56.539696,
+          436.77228,
+          -118.70924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.68318677
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144544,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -225.23947,
+          30.786959,
+          -64.97296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144545,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          13.359817,
+          740.5425,
+          -52.315777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3212872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144546,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -23.19178,
+          732.4329,
+          -52.217113
+        ],
+        "rotation": [
+          3.0415928,
+          3.1415927,
+          5.7628794
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144547,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          2.2134244,
+          734.4231,
+          -52.29734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3212862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144548,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          34.223938,
+          744.41736,
+          -51.27521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6212862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144549,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          -52.50489,
+          742.8835,
+          -41.986687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.921287
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144550,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -64.38972,
+          742.9101,
+          -40.88708
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          6.062879
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144551,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          -57.921368,
+          745.93353,
+          -52.387077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.921286
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144552,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -44.07807,
+          742.715,
+          -51.685905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.921286
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144553,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -69.96521,
+          742.5019,
+          -51.387077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.921286
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144554,
+        "id": "furn_redoran_shelf1_01",
+        "temporary": true,
+        "translation": [
+          272.66022,
+          123.810104,
+          43.821682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144555,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          210.55885,
+          618.39764,
+          -24.227674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144556,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          217.62411,
+          128.37021,
+          -76.276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144557,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          257.55334,
+          225.75182,
+          -76.27617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144558,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -187.9686,
+          572.235,
+          -97.76546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144559,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -282.8422,
+          624.5773,
+          -11.526396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6123905
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144560,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          772.1432,
+          869.25006,
+          -122.083046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3809764
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144561,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          -249.36006,
+          606.2189,
+          71.85959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7831878
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144562,
+        "id": "in_r_s_int_rail_02",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -288.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144563,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -288.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144564,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          0.9648981,
+          -646.8067,
+          81.72949
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144565,
+        "id": "ex_r_trapdoor_01_static",
+        "temporary": true,
+        "translation": [
+          751.3985,
+          129.39151,
+          708.53394
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144566,
+        "id": "crate_01_imp_weapons",
+        "temporary": true,
+        "translation": [
+          1051.7041,
+          -106.889626,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7558749
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144567,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          770.116,
+          18.833895,
+          -355.01953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144568,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          1109.3037,
+          -284.44513,
+          -353.02383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749993
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144569,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          765.3435,
+          -632.4206,
+          -355.30936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1249993
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144570,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -2.5301056,
+          522.6608,
+          -354.8767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144571,
+        "id": "com_chest_02_v_trader01",
+        "temporary": true,
+        "translation": [
+          84.992,
+          682.035,
+          -74.087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sedam omalen",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144572,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -2.230219,
+          159.79176,
+          -198.8616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144573,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          419.1952,
+          -282.95557,
+          -355.01953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144574,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          370.97504,
+          -121.3417,
+          -128.73048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5561943
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144575,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          300.2291,
+          -289.56516,
+          -128.73048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144576,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          403.2882,
+          -473.05014,
+          -128.73048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45263007
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144577,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          775.2395,
+          -538.6543,
+          -99.38901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144578,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          410.31863,
+          -144.2843,
+          -249.06473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144579,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          917.47455,
+          -585.27094,
+          32.490166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144580,
+        "id": "bk_HouseOfTroubles_o",
+        "temporary": true,
+        "translation": [
+          -405.373,
+          137.74716,
+          -273.23038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144581,
+        "id": "bk_DoorsOfTheSpirit",
+        "temporary": true,
+        "translation": [
+          -385.18,
+          373.076,
+          -242.969
+        ],
+        "rotation": [
+          6.0528016,
+          6.017895,
+          5.464626
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144582,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -416.33456,
+          225.10435,
+          -261.111
+        ],
+        "rotation": [
+          1.8832103,
+          0.20071286,
+          3.2183871
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144583,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -416.1518,
+          197.48547,
+          -274.17377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144584,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -393.75516,
+          80.28277,
+          -317.05167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144585,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -418.3553,
+          208.11336,
+          -219.2613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144586,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          -390.99677,
+          77.2626,
+          -208.09718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144587,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -408.62576,
+          156.52614,
+          -226.891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "scale": 1.22,
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144588,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -416.62656,
+          182.96216,
+          -227.0491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 1.1800001,
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144589,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -408.47717,
+          118.23519,
+          -227.4862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144590,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -401.80582,
+          108.23094,
+          -227.4862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144591,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -413.32693,
+          137.5736,
+          -227.4862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144592,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -402.0632,
+          79.95403,
+          -270.75787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144593,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -391.1908,
+          100.30958,
+          -270.75787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144594,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -388.95197,
+          85.791435,
+          -270.75787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144595,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -408.37262,
+          113.70236,
+          -325.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144596,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -399.6573,
+          94.280426,
+          -226.891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144597,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -409.5258,
+          141.82005,
+          -311.30286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144598,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -415.03143,
+          167.24367,
+          -307.3437
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144599,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -410.77496,
+          219.7947,
+          -308.31784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144600,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -417.4151,
+          198.06917,
+          -308.31784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144601,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -423.51813,
+          212.33437,
+          -308.31784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144602,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -403.31717,
+          92.9284,
+          -270.75787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.982989
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144603,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -394.34866,
+          128.37592,
+          -325.8141
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9292047
+        ],
+        "owner": "sedam omalen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144604,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -451.929,
+          134.187,
+          -130.844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2217305
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144605,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          15.926401,
+          392.9605,
+          -26.4191
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald Velothi, Puesto Avanzado",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 41
+    },
+    "points": [
+      {
+        "location": [
+          -244,
+          101,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -256,
+          352,
+          -351
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -54,
+          605,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2,
+          572,
+          -350
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          8,
+          863,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          182,
+          268,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          186,
+          375,
+          -351
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          146,
+          554,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          287,
+          870,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          591,
+          -467,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          557,
+          -219,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          599,
+          -83,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          688,
+          865,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          689,
+          -524,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          760,
+          -42,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          768,
+          0,
+          -352
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          768,
+          256,
+          -352
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          768,
+          512,
+          -352
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          780,
+          742,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          981,
+          -443,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1005,
+          -248,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          988,
+          -134,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          766,
+          -608,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          959,
+          -457,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          557,
+          -434,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          768,
+          -398,
+          -100
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -133,
+          17,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          175,
+          32,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          108,
+          -99
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          138,
+          53,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1,
+          -88,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -117,
+          27,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -181,
+          415,
+          -95
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -189,
+          228,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -6,
+          248,
+          -229
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          767,
+          -264,
+          -228
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          621,
+          -85,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          925,
+          -97,
+          -96
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          121,
+          513,
+          -351
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -122,
+          510,
+          -351
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          900,
+          -519,
+          -352
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYDQUAUsgTGBC1ywEAAAAAAABwsgl2wG3fZ4KZUxjFFH+YgxQTVVmWhGoRNzI8OvTp0vPX+NU4DeWMLyyX81545dITPxzRHngcQji7fHLBqw+O6TjgmSAgIAJiqCwPB5llqnxjZfaznMm3R2YDZrnn25LZlOW6+e7MvmR5P9/MmV2RxZnXmPU+61hmF1nOfN/55vl+ZkMWffOY5vfkN8rv0nwH0AU="
+  }
+]

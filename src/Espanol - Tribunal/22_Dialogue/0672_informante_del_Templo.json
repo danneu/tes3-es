@@ -1,0 +1,284 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "informante del Templo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2837872082163522606",
+    "prev_id": "",
+    "next_id": "2185828423326031724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Galsa Andrano habla claro, y, por lo que dices, parece sincera. Te las has arreglado bien con ella. El Templo parece reconocer que el Rey Helseth no se conformará con ser una marioneta como el Rey Llethan, y planea actuar contra nosotros. Muy buen trabajo, %PCName. El rey sabrá de tus leales servicios. Ahora puedes ayudarnos con otro asunto. El Rey Helseth está preocupado por una posible deslealtad entre los Guardias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR06_Temple",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2185828423326031724",
+    "prev_id": "2837872082163522606",
+    "next_id": "12011298432177624022",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Galsa Andrano habla claro, y, por lo que dices, parece sincera. Te las has arreglado bien con ella. El Templo parece reconocer que el Rey Helseth no se conformará con ser una marioneta como el Rey Llethan, y planea actuar contra nosotros. Muy buen trabajo, %PCName. El rey sabrá de tus leales servicios. Ahora puedes ayudarnos con otro asunto. El Rey Helseth está preocupado por una posible deslealtad entre los Guardias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR06_Temple",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal TR06_Temple 100\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12011298432177624022",
+    "prev_id": "2185828423326031724",
+    "next_id": "31693290331995019320",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado al informante del Templo que puede decirnos si el Templo aceptará al Rey Helseth, o si intentan actuar contra él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR06_Temple",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31693290331995019320",
+    "prev_id": "12011298432177624022",
+    "next_id": "21256144052852318438",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Rey Helseth se unió al Templo cuando llegó a Morrowind hace años. Pero el Templo es el enemigo del Imperio, y el Rey Helseth es un Imperial en el más estricto sentido de la palabra. Y ahora, ¿nos ayudarás a encontrar un informante del Templo que pueda decirnos tanto si el Templo desea aceptar al Rey Helseth, como si intentan actuar contra él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Choice \"Me encargaré de ello.\" 1  \"No me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21256144052852318438",
+    "prev_id": "31693290331995019320",
+    "next_id": "7687315921589113706",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Rey Helseth es un devoto miembro tanto del Templo como del culto. Y ahora, ¿nos ayudarás a encontrar un informante del Templo que pueda decirnos tanto si el Templo desea aceptar al Rey Helseth, como si intentan actuar contra él?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Choice \"Me encargaré de ello.\" 1  \"No me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7687315921589113706",
+    "prev_id": "21256144052852318438",
+    "next_id": "1428144093048122066",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una pena. El Rey Helseth agradecería tu ayuda. Y un rey agradecido puede ser un alivio y protección contra aquellos que quisieran hacerte daño. Si cambias de opinión, estaré por aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1428144093048122066",
+    "prev_id": "7687315921589113706",
+    "next_id": "27677188151216220954",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Encuentra a un informante del Templo, después ven a decirme si averiguas tanto si el Templo va a aceptar al Rey Helseth, como si intentan actuar contra él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR06_Temple 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27677188151216220954",
+    "prev_id": "1428144093048122066",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesitamos una fuente de información dentro del Templo de Almalexia. Existe el rumor de que hay cierto descontento en el Templo. Ve al Templo de Almalexia. Encuentra a alguien descontento. Escúchale comprensivamente. Y averigua tanto si el Templo va a aceptar al Rey Helseth, como si intenta actuar contra él.",
+    "filters": [],
+    "script_text": "Choice \"Me encargaré de ello.\" 1  \"No me interesa.\" 2 \"Pregunta si el Rey Helseth es un seguidor leal del Templo.\" 3"
+  }
+]

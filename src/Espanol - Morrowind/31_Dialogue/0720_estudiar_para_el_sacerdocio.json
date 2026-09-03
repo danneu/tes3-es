@@ -1,0 +1,32 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "estudiar para el sacerdocio",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "261981432231976266",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He decidido dar la casa de mis padres al Templo. Mientras esté estudiando para ser sacerdote estaré sirviendo como profesor, o haciendo cualquier otra cosa que Almsivi requiera. Estoy seguro de que mis padres estarían orgullosos. Y me siento mucho mejor ahora que me he liberado de la culpa y la vergüenza de boberías que hice en el pasado.",
+    "filters": [],
+    "script_text": ";Ienas Sarandas; Journal Town_Ald'ruhn >= 45;"
+  }
+]

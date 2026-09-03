@@ -1,0 +1,2986 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Clagius Clanler: Camisero",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 114780,
+        "id": "clagius clanler",
+        "temporary": false,
+        "translation": [
+          503.9492,
+          448.54962,
+          -114.81705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114781,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          1280.0,
+          128.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -23458.768,
+            -14495.945,
+            901.471
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.3823745
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114782,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          256.0,
+          128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -24136.398,
+            -14911.283,
+            643.309
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.9408798
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114783,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          1345.4265,
+          510.22113,
+          201.10321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114784,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          787.324,
+          593.518,
+          84.029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.982915
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114785,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          415.83646,
+          500.46283,
+          -91.0773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114786,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          752.16693,
+          372.46277,
+          -91.0773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114787,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          415.83646,
+          436.46283,
+          -91.0773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114788,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          479.83646,
+          372.46277,
+          -91.0773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114789,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          415.83646,
+          372.46277,
+          -91.0773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114790,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          752.16693,
+          308.46277,
+          -91.0773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114791,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          543.8364,
+          372.46277,
+          -91.0773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114792,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          688.16693,
+          372.46277,
+          -91.0773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114793,
+        "id": "Active_De_Bar_Door",
+        "temporary": true,
+        "translation": [
+          656.16656,
+          372.463,
+          -59.077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114794,
+        "id": "com_sack_02_msugar2",
+        "temporary": true,
+        "translation": [
+          871.8711,
+          573.2892,
+          -98.48343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000007
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114795,
+        "id": "com_sack_02_msugar2",
+        "temporary": true,
+        "translation": [
+          835.10156,
+          560.818,
+          -99.55179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114796,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          774.8971,
+          597.7664,
+          -95.877945
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          4.2831874
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114797,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          745.6353,
+          602.6237,
+          -95.877945
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          4.683187
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114798,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          739.1822,
+          591.0709,
+          -95.877945
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          4.883187
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114799,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          351.95605,
+          592.9011,
+          76.63076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114800,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          495.657,
+          569.538,
+          -87.746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114801,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          805.68854,
+          586.8893,
+          -87.746124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114802,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          530.8509,
+          178.388,
+          -48.312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114803,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          645.93884,
+          566.60803,
+          24.721272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114804,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          658.1279,
+          573.7067,
+          25.807953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114805,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          696.14056,
+          565.25775,
+          -25.165632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114806,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          677.7623,
+          570.7013,
+          -80.8721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114807,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          612.22797,
+          560.0431,
+          -81.698074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114808,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          563.64014,
+          553.85364,
+          13.621094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114809,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          564.91943,
+          556.6041,
+          -81.94949
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114810,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          609.3598,
+          559.5934,
+          14.90332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114811,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          329.61325,
+          568.5907,
+          -36.00715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114812,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          408.378,
+          501.13,
+          -58.25
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ],
+        "scale": 1.46,
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114813,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          395.82306,
+          544.98486,
+          -51.47
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114814,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          400.80426,
+          566.1942,
+          -51.898216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114815,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          417.55618,
+          565.5506,
+          -44.138023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114816,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          591.11566,
+          561.6051,
+          -35.382465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114817,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          229.71307,
+          566.5416,
+          -82.69517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114818,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          688.61584,
+          568.1056,
+          9.480469
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114819,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          227.90091,
+          568.8445,
+          -35.690437
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114820,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          556.354,
+          553.79504,
+          -34.758804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114821,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          572.84326,
+          562.91125,
+          -34.823257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114822,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          643.6801,
+          571.5885,
+          -37.75831
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114823,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          624.16254,
+          562.5333,
+          -36.45314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114824,
+        "id": "active_de_p_bed_11",
+        "temporary": true,
+        "translation": [
+          1033.0525,
+          222.75414,
+          164.72122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1123893
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114825,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          958.69617,
+          218.86438,
+          191.38255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831873
+        ],
+        "scale": 1.1800001,
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114826,
+        "id": "de_p_table_01_pos4",
+        "temporary": true,
+        "translation": [
+          967.535,
+          316.878,
+          163.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7996554
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114827,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          958.94946,
+          305.96475,
+          212.92403
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114828,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          258.93958,
+          563.20245,
+          -81.70568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000003
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114829,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          202.02785,
+          552.6925,
+          -81.70568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000003
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114830,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          198.0154,
+          547.5314,
+          -35.621796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114831,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          204.75146,
+          566.4507,
+          -35.68322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114832,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          216.60712,
+          552.9158,
+          -34.75451
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114833,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          297.86426,
+          560.3568,
+          -35.96042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114834,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          262.67938,
+          565.6763,
+          -36.80088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114835,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          209.75652,
+          564.31604,
+          7.913208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114836,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          194.28505,
+          552.7552,
+          8.769569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114837,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          238.93211,
+          566.6128,
+          7.1066017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114838,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          272.15546,
+          570.92993,
+          7.9750633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114839,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          255.18588,
+          564.6057,
+          7.048912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114840,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          306.37042,
+          574.917,
+          8.053001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114841,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          293.8731,
+          567.94226,
+          8.05336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114842,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          315.24866,
+          565.2708,
+          8.05336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.29999998
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114843,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          303.32568,
+          559.2098,
+          8.05336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.29999998
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114844,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          292.17276,
+          564.1094,
+          -74.32901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114845,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          331.012,
+          569.128,
+          -80.030945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114846,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          669.7264,
+          571.21436,
+          -25.186394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114847,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          680.9723,
+          575.2562,
+          -25.197933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114848,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          182.18875,
+          151.49059,
+          -70.64419
+        ],
+        "rotation": [
+          6.083185,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114849,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          424.1739,
+          536.68115,
+          -57.108616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114850,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          425.205,
+          522.13904,
+          -57.545513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114851,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          422.21533,
+          550.98926,
+          -57.10604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9000006
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114852,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          968.92773,
+          327.07272,
+          196.34499
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114853,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          1039.9402,
+          481.2495,
+          342.45724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683188
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114854,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          1313.0303,
+          504.5529,
+          201.92949
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.883188
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114855,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          1347.8647,
+          482.78943,
+          195.187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114856,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          1352.2661,
+          488.39215,
+          194.64014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831863
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114857,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          1317.6094,
+          486.73837,
+          194.47409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114858,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          1327.1798,
+          514.66125,
+          197.16425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114859,
+        "id": "misc_com_plate_05",
+        "temporary": true,
+        "translation": [
+          1332.4961,
+          483.23276,
+          195.76654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4305115e-06
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114860,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          1378.5042,
+          490.56607,
+          252.45975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114861,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          1380.4008,
+          466.5877,
+          255.02902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114862,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          183.53647,
+          164.34982,
+          -105.28813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114863,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          1070.8202,
+          294.89667,
+          19.625565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3002703
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114864,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          1069.9626,
+          343.72845,
+          19.641296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114865,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          1078.8579,
+          323.71814,
+          19.603092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114866,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          1067.4604,
+          204.8051,
+          -24.585869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114867,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          1073.919,
+          303.72357,
+          -24.585869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114868,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          1068.1448,
+          248.61029,
+          -25.994747
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114869,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          1079.4634,
+          228.94199,
+          -25.31886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114870,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          1078.5953,
+          268.89764,
+          -25.33958
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114871,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          1071.7351,
+          340.5349,
+          -21.656746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114872,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          1074.048,
+          252.9564,
+          25.973331
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114873,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          1069.8091,
+          236.19083,
+          25.703163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114874,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          1076.3894,
+          223.51993,
+          26.334988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114875,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          1070.5804,
+          205.19008,
+          25.639153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000006
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114876,
+        "id": "chest_small_01_ingredie",
+        "temporary": true,
+        "translation": [
+          1077.168,
+          318.367,
+          -75.611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.399754
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114877,
+        "id": "chest_small_02_ingredie",
+        "temporary": true,
+        "translation": [
+          1067.537,
+          235.3,
+          -74.779
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999507
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114878,
+        "id": "light_de_candle_02_off",
+        "temporary": true,
+        "translation": [
+          422.23267,
+          609.30493,
+          8.594624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114879,
+        "id": "light_de_candle_06_off",
+        "temporary": true,
+        "translation": [
+          449.67172,
+          611.5786,
+          -0.99077034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114880,
+        "id": "light_de_candle_06_off",
+        "temporary": true,
+        "translation": [
+          439.9948,
+          605.76685,
+          -0.9319725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114881,
+        "id": "light_de_candle_15_off",
+        "temporary": true,
+        "translation": [
+          461.1951,
+          609.65045,
+          -0.9786625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114882,
+        "id": "light_de_buglamp_01_off",
+        "temporary": true,
+        "translation": [
+          489.02155,
+          612.9065,
+          4.966552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831853
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114883,
+        "id": "bk_BookDawnAndDusk",
+        "temporary": true,
+        "translation": [
+          490.16467,
+          373.78104,
+          -56.246754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9707966
+        ],
+        "scale": 0.74,
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114884,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114885,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          768.0016,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114886,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          768.0016,
+          511.99963,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114887,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          512.0005,
+          511.99963,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114888,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          512.0005,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114889,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114890,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          256.0,
+          256.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114891,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          128.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114892,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          545.48914,
+          161.3724,
+          82.766426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.699999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114893,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          787.8092,
+          597.0213,
+          104.87694
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114894,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          1068.8203,
+          278.28076,
+          -47.45411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114895,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          268.9914,
+          561.3727,
+          -47.45411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114896,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          1256.7128,
+          280.48843,
+          133.645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114897,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          547.5615,
+          247.3901,
+          -121.70506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114898,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          623.269,
+          559.5514,
+          -47.45411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114899,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          528.97003,
+          177.19052,
+          -87.56058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114900,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          352.00354,
+          588.7501,
+          97.35643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114901,
+        "id": "in_hlaalu_room_stairsl",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114902,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          512.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114903,
+        "id": "in_hlaalu_room_rail",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          383.99966,
+          256.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114904,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          255.9992,
+          127.99988,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114905,
+        "id": "in_hlaalu_room_door1",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114906,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          256.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114907,
+        "id": "furn_de_p_bench_03",
+        "temporary": true,
+        "translation": [
+          190.47208,
+          353.94757,
+          -99.0505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114908,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          1330.1833,
+          501.01443,
+          163.94707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114909,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          1329.5905,
+          559.47375,
+          152.64388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114910,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          1329.8201,
+          435.01343,
+          152.64388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114911,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          282.80597,
+          353.1696,
+          -122.434555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114912,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          464.3175,
+          610.7651,
+          -19.487602
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114913,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          1035.4766,
+          483.16772,
+          362.23502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5831884
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114914,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          1378.9127,
+          502.67316,
+          227.42728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114915,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          1093.6385,
+          139.06477,
+          243.5903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1250007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114916,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          927.87,
+          890.6158,
+          251.91168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114917,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          1011.79095,
+          195.14433,
+          -81.44432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883185
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114918,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          955.68665,
+          185.76213,
+          -73.870316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114919,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          1017.1537,
+          355.61743,
+          -96.92534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3331847
+        ],
+        "scale": 1.3100001,
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114920,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          1347.041,
+          356.047,
+          151.778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5742869
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114921,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          442.01254,
+          136.67056,
+          -16.53213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1500006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114922,
+        "id": "com_chest_02_v_clanler",
+        "temporary": true,
+        "translation": [
+          761.933,
+          544.139,
+          -101.087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2674775
+        ],
+        "owner": "clagius clanler",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114923,
+        "id": "light_de_lantern_09_177",
+        "temporary": true,
+        "translation": [
+          544.7301,
+          164.16144,
+          61.868652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114924,
+        "id": "light_de_candle_09",
+        "temporary": true,
+        "translation": [
+          1376.8262,
+          538.2567,
+          255.66235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114925,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          415.836,
+          564.463,
+          -91.077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "clagius clanler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114926,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          699.1706,
+          318.68475,
+          -123.11046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.66
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114927,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          697.3301,
+          315.1049,
+          -76.40832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114928,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          431.63788,
+          386.61526,
+          -39.260246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114929,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          524.5935,
+          173.07455,
+          -54.76126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114930,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          534.33496,
+          171.35664,
+          -54.76126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114931,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          535.9378,
+          182.58571,
+          -54.76126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114932,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          530.75995,
+          174.1489,
+          -54.76126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114933,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          524.8503,
+          184.90028,
+          -54.76126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 114934,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          539.5934,
+          175.58809,
+          -54.76126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Clagius Clanler: Camisero",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 12
+    },
+    "points": [
+      {
+        "location": [
+          280,
+          228,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          284,
+          462,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          603,
+          267,
+          -119
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          608,
+          473,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          839,
+          220,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          814,
+          477,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          945,
+          297,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1261,
+          248,
+          134
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1238,
+          506,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1036,
+          508,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          702,
+          222,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          490,
+          269,
+          -119
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYHQIA1AIYAAAAAQAAAAsAAwAAAAoCAAAABQYDAAAABAAAAAkIAAAABwUCAAAAAAIAAAAIAD+zgHxnZr2Sb2e+u6xnZj0AJA=="
+  }
+]

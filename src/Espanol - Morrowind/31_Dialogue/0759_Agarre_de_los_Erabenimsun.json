@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Agarre de los Erabenimsun",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "146942566425513340",
+    "prev_id": "",
+    "next_id": "2090914198831011425",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, te he dado El Agarre, un símbolo encantado de los Erabenimsun, de manera que todos puedan saber que te hemos nombrado Nerevarine y Campeón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 55;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2090914198831011425",
+    "prev_id": "146942566425513340",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí. Toma este símbolo encantado de los Erabenimsun, de manera que todos puedan saber que te hemos nombrado Nerevarine y Campeón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 50; \r\nJournal \"B4_KillWarLovers\" 55\r\nplayer->additem \"Seizing\" 1\r\nmodDisposition 10"
+  }
+]

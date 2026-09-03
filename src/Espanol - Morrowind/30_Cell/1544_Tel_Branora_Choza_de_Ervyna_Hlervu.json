@@ -1,0 +1,1034 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Branora, Choza de Ervyna Hlervu",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        1644823,
+        1061158912
+      ]
+    },
+    "water_height": -150.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        23,
+        25,
+        25,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 28028,
+        "id": "ervyna hlervu",
+        "temporary": false,
+        "translation": [
+          -90.23618,
+          -30.46647,
+          11.573387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28029,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          170.19,
+          169.457,
+          94.019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            119555.05,
+            -102575.9,
+            369.232
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.883505
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28030,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          26.178938,
+          111.09276,
+          83.41149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853978
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28031,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          -12.934868,
+          -105.28392,
+          104.7494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.241593
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28032,
+        "id": "crate_01",
+        "temporary": true,
+        "translation": [
+          -66.027245,
+          144.65259,
+          91.49608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8415928
+        ],
+        "scale": 0.5,
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28033,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          62.80413,
+          -116.963066,
+          39.592175
+        ],
+        "rotation": [
+          4.6999993,
+          3.383187,
+          3.7415931
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28034,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -71.69158,
+          143.46207,
+          115.42153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.441593
+        ],
+        "scale": 0.5,
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28035,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          239.11205,
+          11.805289,
+          29.665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7419121
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28036,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          239.71754,
+          -78.63439,
+          45.38414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28037,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          186.55519,
+          -115.62806,
+          76.57163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28038,
+        "id": "com_sack_02",
+        "temporary": true,
+        "translation": [
+          189.86711,
+          -68.40338,
+          37.972225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.225516
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28039,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -218.87576,
+          -44.600643,
+          45.084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.012389
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28040,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -213.58743,
+          -124.7671,
+          45.467148
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9955745
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28041,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          -214.15604,
+          -77.72513,
+          109.415405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123885
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28042,
+        "id": "light_de_lantern_02",
+        "temporary": true,
+        "translation": [
+          -195.66791,
+          -124.88946,
+          106.292366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123885
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28043,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -27.511818,
+          147.26805,
+          75.95935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853978
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28044,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          -246.65489,
+          6.5406833,
+          75.13011
+        ],
+        "rotation": [
+          0.0,
+          0.10000002,
+          2.3561945
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28045,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          210.26527,
+          -25.448654,
+          40.67714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1415935
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28046,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          4.7074924,
+          136.47614,
+          82.89187
+        ],
+        "rotation": [
+          1.4901161e-08,
+          6.0831857,
+          0.4685853
+        ],
+        "scale": 0.69000006,
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28047,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          5.586532,
+          136.31798,
+          77.954445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853978
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28048,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -11.105922,
+          124.07152,
+          77.31187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2685847
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28049,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -14.524682,
+          120.18846,
+          77.046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.16856
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28050,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          52.756145,
+          150.52974,
+          92.663445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853978
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28051,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          40.00892,
+          140.16211,
+          93.6654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853978
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28052,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -38.304146,
+          -99.07389,
+          17.441639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8415926
+        ],
+        "scale": 1.24,
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28053,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          1.9790299,
+          -119.764626,
+          17.306873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0415926
+        ],
+        "scale": 1.24,
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28054,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -22.329592,
+          -117.07781,
+          34.0988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.34159428
+        ],
+        "scale": 1.24,
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28055,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -106.31022,
+          -105.4782,
+          15.7198925
+        ],
+        "rotation": [
+          6.1831856,
+          2.9802322e-08,
+          5.541592
+        ],
+        "scale": 1.3000001,
+        "owner": "ervyna hlervu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28056,
+        "id": "In_De_Shack_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28057,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          120.30256,
+          -124.920586,
+          73.08923
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          1.0415943
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28058,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -150.82977,
+          -90.34367,
+          73.68591
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          5.9247813
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28059,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          -0.93165445,
+          135.1518,
+          43.44957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2685833
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28060,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          26.413363,
+          93.9685,
+          30.422169
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.168583
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28061,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -100.393265,
+          143.83371,
+          31.992512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853989
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28062,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          202.15211,
+          -101.98698,
+          200.71016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2415938
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28063,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          162.02077,
+          -53.523064,
+          207.03337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8415945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28064,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -65.64888,
+          86.02143,
+          238.52937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2415931
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28065,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -113.654236,
+          -8.959,
+          210.8283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4415917
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28066,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -59.115204,
+          79.06321,
+          194.759
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.941593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28067,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -34.979004,
+          60.3586,
+          199.88496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8415935
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28068,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -67.25505,
+          79.28893,
+          163.17287
+        ],
+        "rotation": [
+          0.65619427,
+          0.45840654,
+          4.712389
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28069,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -37.416225,
+          54.24414,
+          166.03862
+        ],
+        "rotation": [
+          2.3561945,
+          3.1415927,
+          4.712389
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28070,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -168.9539,
+          81.21021,
+          31.461208
+        ],
+        "rotation": [
+          0.20000002,
+          5.583186,
+          4.7831864
+        ],
+        "scale": 0.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28071,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -185.23846,
+          79.835175,
+          26.897457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28072,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -173.94101,
+          76.26455,
+          25.509422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.66
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28073,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          448.66095,
+          11.423863,
+          126.596344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28074,
+        "id": "Furn_De_Firepit_F",
+        "temporary": true,
+        "translation": [
+          -178.58014,
+          82.54623,
+          80.10502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28075,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          160.2606,
+          -58.16785,
+          201.63881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083185
+        ],
+        "scale": 1.1600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28076,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -56.16335,
+          139.68428,
+          107.49429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28077,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -63.60885,
+          147.02126,
+          107.93993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28078,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -80.705284,
+          -99.292915,
+          88.769745
+        ],
+        "rotation": [
+          0.0,
+          5.883186,
+          0.0
+        ],
+        "owner": "ervyna hlervu",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28079,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          -77.28214,
+          -136.7614,
+          -21.360338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Branora, Choza de Ervyna Hlervu",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          -57,
+          18,
+          13
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          38,
+          5,
+          13
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          170,
+          107,
+          12
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          127,
+          -24,
+          13
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYzQAAeAgAAAABAAIAAAADAgAAAAMAKwTMzHoARQ=="
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "consejo de Sul-Matuul",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "40578834989622568",
+    "prev_id": "",
+    "next_id": "63316775338521185",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En segundo lugar, te digo, busca el consejo de la Mujer Sabia Nibani Maesa, pues eres un Extranjero, e ignorante de las costumbres de nuestro pueblo. Nibani Maesa puede hablarte de las demás tribus, de sus costumbres y de sus ashkhans. Si no conoces estas cosas, cometerás muchos errores y malgastarás un tiempo precioso. Ese es mi consejo. Ahora, si deseas ser nombrado Nerevarine Urshilaku, podemos hablar de estas cosas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2_6_Incarnate\" >= 50;\r\r\nJournal \"B1_UnifyUrshilaku\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "63316775338521185",
+    "prev_id": "40578834989622568",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno. Primero, te haría una advertencia. Cuando seas nombrado 'Nerevarine,' debe correrse la voz y muchos deben oírlo. Tus enemigos lo oirán, y vendrán en busca de tu sangre. Y aquellos amigos que puedas tener entre las Grandes Casas, aquellos que tienen en cuenta las palabras del Templo, puede que olviden su afecto por tí. Si tienes negocios con la Gente de las Casas y el Templo, puede que desees acabar esos negocios primero, antes de ser nombrado 'Nerevarine.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2_6_Incarnate\" >= 50\r\nChoice \"Continúa.\" 1"
+  }
+]

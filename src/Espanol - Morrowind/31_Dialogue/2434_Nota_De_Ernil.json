@@ -1,0 +1,221 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Nota De Ernil",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1678212291273917501",
+    "prev_id": "",
+    "next_id": "31458209292949325837",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsiya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, gracias por la nota. Tsiya le echará de menos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_SkoomaCorpse",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_SkoomaCorpse",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31458209292949325837",
+    "prev_id": "1678212291273917501",
+    "next_id": "8172272613189828252",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsiya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ésto. Bien, en realidad era para un amigo... no importa. Gracias por traerla. Tsiya no logra comprender que te importe de quién es. De hecho, toma esto. Se suponía que estas cosas eran de Ernil cuando se las trajo a Tsiya.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "apparatus_a_spipe_tsiya",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "AddTopic \"Pipa de skooma\"\r\nJournal \"MV_SkoomaCorpse\" 20\r\nRemoveItem \"Gold_001\" 50\r\nAddItem \"Apparatus_A_Spipe_Tsiya\" 1\r\nPlayer->RemoveItem \"Apparatus_A_Spipe_Tsiya\" 1\r\nPlayer->AddItem \"Gold_001\" 50\r\nRemoveItem \"Ingred_Moon_Sugar_01\" 10\r\nPlayer->AddItem \"Ingred_Moon_Sugar_01\" 10\r\nAddItem \"bk_notefromernil\" 1\r\nPlayer->RemoveItem \"bk_notefromernil\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8172272613189828252",
+    "prev_id": "31458209292949325837",
+    "next_id": "2186131443169943633",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsiya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, bueno, es una lástima que no recogieses esa pipa de skooma. No necesitar recubrir el skooma es lo que era. Tsiya estaba esperando con ansia conseguir su pipa. Bueno, gracias por la información.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "apparatus_a_spipe_tsiya",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "AddTopic \"Pipa de skooma\"\r\nPlayer->RemoveItem \"bk_notefromernil\" 1\r\nJournal \"MV_SkoomaCorpse\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2186131443169943633",
+    "prev_id": "8172272613189828252",
+    "next_id": "25959573123342439",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsiya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Nada? Bueno, gracias por las noticias, de todos modos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SkoomaCorpse\" 30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25959573123342439",
+    "prev_id": "2186131443169943633",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsiya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes una nota de Ernil para Tsiya? Éso es raro... Tsiya le esperaba en cualquier momento. ¿Está muerto? Oh, no. Ernil era un buen hombre, y siempre negoció honestamente. Tsiya no supone que encontraste algo que podría ser una entrega para Tsiya, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SkoomaCorpse",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SkoomaCorpse\" 10\r\nChoice \"Sí, había algo en el cuerpo que podría pertenecerte.\" 1 \"No, no encontré nada.\" 2"
+  }
+]

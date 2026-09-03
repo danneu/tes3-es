@@ -1,0 +1,305 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "agente del Censo e Impuestos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28811203441048816615",
+    "prev_id": "",
+    "next_id": "1234593522213711061",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Olvidémoslo. Haz tus preguntas sobre el culto Nerevarine y el culto de la Sexta Casa.",
+    "filters": [
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1234593522213711061",
+    "prev_id": "28811203441048816615",
+    "next_id": "16608427191415567",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Addhiranirr todavía piensa que eres un imbécil por venderla a un agente del Censo e Impuestos, pero eres amigo de Caius, así que Addhiranirr te hablará del culto Nerevarine y del culto de la Sexta Casa.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 53
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16608427191415567",
+    "prev_id": "1234593522213711061",
+    "next_id": "8622962508027069",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes algo de descaro, y también posees una gran estupidez, si piensas que puedes hacer el favor a Addhiranirr de venderla a un agente del Censo e Impuestos, y después creer que Addhiranirr te hablará del culto Nerevarine, del culto de la Sexta Casa o de cualquier otra cosa.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 53
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 56"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8622962508027069",
+    "prev_id": "16608427191415567",
+    "next_id": "2900425863387918950",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿De veras? ¿Has hecho que el agente se marche? Un buen truco. Y Addhiranirr no te pregunta cómo haces este truco, porque Addhiranirr no quiere saberlo. Pero ahora Addhiranirr se siente bastante bien y encantada de hablarte sobre el culto Nerevarine y el culto de la Sexta Casa. Adelante. Haz tus preguntas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2900425863387918950",
+    "prev_id": "8622962508027069",
+    "next_id": "10835105092190023105",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es que tienes los oídos llenos de cera? Dije que si quieres que Addhiranirr te ayude tienes que librarte de este agente que me está molestando.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10835105092190023105",
+    "prev_id": "2900425863387918950",
+    "next_id": "16294204612762225999",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No los conoces? Son recaudadores de los tributos y tarifas del Emperador. Y el Emperador ha ilegalizado el comercio con muchas cosas, como artefactos Dwemer y ebano, y un agente del Censo e Impuestos disfrutará comportándose como una alimaña con tales cosas. Por varias razones, un agente del Censo e Impuestos no es la persona preferida de Addhiranirr. Si quieres que Addhiranirr te ayude, haz que se largue el mal agente. Entonces ella te contará cosas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16294204612762225999",
+    "prev_id": "10835105092190023105",
+    "next_id": "626924454268633953",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "adaves therayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Son recaudadores de impuestos Imperiales. Buscan contrabandistas y morosos que no pagan sus impuestos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "626924454268633953",
+    "prev_id": "16294204612762225999",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sevisa teran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Censo e Impuestos es la agencia Imperial que recauda los impuestos y tarifas. Ya sabes... el recaudador de impuestos. Sus agentes también investigan a contrabandistas y demás fraudes tributarios.",
+    "filters": [],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,257 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "dama en apuros",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12161210882806818215",
+    "prev_id": "",
+    "next_id": "10718714332459322",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "synette jeline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Simplemente tengo que recuperar mi anillo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_LostRing",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_LostRing",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10718714332459322",
+    "prev_id": "12161210882806818215",
+    "next_id": "2111824053142022912",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "synette jeline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ¡gracias! Cuando termine de bailar esta tarde, quizás podamos reunirnos y... discutir tu gratificación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MV_LostRing 20\r\nset doneHighSign to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2111824053142022912",
+    "prev_id": "10718714332459322",
+    "next_id": "46087484445213878",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "synette jeline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Oh, gracias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MV_LostRing 20\r\nset doneHighSign to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "46087484445213878",
+    "prev_id": "2111824053142022912",
+    "next_id": "596317461978117401",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "synette jeline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmmm. Bueno, gracias de todas formas. Comprendo que estés ocupado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal MV_LostRing 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "596317461978117401",
+    "prev_id": "46087484445213878",
+    "next_id": "72512298825893521",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "synette jeline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, Se me cayó el anillo y por lo que parece no puedo encontrarlo. Creo que debió haber rodado hasta esta charca, pero no puedo meterme ahí porque me esperan en Gnisis pronto. Ya ves, soy... una bailarina privada... y puede que no huela muy bien si me meto en esa repulsiva agua cenagosa, ¿verdad? ¿Lo cogerías por mí? El agua no es muy profunda y estaría muy agradecida y en deuda contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sería un placer.\" 1 \"No puedo ayudarte.\" 2\r\nJournal MV_LostRing 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72512298825893521",
+    "prev_id": "596317461978117401",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "synette jeline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, se me cayó el anillo y no consigo encontrarlo. Creo que tiene que haber caído rodando a esta charca de aquí, pero no puedo meterme dentro porque me esperan en el torreón en breve. Ya ves, soy una... bailarina... y no creo que huela muy bien empapada de esa cenagosa agua. ¿Lo buscarías por mí? Estaría en deuda contigo por siempre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Claro.\" 1 \"Lo siento, no es tu día de suerte.\" 2\r\nJournal MV_LostRing 10"
+  }
+]

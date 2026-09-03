@@ -1,0 +1,425 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Soscean",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10541199391256511709",
+    "prev_id": "",
+    "next_id": "186611130882606453",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Da igual. Has dejado claro que no tienes intención de ayudar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "186611130882606453",
+    "prev_id": "10541199391256511709",
+    "next_id": "134416150162520005",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No pienses más en ello. Se lo merecía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "134416150162520005",
+    "prev_id": "186611130882606453",
+    "next_id": "3030626921851513810",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pocos tienen el coraje de hacer lo que está bien, y mucho menos cuando todos están en su contra. Tú, %PCName, has hecho lo correcto, y por eso yo... nosotros te alabamos. Ahora, hablemos de como puedes asistirnos una vez más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3030626921851513810",
+    "prev_id": "134416150162520005",
+    "next_id": "7589166132136624151",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo... me temo que no lo entiendo. Nos hiciste este favor, ¿y ahora quieres quedarte los objetos? Sin duda no puedo pagarte por una tarea que no has completado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7589166132136624151",
+    "prev_id": "3030626921851513810",
+    "next_id": "1502129587325836",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, fantástico. Ahora estos útiles pueden utilizarse para liberar a Mournhold del yugo del opresor... suena raro, ¿no crees? Aquí tienes tu pago, %PCName, y que sepas que tienes mi gratitud. Si todavía quieres asistirnos, desde luego, hay más que puede hacerse...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "ebony shortsword_soscean",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "ebony_cuirass_soscean",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"ebony shortsword_soscean\" 1\r\nplayer->removeitem \"ebony_cuirass_soscean\" 1\r\nadditem \"ebony shortsword_soscean\" 1\r\nadditem \"ebony_cuirass_soscean\" 1\r\nplayer->additem \"gold_001\" 5000\r\nJournal MS_Warlords 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1502129587325836",
+    "prev_id": "7589166132136624151",
+    "next_id": "1758178803207826583",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me temo que no le veo la gracia a la situación. Me dices que Soscean está muerto, ¿pero no tienes nada para mí? Quizá debrías replantearte el hacer ese tipo de chistes. Sólo tráeme lo que te he pedido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1758178803207826583",
+    "prev_id": "1502129587325836",
+    "next_id": "1869187861091729233",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Así que Soscean no se fue callado, eh? Como he dicho, no se le echará de menos. Y bien, ¿donde están esos objetos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Soscean",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice: \"Aquí están.\" 3 \"Me quedo quedo los objetos.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1869187861091729233",
+    "prev_id": "1758178803207826583",
+    "next_id": "8233307532019519371",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se merece cualquier cosa que le ocurra, te lo aseguro. Él no es importante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8233307532019519371",
+    "prev_id": "1869187861091729233",
+    "next_id": "2929819171493218297",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Aunque la idea pueda parecer desagradable en principio, te aseguro que nos estás haciendo un favor a todos, %PCName. Y, por supuesto, hay dinero para alivianar el peso de la culpa, en caso de que ese sea tu problema... Tráeme su espada y coraza, el dinero es todo tuyo. Posiblemente lo encuentres perdiendo el tiempo en ese condenado bar, es lo normal en él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_Warlords 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2929819171493218297",
+    "prev_id": "8233307532019519371",
+    "next_id": "31982486641431909",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Qué, ¿demasiada timidez para este desafío? Muy bien, %PCName. Entonces te sugiero que no vuelvas aquí. Y no le digas a nadie dónde estamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal MS_Warlords 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31982486641431909",
+    "prev_id": "2929819171493218297",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, estoy seguro de que lo has visto, pavoneándose por ahí como si fuera el mismísimo Lord Vivec. Por supuesto, nadie menciona las cosas horribles que ha hecho para llegar donde ha llegado. ¿Y para qué? Es simplemente otro noble, otro inútil más en Mourhold. Pero las herramientas que ha empleado para pisar sobre los demás y llegar donde ahora está... Mournhold sí que tiene uso para ELLAS. De hecho, yo tengo uso para ellas. ¿Las conseguirías para mi?",
+    "filters": [],
+    "script_text": "Choice: \"Sí, las conseguiré.\" 1 \"No, no quiero tener nada que ver con esto.\" 2"
+  }
+]

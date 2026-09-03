@@ -1,0 +1,1392 @@
+[
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "CharGen Exit Door",
+    "name": "Puerta de Madera",
+    "script": "CharGenDoorExitCaptain",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "CharGen_cabindoor",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Ex_DE_ship_door.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "CharGen_ship_trapdoor",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Ex_DE_ship_trapdoor.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "Ex_Cave_Door_01_Koal",
+    "name": "Puerta de Cueva",
+    "script": "",
+    "mesh": "d\\Ex_Cave_Door_01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_DE_ship_cabindoor",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Ex_DE_ship_door.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_Dae_door_static",
+    "name": "Puerta Bloqueada de Anudnabia",
+    "script": "blockedDoor",
+    "mesh": "d\\Ex_DAE_door_load_oval.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_De_SN_Gate",
+    "name": "Entrada del Censo e Impuestos",
+    "script": "",
+    "mesh": "x\\Ex_De_SN_Gate.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_De_Shack_Door",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "x\\Ex_De_Shack_Door.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_V_cantondoor_01",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_V_cantondoor_01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_V_palace_grate_02",
+    "name": "Verja Suelta",
+    "script": "",
+    "mesh": "d\\Ex_V_palace_grate_02.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_imp_loaddoor_02",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_imp_loaddoor_02.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_redoran_hut_01_a",
+    "name": "Puerta de Cabaña",
+    "script": "",
+    "mesh": "d\\Ex_redoran_hut_01_a.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "In_DE_LLshipdoor_Large",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\In_DE_LLshipdoor_Large.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "In_De_Shack_Trapdoor",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "i\\In_De_Shack_Trapdoor.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "In_De_Shack_Trapdoor_01",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "i\\In_De_Shack_Trapdoor_01.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "In_Hlaalu_Door_01",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "i\\In_Hlaalu_Door_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "In_impsmall_d_hidden_01",
+    "name": "Puerta Secreta",
+    "script": "",
+    "mesh": "d\\In_impsmall_d_hidden_01.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "Rent_Ghost_Dusk_Door",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\In_velothismall_ndoor_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Velothi_Sewer_Door",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "f\\Velothi_Sewer_Door.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "chargen customs door",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "chargen door captain",
+    "name": "Puerta de Madera",
+    "script": "CharGenDoorEnterCaptain",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "chargen door exit",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "chargen door hall",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\In_C_door_wood_square.nif",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "chargen_shipdoor",
+    "name": "Escotilla",
+    "script": "CharGenCustomsDoor",
+    "mesh": "d\\in_de_shipdoor_toplevel.nif",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "chargendoorjournal",
+    "name": "Puerta de Madera",
+    "script": "CharGenJournalMessage",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "clutter_whouse_door_01",
+    "name": "Bébeme",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_05.nif",
+    "open_sound": "Drink",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "clutter_whouse_door_02",
+    "name": "Cómeme",
+    "script": "",
+    "mesh": "m\\Gold_001.nif",
+    "open_sound": "Swallow",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "door_cavern_doors00",
+    "name": "Puerta Vieja",
+    "script": "",
+    "mesh": "d\\door_cavern_doors00.nif",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "door_cavern_doors10",
+    "name": "Una Raída Puerta de Cueva",
+    "script": "",
+    "mesh": "d\\door_cavern_doors10.nif",
+    "open_sound": "Wooden Door Open 1",
+    "close_sound": "Wooden Door Close 1"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "door_cavern_doors20",
+    "name": "Puerta de Piedra de Cueva",
+    "script": "",
+    "mesh": "d\\door_cavern_doors20.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "door_cavern_vassir_un",
+    "name": "Una Raída Puerta de Cueva",
+    "script": "doorVassirDidanat",
+    "mesh": "d\\door_cavern_doors10.nif",
+    "open_sound": "Wooden Door Open 1",
+    "close_sound": "Wooden Door Close 1"
+  },
+  {
+    "type": "Door",
+    "flags": "BLOCKED",
+    "id": "door_dwrv_double00",
+    "name": "Puerta Dwemer Pesada",
+    "script": "",
+    "mesh": "d\\door_dwrv_double00.nif",
+    "open_sound": "Dwemer Door Open",
+    "close_sound": "Dwemer Door Close"
+  },
+  {
+    "type": "Door",
+    "flags": "BLOCKED",
+    "id": "door_dwrv_double01",
+    "name": "Puerta Dwemer Pesada",
+    "script": "",
+    "mesh": "d\\door_dwrv_double01.nif",
+    "open_sound": "Dwemer Door Open",
+    "close_sound": "Dwemer Door Close"
+  },
+  {
+    "type": "Door",
+    "flags": "BLOCKED",
+    "id": "door_dwrv_inner00",
+    "name": "Puerta de Hierro y Acero",
+    "script": "",
+    "mesh": "d\\door_dwrv_inner00.nif",
+    "open_sound": "Dwemer Door Open",
+    "close_sound": "Dwemer Door Close"
+  },
+  {
+    "type": "Door",
+    "flags": "BLOCKED",
+    "id": "door_dwrv_load00",
+    "name": "Puertas d Hierro y Acero Dwemer",
+    "script": "",
+    "mesh": "d\\door_dwrv_load00.NIF",
+    "open_sound": "Dwemer Door Open",
+    "close_sound": "Dwemer Door Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "door_dwrv_loaddown00",
+    "name": "Puerta Dwemer Raída",
+    "script": "",
+    "mesh": "d\\door_dwrv_loaddown00.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Dwemer Door Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "door_dwrv_loadup00",
+    "name": "Puerta Dwemer Raída",
+    "script": "",
+    "mesh": "d\\door_dwrv_loadup00.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Dwemer Door Close"
+  },
+  {
+    "type": "Door",
+    "flags": "BLOCKED",
+    "id": "door_dwrv_main00",
+    "name": "Puerta Grande Dwemer de Hierro",
+    "script": "",
+    "mesh": "d\\door_dwrv_main00.nif",
+    "open_sound": "Dwemer Door Open",
+    "close_sound": "Dwemer Door Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_ashl_door_01",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "x\\Ex_Ashl_Door_01.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_ashl_door_02",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "x\\Ex_Ashl_Door_02.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_cave_door_01",
+    "name": "Puerta de Cueva",
+    "script": "",
+    "mesh": "d\\Ex_Cave_Door_01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "BLOCKED",
+    "id": "ex_common_door_01",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_common_door_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_common_door_balcony",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_common_door_balcony.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_dae_door_load_oval",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Ex_DAE_door_load_oval.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_de_ship_trapdoor",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "d\\Ex_DE_ship_trapdoor.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_emp_tower_01_a",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_emp_tower_01_a.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_emp_tower_01_b",
+    "name": "Trampilla de Madera",
+    "script": "",
+    "mesh": "d\\Ex_emp_tower_01_b.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_h_pcfort_exdoor_ 01",
+    "name": "Puerta",
+    "script": "Strong1_Complete",
+    "mesh": "d\\Hlaalu_loaddoor_ 01.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_h_pcfort_exdoor_ 02",
+    "name": "Puerta",
+    "script": "Strong2_Complete",
+    "mesh": "d\\Hlaalu_loaddoor_ 01.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_h_pcfort_exdoor_ 03",
+    "name": "Puerta",
+    "script": "Strong3_Complete",
+    "mesh": "d\\Hlaalu_loaddoor_ 01.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_h_pcfort_exdoor_ 03-3",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Hlaalu_loaddoor_ 01.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_h_pcfort_trapdoor_01-2",
+    "name": "Puerta",
+    "script": "Strong2_Complete",
+    "mesh": "d\\Ex_H_trapdoor_01.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_h_trapdoor_01",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "d\\Ex_H_trapdoor_01.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_imp_loaddoor_01",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_imp_loaddoor_01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_imp_loaddoor_03",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_imp_loaddoor_03.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_nord_door_01",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_nord_door_01-back",
+    "name": "Puerta de Atrás",
+    "script": "",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_nord_door_02",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_nord_door_02.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_r_pcfort_d_01",
+    "name": "Puerta de Cabaña",
+    "script": "Strong1_Complete",
+    "mesh": "d\\Ex_redoran_hut_01_a.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_r_pcfort_d_01-2",
+    "name": "Puerta de Cabaña",
+    "script": "Strong2_Complete",
+    "mesh": "d\\Ex_redoran_hut_01_a.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_r_pcfort_d_01-3",
+    "name": "Puerta de Cabaña",
+    "script": "Strong3_Complete",
+    "mesh": "d\\Ex_redoran_hut_01_a.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_r_pcfort_d_02",
+    "name": "Trampilla",
+    "script": "Strong2_Complete",
+    "mesh": "d\\Ex_R_trapdoor_01.nif",
+    "open_sound": "",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_r_trapdoor_01",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "d\\Ex_R_trapdoor_01.nif",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_redoran_barracks_door",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_Redoran_barracks_01_a.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_t_door_01",
+    "name": "Puerta de Madera y Hierro",
+    "script": "",
+    "mesh": "d\\Ex_T_door_01.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_t_door_01_pc_hold_a",
+    "name": "Puerta",
+    "script": "Strong2_Complete",
+    "mesh": "d\\Ex_T_door_01.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_t_door_01_pc_hold_b",
+    "name": "Puerta",
+    "script": "Strong3_Complete",
+    "mesh": "d\\Ex_T_door_01.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_t_door_02",
+    "name": "Puerta de Bronce",
+    "script": "",
+    "mesh": "d\\Ex_T_door_02.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_t_door_02_pc_hold_a",
+    "name": "Puerta",
+    "script": "Strong2_Complete",
+    "mesh": "d\\Ex_T_door_02.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_t_door_02_pc_hold_b",
+    "name": "Puerta",
+    "script": "Strong3",
+    "mesh": "d\\Ex_T_door_02.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_t_door_slavepod_01",
+    "name": "Puerta de Esclavo",
+    "script": "",
+    "mesh": "d\\Ex_T_door_slavepod_01.nif",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_t_door_sphere_01",
+    "name": "Corredor Giratorio",
+    "script": "",
+    "mesh": "d\\Ex_T_door_sphere_01.nif",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_t_door_stone_large",
+    "name": "Puerta de Piedra",
+    "script": "",
+    "mesh": "d\\Ex_T_door_stone_large.nif",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_v_palace_grate_01",
+    "name": "Verja",
+    "script": "",
+    "mesh": "d\\Ex_V_palace_grate_01.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_velothi_loaddoor_01",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_Velothi_loaddoor_01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_velothi_loaddoor_02",
+    "name": "Puerta de Madera Robusta",
+    "script": "",
+    "mesh": "d\\Ex_Velothi_loaddoor_02.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_velothicave_door_01",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_velothi_entrance_01_a.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_velothicave_door_03",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_velothi_entrance_03_a.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_vivec_grate_01",
+    "name": "Verja",
+    "script": "",
+    "mesh": "d\\Ex_Vivec_grate_01.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "hlaal_loaddoor_01",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Hlaalu_loaddoor_ 01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "hlaalu_loaddoor_ 02",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Hlaalu_loaddoor_ 02.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "hlaalu_loaddoor_ 02_balyn",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Hlaalu_loaddoor_ 02.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_ar_door_01",
+    "name": "Escotilla de Madera",
+    "script": "",
+    "mesh": "d\\In_AR_door_01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_ashl_door_01",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "i\\In_Ashl_Door_01.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_ashl_door_02",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "i\\In_Ashl_Door_02.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_ashl_door_02_sha",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "i\\In_Ashl_Door_02.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_c_door_arched",
+    "name": "Puerta Con Arco Robusta",
+    "script": "",
+    "mesh": "d\\In_C_door_arched.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_c_door_wood_square",
+    "name": "Puerta de Madera Reforzada",
+    "script": "",
+    "mesh": "d\\In_C_door_wood_square.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_ci_door_01",
+    "name": "Puerta Grande de Piedra",
+    "script": "CavernIncarnateDoor",
+    "mesh": "d\\In_CI_door_01.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_ci_door_01_indoor",
+    "name": "Puerta Grande de Piedra",
+    "script": "",
+    "mesh": "d\\In_CI_door_01.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_com_trapbottom_01",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "i\\In_com_trapbottom_01.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_com_traptop_01",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "i\\In_com_traptop_01.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_dae_door_01",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\In_DAE_door_01.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_de_shack_door",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "i\\In_De_Shack_Door.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_de_ship_cabindoor",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\In_DE_cabindoor.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_de_shipdoor_toplevel",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\in_de_shipdoor_toplevel.nif",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_h_trapdoor_01",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "d\\In_H_trapdoor_01.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_hlaalu_door",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\In_Hlaalu_Door.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_hlaalu_loaddoor_01",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "i\\In_Hlaalu_LoadDoor_01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_hlaalu_loaddoor_02",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "i\\In_Hlaalu_LoadDoor_02.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_impsmall_d_cave_01",
+    "name": "Puerta de Madera con Arco",
+    "script": "",
+    "mesh": "d\\In_impsmall_d_cave_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_impsmall_door_01",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\In_impsmall_door_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_impsmall_door_01_shrine",
+    "name": "Puerta de Santuario Imperial",
+    "script": "",
+    "mesh": "d\\In_impsmall_door_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_impsmall_door_jail_01",
+    "name": "Puerta de Celda",
+    "script": "",
+    "mesh": "d\\In_impsmall_door_jail_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_impsmall_loaddoor_01",
+    "name": "Puerta de Madera con Arco",
+    "script": "",
+    "mesh": "d\\In_impsmall_loaddoor_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_impsmall_trapdoor_01a",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "i\\In_impsmall_trapdoor_01.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_r_s_door_01",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\In_R_S_door_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_r_trapdoor_01",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "d\\In_R_trapdoor_01.nif",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_redoran_barrack_door",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\in_redoran_barrackdoor_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_redoran_hut_door_01",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\in_redoran_hut_door_01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_redoran_ladder_01",
+    "name": "Escalera",
+    "script": "",
+    "mesh": "i\\In_redoran_ladder_01.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_strong_vaultdoor00",
+    "name": "Puerta de Madera Robusta",
+    "script": "",
+    "mesh": "d\\in_strong_vaultdoor00.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "in_strong_vaultdoor_tela_UNIQUE",
+    "name": "Puerta de Madera Robusta",
+    "script": "",
+    "mesh": "d\\in_strong_vaultdoor00.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_t_door_small",
+    "name": "Puerta Dorada",
+    "script": "",
+    "mesh": "d\\In_T_door_small.nif",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_t_door_small_load",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\In_T_door_small_load.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_t_housepod_door_exit",
+    "name": "Puerta Redonda Pequeña",
+    "script": "",
+    "mesh": "d\\In_T_housepod_door_exit.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_t_l_door_01",
+    "name": "Puerta Redonda Grande",
+    "script": "",
+    "mesh": "d\\In_T_L_door_01.nif",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_t_s_plain_door",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\In_T_S_plain_door.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_v_s_jaildoor_01",
+    "name": "Puerta de Celda",
+    "script": "",
+    "mesh": "d\\In_V_S_jaildoor_01.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "BLOCKED",
+    "id": "in_v_s_jaildoor_frelene",
+    "name": "Puerta de Celda",
+    "script": "freleneCellDoor",
+    "mesh": "d\\In_V_S_jaildoor_01.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_v_s_trapdoor_01",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "d\\In_V_S_trapdoor_01.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_v_s_trapdoor_02",
+    "name": "Trampilla",
+    "script": "",
+    "mesh": "d\\In_V_S_trapdoor_02.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_velothismall_ndoor_01",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\In_velothismall_ndoor_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "in_velothismall_ndoor_01_jeanne",
+    "name": "Puerta de Madera",
+    "script": "jeannedoorScript",
+    "mesh": "d\\In_velothismall_ndoor_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "in_velothismall_ndoor_agrippina",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\In_velothismall_ndoor_01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "in_vivec_grate_door_01",
+    "name": "Verja Suelta",
+    "script": "",
+    "mesh": "d\\In_Vivec_grate_01.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "pelagiad_halfway_room",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_C_door_wood_square.nif",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_balmora_council_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_Hlaalu_Door.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_balmora_eight_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_Hlaalu_Door.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_balmora_lucky_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_Hlaalu_Door.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_balmora_south_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_Hlaalu_Door.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_caldera_shenk_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_C_door_arched.nif",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_ebon_six_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_C_door_wood_square.nif",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_maargan_andus_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_R_S_door_01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_vivec_black_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_velothismall_ndoor_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_vivec_flower_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_velothismall_ndoor_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "rent_vivec_lizard_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_velothismall_ndoor_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "smora_fara_door",
+    "name": "Puerta de Habitación",
+    "script": "",
+    "mesh": "d\\In_T_S_plain_door.nif",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "vivec_grate_door_02",
+    "name": "Verja Suelta",
+    "script": "",
+    "mesh": "d\\In_Vivec_grate_01.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  }
+]

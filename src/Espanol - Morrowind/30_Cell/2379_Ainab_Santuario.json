@@ -1,0 +1,3739 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ainab, Santuario",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER",
+      "grid": [
+        1381389,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        13,
+        20,
+        21,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 146461,
+        "id": "ash_slave",
+        "temporary": false,
+        "translation": [
+          5457.1304,
+          6068.9473,
+          188.72841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146462,
+        "id": "corprus_stalker",
+        "temporary": false,
+        "translation": [
+          5534.9824,
+          3911.3813,
+          185.12825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146463,
+        "id": "dreamer",
+        "temporary": false,
+        "translation": [
+          5639.068,
+          4858.209,
+          129.87402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146464,
+        "id": "dreamer_02",
+        "temporary": false,
+        "translation": [
+          4535.274,
+          4045.9514,
+          174.55664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146465,
+        "id": "dreamer_f_01",
+        "temporary": false,
+        "translation": [
+          4725.845,
+          4665.1924,
+          195.29102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146466,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          6718.817,
+          4159.895,
+          224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0200001,
+        "destination": {
+          "translation": [
+            -512.0,
+            4640.0,
+            -1312.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Ainab"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146467,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          3261.4863,
+          3853.9622,
+          287.2264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4876084
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146468,
+        "id": "ingred_6th_corprusmeat_01",
+        "temporary": true,
+        "translation": [
+          3984.5754,
+          3998.697,
+          216.33984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8707957
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146469,
+        "id": "ingred_6th_corprusmeat_02",
+        "temporary": true,
+        "translation": [
+          3992.217,
+          4006.51,
+          209.65039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146470,
+        "id": "ingred_6th_corprusmeat_03",
+        "temporary": true,
+        "translation": [
+          4019.027,
+          4026.5627,
+          206.44727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146471,
+        "id": "ingred_6th_corprusmeat_04",
+        "temporary": true,
+        "translation": [
+          4026.518,
+          4032.66,
+          219.49902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146472,
+        "id": "ingred_6th_corprusmeat_03",
+        "temporary": true,
+        "translation": [
+          3981.2686,
+          3686.5476,
+          183.52441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146473,
+        "id": "ingred_6th_corprusmeat_04",
+        "temporary": true,
+        "translation": [
+          3975.7168,
+          3694.451,
+          196.57617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146474,
+        "id": "light_6th_brazier",
+        "temporary": true,
+        "translation": [
+          3895.1172,
+          4013.3728,
+          117.27637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1704029
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146475,
+        "id": "active_6th_bell_01",
+        "temporary": true,
+        "translation": [
+          5762.2227,
+          3599.5715,
+          216.4634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.034487724
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146476,
+        "id": "active_6th_bell_02",
+        "temporary": true,
+        "translation": [
+          5710.668,
+          3600.889,
+          220.68312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.051941395
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146477,
+        "id": "active_6th_bell_06",
+        "temporary": true,
+        "translation": [
+          5538.686,
+          3605.0608,
+          229.32277
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.087610245
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146478,
+        "id": "active_6th_bell_05",
+        "temporary": true,
+        "translation": [
+          5577.2783,
+          3603.924,
+          227.7798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.087610245
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146479,
+        "id": "active_6th_bell_04",
+        "temporary": true,
+        "translation": [
+          5617.3145,
+          3598.842,
+          225.81398
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1707976
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146480,
+        "id": "active_6th_bell_03",
+        "temporary": true,
+        "translation": [
+          5662.097,
+          3601.552,
+          223.20851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.087610245
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146481,
+        "id": "6th bell hammer",
+        "temporary": true,
+        "translation": [
+          5501.144,
+          3614.5913,
+          209.9181
+        ],
+        "rotation": [
+          4.483186,
+          5.8831854,
+          3.1831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146482,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          3281.1152,
+          3866.5588,
+          287.50278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4876084
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146483,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          3260.4272,
+          3886.7847,
+          287.119
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.38761008
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146484,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          3281.2104,
+          3876.199,
+          286.84262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.38761008
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146485,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          3252.7588,
+          3859.8755,
+          287.45883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.58761
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146486,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          3251.7947,
+          3883.1743,
+          287.18246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.58761
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146487,
+        "id": "ingred_6th_corprusmeat_07",
+        "temporary": true,
+        "translation": [
+          3505.1338,
+          3880.6458,
+          192.5115
+        ],
+        "rotation": [
+          1.6000013,
+          1.2,
+          5.970795
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146488,
+        "id": "ingred_6th_corprusmeat_07",
+        "temporary": true,
+        "translation": [
+          3519.8047,
+          3882.619,
+          194.1619
+        ],
+        "rotation": [
+          5.3831863,
+          0.0,
+          2.7707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146489,
+        "id": "ingred_6th_corprusmeat_07",
+        "temporary": true,
+        "translation": [
+          3519.5986,
+          3868.3708,
+          192.66776
+        ],
+        "rotation": [
+          1.2000014,
+          0.0,
+          6.070796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146490,
+        "id": "light_6th_brazier",
+        "temporary": true,
+        "translation": [
+          3889.018,
+          3668.7175,
+          94.10742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9704029
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146491,
+        "id": "ingred_6th_corprusmeat_01",
+        "temporary": true,
+        "translation": [
+          4006.628,
+          3650.2112,
+          193.41699
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37079626
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146492,
+        "id": "ingred_6th_corprusmeat_02",
+        "temporary": true,
+        "translation": [
+          3999.375,
+          3658.3865,
+          186.72852
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146493,
+        "id": "ingred_6th_corprusmeat_05",
+        "temporary": true,
+        "translation": [
+          5656.28,
+          3821.7485,
+          196.68195
+        ],
+        "rotation": [
+          4.883186,
+          0.19999997,
+          2.620796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146494,
+        "id": "ingred_6th_corprusmeat_06",
+        "temporary": true,
+        "translation": [
+          5651.9917,
+          3889.0127,
+          186.39975
+        ],
+        "rotation": [
+          2.1,
+          0.0,
+          2.4207957
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146495,
+        "id": "ingred_6th_corprusmeat_07",
+        "temporary": true,
+        "translation": [
+          5662.1357,
+          3871.2146,
+          198.76694
+        ],
+        "rotation": [
+          5.3831863,
+          0.0,
+          4.1207967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146496,
+        "id": "ingred_6th_corprusmeat_05",
+        "temporary": true,
+        "translation": [
+          5638.6104,
+          3803.9504,
+          199.59506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4207968
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146497,
+        "id": "ingred_6th_corprusmeat_06",
+        "temporary": true,
+        "translation": [
+          5647.334,
+          3853.5657,
+          189.388
+        ],
+        "rotation": [
+          2.1,
+          0.0,
+          2.4207957
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146498,
+        "id": "ingred_6th_corprusmeat_07",
+        "temporary": true,
+        "translation": [
+          5662.539,
+          3848.4495,
+          191.35577
+        ],
+        "rotation": [
+          5.3831863,
+          0.0,
+          2.4207957
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146499,
+        "id": "ingred_6th_corprusmeat_05",
+        "temporary": true,
+        "translation": [
+          5639.6304,
+          3899.5068,
+          196.91342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7207965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146500,
+        "id": "ingred_6th_corprusmeat_06",
+        "temporary": true,
+        "translation": [
+          5636.8584,
+          3834.2793,
+          193.12726
+        ],
+        "rotation": [
+          2.1,
+          0.0,
+          3.2207956
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146501,
+        "id": "ingred_6th_corprusmeat_06",
+        "temporary": true,
+        "translation": [
+          5641.2837,
+          3873.4382,
+          190.6966
+        ],
+        "rotation": [
+          1.2168139,
+          1.9000002,
+          2.4207957
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146502,
+        "id": "ingred_6th_corprusmeat_06",
+        "temporary": true,
+        "translation": [
+          5654.9517,
+          3798.4763,
+          193.12756
+        ],
+        "rotation": [
+          2.099631,
+          0.0,
+          5.321535
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146503,
+        "id": "in_mudcave_02",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4352.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146504,
+        "id": "in_mudcave2_s_05",
+        "temporary": true,
+        "translation": [
+          6656.0,
+          4352.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146505,
+        "id": "in_mudcave4_s_00",
+        "temporary": true,
+        "translation": [
+          5632.0,
+          4352.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146506,
+        "id": "in_mudcave_05",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3840.0002,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146507,
+        "id": "in_mudcave_07",
+        "temporary": true,
+        "translation": [
+          5632.0,
+          4352.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146508,
+        "id": "in_mudboulder00",
+        "temporary": true,
+        "translation": [
+          4479.247,
+          3780.1404,
+          154.82031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146509,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5472.0,
+          5080.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146510,
+        "id": "in_mudcave_stal00",
+        "temporary": true,
+        "translation": [
+          4321.347,
+          5223.3057,
+          1070.9785
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146511,
+        "id": "in_mudcave_stal10",
+        "temporary": true,
+        "translation": [
+          4418.394,
+          4798.093,
+          917.83203
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146512,
+        "id": "in_mudcave_stal20",
+        "temporary": true,
+        "translation": [
+          4623.507,
+          5068.6533,
+          736.8594
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146513,
+        "id": "in_mudcave_stal30",
+        "temporary": true,
+        "translation": [
+          4241.074,
+          5018.92,
+          946.376
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146514,
+        "id": "in_mudcave_stal40",
+        "temporary": true,
+        "translation": [
+          4444.147,
+          5248.623,
+          913.43945
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146515,
+        "id": "in_mudcave_stal50",
+        "temporary": true,
+        "translation": [
+          4432.546,
+          4949.3945,
+          764.2715
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146516,
+        "id": "in_mudcave_stal00",
+        "temporary": true,
+        "translation": [
+          4571.1953,
+          4764.0244,
+          24.802734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146517,
+        "id": "in_mudcave_stal30",
+        "temporary": true,
+        "translation": [
+          4660.1504,
+          4849.842,
+          26.185547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146518,
+        "id": "in_cavern_wallmount00",
+        "temporary": true,
+        "translation": [
+          4719.2983,
+          5064.371,
+          34.703125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146519,
+        "id": "in_cavern_stairs00",
+        "temporary": true,
+        "translation": [
+          4526.32,
+          4903.9424,
+          -63.097656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146520,
+        "id": "in_cavern_stairs00",
+        "temporary": true,
+        "translation": [
+          4616.345,
+          4990.5264,
+          0.67578125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146521,
+        "id": "in_mudcave_stal20",
+        "temporary": true,
+        "translation": [
+          5739.9404,
+          5663.1934,
+          608.0117
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146522,
+        "id": "in_mudcave_stal40",
+        "temporary": true,
+        "translation": [
+          5966.4497,
+          6241.562,
+          94.499855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146523,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5917.525,
+          6254.5283,
+          151.87367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146524,
+        "id": "in_mudboulder03",
+        "temporary": true,
+        "translation": [
+          5240.1987,
+          6122.2407,
+          147.24709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146525,
+        "id": "in_mudcave2_s_05",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3840.0002,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146526,
+        "id": "furn_6th_ashaltar",
+        "temporary": true,
+        "translation": [
+          3462.4836,
+          3869.4868,
+          176.19939
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146527,
+        "id": "furn_6th_ashstatue",
+        "temporary": true,
+        "translation": [
+          3455.5642,
+          3869.4907,
+          237.72379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5539815
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146528,
+        "id": "furn_6th_dagothsymbol",
+        "temporary": true,
+        "translation": [
+          4004.6184,
+          4014.7517,
+          216.92383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4707968
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146529,
+        "id": "furn_6th_dagothsymbol",
+        "temporary": true,
+        "translation": [
+          3992.0312,
+          3671.3396,
+          194.00098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.97079676
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146530,
+        "id": "furn_6th_ashpillar",
+        "temporary": true,
+        "translation": [
+          3271.9548,
+          3870.854,
+          230.48422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707954
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146531,
+        "id": "furn_6th_tallbanner",
+        "temporary": true,
+        "translation": [
+          3805.9202,
+          4133.177,
+          307.09473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48761135
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146532,
+        "id": "furn_6th_troth_02",
+        "temporary": true,
+        "translation": [
+          3707.7954,
+          3858.8564,
+          190.02045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.670797
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146533,
+        "id": "furn_6th_bells",
+        "temporary": true,
+        "translation": [
+          5654.6157,
+          3599.4163,
+          216.66261
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1708453
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146534,
+        "id": "furn_6th_corprus_plate_01",
+        "temporary": true,
+        "translation": [
+          3512.759,
+          3873.804,
+          188.44705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146535,
+        "id": "in_mudcave_05",
+        "temporary": true,
+        "translation": [
+          5632.0,
+          5376.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146536,
+        "id": "ex_de_docks_piling",
+        "temporary": true,
+        "translation": [
+          4765.257,
+          5062.327,
+          -191.60352
+        ],
+        "rotation": [
+          0.40000007,
+          0.20000002,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146537,
+        "id": "in_mudcave_exit00",
+        "temporary": true,
+        "translation": [
+          6656.0,
+          4224.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146538,
+        "id": "in_mudboulder00",
+        "temporary": true,
+        "translation": [
+          5612.4272,
+          3314.2737,
+          157.46289
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146539,
+        "id": "in_mudboulder00",
+        "temporary": true,
+        "translation": [
+          5881.161,
+          3443.9226,
+          154.24219
+        ],
+        "rotation": [
+          3.583186,
+          3.283185,
+          3.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146540,
+        "id": "in_mudboulder02",
+        "temporary": true,
+        "translation": [
+          5698.1904,
+          3477.345,
+          77.62988
+        ],
+        "rotation": [
+          5.783186,
+          1.4999995,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146541,
+        "id": "in_mudcave_stal40",
+        "temporary": true,
+        "translation": [
+          5493.3345,
+          3538.888,
+          57.94922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146542,
+        "id": "furn_6th_tallbanner",
+        "temporary": true,
+        "translation": [
+          3799.3298,
+          3597.4783,
+          273.46875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.487611
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146543,
+        "id": "furn_6th_tallbanner",
+        "temporary": true,
+        "translation": [
+          3269.276,
+          3565.2405,
+          237.49023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9707968
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146544,
+        "id": "furn_6th_troth_01",
+        "temporary": true,
+        "translation": [
+          5649.933,
+          3852.83,
+          202.43787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.720798
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146545,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          6167.859,
+          4342.094,
+          216.55798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146546,
+        "id": "light_6th_candle_01",
+        "temporary": true,
+        "translation": [
+          3486.949,
+          3907.6123,
+          217.69177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.204546
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146547,
+        "id": "light_6th_candle_01",
+        "temporary": true,
+        "translation": [
+          3499.4333,
+          3839.9243,
+          217.69177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9545465
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146548,
+        "id": "furn_6th_dagothsymbol",
+        "temporary": true,
+        "translation": [
+          5377.865,
+          5033.3633,
+          215.39456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.420796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146549,
+        "id": "ingred_6th_corprusmeat_01",
+        "temporary": true,
+        "translation": [
+          5358.6484,
+          5016.3276,
+          214.81058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8207957
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146550,
+        "id": "ingred_6th_corprusmeat_02",
+        "temporary": true,
+        "translation": [
+          5365.8906,
+          5024.513,
+          208.1221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.020795
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146551,
+        "id": "ingred_6th_corprusmeat_04",
+        "temporary": true,
+        "translation": [
+          5398.841,
+          5052.346,
+          217.96976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0207953
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146552,
+        "id": "ingred_6th_corprusmeat_03",
+        "temporary": true,
+        "translation": [
+          5391.666,
+          5045.881,
+          204.918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.020795
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146553,
+        "id": "furn_6th_dagothsymbol",
+        "temporary": true,
+        "translation": [
+          5823.233,
+          5027.949,
+          218.19833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.97079676
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146554,
+        "id": "ingred_6th_corprusmeat_01",
+        "temporary": true,
+        "translation": [
+          5837.8296,
+          5006.821,
+          217.61435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37079626
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146555,
+        "id": "ingred_6th_corprusmeat_02",
+        "temporary": true,
+        "translation": [
+          5830.5767,
+          5014.996,
+          210.92586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146556,
+        "id": "ingred_6th_corprusmeat_04",
+        "temporary": true,
+        "translation": [
+          5806.9185,
+          5051.0605,
+          220.77353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146557,
+        "id": "ingred_6th_corprusmeat_03",
+        "temporary": true,
+        "translation": [
+          5812.47,
+          5043.157,
+          207.72176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146558,
+        "id": "furn_6th_dagothsymbol",
+        "temporary": true,
+        "translation": [
+          5844.8203,
+          4666.3604,
+          233.60555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6539803
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146559,
+        "id": "ingred_6th_corprusmeat_01",
+        "temporary": true,
+        "translation": [
+          5865.5127,
+          4681.5664,
+          233.02156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0539804
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146560,
+        "id": "ingred_6th_corprusmeat_02",
+        "temporary": true,
+        "translation": [
+          5857.553,
+          4674.0786,
+          226.33308
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.25398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146561,
+        "id": "ingred_6th_corprusmeat_04",
+        "temporary": true,
+        "translation": [
+          5822.196,
+          4649.376,
+          236.18074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9707952
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146562,
+        "id": "ingred_6th_corprusmeat_03",
+        "temporary": true,
+        "translation": [
+          5829.934,
+          4655.1567,
+          223.12901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.25398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146563,
+        "id": "furn_6th_dagothsymbol",
+        "temporary": true,
+        "translation": [
+          5389.2495,
+          4646.5513,
+          215.20541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8207967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146564,
+        "id": "ingred_6th_corprusmeat_01",
+        "temporary": true,
+        "translation": [
+          5406.8394,
+          4627.842,
+          214.62143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22079624
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146565,
+        "id": "ingred_6th_corprusmeat_02",
+        "temporary": true,
+        "translation": [
+          5398.4463,
+          4634.842,
+          207.93297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4207964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146566,
+        "id": "ingred_6th_corprusmeat_04",
+        "temporary": true,
+        "translation": [
+          5369.664,
+          4666.9653,
+          217.78062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4207966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146567,
+        "id": "ingred_6th_corprusmeat_03",
+        "temporary": true,
+        "translation": [
+          5376.3345,
+          4659.981,
+          204.72887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4207964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146568,
+        "id": "in_mud_rock_09",
+        "temporary": true,
+        "translation": [
+          4077.318,
+          3651.4497,
+          224.92477
+        ],
+        "rotation": [
+          0.0,
+          6.2500014,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146569,
+        "id": "in_mud_rock_11",
+        "temporary": true,
+        "translation": [
+          3568.7676,
+          3516.707,
+          335.61972
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146570,
+        "id": "in_mud_rock_11",
+        "temporary": true,
+        "translation": [
+          3509.7812,
+          4252.8916,
+          342.57196
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146571,
+        "id": "in_mud_rock_12",
+        "temporary": true,
+        "translation": [
+          3133.9402,
+          3691.5586,
+          471.86786
+        ],
+        "rotation": [
+          0.0,
+          3.1499994,
+          2.1999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146572,
+        "id": "in_mud_rock_18",
+        "temporary": true,
+        "translation": [
+          3318.9626,
+          3903.9595,
+          429.50198
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          2.8831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146573,
+        "id": "in_mud_rock_09",
+        "temporary": true,
+        "translation": [
+          3947.643,
+          4081.2358,
+          297.77197
+        ],
+        "rotation": [
+          0.0,
+          3.166816,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146574,
+        "id": "blue water ref 512_ripple",
+        "temporary": true,
+        "translation": [
+          4295.545,
+          5184.649,
+          -4.66267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146575,
+        "id": "furn_6th_platform",
+        "temporary": true,
+        "translation": [
+          3470.9253,
+          3857.1724,
+          112.785324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146576,
+        "id": "furn_6th_platform",
+        "temporary": true,
+        "translation": [
+          5639.6255,
+          3786.065,
+          129.40717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146577,
+        "id": "in_mud_rock_11",
+        "temporary": true,
+        "translation": [
+          5692.583,
+          3392.7092,
+          400.80075
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146578,
+        "id": "in_mud_rock_18",
+        "temporary": true,
+        "translation": [
+          5392.0596,
+          3624.2625,
+          398.79813
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          3.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146579,
+        "id": "in_mud_rock_12",
+        "temporary": true,
+        "translation": [
+          5966.076,
+          3574.8193,
+          342.8082
+        ],
+        "rotation": [
+          0.0,
+          3.1499994,
+          2.1999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146580,
+        "id": "in_mud_rock_18",
+        "temporary": true,
+        "translation": [
+          4135.747,
+          4858.403,
+          703.9837
+        ],
+        "rotation": [
+          0.0,
+          3.1499991,
+          2.8831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146581,
+        "id": "in_mud_rock_12",
+        "temporary": true,
+        "translation": [
+          4497.4136,
+          5409.9746,
+          659.2682
+        ],
+        "rotation": [
+          0.0,
+          3.1499994,
+          2.1999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146582,
+        "id": "in_mud_rock_01",
+        "temporary": true,
+        "translation": [
+          6099.2134,
+          4657.077,
+          234.24565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146583,
+        "id": "in_mud_rock_02",
+        "temporary": true,
+        "translation": [
+          5982.0522,
+          4620.038,
+          227.71454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146584,
+        "id": "in_mud_rock_03",
+        "temporary": true,
+        "translation": [
+          6751.689,
+          4632.3027,
+          168.59172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146585,
+        "id": "in_mud_rock_04",
+        "temporary": true,
+        "translation": [
+          6120.7583,
+          5062.9375,
+          201.08653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146586,
+        "id": "in_mud_rock_05",
+        "temporary": true,
+        "translation": [
+          6457.251,
+          4219.7744,
+          303.25946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146587,
+        "id": "in_mud_rock_06",
+        "temporary": true,
+        "translation": [
+          6853.563,
+          4163.754,
+          166.89317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146588,
+        "id": "in_mud_rock_07",
+        "temporary": true,
+        "translation": [
+          6340.3965,
+          4588.416,
+          146.48819
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9331846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146589,
+        "id": "in_mud_rock_08",
+        "temporary": true,
+        "translation": [
+          6048.166,
+          5012.9814,
+          313.82202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146590,
+        "id": "in_mud_rock_08",
+        "temporary": true,
+        "translation": [
+          6473.6304,
+          4415.919,
+          313.82202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146591,
+        "id": "in_mud_rock_04",
+        "temporary": true,
+        "translation": [
+          6662.0483,
+          4786.414,
+          143.09373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146592,
+        "id": "in_mud_rock_04",
+        "temporary": true,
+        "translation": [
+          5487.623,
+          5124.0103,
+          158.17245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146593,
+        "id": "in_mud_rock_01",
+        "temporary": true,
+        "translation": [
+          5396.298,
+          5156.7915,
+          209.23322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146594,
+        "id": "in_mud_rock_02",
+        "temporary": true,
+        "translation": [
+          5436.0547,
+          4568.117,
+          214.93402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146595,
+        "id": "in_mud_rock_04",
+        "temporary": true,
+        "translation": [
+          5423.285,
+          4480.5903,
+          168.40724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146596,
+        "id": "in_mud_rock_08",
+        "temporary": true,
+        "translation": [
+          5459.4585,
+          5233.6675,
+          318.08853
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146597,
+        "id": "in_mud_rock_04",
+        "temporary": true,
+        "translation": [
+          5796.803,
+          4333.7646,
+          173.13771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7331867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146598,
+        "id": "in_mud_rock_03",
+        "temporary": true,
+        "translation": [
+          5868.649,
+          4496.9336,
+          198.63576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146599,
+        "id": "in_mud_rock_04",
+        "temporary": true,
+        "translation": [
+          4965.3335,
+          4669.989,
+          200.56964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146600,
+        "id": "in_mud_rock_03",
+        "temporary": true,
+        "translation": [
+          5142.8325,
+          4653.2603,
+          226.06769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1331863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146601,
+        "id": "in_mud_rock_04",
+        "temporary": true,
+        "translation": [
+          5087.012,
+          5010.8335,
+          177.6337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146602,
+        "id": "in_mud_rock_01",
+        "temporary": true,
+        "translation": [
+          5113.707,
+          5125.744,
+          217.74448
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146603,
+        "id": "in_mud_rock_08",
+        "temporary": true,
+        "translation": [
+          5231.079,
+          5062.108,
+          145.24106
+        ],
+        "rotation": [
+          0.0,
+          3.1499994,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146604,
+        "id": "in_mud_rock_08",
+        "temporary": true,
+        "translation": [
+          5442.2446,
+          4398.816,
+          156.71635
+        ],
+        "rotation": [
+          0.0,
+          3.1499994,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146605,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5484.4575,
+          5127.1313,
+          247.26297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146606,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6291.9937,
+          4682.0044,
+          310.35513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.033185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146607,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6118.708,
+          5063.9243,
+          291.3377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.35
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146608,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          6121.658,
+          5015.332,
+          154.53429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4331846
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146609,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6133.0093,
+          4997.34,
+          231.77432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5331845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146610,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5958.823,
+          5037.324,
+          159.09003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4331846
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146611,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5755.0244,
+          4424.9897,
+          223.269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146612,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5766.81,
+          4442.6987,
+          144.84077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583185
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146613,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5277.024,
+          4675.719,
+          271.25482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.783185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146614,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5261.3433,
+          4661.343,
+          194.01479
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831849
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146615,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5260.889,
+          4731.9385,
+          227.57645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146616,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5243.85,
+          4719.1987,
+          150.33646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831843
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146617,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          4890.1978,
+          4655.609,
+          228.94142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0499994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146618,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          4906.9194,
+          4642.4585,
+          150.51321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.233185
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146619,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5020.503,
+          4678.9854,
+          295.36133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146620,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5037.648,
+          4691.5815,
+          216.93309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9331846
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146621,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5066.1724,
+          4755.718,
+          198.44667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831848
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146622,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5059.305,
+          4735.584,
+          120.018486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1831849
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146623,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5154.424,
+          5017.709,
+          218.08968
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5331845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146624,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5143.0728,
+          5035.701,
+          139.66147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4331846
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146625,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5312.765,
+          5093.6694,
+          269.60083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3331847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146626,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5317.7637,
+          5114.3477,
+          192.36084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.233185
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146627,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5394.3145,
+          5460.378,
+          157.45538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2331843
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146628,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6495.7017,
+          4367.7876,
+          286.6008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4331844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146629,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          6474.518,
+          4365.833,
+          208.17253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3331845
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146630,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6553.281,
+          4389.888,
+          230.43968
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5331852
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146631,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          6532.009,
+          4390.059,
+          152.01144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4331849
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146632,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6684.7305,
+          4730.1343,
+          218.08183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.333185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146633,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          6689.729,
+          4750.8135,
+          139.65361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.233185
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146634,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6703.544,
+          4781.1816,
+          273.2194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146635,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          6724.814,
+          4780.833,
+          194.79112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146636,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          6013.365,
+          4695.67,
+          143.32253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.68318486
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146637,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6009.741,
+          4716.632,
+          220.56253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831849
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146638,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          6191.251,
+          4695.083,
+          118.978836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.44999915
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146639,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6182.8794,
+          4714.642,
+          197.40707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146640,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5825.91,
+          3384.6875,
+          242.28008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.933185
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146641,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5806.0483,
+          3392.3083,
+          320.70828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146642,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5778.0957,
+          3492.998,
+          157.44308
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.233185
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146643,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5773.097,
+          3472.3188,
+          235.87125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.333185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146644,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5484.9043,
+          3302.5996,
+          88.605225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831846
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146645,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          5465.177,
+          3294.6372,
+          167.03348
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146646,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          5457.342,
+          4428.1553,
+          121.36409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1831846
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146647,
+        "id": "in_mudboulder01",
+        "temporary": true,
+        "translation": [
+          6031.925,
+          3671.6382,
+          215.58777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831866
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146648,
+        "id": "light_com_candle_06_64",
+        "temporary": true,
+        "translation": [
+          6010.653,
+          3671.9866,
+          294.01596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000126
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146649,
+        "id": "light_6th_brazier",
+        "temporary": true,
+        "translation": [
+          5654.6475,
+          3986.9124,
+          164.81189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1704029
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146650,
+        "id": "furn_6th_platform",
+        "temporary": true,
+        "translation": [
+          5617.4414,
+          6064.432,
+          89.292366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146651,
+        "id": "furn_6th_troth_01",
+        "temporary": true,
+        "translation": [
+          5637.307,
+          5971.302,
+          167.95901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0207982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146652,
+        "id": "light_6th_brazier",
+        "temporary": true,
+        "translation": [
+          5649.4146,
+          5861.295,
+          120.29893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1704029
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146653,
+        "id": "de_r_chest_01_gold2",
+        "temporary": true,
+        "translation": [
+          5609.1787,
+          5965.761,
+          162.33995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999995
+        ],
+        "scale": 0.56,
+        "lock_level": 30,
+        "trap": "shockbite"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146654,
+        "id": "chest_small_01_soulgem",
+        "temporary": true,
+        "translation": [
+          5674.7056,
+          5964.5986,
+          155.97664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331855
+        ],
+        "lock_level": 0,
+        "trap": "spite touch"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146655,
+        "id": "p_fortify_agility_c",
+        "temporary": true,
+        "translation": [
+          5668.567,
+          5986.3335,
+          162.6732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146656,
+        "id": "p_feather_e",
+        "temporary": true,
+        "translation": [
+          5640.305,
+          5964.99,
+          165.8539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146657,
+        "id": "BookSkill_Medium Armor2",
+        "temporary": true,
+        "translation": [
+          5643.1304,
+          5984.596,
+          171.89201
+        ],
+        "rotation": [
+          1.95,
+          3.1499991,
+          3.0831823
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146658,
+        "id": "bonemold_boots",
+        "temporary": true,
+        "translation": [
+          5608.149,
+          5967.4287,
+          173.32137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146659,
+        "id": "expensive_shirt_01_a",
+        "temporary": true,
+        "translation": [
+          5683.187,
+          5967.0903,
+          159.59303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.433185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146660,
+        "id": "imperial belt",
+        "temporary": true,
+        "translation": [
+          5686.6025,
+          5989.025,
+          150.12462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146661,
+        "id": "silver claymore",
+        "temporary": true,
+        "translation": [
+          5613.0664,
+          5960.068,
+          181.21544
+        ],
+        "rotation": [
+          2.0499992,
+          0.15000048,
+          1.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146662,
+        "id": "furn_6th_tallbanner",
+        "temporary": true,
+        "translation": [
+          5374.5093,
+          5985.209,
+          283.72995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6376123
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146663,
+        "id": "furn_6th_tallbanner",
+        "temporary": true,
+        "translation": [
+          5712.581,
+          6272.8677,
+          293.9183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48761076
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146664,
+        "id": "furn_6th_tallbanner",
+        "temporary": true,
+        "translation": [
+          5866.117,
+          6100.593,
+          283.72995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4376115
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146665,
+        "id": "furn_6th_tallbanner",
+        "temporary": true,
+        "translation": [
+          5437.1655,
+          6226.233,
+          293.9183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.420796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146666,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          4344.3765,
+          5341.5215,
+          191.40846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146667,
+        "id": "Sound_Spirit_Whisper00",
+        "temporary": true,
+        "translation": [
+          5667.198,
+          4809.3325,
+          297.00552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146668,
+        "id": "Sound_Spirit_Whisper00",
+        "temporary": true,
+        "translation": [
+          3467.8325,
+          3862.6763,
+          373.5766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ainab, Santuario",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 35
+    },
+    "points": [
+      {
+        "location": [
+          3840,
+          3840,
+          111
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4608,
+          4608,
+          110
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5120,
+          4864,
+          144
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5417,
+          3821,
+          168
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5424,
+          4090,
+          149
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5376,
+          4864,
+          144
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5400,
+          5686,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5637,
+          4174,
+          120
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5637,
+          4415,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5632,
+          5376,
+          144
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5593,
+          5689,
+          111
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5910,
+          3831,
+          210
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5863,
+          4093,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5960,
+          5729,
+          115
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          6400,
+          4864,
+          126
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6656,
+          4352,
+          128
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          6660,
+          4608,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6066,
+          4836,
+          132
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5827,
+          4829,
+          140
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5628,
+          4672,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5615,
+          5050,
+          124
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4868,
+          4846,
+          86
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4703,
+          5076,
+          38
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4550,
+          4312,
+          136
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4396,
+          3997,
+          137
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4093,
+          3895,
+          134
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5642,
+          3687,
+          170
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3638,
+          3694,
+          153
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3612,
+          4061,
+          153
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3313,
+          4039,
+          153
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3311,
+          3671,
+          153
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          6007,
+          5979,
+          91
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5801,
+          5998,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5605,
+          6214,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5406,
+          6004,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYFQUAAgkUGECvywHDMAzDMMBl+5GlaKRaxJb8sLRBUp/O3vRIgh5DtqbTPGEkbrnFuMMNzBGPLrXnKYUzwaKWt6t3duXuiicOOCHw5+qD9cYXdxy680ggICACwpRUPWtmMWXdmR03iyHliBqKmI1bFtzAE2b9L7MtWc7zTcvsP8uDfKsMO+4syNqWf61hd0ZezN2Zjfn9s+zz/TObZ9l6zqf8ezbH"
+  }
+]

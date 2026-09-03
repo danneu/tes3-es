@@ -1,0 +1,3975 @@
+[
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WaterBreathing",
+    "icon": "s\\Tx_S_water_breath.tga",
+    "texture": "vfx_map43.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_AlterationCast",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_AlterationHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Este efecto permite al sujeto respirar debajo del agua durante la duración.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 3.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        202,
+        97,
+        228
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SwiftSwim",
+    "icon": "s\\Tx_S_swiftswim.tga",
+    "texture": "vfx_ill_glow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_AlterationCast",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_AlterationHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Este efecto aumenta temporalmente la velocidad al nadar del sujeto.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        174,
+        174,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WaterWalking",
+    "icon": "s\\Tx_S_water_walk.tga",
+    "texture": "vfx_map46.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_AlterationCast",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_AlterationHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Este efecto permite al sujeto caminar sobre la superficie del agua durante la duración.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 3.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        193,
+        112,
+        224
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Shield",
+    "icon": "s\\Tx_S_shield.tga",
+    "texture": "vfx_alt_glow02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ShieldCast",
+    "bolt_visual": "",
+    "hit_visual": "VFX_ShieldHit",
+    "area_visual": "",
+    "description": "Este efecto crea un escudo mágico alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        0,
+        128
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FireShield",
+    "icon": "s\\Tx_S_fire_shield.tga",
+    "texture": "vfx_firealpha00A.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_FireShield",
+    "area_visual": "",
+    "description": "Este efecto crea un escudo de fuego elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce en gran medida el daño proveniente de ataques de fuego.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 3.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        136,
+        66
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "LightningShield",
+    "icon": "s\\Tx_S_light_shield.tga",
+    "texture": "vfx_map39.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_LightningCast",
+    "bolt_visual": "",
+    "hit_visual": "VFX_LightningShield",
+    "area_visual": "VFX_LightningArea",
+    "description": "Este efecto crea un escudo de electricidad elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce en gran medida el daño de los ataques eléctricos.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 3.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        0,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FrostShield",
+    "icon": "s\\Tx_S_frost_shield.tga",
+    "texture": "vfx_alpha_steam00.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_FrostCast",
+    "bolt_visual": "VFX_FrostBolt",
+    "hit_visual": "VFX_FrostShield",
+    "area_visual": "VFX_FrostArea",
+    "description": "Este efecto crea un escudo de hielo elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce el daño de ataques de hielo.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 3.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        221,
+        210,
+        218
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Burden",
+    "icon": "s\\Tx_S_burden.tga",
+    "texture": "vfx_alt_glow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_AlterationCast",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_AlterationHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Este efecto aumenta temporalmente el peso llevado por la víctima, provocando una pérdida más rápida de fatiga. La magnitud del efecto es el peso añadido. Cuando el efecto acaba, el peso añadido desaparece.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        139,
+        69,
+        163
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Feather",
+    "icon": "s\\Tx_S_feather.tga",
+    "texture": "vfx_alpha_steam00.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_AlterationCast",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_AlterationHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Este efecto reduce temporalmente la carga de su objetivo, resultando en una pérdida de fatiga más lenta. La magnitud es la cantidad de peso quitado de su carga.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        199,
+        185,
+        200
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Jump",
+    "icon": "s\\Tx_S_jump.tga",
+    "texture": "vfx_electric.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_AlterationArea",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_AlterationHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Este efecto aumenta la altura y distancia de los saltos del objetivo. La magnitud es proporcional al incremento de la altura y la distancia de un salto.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 3.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        77,
+        2,
+        125
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Levitate",
+    "icon": "s\\Tx_S_levitate.tga",
+    "texture": "vfx_electricblue.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_LevitateCast",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_LevitateHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Este efecto capacita temporalmente al objetivo para levitar en el aire. La magnitud es la velocidad con la que el sujeto puede moverse por el aire.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 3.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        198,
+        11,
+        244
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SlowFall",
+    "icon": "s\\tx_s_slowfall.tga",
+    "texture": "vfx_ill_glow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_AlterationArea",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_AlterationHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Los efectos frenan la velocidad de caída del objetivo, reduciendo el daño recibido al aterrizar.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 3.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        0,
+        128
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Lock",
+    "icon": "s\\Tx_S_lock.tga",
+    "texture": "vfx_ill_glow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_AlterationCast",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_AlterationHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Este efecto cierra un recipiente o una puerta. La magnitud del efecto es el nivel de la cerradura del recipiente o la puerta. El efecto no tiene duración; el recipiente o la puerta permanecen cerrados hasta que sean abiertos con una llave, ganzúa o hechizo.",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        193,
+        100,
+        249
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Open",
+    "icon": "s\\Tx_S_open.tga",
+    "texture": "vfx_ill_glow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_AlterationCast",
+    "bolt_visual": "VFX_AlterationBolt",
+    "hit_visual": "VFX_AlterationHit",
+    "area_visual": "VFX_AlterationArea",
+    "description": "Este efecto abre un recipiente o puerta cerrados. La magnitud del efecto es el mayor nivel de cerradura que puede abrirse. ",
+    "data": {
+      "school": "Alteration",
+      "base_cost": 6.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        106,
+        63,
+        120
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FireDamage",
+    "icon": "s\\Tx_S_fire_damage.tga",
+    "texture": "vfx_firealpha00A.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto de hechizo produce una manifestación de fuego elemental. Al ponerse en contacto con un objeto, esta manifestación explota, provocando daño.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 5.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        136,
+        66
+      ],
+      "speed": 1.0,
+      "size": 1.25,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ShockDamage",
+    "icon": "s\\Tx_S_shock_dmg.tga",
+    "texture": "vfx_map39.tga",
+    "bolt_sound": "shock bolt",
+    "cast_sound": "shock cast",
+    "hit_sound": "shock hit",
+    "area_sound": "shock area",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "",
+    "hit_visual": "VFX_LightningHit",
+    "area_visual": "VFX_LightningArea",
+    "description": "Este efecto de hechizo produce rayos de electricidad elemental. La magnitud es el daño recibido por la primera víctima en el camino del rayo.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 7.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        251,
+        224,
+        170
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FrostDamage",
+    "icon": "s\\Tx_S_frost_dmg.tga",
+    "texture": "vfx_icestar.tga",
+    "bolt_sound": "frost_bolt",
+    "cast_sound": "frost_cast",
+    "hit_sound": "frost_hit",
+    "area_sound": "frost area",
+    "cast_visual": "VFX_FrostCast",
+    "bolt_visual": "VFX_FrostBolt",
+    "hit_visual": "VFX_FrostHit",
+    "area_visual": "VFX_FrostArea",
+    "description": "Este efecto de hechizo produce una manifestación de hielo elemental. Al ponerse en contacto con un objeto, esta manifestación provoca daño de hielo en el área del hechizo.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 5.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        146,
+        162,
+        239
+      ],
+      "speed": 1.0,
+      "size": 0.8,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DrainAttribute",
+    "icon": "s\\Tx_S_Drain_Attrib.tga",
+    "texture": "vfx_map21.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_Drain",
+    "description": "Este efecto baja temporalmente el valor de uno de los atributos de una víctima. Sólo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud son los puntos de atributo reducidos cada segundo de duración.\r\n",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        238,
+        206,
+        183
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DrainHealth",
+    "icon": "s\\Tx_S_Drain_Health.tga",
+    "texture": "vfx_map21.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_Drain",
+    "description": "Este efecto baja temporalmente el valor de salud de una víctima. Cualquier atributo derivado es recalculado. La salud recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de salud reducidos cada segundo de duración.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 4.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        238,
+        206,
+        183
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DrainMagicka",
+    "icon": "s\\Tx_S_Drain_Magic.tga",
+    "texture": "vfx_map21.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_Drain",
+    "description": "Este efecto baja temporalmente el valor de magia de una víctima. Cualquier atributo derivado es recalculado. La magia recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de magia reducidos cada segundo de duración.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 4.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        238,
+        206,
+        183
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DrainFatigue",
+    "icon": "s\\Tx_S_Drain_Fati.tga",
+    "texture": "vfx_map21.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_Drain",
+    "description": "Este efecto temporalmente baja el valor de fatiga de una víctima. Cualquier atributo derivado es recalculado. La fatiga recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de fatiga reducidos cada segundo de duración.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        238,
+        206,
+        183
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DrainSkill",
+    "icon": "s\\Tx_S_Drain_Skill.tga",
+    "texture": "vfx_map21.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_Drain",
+    "description": "Este efecto temporalmente baja el valor de una de las habilidades de una víctima. La habilidad recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de habilidad reducidos cada segundo de duración.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        238,
+        206,
+        183
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DamageAttribute",
+    "icon": "s\\Tx_S_Dmg_Attrib.tga",
+    "texture": "vfx_alpha_bolt01.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto baja el valor de uno de los atributos de una víctima. Sólo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos no vuelven a sus valores originales al final de la duración del hechizo; sólo pueden ser restaurados con el hechizo o poción adecuada de restaurar atributo. La magnitud son los puntos de atributo perdidos cada segundo de duración.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 8.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        198,
+        65,
+        57
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DamageHealth",
+    "icon": "s\\Tx_S_Dmg_Health.tga",
+    "texture": "vfx_alpha_bolt01.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto baja el valor de salud de un víctima. Cualquier atributo derivado es recalculado. La salud no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar salud. La magnitud son los puntos de salud perdidos cada segundo de duración.\r\n",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 8.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        198,
+        65,
+        57
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DamageMagicka",
+    "icon": "s\\Tx_S_Dmg_Magic.tga",
+    "texture": "vfx_alpha_bolt01.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto baja el valor de magia de una víctima. Cualquier atributo derivado es recalculado. La magia no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restuarar magia. La magnitud son los puntos de magia perdidos cada segundo de duración.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 8.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        198,
+        65,
+        57
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DamageFatigue",
+    "icon": "s\\Tx_S_Dmg_Fati.tga",
+    "texture": "vfx_alpha_bolt01.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto baja el valor de fatiga de una víctima. Cualquier atributo derivado es recalculado. La fatiga no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar fatiga. La magnitud son los puntos de fatiga perdidos cada segundo de duración.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 4.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        198,
+        65,
+        57
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DamageSkill",
+    "icon": "s\\Tx_S_Dmg_Skill.tga",
+    "texture": "vfx_alpha_bolt01.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto baja el valor de una de las habilidades de una víctima. Las habilidades no vuelven a sus valores originales al final de la duración del hechizo; sólo pueden ser restauradas con el hechizo o poción apropiados de restaurar habilidad. La magnitud son los puntos de habilidad perdidos cada segundo de duración.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 8.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        198,
+        65,
+        57
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Poison",
+    "icon": "s\\Tx_S_poison.tga",
+    "texture": "vfx_poison.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_PoisonCast",
+    "bolt_visual": "VFX_PoisonBolt",
+    "hit_visual": "VFX_PoisonHit",
+    "area_visual": "VFX_PoisonArea",
+    "description": "Este hechizo crea una rociada de ácido venenoso que provoca daño a la salud de la víctima. Una víctima continúa perdiendo salud debido al efecto del veneno durante la duración del hechizo, a menos que el efecto del veneno sea cancelado con un hechizo o poción de curar veneno.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 9.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        224,
+        224,
+        194
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WeaknessToFire",
+    "icon": "s\\Tx_S_WknsToFire.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto disminuye la resistencia del objetivo al daño por fuego elemental.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WeaknessToFrost",
+    "icon": "s\\Tx_S_WknsToFrost.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto disminuye la resistencia del objetivo al daño por hielo elemental.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WeaknessToShock",
+    "icon": "s\\Tx_S_WknsToShock.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto disminuye la resistencia del objetivo al daño por electricidad elemental.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WeaknessToMagicka",
+    "icon": "s\\Tx_S_WknsToMagic.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto disminuye la resistencia del objetivo al daño por efectos mágicos no elementales.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WeaknessToCommonDisease",
+    "icon": "s\\Tx_S_WknsToComDise.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto disminuye la resistencia del objetivo a la Enfermedad Común.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WeaknessToBlightDisease",
+    "icon": "s\\Tx_S_WknsToBlghtDise.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto disminuye la resistencia del objetivo a la enfermedad de plaga.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 4.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WeaknessToCorprus",
+    "icon": "s\\Tx_S_WknsToCpsDise.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto disminuye la resistencia del objetivo a la enfermedad de corprus.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 4.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WeaknessToPoison",
+    "icon": "s\\Tx_S_WknsToPoison.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto disminuye la resistencia del objetivo al daño por veneno.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "WeaknessToNormalWeapons",
+    "icon": "s\\Tx_S_WknsToNmlWpns.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto disminuye la resistencia del objetivo al daño por armas normales (por ejemplo, armas no encantadas ni bañadas en plata).",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DisintegrateWeapon",
+    "icon": "s\\Tx_S_Disintgt_Wpn.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto daña la puntuación de salud de un arma equipada en una víctima tocada o a cierta distancia.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 6.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        136,
+        50,
+        9
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DisintegrateArmor",
+    "icon": "s\\Tx_S_Disintgt_Armor.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto daña la puntuación de salud de una pieza de armadura equipada en una víctima tocada o a cierta distancia.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 6.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        136,
+        50,
+        9
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Invisibility",
+    "icon": "s\\Tx_S_invisible.tga",
+    "texture": "vfx_greenball.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto oculta la presencia del sujeto evitando que nadie le vea. Si el sujeto ataca, habla o activa un objeto el efecto se disipa. La magnitud de este efecto no es variable; el sujeto es siempre invisible al 100%.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 20.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        0,
+        242,
+        188
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Chameleon",
+    "icon": "s\\tx_s_chameleon.tga",
+    "texture": "vfx_greenfireball.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionArea",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto permite a su objetivo fundirse con el entorno de manera que nadie pueda verle. El objetivo puede atacar y usar objetos sin interferir en el efecto, aunque camaleón puede variar de un 1% a un 100% de efectividad. La magnitud del efecto es el grado de ocultación.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        150,
+        230,
+        123
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Light",
+    "icon": "s\\Tx_S_light.tga",
+    "texture": "tx_firealpha00A.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto crea un proyectil de luz coherente. Una vez golpea un objetivo, el proyectil ilumina el área durante la duración del efecto. El proyectil de luz no provoca daño alguno.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 0.2,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        255,
+        250,
+        234
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Sanctuary",
+    "icon": "s\\Tx_S_sanctuary.tga",
+    "texture": "vfx_greenglow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto provoca que el objetivo sea más difícil de golpear. La magnitud es el valor que se añade a la posibilidad del objetivo de esquivar ataques.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        0,
+        128,
+        64
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "NightEye",
+    "icon": "s\\Tx_S_nighteye.tga",
+    "texture": "vfx_map02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este hechizo dota temporalmente al sujeto con infravisión, o la habilidad para ver en la oscuridad. La magnitud del efecto se mide con el nivel de luz aumentado.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 0.2,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        230,
+        255,
+        250
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Charm",
+    "icon": "s\\Tx_S_charm.tga",
+    "texture": "vfx_greenglow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto temporalmente aumenta la predisposición del objetivo hacia el lanzador. Cuando el efecto acaba, la predisposición del objetivo vuelve a su valor original.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 5.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        136,
+        204,
+        159
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Paralyze",
+    "icon": "s\\Tx_S_paralyse.tga",
+    "texture": "vfx_greenglow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto deja al objetivo incapaz de moverse. Este efecto no tiene magnitud, sólo duración.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 40.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        0,
+        128,
+        64
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Silence",
+    "icon": "s\\Tx_S_silence.tga",
+    "texture": "vfx_greenglow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "El efecto hace temporalmente incapaz a una víctima de lanzar hechizos.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 40.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        242,
+        255,
+        249
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Blind",
+    "icon": "s\\tx_s_blind.tga",
+    "texture": "vfx_map41.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto enturbia la visión de la víctima, reduciendo sus posibilidades de golpear a un oponente con armas o ataques cuerpo a cuerpo.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        221,
+        255,
+        221
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Sound",
+    "icon": "s\\Tx_S_sound.tga",
+    "texture": "vfx_map08.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto produce un ruido desorientador en la mente de la víctima. La magnitud es la reducción de las posibilidades de la víctima para lanzar hechizos con éxitos (y la magnitud relativa del volumen del ruido).\r\n",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 3.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        238,
+        255,
+        232
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "CalmHumanoid",
+    "icon": "s\\Tx_S_Cm_Hunoid.tga",
+    "texture": "vfx_ill_flare01.tga",
+    "bolt_sound": "Alteration Bolt",
+    "cast_sound": "Alteration Cast",
+    "hit_sound": "Alteration Hit",
+    "area_sound": "Alteration Area",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto reduce temporalmente la agresividad de un humanoide (por ejemplo, su propensión a atacar). La magnitud del hechizo es el valor de la reducción de su agresividad. Cuando el efecto acaba, la agresividad del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, Daedra y artefactos.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        71,
+        150,
+        73
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "CalmCreature",
+    "icon": "s\\Tx_S_Cm_Crture.tga",
+    "texture": "vfx_grnflare.tga",
+    "bolt_sound": "Alteration Bolt",
+    "cast_sound": "Alteration Cast",
+    "hit_sound": "Alteration Hit",
+    "area_sound": "Alteration Area",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto reduce temporalmente la agresividad de una criatura (por ejemplo, su propensión a atacar). La magnitud del efecto es el valor de la reducción de su agresividad. Cuando el efecto acaba, la agresividad de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, Daedra y artefactos.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        71,
+        150,
+        73
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FrenzyHumanoid",
+    "icon": "s\\Tx_S_Frzy_Hunoid.tga",
+    "texture": "vfx_greenfireball.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto aumenta temporalmente la agresividad de un humanoide (por ejemplo, su propensión a atacar). La magnitud del efecto es el valor del incremento en la agresividad. Cuando el efecto acaba, la agresividad del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, Daedra, y artefactos.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        221,
+        255,
+        221
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FrenzyCreature",
+    "icon": "s\\Tx_S_Frzy_Crture.tga",
+    "texture": "vfx_greenfireball.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto aumenta temporalmente la agresividad de una criatura (por ejemplo, su propensión a atacar). La magnitud del efecto es el valor del incremento de la agresividad. Cuando el efecto acaba, la agresividad de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, Daedra, y artefactos.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        221,
+        255,
+        221
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DemoralizeHumanoid",
+    "icon": "s\\Tx_S_Demorl_Hunoid.tga",
+    "texture": "vfx_poisoncloud01.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto temporalmente aumenta las posibilidades de que un humanoide huya (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huída. Cuando el efecto acaba, el comportamiento del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, Daedra y artefactos.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        0,
+        217,
+        124
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DemoralizeCreature",
+    "icon": "s\\Tx_S_Demorl_Crture.tga",
+    "texture": "vfx_poisoncloud01.tga",
+    "bolt_sound": "Mysticism Bolt",
+    "cast_sound": "Mysticism Cast",
+    "hit_sound": "Mysticism Hit",
+    "area_sound": "Mysticism Area",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto temporalmente aumenta las posibilidades de que una criatura huya (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huída. Cuando el efecto acaba, el comportamiento de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, Daedra, y artefactos.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        0,
+        217,
+        124
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "RallyHumanoid",
+    "icon": "s\\Tx_S_Rlly_Hunoid.tga",
+    "texture": "vfx_ill_flare01.tga",
+    "bolt_sound": "Mysticism Bolt",
+    "cast_sound": "Mysticism Cast",
+    "hit_sound": "Mysticism Hit",
+    "area_sound": "Mysticism Area",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto disminuye temporalmente la posibilidad de huída de un humanoide (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución en la posibilidad de huída. Cuando el efecto acaba, la posibilidad de huída del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, Daedra, y artefactos.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 0.2,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        176,
+        255,
+        174
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "RallyCreature",
+    "icon": "s\\Tx_S_Rlly_Crture.tga",
+    "texture": "vfx_ill_flare01.tga",
+    "bolt_sound": "Mysticism Bolt",
+    "cast_sound": "Mysticism Cast",
+    "hit_sound": "Mysticism Hit",
+    "area_sound": "Mysticism Area",
+    "cast_visual": "VFX_IllusionCast",
+    "bolt_visual": "VFX_IllusionBolt",
+    "hit_visual": "VFX_IllusionHit",
+    "area_visual": "VFX_IllusionArea",
+    "description": "Este efecto disminuye temporalmente la posibilidad de huída de una criatura (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución de la posibilidad de huída. Cuando el efecto acaba, la posibilidad de huida de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, Daedra, y artefactos.",
+    "data": {
+      "school": "Illusion",
+      "base_cost": 0.2,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        176,
+        255,
+        174
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Dispel",
+    "icon": "s\\Tx_S_dispel.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto elimina los efectos de hechizo basados en magia del sujeto. No afecta a habilidades, enfermedad, maldiciones o efectos mágicos constantes de objetos. La magnitud es la probabilidad de que un efecto sea eliminado.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 5.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        255,
+        223,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SoulTrap",
+    "icon": "s\\Tx_S_soultrap.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_SoulTrapHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Atrapa el alma de la criatura objetivo en la gema de alma vacía más pequeña del inventario del lanzador, si la criatura es matada durante la duración del efecto.\r\n",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        84,
+        14,
+        145
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Telekinesis",
+    "icon": "s\\Tx_S_telekinesis.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto permite al sujeto coger objetos, abrir recipientes o abrir puertas interiores a distancia. La magnitud es el número de pies aumentados del alcance del sujeto.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        255,
+        221,
+        244
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Mark",
+    "icon": "s\\Tx_S_mark.tga",
+    "texture": "vfx_star02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto establece una localización para el hechizo de retorno. La localización es establecida directamente en la posición del lanzador cuando el hechizo es lanzado.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 350.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        252,
+        225,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Recall",
+    "icon": "s\\Tx_S_Recall.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "El sujeto de este hechizo es instantáneamente transportado al marcador de retorno fijado por el efecto de hechizo Marca.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 350.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        250,
+        230,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DivineIntervention",
+    "icon": "s\\Tx_S_Divine_Intervt.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "El sujeto de este efecto es transportado instantáneamente al altar del santuario del culto Imperial más cercano.\r\n",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 150.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        213,
+        234,
+        249
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "AlmsiviIntervention",
+    "icon": "s\\Tx_S_Alm_Intervt.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "El objetivo de este efecto es transportado instantáneamente al altar del santuario o templo del Templo del Tribunal más cercano.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 150.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        213,
+        234,
+        249
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DetectAnimal",
+    "icon": "s\\Tx_S_Detect_Animal.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "El lanzador de este efecto puede detectar una entidad animada por un espíritu; aparecen en el mapa como símbolos. Este efecto incluye todos los personajes y todos los tipos de monstruos (criaturas, humanoides, elementales, Daedra, no-muertos, artefactos, plantas, vampiros). La magnitud del efecto es la distancia en pies al lanzador en la cual son detectados los animales.\r\n",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 0.75,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        241,
+        228,
+        239
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DetectEnchantment",
+    "icon": "s\\Tx_S_Detect_Enchtmt.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "El lanzador de este efecto puede detectar objetos encantados; aparecen en el mapa como símbolos. La magnitud del efecto es la distancia en pies al lanzador en la cual son detectados los objetos encantados.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        241,
+        228,
+        239
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "DetectKey",
+    "icon": "s\\Tx_S_Detect_Key.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "El lanzador de este efecto puede detectar llaves; los lugares donde se encuentran aparecen en el mapa como símbolos. La magnitud del efecto es la distancia en pies al lanzador en la cual son detectadas las llaves.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        241,
+        228,
+        239
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SpellAbsorption",
+    "icon": "s\\Tx_S_spll_absb.tga",
+    "texture": "vfx_purple.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto permite al lanzador absorber el poder de un hechizo atacante como un incremento de su reserva de magia. La magnitud es el porcentaje de posibilidad de que un hechizo atacante sea absorbido. Si tiene éxito, el lanzador absorbe el coste del hechizo atacante en puntos de hechizo como magia incrementada. (La magia del lanzador no puede aumentar por encima de los puntos de magia máximos del mismo.) Si falla, el hechizo atacante tiene efecto normalmente.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 10.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        255,
+        249,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Reflect",
+    "icon": "s\\Tx_S_reflect.tga",
+    "texture": "vfx_crystalline.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto permite al sujeto reflejar los efectos de hechizo hacia un lanzador atacante.  La magnitud del efecto es el porcentaje de posibilidades de que el efecto de hechizo sea reflejado.  Si la reflexión del hechizo tiene éxito, los hechizos se reflejan hacia el lanzador atacante. Si la reflexión de hechizo falla, los hechizos tienen efecto normalmente.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 10.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        206,
+        237,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "CureCommonDisease",
+    "icon": "s\\Tx_S_Cure_ComDise.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_CureHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto cura al sujeto de cualquiera de las enfermedades comunes.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 300.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        168,
+        183,
+        234
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "CureBlightDisease",
+    "icon": "s\\Tx_S_Cure_BghtDise.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_CureHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto cura al sujeto de cualquiera de las enfermedades de plaga.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 2000.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        168,
+        183,
+        234
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "CureCorprus",
+    "icon": "s\\Tx_S_Cure_Corpus.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_CureHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto cura al sujeto de la enfermedad de corprus.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 2500.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        168,
+        183,
+        234
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "CurePoison",
+    "icon": "s\\Tx_S_Cure_Poision.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_CureHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto cura al sujeto de cualquier veneno que le afecte. El efecto no restablece la salud perdida debido a los venenos.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 100.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        168,
+        183,
+        234
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "CureParalyzation",
+    "icon": "s\\Tx_S_Cure_Paralyse.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_CureHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto cura al sujeto de la paralización.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 100.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        168,
+        183,
+        234
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "RestoreAttribute",
+    "icon": "s\\Tx_S_Rstor_Attrib.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Si uno de los atributos de un objetivo ha sido reducido por ataques mágicos, el efecto puede restaurar el atributo a su valor original. Sólo afecta a Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. La magnitud son los puntos de atributo restaurados por cada segundo de duración.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        213,
+        234,
+        249
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "RestoreHealth",
+    "icon": "s\\Tx_S_Rstor_Health.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Si la salud de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar la salud a su valor original. La magnitud son los puntos de salud restaurados por cada segundo de duración.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 5.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        213,
+        234,
+        249
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "RestoreMagicka",
+    "icon": "s\\Tx_S_Rstor_Magic.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Si la magia de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar la magia a su valor original. La magnitud son los puntos de magia restaurados por cada segundo de duración.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 5.0,
+      "flags": "",
+      "color": [
+        213,
+        234,
+        249
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "RestoreFatigue",
+    "icon": "s\\Tx_S_Rstor_Fatigue.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Si la fatiga de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar la fatiga a su valor original. La magnitud son los puntos de fatiga restaurados por cada segundo de duración.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        213,
+        234,
+        249
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "RestoreSkill",
+    "icon": "s\\Tx_S_Rstor_Skill.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Si una de las habilidades de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar esa habilidad a su valor original. La magnitud son los puntos de habilidad restaurados por cada segundo de duración.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        213,
+        234,
+        249
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FortifyAttribute",
+    "icon": "s\\Tx_S_Ftfy_Attrib.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_FortifyCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta temporalmente el valor de uno de los atributos de un sujeto. Sólo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud es el valor del incremento del atributo.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        166,
+        224,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FortifyHealth",
+    "icon": "s\\Tx_S_Ftfy_Health.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_FortifyCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta temporalmente el valor de salud de un sujeto. Cualquier atributo derivado es recalculado. La salud recupera sus valores originales cuando acaba el hechizo. La magnitud es el valor del incremento de salud.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        166,
+        224,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FortifyMagicka",
+    "icon": "s\\Tx_S_Ftfy_Magic.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_FortifyCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta temporalmente el valor de magia de un sujeto. Cualquier atributo derivado es recalculado. La magia recupera sus valores originales cuando acaba el hechizo. La magnitud es el valor del incremento de magia.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        166,
+        224,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FortifyFatigue",
+    "icon": "s\\Tx_S_Ftfy_Fati.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_FortifyCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta temporalmente el valor de fatiga de un sujeto. Cualquier atributo derivado es recalculado. La fatiga recupera sus valores originales cuando acaba el hechizo. La magnitud es el valor del incremento de fatiga.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 0.5,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        166,
+        224,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FortifySkill",
+    "icon": "s\\Tx_S_Ftfy_Skill.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_FortifyCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta temporalmente el valor de una de las habilidades de un sujeto. La habilidad recupera su valor original cuando el hechizo acaba. La magnitud es el valor del incremento de la habilidad.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        166,
+        224,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FortifyMagickaMultiplier",
+    "icon": "s\\Tx_S_Ftfy_MgcMtplr.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_FortifyCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto modifica temporalmente el multiplicador usado para calcular la cantidad de magia que tiene un personaje. La magnitud es multiplicada por la Inteligencia de un personaje para calcular la magia. El multiplicador estándar es 0.5 (Inteligencia x 0.5).  Una magnitud de 2 produce un total de magia igual a la Inteligencia del personaje x 2.\r\n",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 4.0,
+      "flags": "",
+      "color": [
+        166,
+        224,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "AbsorbAttribute",
+    "icon": "s\\Tx_S_Ab_Attrib.tga",
+    "texture": "vfx_myst_flare01.tga",
+    "bolt_sound": "Restoration Bolt",
+    "cast_sound": "Restoration Cast",
+    "hit_sound": "Restoration Hit",
+    "area_sound": "Restoration Area",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto temporalmente transfiere una parte del atributo de la víctima al lanzador. Sólo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. El lanzador puede exceder el máximo del atributo durante la duración. Cuando el efecto acaba, tanto los atributos del lanzador como de la víctima vuelven a sus valores originales.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        255,
+        223,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "AbsorbHealth",
+    "icon": "s\\Tx_S_Ab_Health.tga",
+    "texture": "vfx_myst_flare01.tga",
+    "bolt_sound": "Restoration Bolt",
+    "cast_sound": "Restoration Cast",
+    "hit_sound": "Restoration Hit",
+    "area_sound": "Restoration Area",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto transfiere salud de la víctima al lanzador, hiriendo a la víctima y revitalizando al lanzador. El lanzador puede exceder la salud máxima durante la duración. Cuando el efecto acaba, el lanzador pierde la salud tomada, y la víctima recupera la salud perdida.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 8.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        255,
+        223,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "AbsorbMagicka",
+    "icon": "s\\Tx_S_Ab_Magic.tga",
+    "texture": "vfx_myst_flare01.tga",
+    "bolt_sound": "Restoration Bolt",
+    "cast_sound": "Restoration Cast",
+    "hit_sound": "Restoration Hit",
+    "area_sound": "Restoration Area",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto transfiere magia de la víctima al lanzador, reduciendo las reservas de magia de la víctima y aumentando las del lanzador. El lanzador puede exceder su máximo de magia durante la duración. Cuando el efecto acaba, el lanzador pierde la magia tomada, y la víctima recupera la magia perdida.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 8.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        255,
+        223,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "AbsorbFatigue",
+    "icon": "s\\Tx_S_Ab_Fati.tga",
+    "texture": "vfx_myst_flare01.tga",
+    "bolt_sound": "Restoration Bolt",
+    "cast_sound": "Restoration Cast",
+    "hit_sound": "Restoration Hit",
+    "area_sound": "Restoration Area",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto transfiere fatiga de la víctima al lanzador, cansando a la víctima y vigorizando al lanzador. El lanzador puede exceder su máximo de fatiga durante la duración. Cuando el efecto acaba, el lanzador pierde la fatiga tomada y la víctima recupera la fatiga drenada.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 4.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        255,
+        223,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "AbsorbSkill",
+    "icon": "s\\Tx_S_Ab_Skill.tga",
+    "texture": "vfx_myst_flare01.tga",
+    "bolt_sound": "Restoration Bolt",
+    "cast_sound": "Restoration Cast",
+    "hit_sound": "Restoration Hit",
+    "area_sound": "Restoration Area",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "Este efecto temporalmente reduce la habilidad de la víctima y aumenta la del lanzador. Cuando el efecto acaba, el lanzador pierde la habilidad tomada, y la víctima recupera la habilidad perdida.",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        255,
+        223,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistFire",
+    "icon": "s\\Tx_S_Rst_Fire.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño por fuego elemental. La magnitud es el porcentaje de reducción del daño causado por los efectos del fuego elemental.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistFrost",
+    "icon": "s\\Tx_S_Rst_Frost.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño por hielo elemental. La magnitud es el porcentaje de reducción del daño causado por los efectos del hielo elemental.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistShock",
+    "icon": "s\\Tx_S_Rst_Shock.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño por electricidad elemental. La magnitud es el porcentaje de reducción del daño causado por los efectos del daño eléctrico elemental.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistMagicka",
+    "icon": "s\\Tx_S_Rst_Magic.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño por ataques basados en la magia (por ejemplo, ataques mágicos no basados en fuerzas elementales). La magnitud es el porcentaje de reducción del daño causado por los efectos mágicos no elementales.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistCommonDisease",
+    "icon": "s\\Tx_S_Rst_ComDise.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia del sujeto a la enfermedad común. La magnitud es el porcentaje de reducción del daño causado por los efectos de la enfermedad común.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistBlightDisease",
+    "icon": "s\\Tx_S_Rst_BghtDise.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia del sujeto a la enfermedad de plaga. La magnitud es el porcentaje de reducción del daño causado por los efectos de la enfermedad de plaga.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 5.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistCorprus",
+    "icon": "s\\Tx_S_Rst_CpsDise.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia del sujeto a la enfermedad de corprus. La magnitud es el porcentaje de reducción del daño causado por los efectos de la enfermedad de corprus.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 5.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistPoison",
+    "icon": "s\\Tx_S_Rst_Poison.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño por veneno. La magnitud es el porcentaje de reducción del daño causado por los efectos del veneno.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistNormalWeapons",
+    "icon": "s\\Tx_S_Rst_NmlWpn.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño provocado por armas normales (por ejemplo, no encantadas ni bañadas en plata). La magnitud es el porcentaje de reducción del daño causado por armas normales.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 5.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ResistParalysis",
+    "icon": "s\\Tx_S_Rst_Plysis.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto aumenta la resistencia a la parálisis del objetivo. La magnitud es el porcentaje añadido a la resistencia estándar del sujeto.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 0.2,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        128,
+        128,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "RemoveCurse",
+    "icon": "s\\Tx_S_remcurse.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_RestorationCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto quitará los efectos de una maldición del objetivo.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 15.0,
+      "flags": "",
+      "color": [
+        130,
+        164,
+        253
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "TurnUndead",
+    "icon": "s\\Tx_S_turn_undead.tga",
+    "texture": "vfx_summon_glow.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "Este efecto aumenta temporalmente la posibilidad de huída de una criatura no-muerta (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de la posibilidad de huida. ",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 0.2,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        230,
+        168
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonScamp",
+    "icon": "s\\Tx_S_Smmn_Scamp.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un bribón de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 12.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonClannfear",
+    "icon": "s\\Tx_S_Smmn_Clnfear.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un clannfear de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 22.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonDaedroth",
+    "icon": "s\\Tx_S_Smmn_Daedth.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un daedroth de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 32.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonDremora",
+    "icon": "s\\Tx_S_Smmn_Drmora.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un dremora de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 28.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonGhost",
+    "icon": "s\\Tx_S_Smmn_AnctlGht.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca a un fantasma antepasado de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al mismo hasta que el efecto acabe o la invocación sea matada. Cuando muere o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores.  Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 7.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonSkeleton",
+    "icon": "s\\Tx_S_Smmn_SkltlMnn.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un siervo esqueleto de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 13.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonLeastBonewalker",
+    "icon": "s\\Tx_S_Smmn_LstBnwlkr.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un muerto viviente menor de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 13.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonGreaterBonewalker",
+    "icon": "s\\Tx_S_Smmn_GrtrBnwlkr.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un muerto viviente mayor de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 15.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonBonelord",
+    "icon": "s\\Tx_S_Smmn_Bnlord.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un señor esqueleto de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 25.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonTwilight",
+    "icon": "s\\Tx_S_Smmn_WngTwlght.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca una penumbra alada de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 52.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonHunger",
+    "icon": "s\\Tx_S_Smmn_Hunger.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un devorador de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 29.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonGoldenSaint",
+    "icon": "s\\Tx_S_Smmn_GldSaint.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un santo dorado de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.\r\n",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 55.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonFlameAtronach",
+    "icon": "s\\Tx_S_Smmn_FlmAtrnh.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un atronach de fuego de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 23.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonFrostAtronach",
+    "icon": "s\\Tx_S_Smmn_FrstAtrnh.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un atronach de hielo de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 27.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonStormAtronach",
+    "icon": "s\\Tx_S_Smmn_StmAtnh.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un atronach de tormenta de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 38.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "FortifyAttackBonus",
+    "icon": "s\\Tx_S_Ftfy_Attack.tga",
+    "texture": "vfx_bluecloud.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_FortifyCast",
+    "bolt_visual": "VFX_RestoreBolt",
+    "hit_visual": "VFX_RestorationHit",
+    "area_visual": "VFX_RestorationArea",
+    "description": "Este efecto eleva las posibilidades de un sujeto de realizar un ataque con éxito con un arma o ataque cuerpo a cuerpo.",
+    "data": {
+      "school": "Restoration",
+      "base_cost": 1.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        166,
+        224,
+        255
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "CommandCreature",
+    "icon": "s\\Tx_S_Cmd_Crture.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "Este efecto obliga a una criatura a luchar contra los enemigos del lanzador durante la duración del efecto. La magnitud es el nivel de la criatura afectada. Cuando el efecto acaba, la criatura recupera su comportamiento normal.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 15.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        228,
+        214,
+        154
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "CommandHumanoid",
+    "icon": "s\\Tx_S_Cmd_Hunoid.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "Este efecto obliga a un humanoide a luchar contra los enemigos del lanzador durante la duración del efecto. La magnitud es el nivel del humanoide afectado. Cuando el efecto acaba, el humanoide recupera su comportamiento normal.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 15.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        228,
+        214,
+        154
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundDagger",
+    "icon": "s\\Tx_S_Bd_Dagger.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de una mágica y maravillosamente ligera daga Daédrica. La daga aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario. Cuando el efecto acaba, la daga desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        241,
+        172
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundLongsword",
+    "icon": "s\\Tx_S_Bd_LngSwd.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de una mágica y maravillosamente ligera espada larga Daédrica. La espada larga aparece automáticamente en el lanzador, desplazando cualquier arma actualmente equipada al inventario. Cuando el efecto acaba, la espada larga desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        241,
+        172
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundMace",
+    "icon": "s\\Tx_S_Bd_Mace.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de una mágica y maravillosamente ligera maza Daédrica. La maza aparece automáticamente en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, la maza desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        241,
+        172
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundBattleAxe",
+    "icon": "s\\Tx_S_Bd_BattleAxe.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "Restoration Bolt",
+    "cast_sound": "Restoration Cast",
+    "hit_sound": "Restoration Hit",
+    "area_sound": "Restoration Area",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de una mágica y maravillosamente ligera hacha de batalla Daédrica. El hacha de batalla aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, el hacha de batalla desaparece y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        254,
+        252,
+        167
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundSpear",
+    "icon": "s\\Tx_S_Bd_Spear.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de una mágica y maravillosamente ligera lanza Daédrica. La lanza aparece automáticamente equipada en el lanzador, desplanzando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, la lanza desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        241,
+        172
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundLongbow",
+    "icon": "s\\Tx_S_Bd_Lngbow.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de un mágico y maravillosamente ligero arco largo Daédrico. El arco largo aparece automáticamente equipado en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, el arco largo desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        241,
+        172
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "ExtraSpell",
+    "icon": "s\\Tx_S_sEfft_Unusd02.tga",
+    "texture": "vfx_Default.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 0.0,
+      "flags": "",
+      "color": [
+        192,
+        192,
+        192
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundCuirass",
+    "icon": "s\\Tx_S_Bd_Cuirass.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "Restoration Bolt",
+    "cast_sound": "Restoration Cast",
+    "hit_sound": "Restoration Hit",
+    "area_sound": "Restoration Area",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de una mágica y maravillosamente ligera coraza Daédrica. La coraza aparece automáticamente equipada en el lanzador, desplazando cualquier armadura de pecho actualmente equipada al inventario.  Cuando el efecto acaba, la coraza desaparece, y cualquier armadura de pecho previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        252,
+        247,
+        152
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundHelm",
+    "icon": "s\\Tx_S_Bd_Helm.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de un mágico y maravillosamente ligero casco Daédrico. El casco aparece automáticamente equipado en el lanzador, desplazando cualquier armadura de cabeza actualmente equipada al inventario.  Cuando el efecto acaba, el casco desaparece, y cualquier armadura de cabeza previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        241,
+        172
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundBoots",
+    "icon": "s\\Tx_S_Bd_Boots.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de un mágico y maravillosamente ligero par de botas Daédricas. Las botas aparecen automáticamente equipadas en el lanzador, desplazando cualquier protección de los pies actualmente equipada al inventario. Cuando el efecto acaba, las botas desaparecen, y cualquier protección de los pies previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        241,
+        172
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundShield",
+    "icon": "s\\Tx_S_Bd_Shield.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de un mágico y maravillosamente ligero escudo Daédrico. El escudo aparece automáticamente equipado en el lanzador, desplazando cualquier escudo actualmente equipado al inventario.  Cuando el efecto acaba, el escudo desaparece, y cualquier escudo previamente equipado es automáticamente re-equipado.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        241,
+        172
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "BoundGloves",
+    "icon": "s\\Tx_S_Bd_Gloves.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "VFX_ConjureBolt",
+    "hit_visual": "",
+    "area_visual": "VFX_ConjureArea",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de unos mágicos y maravillosamente ligeros guantes blindados Daédricos. Los guantes blindados aparecen automáticamente equipados sobre el lanzador, desplazando cualquier armadura de manos actualmente equipada al inventario.  Cuando el efecto acaba, los guantes blindados desaparecen, y cualquier armadura de manos previamente equipada es automáticamente re-equipada.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 2.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        253,
+        241,
+        172
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Corprus",
+    "icon": "s\\Tx_S_corprus.tga",
+    "texture": "vfx_corprus.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "",
+    "bolt_visual": "",
+    "hit_visual": "VFX_CorprusHit",
+    "area_visual": "",
+    "description": "Este efecto causa en la víctima la enfermedad de corprus. El Corprus es una enfermedad especial con propiedades únicas. La víctima permanece afectada por la enfermedad hasta que sea curada.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 2500.0,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        152,
+        168,
+        36
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "Vampirism",
+    "icon": "s\\Tx_S_vampire.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto dota a un sujeto de todas las habilidades y debilidades de la enfermedad llamada vampirismo.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 5.0,
+      "flags": "",
+      "color": [
+        225,
+        109,
+        70
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonCenturionSphere",
+    "icon": "s\\Tx_S_Smmn_Clnfear.tga",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_ConjureCast",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Este efecto invoca un centurión esfera de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 25.0,
+      "flags": "",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SunDamage",
+    "icon": "s\\Tx_S_sun_dmg.tga",
+    "texture": "VFX_redglowalpha.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_DestructCast",
+    "bolt_visual": "VFX_DestructBolt",
+    "hit_visual": "VFX_DestructHit",
+    "area_visual": "VFX_DestructArea",
+    "description": "Este efecto provoca que la salud de la víctima se vea dañada mientras el objetivo se encuentre al aire libre cuando el sol brilla. La magnitud es la cantidad de salud dañada. El daño es modificado por la la altura relativa del sol en el cielo, causando el menor daño a la salida y la puesta del sol.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 1.0,
+      "flags": "",
+      "color": [
+        200,
+        88,
+        55
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "StuntedMagicka",
+    "icon": "s\\Tx_S_Dmg_Magic.tga",
+    "texture": "vfx_firealpha00A.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Impide al objetivo regenerar Magia mientras duerme durante la duración del efecto.",
+    "data": {
+      "school": "Destruction",
+      "base_cost": 1.0,
+      "flags": "",
+      "color": [
+        252,
+        12,
+        12
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 0.0
+    }
+  }
+]

@@ -1,0 +1,854 @@
+[
+  {
+    "type": "Cell",
+    "flags": "DELETED",
+    "name": "Urshilaku Camp, Maeli's Yurt",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 130223,
+        "id": "maeli",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130190,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130191,
+        "id": "in_ashl_door_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130192,
+        "id": "Furn_De_Firepit_F_200",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130193,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130194,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130195,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130196,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130197,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130198,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130199,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130200,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130201,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130202,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130203,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130204,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130205,
+        "id": "urn_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130206,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130207,
+        "id": "furn_ashl_bugbowl",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130208,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130209,
+        "id": "in_ashl_tent_banner_12",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130210,
+        "id": "in_ashl_tent_banner_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130211,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130212,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130213,
+        "id": "in_ashl_tent_banner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130214,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130215,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130216,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130217,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130218,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130219,
+        "id": "urn_01_ingred",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130220,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130221,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130222,
+        "id": "light_ashl_lantern_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.66,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130224,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130225,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130226,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 130227,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "maeli",
+        "health_left": 1,
+        "object_count": 1,
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 321191,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398952,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398953,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398954,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398955,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398956,
+        "id": "dark_64",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deleted": true
+      }
+    ]
+  }
+]

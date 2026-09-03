@@ -1,0 +1,839 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Fair Helas, Nivel Superior",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        2631703,
+        1066192077
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        6,
+        11,
+        11,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.1
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 99186,
+        "id": "in_de_shipdoor_toplevel",
+        "temporary": false,
+        "translation": [
+          -4.296,
+          804.513,
+          -114.265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -10.361678,
+            508.054,
+            -200.34352
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1991885
+          ],
+          "cell": "Fair Helas, Nivel Inferior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99187,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          66.128,
+          -401.326,
+          107.676
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -89466.51,
+            128237.01,
+            214.18822
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99188,
+        "id": "in_de_ship_upperlevel",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99189,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          130.25548,
+          -688.4267,
+          -87.79152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99190,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -38.064423,
+          -796.6101,
+          -86.57382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "scale": 0.95000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99191,
+        "id": "crate_01",
+        "temporary": true,
+        "translation": [
+          46.80271,
+          -441.05606,
+          -93.134155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99192,
+        "id": "crate_01_de_fclothes",
+        "temporary": true,
+        "translation": [
+          235.8571,
+          -417.07947,
+          -29.134148
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99193,
+        "id": "crate_01_de_fclothes",
+        "temporary": true,
+        "translation": [
+          211.52193,
+          -419.66553,
+          -93.13415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99194,
+        "id": "crate_01_de_fclothes",
+        "temporary": true,
+        "translation": [
+          224.2045,
+          -350.2087,
+          -93.13415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99195,
+        "id": "chest_small_02_misc",
+        "temporary": true,
+        "translation": [
+          98.3736,
+          -388.80408,
+          -118.83415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000004
+        ],
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99196,
+        "id": "Com_Chest_11_moonsugar",
+        "temporary": true,
+        "translation": [
+          106.99364,
+          -473.88998,
+          -109.137054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99197,
+        "id": "chest_small_01_gold_05",
+        "temporary": true,
+        "translation": [
+          114.70818,
+          -659.0341,
+          -118.83415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99198,
+        "id": "com_basket_01_pillows",
+        "temporary": true,
+        "translation": [
+          213.85394,
+          -496.48477,
+          -94.815384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99199,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          161.25537,
+          -512.8057,
+          -89.879776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99200,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          195.32318,
+          -556.9461,
+          -94.1103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99201,
+        "id": "barrel_01_saltrice",
+        "temporary": true,
+        "translation": [
+          -148.91008,
+          -703.45,
+          -91.76337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99202,
+        "id": "Light_De_Lantern_06A",
+        "temporary": true,
+        "translation": [
+          -87.48979,
+          726.8427,
+          63.735764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99203,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          -94.446106,
+          723.724,
+          72.06254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8999987
+        ],
+        "scale": 0.64000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99204,
+        "id": "Light_De_Lantern_06A",
+        "temporary": true,
+        "translation": [
+          95.291374,
+          -824.95294,
+          81.189606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99205,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          97.077995,
+          -831.51953,
+          94.62704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99206,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          204.28654,
+          -289.319,
+          68.93726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99207,
+        "id": "Light_De_Lantern_06A",
+        "temporary": true,
+        "translation": [
+          196.02057,
+          -291.55023,
+          55.323223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000009
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99208,
+        "id": "Light_De_Lantern_06A",
+        "temporary": true,
+        "translation": [
+          205.67914,
+          314.9418,
+          61.91402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99209,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          211.79416,
+          320.56934,
+          75.666595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99210,
+        "id": "Light_De_Lantern_06A",
+        "temporary": true,
+        "translation": [
+          -201.89217,
+          315.95865,
+          65.70077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4168139
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99211,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          -207.50658,
+          321.42862,
+          75.666595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7999983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99212,
+        "id": "misc_lw_platter",
+        "temporary": true,
+        "translation": [
+          227.44896,
+          435.82632,
+          -65.87458
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99213,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          257.58835,
+          432.3923,
+          -66.37471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99214,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          249.80801,
+          440.68085,
+          -66.37405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99215,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          237.83626,
+          438.59192,
+          -66.37405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99216,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          205.4141,
+          439.3144,
+          -63.70591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99217,
+        "id": "ingred_crab_meat_01",
+        "temporary": true,
+        "translation": [
+          225.349,
+          440.87366,
+          -66.63234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99218,
+        "id": "ingred_crab_meat_01",
+        "temporary": true,
+        "translation": [
+          232.47047,
+          428.00604,
+          -60.160385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99219,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          265.01822,
+          473.05103,
+          -64.3377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99220,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          232.28377,
+          464.89432,
+          -67.528755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99221,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -235.52863,
+          473.8008,
+          -62.770023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99222,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -197.60876,
+          425.9289,
+          -61.403683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99223,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -249.50922,
+          434.2554,
+          -64.736755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99224,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -245.87119,
+          572.43164,
+          -107.342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99225,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -268.11743,
+          576.17694,
+          -75.3544
+        ],
+        "rotation": [
+          0.0,
+          0.60039324,
+          3.2829642
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99226,
+        "id": "barrel_01_drinks",
+        "temporary": true,
+        "translation": [
+          -118.57494,
+          543.3203,
+          -91.763336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99227,
+        "id": "light_de_candle_15",
+        "temporary": true,
+        "translation": [
+          -195.13356,
+          466.23816,
+          -59.58535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99228,
+        "id": "barrel_01_arrows",
+        "temporary": true,
+        "translation": [
+          115.8413,
+          737.2511,
+          -91.763336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99229,
+        "id": "barrel_01_moonsugar",
+        "temporary": true,
+        "translation": [
+          168.59486,
+          684.22534,
+          -91.879326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99230,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          131.54242,
+          554.0176,
+          -80.98306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99231,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          -221.54189,
+          30.097635,
+          75.666595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7999988
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99232,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          499.43713,
+          -170.75883,
+          -45.134125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 99233,
+        "id": "light_com_candle_07",
+        "temporary": true,
+        "translation": [
+          -149.92328,
+          -703.4584,
+          -38.721493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

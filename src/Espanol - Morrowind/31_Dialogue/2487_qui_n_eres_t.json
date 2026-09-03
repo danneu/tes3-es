@@ -1,0 +1,620 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "quién eres tú",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2302128661764914469",
+    "prev_id": "",
+    "next_id": "28401184352168431557",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, %PCName. Soy %Name, y estoy aquí para limpiar este cubil de miembros del culto Daedra. Sigue adelante y busca tesoros, si quieres. Nos tiene sin cuidado. Y si matas unas cuantas brujas y brujos en el camino, entonces incluso mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"B2_AhemmusaSafe\" >= 35;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28401184352168431557",
+    "prev_id": "2302128661764914469",
+    "next_id": "7022251451974821732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, %PCName. Soy %Name, y estoy aquí para limpiar este cubil de miembros del culto Daedra. Sigue adelante y busca tesoros, si quieres. Nos tiene sin cuidado. Y si matas unas cuantas brujas y brujos en el camino, entonces incluso mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"B2_AhemmusaSafe\" >= 35;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7022251451974821732",
+    "prev_id": "28401184352168431557",
+    "next_id": "173263525702029756",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, %PCName. Soy %Name, y estoy aquí para limpiar este cubil de miembros del culto Daedra. Sigue adelante y busca tesoros, si quieres. Nos tiene sin cuidado. Y si matas unas cuantas brujas y brujos en el camino, entonces incluso mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"B2_AhemmusaSafe\" >= 35;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173263525702029756",
+    "prev_id": "7022251451974821732",
+    "next_id": "2881816586228271887",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! ¡Eres el Falso Encarnado, y el Demonio de las Mentiras! ¡Afirmas ser el elegido por Azura, y el salvador de Morrowind, pero maldices al Tribunal, les llamas falsos dioses, y vuelves a la gente en contra de sus verdaderos protectores! ¡No eres más que un Soñador y un Embustero; un sirviente loco del Demonio Dagoth Ur, y debes ser destruido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; CHOICE 3; \r\nSetDisposition 0\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2881816586228271887",
+    "prev_id": "173263525702029756",
+    "next_id": "796831297140985878",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! ¡Eres el Falso Encarnado, y el Demonio de las Mentiras! ¡Afirmas ser el elegido por Azura, y el salvador de Morrowind, pero maldices al Tribunal, les llamas falsos dioses, y vuelves a la gente en contra de sus verdaderos protectores! ¡No eres más que un Soñador y un Embustero; un sirviente loco del Demonio Dagoth Ur, y debes ser destruido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; CHOICE 3; \r\nSetDisposition 0\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "796831297140985878",
+    "prev_id": "2881816586228271887",
+    "next_id": "1840787983837895",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! ¡Eres el Falso Encarnado, y el Demonio de las Mentiras! ¡Afirmas ser el elegido por Azura, y el salvador de Morrowind, pero maldices al Tribunal, les llamas falsos dioses, y vuelves a la gente en contra de sus verdaderos protectores! ¡No eres más que un Soñador y un Embustero; un sirviente loco del Demonio Dagoth Ur, y debes ser destruido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; CHOICE 3; \r\nSetDisposition 0\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1840787983837895",
+    "prev_id": "796831297140985878",
+    "next_id": "510148053121427911",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, entonces. No nos importa. De hecho, nos estarás haciendo un favor si matas unos cuantos brujos y brujas por el camino. Sólo ten cuidado, déjanos en paz y nosotros te dejaremos en paz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; CHOICE 2; \r\nSetDisposition 50\r\nSetFight 50\r\nJournal \"B2_AhemmusaSafe\" 35\r\nstartScript fightStopOrdinators"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "510148053121427911",
+    "prev_id": "1840787983837895",
+    "next_id": "2442831707227972501",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, entonces. No nos importa. De hecho, nos estarás haciendo un favor si matas unos cuantos brujos y brujas por el camino. Sólo ten cuidado, déjanos en paz y nosotros te dejaremos en paz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; CHOICE 2; \r\nSetDisposition 50\r\nSetFight 50\r\nJournal \"B2_AhemmusaSafe\" 35\r\nstartScript fightStopOrdinators"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2442831707227972501",
+    "prev_id": "510148053121427911",
+    "next_id": "314629702380227201",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, entonces. No nos importa. De hecho, nos estarás haciendo un favor si matas unos cuantos brujos y brujas por el camino. Sólo ten cuidado, déjanos en paz y nosotros te dejaremos en paz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; CHOICE 2; \r\nSetDisposition 50\r\nSetFight 50\r\nJournal \"B2_AhemmusaSafe\" 35\r\nstartScript fightStopOrdinators"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "314629702380227201",
+    "prev_id": "2442831707227972501",
+    "next_id": "599010044916022222",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces desafías la ley del Templo y morirás por ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; CHOICE 1; \r\nSetDisposition 0\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "599010044916022222",
+    "prev_id": "314629702380227201",
+    "next_id": "618102037459403",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces desafías la ley del Templo y morirás por ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; CHOICE 1; \r\nSetDisposition 0\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "618102037459403",
+    "prev_id": "599010044916022222",
+    "next_id": "548828339314879592",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces desafías la ley del Templo y morirás por ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; CHOICE 1; \r\nSetDisposition 0\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "548828339314879592",
+    "prev_id": "618102037459403",
+    "next_id": "835328303897027160",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, extranjero. ¿Qué estás haciendo aquí? ¿Estás aquí para rendir culto en este inmundo santuario?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2 \"Soy el Nerevarine en una búsqueda para completar las profecías.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "835328303897027160",
+    "prev_id": "548828339314879592",
+    "next_id": "21975313771929414701",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, extranjero. ¿Qué estás haciendo aquí? ¿Estás aquí para rendir culto en este inmundo santuario?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2 \"Soy el Nerevarine en una búsqueda para completar las profecías.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21975313771929414701",
+    "prev_id": "835328303897027160",
+    "next_id": "2286718578530023825",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, extranjero. ¿Qué estás haciendo aquí? ¿Estás aquí para rendir culto en este inmundo santuario?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2 \"Soy el Nerevarine en una búsqueda para completar las profecías.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2286718578530023825",
+    "prev_id": "21975313771929414701",
+    "next_id": "2141590401485716288",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, extranjero. ¿Qué estás haciendo aquí? ¿Estás aquí para rendir culto en este inmundo santuario?",
+    "filters": [],
+    "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2141590401485716288",
+    "prev_id": "2286718578530023825",
+    "next_id": "16298124322867928832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, extranjero. ¿Qué estás haciendo aquí? ¿Estás aquí para rendir culto en este inmundo santuario?",
+    "filters": [],
+    "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16298124322867928832",
+    "prev_id": "2141590401485716288",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, extranjero. ¿Qué estás haciendo aquí? ¿Estás aquí para rendir culto en este inmundo santuario?",
+    "filters": [],
+    "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
+  }
+]

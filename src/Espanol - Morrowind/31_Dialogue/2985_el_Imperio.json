@@ -1,0 +1,212 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "el Imperio",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2124530673720831903",
+    "prev_id": "",
+    "next_id": "605221412940419383",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen captain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, claro que ésto es el Imperio. Este es el Distrito de Vvardenfell de la provincia de Morrowind. Y Morrowind ha sido parte del Imperio durante 400 años. El actual emperador es Uriel Septim, vigésimo cuarto de la dinastía Septim. No has estado en prisión todo ese tiempo, ¿verdad? No le pasa nada a tu cabeza, ¿eh? Los hombres dijeron que hacías cosas raras cuando te traían aquí desde el barco.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "605221412940419383",
+    "prev_id": "2124530673720831903",
+    "next_id": "1101572841356919154",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio de Tamriel engloba las nueve provincias Imperiales: Skyrim, Roca Alta, Hammerfell, Isla Summerset, Bosque de Valen, Elsweyr, Pantano Negro, Morrowind y Cyrodiil. El emperador actual es Uriel Septim, vigésimo cuarto de la dinastía Septim.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1101572841356919154",
+    "prev_id": "605221412940419383",
+    "next_id": "1707343162908914107",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio de Tamriel engloba las nueve provincias Imperiales: Skyrim, Roca Alta, Hammerfell, Isla Summerset, Bosque de Valen, Elsweyr, Pantano Negro, Morrowind y Cyrodiil. El emperador actual es Uriel Septim, vigésimo cuarto de la dinastía Septim.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1707343162908914107",
+    "prev_id": "1101572841356919154",
+    "next_id": "16095258113072923543",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio de Tamriel engloba las nueve provincias Imperiales: Skyrim, Roca Alta, Hammerfell, Isla Summerset, Bosque de Valen, Elsweyr, Pantano Negro, Morrowind y Cyrodiil. El emperador actual es Uriel Septim, vigésimo cuarto de la dinastía Septim..",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16095258113072923543",
+    "prev_id": "1707343162908914107",
+    "next_id": "7006189001994821187",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio de Tamriel abarca las 9 provincias Imperiales: Skyrim, Roca Alta, Hammerfell, Isla Summerset, Bosque de Valen, Elsweyr, Pantano Negro, Morrowind y la propia provincia Imperial, Cyrodiil. Originario del  Imperio Cyrodílico de la Primera Era, el Imperio existe desde hace casi 4000 años. Para ser exactos el actual Imperio data del principio de la Tercera Era y la coronación de Tiber Septim como Emperador de Morrowind hace unos 400 años. El actual emperador es Uriel Septim, 24 de la dinastía Septim.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7006189001994821187",
+    "prev_id": "16095258113072923543",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Imperio de Tamriel abarca las 9 provincias Imperiales: Skyrim, Roca Alta, Hammerfell, Isla Summerset, Bosque de Valen, Elsweyr, Pantano Negro, Morrowind y la propia provincia Imperial, Cyrodiil. Originario del  Imperio Cyrodílico de la Primera Era, el Imperio existe desde hace casi 4000 años. Para ser exactos el actual Imperio data del principio de la Tercera Era y la coronación de Tiber Septim como Emperador de Morrowind hace unos 400 años. El actual emperador es Uriel Septim, 24 de la dinastía Septim.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  }
+]

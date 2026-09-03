@@ -1,0 +1,113 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Falura Llervu",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9703141368216906",
+    "prev_id": "",
+    "next_id": "1035178293192931630",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falura llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo admito, estoy un poco ansiosa por lo de casarme con un Ashlander, y más con un jefe Ashlander, pero cualquier cosa es mejor que ser un esclavo, y soy muy dura y lista, y tengo la determinación de tomar la mejor de mis oportunidades. Pero Savile Imayn dijo que querías darme algo. Algunos regalos...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 40; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1035178293192931630",
+    "prev_id": "9703141368216906",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falura llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, sera. Falura Llervu del Refugio Velothiano, hija de Andrano Llervu, lord de Tel Llervu, encantada de conocerte. ¿Ves? Savile Imayn me ha enseñado bien. Yo SERÉ una dama Telvanni de alta cuna y nadie notará la diferencia. Igual que una dama.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 40; \r\nChoice \"Continúa.\" 1"
+  }
+]

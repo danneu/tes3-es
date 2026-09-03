@@ -1,0 +1,434 @@
+[
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Block",
+    "data": {
+      "governing_attribute": 3,
+      "specialization": 0,
+      "actions": [
+        2.5,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Bloqueo permite usar escudos para bloquear cualquier ataque cuerpo a cuerpo. Un bloqueo exitoso evita todo el daño del ataque."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Armorer",
+    "data": {
+      "governing_attribute": 0,
+      "specialization": 0,
+      "actions": [
+        0.4,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Armero se utiliza para mantener armas y armaduras al máximo de efectividad. Las armas usadas hacen menos daño. Las armaduras usadas proporcionan menor protección contra ataques. Cuando el uso aumenta, la disminución de efectividad de armas y armaduras es dramática."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "MediumArmor",
+    "data": {
+      "governing_attribute": 5,
+      "specialization": 0,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Armadura Media permite moverse y defenderse mientras se llevan duraderas aunque flexibles armaduras como las de malla, escamas, pasta de hueso y Orca. Para usar cualquier estilo de armadura con eficacia, el portador debe estar instruido, habituado y adiestrado en su uso."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "HeavyArmor",
+    "data": {
+      "governing_attribute": 5,
+      "specialization": 0,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Armadura Pesada es utilizada para moverse y defenderse mientras se llevan armaduras abultadas y rígidas de hierro, acero, plata, Dwemer, de ébano y Daédricas. Para usar cualquier estilo de armadura con eficacia, el portador debe estar instruido, habituado y adiestrado en su uso."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "BluntWeapon",
+    "data": {
+      "governing_attribute": 0,
+      "specialization": 0,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Arma Contudente te hace ser más efectivo cuando usas armas pesadas de golpe como mazas, martillos, garrotes o bastones."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "LongBlade",
+    "data": {
+      "governing_attribute": 0,
+      "specialization": 0,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Espada Larga permite el uso de espadas anchas, sables, espadas largas, claymores, katanas y dai-katanas con eficacia."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Axe",
+    "data": {
+      "governing_attribute": 0,
+      "specialization": 0,
+      "actions": [
+        1.2,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Hacha ayuda al usuario a blandir armas pesadas de tajo tales como hachas de guerra y hachas de batalla más efectivamente."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Spear",
+    "data": {
+      "governing_attribute": 5,
+      "specialization": 0,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Lanza permite el uso eficaz de armas punzantes de mango largo tales como lanzas y alabardas."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Athletics",
+    "data": {
+      "governing_attribute": 4,
+      "specialization": 0,
+      "actions": [
+        0.02,
+        0.03,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Atletismo capacita y pone en forma para correr y nadar. Los atletas expertos se mueven cortas y largas distancias por tierra con velocidad y eficiencia, y también nadan velozmente en el agua."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Enchant",
+    "data": {
+      "governing_attribute": 1,
+      "specialization": 1,
+      "actions": [
+        5.0,
+        0.1,
+        5.0,
+        0.0
+      ]
+    },
+    "description": "Esta habilidad gobierna la creación, utilización y recarga de objetos encantados. Los encantadores expertos tienen más éxito creando nuevos objetos. Los objetos encantados consumen menos poder y son recargados más eficientemente con gemas de alma, por un usuario instruido."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Destruction",
+    "data": {
+      "governing_attribute": 2,
+      "specialization": 1,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de destrucción supone el dominio de los efectos de hechizo de la Escuela de Destrucción. Sus hechizos dañan a cosas vivas y no-vivas, e incluyen los efectos mágicos de daño elemental, drenaje, daño, vulnerabilidad y desintegración."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Alteration",
+    "data": {
+      "governing_attribute": 2,
+      "specialization": 1,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "Los estudiantes de la Escuela de Alteración manipulan el mundo físico y sus propiedades naturales. Los efectos de alteración incluyen respirar bajo el agua y caminar sobre el agua, salto, levitación, sobrecarga, apertura, cerradura y la creación de barreras de protección contra daños físicos."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Illusion",
+    "data": {
+      "governing_attribute": 6,
+      "specialization": 1,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "Los efectos de hechizo de la Escuela de Ilusión alteran las percepciones y pensamientos de sujetos vivos. Los efectos de ilusión son cegar, iluminar, paralizar, silencio, calmar o enfurecer, embrujar, distraer, camuflar, y ser invisible."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Conjuration",
+    "data": {
+      "governing_attribute": 1,
+      "specialization": 1,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "Los efectos de hechizo de la Escuela de Conjuración incluyen la dominación mental de criaturas mundanas o mágicas, invocación de armas y armaduras etéreas, e invocación de sirvientes Daédricos o no-muertos y poderes para servir y proteger al lanzador."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Mysticism",
+    "data": {
+      "governing_attribute": 2,
+      "specialization": 1,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "Los hechizos de la Escuela de Misticismo forman y concentran las fuerzas etéreas para vincular almas en gemas, teletransportar el cuerpo del lanzador, manipular el mundo con la telequinesis, absorber o reflejar energías mágicas, o sentir objetos no vistos a cierta distancia."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Restoration",
+    "data": {
+      "governing_attribute": 2,
+      "specialization": 1,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "Los adeptos de la Escuela de Restauración curan, restauran y fortifican los atributos del cuerpo y las habilidades, curan enfermedades y se protegen de otras influencias malignas. Los hechizos de Restauración pueden también aumentar o absorber fuerza, resistencia, inteligencia, agilidad y otros atributos corporales."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Alchemy",
+    "data": {
+      "governing_attribute": 1,
+      "specialization": 1,
+      "actions": [
+        2.0,
+        0.5,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La Alquimia identifica propiedades mágicas en sustancias mundanas. Dichas sustancias son consumidas directamente, o preparadas como pociones para proporcionar beneficios duraderos como sanación o curación de enfermedades, caminar sobre el agua, protección mágica y fortificación de atributos corporales."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Unarmored",
+    "data": {
+      "governing_attribute": 4,
+      "specialization": 1,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad Desprotegido permite evitar o reducir la heridas durante el combate mientras no se lleva ninguna armadura esquivando, desviando o absorbiendo los golpes. Aquellos versados en esta habilidad están mejor protegidos sin llevar ninguna armadura que cuando la llevan."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Security",
+    "data": {
+      "governing_attribute": 1,
+      "specialization": 2,
+      "actions": [
+        3.0,
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Seguridad permite la apertura de puertas cerradas y recipientes con ganzúas o desarmar trampas con sondas. Esta habilidad es esencial para agentes y ladrones por igual."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Sneak",
+    "data": {
+      "governing_attribute": 3,
+      "specialization": 2,
+      "actions": [
+        0.25,
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La disciplina de Ocultación es el arte de moverse sin ser visto ni oído. Los expertos en ocultación son también avezados carteristas."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Acrobatics",
+    "data": {
+      "governing_attribute": 0,
+      "specialization": 2,
+      "actions": [
+        0.15,
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Acrobacias faculta para saltar largas distancias y evitar el daño por la caída desde grandes alturas. Los acróbatas ágiles pueden alcanzar zonas a las que otros no pueden llegar y pueden dirigir su camino mientras caen."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "LightArmor",
+    "data": {
+      "governing_attribute": 3,
+      "specialization": 2,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad de Armadura Ligera permite moverse y defenderse mientras se llevan armaduras de poco peso y flexibles como cuero, cuero cocido, pieles, quitina y vidrio. Para usar cualquier estilo de armadura con eficacia, el portador debe estar instruido, habituado y adiestrado en su uso."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "ShortBlade",
+    "data": {
+      "governing_attribute": 4,
+      "specialization": 2,
+      "actions": [
+        0.75,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "Los personajes con gran habilidad en Espada Corta son más eficaces con armas cortas, rápidas y punzantes tales como dagas, tantos, espadas cortas y wakizashis."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Marksman",
+    "data": {
+      "governing_attribute": 3,
+      "specialization": 2,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "Con la habilidad de tirador se es más efectivo con armas de largo alcance como el arco corto, arco largo, ballesta, estrella arrojadiza y cuchillo arrojadizo."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Mercantile",
+    "data": {
+      "governing_attribute": 6,
+      "specialization": 2,
+      "actions": [
+        0.3,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad Mercantil es el arte de comprar a bajo precio y vender a alto precio. Esta habilidad garantiza bajos precios iniciales para mercancías, equipamiento y servicios, y aumenta las posibilidades de conseguir mejores tratos por medio del regateo."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "Speechcraft",
+    "data": {
+      "governing_attribute": 6,
+      "specialization": 2,
+      "actions": [
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "Aquéllos expertos en Dialogar influencian a los demás adulándoles, intimidándoles y provocándoles. Los que les escuchan son más propensos a divulgar información o confiar importantes cometidos al experto orador."
+  },
+  {
+    "type": "Skill",
+    "flags": "",
+    "skill_id": "HandToHand",
+    "data": {
+      "governing_attribute": 4,
+      "specialization": 2,
+      "actions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "description": "La habilidad Cuerpo a cuerpo es el arte marcial del combate sin armas. Los ataques cuerpo a cuerpo dañan sólo la fatiga de un adversario, pero los ataques de cuerpo a cuerpo dañan la salud cuando un objetivo ha sido dejado inconsciente por la pérdida de fatiga."
+  }
+]

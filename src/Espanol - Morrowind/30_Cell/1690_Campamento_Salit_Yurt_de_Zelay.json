@@ -1,0 +1,895 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Salit, Yurt de Zelay",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3947580,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        81,
+        0,
+        34,
+        0
+      ],
+      "fog_color": [
+        60,
+        60,
+        60,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 46600,
+        "id": "zelay sobbinisun",
+        "temporary": false,
+        "translation": [
+          95.65298,
+          -42.29846,
+          -99.55642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46601,
+        "id": "hemus zelma-alit",
+        "temporary": false,
+        "translation": [
+          -98.55671,
+          93.84146,
+          -85.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831852
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46602,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            104216.984,
+            92444.83,
+            770.75
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.783185
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46603,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          6.7816925,
+          5.6062436,
+          -45.55506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46604,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -6.358726,
+          7.951001,
+          -45.551407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46605,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          3.7348642,
+          -11.722669,
+          -50.669037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46606,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -5.656664,
+          26.623446,
+          -50.670547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999999
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46607,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -10.06552,
+          25.08517,
+          -50.498173
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          6.0831857
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46608,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -10.746894,
+          28.579596,
+          -49.25674
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          0.4
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46609,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -11.143198,
+          -17.121984,
+          -51.201633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46610,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          18.605053,
+          -4.4573965,
+          -52.36142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46611,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          21.451717,
+          13.961493,
+          -36.307674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46612,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -24.476675,
+          0.6383494,
+          -34.642414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46613,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -196.511,
+          -1.352,
+          -103.66522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46614,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          189.01926,
+          -3.235022,
+          -103.18563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46615,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          132.5861,
+          165.15652,
+          -63.855232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46616,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          166.06212,
+          135.95393,
+          -70.37328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ],
+        "scale": 0.69000006,
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46617,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          88.820915,
+          183.8777,
+          -67.29109
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "scale": 0.73,
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46618,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -153.94516,
+          156.86774,
+          -74.9095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46619,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -106.67989,
+          179.59839,
+          -73.98414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46620,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -63.49762,
+          -221.04417,
+          -104.74295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831855
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46621,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          78.09936,
+          -231.7631,
+          -83.69743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46622,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          98.743675,
+          -216.17516,
+          -82.14159
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46623,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          67.09832,
+          -217.03096,
+          -83.017265
+        ],
+        "rotation": [
+          6.0831857,
+          6.1831856,
+          0.5999999
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46624,
+        "id": "crate_01_armor_chitin",
+        "temporary": true,
+        "translation": [
+          159.21951,
+          -137.08192,
+          -78.16026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46625,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          147.11104,
+          -124.078384,
+          -26.548492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46626,
+        "id": "light_ashl_lantern_04",
+        "temporary": true,
+        "translation": [
+          -137.46599,
+          133.92656,
+          53.09567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46627,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46628,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          5.195972,
+          -27.469822,
+          -99.977486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46629,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -3.8784328,
+          5.4700346,
+          -83.82211
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46630,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -10.711101,
+          39.2059,
+          -97.984726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46631,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          -202.31982,
+          2.212328,
+          -20.650524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46632,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          -4.291647,
+          197.08379,
+          -22.0708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46633,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          200.8874,
+          5.494817,
+          -25.119171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46634,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -113.607704,
+          -203.0983,
+          -92.94113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46635,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          321.104,
+          432.88266,
+          -95.56354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46636,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          135.7849,
+          130.80623,
+          -93.92761
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5081854
+        ],
+        "scale": 0.87000006,
+        "owner": "zelay sobbinisun",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46637,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          96.223335,
+          153.5696,
+          -93.92761
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083185
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46638,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          69.53322,
+          209.46884,
+          -93.92761
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083185
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46639,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          161.34238,
+          -152.13092,
+          -46.138664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46640,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          170.12067,
+          -149.50414,
+          -46.16205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 46641,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          164.71701,
+          -157.05705,
+          -46.162045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "zelay sobbinisun",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Salit, Yurt de Zelay",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          6,
+          -147,
+          -113
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          88,
+          -70,
+          -111
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -147,
+          -19,
+          -113
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -120,
+          89,
+          -109
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -29,
+          131,
+          -113
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          113,
+          23,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -83,
+          -104,
+          -111
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          72,
+          94,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYVQEA0BAAAAABAAAABgAFAAAAAwIAAAAEBwcFAAAABgA/CYB8S2UG8puZ3wC6"
+  }
+]

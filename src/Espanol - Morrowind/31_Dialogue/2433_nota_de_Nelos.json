@@ -1,0 +1,171 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "nota de Nelos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23944174911317027201",
+    "prev_id": "",
+    "next_id": "1774643442223216683",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nelos onmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, simplemente dile que tienes una nota de Nelos. Creo que se pondrá contenta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MV_VictimRomance",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_VictimRomance",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1774643442223216683",
+    "prev_id": "23944174911317027201",
+    "next_id": "2829522118217825567",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maurrie aurmine",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te dio una carta para mí? ¡Maravilloso! ¡Muchas gracias! Sabía que le importaba. Ya sabes, no tenías que haber hecho todo esto por mí, y realmente lo aprecio. Claramente eres una persona maravillosa. Deberías visitar a mi amigo(a) Emusette Bracques en Tel Aruhn. Es una persona maravillosa, y creo que los dos os llevaríais muy bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_VictimRomance",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_notefromnelos",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_VictimRomance\" 105\r\nAddTopic \"Maurrie Aurmine\"\r\nAddItem \"bk_notefromnelos\" 1\r\nPlayer->RemoveItem \"bk_notefromnelos\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2829522118217825567",
+    "prev_id": "1774643442223216683",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maurrie aurmine",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te dio una carta para mí? ¡Maravilloso! ¡Muchas gracias! Sabía que le importaba. Ya sabes, no tenías que haber hecho todo ésto por mí, y realmente lo aprecio. Realmente eres una persona maravillosa. Deberías visitar a mi amigo Barnand Erelie en Tel Branora. Es una persona maravillosa, y creo que los dos os llevaríais muy bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_VictimRomance",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_notefromnelos",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_VictimRomance\" 100\r\nAddTopic \"Maurrie Aurmine\"\r\nAddItem \"bk_notefromnelos\" 1\r\nPlayer->RemoveItem \"bk_notefromnelos\" 1"
+  }
+]

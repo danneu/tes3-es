@@ -1,0 +1,234 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "tres culturas principales",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16940125631209029576",
+    "prev_id": "",
+    "next_id": "573549541970932190",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un cuarto estilo de Gran Casa, el estilo Velothiano o del Templo, es evidente en la arquitectura monumental, puentes, contrafuertes y grandes canales del antiguo centro religioso de la Ciudad de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant;; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "573549541970932190",
+    "prev_id": "16940125631209029576",
+    "next_id": "19419192241650325885",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las tres Grandes Casas Dunmer que se han establecido en Vvardenfell tienen arquitecturas y estilos de vida distintivos. La aristocrática y guerrera Gran Casa Redoran prefiere un estilo constructivo orgánico, espacioso e irregular. La Gran Casa Hlaalu, una agresiva cultura mercantil, muy influenciada por la cultura Imperial, prefiere poblaciones más simples, modernas y pobladas, mientras raras torres de mago dominan los pueblos de cabañas tipo seta de los lord-hechiceros de la Gran Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant;; CHOICE 1; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19419192241650325885",
+    "prev_id": "573549541970932190",
+    "next_id": "26014161162209631399",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tres principales agrupamientos culturales se han establecido en Vvardenfell: la nómada Ashlander, la cultura Provincial Imperial y la cultura de Gran Casa Dunmer. Los asentamientos más pequeños son los campamentos nómadas Ashlander, constituidos por pequeñas cabañas portátiles. Las colonias Imperiales como Pelagiad muestran las mismas casas robustas y castillos de piedra que pueden encontrarse en Daggerfall u otra provincia Occidental. Pero la cultura dominante es la nativa cultura de Gran Casa Dunmer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";bard, bookseller, savant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26014161162209631399",
+    "prev_id": "19419192241650325885",
+    "next_id": "894068383125210191",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un cuarto estilo de Gran Casa, el estilo Velothiano o del Templo, es evidente en la arquitectura monumental, puentes, contrafuertes y grandes canales del antiguo centro religioso de la Ciudad de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant;; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "894068383125210191",
+    "prev_id": "26014161162209631399",
+    "next_id": "32294599181092411",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las tres Grandes Casas Dunmer que se han establecido en Vvardenfell tienen arquitecturas y estilos de vida distintivos. La aristocrática y guerrera Gran Casa Redoran prefiere un estilo constructivo orgánico, espacioso e irregular. La Gran Casa Hlaalu, una agresiva cultura mercantil, muy influenciada por la cultura Imperial, prefiere poblaciones más simples, modernas y pobladas, mientras raras torres de mago dominan los pueblos de cabañas tipo seta de los lord-hechiceros de la Gran Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant;; CHOICE 1; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32294599181092411",
+    "prev_id": "894068383125210191",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tres principales agrupamientos culturales se han establecido en Vvardenfell: la nómada Ashlander, la cultura Provincial Imperial y la cultura de Gran Casa Dunmer. Los asentamientos más pequeños son los campamentos nómadas Ashlander, constituidos por pequeñas cabañas portátiles. Las colonias Imperiales como Pelagiad muestran las mismas casas robustas y castillos de piedra que pueden encontrarse en Daggerfall u otra provincia Occidental. Pero la cultura dominante es la nativa cultura de Gran Casa Dunmer.",
+    "filters": [],
+    "script_text": ";bard, bookseller, savant; \r\nChoice \"Continúa.\" 1"
+  }
+]

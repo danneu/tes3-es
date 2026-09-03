@@ -1,0 +1,392 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Plaga Carmesí",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3025411671737931664",
+    "prev_id": "",
+    "next_id": "19814279753196710524",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo agradecertelo lo suficiente. Esta ciudad nunca sabrá de verdad que servicio le has prestado; has evitado un horrible brote que nos hubiera terminado afectando a todos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 170
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19814279753196710524",
+    "prev_id": "3025411671737931664",
+    "next_id": "2365924198206821080",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con Gedna Relvel muerta, quizás hemos detenido el avance de este brote, antes de que creciera demasiado. Voy a poner a los guardias al acecho de más ratas; ahora no deberían quedar muchas. Mournhold tiene una considerable deuda contigo, %PCName, lo sepa o no. No puedo ofrecerte mucho como forma de pago, pero puedo concederte el poder de sanar. Espero que no encuentres a menudo motivos para utilizarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 150
+        }
+      }
+    ],
+    "script_text": "player->addspell \"grace of almsivi\"\r\nJournal MS_CrimsonPlague 170"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2365924198206821080",
+    "prev_id": "19814279753196710524",
+    "next_id": "2608210693121724865",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo entender como Gedna Relvel puede ser la causante de esto. Echaré un vistazo al problema. Mientras tanto, baja allí y mira que más puedes averiguar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2608210693121724865",
+    "prev_id": "2365924198206821080",
+    "next_id": "26342240452911922935",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que has curado a Shunari, quizás ella quiera darte información que nos ayude a resolver este rompecabezas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26342240452911922935",
+    "prev_id": "2608210693121724865",
+    "next_id": "3847314842682332080",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy suponiendo que Shunari sabe algo. Claramente ha tenido contacto con la enfermedad. Debes darle ayuda a Shunari, %PCName, y entonces quizás ella nos de alguna pista como que hay en realidad tras todo esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 105
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3847314842682332080",
+    "prev_id": "26342240452911922935",
+    "next_id": "218917672691322142",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cualquier información será util, sin importarnos la fuente. Debe haber una explicación para este repentino brote.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "218917672691322142",
+    "prev_id": "3847314842682332080",
+    "next_id": "183733121434511933",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo investigaría, pero necesito permanecer aquí por si vienen más víctimas es busca de tratamiento. Imagino que este razonamiento será ya bastante familiar para tí, ¿sí? ¿Tal vez podrías investigarlo por mí?  Empezaría comprobando las cloacas y las tumbas que hay debajo de aquí, si yo fuera tú. Parece que las ratas vienen de ahí, y suben a través del sótano del Templo. Debe haber algo con lo que vienen a entrar en contacto...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_CrimsonPlague 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "183733121434511933",
+    "prev_id": "218917672691322142",
+    "next_id": "27934322422936516257",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo que hacer bastantes investigaciones para encontrar cualquier información útil. Parece que la enfermedad fue erradicada durante la Segunda Edad, pero ahora ha reaparecido. No estoy seguro de cómo ni por qué, pero sé que algo tiene que hacerse al respecto. Se propaga con facilidad, y actúa rápidamente. Ahora que tú eres de los pocos conscientes de lo que está pasando, voy a reclutarte para ayudar en aprender más de esta reaparición de la Plaga Carmesí.",
+    "filters": [],
+    "script_text": "Choice \"Continue\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27934322422936516257",
+    "prev_id": "183733121434511933",
+    "next_id": "2348912844882115518",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Shunari Eye-Fly",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Gedna Relvel se ha ido? Entonces quizás otros no cogerán la enfermedad como Shunari. %PCName ha hecho algo bueno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 150
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2348912844882115518",
+    "prev_id": "27934322422936516257",
+    "next_id": "23299249641742324728",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Shunari Eye-Fly",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%PCName debe matar a Gedna Relvel, y hacer que la enfermedad se vaya. ¡Vete!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23299249641742324728",
+    "prev_id": "2348912844882115518",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Shunari Eye-Fly",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mala enfermedad debe ser, porque la pobre Shunari se siente débil, y le daña su pobre cabeza. Pero %PCName ha hecho sentir a Shunari mucho mejor, así que Shunari no le dará vueltas a como %PCName permitió a la enfermedad expandirse abriendo la tumba prohibida. ¡Y ahora el valiente %PCName encontrará y matará a Gedna Relvel!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "Journal MS_CrimsonPlague 120"
+  }
+]

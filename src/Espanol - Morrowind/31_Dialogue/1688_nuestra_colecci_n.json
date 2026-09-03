@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "nuestra colección",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2122864052528721914",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los volúmenes de interés general pueden encontrarse en nuestra Sala de Lectura Principal. Otras colecciones se encuentran en salas anexas a la Sala de Lectura Principal. Nuestras colecciones especiales incluyen Estudios Occidentales - el Imperio y las provincias - historia, artes y oficios, ley y costumbre y geografía. La sala reservada contiene trabajos sobre cultos paganos. Estos volúmenes no están en venta, por supuesto, y no puedes sacarlos de estas salas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo"
+  }
+]

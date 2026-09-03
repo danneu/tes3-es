@@ -1,0 +1,1797 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Tesorería Hlaalu",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 7064,
+        "id": "garer danoran",
+        "temporary": false,
+        "translation": [
+          -250.63937,
+          337.52048,
+          -111.43236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7065,
+        "id": "galasa uvayn",
+        "temporary": false,
+        "translation": [
+          -1024.1244,
+          -259.20786,
+          -89.94196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5977883
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7066,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -384.0,
+          448.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            505.49484,
+            -509.048,
+            224.98732
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Vivec, Celdas de la Prisión Hlaalu"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7067,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          128.0,
+          64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -480.0,
+            512.0,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Vivec, Planta Central Hlaalu"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7068,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -896.0,
+          -64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            12.850904,
+            -0.26468056,
+            -22.248104
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Vivec, Archivos Hlaalu"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7069,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -960.0,
+          -384.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "garer danoran",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            0.50333214,
+            -19.467583,
+            -27.19185
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Banco Hlaalu"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7070,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -29.522963,
+          308.0479,
+          0.49014854
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7071,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7072,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7073,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -0.00024414062,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7074,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          511.99976,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7075,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7076,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          -1024.0002,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7077,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          -640.00024,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7078,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7079,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7080,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          255.99976,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7081,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -1024.0002,
+          -0.00024414062,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7082,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          255.99976,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7083,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -1024.0002,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7084,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          -768.00024,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7085,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -1024.0002,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7086,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          -512.00024,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7087,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          511.99976,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7088,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -896.0,
+          0.00012207031,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7089,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7090,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          -384.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7091,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          512.00006,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7092,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -213.07254,
+          128.2252,
+          -97.92006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7093,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -297.49695,
+          129.63945,
+          -84.408844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7094,
+        "id": "furn_de_tapestry_02",
+        "temporary": true,
+        "translation": [
+          -352.0,
+          243.44206,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7095,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -640.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7096,
+        "id": "in_velothismall_rail_01",
+        "temporary": true,
+        "translation": [
+          32.0,
+          -384.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7097,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7098,
+        "id": "in_velothismall_rail_01",
+        "temporary": true,
+        "translation": [
+          32.0,
+          384.0,
+          3.0517578e-05
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7099,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          59.378403,
+          498.9188,
+          -105.78247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7100,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          57.521027,
+          -496.86472,
+          -105.78245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7101,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -252.70189,
+          604.54553,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7102,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -992.5074,
+          -604.3695,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7103,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          -215.80605,
+          129.06087,
+          -131.46925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7104,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          -1026.2496,
+          -69.98797,
+          -129.09825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.94000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7105,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -311.71243,
+          997.27496,
+          29.478844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7106,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -1065.3641,
+          -552.2746,
+          0.49013186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7107,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -507.3291,
+          -604.3695,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7108,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -24.753988,
+          604.5455,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7109,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -306.3337,
+          4.326963,
+          0.49014282
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7110,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -516.34625,
+          -420.3665,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7111,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -774.743,
+          -420.3665,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7112,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -1055.8856,
+          -217.57411,
+          -256.10043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7113,
+        "id": "furn_de_tapestry_02",
+        "temporary": true,
+        "translation": [
+          -352.0,
+          2.889667,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7114,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          96.0,
+          499.4002,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7115,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          96.0,
+          249.40572,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7116,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          96.0,
+          -493.64926,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7117,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          96.0,
+          -230.53894,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7118,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -249.22528,
+          -604.37,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7119,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -18.51147,
+          -604.3695,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7120,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -770.43933,
+          -604.3695,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7121,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -301.71103,
+          242.18112,
+          0.49014282
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7122,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -1119.4435,
+          -492.60574,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7123,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -1005.8296,
+          92.34648,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7124,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -1117.6561,
+          -25.385098,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7125,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -928.36584,
+          -257.54907,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7126,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -1119.5292,
+          -257.54907,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7127,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -604.3548,
+          -509.5657,
+          87.901085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7128,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -33.190376,
+          -320.06476,
+          0.4901657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7129,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -1007.1277,
+          -158.83582,
+          -157.87332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7130,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -1121.5648,
+          -275.51038,
+          -157.87332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7131,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -304.90726,
+          518.4691,
+          87.901085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7132,
+        "id": "ex_vivec_g_r_01",
+        "temporary": true,
+        "translation": [
+          34.6397,
+          -235.86432,
+          -113.47998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7133,
+        "id": "ex_vivec_g_r_01",
+        "temporary": true,
+        "translation": [
+          34.6397,
+          242.13135,
+          -113.47998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7134,
+        "id": "flora_rm_scathecraw_02",
+        "temporary": true,
+        "translation": [
+          35.80006,
+          -247.75081,
+          -81.248085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.883186
+        ],
+        "scale": 0.5,
+        "owner": "garer danoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7135,
+        "id": "flora_rm_scathecraw_02",
+        "temporary": true,
+        "translation": [
+          29.1029,
+          249.89752,
+          -80.42978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083185
+        ],
+        "scale": 0.5,
+        "owner": "garer danoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7136,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          13.473994,
+          -180.46892,
+          -83.02502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999996
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7137,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          48.967842,
+          -182.87079,
+          -80.32206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7138,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          19.653221,
+          -212.77057,
+          -81.109474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7139,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          48.074104,
+          220.83983,
+          -84.66487
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9999993
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7140,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          19.376621,
+          -269.70648,
+          -82.74933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7141,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          39.456062,
+          -295.39893,
+          -82.74933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7142,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          39.456062,
+          184.63773,
+          -82.74933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7143,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          19.376621,
+          210.33017,
+          -82.74933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7144,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          19.653221,
+          267.26608,
+          -81.109474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7145,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          13.473994,
+          299.56775,
+          -83.02502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999996
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7146,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          48.967842,
+          297.1659,
+          -80.32206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7147,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -223.48451,
+          161.61957,
+          -68.34858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "scale": 1.48,
+        "owner": "garer danoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7148,
+        "id": "Misc_Inkwell",
+        "temporary": true,
+        "translation": [
+          -223.72142,
+          158.62006,
+          -63.89341
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.81000006,
+        "owner": "garer danoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7149,
+        "id": "Misc_Quill",
+        "temporary": true,
+        "translation": [
+          -223.67433,
+          168.10233,
+          -67.36065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000014
+        ],
+        "owner": "garer danoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7150,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -200.666,
+          191.886,
+          -48.342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.784021
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7151,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -192.0136,
+          135.65552,
+          -54.829533
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "garer danoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7152,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -187.55946,
+          153.46796,
+          -50.87038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garer danoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7153,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          -199.79529,
+          152.04858,
+          -62.259144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garer danoran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7154,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -1067.9344,
+          39.12191,
+          2.2878232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7155,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          54.14146,
+          -1.3546056,
+          87.901085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7156,
+        "id": "bk_guide_to_vivec",
+        "temporary": true,
+        "translation": [
+          -225.80115,
+          89.47308,
+          -68.74516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000003
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Tesorería Hlaalu",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 18
+    },
+    "points": [
+      {
+        "location": [
+          -132,
+          284,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -74,
+          102,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          12,
+          -9,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -136,
+          -263,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -290,
+          499,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1,
+          498,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -326,
+          -263,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -624,
+          -257,
+          -244
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -917,
+          -261,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1025,
+          -324,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -215,
+          -486,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -44,
+          -509,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -495,
+          -510,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -775,
+          -511,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1027,
+          -510,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1026,
+          -259,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1022,
+          -40,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -196,
+          -80,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYJQMAxAMqAAAAAQAAAAQAAgAAABEDBgAAAAoAAAAABQMAAAAHBgAAAAgJAwwAAAALCgAAAA0ODxABAwAAAAYAAAAQAH/IAvKBzF6yuJn1U1l3ZvaSxc2sfxp9VdYzU4GNl3xvZj0AJA=="
+  }
+]

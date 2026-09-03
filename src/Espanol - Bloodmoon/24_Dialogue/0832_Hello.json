@@ -1,0 +1,6742 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hello",
+    "dialogue_type": "Voice"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1709302711210241",
+    "prev_id": "",
+    "next_id": "30246200252173829691",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\ww\\scrm.mp3",
+    "text": "Growl!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Werewolf",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";evita que te hablen los hombres lobo"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30246200252173829691",
+    "prev_id": "1709302711210241",
+    "next_id": "1851245242133718703",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM069.mp3",
+    "text": "¡Hombres lobo en Greathall! ¡Entrad allí rápidamente!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1851245242133718703",
+    "prev_id": "30246200252173829691",
+    "next_id": "1685713497108956797",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM070.mp3",
+    "text": "¡Rápido, dentro del Gran Salón! ¡Algunas bestias han podido entrar!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1685713497108956797",
+    "prev_id": "1851245242133718703",
+    "next_id": "2341622216528532316",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\f\\bHlo_NF021.mp3",
+    "text": "¡Hombres lobo en el Gran Salón! ¡Entrad allí rápidamente!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2341622216528532316",
+    "prev_id": "1685713497108956797",
+    "next_id": "10046918283671814",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\f\\bHlo_NF020.mp3",
+    "text": "¡Rápido, dentro del Gran Salón ! ¡Algunas bestias han podido entrar!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10046918283671814",
+    "prev_id": "2341622216528532316",
+    "next_id": "94694409170032778",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "basks_in_the_sun",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\m\\bIdl_AM001.mp3",
+    "text": "Todo lo que pido es un par de botas. ¿Qué tan difícil puede ser?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "94694409170032778",
+    "prev_id": "10046918283671814",
+    "next_id": "12794306082012121145",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "s'virr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\k\\m\\bIdl_KM001.mp3",
+    "text": "¡Deprisa, deprisa! ¡Último barco para Solstheim! Hasta el siguiente. Ja, ja, ja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12794306082012121145",
+    "prev_id": "94694409170032778",
+    "next_id": "1256984149712316",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bm_bergljot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\f\\bHlo_NF019.mp3",
+    "text": "¡Todos aclaman al nuevo líder de Thirshk! Por tí, ¡el salón del Aguamiel esta abierto de nuevo! ¡A tu salud!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1256984149712316",
+    "prev_id": "12794306082012121145",
+    "next_id": "193547054475829552",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bm_bathmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM068a.mp3",
+    "text": "\"En la cueva, ella se encontró con la bestia, ¡y acabó con su banquete! ¡Y cuando el Udyrfrykte cayó, el jefe vino y reclamó su salón!\"",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "193547054475829552",
+    "prev_id": "1256984149712316",
+    "next_id": "235771227094803517",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bm_bathmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM068.mp3",
+    "text": "\"En la cueva, ella se encontró con la bestia, ¡y acabó con su banquete! ¡Y cuando el Udyrfrykte cayó, el jefe vino y reclamó su salón!\"",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "235771227094803517",
+    "prev_id": "193547054475829552",
+    "next_id": "60402783913321633",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bm_reinhardt",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM067.mp3",
+    "text": "Ten cuidado ahí fuera con lo salvaje, camarada. Hay más que lobos y osos vagando por ahí.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60402783913321633",
+    "prev_id": "235771227094803517",
+    "next_id": "24735214791899020629",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "glenmoril_raven",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\misc\\bHlo_raven001.mp3",
+    "text": "Krr- AWWGH! ¡Podemos terminar con tu maldición! ¡El lobo no caminaría nunca más!",
+    "filters": [],
+    "script_text": ";creature; in a raven croak; Imperial female"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24735214791899020629",
+    "prev_id": "60402783913321633",
+    "next_id": "234325771990717133",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "ingmar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM001.mp3",
+    "text": "Por los dioses, ¡es agradable verte otra vez!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; (becomes enabled in house-happy)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234325771990717133",
+    "prev_id": "24735214791899020629",
+    "next_id": "195835886491221891",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "ingmar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM002.mp3",
+    "text": "¡Por los Dioses, tú no! ¡Fuera de mi casa, canalla!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Solstheim, Túmulo Valbrandr",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; (becomes enabled in house-pissed)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "195835886491221891",
+    "prev_id": "234325771990717133",
+    "next_id": "1727420515115095649",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "ingmar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM003.mp3",
+    "text": "¡Oye, tú! ¿Puedes ayudar a un guerrero en apuros?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Less",
+        "id": "draugr_valbrandr",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; (at -20,20)(before draugr dead)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1727420515115095649",
+    "prev_id": "195835886491221891",
+    "next_id": "52893038816431137",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "ingmar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM004.mp3",
+    "text": "¿Me viste? ¡He luchado como un lobo poseído! ¡Ja!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "GreaterEqual",
+        "id": "Poblado Skaal, Casa de Ingmar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";just won a fight/high on battle  (at -20,20)(after draugr dead)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "52893038816431137",
+    "prev_id": "1727420515115095649",
+    "next_id": "28121188981523628759",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "erna the quiet",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF001.mp3",
+    "text": "Hola, camarada. ¿Has conocido a mi amor, Brandr?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28121188981523628759",
+    "prev_id": "52893038816431137",
+    "next_id": "891014071470913692",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "brandr",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM005.mp3",
+    "text": "Me gustaría que conocieses a Erna. Compartimos un tipo de amor que mi esposa nunca comprendería.",
+    "filters": [],
+    "script_text": "; (both at -21,24)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "891014071470913692",
+    "prev_id": "28121188981523628759",
+    "next_id": "339129856224418382",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "glenmoril_witch_altar",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF001.mp3",
+    "text": "¡El Rito del benefactor de los lobos está casi terminado! Je je je je je je je je je.",
+    "filters": [],
+    "script_text": ";young, but cackling"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "339129856224418382",
+    "prev_id": "891014071470913692",
+    "next_id": "258049231513813829",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "glenmoril_witch_cave",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF002.mp3",
+    "text": "Mis hermanas y yo tenemos que elaborar nuestra cerveza antes de que el Rito pueda proceder.",
+    "filters": [],
+    "script_text": ";young, but cackling"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "258049231513813829",
+    "prev_id": "339129856224418382",
+    "next_id": "12253205622678411176",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "glenmoril_witch_cave_2",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF003.mp3",
+    "text": "Con los ingredientes adecuados, podemos curar tu licantropía, sí....",
+    "filters": [],
+    "script_text": ";young, but cackling"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12253205622678411176",
+    "prev_id": "258049231513813829",
+    "next_id": "6804143281430127152",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "glenmoril_witch_cave_3",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF004.mp3",
+    "text": "Perdición de lobos, belladonna, y la pureza de la inocencia es lo que necesitamos. Je je je je je je je.",
+    "filters": [],
+    "script_text": ";young, but cackling"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6804143281430127152",
+    "prev_id": "12253205622678411176",
+    "next_id": "2677424690294586587",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "thormoor_out",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM006.mp3",
+    "text": "¡Oouaaaahh! Dentro, fuera, dormiré en cualquier parte.",
+    "filters": [],
+    "script_text": ";tired, doesn't care about the cold  (outside Thirsk)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2677424690294586587",
+    "prev_id": "6804143281430127152",
+    "next_id": "1763019496141908149",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "thormoor_thirsk",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM007.mp3",
+    "text": "¡Ouaaaaah! Hola otra vez mi amigo. Gracias, puedo dormir de nuevo. Ouaaaaaah...",
+    "filters": [],
+    "script_text": ";tired/sleeps all the time (inside Thirsk)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1763019496141908149",
+    "prev_id": "2677424690294586587",
+    "next_id": "6787158202142225603",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "thormoor gray-wave",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM008.mp3",
+    "text": "Contempla el mar, camarada. Nunca conocerás una doncella tan hermosa... o implacable.",
+    "filters": [],
+    "script_text": ";staring out to sea, contemplating life (on the shore)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6787158202142225603",
+    "prev_id": "1763019496141908149",
+    "next_id": "1982727632099012913",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "brynjolfr",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM009.mp3",
+    "text": "Mi líder, ¡Puedo fabricar una armadura digna de un jefe!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MeadHall",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; (player is Chieftain)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1982727632099012913",
+    "prev_id": "6787158202142225603",
+    "next_id": "523114323269029757",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "brynjolfr",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM010.mp3",
+    "text": "¡¿Has visto el tamaño de esa bestia?!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_MeadHall",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; (post Udyrfrykte)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "523114323269029757",
+    "prev_id": "1982727632099012913",
+    "next_id": "20552277492062218275",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "brynjolfr",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM011.mp3",
+    "text": "¡Ven, camarada! Hago la mejor armadura de Solstheim.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; (pre Udyrfrykte)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20552277492062218275",
+    "prev_id": "523114323269029757",
+    "next_id": "3183417241344419147",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfgar_ghost",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM012.mp3",
+    "text": "¡Hacia Sovngarde!",
+    "filters": [],
+    "script_text": ";a ghost, going to the afterlife"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3183417241344419147",
+    "prev_id": "20552277492062218275",
+    "next_id": "302631425188925509",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "skjoldr wolf-runner",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM013.mp3",
+    "text": "¡Disfruta nuestra Aguamiel y afinidad!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "302631425188925509",
+    "prev_id": "3183417241344419147",
+    "next_id": "519124701175217185",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uncle sweetshare",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\sweetshare08.mp3",
+    "text": "¡Dulces, dulces; él fabrica tantos! ¡Tío Repartedulces tiene un toque mágico! Así que ha vuelto al almacén de la nieve! ¡Que preciosas las linternas, todas brillantes! ¡Je je! ¡Ja jo! ¡Je je je ja ja jo!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "519124701175217185",
+    "prev_id": "302631425188925509",
+    "next_id": "2807300764708564",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "erich the unworthy",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM014.mp3",
+    "text": "Bueno, eres la muchacha más linda que he visto nunca. Ven aquí, y deja al Gran Erich mantenerte caliente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";this guy's a pig/ass-grabber (to a female)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2807300764708564",
+    "prev_id": "519124701175217185",
+    "next_id": "1198359172836425410",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "erich the unworthy",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM015.mp3",
+    "text": "Mantente a distancia, camarada, si quieres conservar tu cabeza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";tough guy/asshole (to a male)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1198359172836425410",
+    "prev_id": "2807300764708564",
+    "next_id": "5936917927707931",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "andrelheim",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM016.mp3",
+    "text": "Este es el mejor Salón del Aguamiel de cualquier sitio, camarada. No encontrarás mejor ni en la misma Shkyrim.",
+    "filters": [],
+    "script_text": ";drunk"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5936917927707931",
+    "prev_id": "1198359172836425410",
+    "next_id": "30513231273074612964",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfrun",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF002.mp3",
+    "text": "¡Te doy la bienvenida a Thirsk, camarada! Deberías hablar con Skjoldr Persisgue-Lobos. Es el jefe de este salón y desea conocer a toda la gente recién llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30513231273074612964",
+    "prev_id": "5936917927707931",
+    "next_id": "290872225213372693",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "olfeigr the fair",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF003.mp3",
+    "text": "Nuestra Aguamiel es el néctar del mismo Shor, ¡importado desde Shkyrim!",
+    "filters": [],
+    "script_text": ";drunk"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "290872225213372693",
+    "prev_id": "30513231273074612964",
+    "next_id": "18995306523063670",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF004.mp3",
+    "text": "¡Todos aclaman al líder de Thrisk! ¡Asesino de el Udyrfrykte! ¡Deja el Aguamiel fluir para siempre!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MeadHall",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_MeadHall",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; (player is chieftain)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18995306523063670",
+    "prev_id": "290872225213372693",
+    "next_id": "4117169342999321614",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja_outside",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF005.mp3",
+    "text": "Thirsk está cerrado, y sin un líder. Estos son tiempos tristes.",
+    "filters": [],
+    "script_text": "; (outside Thirsk)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4117169342999321614",
+    "prev_id": "18995306523063670",
+    "next_id": "24407293992122021839",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF006.mp3",
+    "text": "Miralo por ti mismo cerca de Erich, camarada. Es un canalla. Es una lástima que sea mi hermano de clan...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "erich the unworthy",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; (post-Udyrfrykte attack)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24407293992122021839",
+    "prev_id": "4117169342999321614",
+    "next_id": "1907224351276532723",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfgar the unending",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM017.mp3",
+    "text": "¿La has encontrado? ¿Has encontrado la entrada a Sovngarde?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BrodirGrove",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_BrodirGrove",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1907224351276532723",
+    "prev_id": "24407293992122021839",
+    "next_id": "15873433824111438",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfgar the unending",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM012.mp3",
+    "text": "¡Hacia Sovngarde!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BrodirGrove",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15873433824111438",
+    "prev_id": "1907224351276532723",
+    "next_id": "7495242412720613344",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "kjolver",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF010.mp3",
+    "text": "Nuestros asuntos oscuros están terminados. ¡Erna está muerta! ¡Jajajajajajajaja!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_WomanScorned",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; (post-quest complete)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7495242412720613344",
+    "prev_id": "15873433824111438",
+    "next_id": "718208892910616454",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "kjolver",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF011.mp3",
+    "text": "Mi marido es mío, ¿me entiendes? ¡Mío! ¡Esa ramera de Erna lo pagará!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_WomanScorned",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "; (pre-quest complete)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "718208892910616454",
+    "prev_id": "7495242412720613344",
+    "next_id": "16518234015818361",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "geilir the mumbling",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM018.mp3",
+    "text": "Oddfrid me dice cosas, camarada. Cosas secretas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SadSeer",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "; (post-quest complete)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16518234015818361",
+    "prev_id": "718208892910616454",
+    "next_id": "3685290651284420171",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "geilir the mumbling",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM019.mp3",
+    "text": "Se han llevado a mi Oddfrid. Mi dulce, querida Oddfrid...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_SadSeer",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "; (pre-quest complete)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3685290651284420171",
+    "prev_id": "16518234015818361",
+    "next_id": "3005420150319505488",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tymvaul",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM020.mp3",
+    "text": "¡Las fuerzas de la oscuridad están bajo mi mando! ¡Todos deberán inclinarse ante el terrible poder de Tymvaul el Oscuro!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3005420150319505488",
+    "prev_id": "3685290651284420171",
+    "next_id": "2656331469413423592",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "lassnr",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM021.mp3",
+    "text": "Mi hijo... Mi pobre hijo... Por favor, por favor ayudad a un triste viejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2656331469413423592",
+    "prev_id": "3005420150319505488",
+    "next_id": "88162600726978799",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM022.mp3",
+    "text": "Las criaturas se han ido, y las tierras están enteras. Seguramente el Creador está satisfecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";intelligent, wise, avuncular"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "88162600726978799",
+    "prev_id": "2656331469413423592",
+    "next_id": "1327476691554731527",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM023.mp3",
+    "text": "El Ristaag está terminado. Oraciones para el Creador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1327476691554731527",
+    "prev_id": "88162600726978799",
+    "next_id": "1737630156257491541",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM024.mp3",
+    "text": "Saludos, Blodskaal. Tú y yo tenemos que hablar de los Ristaag.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Ceremony1",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1737630156257491541",
+    "prev_id": "1327476691554731527",
+    "next_id": "3099267392146519194",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM025.mp3",
+    "text": "No se te permitirá estar aquí mientras sigas el camino de la bestia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3099267392146519194",
+    "prev_id": "1737630156257491541",
+    "next_id": "5925285081832111156",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM026.mp3",
+    "text": "Yo te conozco, tu cuerpo ha sido infectado por esos hombres lobo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "hasdisease",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5925285081832111156",
+    "prev_id": "3099267392146519194",
+    "next_id": "1299214529132521205",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM027.mp3",
+    "text": "Sólo acabo de llegar... y ya veo este horror.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1299214529132521205",
+    "prev_id": "5925285081832111156",
+    "next_id": "5732240791013118403",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM028.mp3",
+    "text": "Viaja de vuelta a la aldea Skaal. Me encontraré contigo allí pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5732240791013118403",
+    "prev_id": "1299214529132521205",
+    "next_id": "134942162393626352",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM029.mp3",
+    "text": "¿Qué hay de Aesliip, mi amigo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "134942162393626352",
+    "prev_id": "5732240791013118403",
+    "next_id": "1739631475957823339",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM030.mp3",
+    "text": "Ah... has llegado. Estos son tiempos extraños, mi amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1739631475957823339",
+    "prev_id": "134942162393626352",
+    "next_id": "24245298792039923720",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM031.mp3",
+    "text": "Hola de nuevo, camarada. ¿Qué puedo hacer por tí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24245298792039923720",
+    "prev_id": "1739631475957823339",
+    "next_id": "178891993033261868",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM032.mp3",
+    "text": "Estabas para llevar a cabo el Ritual de los Presentes. Espero que tu camino fuese sencillo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178891993033261868",
+    "prev_id": "24245298792039923720",
+    "next_id": "2916517714270631329",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM033.mp3",
+    "text": "Saludos, viajante. ¿Por qué has vuelto a nuestra aldea?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2916517714270631329",
+    "prev_id": "178891993033261868",
+    "next_id": "83412066354614003",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM073.mp3",
+    "text": "Has regresado. Querría oir cosas de tu viaje.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "83412066354614003",
+    "prev_id": "2916517714270631329",
+    "next_id": "16286247903273515195",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM075.mp3",
+    "text": "Es un honor, Blodskaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16286247903273515195",
+    "prev_id": "83412066354614003",
+    "next_id": "817830275188118428",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM074.mp3",
+    "text": "Los Skaal resistirán.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "817830275188118428",
+    "prev_id": "16286247903273515195",
+    "next_id": "2084324280176055447",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM034.mp3",
+    "text": "Mis saludos para ti, viajante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2084324280176055447",
+    "prev_id": "817830275188118428",
+    "next_id": "19096176362409917010",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "snedbrir the smith",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM035.mp3",
+    "text": "¿Qué puede hacer por tí este herrero? ¿Armaduras, armas? ¿Algo de conversación?",
+    "filters": [],
+    "script_text": ";jovial, a bit slow"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19096176362409917010",
+    "prev_id": "2084324280176055447",
+    "next_id": "262463066334052756",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rigmor halfhand",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM036.mp3",
+    "text": "No tengo nada que decir. Mi tiempo ha terminado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ";resigned, weaselly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "262463066334052756",
+    "prev_id": "19096176362409917010",
+    "next_id": "1414894433700274",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rigmor halfhand",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM037.mp3",
+    "text": "Tú conoces mi crímen. Sigue con tu trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";resigned, weaselly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1414894433700274",
+    "prev_id": "262463066334052756",
+    "next_id": "2338630149427920363",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rigmor halfhand",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM038.mp3",
+    "text": "¿Sí? Entiendo que estás investigando el robo de Engar Melena-Helada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";oily, ingratiating"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2338630149427920363",
+    "prev_id": "1414894433700274",
+    "next_id": "1447232171280629639",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "risi ice-mane",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF012.mp3",
+    "text": "Has limpliado el nombre de mi marido'. ¿Qué puedo hacer por tí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";grateful, sexy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1447232171280629639",
+    "prev_id": "2338630149427920363",
+    "next_id": "30061204231823631853",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "risi ice-mane",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF013.mp3",
+    "text": "Tú eres quien que va a investigar un crímen del que ha sido culpado mi marido. ¿En qué puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";worried, but sexy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30061204231823631853",
+    "prev_id": "1447232171280629639",
+    "next_id": "247847370102526762",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM072.mp3",
+    "text": "No hay tiempo para charlar. ¡La Caza ha comenzado!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247847370102526762",
+    "prev_id": "30061204231823631853",
+    "next_id": "14274109301695225357",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM071.mp3",
+    "text": "Vamos abrirnos paso hacía el final.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14274109301695225357",
+    "prev_id": "247847370102526762",
+    "next_id": "2417135211879417123",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM039.mp3",
+    "text": "¡Este lugar! ¡Es adecuado para un guerrero como Corazón-Colmillo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2417135211879417123",
+    "prev_id": "14274109301695225357",
+    "next_id": "247832014834818667",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM040.mp3",
+    "text": "¡Has vuelto del lago! Supongo que has completado tu tarea.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";cocky, angry, haughty"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247832014834818667",
+    "prev_id": "2417135211879417123",
+    "next_id": "253320298499223706",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM041.mp3",
+    "text": "Vas a probar tu fuerza como un guerrero de los Skaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "253320298499223706",
+    "prev_id": "247832014834818667",
+    "next_id": "5189437221986955",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM042.mp3",
+    "text": "Lo has hecho bien, mostrando tu lealtad y sabiduría",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5189437221986955",
+    "prev_id": "253320298499223706",
+    "next_id": "205815768135704740",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM043.mp3",
+    "text": "Viniste para investigar un crímen. ¿Lo has hecho?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "205815768135704740",
+    "prev_id": "5189437221986955",
+    "next_id": "13338237781868830296",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM044.mp3",
+    "text": "Le has mostrado tu lealtad a los Skaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13338237781868830296",
+    "prev_id": "205815768135704740",
+    "next_id": "12109247951228018206",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM045.mp3",
+    "text": "Se te ha indicado llevar a cabo los rituales necesarios para restaurar el poder de los Skaal. ¿Qué es lo que has hecho?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12109247951228018206",
+    "prev_id": "13338237781868830296",
+    "next_id": "27338101851888414694",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM046.mp3",
+    "text": "Estaba intentando explicarte, forastero, que tú tienes mucho que compensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27338101851888414694",
+    "prev_id": "12109247951228018206",
+    "next_id": "395533641107511079",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM049.mp3",
+    "text": "¿Qué quieres, extranjero? ¿Por qué estás entre los Skaal?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";brave, distrusting"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "395533641107511079",
+    "prev_id": "27338101851888414694",
+    "next_id": "2508451653046026720",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM048.mp3",
+    "text": "No hay nada más que decirte, forastero. Los Skaal no te desean ningún mal, pero no se te da la bienvenida aquí.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2508451653046026720",
+    "prev_id": "395533641107511079",
+    "next_id": "6304545325813013",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM047.mp3",
+    "text": "Has vuelto a nuestra aldea, forastero. ¿Cuáles son tus asuntos aquí?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6304545325813013",
+    "prev_id": "2508451653046026720",
+    "next_id": "53696501651623088",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rolf long-tooth",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM050.mp3",
+    "text": "¿Qué puede hacer por tí Diente-Largo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";friendly [lago Fjalding later]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53696501651623088",
+    "prev_id": "6304545325813013",
+    "next_id": "21778224632136511968",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rolf long-tooth",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM051.mp3",
+    "text": "El Espiritu Oso está muerto, y el Ristaag está casi terminado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";urgent [lago Fjalding later]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21778224632136511968",
+    "prev_id": "53696501651623088",
+    "next_id": "1988531525327642472",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rolf long-tooth",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM052.mp3",
+    "text": "Tú y yo debemos continuar el Ristaag.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";urgent [lago Fjalding Later]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1988531525327642472",
+    "prev_id": "21778224632136511968",
+    "next_id": "9468289082706916707",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rolf long-tooth",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM053.mp3",
+    "text": "Shhh... debemos cazar con cuidado y en silencio. No hay tiempo para charlas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";urgent [lago Fjalding later]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9468289082706916707",
+    "prev_id": "1988531525327642472",
+    "next_id": "1664622050128032653",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rolf long-tooth",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM054.mp3",
+    "text": "Vuelve  al anochecer, mi amigo. Celebraremos el Ristaag.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "rolftime",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";patient [lago Fjalding later]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1664622050128032653",
+    "prev_id": "9468289082706916707",
+    "next_id": "5149413463721696",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rolf long-tooth",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM055.mp3",
+    "text": "Saludos, Blodskaal. Korst Ojo-de-Viento me ha hablado mucho de ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";patient [lago Fjalding later]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5149413463721696",
+    "prev_id": "1664622050128032653",
+    "next_id": "1864358711356726625",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "grerid axe-wife",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF014.mp3",
+    "text": "Permanece junto a Diente-Largo, Blodskaal. El Ristaag debe ser completado.",
+    "filters": [],
+    "script_text": ";to the point, determined [lago Fjalding later]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1864358711356726625",
+    "prev_id": "5149413463721696",
+    "next_id": "4800225941948027787",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "sattir the bold",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM056.mp3",
+    "text": "Debemos completar el Ristaag. El Creador así lo exige.",
+    "filters": [],
+    "script_text": ";to the point, determined [lago Fjalding later]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4800225941948027787",
+    "prev_id": "1864358711356726625",
+    "next_id": "1803920886702419691",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "engar ice-mane",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM057.mp3",
+    "text": "Has limpiado mi nombre y restaurado mi honor. ¿Qué puedo hacer por tí, mi amigo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ";grateful, strong"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1803920886702419691",
+    "prev_id": "4800225941948027787",
+    "next_id": "41322780289626877",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "engar ice-mane",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM058.mp3",
+    "text": "Tú, ¿quién eres para juzgarme, qué podrías querer de mí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";brave, strong"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "41322780289626877",
+    "prev_id": "1803920886702419691",
+    "next_id": "1090223112734429209",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM052.mp3",
+    "text": "¡Me alegro de verte con vida!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1090223112734429209",
+    "prev_id": "41322780289626877",
+    "next_id": "1396897612855526899",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM051.mp3",
+    "text": "Qué bien poder verte de nuevo, camarada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1396897612855526899",
+    "prev_id": "1090223112734429209",
+    "next_id": "36506880309807004",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM050.mp3",
+    "text": "Esperaré aquí y defenderé esta puerta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "36506880309807004",
+    "prev_id": "1396897612855526899",
+    "next_id": "60621522532615976",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM001.mp3",
+    "text": "Sé fuerte, mi amigo. Insiste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60621522532615976",
+    "prev_id": "36506880309807004",
+    "next_id": "23434244193158826517",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM049.mp3",
+    "text": "Debemos buscar nuestro camino a través de este laberinto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 42
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23434244193158826517",
+    "prev_id": "60621522532615976",
+    "next_id": "28556164122138912496",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM002.mp3",
+    "text": "Este lugar no es de este mundo. Temo por nuestras vidas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28556164122138912496",
+    "prev_id": "23434244193158826517",
+    "next_id": "1368105358624604",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM003.mp3",
+    "text": "¿Has averiguado algo más acerca de las armas de contrabando en el Fuerte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1368105358624604",
+    "prev_id": "28556164122138912496",
+    "next_id": "3099322991412830438",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM004.mp3",
+    "text": "Te pedí que investigaras la razón por la que anda la moral por los suelos en el Fuerte. ¿Has averiguado algo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3099322991412830438",
+    "prev_id": "1368105358624604",
+    "next_id": "21463325793924005",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "dialog placeholder",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF005.mp3",
+    "text": "Sé fuerte, mi amigo. Insiste.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21463325793924005",
+    "prev_id": "3099322991412830438",
+    "next_id": "2109239401427432644",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "dialog placeholder",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF006.mp3",
+    "text": "Este  lugar no es de este mundo. Temo por nuestras vidas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2109239401427432644",
+    "prev_id": "21463325793924005",
+    "next_id": "322652006353757131",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "dialog placeholder",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF007.mp3",
+    "text": "¿Has averiguado algo más acerca de las armas de contrabando en el Fuerte?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322652006353757131",
+    "prev_id": "2109239401427432644",
+    "next_id": "161848910642632238",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bIdl_IM024.mp3",
+    "text": "Es sólo otra de las pequeñas desilusiones de la vida...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";forthright, strong, honest"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161848910642632238",
+    "prev_id": "322652006353757131",
+    "next_id": "1457456982281498",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bIdl_IM023.mp3",
+    "text": "Ah, bien. El deber me reclama.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";forthright, strong, honest"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1457456982281498",
+    "prev_id": "161848910642632238",
+    "next_id": "177052367153614661",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM005.mp3",
+    "text": "¿Sí? ¿Qué puedo hacer por tí? Soy el Capitán Falx Carius, estoy al mando del Fuerte Frostmoth.",
+    "filters": [],
+    "script_text": ";forthright, strong, honest"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "177052367153614661",
+    "prev_id": "1457456982281498",
+    "next_id": "22773219561372718524",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "antonius nuncius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM006.mp3",
+    "text": "Estoy aquí atascado. Para siempre. Voy a morir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";resigned"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22773219561372718524",
+    "prev_id": "177052367153614661",
+    "next_id": "3433297422397330672",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "antonius nuncius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM007.mp3",
+    "text": "¿Sí? ¿Qué puede este humilde sacerdote hacer por tí?",
+    "filters": [],
+    "script_text": ";insincere"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3433297422397330672",
+    "prev_id": "22773219561372718524",
+    "next_id": "497126332147729398",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "zeno faustus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM023a.mp3",
+    "text": "No tengo nada más que decir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ";slick, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "497126332147729398",
+    "prev_id": "3433297422397330672",
+    "next_id": "32016282653258710569",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "zeno faustus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM008.mp3",
+    "text": "¿Qué es lo que quieres?",
+    "filters": [],
+    "script_text": ";slick, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32016282653258710569",
+    "prev_id": "497126332147729398",
+    "next_id": "1247419568193295603",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF011.mp3",
+    "text": "¡Tienes que encontrar al Capitán! ¡El Fuerte lo necesita!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";anxious, slow"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1247419568193295603",
+    "prev_id": "32016282653258710569",
+    "next_id": "154910851493828697",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF012.mp3",
+    "text": "Has  vuelto. ¡Y justo a tiempo!!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "artoriachosen",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";slow, relieved"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "154910851493828697",
+    "prev_id": "1247419568193295603",
+    "next_id": "973123591493612194",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF013.mp3",
+    "text": "Debemos encontrar a esos tipos. Y aplastarles. Aplastarles, pero bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "artoriachosen",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";dumb, friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "973123591493612194",
+    "prev_id": "154910851493828697",
+    "next_id": "15713171291941919557",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF014.mp3",
+    "text": "El Capi dijo que vendrías. ¿Se supone que debo asistirte con algo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";dumb, friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15713171291941919557",
+    "prev_id": "973123591493612194",
+    "next_id": "95085293067214145",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM009.mp3",
+    "text": "Todo está bien aquí en el Fuerte Frostmoth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";worried"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "95085293067214145",
+    "prev_id": "15713171291941919557",
+    "next_id": "1754973041763330618",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM010.mp3",
+    "text": "Debemos encontrar al Capitán Carius. Este lugar acabará desmoronándose sin él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";worried"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1754973041763330618",
+    "prev_id": "95085293067214145",
+    "next_id": "26099952346724900",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM011.mp3",
+    "text": "¡Gracias a los dioses que has vuelto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "luciuschosen",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";relieved, in-control"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26099952346724900",
+    "prev_id": "1754973041763330618",
+    "next_id": "26928226011047512912",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM012.mp3",
+    "text": "Acabemos con ese anillo de contrabando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "luciuschosen",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";determined, smart"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26928226011047512912",
+    "prev_id": "26099952346724900",
+    "next_id": "193419224975110833",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM013.mp3",
+    "text": "El Capitán Carius dijo que vendrías a hablar conmigo. ¿Cómo puedo asistirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";smart, quick-witted"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "193419224975110833",
+    "prev_id": "26928226011047512912",
+    "next_id": "68079003628822376",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "gualtierus spurius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tierra Salvaje",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM014.mp3",
+    "text": "Pronto me habré marchado. Te lo prometo...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ";honest"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "68079003628822376",
+    "prev_id": "193419224975110833",
+    "next_id": "1985516507279882546",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "hidar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF015.mp3",
+    "text": "¿Has venido a por las armas de Stalhrim, camarada?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1985516507279882546",
+    "prev_id": "68079003628822376",
+    "next_id": "2974614991009311728",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "hidar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF016.mp3",
+    "text": "Habla con Graring.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2974614991009311728",
+    "prev_id": "1985516507279882546",
+    "next_id": "8881297679496870",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "hidar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF017.mp3",
+    "text": "Tú no tienes asuntos aquí, extranjero. Vete ya.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";dismissive"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8881297679496870",
+    "prev_id": "2974614991009311728",
+    "next_id": "25321185751739114679",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "aenar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM059.mp3",
+    "text": "¿Has venido a por la armadura de Stalhrim, camarada?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25321185751739114679",
+    "prev_id": "8881297679496870",
+    "next_id": "893332011791526352",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "aenar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM060.mp3",
+    "text": "Habla con Graring.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "893332011791526352",
+    "prev_id": "25321185751739114679",
+    "next_id": "1448527773380118322",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "aenar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM061.mp3",
+    "text": "Fuera de aquí, extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";dismissive"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1448527773380118322",
+    "prev_id": "893332011791526352",
+    "next_id": "5838125493191428372",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "graring",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM062.mp3",
+    "text": "¿Qué pasa, camarada?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5838125493191428372",
+    "prev_id": "1448527773380118322",
+    "next_id": "161978476173073903",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "graring",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM063.mp3",
+    "text": "No haremos tratos con los de tu clase. Fuera de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";dismissive"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161978476173073903",
+    "prev_id": "5838125493191428372",
+    "next_id": "3972136657073449",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Hroldar the Strange",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM065.mp3",
+    "text": "Mira, ya te he dicho que me iré. Tan sólo mantente lejos de mí, ¿vale?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "hroldarbeaten",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";wounded, pride is hurt"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3972136657073449",
+    "prev_id": "161978476173073903",
+    "next_id": "32247171462754321737",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Hroldar the Strange",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM064.mp3",
+    "text": "¡No me contagiarás tu Malevolencia! ¡Estoy aquí para defender la Naturaleza, y así lo haré a cualquier precio! ¡Ahora fuera de aquí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_2",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";commanding. Powerful"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32247171462754321737",
+    "prev_id": "3972136657073449",
+    "next_id": "247863170115331302",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Hroldar the Strange",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM066.mp3",
+    "text": "Démonos prisa.",
+    "filters": [],
+    "script_text": ";impatient, not-so-bright"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247863170115331302",
+    "prev_id": "32247171462754321737",
+    "next_id": "32403267601379426814",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM048.mp3",
+    "text": "Has elegido a Falco. Perfecto. Eso deja más para mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_Choice",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32403267601379426814",
+    "prev_id": "247863170115331302",
+    "next_id": "922332057307528131",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bIdl_IM022.mp3",
+    "text": "Sin mí, todo se desmoronará.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "922332057307528131",
+    "prev_id": "32403267601379426814",
+    "next_id": "1436731032519113049",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bIdl_IM021.mp3",
+    "text": "Una  vez más, con suavidad...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1436731032519113049",
+    "prev_id": "922332057307528131",
+    "next_id": "67162902150293009",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM047.mp3",
+    "text": "Lo que ellos no sepan, no les hará daño.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_12a",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "67162902150293009",
+    "prev_id": "1436731032519113049",
+    "next_id": "2494388191467315202",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM046.mp3",
+    "text": "La Compañía va bien, nos enriquecemos, y todos son felices.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_11",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2494388191467315202",
+    "prev_id": "67162902150293009",
+    "next_id": "421619056121069055",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM045.mp3",
+    "text": "Pondremos en forma esta isla, y les haremos pagar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_10",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "421619056121069055",
+    "prev_id": "2494388191467315202",
+    "next_id": "2540315791194605646",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM044.mp3",
+    "text": "Les enseñaremos cómo se hace.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_9a",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2540315791194605646",
+    "prev_id": "421619056121069055",
+    "next_id": "301224654487827407",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM043.mp3",
+    "text": "Una mano lava a la otra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8a",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "301224654487827407",
+    "prev_id": "2540315791194605646",
+    "next_id": "1970359321840318696",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM042.mp3",
+    "text": "¿Tú rascas mi espalda? Yo rascaré la tuya.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_7",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1970359321840318696",
+    "prev_id": "301224654487827407",
+    "next_id": "2021710248331516549",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM041.mp3",
+    "text": "El tiempo es oro. Pongámonos en marcha.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_6a",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2021710248331516549",
+    "prev_id": "1970359321840318696",
+    "next_id": "296615719314755326",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM040.mp3",
+    "text": "Mejor. Sopórtalo, y todos nos haremos ricos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "296615719314755326",
+    "prev_id": "2021710248331516549",
+    "next_id": "15888100542365219496",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM039.mp3",
+    "text": "No me molestes con detalles triviales. Ya sabes qué es lo importante, y hazlo bien a la primera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_4",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15888100542365219496",
+    "prev_id": "296615719314755326",
+    "next_id": "17515246263107226576",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM038.mp3",
+    "text": "No puedo creerlo. ¿Puede alguien hacer algo bien?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_3",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17515246263107226576",
+    "prev_id": "15888100542365219496",
+    "next_id": "231997811810723381",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM037.mp3",
+    "text": "¿A quién le importan los locos Nórdicos? Tenemos mucho que hacer aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_2",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "231997811810723381",
+    "prev_id": "17515246263107226576",
+    "next_id": "2888517826669230350",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM036.mp3",
+    "text": "A tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 300
+        }
+      }
+    ],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2888517826669230350",
+    "prev_id": "231997811810723381",
+    "next_id": "918514031212408694",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM015.mp3",
+    "text": "¿Qué pasa?",
+    "filters": [],
+    "script_text": ";haughty, annoyed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "918514031212408694",
+    "prev_id": "2888517826669230350",
+    "next_id": "282742267384874510",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM035.mp3",
+    "text": "Ahora estás con Carnius. Lo siento, pero fue tu elección.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_Choice",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "282742267384874510",
+    "prev_id": "918514031212408694",
+    "next_id": "14030178902374718071",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bIdl_IM020.mp3",
+    "text": "Bueno, las cosas no podrían ir peor... ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14030178902374718071",
+    "prev_id": "282742267384874510",
+    "next_id": "71285934208583356",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bIdl_IM019.mp3",
+    "text": "Cuando no es por una cosa, es por otra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "71285934208583356",
+    "prev_id": "14030178902374718071",
+    "next_id": "25030104582270110265",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM034.mp3",
+    "text": "No sé qué haría sin ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_12",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25030104582270110265",
+    "prev_id": "71285934208583356",
+    "next_id": "20980279132211719744",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM033.mp3",
+    "text": "Me has salvado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_11",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20980279132211719744",
+    "prev_id": "25030104582270110265",
+    "next_id": "1469043662920618310",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM032.mp3",
+    "text": "Entre nosotros podríamos olvidar esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_10",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1469043662920618310",
+    "prev_id": "20980279132211719744",
+    "next_id": "122063012467567994",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM031.mp3",
+    "text": "No hay descanso para el fatigado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_9",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "122063012467567994",
+    "prev_id": "1469043662920618310",
+    "next_id": "254112604474827008",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM030.mp3",
+    "text": "¿Y qué será lo próximo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "254112604474827008",
+    "prev_id": "122063012467567994",
+    "next_id": "25541307211595515092",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM029.mp3",
+    "text": "TÚ NO ERES el problema. Lo estás haciendo perfecto... gracias a los Dioses.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_7",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25541307211595515092",
+    "prev_id": "254112604474827008",
+    "next_id": "1401022602247195821",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM028.mp3",
+    "text": "Siempre tiene que pasar algo, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1401022602247195821",
+    "prev_id": "25541307211595515092",
+    "next_id": "17020296392187530479",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM027.mp3",
+    "text": "De acuerdo. El barco de los suministros está bien. ¿Qué más podría ir mal?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17020296392187530479",
+    "prev_id": "1401022602247195821",
+    "next_id": "23389175832240019174",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM026.mp3",
+    "text": "Tomar decisiones está bien. Pero tomar la decisión correcta es mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_4",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23389175832240019174",
+    "prev_id": "17020296392187530479",
+    "next_id": "3253914610130331280",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM025.mp3",
+    "text": "Qué lástima lo del barco. De todas formas, tú no tuviste la culpa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_3",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3253914610130331280",
+    "prev_id": "23389175832240019174",
+    "next_id": "269328922166146170",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM024.mp3",
+    "text": "Hroldar se ha ido, pero tenemos otros problemas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_2",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "269328922166146170",
+    "prev_id": "3253914610130331280",
+    "next_id": "6565149881179714882",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM023.mp3",
+    "text": "Un buen trabajo con el ébano. Sigue así.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 300
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6565149881179714882",
+    "prev_id": "269328922166146170",
+    "next_id": "32573182191260510819",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM016.mp3",
+    "text": "¡Hola! ¿Estás aquí por asignación, o simplemente estás de paso?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32573182191260510819",
+    "prev_id": "6565149881179714882",
+    "next_id": "19256932439831048",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM017.mp3",
+    "text": "Así que Carnius te comentó que te unieras a esta pequeña empresa, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";friendly, jesting"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19256932439831048",
+    "prev_id": "32573182191260510819",
+    "next_id": "26837125416622144",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM018.mp3",
+    "text": "Lo siento, pero estoy aquí por asuntos oficiales, y no tengo tiempo para  charlas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26837125416622144",
+    "prev_id": "19256932439831048",
+    "next_id": "309631640110117302",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "veresa alver",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\f\\Hlo_DF145.mp3",
+    "text": "¿Puedo ayudarte en algo?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309631640110117302",
+    "prev_id": "26837125416622144",
+    "next_id": "291333141130719427",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM019.mp3",
+    "text": "Yo... Me encargo de vigilar los suministros. Mantente lejos, ¿vale?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";awe, fear"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "291333141130719427",
+    "prev_id": "309631640110117302",
+    "next_id": "1295735702634320896",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM020.mp3",
+    "text": "Bueno. ¿Por fin han enviado a alguien para darme el pago extra que había pedido?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";pompous, impatient"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1295735702634320896",
+    "prev_id": "291333141130719427",
+    "next_id": "221343057432522113",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF015.mp3",
+    "text": "Vaya, eres tú otra vez. Me atrevería a decir que eres una de las mejores personas que he conocido, y eso es decir mucho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_3b",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";pleasant, ditzy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "221343057432522113",
+    "prev_id": "1295735702634320896",
+    "next_id": "885713103265735503",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF016.mp3",
+    "text": "¡Aléjalas, aléjalas! ¡Esas cosas horribles!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_3b",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";frightened, near hysterical"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "885713103265735503",
+    "prev_id": "221343057432522113",
+    "next_id": "2555529360313783763",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Gidar Verothan",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM001.mp3",
+    "text": "Roca del Cuervo, la joya de Solstheim... sea lo que sea.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "ColonyState",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2555529360313783763",
+    "prev_id": "885713103265735503",
+    "next_id": "2860115062247169617",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Garnas Uvalen",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM002.mp3",
+    "text": "Otro día, otros cien montones de mineral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "ColonyState",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";tired"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2860115062247169617",
+    "prev_id": "2555529360313783763",
+    "next_id": "3188185403198316695",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Gamin Girith",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM002.mp3",
+    "text": "Otro día, otros cien montones de mineral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "ColonyState",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";tired"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3188185403198316695",
+    "prev_id": "2860115062247169617",
+    "next_id": "2128523207214310328",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Sabinus Oranius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM021.mp3",
+    "text": "Mis pulmones ahora mismo deben estar tan negros como estas rocas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "ColonyState",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2128523207214310328",
+    "prev_id": "3188185403198316695",
+    "next_id": "1264827260269636929",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Tirvel Balen",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM003.mp3",
+    "text": "Que tu mineral sea puro, y tus beneficios grandes.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1264827260269636929",
+    "prev_id": "2128523207214310328",
+    "next_id": "318603227611944221",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralora Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\f\\Hlo_DF123.mp3",
+    "text": "Te escucho; adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_7",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "318603227611944221",
+    "prev_id": "1264827260269636929",
+    "next_id": "716110578282882265",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralora Favelnim",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\bHlo_DF001.mp3",
+    "text": "Por favor ¡haz algo por mi pobre marido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_7",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_7",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";distraught"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "716110578282882265",
+    "prev_id": "318603227611944221",
+    "next_id": "1700120747716712350",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralora Favelnim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\f\\Hlo_DF123.mp3",
+    "text": "Te escucho; adelante.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1700120747716712350",
+    "prev_id": "716110578282882265",
+    "next_id": "48801173253581836",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Constans Atrius",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM022.mp3",
+    "text": "¿Sí? ¿Quieres algo?",
+    "filters": [],
+    "script_text": ";condescending"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "48801173253581836",
+    "prev_id": "1700120747716712350",
+    "next_id": "2996827968729815400",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Uryn Maren",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM004.mp3",
+    "text": "Oh... hay una explicación perfectamente válida para esto, te lo aseguro...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_6",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";caught red-handed"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2996827968729815400",
+    "prev_id": "48801173253581836",
+    "next_id": "29813176791022736",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Uryn Maren",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM003.mp3",
+    "text": "Que tu mineral sea puro, y tus beneficios grandes.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29813176791022736",
+    "prev_id": "2996827968729815400",
+    "next_id": "830931774684826307",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Aldam Berendus",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM005.mp3",
+    "text": "El trabajo de la compañía nunca se termina, camarada.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "830931774684826307",
+    "prev_id": "29813176791022736",
+    "next_id": "24603557332122878",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "Sabrina Vitellia",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF017.mp3",
+    "text": "Este sitio no es demasiado, pero he forjado las mejores armas con menos.",
+    "filters": [],
+    "script_text": ";optimistic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24603557332122878",
+    "prev_id": "830931774684826307",
+    "next_id": "409724701887313283",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Sathyn Andrano",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM006.mp3",
+    "text": "¿Has venido a elegir entre nuestra selección increíblemente limitada? ¿Qué va a ser?",
+    "filters": [],
+    "script_text": ";frustrated"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "409724701887313283",
+    "prev_id": "24603557332122878",
+    "next_id": "322774223734126828",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM007.mp3",
+    "text": "Tan viejo... Tan cansado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_7",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";tired"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322774223734126828",
+    "prev_id": "409724701887313283",
+    "next_id": "727119801356926465",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\Atk_DM001.mp3",
+    "text": "Ahora muere.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_7",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";angry, tired"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "727119801356926465",
+    "prev_id": "322774223734126828",
+    "next_id": "1097260391359021977",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Seler Favelnim",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\bHlo_DM007.mp3",
+    "text": "Tan viejo... Tan cansado.",
+    "filters": [],
+    "script_text": ";tired"
+  }
+]

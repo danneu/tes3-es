@@ -1,0 +1,316 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ultimos acontecimientos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32030551020854759",
+    "prev_id": "",
+    "next_id": "1974820615163814181",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Grandes Casas se odian. Robo, crimen, asesinato, ataques secretos, a la orden del día. El Templo trata de exterminar una facción rebelde llamada los sacerdotes Disidentes. Los nómadas Ashlander se atacan y atacan a mercaderes y peregrinos. Un culto secreto está exterminando ciudadanos Imperiales. El problema real, no obstante, es la Plaga. Monstruos y enfermedades. Los nativos dicen que proviene de la Montaña Roja. Ha sido un problema local durante años, pero últimamente está fuera de control.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1974820615163814181",
+    "prev_id": "32030551020854759",
+    "next_id": "30872246481674311883",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Los ultimos acontecimientos? Las Grandes Casas están siempre luchando en las Guerras entre Casas. Siempre hay problemas entre extranjeros, colonos Imperiales no Dunmer, y los nativos Dunmer. El Templo está en guerra con una facción llamada los Sacerdotes Disidentes. Un culto secreto llamado la Sexta Casa está matando ciudadanos Imperiales. Monstruos deformes y enfermedades llamadas 'enfermedad de plaga' se están extendiendo desde la Montaña Roja, un volcán donde viven Dagoth Ur y sus vampiro de ceniza.",
+    "filters": [],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30872246481674311883",
+    "prev_id": "1974820615163814181",
+    "next_id": "12784151343702852",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Los ultimos acontecimientos? Las Grandes Casas están siempre luchando en las Guerras entre Casas. Siempre hay problemas entre extranjeros, colonos Imperiales no Dunmer, y los nativos Dunmer. El Templo está en guerra con una facción llamada los Sacerdotes Disidentes. Un culto secreto llamado la Sexta Casa está matando ciudadanos Imperiales. Monstruos deformes y enfermedades llamadas 'enfermedad de plaga' se están extendiendo desde la Montaña Roja, un volcán donde viven Dagoth Ur y sus vampiro de ceniza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12784151343702852",
+    "prev_id": "30872246481674311883",
+    "next_id": "2138229532310286030",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Monstruos deformes y enfermedades llamadas 'enfermedad de plaga' se están extendiendo desde la Montaña Roja, un volcán donde viven el Demonio Dagoth Ur y sus vampiro de ceniza. Las regiones habitadas son bastante seguras, pero fuera de las ciudades y pueblos viajar se está volviendo peligroso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2138229532310286030",
+    "prev_id": "12784151343702852",
+    "next_id": "1869820983172222154",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un culto secreto llamado la Sexta Casa está matando extranjeros. Nadie sabe nada sobre el culto, pero los extranjeros siguen muriendo bajo circunstancias sospechosas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1869820983172222154",
+    "prev_id": "2138229532310286030",
+    "next_id": "1535713991266847282",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo está en guerra con una facción rebelde llamada los Sacerdotes Disidentes. Los Ordenanzas persiguen y encarcelan a los sacerdotes Disidentes, que se ocultan bajo tierra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1535713991266847282",
+    "prev_id": "1869820983172222154",
+    "next_id": "8678165813087317041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siempre hay problemas entre extranjeros, colonos Imperiales no-Dunmer, y los nativos Dunmer. A menudo sólo parecen ser robos y crímenes comunes, pero los odios raciales y culturales a menudo se encuentran detrás de la violencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8678165813087317041",
+    "prev_id": "1535713991266847282",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Grandes Casas están siempre luchando entre ellas en las Guerras entre Casas. Rara vez hacen estallar los conflictos en una guerra abierta. Más bien las batallas continúan sin hacer ruido, tras las bambalinas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  }
+]

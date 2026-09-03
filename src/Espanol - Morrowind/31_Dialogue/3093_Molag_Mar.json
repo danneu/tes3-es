@@ -1,0 +1,331 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Molag Mar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "66539999174912632",
+    "prev_id": "",
+    "next_id": "424180812175323698",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "paur maston",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vanjirra debería estar en algún lugar en los alrededores de Molag Mar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_TraderMissed",
+        "value": {
+          "type": "Integer",
+          "data": 95
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "424180812175323698",
+    "prev_id": "66539999174912632",
+    "next_id": "1897124289255263661",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "paur maston",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tendremos que dirigirnos a la parte este de Vvardenfell. Aquí, lo marcaré en tu mapa.",
+    "filters": [],
+    "script_text": "ShowMap \"Molag Mar\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1897124289255263661",
+    "prev_id": "424180812175323698",
+    "next_id": "1360213982157073765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ésta es la fortaleza de Molag Mar. Es una guarnición mantenida por el Templo del Tribunal y la Casa Redoran. Muchos vienen aquí para descansar antes de hacer peligrosas peregrinaciones al Monte Kand y al Monte Assarnibibi.",
+    "filters": [],
+    "script_text": ";Molag Mar;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1360213982157073765",
+    "prev_id": "1897124289255263661",
+    "next_id": "1924717561737125262",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Fortaleza de Molag Mar es una combinación de guarnición fronteriza y hostal de peregrinaje conjuntamente llevado y mantenido por el Templo del Tribunal y la Casa Redoran. Tanto el Templo como la Casa Redoran tiene guarniciones de voluntarios de élite aquí para defender la fortaleza. Los peregrinos usan la fortaleza como base desde la cual pueden intentar las difíciles y peligrosas peregrinaciones al Monte Kand y al Monte Assarnibibi situados al norte en los yermos de Molag Amur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Molag Mar;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1924717561737125262",
+    "prev_id": "1360213982157073765",
+    "next_id": "16078193532418921314",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El puesto avanzado de Molag Mar es una fortaleza fortificada en el borde más al sureste de la desolada región de Molag Amur. Los peregrinos con destino a los lugares de peregrinaje del Monte Assarnibibi y el Monte Kand se refugian en los hostales del puesto avanzado, reconfortados por la guarnición de los Redoran y los cruzados Boyante Armiger apostados en la fortaleza.",
+    "filters": [],
+    "script_text": "ShowMap \"Molag Mar\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16078193532418921314",
+    "prev_id": "1924717561737125262",
+    "next_id": "5548315132993530109",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El puesto avanzado de Molag Mar es una fortaleza fortificada en el borde más al sureste de la desolada región de Molag Amur. Los peregrinos con destino a los lugares de peregrinaje del Monte Assarnibibi y el Monte Kand se refugian en los hostales del puesto avanzado, reconfortados por la guarnición de los Redoran y los cruzados Boyante Armiger apostados en la fortaleza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Molag Mar\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5548315132993530109",
+    "prev_id": "16078193532418921314",
+    "next_id": "19183270751493031524",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los peregrinos con destino a los cercanos lugares de peregrinaje del Monte Assarnibibi y el Monte Kand se refugian en los hostales de Molag Mar, reconfortados por la guarnición de los Redoran y los cruzados Boyante Armiger apostados en la fortaleza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Molag Mar\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19183270751493031524",
+    "prev_id": "5548315132993530109",
+    "next_id": "1443918554799031772",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los peregrinos con destino a los cercanos lugares de peregrinaje del Monte Assarnibibi y el Monte Kand se refugian en los hostales de Molag Mar, reconfortados por la guarnición de los Redoran y los cruzados Boyante Armiger apostados en la fortaleza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Molag Mar\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1443918554799031772",
+    "prev_id": "19183270751493031524",
+    "next_id": "172441041297037182",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El puesto avanzado de Molag Mar es una fortaleza fortificada en el borde más al sureste de la desolada región de Molag Amur.",
+    "filters": [],
+    "script_text": "ShowMap \"Molag Mar\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "172441041297037182",
+    "prev_id": "1443918554799031772",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El puesto avanzado de Molag Mar es una fortaleza fortificada en el borde más al sureste de la desolada región de Molag Amur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Molag Mar\"\r\n;scout; savant;"
+  }
+]

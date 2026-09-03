@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Linus Iulus",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1981210141496213457",
+    "prev_id": "",
+    "next_id": "67617981237429061",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siento su pérdida, pero estoy feliz porque recuperaste su bastón, su amuleto y su cinto. Y espero que encuentres el bastón útil en tus viajes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC18_Silver_Staff",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "67617981237429061",
+    "prev_id": "1981210141496213457",
+    "next_id": "23009173382100427341",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siento su pérdida, pero estoy feliz porque recuperaste su bastón perdido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC18_Silver_Staff",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23009173382100427341",
+    "prev_id": "67617981237429061",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lalatia Varian le dio el Bastón de Plata de la Deshonra y le mandó en busca de un traidor que había traicionado al culto. Creo que ella sabía que no era adecuado para la labor, aunque él se lo suplicó y creo que su muerte es una carga en su conciencia. Dudo que cualquiera de sus restos físicos sobrevivan años de exposición a los elementos. Pero tú podrías encontrar su Amuleto Maran y su Cinto Stendarran. Sería un alivio dárselos a otro sirviente seglar, para honrar la memoria de Linus Iulus.",
+    "filters": [],
+    "script_text": ""
+  }
+]

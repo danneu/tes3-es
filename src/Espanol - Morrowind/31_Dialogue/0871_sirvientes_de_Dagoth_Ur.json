@@ -1,0 +1,92 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "sirvientes de Dagoth Ur",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3071827592150624738",
+    "prev_id": "",
+    "next_id": "2363974602738031516",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Jefes entre sus sirvientes son sus siete hermanos, los vampiro de ceniza, poderosos seres sobrenaturales y astutos hechiceros de antaño. Estas criaturas parecen morir, pero siempre son resucitados ante el Corazón. De alguna manera Dagoth Ur les ha conferido parte de su inmortalidad. O quizás se mantienen por medio de brujería más convencional.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2363974602738031516",
+    "prev_id": "3071827592150624738",
+    "next_id": "101215112437624640",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "estirdalin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éstos son los monstruosos lacayos de Dagoth Ur conocidos por su nombre por los nativos de Vvardenfell. Las Bestias corprus incluyen el acechador corprus y el cojitranco corprus. Entre los seguidores menores de Dagoth se encuentran el siervo de ceniza y el zombi de ceniza. Los mayores y más temidos de los sirvientes de Dagoth Ur son el ghoul de ceniza, los durmientes ascendidos y el vampiro de ceniza.",
+    "filters": [],
+    "script_text": ";mage"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "101215112437624640",
+    "prev_id": "2363974602738031516",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vala catraso",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éstos son los monstruosos lacayos de Dagoth Ur conocidos por su nombre por los nativos de Vvardenfell. Las Bestias corprus incluyen el acechador corprus y el cojitranco corprus. Entre los seguidores menores de Dagoth se encuentran el siervo de ceniza y el zombi de ceniza. Los mayores y más temidos de los sirvientes de Dagoth Ur son el ghoul de ceniza, los durmientes ascendidos y el vampiro de ceniza.",
+    "filters": [],
+    "script_text": ";priest"
+  }
+]

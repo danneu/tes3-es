@@ -1,0 +1,965 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "esclavitud",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1584724829308727856",
+    "prev_id": "",
+    "next_id": "2459215329266594699",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galyn arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Prosigue con tu trabajo para acabar con la esclavitud aquí en Morrowind.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2459215329266594699",
+    "prev_id": "1584724829308727856",
+    "next_id": "2605211451269229298",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galyn arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por traer a J'Saddha aquí sano y salvo. Deberías hablar de nuevo con Ilmeni Dren.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2605211451269229298",
+    "prev_id": "2459215329266594699",
+    "next_id": "2737331301567828142",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galyn arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Conoces a los Lámparas Gemelas? Bien entonces, sí, estamos teniendo algunos problemas aquí. Se suponía que un esclavo Khajiita, J'Saddha, se encontraría con nosotros en nuestro bote. Nos envió un mensaje diciendo que se escondía en unas ruinas al este de aquí, pero hay tres caza-esclavos en la ciudad, y no podemos arriesgarnos a ser descubiertos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal HH_TwinLamps1 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2737331301567828142",
+    "prev_id": "2605211451269229298",
+    "next_id": "9621670125214296",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has hecho todo lo que podría pedirte. Sigue haciendo el trabajo de los Lámparas Gemelas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps3",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9621670125214296",
+    "prev_id": "2737331301567828142",
+    "next_id": "2745857163047625219",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que mataste a Galyn Arvel. No perteneces a los Lámparas Gemelas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "galyn arvel",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2745857163047625219",
+    "prev_id": "9621670125214296",
+    "next_id": "16353157382132426588",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que fuistes el responsable de la muerte de ese pobre Khajiita en Ald Velothi. Debería haberte conocido mejor antes de confiar en un forastero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "j_saddha",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16353157382132426588",
+    "prev_id": "2745857163047625219",
+    "next_id": "850722354178351462",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que mataste a Sterdecan. No perteneces a los Lámparas Gemelas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "sterdecan",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "850722354178351462",
+    "prev_id": "16353157382132426588",
+    "next_id": "218624053296254986",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que mataste a Oculta-Su-Pie. No perteneces a los Lámparas Gemelas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "hides_his_foot",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "218624053296254986",
+    "prev_id": "850722354178351462",
+    "next_id": "2115419361728415632",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has librado a Oculta-Su-Pie de la esclavitud. Te estoy agradecido y hablaré bien de tí a mi padre.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps3",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal HH_TwinLamps3 100\r\nModPCFacRep 5 \"Hlaalu\"\r\nModDisposition 20\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2115419361728415632",
+    "prev_id": "218624053296254986",
+    "next_id": "2440965123064717614",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los esclavos de la Plantación Dren sufren lo peor. Uno de ellos sabe cosas sobre Orvas Dren que son valiosas para los Lámparas Gemelas. Podemos usarle para chantajear a Orvas Dren. Quiero que liberes a Oculta-Su-Pie de la Plantación Dren. Sé su escolta hasta la Granja de Sterdecan. Oculta-Su-Pie conoce el camino.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HH_TwinLamps3 10\r\nShowMap Plantación Dren"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2440965123064717614",
+    "prev_id": "2115419361728415632",
+    "next_id": "238724680228759025",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que ayudaste a la familia Arvel. Cuando tengas tiempo, habla conmigo de nuevo, pues hay todavía mucho trabajo que hacer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal HH_TwinLamps1 100\r\nModPCFacRep 5 \"Hlaalu\"\r\nModDisposition 20\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "238724680228759025",
+    "prev_id": "2440965123064717614",
+    "next_id": "625791172149116865",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como te pedí, ve a Ald Velothi y habla con Galyn Arvel.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "625791172149116865",
+    "prev_id": "238724680228759025",
+    "next_id": "7165143272901728200",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Creía que podíamos tener un interés común.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7165143272901728200",
+    "prev_id": "625791172149116865",
+    "next_id": "15999218291836912961",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Creía que podíamos tener un interés común.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15999218291836912961",
+    "prev_id": "7165143272901728200",
+    "next_id": "2055516002117636777",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Creía que podíamos tener un interés común.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2055516002117636777",
+    "prev_id": "15999218291836912961",
+    "next_id": "5028108573169626757",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siempre me alegra conocer a otro miembro. Hay una familia en Ald Velothi, los Arvel, que necesitan nuestra ayuda. Ve a Ald Velothi y habla con Galyn Arvel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal HH_TwinLamps1 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5028108573169626757",
+    "prev_id": "2055516002117636777",
+    "next_id": "1748611858264948105",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ¿has visto las lámparas gemelas?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Choice \"Alumbran el camino a la libertad.\" 4 \"Sí.\" 1 \"No.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1748611858264948105",
+    "prev_id": "5028108573169626757",
+    "next_id": "214762656075065054",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilmeni dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ¿has visto las lámparas gemelas?",
+    "filters": [],
+    "script_text": "Choice \"Sí.\" 1 \" No.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "214762656075065054",
+    "prev_id": "1748611858264948105",
+    "next_id": "26389353539239455",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "huleeya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un ciudadano Imperial y creo que la esclavitud debería ser ilegal, como lo es en todo Tamriel. Muchos de los pueblos de Tamriel practicaron una vez la esclavitud, pero ahora la han rechazado, pues es cruel e inmoral. Espero vivir para ver la esclavitud ilegalizada en Morrowind, aunque el Armisticio confirmó la esclavitud como legítima, y las Grandes Casas se resisten firmemente a cualquier disminución de los derechos garantizados por el ancestral acuerdo entre el Imperio y los Dunmer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26389353539239455",
+    "prev_id": "214762656075065054",
+    "next_id": "26082321242514118161",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eldafire",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es vergonzoso en estos días y época. Pero es legal aquí en Morrowind. Muchos Elfos Oscuros poseen esclavos de origen Argoniano o Khajiitas. Los tratan indignamente. Podrías pensar que la práctica desaparecería al adoptar Morrowind las formas Imperiales, pero los nativos persisten en su crueles y bárbaras 'tradiciones'.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26082321242514118161",
+    "prev_id": "26389353539239455",
+    "next_id": "322585161722926294",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Dreamers",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dunmer han sido todos esclavos, durmiendo en el escarnio, sirviendo a los señores de fuera como mansos niños. Pero ahora los durmientes despiertan, y ya no serán esclavos por más tiempo. Ahora seremos los Dunmer de nuevo, libres y orgullosos. Gobernadores, no gobernados.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322585161722926294",
+    "prev_id": "26082321242514118161",
+    "next_id": "12402135751536128563",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brallion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Elfos Oscuros han permitido la esclavización de Humanos, Orcos, Argonianos y Khajiitas, y el abuso a estas razas no se reconoce como crimen, excepto como un crimen contra la propiedad. La esclavitud no es ahora practicada en la Isla Summerset o el Bosque de Valen y su práctica disminuye en Morrowind. Por los términos del Armisticio, Morrowind define sus propias leyes y costumbres y la esclavitud es legal. No es común en los Distritos Redoran y Hlaalu, común en los Distritos Telvanni, Indoril y Dres.",
+    "filters": [],
+    "script_text": ";Dunmer;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12402135751536128563",
+    "prev_id": "322585161722926294",
+    "next_id": "23825186351338632070",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dunmer han permitido tradicionalmente la esclavización de humanos, orcos, Argonianos y Khajiitas. No reconocemos el maltrato de esclavos de estas razas como un crimen serio, más bien es un crimen contra la propiedad. Por los términos del Armisticio, Morrowind puede definir sus propias leyes y costumbres, y la esclavitud se mantiene legal. La esclavitud no es frecuente en los Distritos Redoran y Hlaalu, pero sí es común en los Distritos Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23825186351338632070",
+    "prev_id": "12402135751536128563",
+    "next_id": "2676369343225521846",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La esclavitud está protegida por la ley en Morrowind. La esclavitud es ilegal en el Imperio y había desaparecido en las Islas Sumerset y el Bosque de Valen mucho antes de incorporarse a el Imperio. Casi todos los ciudadanos Imperiales asumen que la práctica desaparecerá cuando Morrowind adopte las costumbres Imperiales, aunque suscita pocas pasiones, salvo entre abolicionistas Argoniano y Khajiitas, indignados de que el Imperio no suprima la ilegal persecución de esclavos en el sur de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2676369343225521846",
+    "prev_id": "23825186351338632070",
+    "next_id": "2515643532504519053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los abolicionistas Argonianos están indignados de que el Imperio haga tan poco por suprimir la persistente persecución de esclavos en el sur de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2515643532504519053",
+    "prev_id": "2676369343225521846",
+    "next_id": "23795107031059222945",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de los ciudadanos Imperiales asumen que la práctica caerá en desuso cuando Morrowind adopte las costumbres Imperiales, y el tema despierta pocas pasiones, salvo entre los abolicionistas Argonianos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23795107031059222945",
+    "prev_id": "2515643532504519053",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La esclavitud está protegida por la ley en Morrowind. La esclavitud es ilegal en el resto del Imperio y considerada bárbara por la mayoría de los ciudadanos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion;"
+  }
+]

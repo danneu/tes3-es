@@ -1,0 +1,506 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "compartir un querer",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "89222114916371662",
+    "prev_id": "",
+    "next_id": "2650027256273228486",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi tiene un querer que quiere compartir. Ahnassi espera que su amigo MUY especial se quede cerca de Ahnassi y nunca se marche. Ahnassi se preocupa, porque Ahnassi espera con ansia verte tanto... Pero Ahnassi comprende. Y Ahnassi está muy ocupada también. Así que Ahnassi está feliz cuando está ocupada y feliz cuando te ve, y esa es suficiente felicidad para cualquiera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; ; Journal Romance_Ahnassi >= 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2650027256273228486",
+    "prev_id": "89222114916371662",
+    "next_id": "2423826292815514708",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No debemos seguir viéndonos aquí, en este viejo club. En la casa de Ahnassi, Ahnassi puede mostrar a su amigo MUY especial un poco de buena y anticuada hospitalidad Khajiita. Es la casa aquí en Pelagiad, cruzando la calle desde la A Medio Camino, por el muro del fuerte, fuera de la calle, con el cerco de piedra cercano. Aquí. Necesitarás la llave. Si vienes por la A Medio Camino de nuevo, no estoy aquí, estaré en la casa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; ; Journal Romance_Ahnassi >= 75; Agility >= 80; CHOICE 1; \r\nplayer->additem \"key_Ahnassi\" 1\r\nJournal Romance_Ahnassi 80\r\n\"J'Dhannar\"->disable\r\nStartScript MoveAhnassi\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2423826292815514708",
+    "prev_id": "2650027256273228486",
+    "next_id": "91719850162218439",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una amiga cuenta a Ahnassi que J'Dhannar se ha ido de Vivec para volver a Elsweyr. Ella dice que tiene buen aspecto y que ha dejado de consumir azúcar. Ahnassi no está apenada por estar libre de su vínculo con J'Dhannar, sino que Ahnassi está muy contenta porque parece estar mejor. Ahnassi está MUY agradecida a su amigo MUY especial. Y Ahnassi espera que su amigo MUY especial vuelva a visitarla a la casa de Ahnassi, aquí en Pelagiad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; ; Journal Romance_Ahnassi >= 75; Agility >= 80; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "91719850162218439",
+    "prev_id": "2423826292815514708",
+    "next_id": "16123263381688426896",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi entiende todo demasiado bien. Ahnassi lo ha intentado, y fracasado. Ahnassi da las gracias a su verdadero y buen amigo de todas formas, gracias por compartir su querer. ¿Pues para qué son los amigos sino para compartir cariño unos con otros?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; ; Journal Romance_Ahnassi > =45; Agility >= 65; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16123263381688426896",
+    "prev_id": "91719850162218439",
+    "next_id": "205919661329221389",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi entiende todo demasiado bien. Ahnassi lo ha intentado, y fracasado. ¿Curar al adicto al skooma? Es imposible. Pero Ahnassi ve algo en su verdadero y buen amigo, algo que dice que las cosas que son imposibles podrían ser posibles. Y eso da esperanza a Ahnassi. El amigo de Ahnassi se llama J'Dhannar, y vive donde puede en el Cantón de San Olms. Por favor, encuéntrale y convéncele para que deje el azúcar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; ; Journal Romance_Ahnassi >= 45; Agility >= 65; CHOICE 1; \r\nJournal Romance_Ahnassi 65\r\naddtopic \"curar al adicto al skooma\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "205919661329221389",
+    "prev_id": "16123263381688426896",
+    "next_id": "208792841818980",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Después de ser tan bueno con Ahnassi, a Ahnassi le da reparo pedir. Y Ahnassi se siente extraña contando ésto a su buen amigo. Pero Ahnassi tiene una pareja. Una vez Ahnassi le amó mucho. Pero ahora, es un esclavo del skooma. Ahnassi ya no le ama, pero una vez ha estado en tu sangre, es sangre compartida para siempre. Ahnassi le ruega que abandone el skooma, pero no lo hará. Ahnassi no sabe qué hacer. ¿Puedes ayudar a Ahnassi? ¿Puedes persuadir a este insensato para que deje el skooma?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; ; Journal Romance_Ahnassi  >= 45; Agility >= 65; \r\nChoice \"No lo sé, pero lo intentaré.\" 1 \"Lo siento, pero no creo que pueda tener éxito donde tú has fracasado.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208792841818980",
+    "prev_id": "205919661329221389",
+    "next_id": "27780212171067528311",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi te da las gracias una y otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; ; Journal Romance_Ahnassi >= 45;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27780212171067528311",
+    "prev_id": "208792841818980",
+    "next_id": "15039161481941710809",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ahnassi está a salvo? ¿Esta mala persona ya no existe? Si han puesto precio a tu cabeza por ayudar a Ahnassi, Ahnassi pide todos sus favores, consigue arreglarlo. Ahnassi te da las gracias con sus manos, sus labios, su corazón. No sólo eres un nuevo amigo, %PCName. Eres un buen amigo y un amigo verdadero. Ahora Ahnassi puede compartir un regalo, un obsequio especial que ha encontrado para su verdadero y buen amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "daren adryn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 40; Dead Daren Adryn =1; \r\nJournal Romance_Ahnassi 45\r\nSetPCCrimeLevel 0\r\nmodDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15039161481941710809",
+    "prev_id": "27780212171067528311",
+    "next_id": "675710523272372743",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi está preocupada y temerosa, nuevo amigo, pero Ahnassi comprende, debe ser paciente. Su nuevo amigo %PCName dice que se ocupará de la mala persona por Ahnassi, y Ahnassi sabe que mantendrá su palabra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 40;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "675710523272372743",
+    "prev_id": "15039161481941710809",
+    "next_id": "16065291001071126082",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres amable al escuchar, %PCName. Ahnassi te da las gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 30; CHOICE 2; \r\nJournal Romance_Ahnassi 33"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16065291001071126082",
+    "prev_id": "675710523272372743",
+    "next_id": "36152103399286957",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres demasiado amable, %PCName. Ahnassi sabe que deposita una gran carga sobre su nuevo amigo, pero Ahnassi no puede luchar, no puede derramar sangre, ha hecho un juramento. Ahnassi intenta ser buena, pero Ahnassi cree que ahora está en un gran peligro. Esta mala persona, Daren Adryn, un Elfo Oscuro, es un pez gordo de la Camonna Tong en Gnaar Mok. Está en la Choza de Nadene Rotheran. Ahnassi está tan avergonzada por pedir una vida, un regalo muy grande de su nuevo amigo, pero Ahnassi no tiene nada más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 30; CHOICE 1; \r\nJournal Romance_Ahnassi 40\r\n\"Daren Adryn\"->enable\r\naddtopic ahnassi"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "36152103399286957",
+    "prev_id": "16065291001071126082",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Perdona a Ahnassi. Ahnassi está tan avergonzada por pedir a su nuevo amigo compartir un regalo así. Pero Ahnassi tiene mucho miedo. Esta basura, mala persona, asusta a Ahnassi. Viene, dice a Ahnassi que ya no hay Gremio de Ladrones, sólo existe la Camonna Tong, y Ahnassi se unirá a la Camonna Tong, y será 'protegida.' Si no, a menos que Ahnassi sea 'protegida', Ahnassi podría hacerse daño. Habla tranquilo pero muy mezquino. Ahnassi siente tanto molestar a su nuevo amigo. Pero Ahnassi está aterrada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 30; \r\nChoice \"Te ofreces a ocuparte de la mala persona por Ahnassi.\" 1 \"Expresas preocupación, pero no te comprometes.\" 2"
+  }
+]

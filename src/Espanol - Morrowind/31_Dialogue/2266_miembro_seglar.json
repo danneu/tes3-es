@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "miembro seglar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1341756011233729353",
+    "prev_id": "",
+    "next_id": "25806171273028127740",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aceptamos a todo ciudadano de buen carácter y vehemente fe. Sólo pedimos un único donativo de 50 draques para ayudarnos en nuestras buenas obras. En lo sucesivo, el único coste de ser miembro sería el uso de un altar de curación; módicas y simbólicas cuotas que nos ayudan en nuestra misión para llevar las palabras y bendición de los Nueve a aquellos menos afortunados que nosotros. ¿Deseas unirte al Culto Imperial?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25806171273028127740",
+    "prev_id": "1341756011233729353",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aceptamos a todo ciudadano de buen carácter y vehemente fe. Sólo pedimos un único donativo de 50 draques para ayudarnos en nuestras buenas obras. Para ser un miembro seglar del culto Imperial habla con Ygfa en el Fuerte Pelagiad, Syloria Siruliulus en el Fuerte Buckmoth, Somutis Vunnis en el Fuerte Moonmoth, Ruccia Conician en las Cámaras del Gran Consejo de Ebonheart o Lalatia Varian en las Capillas Imperiales de Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

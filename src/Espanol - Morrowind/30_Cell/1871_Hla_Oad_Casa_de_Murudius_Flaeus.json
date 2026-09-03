@@ -1,0 +1,808 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Hla Oad, Casa de Murudius Flaeus",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 72369,
+        "id": "Murudius Flaeus",
+        "temporary": false,
+        "translation": [
+          4034.7688,
+          4066.58,
+          2306.1414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.700001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72370,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          4314.8564,
+          4002.2395,
+          2368.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -47572.7,
+            -39512.0,
+            185.28014
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            6.0831857
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72371,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          4078.0203,
+          3939.2783,
+          2362.453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000003
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72372,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          4122.2656,
+          4160.8096,
+          2387.5637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72373,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          3991.0,
+          3920.609,
+          2326.058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9006635
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72374,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          4267.1133,
+          4178.558,
+          2325.9485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72375,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          4217.628,
+          4135.2744,
+          2321.2332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72376,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          4085.107,
+          3935.3926,
+          2465.8508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72377,
+        "id": "crate_02_empty",
+        "temporary": true,
+        "translation": [
+          4169.9443,
+          3929.6787,
+          2323.7954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000002
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72378,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4242.8076,
+          3940.3018,
+          2297.8071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.100000076
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72379,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4275.058,
+          3932.911,
+          2304.7988
+        ],
+        "rotation": [
+          0.0,
+          5.983186,
+          0.100000076
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72380,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          4289.958,
+          3901.658,
+          2318.25
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.399754
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72381,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          4208.7207,
+          4183.079,
+          2319.6577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999999
+        ],
+        "scale": 1.2600001,
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72382,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          4161.58,
+          4189.975,
+          2318.609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72383,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          4129.3276,
+          3969.1091,
+          2296.1194
+        ],
+        "rotation": [
+          4.6999993,
+          3.0831861,
+          4.783186
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72384,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          4107.8584,
+          4160.683,
+          2295.8115
+        ],
+        "rotation": [
+          1.5000001,
+          3.8831844,
+          3.283186
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72385,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          4284.3745,
+          4121.943,
+          2300.5098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72386,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          4294.5474,
+          4117.8896,
+          2314.1392
+        ],
+        "rotation": [
+          0.0,
+          4.9831853,
+          5.2831855
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72387,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          4277.108,
+          4117.138,
+          2311.3748
+        ],
+        "rotation": [
+          5.1831865,
+          5.3831854,
+          0.88318515
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72388,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          4071.5332,
+          3963.769,
+          2356.5295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72389,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          4060.4963,
+          3974.3262,
+          2356.2795
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          2.2000003
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72390,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          4085.435,
+          3953.472,
+          2356.884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72391,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          4050.041,
+          3950.292,
+          2358.016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9008846
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72392,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          4083.446,
+          3915.715,
+          2371.7249
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.783185
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72393,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4020.084,
+          3957.884,
+          2370.1643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72394,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          4021.0562,
+          3971.4243,
+          2373.5461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72395,
+        "id": "in_de_shack_05",
+        "temporary": true,
+        "translation": [
+          4128.0,
+          4064.0,
+          2400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72396,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          3959.384,
+          4159.628,
+          2358.478
+        ],
+        "rotation": [
+          0.0,
+          5.930629,
+          2.7838001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72397,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          4289.447,
+          4162.252,
+          2372.384
+        ],
+        "rotation": [
+          0.0,
+          0.55501467,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72398,
+        "id": "ex_de_shack_plank_01",
+        "temporary": true,
+        "translation": [
+          3974.424,
+          3996.7178,
+          2381.3777
+        ],
+        "rotation": [
+          5.3831863,
+          4.6831865,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72399,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          4064.672,
+          3949.3152,
+          2324.3735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.783185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72400,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          4081.6792,
+          3979.4075,
+          2309.5847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8830383
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72401,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4083.8562,
+          3939.1545,
+          2486.3193
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72402,
+        "id": "ex_de_shack_plank_01",
+        "temporary": true,
+        "translation": [
+          4258.265,
+          3903.7942,
+          2415.7224
+        ],
+        "rotation": [
+          1.6000009,
+          6.083187,
+          6.0663724
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72403,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          4286.6772,
+          4119.518,
+          2310.726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72404,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4253.2896,
+          3652.4321,
+          2364.643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72405,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          4169.9863,
+          3931.3218,
+          2373.5872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72406,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          4212.959,
+          3903.5513,
+          2373.2922
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001,
+        "owner": "Murudius Flaeus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72407,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3987.183,
+          3978.967,
+          2326.213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72408,
+        "id": "bookskill_hand to hand3",
+        "temporary": true,
+        "translation": [
+          4106.8022,
+          3938.0686,
+          2359.0425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.883186
+        ],
+        "owner": "Murudius Flaeus",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Hla Oad, Casa de Murudius Flaeus",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 2
+    },
+    "points": [
+      {
+        "location": [
+          4243,
+          4028,
+          2292
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4062,
+          4065,
+          2285
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYYQAAAgAAAAEAAAAAAAAA"
+  }
+]

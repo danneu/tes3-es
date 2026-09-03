@@ -1,0 +1,4571 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Sexta Casa",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1202754631379422532",
+    "prev_id": "",
+    "next_id": "16045145101170720241",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te di las notas. Dáselas a Caius.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16045145101170720241",
+    "prev_id": "1202754631379422532",
+    "next_id": "766510841054417088",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hanarai assutlanipal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "766510841054417088",
+    "prev_id": "16045145101170720241",
+    "next_id": "106822524524143702",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Dralas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "106822524524143702",
+    "prev_id": "766510841054417088",
+    "next_id": "1708521252295971279",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Dralas 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1708521252295971279",
+    "prev_id": "106822524524143702",
+    "next_id": "2474714781646417790",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Dralas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2474714781646417790",
+    "prev_id": "1708521252295971279",
+    "next_id": "22922253987312453",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Dralas 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22922253987312453",
+    "prev_id": "2474714781646417790",
+    "next_id": "1620433712379331887",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Drarayne",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1620433712379331887",
+    "prev_id": "22922253987312453",
+    "next_id": "23627146571297930776",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Drarayne 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23627146571297930776",
+    "prev_id": "1620433712379331887",
+    "next_id": "174945220564429347",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Drarayne",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "174945220564429347",
+    "prev_id": "23627146571297930776",
+    "next_id": "1835131611550931665",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Drarayne 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1835131611550931665",
+    "prev_id": "174945220564429347",
+    "next_id": "3169424788655612284",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Rararyn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3169424788655612284",
+    "prev_id": "1835131611550931665",
+    "next_id": "1083626726529430057",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Rararyn 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1083626726529430057",
+    "prev_id": "3169424788655612284",
+    "next_id": "308365046264286913",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Rararyn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "308365046264286913",
+    "prev_id": "1083626726529430057",
+    "next_id": "15518852116628752",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Rararyn 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15518852116628752",
+    "prev_id": "308365046264286913",
+    "next_id": "32331116271629815401",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Llandras",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32331116271629815401",
+    "prev_id": "15518852116628752",
+    "next_id": "24593268441275411125",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Llandras 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24593268441275411125",
+    "prev_id": "32331116271629815401",
+    "next_id": "2814532651296791842",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Llandras",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2814532651296791842",
+    "prev_id": "24593268441275411125",
+    "next_id": "16688187462922629806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth fovon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Fovon dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Llandras 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16688187462922629806",
+    "prev_id": "2814532651296791842",
+    "next_id": "2224488052989622536",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Dravasa",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Hanarai Assutlanipal dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2224488052989622536",
+    "prev_id": "16688187462922629806",
+    "next_id": "10486182273216930300",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Hanarai Assutlanipal dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Dravasa 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10486182273216930300",
+    "prev_id": "2224488052989622536",
+    "next_id": "2980912417141264660",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "hanarai assutlanipal",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Dravasa",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Hanarai Assutlanipal dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2980912417141264660",
+    "prev_id": "10486182273216930300",
+    "next_id": "1149998601651226256",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "hanarai assutlanipal",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Hanarai Assutlanipal dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Dravasa 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1149998601651226256",
+    "prev_id": "2980912417141264660",
+    "next_id": "1005964921653629836",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Eralane",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1005964921653629836",
+    "prev_id": "1149998601651226256",
+    "next_id": "8424249452731519642",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Eralane 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8424249452731519642",
+    "prev_id": "1005964921653629836",
+    "next_id": "24447181602316133",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Eralane",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24447181602316133",
+    "prev_id": "8424249452731519642",
+    "next_id": "196943022132942044",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Eralane 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "196943022132942044",
+    "prev_id": "24447181602316133",
+    "next_id": "493528812644925391",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Vivyne",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "493528812644925391",
+    "prev_id": "196943022132942044",
+    "next_id": "10743287863037712786",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Vivyne 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10743287863037712786",
+    "prev_id": "493528812644925391",
+    "next_id": "29879003164673237",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Vivyne",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29879003164673237",
+    "prev_id": "10743287863037712786",
+    "next_id": "3385110923232212763",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Vivyne 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3385110923232212763",
+    "prev_id": "29879003164673237",
+    "next_id": "30830041162843181",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Nelmil",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30830041162843181",
+    "prev_id": "3385110923232212763",
+    "next_id": "1158182752173627019",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Nelmil 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1158182752173627019",
+    "prev_id": "30830041162843181",
+    "next_id": "2227189002186515200",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Nelmil",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2227189002186515200",
+    "prev_id": "1158182752173627019",
+    "next_id": "1091392781302617822",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Nelmil 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1091392781302617822",
+    "prev_id": "2227189002186515200",
+    "next_id": "10880242632773613895",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Relur",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10880242632773613895",
+    "prev_id": "1091392781302617822",
+    "next_id": "2161971623111232206",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Relur 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2161971623111232206",
+    "prev_id": "10880242632773613895",
+    "next_id": "99439282589925366",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Relur",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "99439282589925366",
+    "prev_id": "2161971623111232206",
+    "next_id": "27471275372166931606",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Relur 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27471275372166931606",
+    "prev_id": "99439282589925366",
+    "next_id": "31790225291941623233",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Alvura",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31790225291941623233",
+    "prev_id": "27471275372166931606",
+    "next_id": "1212242791453723199",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Alvura 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1212242791453723199",
+    "prev_id": "31790225291941623233",
+    "next_id": "136611551760537443",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Alvura",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "136611551760537443",
+    "prev_id": "1212242791453723199",
+    "next_id": "1005029383216816602",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Alvura 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1005029383216816602",
+    "prev_id": "136611551760537443",
+    "next_id": "3186306772879027372",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Neldris",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3186306772879027372",
+    "prev_id": "1005029383216816602",
+    "next_id": "182636867192003684",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Neldris",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "182636867192003684",
+    "prev_id": "3186306772879027372",
+    "next_id": "30221200261658117858",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Neldris 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30221200261658117858",
+    "prev_id": "182636867192003684",
+    "next_id": "259962423544244495",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Neldris 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259962423544244495",
+    "prev_id": "30221200261658117858",
+    "next_id": "1680467031322830397",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Daynasa",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1680467031322830397",
+    "prev_id": "259962423544244495",
+    "next_id": "839328680278359989",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Daynasa 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "839328680278359989",
+    "prev_id": "1680467031322830397",
+    "next_id": "974115730462629576",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Daynasa",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "974115730462629576",
+    "prev_id": "839328680278359989",
+    "next_id": "1153022958252924950",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dagoth_hlevul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth_Hlevul dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Daynasa 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1153022958252924950",
+    "prev_id": "974115730462629576",
+    "next_id": "2197315532644020700",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Assi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2197315532644020700",
+    "prev_id": "1153022958252924950",
+    "next_id": "1058630750490827897",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Assi 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1058630750490827897",
+    "prev_id": "2197315532644020700",
+    "next_id": "214591634321076351",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Assi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "214591634321076351",
+    "prev_id": "1058630750490827897",
+    "next_id": "11390245171505921614",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Assi 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11390245171505921614",
+    "prev_id": "214591634321076351",
+    "next_id": "17470998653052005",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Vireveri",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17470998653052005",
+    "prev_id": "11390245171505921614",
+    "next_id": "28389217601639018753",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Vireveri 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28389217601639018753",
+    "prev_id": "17470998653052005",
+    "next_id": "51008616284582219",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Vireveri",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "51008616284582219",
+    "prev_id": "28389217601639018753",
+    "next_id": "21362776191713173",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Vireveri 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21362776191713173",
+    "prev_id": "51008616284582219",
+    "next_id": "493257752101123363",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Endris",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "493257752101123363",
+    "prev_id": "21362776191713173",
+    "next_id": "7151174921131211476",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Endris 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7151174921131211476",
+    "prev_id": "493257752101123363",
+    "next_id": "153414599626231443",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Le contaré a todo el mundo cómo me has salvado la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Sleepers_Endris",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "153414599626231443",
+    "prev_id": "7151174921131211476",
+    "next_id": "27838159622142612029",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres decir... he estado... bajo los efectos de un hechizo? ¿Una maldición? ¿Y fue provocado por miembros del culto de la Sexta Casa? Una pena. ¿Qué he hecho... Espero... pero no te he dado las gracias. Por favor perdóname. No tengo otra cosa que ofrecerte que mis gracias. Pero le diré a todos los que conozco cómo me salvaste la vida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Dagoth Draven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; Dagoth Draven dead\r\nplayer->ModReputation 1\r\nJournal A1_Sleepers_Endris 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27838159622142612029",
+    "prev_id": "153414599626231443",
+    "next_id": "183375131166112732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "183375131166112732",
+    "prev_id": "27838159622142612029",
+    "next_id": "21348222781054818615",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21348222781054818615",
+    "prev_id": "183375131166112732",
+    "next_id": "1381627890237414274",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1381627890237414274",
+    "prev_id": "21348222781054818615",
+    "next_id": "125621501304318718",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "125621501304318718",
+    "prev_id": "1381627890237414274",
+    "next_id": "998673212907024917",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "998673212907024917",
+    "prev_id": "125621501304318718",
+    "next_id": "68113966345218324",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "68113966345218324",
+    "prev_id": "998673212907024917",
+    "next_id": "8285167901775519788",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8285167901775519788",
+    "prev_id": "68113966345218324",
+    "next_id": "116572641368520747",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "116572641368520747",
+    "prev_id": "8285167901775519788",
+    "next_id": "1421814334265519710",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1421814334265519710",
+    "prev_id": "116572641368520747",
+    "next_id": "17195157092340212958",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17195157092340212958",
+    "prev_id": "1421814334265519710",
+    "next_id": "11138269831773311453",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11138269831773311453",
+    "prev_id": "17195157092340212958",
+    "next_id": "30258320212719012958",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30258320212719012958",
+    "prev_id": "11138269831773311453",
+    "next_id": "1710127238223196561",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1710127238223196561",
+    "prev_id": "30258320212719012958",
+    "next_id": "14754140323127010594",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14754140323127010594",
+    "prev_id": "1710127238223196561",
+    "next_id": "2228820944513115945",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. El que se regocije por ello deseará unirse a nosotros. Ven a la Montaña Roja, y prepara el camino para su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2228820944513115945",
+    "prev_id": "14754140323127010594",
+    "next_id": "26343206982263727499",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26343206982263727499",
+    "prev_id": "2228820944513115945",
+    "next_id": "46022140150889270",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "46022140150889270",
+    "prev_id": "26343206982263727499",
+    "next_id": "4189101232490916222",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4189101232490916222",
+    "prev_id": "46022140150889270",
+    "next_id": "337770411951028747",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "337770411951028747",
+    "prev_id": "4189101232490916222",
+    "next_id": "6115518113924870",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6115518113924870",
+    "prev_id": "337770411951028747",
+    "next_id": "1771918854144078749",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1771918854144078749",
+    "prev_id": "6115518113924870",
+    "next_id": "103861990245892713",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "103861990245892713",
+    "prev_id": "1771918854144078749",
+    "next_id": "2087020852641730126",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2087020852641730126",
+    "prev_id": "103861990245892713",
+    "next_id": "22527109181135525191",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22527109181135525191",
+    "prev_id": "2087020852641730126",
+    "next_id": "4361189281330324887",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4361189281330324887",
+    "prev_id": "22527109181135525191",
+    "next_id": "16241194422339517824",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16241194422339517824",
+    "prev_id": "4361189281330324887",
+    "next_id": "21752199521701717760",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21752199521701717760",
+    "prev_id": "16241194422339517824",
+    "next_id": "2708525712178928293",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2708525712178928293",
+    "prev_id": "21752199521701717760",
+    "next_id": "1010250002734832001",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1010250002734832001",
+    "prev_id": "2708525712178928293",
+    "next_id": "24287286951883532352",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la casa que acoge a todos los verdaderos Dunmer, y saca a los n'wah de nuestra tierra. Presta atención, extranjero. El día del juicio está cerca. Coge lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, éste no será lugar para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24287286951883532352",
+    "prev_id": "1010250002734832001",
+    "next_id": "14070324592755230041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Blades",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Algo hemos oído. Parece serio. Estamos contentos de que estés en el caso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Blades; SameFaction = 1;;Journal A2-2_6thHouse >= 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14070324592755230041",
+    "prev_id": "24287286951883532352",
+    "next_id": "9192286043218978",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Blades",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No he oído nada sobre ellos, salvo vagos rumores. Pero hay algo diferente por aquí últimamente. Siempre hay gente con secretos por aquí -- en su mayoría contrabandistas, sindicatos criminales, cultos Daédricos y otros parecidos -- pero últimamente todo el mundo parece estar algo inquieto, como que quizás hay un nuevo participante, y nadie sabe mucho sobre él, y nadie quiere verse pillado con la guardia baja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Blades; SameFaction = 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9192286043218978",
+    "prev_id": "14070324592755230041",
+    "next_id": "103431475510462377",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta es una nueva amenaza, aún no aceptada ampliamente como otra cara del Demonio Dagoth Ur. Pero es claramente el signo de una crisis inminente, y el Templo puede que no sea capaz de seguir protegiendo Morrowind. En estos tiempos revueltos, los Dunmer pueden volver a los antiguos pilares de la fe, los antepasados y los Daedra, y especialmente a las visiones proféticas otorgadas por Lord Azura. Entonces pueden ver al Nerevarine, San Nerevar Renacido, como su líder contra los ejércitos de Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; \r\nJournal \"A2_4_MiloGone\" 46"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "103431475510462377",
+    "prev_id": "9192286043218978",
+    "next_id": "24786265931023614933",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth gares",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa no estaba muerta, sólo durmiendo. Ahora despierta de su largo sueño, y con su Lord, Dagoth Ur, viene para liberar Morrowind de gobernadores foráneos y presuntos divinos. Cuando la región esté limpia de falsos amigos y ladrones codiciosos, los hijos de Veloth construirán de nuevo un jardín de abundancia en este erial infestado.",
+    "filters": [],
+    "script_text": "Journal \"A2_2_6thHouse\" 42"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24786265931023614933",
+    "prev_id": "103431475510462377",
+    "next_id": "53273764183504833",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Dagoth es la Sexta Casa, la \"perdida\" Sexta Casa. En la Primera Era, la Casa Dagoth traicionó a las demás Grandes Casas durante la Guerra del Primer Consejo, y fue destruida por su traición. Puedo contestar cualquiera de las preguntas que quieras hacerme, aunque también te daré unas notas para que se las dés a Caius, y recomiendo algunas referencias a la Sexta Casa que debería leer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Player->AddItem, \"bk_A1_2_AntabolisToCosades\", 1\r\nJournal, \"A1_2_AntabolisInformant\", 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53273764183504833",
+    "prev_id": "24786265931023614933",
+    "next_id": "257479584316253426",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Primero tienes que hacerme un favor. Después podremos hablar sobre la Sexta Casa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "257479584316253426",
+    "prev_id": "53273764183504833",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un informador de confianza dice que hay un culto secreto asociado con algunos acontecimientos extraños acaecidos recientemente, y, más importante, mi informador cree que estos últimos disturbios están relacionados de alguna manera con las Profecías Nerevarine.",
+    "filters": [],
+    "script_text": ""
+  }
+]

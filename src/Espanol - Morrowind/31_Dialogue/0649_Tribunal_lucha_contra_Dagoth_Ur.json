@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Tribunal lucha contra Dagoth Ur",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2149249831908526759",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el pasado, el Tribunal hacía campañas estacionales a la Montaña Roja. Asesinábamos a Dagoth Ur y su progenie, aunque el Corazón los revivía con el tiempo. Más tarde, cuando nos dimos cuenta que no podíamos destruirles, creamos el Vallado Espiritual para contener la amenaza. Estas soluciones fueron efectivas hasta que Dagoth Ur nos tendió una emboscada y se hizo con Divisor y Lamento. Desde entonces, nuestra fortuna ha decaído a medida que la suya aumentaba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50;"
+  }
+]

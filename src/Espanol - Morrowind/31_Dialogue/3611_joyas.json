@@ -1,0 +1,187 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "joyas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25580221223090816960",
+    "prev_id": "",
+    "next_id": "13796202762465024877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maurrie aurmine",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya no me importan en absoluto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_VictimRomance",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13796202762465024877",
+    "prev_id": "25580221223090816960",
+    "next_id": "3246023492512728471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maurrie aurmine",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, me las quitaron, pero eso tiene poca importancia. Es al hombre que me las quitó al que tengo que encontrar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_VictimRomance",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_VictimRomance",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3246023492512728471",
+    "prev_id": "13796202762465024877",
+    "next_id": "5354228191367424396",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maurrie aurmine",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo intentarás? ¡Gracias! Estoy segura de que lograrás encontrarle. Mencionó algo acerca de tener que dirigirse al norte, así que imagino que podría estar en Pelagiad. Por favor, si le encuentras, dale este guante por mí, como un símbolo de mi amor. Estoy segura de que él querrá encontrarse conmigo de nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_VictimRomance\" 40\r\nAddTopic \"guante de Maurrie\"\r\nRemoveItem \"Extravagant_Glove_Left_Maur\" 1\r\nPlayer->AddItem \"Extravagant_Glove_Left_Maur\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5354228191367424396",
+    "prev_id": "3246023492512728471",
+    "next_id": "31393271201148415693",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maurrie aurmine",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No tienes corazón? ¿Ni alma? ¿No puedes ver que ésto tiene que ser amor verdadero? No importa. Aunque pueden pasar años, estoy segura de que un día estaremos juntos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_VictimRomance\" 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31393271201148415693",
+    "prev_id": "5354228191367424396",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maurrie aurmine",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué es éso? Oh, ¡olvida las joyas! Sólo quiero volver a encontrar al bandido. Era encantador y divertido, y simplemente tengo que volver a verle. ¿Su nombre? Nelos... Nelos Onmar... un nombre que permanecerá en mis labios eternamente. ¿Quizás puedes encontrarle por mí? Por favor, no puedo vivir sin saber si alguna vez podría amarme. No tengo nada que ofrecerte a cambio, pero, ¿no podrías ayudarme por el bien del amor?",
+    "filters": [],
+    "script_text": "Journal \"MV_VictimRomance\" 30\r\nAddTopic \"Nelos Onmar\"\r\nChoice \"Trataré de encontrar a este hombre, aunque sólo sea por el bien del amor.\" 1 \"No tengo tiempo para tus tontos juegos, chica.\" 2"
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Marsus Tullius",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1582818284250414443",
+    "prev_id": "",
+    "next_id": "1706322781135798293",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stentus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, mi hijo me contó cómo le auxiliaste con ese asunto. Te lo agradezco. Sé que me ahorraste un montón de dinero. Aquí, toma esto como una gratificación. Gracias de nuevo, amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "Journal MV_InnocentAshlanders 115"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1706322781135798293",
+    "prev_id": "1582818284250414443",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stentus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, mi hijo me lo contó todo acerca de ese asunto. Me avergüenza lo ocurrido, realmente. Le he advertido que se mantuviese lejos de los rebaños de los Ashlanders, pero aún es joven. Desearía poder compensarte por salvarle el pellejo, pero todo mi dinero estaba invertido en ese cargamento. Gracias por tu ayuda, no obstante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,2664 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Uvirith, Casa de Menas",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3157029,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        37,
+        44,
+        48,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 31168,
+        "id": "gorven menas",
+        "temporary": false,
+        "translation": [
+          4111.147,
+          4274.3135,
+          15448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31169,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          4432.0,
+          4184.0,
+          15440.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            88168.99,
+            8440.792,
+            1852.2877
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.9269907
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31170,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          4286.227,
+          4010.279,
+          15783.01
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31171,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          4301.2075,
+          4045.3816,
+          15675.222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31172,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          4279.2397,
+          4052.9258,
+          15743.859
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31173,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          4248.2983,
+          4075.1812,
+          15675.222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31174,
+        "id": "Misc_SoulGem_Grand",
+        "temporary": true,
+        "translation": [
+          4243.8496,
+          3974.3545,
+          15778.638
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31175,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          3890.5364,
+          4133.5894,
+          15713.427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999998
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31176,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          3880.7993,
+          4059.5918,
+          15717.033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.64000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31177,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          3836.128,
+          4077.833,
+          15686.127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31178,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          3831.408,
+          4160.6274,
+          15718.757
+        ],
+        "rotation": [
+          6.183187,
+          5.883186,
+          0.3
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31179,
+        "id": "de_p_desk_01_pos5",
+        "temporary": true,
+        "translation": [
+          4255.347,
+          4013.0134,
+          15725.5205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31180,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          4254.837,
+          4029.413,
+          15743.072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.3700001,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31181,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          4300.4336,
+          4030.2102,
+          15777.728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31182,
+        "id": "apparatus_a_spipe_01",
+        "temporary": true,
+        "translation": [
+          4260.7456,
+          3997.0762,
+          15777.559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31183,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          4195.735,
+          4198.111,
+          15806.816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31184,
+        "id": "apparatus_a_mortar_01",
+        "temporary": true,
+        "translation": [
+          4124.9185,
+          4355.138,
+          15503.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31185,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          4131.889,
+          4028.1934,
+          15541.333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31186,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          4130.5005,
+          4002.9172,
+          15541.333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31187,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          4111.231,
+          4017.311,
+          15541.333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31188,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          4197.118,
+          4045.2107,
+          15536.523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31189,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          4189.6,
+          4051.9019,
+          15536.418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31190,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          4184.7505,
+          4057.542,
+          15536.843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31191,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          4205.9243,
+          4052.572,
+          15534.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0400001,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31192,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          4186.3574,
+          4072.1,
+          15534.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0500001,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31193,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          4194.5083,
+          4077.2795,
+          15533.463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31194,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          4195.8276,
+          4100.6577,
+          15466.155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31195,
+        "id": "chest_small_02_ingfine1",
+        "temporary": true,
+        "translation": [
+          4132.939,
+          4013.133,
+          15487.218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4993114
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31196,
+        "id": "chest_small_02_ingfine3",
+        "temporary": true,
+        "translation": [
+          4226.356,
+          4085.3486,
+          15532.882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831855
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31197,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          4060.9048,
+          4344.863,
+          15471.622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31198,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          4124.905,
+          4344.863,
+          15471.622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31199,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3942.3633,
+          4326.0044,
+          15456.478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "scale": 0.63000005,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31200,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          4143.953,
+          4016.3774,
+          15446.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31201,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          4146.1577,
+          4017.1753,
+          15457.774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31202,
+        "id": "apparatus_a_calcinator_01",
+        "temporary": true,
+        "translation": [
+          4228.3916,
+          4302.559,
+          15473.311
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 0.83000004,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31203,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3862.032,
+          4056.872,
+          15705.373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31204,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3907.2114,
+          4095.9297,
+          15677.44
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          5.4977875
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31205,
+        "id": "ingred_stoneflower_petals_01",
+        "temporary": true,
+        "translation": [
+          4127.629,
+          4355.1514,
+          15513.651
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          5.4977875
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31206,
+        "id": "ingred_vampire_dust_01",
+        "temporary": true,
+        "translation": [
+          4092.8093,
+          4354.133,
+          15506.349
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31207,
+        "id": "crate_01_ebony",
+        "temporary": true,
+        "translation": [
+          4053.3591,
+          3958.917,
+          15703.026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20071286
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31208,
+        "id": "crate_de_moonsugar",
+        "temporary": true,
+        "translation": [
+          4126.918,
+          3950.6223,
+          15704.837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31209,
+        "id": "de_p_chest_02_potions",
+        "temporary": true,
+        "translation": [
+          4230.4443,
+          4297.1533,
+          15457.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31210,
+        "id": "ingred_stoneflower_petals_01",
+        "temporary": true,
+        "translation": [
+          4143.796,
+          4351.2744,
+          15506.172
+        ],
+        "rotation": [
+          0.60000074,
+          0.8292024,
+          3.726991
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31211,
+        "id": "ingred_willow_anther_01",
+        "temporary": true,
+        "translation": [
+          4127.881,
+          4361.852,
+          15514.699
+        ],
+        "rotation": [
+          0.0,
+          0.58539814,
+          1.5707964
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31212,
+        "id": "ingred_stoneflower_petals_01",
+        "temporary": true,
+        "translation": [
+          4127.629,
+          4355.1514,
+          15513.651
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          3.926991
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31213,
+        "id": "ingred_void_salts_01",
+        "temporary": true,
+        "translation": [
+          4088.8157,
+          4355.438,
+          15508.809
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31214,
+        "id": "ingred_sload_soap_01",
+        "temporary": true,
+        "translation": [
+          4125.374,
+          4330.405,
+          15504.618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31215,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          4092.8093,
+          4354.133,
+          15509.824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31216,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          4251.965,
+          4285.249,
+          15472.288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31217,
+        "id": "apparatus_a_retort_01",
+        "temporary": true,
+        "translation": [
+          4222.833,
+          4076.8923,
+          15482.135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31218,
+        "id": "apparatus_a_spipe_01",
+        "temporary": true,
+        "translation": [
+          4186.799,
+          4058.8416,
+          15440.037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31219,
+        "id": "apparatus_g_mortar_01",
+        "temporary": true,
+        "translation": [
+          4202.2515,
+          4043.03,
+          15480.693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31220,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          4179.516,
+          4049.6772,
+          15494.394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31221,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          4168.5386,
+          4024.2822,
+          15476.814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31222,
+        "id": "misc_flask_02",
+        "temporary": true,
+        "translation": [
+          4155.631,
+          4035.73,
+          15480.094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31223,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          4194.416,
+          4065.4202,
+          15534.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31224,
+        "id": "p_chameleon_e",
+        "temporary": true,
+        "translation": [
+          4187.179,
+          4038.8726,
+          15540.46
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31225,
+        "id": "potion_ancient_brandy",
+        "temporary": true,
+        "translation": [
+          4209.055,
+          4060.4048,
+          15533.744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31226,
+        "id": "potion_t_bug_musk_01",
+        "temporary": true,
+        "translation": [
+          4177.0073,
+          4050.3418,
+          15535.871
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31227,
+        "id": "potion_skooma_01",
+        "temporary": true,
+        "translation": [
+          3899.521,
+          4214.6685,
+          15449.978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31228,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3925.3367,
+          4223.8457,
+          15459.877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000737
+        ],
+        "scale": 0.76000005,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31229,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          4164.2075,
+          4032.3706,
+          15539.962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31230,
+        "id": "p_fortify_health_b",
+        "temporary": true,
+        "translation": [
+          4219.783,
+          4070.8738,
+          15586.206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31231,
+        "id": "p_fortify_strength_q",
+        "temporary": true,
+        "translation": [
+          4202.753,
+          4059.0608,
+          15584.62
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31232,
+        "id": "ingred_scrap_metal_01",
+        "temporary": true,
+        "translation": [
+          4119.14,
+          4004.0461,
+          15571.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31233,
+        "id": "ingred_vampire_dust_01",
+        "temporary": true,
+        "translation": [
+          4133.5244,
+          4008.1453,
+          15571.158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31234,
+        "id": "ingred_vampire_dust_01",
+        "temporary": true,
+        "translation": [
+          4132.663,
+          4021.3196,
+          15570.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31235,
+        "id": "ingred_scrib_jelly_01",
+        "temporary": true,
+        "translation": [
+          4143.4106,
+          4015.588,
+          15570.873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31236,
+        "id": "ingred_ruby_01",
+        "temporary": true,
+        "translation": [
+          4117.263,
+          4024.7295,
+          15571.412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.45,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31237,
+        "id": "ingred_stoneflower_petals_01",
+        "temporary": true,
+        "translation": [
+          4147.9844,
+          4029.6294,
+          15571.073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31238,
+        "id": "ingred_scamp_skin_01",
+        "temporary": true,
+        "translation": [
+          4168.974,
+          4054.1846,
+          15570.947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.25,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31239,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          3989.1616,
+          4333.1045,
+          15475.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31240,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          4085.3252,
+          4328.551,
+          15506.315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31241,
+        "id": "ingred_roobrush_01",
+        "temporary": true,
+        "translation": [
+          4086.4912,
+          4328.0757,
+          15507.046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 0.5,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31242,
+        "id": "ingred_moon_sugar_01",
+        "temporary": true,
+        "translation": [
+          4056.4377,
+          4328.9336,
+          15504.189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31243,
+        "id": "ingred_rat_meat_01",
+        "temporary": true,
+        "translation": [
+          4086.6562,
+          4327.827,
+          15506.24
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31244,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          4177.807,
+          4340.1704,
+          15574.168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31245,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          4287.328,
+          4036.536,
+          15742.067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31246,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          4293.4927,
+          4041.978,
+          15742.004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31247,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          4300.905,
+          4043.9375,
+          15742.117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31248,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          4300.1494,
+          4030.324,
+          15741.752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 0,
+        "object_count": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31249,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          4205.9614,
+          3991.668,
+          15749.014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31250,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          4235.857,
+          3995.7869,
+          15753.992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31251,
+        "id": "misc_de_lute_01",
+        "temporary": true,
+        "translation": [
+          3904.0034,
+          3983.4731,
+          15676.561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31252,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          3880.7664,
+          4144.707,
+          15702.383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.997788
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31253,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          4122.475,
+          3960.846,
+          15735.41
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31254,
+        "id": "Misc_Imp_Silverware_Bowl",
+        "temporary": true,
+        "translation": [
+          4122.151,
+          3963.3733,
+          15737.572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31255,
+        "id": "ingred_bittergreen_petals_01",
+        "temporary": true,
+        "translation": [
+          4113.0503,
+          3932.4285,
+          15734.032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31256,
+        "id": "ingred_bc_spore_pod",
+        "temporary": true,
+        "translation": [
+          4134.8633,
+          3938.9631,
+          15738.8545
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          3.926991
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31257,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          4122.7744,
+          3963.2717,
+          15738.866
+        ],
+        "rotation": [
+          1.7561945,
+          5.824779,
+          5.2123885
+        ],
+        "scale": 0.5,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31258,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          4108.895,
+          3960.81,
+          15734.313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31259,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          4106.412,
+          3962.3293,
+          15734.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31260,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          4137.11,
+          3962.5134,
+          15734.333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31261,
+        "id": "crate_01_de_mclothes",
+        "temporary": true,
+        "translation": [
+          3979.478,
+          3974.6157,
+          15704.133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31262,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          4335.425,
+          4141.131,
+          15716.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31263,
+        "id": "urn_02_ingred",
+        "temporary": true,
+        "translation": [
+          4166.8047,
+          4288.3486,
+          15484.305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.76000005,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31264,
+        "id": "ebony_boots",
+        "temporary": true,
+        "translation": [
+          3890.683,
+          4032.269,
+          15672.518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31265,
+        "id": "ebony staff",
+        "temporary": true,
+        "translation": [
+          4030.693,
+          3965.113,
+          15737.767
+        ],
+        "rotation": [
+          6.108652,
+          0.0,
+          4.982915
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31266,
+        "id": "misc_de_drum_02",
+        "temporary": true,
+        "translation": [
+          4024.0,
+          4120.0,
+          15684.584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31267,
+        "id": "misc_de_drum_01",
+        "temporary": true,
+        "translation": [
+          4088.0,
+          4120.0,
+          15694.696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.33,
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31268,
+        "id": "misc_de_drum_01",
+        "temporary": true,
+        "translation": [
+          4048.0,
+          4112.0,
+          15688.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31269,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          3936.0,
+          4144.0,
+          15469.48
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31270,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          4080.0,
+          4184.0,
+          15440.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31271,
+        "id": "in_t_housepod_2flr_stair",
+        "temporary": true,
+        "translation": [
+          4080.0,
+          4184.0,
+          15664.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31272,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          3887.4883,
+          4216.655,
+          15685.37
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31273,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          4157.4336,
+          4225.8936,
+          15692.569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31274,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          4074.329,
+          4177.074,
+          15689.062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31275,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          3975.4546,
+          4174.7476,
+          15685.37
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31276,
+        "id": "in_t_railing_pole",
+        "temporary": true,
+        "translation": [
+          3794.1587,
+          4250.1875,
+          15694.758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31277,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          4221.711,
+          4047.2988,
+          15710.16
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31278,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          4179.8774,
+          4046.2676,
+          15515.546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31279,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3866.9758,
+          4054.0596,
+          15688.075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31280,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3976.0,
+          4184.0,
+          15492.745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31281,
+        "id": "furn_pottedplant",
+        "temporary": true,
+        "translation": [
+          4318.0864,
+          4102.43,
+          15688.986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31282,
+        "id": "furn_de_rug_01",
+        "temporary": true,
+        "translation": [
+          4108.641,
+          4086.8423,
+          15673.482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.697787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31283,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          4135.9795,
+          4184.1,
+          15440.6455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31284,
+        "id": "furn_de_cushion_square_02",
+        "temporary": true,
+        "translation": [
+          3976.0,
+          4184.0,
+          15485.642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31285,
+        "id": "chitin dagger",
+        "temporary": true,
+        "translation": [
+          3856.7659,
+          4052.0142,
+          15722.137
+        ],
+        "rotation": [
+          1.3000005,
+          1.0000001,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31286,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4581.1562,
+          3987.3992,
+          15699.502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31287,
+        "id": "light_de_candle_13_64",
+        "temporary": true,
+        "translation": [
+          4059.5396,
+          4361.165,
+          15508.705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Telvanni",
+        "owner_faction_rank": 2,
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31288,
+        "id": "chest_01_v_potion_al_03",
+        "temporary": true,
+        "translation": [
+          3942.746,
+          4275.345,
+          15455.997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "owner": "gorven menas",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31289,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          4093.6077,
+          4142.474,
+          15433.404
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31290,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          3992.3767,
+          4356.2915,
+          15772.957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31291,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          4130.9653,
+          4099.201,
+          15437.781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31292,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          4086.0137,
+          4194.651,
+          15486.432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31293,
+        "id": "Light_Com_Candle_11_77",
+        "temporary": true,
+        "translation": [
+          4036.4211,
+          3944.6143,
+          15755.942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31294,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4026.324,
+          3909.1152,
+          15901.687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31295,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4035.8862,
+          3970.3516,
+          15649.533
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 31296,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          4045.629,
+          4008.153,
+          15574.177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.999999
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Uvirith, Casa de Menas",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 13
+    },
+    "points": [
+      {
+        "location": [
+          4039,
+          4054,
+          15673
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4147,
+          4073,
+          15674
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4290,
+          4289,
+          15673
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4038,
+          4401,
+          15591
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3876,
+          4289,
+          15527
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3873,
+          4147,
+          15479
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3988,
+          4077,
+          15440
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4099,
+          4122,
+          15441
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4249,
+          4194,
+          15440
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4252,
+          4153,
+          15673
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4175,
+          4378,
+          15639
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4098,
+          4223,
+          15440
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4028,
+          4261,
+          15440
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYDQIAdAIaAAAAAQAJCgAAAAQDAAAABQYHCAAAAAsLAgMIAAAADAAAAAsAAAAKADuz7PmWkNnM/ECWl3xnZr2SdZfZAOA="
+  }
+]

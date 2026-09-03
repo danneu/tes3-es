@@ -1,0 +1,115 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Foyada Mamaea",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15029168591938132453",
+    "prev_id": "",
+    "next_id": "1240554812595227952",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Foyadas son valles formados por la lava de la Montaña Roja. El Foyada Mamaea es muy antiguo y muy fácilmente reconocible. Un viejo puente Dwemer cruza el foyada cerca del Fuerte Moonmoth.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1240554812595227952",
+    "prev_id": "15029168591938132453",
+    "next_id": "149183867422716140",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Foyada Mamaea es un barranco volcánico que discurre desde la cima de la Montaña Roja hacia el suroeste y se termina justo por debajo de Balmora. Un viejo puente Dwemer cruza el foyada cerca del Fuerte Moonmoth. La mejor ruta a la Puerta Espiritual es seguir el Foyada Mamaea arriba, desde donde el camino de Pelagiad-Balmora cruza el foyada al sureste del Fuerte Moonmoth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "149183867422716140",
+    "prev_id": "1240554812595227952",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Foyada Mamaea es un barranco volcánico que discurre desde la cima de la Montaña Roja hacia el suroeste y se termina justo por debajo de Balmora. Un viejo puente Dwemer cruza el foyada cerca del Fuerte Moonmoth. La mejor ruta a la Puerta Espiritual es seguir el Foyada Mamaea arriba, desde donde el camino de Pelagiad-Balmora cruza el foyada al sureste del Fuerte Moonmoth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "fracasado en nuestra búsqueda",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20868108045202750",
+    "prev_id": "",
+    "next_id": "2434617812616729741",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfgar the unending",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Me honras con esa decisión! ¡Las canciones narrarán nuestra gloriosa batalla! Es cierto que en mi corazón deseo ser derrotado, para así poder entrar en Sovngarde. Pero quiero que sepas esto, %PCName: lucharé, y lucharé valientemente, como lo he hecho toda mi vida. Probablemente morirás a manos mías. No te concederé tregua, no tendré piedad, y no espero menos de ti. Ahora vete. Prepárate para la batalla. Cuando tengas todo listo regresa. Hablaremos por última vez ¡y nos enfrentaremos en combate armado!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal BM_BrodirGrove 60\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2434617812616729741",
+    "prev_id": "20868108045202750",
+    "next_id": "15840100492944414315",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfgar the unending",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Ya veo. Creí percibir honor en ti, %PCName. Por eso te ofrecí esta oportunidad de alcanzar la gloria. Tal vez me equivoqué... Si cambias de opinión, regresa aquí y lucharemos valientemente hasta la muerte. Y no te preocupes. No pienso tenderte una emboscada. Para entrar en Sovngarde debo morir en valiente combate. No me rebajaré yo mismo a acobardarme como hizo Grimkell. Ahora déjame, %PCName. Tengo mucho en lo que pensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal BM_BrodirGrove 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15840100492944414315",
+    "prev_id": "2434617812616729741",
+    "next_id": "316813178805120570",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfgar the unending",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Nuevas teorías, dices? Déjame ver el libro del que hablas. Hmmm... ¿Podría ser? ¿Es posible que la entrada a Sovngarde haya estado frente a mí todo este tiempo? ¡Ahora todo encaja! ¡%PCName, lo has conseguido! ¡Has encontrado el camino a Sovngarde! ¡Todo lo que debo hacer es morir en valiente combate! Pero cómo...  ¡ya sé! ¡Tú, %PCName, ayúdame! ¡Debes derrotarme en valiente combate y enviar mi alma a Sovngarde! Dime, ¿me honrarás con un combate a muerte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal BM_BrodirGrove 40\r\nplayer->removeitem \"bk_sovngarde\" 1\r\nadditem \"bk_sovngarde\" 1\r\nChoice \"Lo siento, Ulfgar, no puedo ayudarte.\" 2 \"Te ayudaré, Ulfgar. Haré todo lo que pueda para derrotarte en combate armado.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "316813178805120570",
+    "prev_id": "15840100492944414315",
+    "next_id": "112102204884053612",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfgar the unending",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es que no lo entiendes? ¡Durante quinientos años he estado buscando la entrada a Sovngarde! He atravesado todo el Imperio y he vuelto, ¡pero no logro encontrarla! Una vez, mis amigos y yo servimos a Ysgramor, y fuimos unos de sus \"Quinientos Compañeros.\" ¡Ayudamos a expulsar a los Elfos de Skyrim! ¡Nos ganamos nuestro sitio en Sovngarde! Si en tus viajes descubres la entrada a Sovngarde, dímelo, y siempre estaré en deuda contigo. Yo lo he intentado... y he fracasado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BrodirGrove",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bk_Sovngarde",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_BrodirGrove 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "112102204884053612",
+    "prev_id": "316813178805120570",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfgar the unending",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es que no lo entiendes? ¡Durante quinientos años he estado buscando la entrada a Sovngarde! He atravesado todo el Imperio y he vuelto, ¡pero no logro encontrarla! Una vez, mis amigos y yo servimos a Ysgramor, y fuimos unos de sus \"Quinientos Compañeros.\" ¡Ayudamos a expulsar a los Elfos de Skyrim! ¡Nos ganamos nuestro sitio en Sovngarde! Si en tus viajes descubres la entrada a Sovngarde, dímelo, y siempre estaré en deuda contigo. Yo lo he intentado... y he fracasado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BrodirGrove",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_Sovngarde",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Ulfgar, encontré este libro. Se llama 'Sovngarde, una reexaminación', y parece ofrecer nuevas teorías acerca de cómo uno puede entrar en Sovngarde. Creo que puede contener las respuestas que buscas.\" 1"
+  }
+]

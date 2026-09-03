@@ -1,0 +1,188 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Argonianos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21558111570454284",
+    "prev_id": "",
+    "next_id": "186908861024355",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "huleeya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estamos entre los Primeros Pueblos. Nuestra tierra natal es Argonia, o el Pantano Negro según los Imperiales. Yo soy un pobre ejemplo. Mis padres acabaron en la esclavitud y yo he vivido en Morrowind toda mi vida. Como otros Argonianos que han aceptado las costumbres Imperiales, soy casi como otro ciudadano Imperial. Aunque para ser honesto, siempre hemos sido un pueblo reservado y no me siento cómodo hablando de estos temas. Harías mejor ojeando los libros, si tienes curiosidad.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "186908861024355",
+    "prev_id": "21558111570454284",
+    "next_id": "1376305941616318855",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Argonianos son astutas bestias salvajes no aptos para el saber intelectual. Son blasfemas parodias de la naturaleza, con inenarrable inmundicia en sus impulsos privados y familiares. Sólo son aptos para el servicio y únicamente cuando son guiados por una mano firme pueden evitar la abominación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1376305941616318855",
+    "prev_id": "186908861024355",
+    "next_id": "1932144242338513624",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Argonianos son astutas bestias salvajes no aptos para el saber intelectual. Son blasfemas parodias de la naturaleza, con inenarrable inmundicia en sus impulsos privados y familiares. Sólo son aptos para el servicio y únicamente cuando son guiados por una mano firme pueden evitar la abominación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1932144242338513624",
+    "prev_id": "1376305941616318855",
+    "next_id": "3129753153221623471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Argonianos son astutas bestias salvajes no aptos para el saber intelectual. Son blasfemas parodias de la naturaleza, con inenarrable inmundicia en sus impulsos privados y familiares. Sólo son aptos para el servicio y únicamente cuando son guiados por una mano firme pueden evitar la abominación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3129753153221623471",
+    "prev_id": "1932144242338513624",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Argonianos son astutas bestias salvajes no aptos para el saber intelectual. Son blasfemas parodias de la naturaleza, con inenarrable inmundicia en sus impulsos privados y familiares. Sólo son aptos para el servicio y únicamente cuando son guiados por una mano firme pueden evitar la abominación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  }
+]

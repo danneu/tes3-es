@@ -1,0 +1,289 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "contrabando de ébano en bruto",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "39432728910230461",
+    "prev_id": "",
+    "next_id": "1287728712205243774",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "olumba gro-boglar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Coge ebano en bruto de las minas. No se lo cuenta a nadie. No paga impuestos por él. Roba de la mina y evita los impuestos. Así que cuando se lo vende a los contrabandistas, en efecto consigue un beneficio muy bueno. Sin costes. Todo beneficio.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1287728712205243774",
+    "prev_id": "39432728910230461",
+    "next_id": "6707108821860628248",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, amigo. Debido a tí, %Name tiene su libertad, así que tú debes saber la verdad. El capataz, ¿Cunius Pelelius? Él viene de noche. Cree que a hurtadillas, cree que nadie le ve. Pero todos le ven. Coge ebano y lo mete en una bolsa. Entonces se va a hurtadillas por donde vino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC13_rich",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC14_Ponius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "journal IC13_slave 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6707108821860628248",
+    "prev_id": "1287728712205243774",
+    "next_id": "2081115082591822718",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, amigo. Tengo mi libertad, así que tú tendrás la verdad. El capataz, ¿Cunius Pelelius? Viene por la noche. Cree que a hurtadillas, cree que nadie le ve. Pero todos le ven. Coge ebano y lo mete en una bolsa. Entonces se va a hurtadillas por donde vino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC13_rich",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC14_Ponius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "journal IC13_slave 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2081115082591822718",
+    "prev_id": "6707108821860628248",
+    "next_id": "9201192863157724519",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 55,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien, está bien. %Name te diré lo que %Name sabe. El capataz, ¿Cunius Pelelius? Viene por la noche. Cree que a hurtadillas, cree que nadie le ve. Pero todos le ven. Coge ebano y lo mete en una bolsa. Entonces se va a hurtadillas por donde vino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC13_rich",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC14_Ponius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "journal IC13_slave 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9201192863157724519",
+    "prev_id": "2081115082591822718",
+    "next_id": "25286185281740314077",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 55,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien, está bien. Te diré lo que sé. El capataz, ¿Cunius Pelelius? Viene por la noche. Cree que a hurtadillas, cree que nadie le ve. Pero todos le ven. Coge ebano y lo mete en una bolsa. Entonces se va a hurtadillas por donde vino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC13_rich",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC14_Ponius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "journal IC13_slave 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25286185281740314077",
+    "prev_id": "9201192863157724519",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este esclavo no dice nada. ¿Está seguro? Permanece callado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC13_rich",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC14_Ponius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

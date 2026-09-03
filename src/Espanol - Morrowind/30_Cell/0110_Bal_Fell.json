@@ -1,0 +1,52 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Bal Fell",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        8,
+        -12
+      ]
+    },
+    "region": "Ascadian Isles Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 232021,
+        "id": "ex_dae_door_load_oval",
+        "temporary": false,
+        "translation": [
+          73327.73,
+          -96523.9,
+          687.796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            4164.918,
+            6433.495,
+            12496.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Bal Fell, Santuario Exterior"
+        }
+      }
+    ]
+  }
+]

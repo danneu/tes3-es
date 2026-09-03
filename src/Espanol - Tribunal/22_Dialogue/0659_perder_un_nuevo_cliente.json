@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "perder un nuevo cliente",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1593612459251779279",
+    "prev_id": "",
+    "next_id": "32596244231995122036",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ra'tesh",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ra'Tesh espera que todo vaya sobre ruedas con los clientes que le caen bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32596244231995122036",
+    "prev_id": "1593612459251779279",
+    "next_id": "32060233271589919192",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ra'tesh",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ra'Tesh cree que eres una mala persona, y espera que Karrod te de una buena paliza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal TR_Champion 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32060233271589919192",
+    "prev_id": "32596244231995122036",
+    "next_id": "9596177632056118430",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ra'tesh",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Ra'Tesh hará que una de sus camareras entretenga a Karrod toda la noche. Estará muy cansado cuando llegue el momento del duelo. ¡Pelea bien, pero no hieras la cara! No esa preciosa cara. Ra'Tesh echaría de menos el ver al precioso Karrod.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Set KarrodBribe to 1\r\nJournal TR_Champion 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9596177632056118430",
+    "prev_id": "32060233271589919192",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ra'tesh",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Pero, tú, por supuesto! Karrod no puede perder... aunque pareces algo peligroso para Ra'Tesh. ¡Ra'Tesh no quiere ver a Karrod desfigurado! ¡Ra'Tesh odiaría ver eso! Si prometes no desfigurar al precioso Karrod, Ra'Tesh te ayudará en el duelo. ¿Qué dices?",
+    "filters": [],
+    "script_text": "Journal TR_Champion 40\r\nChoice \"Haré lo posible para no herirlo.\" 1 \"No puedo prometerte nada.\" 2"
+  }
+]

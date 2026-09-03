@@ -1,0 +1,245 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Elanande",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24028130842006127237",
+    "prev_id": "",
+    "next_id": "109272906172524742",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mejor que no diga nada más. No quiero que Dovor se ponga como loco. Es bastante desagradable cuando está furioso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "109272906172524742",
+    "prev_id": "24028130842006127237",
+    "next_id": "4037281022886126308",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hagas el tonto. Si Dovor te oye, no lo encontrará divertido. En serio. Simplemente dame las cosas, ¿de acuerdo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4037281022886126308",
+    "prev_id": "109272906172524742",
+    "next_id": "2306177152349029137",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estaba deseando dártelo?... Oh. Ya veo.  *suspiro*  Bueno, Dovor dice que la mayoría de la gente es mala, y que nosotros vamos a hacer cosas buenas, así que supongo que está bien.  ¿No es cierto? De todos modos, gracias por estos bonitos objetos. Aquí está el dinero que Dovor dijo que debías recibir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "ebony war axe_elanande",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "extravagant_robe_02_elanande",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"ebony war axe_elanande\" 1\r\nplayer->removeitem \"extravagant_robe_02_elanande\" 1\r\nadditem \"ebony war axe_elanande\" 1\r\nadditem \"extravagant_robe_02_elanande\" 1\r\nplayer->additem \"gold_001\" 1000\r\nJournal MS_Warlords 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2306177152349029137",
+    "prev_id": "4037281022886126308",
+    "next_id": "1623313792511624195",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm.... ¿Donde están? Dovor dice que no puedo darte el dinero a menos que me des las cosas que pedí. No puedes engañarme. Vuelve cuando la tengas de verdad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1623313792511624195",
+    "prev_id": "2306177152349029137",
+    "next_id": "30350217002529827389",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Las tienes? Quiero decir, ¿tienes la túnica y el hacha de Elanande?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Elanande",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice: \"Le das los objetos.\" 1 \"Te quedas con los objetos.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30350217002529827389",
+    "prev_id": "1623313792511624195",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, eso es lo que Dovor dijo. Es decir, es lo que yo quiero. Creo que puedes encontrarla en Barrio Paraíso.",
+    "filters": [],
+    "script_text": ""
+  }
+]

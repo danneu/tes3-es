@@ -1,0 +1,1453 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Seyda Neen, Casa de Terurise Girvayne",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 50952,
+        "id": "teruise girvayne",
+        "temporary": false,
+        "translation": [
+          -22.533127,
+          92.04007,
+          -111.68653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0415924
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50953,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -144.0,
+          -144.0,
+          -16.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -11539.935,
+            -70970.71,
+            320.009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50954,
+        "id": "active_com_bed_03",
+        "temporary": true,
+        "translation": [
+          129.559,
+          148.498,
+          -97.6
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50955,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -222.83516,
+          -100.66424,
+          -108.579956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50956,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -230.18964,
+          -125.77188,
+          -68.21205
+        ],
+        "rotation": [
+          0.0,
+          0.4999999,
+          4.512389
+        ],
+        "scale": 1.1600001,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50957,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          197.5725,
+          145.86592,
+          -70.79631
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.21,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50958,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          147.4852,
+          -122.05082,
+          -89.35474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 1.0500001,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50959,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          205.3333,
+          -118.29485,
+          -83.714035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "scale": 1.21,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50960,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          193.85344,
+          -45.945175,
+          -93.00099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50961,
+        "id": "light_com_candle_07",
+        "temporary": true,
+        "translation": [
+          198.8196,
+          13.853083,
+          -47.722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50962,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -3.3447924,
+          180.342,
+          -103.981995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 1.0600001,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50963,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -18.368986,
+          147.72305,
+          -104.66971
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.95000005,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50964,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -46.981018,
+          176.692,
+          -104.038376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "scale": 1.33,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50965,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          145.191,
+          -51.908,
+          -94.415
+        ],
+        "rotation": [
+          0.0,
+          5.982989,
+          0.12915437
+        ],
+        "scale": 1.2900001,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50966,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -96.405495,
+          150.42586,
+          -118.597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.51487213
+        ],
+        "scale": 1.22,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50967,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -92.60308,
+          157.35689,
+          -105.99696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999999
+        ],
+        "scale": 1.19,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50968,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          208.54225,
+          45.556232,
+          -52.13678
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50969,
+        "id": "in_nord_house_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50970,
+        "id": "in_nord_doorf_01",
+        "temporary": true,
+        "translation": [
+          -160.0,
+          -160.0,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50971,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          152.26299,
+          -170.66554,
+          3.6707532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50972,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          0.143,
+          -170.666,
+          3.671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50973,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -241.32938,
+          109.06586,
+          143.16708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50974,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          192.47617,
+          26.6524,
+          -97.70482
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50975,
+        "id": "furn_com_pm_stool_02",
+        "temporary": true,
+        "translation": [
+          -220.25014,
+          -49.813126,
+          -108.9079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "scale": 1.23
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50976,
+        "id": "furn_crate_lid_01",
+        "temporary": true,
+        "translation": [
+          193.99802,
+          70.840546,
+          -94.27908
+        ],
+        "rotation": [
+          1.3146021,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50977,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -212.4799,
+          -11.188025,
+          -113.39981
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50978,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -224.50377,
+          101.25603,
+          -110.88337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50979,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -209.59634,
+          102.08116,
+          -110.88337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50980,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -216.22116,
+          99.76079,
+          -103.11366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50981,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -205.82579,
+          12.395307,
+          -121.370895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50982,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          -210.28052,
+          -22.215055,
+          -113.58597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8168145
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50983,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          -211.70772,
+          -16.122034,
+          -121.63187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50984,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          -214.9437,
+          -26.331377,
+          -121.63187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50985,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -207.64064,
+          -5.706588,
+          -121.370895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50986,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          -150.7011,
+          173.03812,
+          -85.1149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50987,
+        "id": "misc_com_iron_ladle",
+        "temporary": true,
+        "translation": [
+          -149.80194,
+          180.5081,
+          -107.90209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50988,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          -157.41823,
+          173.80385,
+          -94.091995
+        ],
+        "rotation": [
+          5.683186,
+          5.483186,
+          0.7
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50989,
+        "id": "Light_Fire_NoSmoke",
+        "temporary": true,
+        "translation": [
+          -213.274,
+          99.954,
+          -138.417
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50990,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          243.8895,
+          -61.218636,
+          89.69629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50991,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -252.07426,
+          -50.33955,
+          89.69629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50992,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -98.65705,
+          212.62251,
+          89.69629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50993,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          103.51713,
+          212.62251,
+          89.69629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50994,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          243.8895,
+          109.9818,
+          89.69629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50995,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          195.66641,
+          39.468388,
+          -62.55139
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50996,
+        "id": "furn_com_p_table_01",
+        "temporary": true,
+        "translation": [
+          23.35716,
+          -108.856,
+          -94.27737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50997,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          23.814592,
+          -48.296135,
+          -109.9956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50998,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          46.742653,
+          -132.35791,
+          -47.511562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50999,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -8.451932,
+          -86.313194,
+          -59.993896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "scale": 1.2,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51000,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          55.664,
+          -85.659,
+          -59.994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51001,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          -11.424852,
+          -107.718285,
+          -54.990517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51002,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          67.63075,
+          -111.68606,
+          -55.581383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51003,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          29.997717,
+          -107.692604,
+          -60.325577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 1.96,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51004,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          35.509155,
+          -114.27297,
+          -60.298855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.583187
+        ],
+        "scale": 1.19,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51005,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          34.555695,
+          -98.44251,
+          -60.298855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000001
+        ],
+        "scale": 1.19,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51006,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          22.33499,
+          -97.78152,
+          -56.776653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999994
+        ],
+        "scale": 0.78000003,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51007,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          24.510906,
+          -116.636665,
+          -56.56211
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51008,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          23.214108,
+          22.021729,
+          -128.28513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51009,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          69.52563,
+          -126.30468,
+          -43.601757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.097788
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51010,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          61.56893,
+          -143.79532,
+          -44.575905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51011,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -24.434332,
+          -125.29441,
+          -46.26435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000001
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51012,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -15.312482,
+          -80.337166,
+          -59.01869
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          1.4000001
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51013,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          63.750973,
+          -80.793785,
+          -58.672436
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          2.2000003
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51014,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -25.721483,
+          -82.822525,
+          -60.968407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51015,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          52.31653,
+          -87.31288,
+          -59.686607
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51016,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          72.82502,
+          -83.07416,
+          -60.81057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51017,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          9.074151,
+          -82.114105,
+          -60.811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4992378
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51018,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          21.997068,
+          -139.99693,
+          -58.066673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "scale": 1.2900001,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51019,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          194.70686,
+          -47.92546,
+          -52.600426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51020,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          196.26671,
+          -48.179672,
+          -38.794296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 0.68
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51021,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          196.57481,
+          -46.779488,
+          -33.821438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.68
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51022,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          24.219322,
+          -317.80658,
+          153.51805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51023,
+        "id": "misc_rollingpin_01",
+        "temporary": true,
+        "translation": [
+          -15.557,
+          -119.254,
+          -58.677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2845623
+        ],
+        "scale": 1.4000001,
+        "owner": "teruise girvayne",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51024,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          234.01318,
+          -140.75233,
+          -128.3359
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51025,
+        "id": "dark_64_01",
+        "temporary": true,
+        "translation": [
+          239.17717,
+          207.5269,
+          -128.3359
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51026,
+        "id": "silver dagger",
+        "temporary": true,
+        "translation": [
+          173.10144,
+          60.459553,
+          -106.22745
+        ],
+        "rotation": [
+          1.4000001,
+          0.0,
+          0.0
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 80,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51027,
+        "id": "light_com_candle_09_64",
+        "temporary": true,
+        "translation": [
+          3.7114382,
+          -120.70708,
+          -51.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883505
+        ],
+        "owner": "teruise girvayne",
+        "health_left": 1125515264,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Seyda Neen, Casa de Terurise Girvayne",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          -133,
+          -97,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -106,
+          47,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          107,
+          31,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYoQAABAAAAAEAAAAAAAAAAgAAAAEAAAA="
+  }
+]

@@ -1,0 +1,199 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "lenguaje Dwemer",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2099524978108755870",
+    "prev_id": "",
+    "next_id": "1020676621316062",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "El lenguaje Dwemer es desconocido, quizás incognoscible. Algunos libros Dwemer, sobre todo archivos de después de la fundación de Resdayn, se escribieron en Aldmeris, haciéndolos más accesibles. Pero, incluso en Aldmeris, muchos términos Dwemer son imprecisos. Como los libros y otros artefactos en ruinas Dwemer raramente muestran signos de desgaste, creo que los Dwemer conocían un efecto preservativo, quizás un dispositivo aún activo que controla los Huesos de la Tierra gobernando el tiempo y el deterioro.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_SpyBaladas",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Journal HT_SpyBaladas 71"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1020676621316062",
+    "prev_id": "2099524978108755870",
+    "next_id": "2768511259443213605",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "No conozco el lenguaje Dwemer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_SpyBaladas",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Journal HT_SpyBaladas 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2768511259443213605",
+    "prev_id": "1020676621316062",
+    "next_id": "123355137493514497",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mallam ryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, esta es una de las tres preguntas que quiero que le hagas a Baladas Demnevanni.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "HT_SpyBaladas",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HT_SpyBaladas",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "123355137493514497",
+    "prev_id": "2768511259443213605",
+    "next_id": "3233815483114296847",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El lenguaje Dwemer es en gran parte intraducible, aunque se conoce el alfabeto, y cortas inscripciones pueden ser descifradas, usualmente por indicios contextuales. Afortunadamente, muchos documentos Dwemer fueron escritos en Aldmeris, que es muy parecido a los modernos lenguajes Élficos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3233815483114296847",
+    "prev_id": "123355137493514497",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Si él tuviese una mejor predisposición con respecto a tí, tendría algo más que decir sobre este tema.]",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

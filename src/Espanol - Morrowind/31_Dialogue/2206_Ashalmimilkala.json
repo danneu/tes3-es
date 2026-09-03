@@ -1,0 +1,56 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ashalmimilkala",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "256153141124018972",
+    "prev_id": "",
+    "next_id": "18724106871144813180",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una ruina Daédrica en una isla en la costa oeste de Vvardenfell. Ve a Hla Oad y coge el camino norte hasta que llegues a la Fortaleza de Hlormaren. Cuando lo hagas, dirígete al oeste hacia la costa y después al sur hasta que veas puentes que conduzcan a una isla. Ashalmimilkala está en esa isla.",
+    "filters": [],
+    "script_text": "ShowMap \"Hlormaren\"\r\nShowMap \"Hla Oad\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18724106871144813180",
+    "prev_id": "256153141124018972",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ashalmimilkala es una enorme ruina Daédrica en una inmensa isla alejada de la costa al sur de Gnaar Mok, al oeste de la fortaleza Dunmer llamada Hlormaren en la región de la Costa Amarga. Un delgado trozo de tierra conecta la parte sur de la isla con el continente en la costa suroeste de la fortaleza.",
+    "filters": [],
+    "script_text": "ShowMap Hlormaren"
+  }
+]

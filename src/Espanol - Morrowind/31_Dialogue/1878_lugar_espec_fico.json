@@ -1,0 +1,2896 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "lugar específico",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "749914731240121175",
+    "prev_id": "",
+    "next_id": "6643274893123421616",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pelagiad es la siguiente ciudad camino arriba. Cruza el puente y sigue el camino. Desde Pelagiad, toma el camino norte a Balmora y Caldera, o este a Ebonheart y Vivec. Si tienes efectivo, y prisa, o miedo de perderte, toma el zancador de ciénagas a Balmora o Vivec. Habla con Darvame Hleran en el puerto del zancador de ciénagas, cruza el puente y ve al sur siguiendo la orilla. Y si planeas viajar mucho, consigue una copia de 'Guía de Vvardenfell' de Arrille. Tiene mapas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6643274893123421616",
+    "prev_id": "749914731240121175",
+    "next_id": "135133599266575988",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy aquí para darte indicaciones, extranjero. Ve a preguntar a tus amigos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135133599266575988",
+    "prev_id": "6643274893123421616",
+    "next_id": "731756372583928808",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pelagiad es pequeño. Sólo la tienda A Medio Camino, un par de comerciantes, unos cuantos colonos y el Fuerte Pelagiad. La mayoría somos extranjeros, colonos del Imperio, aventureros en busca de fortuna. Al oeste de la ciudad, los caminos llevan hacia el suroeste a Seyda Neen, al sur a Ebonheart, al sureste a través de las Islas Ascadian a Vivec y al norte a Balmora. No tenemos servicios de viaje, pero caminar es bueno para la salud.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pelagiad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "731756372583928808",
+    "prev_id": "135133599266575988",
+    "next_id": "90165547570625849",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para servicios aquí, la torre noroeste es la Torre de Servicios. Éste todavía es un pequeño asentamiento. Podrías intentarlo en Vos y Tel Mora al este; son asentamientos más grandes, con más servicios. Si estás aquí para ver al Maestro Aryon o Turedus Talanian, el capitán mercenario de Aryon, busca una puerta que da al sur sobre una zona fungosa, arriba por el aire en una espira-enredadera central, al sur de la Torre Central. Puedes volar, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "milar maryon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "alenus vendu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "andil",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "mirvon andrethi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "turedus talanian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "90165547570625849",
+    "prev_id": "731756372583928808",
+    "next_id": "3221919121308066894",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sedyni veran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Vos, la torre de mago del Maestro Aryon, está al oeste. No puedes perderte. Es muy extraña. Tel Mora, la torre de mago de la Maestra Dratha, se encuentra al otro lado de la bahía en una isla al este. En el pueblo de Vos, arriba sobre la colina, la capilla de Vos está en el centro del pueblo, a través del portón y el atrio. La casa de la cacique Maela Kaushad es la casa del centro del pueblo, al sur. La Tienda de Varo es esa gran torre que ves al final del muelle.",
+    "filters": [],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3221919121308066894",
+    "prev_id": "90165547570625849",
+    "next_id": "1840019036914566",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Vos, la torre de mago del Maestro Aryon, está al oeste. No puedes perderte. Es muy extraña. Tel Mora, la torre de mago de la Maestra Dratha, se encuentra al otro lado de la bahía en una isla al este. En el pueblo de Vos, la capilla de Vos está en el centro del pueblo, a través del portón y el atrio. La casa de la cacique Maela Kaushad está en el centro del pueblo, al sur. La Tienda de Varo está abajo en los muelles. Los barcos van a Sadrith Mora, Tel Aruhn y Tel Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "maela kaushad",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sedyni veran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1840019036914566",
+    "prev_id": "3221919121308066894",
+    "next_id": "182652443814347097",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los zancador de ciénagas del Embarcadero Norte, al norte del Cuartel Extranjero, van a Seyda Neen, Suran, Molag Mar y Balmora. Los guía del Gremio en el Gremio de Magos del Cuartel Extranjero te teletransportan al  Gremio de Magos de Balmora, Ald'ruhn, Caldera y Sadrith Mora pagando. Los gondoleros llevan pasajeros entre el Complejo Telvanni, Complejo Hlaalu, Cuartel Extranjero, el Cantón de San Delyn y el Coliseo. Los caminos llevan al norte hacia Suran y las Islas Ascadian y al noroeste hacia Seyda Neen.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "182652443814347097",
+    "prev_id": "1840019036914566",
+    "next_id": "17976175913173719137",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Oficinas del Canónigo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17976175913173719137",
+    "prev_id": "182652443814347097",
+    "next_id": "19148149251779012084",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Aposentos del Canónigo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19148149251779012084",
+    "prev_id": "17976175913173719137",
+    "next_id": "30352351311427161",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Sala de la Justicia",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30352351311427161",
+    "prev_id": "19148149251779012084",
+    "next_id": "18536122683201732747",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Sala de la Sabiduría",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18536122683201732747",
+    "prev_id": "30352351311427161",
+    "next_id": "200020392860631685",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Oficinas de Justicia",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "200020392860631685",
+    "prev_id": "18536122683201732747",
+    "next_id": "336512077116110829",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Biblioteca de Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "336512077116110829",
+    "prev_id": "200020392860631685",
+    "next_id": "14793861776529922",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Oficina de los Vigías",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14793861776529922",
+    "prev_id": "336512077116110829",
+    "next_id": "2337312235194127561",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Palacio de Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2337312235194127561",
+    "prev_id": "14793861776529922",
+    "next_id": "833015493183829461",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Barracones de Ordenanzas",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "833015493183829461",
+    "prev_id": "2337312235194127561",
+    "next_id": "12799286481793719734",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12799286481793719734",
+    "prev_id": "833015493183829461",
+    "next_id": "1060418925178292533",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Cuartel Extranjero",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste.  Ahora estás en el Cuartel Extranjero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1060418925178292533",
+    "prev_id": "12799286481793719734",
+    "next_id": "2577516774949229230",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Coliseo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2577516774949229230",
+    "prev_id": "1060418925178292533",
+    "next_id": "28637235271171912509",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, San Olms",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en San Olms.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28637235271171912509",
+    "prev_id": "2577516774949229230",
+    "next_id": "674266402582823884",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, San Delyn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en San Delyn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "674266402582823884",
+    "prev_id": "28637235271171912509",
+    "next_id": "1967619101169039133",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Hlaalu",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1967619101169039133",
+    "prev_id": "674266402582823884",
+    "next_id": "370014881004622452",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "370014881004622452",
+    "prev_id": "1967619101169039133",
+    "next_id": "5395307162274320582",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Redoran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste. Ahora estás en el Complejo Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5395307162274320582",
+    "prev_id": "370014881004622452",
+    "next_id": "15726917076619017",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivec tiene ocho cantones. En un mapa, parece una cruz, con el Cuartel Extranjero arriba, el Complejo del Templo, con el Palacio de Vivec, la Gran Catedral, el Ministerio de la Verdad y la Sala de la Sabiduría y la Sala de la Justicia, abajo, el Complejo Hlaalu al oeste, el Complejo Telvanni al este, y cuatro cantones agrupados en el centro de la cruz: el Complejo Redoran al noroeste, el Coliseo al noreste, el Cantón de San Delyn al suroeste y el Cantón de San Olms al sureste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15726917076619017",
+    "prev_id": "5395307162274320582",
+    "next_id": "15667164162493410640",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Convenio es nuestra tienda. Nuestro ropero está en una isla al sur. El mercader está en un puente al este de la isla torre, y el herrero y el apotecario están más allá, pasado el mercader, en una pequeña isla al este. La torre de Tel Mora, por supuesto, está en mitad del puerto. Tiene una entrada superior y otra inferior. La entrada superior es sólo para los magos que pueden volar. Los barcos van a Sadrith Mora, Tel Aruhn, Vos y Dagon Fel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "tonas telvani",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Mora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15667164162493410640",
+    "prev_id": "15726917076619017",
+    "next_id": "27768315682452927998",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Fyr",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Fyr el la torre del mago del Lord-Mago Telvanni Divayth Fyr. También se conoce como el Corprusarium, porque aquí es donde todas las víctimas de la enfermedad de corprus son enviadas. Las víctimas de Corprus no se pueden curar, pero Lord Divayth les cuida y evita que contagien al resto del mundo. Los asentamientos más cercanos son Tel Aruhn a través de la bahía hacia el norte, y Sadrith Mora al nordeste. Desde Sadrith Mora puedes coger barcos a Ebonheart, Tel Aruhn, Tel Mora y Vos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Fyr;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27768315682452927998",
+    "prev_id": "15667164162493410640",
+    "next_id": "158911861219434836",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Aruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los muelles están al sur, el pueblo y el mercado de esclavos al norte, y la torre de Tel Aruhn se sitúa en la parte alta, en el centro de la isla. La tienda Puchero y Argamasa y la mayoría de servicios públicos están al nordeste de la torre, mientras que la mayoría de los servicios de la Casa Telvanni están en la torre inferior. La torre superior está reservada para Lord Gothren y sus simpatizantes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Branora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "158911861219434836",
+    "prev_id": "27768315682452927998",
+    "next_id": "5371200022006114700",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Branora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Branora es la torre de la Maestra Therana. La ruina de Bal Fell está lejos hacia el oeste, a través de la bahía. Esa es una vieja ruina Daédrica. Los barcos van a Ebonheart, Vivec, Molag Mar y Sadrith Mora. El asentamiento más cercano es Molag Mar, arriba hacia el norte de la península.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Branora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5371200022006114700",
+    "prev_id": "158911861219434836",
+    "next_id": "28173136561170913399",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo está en el sur de la ciudad y el puerto de zancador de ciénagas al norte. Los Campos de Kummu, lugar de peregrinaje, están al sureste y el Santuario de Molag Bal al norte de la ciudad. Las granjas y plantaciones de las Islas Ascadian están al sureste por el Lago Masobi, salvo el Feudo Ules, por el lago al oeste de Suran. Feudo Arvel, Plantación Arano, Plantación gro-Bagrat y Plantación Dren están al suroeste por el lago. Para llegar allí nada, vuela o camina sobre el agua; no hay puentes fiables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Suran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28173136561170913399",
+    "prev_id": "5371200022006114700",
+    "next_id": "2564779662011614871",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hay mucho aquí. La Tienda de Arrille, las oficinas del Censo e Impuestos, son la Guardia Costera también, y un faro. Y ya está. El servicio de zancador de ciénagas va a Vivec, Balmora, Gnisis y Suran. El camino va hacia el norte pasando por Pelagiad hasta Balmora, al este a Vivec y al sureste a Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "arrille",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "darvame hleran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Seyda Neen;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2564779662011614871",
+    "prev_id": "28173136561170913399",
+    "next_id": "1894538181487717493",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sadrith Mora es una isla; no hay camino ni puente al continente. Si quieres ir al oeste hasta el continente, vuela, nada o camina sobre el agua. Desde los muelles, barcos parten hacia Ebonheart, Tel Branora, Tel Mora o Dagon Fel. El guía del gremio en el Gremio de Magos del Pabellón del Carcayú puede transportarte a Ald'ruhn, Vivec, Caldera y Balmora por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "gals arethi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "iniel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1894538181487717493",
+    "prev_id": "2564779662011614871",
+    "next_id": "135187899394221201",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La posada mercante Pasarela está abierta a todo no-Telvanni. Los parientes Telvanni se quedan en el Pabellón del Carcayú, que alberga el Gremio de Luchadores, el Gremio de Ladrones y el santuario del culto Imperial. La Sala del Consejo es la gran esfera cerca del puerto. El Gran Mercado tiene muchos servicios y comerciantes. Hay otros diseminados por la ciudad. Hay 2 clubes: el de la Sucia Muriel para extranjeros y el Hoyo de Fara en el Muro para los Dunmer. Tel Naga es la torre de mago del Maestro Neloth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "gals arethi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "iniel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135187899394221201",
+    "prev_id": "1894538181487717493",
+    "next_id": "276761092870272018",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las guarniciones Redoran y Boyante Armiger, los hostales y demás servicios están todos en el interior de la Fortaleza de Molag Mar, tanto en el piso superior como en los pisos inferiores. Los caminos van al norte hacia los dos lugares de peregrinación, el Monte Assarnibibi y el Monte Kand, en los eriales de the Molag Amur. El servicio de zancador de ciénagas va a Suran y Vivec. Desde los muelles puedes conseguir un pasaje en barco a Vivec, Tel Branora y Hla Oad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "dilami androm",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "rindral dralor",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Molag Mar;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "276761092870272018",
+    "prev_id": "135187899394221201",
+    "next_id": "14862254442103215204",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El santuario de la Torre, el famoso lugar de peregrinaje de Maar Gan, está al este, rodeado por un muro y tres torres de vigilancia. La Tienda de Andus está subiendo los escalones y por la puerta en el límite noroeste del pueblo. El Puesto Avanzado de Maar Gan está en la parte suroeste, junto a la Puerta Oeste y el puerto del zancador. El servicio de zancador de Ciénagas va a Ald'ruhn, Gnisis y Khuul. El camino principal a Ald'ruhn, lleva muy al oeste; el camino secundario pasa cerca de la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "daras aryon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Maar Gan;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14862254442103215204",
+    "prev_id": "276761092870272018",
+    "next_id": "237003451691414011",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Khuul",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Tienda de Thongar, el edificio de estilo Redoran, está en la parte este. El resto de la ciudad no son más que chozas de pescadores. Echa un vistazo si lo deseas. Dudo que le importe a nadie. El pueblo pesquero de Ald Velothi está al oeste a lo largo de la costa, pasadas las ruinas de Ashalmawia. El zancador de ciénagas va a Ald'ruhn, Maar Gan y Gnisis. Si vas a pie, Gnisis está al sur de Ald Velothi y Maar Gan está al sureste de Khuul, y no hay una buena ruta para ir a ninguno de los dos sitios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Khuul;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "237003451691414011",
+    "prev_id": "14862254442103215204",
+    "next_id": "6963154371506714481",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Apeo de Pierna Gorda es la única tienda del pueblo. Ahí es donde todo el mundo pasa el rato. Con ver un par de chozas y un barco o dos ya lo has visto todo en Hla Oad. Baleni Salavel en los muelles ofrece viajes a Gnaar Mok, Vivec y Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "baleni salavel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hla Oad;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6963154371506714481",
+    "prev_id": "237003451691414011",
+    "next_id": "2178813722674328789",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "punibi yahaz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un camino bien señalado lleva al sureste a Ald'ruhn. Ofrezco servicio de zancador de ciénagas a Ald'ruhn, Maar Gan y Khuul desde el puerto del zancador encima de la quebrada del río. Los pueblos pesqueros de Ald Velothi y Khuul están al norte, en la costa, pero no hay una ruta directa o marcada. Simplemente tienes que viajar campo a través hacia el norte hasta la costa. Ald Velothi está al oeste de Khuul, con la ruina Daédrica de Ashalmawia entre medias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Gnisis;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2178813722674328789",
+    "prev_id": "6963154371506714481",
+    "next_id": "21565221076732445",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un camino bien señalado lleva al sureste a Ald'ruhn. Punibi Yahaz ofrece servicio de zancador de ciénagas a Ald'ruhn, Maar Gan y Khuul desde el puerto del zancador encima de la quebrada del río. Los pueblos pesqueros de Ald Velothi y Khuul están al norte, en la costa, pero no hay una ruta directa o marcada. Simplemente tienes que viajar campo a través hacia el norte hasta la costa. Ald Velothi está al oeste de Khuul, con la ruina Daédrica de Ashalmawia entre medias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Gnisis;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21565221076732445",
+    "prev_id": "2178813722674328789",
+    "next_id": "1085125169764525191",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestro pueblo está en el desfiladero Ouada Samsi en la Cuchilla del Oeste. El Templo de Gnisis está en el centro del pueblo. La mina de huevos de Gnisis al este. Los barracones de la Legión, el Fuerte Darius, la guarnición de la Legión Calavera y el santuario Imperial están al sureste. La Tienda de Madach y el zancador de ciénagas están al sur del Templo. La cabaña de Cacique Abelmawia al suroeste, cerca del Templo. Una Vieja torre Velothiana bajo una bóveda natural al noroeste, construida sobre el risco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Gnisis; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1085125169764525191",
+    "prev_id": "21565221076732445",
+    "next_id": "1320715006169031411",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Descanso de Druegh-jigger es la única tienda. El Feudo Arenim es un Feudo Hlaalu, de modo que simpatizantes y parientes pueden conseguir servicios y camas allí. Y, aparte de un grupo de chozas de pescadores, eso es todo lo que hay en Gnaar Mok. Oh. el local de Nadene Rotheran es territorio de la Camonna Tong. Pero tú eres un extranjero. Tú NO quieres ir allí. Valveli Arelas en el muelle ofrece pasaje en barco a Hla Oad y Khuul.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nadene rotheran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "valveli arelas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Gnaar Mok, Choza de Nadene Rotheran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Gnaar Mok;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1320715006169031411",
+    "prev_id": "1085125169764525191",
+    "next_id": "785317362024314446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hay servicios de viaje desde la Puerta Espiritual. Para volver a Balmora, sigue el Foyada Mamaea al sur hasta que pases bajo un antiguo puente Dwemer, entonces coge el camino que lleva al noroeste fuera del barranco hacia el Fuerte Moonmoth y a Balmora, o, por debajo, el camino hacia el sureste fuera del barranco hacia Pelagiad, Seyda Neen y puntos del sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "785317362024314446",
+    "prev_id": "1320715006169031411",
+    "next_id": "303528917167631412",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Puerta Espiritual son dos torres, la Torre del Anochecer, la del oeste, y la Torre del Amanecer, la del este, con un templo entre las dos torres y un túnel por debajo del templo que lleva hasta el Foyada Esannudan en la Montaña Roja. El hostal Redoran y los barracones de los Boyantes Armiger están en la Torre del Anochecer. Los servicios del Templo y los barracones de los Ordenanzas están en la Torre del Amanecer. El santuario de peregrinaje está situado al oeste de la fortaleza por un sendero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ghostgate; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "303528917167631412",
+    "prev_id": "785317362024314446",
+    "next_id": "919113407197452509",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Compañía del Imperio del Este tiene oficinas, almacenes y muelles al este del castillo, al que se une por un puente. La gran estatua del dragón Imperial en la plaza de la Compañía es un recordatorio visible del poder y riqueza del Imperio aquí en Morrowind. Los Seis Peces está justo al cruzar el puente desde la Compañía y en el interior de la puerta este del castillo. Nevosi Hlan ofrece pasaje en barco a Vivec, Sadrith Mora, Hla Oad y Tel Branora desde los muelles al este de la estatua del dragón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Nevosi Hlan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Ebonheart, Cámaras del Gran Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "919113407197452509",
+    "prev_id": "303528917167631412",
+    "next_id": "24065140972752714",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Castillo Ebonheart son un par de fuertes en islas adyacentes en la Laguna Systata al oeste de la Ciudad de Vivec. Las Cámaras del Gran Consejo, junto con la Comisión Imperial, los cuarteles de la guardia Imperial, el santuario del culto Imperial y los aposentos del Duque, están en el torreón oeste del castillo. La Guarnición de la Legión Hawkmoth está en el torreón este, con la Misión de Skyrim y la Misión Argoniana en un patio exterior cercano.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Nevosi Hlan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Ebonheart, Cámaras del Gran Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24065140972752714",
+    "prev_id": "919113407197452509",
+    "next_id": "80451177943415122",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Plantación Dren",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta es la Plantación de Orvas Dren. Todo el trabajo -- cuidado de netchs, almacenamiento, embarque -- es realizado en la parte oeste del complejo. El cuerpo de guardia está en el noreste y la villa de Orvas Dren está en la esquina sureste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Plantación Dren, Villa de Dren",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "80451177943415122",
+    "prev_id": "24065140972752714",
+    "next_id": "6544108722961513000",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tienda El Fin del Mundo está en el centro del pueblo, junto a la torre de vigía. Las ruinas Dwemer de Mzuleft están al suroeste de la ciudad. El Santuario de Malacath está en la isla Sheogorad, al oeste de Mzuleft. El Santuario Sagrado, lugar de peregrinaje del Templo, está en una islita al oeste de la isla Sheogorad. El mago Nórdico, Sorkvild el Cuervo, ocupa la vieja torre de mago al este del pueblo. El barco de Haema la Visionaria a Tel Mora, Sadrith Mora, Tel Aruhn y Khuul ofrece servicio de viaje.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "haema farseer",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagon Fel;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6544108722961513000",
+    "prev_id": "80451177943415122",
+    "next_id": "26252237062888712967",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Pala de Shenk, la tienda, está cerca de la Puerta Sur. El Pabellón del Gobernador está en la colina al nordeste. El Gremio de Magos en el oeste, frente a las torres gemelas de la Puerta Norte, tiene transporte de guía del gremio a Vivec, Balmora, Ald'ruhn y Sadrith Mora. Las minas de ébano de Caldera están en una hoyada al suroeste. Los caminos llevan al sur a Balmora y al norte a Ald'ruhn. Hay un largo camino a Hla Oad en la costa oeste sin sendero; ve al oeste hacia la costa y síguela hacia el norte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26252237062888712967",
+    "prev_id": "6544108722961513000",
+    "next_id": "26833123212139621198",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los caminos van al sur por Caldera hasta Balmora y al norte a Gnisis y Maar Gan. El camino a Balmora gira al noroeste y zigzaguea hasta que se dirije de nuevo al sur. Entre aquí y Balmora hay muchos senderos; mira los postes o te perderás. El servicio de zancador de ciénagas va a Balmora, Gnisis, Khuul y Maar Gan. El guía del gremio del Gremio de Magos te lleva a Balmora, Vivec, Caldera y Sadrith Mora por un precio. Hasta Gnaar Mok hay un LARGO y duro camino al oeste hasta la costa y después al sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ald'ruhn;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26833123212139621198",
+    "prev_id": "26252237062888712967",
+    "next_id": "121188050866920116",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Consejo Redoran, los Feudos Nobles Redoran y los buenos comerciantes están en el Distrito Feudal, todos dentro de un antiguo caparazón de Cangrejo Emperador conocido como Skar. El Templo está al este, el club de la Rata en el Puchero, el Gremio de Magos y el Gremio de Luchadores al Sur, y la Posada Ald Skar hacia el oeste, junto a la Puerta Oeste y el puerto de zancador de ciénagas. Por la Puerta Sur, detrás del Gremio de Magos, busca el Fuerte Buckmoth y el altar del culto Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ald'ruhn;\r\nchoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "121188050866920116",
+    "prev_id": "26833123212139621198",
+    "next_id": "2243026128182671076",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Puesto Avanzado de Ald Velothi está colina arriba desde las chozas y muelles del pescador. No puedes perderte; es un edificio de estilo Redoran con una torre de vigía junto a él. El único otro lugar de interés es la ruina Daédrica de Ashalmawia al este. Sigue la costa nordeste hacia el pueblo de Khuul. Gnisis está justo al sur, pero no hay un camino directo. Dirígete al suroeste hasta que llegues al Rio Samsi, entonces ve al este hacia Gnisis.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ald Velothi;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2243026128182671076",
+    "prev_id": "121188050866920116",
+    "next_id": "110135702180930460",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los caminos al sur llevan a Pelagiad, Seyda Neen y Vivec. El servicio de zancador de ciénagas va a Seyda Neen, Ald'ruhn, Suran y Vivec. Los caminos al norte llevan a Caldera y Ald'ruhn. El guía del gremio en el Gremio de Magos puede teletransportarte a Ald'ruhn, Vivec, Caldera y Sadrith Mora por un precio. Hla Oad está al suroeste, en la costa. No hay caminos y es fácil perderse. La única ruta a la Puerta Espiritual es a través del Foyada Mamaea.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "110135702180930460",
+    "prev_id": "2243026128182671076",
+    "next_id": "1360165051119330796",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En la Ciudad Alta, sobre la colina al oeste, se encuentra el Templo, la Sala del Consejo Hlaalu, feudos opulentos, las mejores tiendas y la Morag Tong. El Distrito Comercial, justo al oeste del rio, alberga tiendas y posadas, el Gremio de Luchadores y el Gremio de Magos, En la Ciudad Obrera, al este del rio, donde viven los plebeyos y los pobres, hay un par de clubes y unos cuantos mercaderes. Los soldados Imperiales están en el Fuerte Moonmoth, al sureste de la ciudad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Balmora\r\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1360165051119330796",
+    "prev_id": "110135702180930460",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es una gran ciudad. Piensa en términos de distritos. En la Ciudad Alta, sobre la colina al oeste, está el Templo, la Sala del Consejo Hlaalu, feudos ricos, las mejores tiendas y la Morag Tong. El Distrito Comercial, justo al oeste del rio, alberga el Gremio de Luchadores y el Gremio de Magos, tiendas y posadas. En la Ciudad Obrera, al este del rio, donde viven plebeyos y pobres, sólo está el Club del Muro Sur. En el Fuerte Moonmoth, al sureste de la ciudad, están la Legión y el culto Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Balmora\r\r\nChoice \"Continúa.\" 1"
+  }
+]

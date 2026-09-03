@@ -1,0 +1,176 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "almas fuertes",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8449103592593211322",
+    "prev_id": "",
+    "next_id": "15641302621155128511",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has traído las gemas de alma. El poder en estas almas fortalecerá los cimientos de tu fortaleza y ayudará a la torre a crecer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15641302621155128511",
+    "prev_id": "8449103592593211322",
+    "next_id": "19389260531509322592",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te dí dos gemas de alma. Llénalas con las almas de Atronach de Tormenta, Santos Dorados o Penumbra Alada. Quizás alguien por aquí sepa donde puedes encontrar tales almas fuertes.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19389260531509322592",
+    "prev_id": "15641302621155128511",
+    "next_id": "18008298771511527415",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí, toma estas grandes gemas de alma. Llénalas con las almas de un Daedra adecuado. Las mejores almas son las de Atronach de Tormenta, pero Daedra más poderosos como las Penumbra Alada y los Santos Dorados también servirán.",
+    "filters": [],
+    "script_text": "Journal HT_Stronghold 20\r\nPlayer->AddItem \"misc_soulgem_grand\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18008298771511527415",
+    "prev_id": "19389260531509322592",
+    "next_id": "2020323255203312480",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El alma de una criatura invocada servirá también. Sólo invoca a un atronach de tormenta, lanza atrapar alma sobre él y despáchalo. Haz ésto dos veces mientras llevas una poderosa gema de alma y dale las gemas a Llunela Hleran.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2020323255203312480",
+    "prev_id": "18008298771511527415",
+    "next_id": "64530785235572323",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El alma de una criatura invocada servirá también. Sólo invoca a un atronach de tormenta, lanza atrapar alma sobre él y despáchalo. Haz ésto dos veces mientras llevas una poderosa gema de alma y dale las gemas a Llunela Hleran.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "64530785235572323",
+    "prev_id": "2020323255203312480",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si no puedes encontrar nada idóneo, ¿por qué no invocas un Atronach de Tormenta o dos? Seguro que puedes hacer eso, %PCName.",
+    "filters": [],
+    "script_text": ""
+  }
+]

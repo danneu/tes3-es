@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Complejo Hlaalu",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "38874683121713974",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Complejo Hlaalu es el cantón más al oeste. El consejero Crassius Curio tiene una espléndida mansión arriba. En los pisos inferiores hay tesorerías Hlaalu, informes, celdas y servicios. Hay dos casas públicas: las Naciones Élficas y el Club Sin Nombre. Varios artesanos y comerciantes tienen tiendas en el Complejo Hlaalu. Algunos nobles de la Casa Hlaalu tienen residencias en los menos formales cantón de San Olms y San Delyn. El feudo de la consejera Velanda Omani está al este de la ciudad, en Isla Elmas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec;"
+  }
+]

@@ -1,0 +1,962 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Erabenimsun, Yurt de Massarapal",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1973790,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        30,
+        30,
+        30,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 98741,
+        "id": "massarapal",
+        "temporary": false,
+        "translation": [
+          122.425446,
+          475.3225,
+          -255.83755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98742,
+        "id": "ulibabi",
+        "temporary": false,
+        "translation": [
+          -151.82741,
+          610.4354,
+          -254.78566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98743,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          -32.65,
+          483.335,
+          -146.497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            109515.83,
+            -2948.3674,
+            632.57117
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.5831866
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98744,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          106.42143,
+          642.6826,
+          -197.70769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999995
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98745,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          119.224976,
+          579.3003,
+          -199.03952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999995
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98746,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -229.59863,
+          545.93384,
+          -248.57118
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831877
+        ],
+        "owner": "massarapal",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98747,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -222.5967,
+          405.8158,
+          -223.02515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2123895
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98748,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -211.15775,
+          343.06235,
+          -222.2863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000005
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98749,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          50.326694,
+          267.99686,
+          -247.1407
+        ],
+        "rotation": [
+          1.3000005,
+          5.083186,
+          5.1831856
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98750,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          15.635292,
+          255.03021,
+          -232.62332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98751,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          70.784,
+          631.24,
+          -201.759
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98752,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          91.208626,
+          632.3459,
+          -201.24818
+        ],
+        "rotation": [
+          4.483186,
+          6.0824723,
+          1.4998276
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98753,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -93.81351,
+          264.0503,
+          -234.45915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831866
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98754,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -161.21318,
+          304.05948,
+          -238.67189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7000005
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98755,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -158.43906,
+          302.78186,
+          -250.58516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999998
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98756,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          136.14395,
+          572.0537,
+          -202.70302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999993
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98757,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          137.52711,
+          572.19836,
+          -202.13945
+        ],
+        "rotation": [
+          0.2,
+          6.282472,
+          3.3998275
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98758,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -53.62622,
+          685.79913,
+          -248.57118
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831876
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98759,
+        "id": "urn_04",
+        "temporary": true,
+        "translation": [
+          151.7188,
+          402.7299,
+          -214.66708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999999
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98760,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          132.30795,
+          601.2478,
+          -188.43652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999981
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98761,
+        "id": "urn_04",
+        "temporary": true,
+        "translation": [
+          133.57481,
+          345.7456,
+          -212.70386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "massarapal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98762,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          102.307106,
+          610.72675,
+          -185.52539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98763,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -144.45035,
+          681.0104,
+          -238.61302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98764,
+        "id": "light_ashl_lantern_03",
+        "temporary": true,
+        "translation": [
+          -37.15055,
+          395.69272,
+          -78.523155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98765,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          -32.650623,
+          483.33444,
+          -146.49753
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98766,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          -42.797527,
+          469.00748,
+          -194.16533
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98767,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          86.22879,
+          668.3535,
+          -238.78407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98768,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          106.7771,
+          600.7455,
+          -235.6161
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005159
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98769,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          167.26636,
+          556.62976,
+          -245.80818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98770,
+        "id": "furn_ashl_bugbowl",
+        "temporary": true,
+        "translation": [
+          100.308334,
+          594.30554,
+          -250.80568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98771,
+        "id": "in_ashl_tent_banner_06",
+        "temporary": true,
+        "translation": [
+          -150.29166,
+          287.8669,
+          -155.9181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98772,
+        "id": "in_ashl_tent_banner_15",
+        "temporary": true,
+        "translation": [
+          72.23723,
+          286.05066,
+          -152.95433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98773,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -233.45213,
+          483.9394,
+          -169.26097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98774,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          167.44383,
+          488.29785,
+          -169.81387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98775,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -37.66707,
+          680.0739,
+          -169.26097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98776,
+        "id": "furn_ashl_bugbowl_03",
+        "temporary": true,
+        "translation": [
+          -179.23915,
+          652.31946,
+          -219.18991
+        ],
+        "rotation": [
+          1.8000002,
+          0.50000006,
+          4.883185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98777,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -453.92758,
+          239.35896,
+          -195.52563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98778,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          161.54199,
+          553.60266,
+          -228.85307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "massarapal",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98779,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          166.96532,
+          549.5923,
+          -228.08432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "massarapal",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98780,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          154.53241,
+          547.27734,
+          -227.9912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "massarapal",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98781,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -61.8658,
+          458.27374,
+          -244.14676
+        ],
+        "rotation": [
+          6.0999985,
+          1.0,
+          2.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98782,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -56.648773,
+          461.0632,
+          -251.5782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98783,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          -49.435493,
+          466.56348,
+          -245.0811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98784,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -42.76796,
+          463.94577,
+          -238.42708
+        ],
+        "rotation": [
+          3.0999997,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98785,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -35.50512,
+          466.36697,
+          -241.48056
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          6.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98786,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -24.858828,
+          460.65436,
+          -250.72775
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.3831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98787,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          -40.270782,
+          478.56946,
+          -251.35971
+        ],
+        "rotation": [
+          0.10000001,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98788,
+        "id": "Light_Fire_NoSmoke_128",
+        "temporary": true,
+        "translation": [
+          -44.99876,
+          459.5579,
+          -281.55344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Erabenimsun, Yurt de Massarapal",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -37,
+          341,
+          -257
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          81,
+          488,
+          -258
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -96,
+          572,
+          -259
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -160,
+          472,
+          -257
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -125,
+          374,
+          -257
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          17,
+          565,
+          -258
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          46,
+          384,
+          -258
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYNQEAyA4AAAAEAAAABgAAAAUDAgABAAAAAAEAAAAFBARAbt5P9iKsfAE="
+  }
+]

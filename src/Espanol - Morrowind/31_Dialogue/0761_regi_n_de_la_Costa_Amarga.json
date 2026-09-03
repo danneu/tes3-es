@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "región de la Costa Amarga",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "132366161223796388",
+    "prev_id": "",
+    "next_id": "1412120754282722272",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fargoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Costa Amarga recibe su nombre por los saladares a lo largo de la costa noroeste de la ciudad. Desde aquí hasta el Rio Odai, hay escabrosas colinas litorales, después un cenagal deshabitado y sin caminos, al norte hasta la Cuchilla del Oeste y el Mar de Fantasmas. Hla Oad es un pueblo de pescadores al norte del Odai, y la villa de pescadores de Gnaar Mok está más lejos. Ambos lugares son pequeños, aislados y pobres. Hay buena caza y algunos lugareños recogen hongos, vainas y flores para alquimistas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1412120754282722272",
+    "prev_id": "132366161223796388",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Costa Amarga se llama así por los saladares y pantanos de la costa suroeste. El agua es amarga y así es la vida, generalmente. Predominan las tierras salvajes deshabitadas desde Seyda Neen en el sur hasta la Cuchilla del Oeste y el Mar de Fantasmas al norte. Hla Oad es una villa de pescadores en el continente cerca de la desembocadura del Rio Odai; hay un buen camino siguiendo el rio tierra adentro hasta Balmora. Gnaar Mok es un pueblo pesquero en una isla muy al norte, pero ambos lugares son pobres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hla Oad;"
+  }
+]

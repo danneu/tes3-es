@@ -1,0 +1,5301 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Plantación Dren, Villa de Dren",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1447491,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        44,
+        29,
+        14,
+        0
+      ],
+      "fog_color": [
+        67,
+        22,
+        22,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 104391,
+        "id": "Orvas Dren Druglord",
+        "temporary": false,
+        "translation": [
+          3395.0269,
+          3293.8896,
+          16221.051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000009
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104392,
+        "id": "Navil Ienith",
+        "temporary": false,
+        "translation": [
+          3806.9514,
+          3408.8237,
+          15448.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104393,
+        "id": "Galos Farethi",
+        "temporary": false,
+        "translation": [
+          2966.9548,
+          3321.6826,
+          15685.399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831841
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104394,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          3328.0,
+          3680.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            22682.252,
+            -55810.074,
+            1068.1038
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.4831862
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104395,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          4240.0,
+          3040.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            23704.03,
+            -55771.984,
+            1339.7493
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.8000001
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104396,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          3584.0,
+          3680.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            22851.973,
+            -55642.594,
+            1068.1183
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.3831863
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104397,
+        "id": "in_hlaalu_door",
+        "temporary": true,
+        "translation": [
+          3776.0,
+          3168.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "lock_level": 60,
+        "key": "key_dren_manor",
+        "trap": "trap_paralyze00"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104398,
+        "id": "active_de_pr_bed_27",
+        "temporary": true,
+        "translation": [
+          3328.3174,
+          3313.8228,
+          15474.682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104399,
+        "id": "de_p_closet_dren",
+        "temporary": true,
+        "translation": [
+          3082.7485,
+          3604.105,
+          15508.304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 50,
+        "key": "key_orvas_dren"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104400,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          3676.108,
+          3236.7456,
+          15529.579
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104401,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          3669.7495,
+          3232.3271,
+          15530.924
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104402,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          3657.3022,
+          3237.2712,
+          15530.355
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "scale": 0.61,
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104403,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          3663.3828,
+          3240.5195,
+          15532.312
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104404,
+        "id": "bk_truenatureoforcs",
+        "temporary": true,
+        "translation": [
+          3651.7615,
+          3237.4268,
+          15532.372
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104405,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3896.971,
+          3527.716,
+          15498.273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104406,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3872.1882,
+          3592.4639,
+          15498.7705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104407,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          3881.9612,
+          3549.1335,
+          15498.669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.52500004
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104408,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          3889.892,
+          3580.8782,
+          15506.269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104409,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          3885.1758,
+          3610.5947,
+          15490.977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104410,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          3686.06,
+          3238.809,
+          15513.075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.908185
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104411,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          3667.1167,
+          3237.5142,
+          15558.391
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104412,
+        "id": "chest_small_dren",
+        "temporary": true,
+        "translation": [
+          3606.044,
+          3235.3381,
+          15520.559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999994
+        ],
+        "scale": 1.2800001,
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75,
+        "key": "key_orvas_dren",
+        "trap": "wounding touch"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104413,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          2832.818,
+          3158.2024,
+          15752.505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104414,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          2847.1497,
+          3177.9084,
+          15754.484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104415,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          2856.5479,
+          3151.8506,
+          15759.94
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104416,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          2723.382,
+          2999.983,
+          15826.386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104417,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          2711.2522,
+          3004.8867,
+          15826.386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104418,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          2723.211,
+          3073.676,
+          15827.521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104419,
+        "id": "Light_De_Lantern_01_128",
+        "temporary": true,
+        "translation": [
+          2782.0789,
+          3189.93,
+          15784.221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104420,
+        "id": "bonemold_armun-an_helm",
+        "temporary": true,
+        "translation": [
+          3270.8943,
+          3212.0938,
+          16335.956
+        ],
+        "rotation": [
+          0.3,
+          0.0,
+          5.4977875
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 180,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104421,
+        "id": "iron_helmet",
+        "temporary": true,
+        "translation": [
+          3266.159,
+          3225.7825,
+          16336.676
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          4.783186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104422,
+        "id": "indoril helmet",
+        "temporary": true,
+        "translation": [
+          3259.0398,
+          3251.561,
+          16334.376
+        ],
+        "rotation": [
+          1.6000003,
+          5.583186,
+          5.2081866
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 450,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104423,
+        "id": "imperial shield",
+        "temporary": true,
+        "translation": [
+          3253.9895,
+          3155.1746,
+          16204.203
+        ],
+        "rotation": [
+          6.1581836,
+          5.8581853,
+          0.12500125
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104424,
+        "id": "ebony_cuirass",
+        "temporary": true,
+        "translation": [
+          3263.9644,
+          3232.706,
+          16283.994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104425,
+        "id": "daedric_greaves",
+        "temporary": true,
+        "translation": [
+          3256.3901,
+          3299.283,
+          16282.314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104426,
+        "id": "p_fortify_agility_q",
+        "temporary": true,
+        "translation": [
+          3266.7698,
+          3297.8489,
+          16251.783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104427,
+        "id": "p_fortify_health_c",
+        "temporary": true,
+        "translation": [
+          3268.2314,
+          3310.8667,
+          16252.22
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104428,
+        "id": "p_restore_speed_b",
+        "temporary": true,
+        "translation": [
+          3263.4597,
+          3331.0022,
+          16253.049
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104429,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          3256.359,
+          3354.1282,
+          16250.739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104430,
+        "id": "potion_skooma_01",
+        "temporary": true,
+        "translation": [
+          3268.5186,
+          3360.3066,
+          16248.574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104431,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          3645.0564,
+          2979.1348,
+          16328.007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104432,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          3269.9143,
+          2979.715,
+          16327.841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104433,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3758.7266,
+          3611.287,
+          15556.836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.733186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104434,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          3390.731,
+          3364.7131,
+          15974.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104435,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          3391.999,
+          3304.1096,
+          15974.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104436,
+        "id": "barrel_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3326.2449,
+          3260.588,
+          16005.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104437,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          3416.9824,
+          3422.8948,
+          15969.284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104438,
+        "id": "crate_01_Armor_Steel",
+        "temporary": true,
+        "translation": [
+          3390.659,
+          3239.596,
+          15973.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104439,
+        "id": "crate_01_DE_WeaponsMult",
+        "temporary": true,
+        "translation": [
+          3321.4482,
+          3326.056,
+          15973.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104440,
+        "id": "de_p_desk_dren",
+        "temporary": true,
+        "translation": [
+          3839.0278,
+          2981.1902,
+          15993.683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 50,
+        "trap": "potent poison"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104441,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3882.7778,
+          2987.299,
+          16016.401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104442,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          3297.2688,
+          3246.1853,
+          15483.227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "scale": 1.0600001,
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104443,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          3361.6152,
+          3248.565,
+          15483.227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "scale": 1.0600001,
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104444,
+        "id": "p_disease_resistance_s",
+        "temporary": true,
+        "translation": [
+          3270.3005,
+          3342.9146,
+          16253.358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104445,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          2816.0,
+          3296.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104446,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3552.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104447,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3552.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104448,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3552.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104449,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3296.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104450,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3040.0,
+          15936.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104451,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3040.0,
+          15680.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104452,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3296.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104453,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          2816.0,
+          3040.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104454,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3040.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104455,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3552.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104456,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3040.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104457,
+        "id": "in_hlaalu_hall_4way",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3296.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104458,
+        "id": "in_hlaalu_hall_4way",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3296.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104459,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3552.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104460,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3296.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104461,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3552.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104462,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3552.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104463,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3040.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104464,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3040.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104465,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3040.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104466,
+        "id": "in_hlaalu_hall_4way",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3296.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104467,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3296.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104468,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3552.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104469,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3296.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104470,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3552.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104471,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3552.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104472,
+        "id": "in_hlaalu_hall_4way",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3296.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104473,
+        "id": "in_hlaalu_hall_4way",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3296.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104474,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3552.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104475,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3040.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104476,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3552.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104477,
+        "id": "in_hlaalu_hall_stairsr",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3296.0,
+          16192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104478,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3168.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104479,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          3456.0,
+          3296.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104480,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3040.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104481,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3040.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104482,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3040.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104483,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3168.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104484,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3168.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104485,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3168.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104486,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3680.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104487,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          4240.0,
+          3040.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104488,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3680.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104489,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          2716.0,
+          3048.0,
+          15806.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104490,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          2821.3242,
+          3082.2334,
+          15703.734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8977895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104491,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          2818.7637,
+          3171.682,
+          15716.687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104492,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          2820.0393,
+          3263.717,
+          15703.525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.297789
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104493,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          3887.9604,
+          3555.9873,
+          15458.982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104494,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3884.9136,
+          3444.4883,
+          15447.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.508187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104495,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3818.5732,
+          3585.4448,
+          15447.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104496,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          3614.243,
+          3234.584,
+          15501.985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104497,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          3267.9106,
+          3278.9326,
+          16272.42
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104498,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          3776.0,
+          3296.0,
+          15427.159
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104499,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          3076.5562,
+          3361.0454,
+          15426.775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104500,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2967.505,
+          3524.9124,
+          15633.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104501,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          3193.6755,
+          3551.9846,
+          15938.549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104502,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          3839.4968,
+          3304.8518,
+          15938.589
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104503,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          3572.1995,
+          2990.314,
+          16227.673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104504,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3578.8508,
+          3028.783,
+          16215.525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104505,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          3811.059,
+          3015.8667,
+          15978.323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.458187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104506,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          3712.0,
+          3040.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104507,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3887.6475,
+          4001.5293,
+          16082.143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104508,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3583.1707,
+          3619.0955,
+          15556.671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104509,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3738.7043,
+          3226.3433,
+          15557.312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6685843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104510,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3328.685,
+          3179.351,
+          15646.493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104511,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3086.3115,
+          3192.4053,
+          15633.873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104512,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2967.505,
+          3315.4443,
+          15633.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104513,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3944.8152,
+          3542.7832,
+          15633.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.98
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104514,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3296.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104515,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          3641.6218,
+          3240.6187,
+          15513.214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104516,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          3685.547,
+          3265.5447,
+          15459.4795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104517,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3572.3323,
+          3226.9724,
+          15490.008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581863
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104518,
+        "id": "com_sack_01_moon sugar5",
+        "temporary": true,
+        "translation": [
+          3659.0337,
+          3241.2856,
+          15436.789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104519,
+        "id": "com_sack_01_moon sugar5",
+        "temporary": true,
+        "translation": [
+          3658.553,
+          3238.1487,
+          15446.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.258186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104520,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          3660.5469,
+          3220.276,
+          15484.539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104521,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          3645.768,
+          3224.5637,
+          15484.417
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104522,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          3624.994,
+          3221.851,
+          15484.027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104523,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          3670.672,
+          3223.2083,
+          15484.103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8999999
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104524,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          3659.6248,
+          3233.2114,
+          15484.103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104525,
+        "id": "com_sack_01_moon sugar5",
+        "temporary": true,
+        "translation": [
+          3586.0405,
+          3234.0964,
+          15435.77
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0331862
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104526,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3575.4368,
+          3231.9072,
+          15472.012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0331862
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104527,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3573.7695,
+          3229.6309,
+          15480.904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1331863
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104528,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3686.2617,
+          3227.8315,
+          15484.967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.158186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104529,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3673.4885,
+          3238.0059,
+          15485.07
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.075
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104530,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3546.6575,
+          3240.7847,
+          15520.768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104531,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3572.898,
+          3230.9727,
+          15520.768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500005
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104532,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3564.3865,
+          3225.3403,
+          15520.768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104533,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3564.5256,
+          3237.8745,
+          15520.768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2081866
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104534,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3554.7415,
+          3230.1963,
+          15520.768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3081856
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104535,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3546.2932,
+          3223.5115,
+          15520.768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.408186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104536,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          3562.855,
+          3245.007,
+          15563.872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3249997
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104537,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          3627.7278,
+          3240.2656,
+          15563.872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104538,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          3595.4407,
+          3237.8972,
+          15563.872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5749998
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104539,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          3014.2742,
+          3294.7456,
+          15464.536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0749999
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104540,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          3008.8723,
+          3241.385,
+          15464.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.725
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104541,
+        "id": "com_sack_02_msugar2",
+        "temporary": true,
+        "translation": [
+          3052.5664,
+          3231.9578,
+          15453.791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.025
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104542,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3168.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104543,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          3580.6125,
+          2920.6987,
+          16304.352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104544,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          3333.0962,
+          2920.6987,
+          16304.352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104545,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          3582.1956,
+          3413.2483,
+          16304.352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104546,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          3330.769,
+          3413.2483,
+          16304.352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104547,
+        "id": "crate_01_iron_weapons",
+        "temporary": true,
+        "translation": [
+          3395.1445,
+          2979.2295,
+          16229.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104548,
+        "id": "crate_01_iron_weapons",
+        "temporary": true,
+        "translation": [
+          3460.2246,
+          2983.567,
+          16229.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104549,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          3262.0469,
+          3017.423,
+          16218.628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0750006
+        ],
+        "scale": 1.0500001,
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104550,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3457.4277,
+          2974.5432,
+          16281.325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104551,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3416.359,
+          2975.6924,
+          16281.325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.233186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104552,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          3343.4646,
+          2969.3523,
+          16218.628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 1.0500001,
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104553,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          3640.193,
+          3073.682,
+          16232.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9500001
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104554,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          3634.566,
+          3123.7686,
+          16232.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.97499996
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104555,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          3584.0962,
+          3122.2925,
+          16232.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22500001
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104556,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          3533.6223,
+          3121.2134,
+          16232.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0250001
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104557,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3834.8765,
+          2932.114,
+          16145.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104558,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3735.7607,
+          3029.4333,
+          16145.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104559,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3945.0806,
+          3299.708,
+          16145.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104560,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3905.8245,
+          3032.8064,
+          16069.111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.558186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104561,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3583.4739,
+          3162.616,
+          16180.585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104562,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3905.8245,
+          3530.861,
+          16069.111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.558186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104563,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3007.09,
+          3550.0835,
+          16069.111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4500005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104564,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3444.0713,
+          3294.2998,
+          16145.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104565,
+        "id": "com_sack_02_gold_100",
+        "temporary": true,
+        "translation": [
+          3387.4402,
+          3413.5544,
+          15962.237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.458186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104566,
+        "id": "com_sack_02_gold_100",
+        "temporary": true,
+        "translation": [
+          3346.235,
+          3372.7463,
+          15962.237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.758186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104567,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3284.4277,
+          3280.2842,
+          15961.866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2081857
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104568,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3393.1018,
+          3237.158,
+          16034.377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8081846
+        ],
+        "scale": 1.3100001,
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104569,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3282.404,
+          3241.899,
+          15962.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3081846
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104570,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          3203.5178,
+          3041.0852,
+          15938.502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104571,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3945.0806,
+          3033.176,
+          16145.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104572,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          3945.6182,
+          3058.9827,
+          15633.806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104573,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3944.8347,
+          3530.5225,
+          15890.288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104574,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3836.5474,
+          3657.982,
+          15890.288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104575,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3576.9797,
+          3192.0706,
+          15890.288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104576,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3901.2654,
+          3599.6326,
+          15813.014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104577,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3575.5342,
+          3233.2725,
+          15813.014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104578,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3040.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104579,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3478.0808,
+          3542.9902,
+          15890.729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104580,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3433.1653,
+          3050.811,
+          15892.215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104581,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2823.6436,
+          2934.359,
+          15890.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104582,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2711.0085,
+          3283.2666,
+          15894.285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104583,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          2833.3533,
+          3193.3318,
+          15748.202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104584,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          2811.0012,
+          3154.587,
+          15747.619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104585,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          2825.1838,
+          3172.2573,
+          15764.334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104586,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          2791.0085,
+          3170.0354,
+          15763.963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.38539818
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104587,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          2712.1738,
+          3023.1455,
+          15831.396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104588,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          2719.441,
+          3012.1262,
+          15833.602
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331854
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104589,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          2708.7576,
+          3085.2883,
+          15827.521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104590,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          2709.9792,
+          3064.3245,
+          15827.521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104591,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          2752.9375,
+          2974.1353,
+          15720.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.525
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104592,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          2793.3628,
+          2975.4397,
+          15705.183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.075
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104593,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2843.423,
+          3401.941,
+          15892.797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104594,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3081.8413,
+          3657.6294,
+          15892.797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104595,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2964.9792,
+          3538.5647,
+          15890.729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104596,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3432.012,
+          3551.1516,
+          15890.729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104597,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          3874.9412,
+          2979.849,
+          16025.956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8603983
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104598,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3684.397,
+          3291.0635,
+          16407.918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104599,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3222.0344,
+          3050.095,
+          16407.918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104600,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3575.2559,
+          3013.4375,
+          16259.754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104601,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          3553.055,
+          2974.1653,
+          16275.673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104602,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          3266.0046,
+          3236.8018,
+          16250.376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104603,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          3267.1938,
+          3236.625,
+          16242.462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.658185
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104604,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3634.115,
+          3038.0703,
+          16219.521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.958185
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104605,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          3608.1338,
+          3092.7937,
+          16220.774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.408185
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104606,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4094.8955,
+          2934.7031,
+          15899.3
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104607,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3327.583,
+          3658.0403,
+          15633.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.98
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104608,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3580.707,
+          3658.0403,
+          15633.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.98
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104609,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3832.795,
+          3658.0403,
+          15633.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.98
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104610,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          3902.066,
+          3562.097,
+          15507.724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104611,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          3903.8723,
+          3544.8364,
+          15508.53
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999993
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104612,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          3905.1736,
+          3592.5823,
+          15506.811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104613,
+        "id": "de_p_chest_dren",
+        "temporary": true,
+        "translation": [
+          3327.173,
+          3451.044,
+          15446.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.159046
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 30,
+        "key": "key_orvas_dren"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104614,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          2712.9587,
+          3043.3738,
+          15836.886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104615,
+        "id": "in_hlaalu_door",
+        "temporary": true,
+        "translation": [
+          3712.0,
+          3104.0,
+          15552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "lock_level": 60,
+        "key": "key_dren_manor",
+        "trap": "trap_silence00"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104616,
+        "id": "key_dren_manor",
+        "temporary": true,
+        "translation": [
+          3893.0278,
+          2983.3184,
+          16010.67
+        ],
+        "rotation": [
+          3.2015927,
+          0.0,
+          3.2439823
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104617,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3578.334,
+          3355.7935,
+          16438.74
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0707972
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104618,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3684.397,
+          3046.48,
+          16407.918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104619,
+        "id": "Misc_Quill",
+        "temporary": true,
+        "translation": [
+          3835.808,
+          2977.9023,
+          16010.289
+        ],
+        "rotation": [
+          6.283185,
+          0.0,
+          3.591592
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104620,
+        "id": "Misc_Inkwell",
+        "temporary": true,
+        "translation": [
+          3830.2036,
+          2990.3428,
+          16014.792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.77000004,
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104621,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3945.0806,
+          3531.2307,
+          16145.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104622,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3827.406,
+          3659.5217,
+          16148.137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104623,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2967.843,
+          3551.0261,
+          16145.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6042039
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104624,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3583.2874,
+          3443.9553,
+          16154.002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.0200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104625,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3326.0483,
+          3659.5217,
+          16148.137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104626,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3081.9297,
+          3659.5217,
+          16148.137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104627,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3583.2874,
+          3659.5217,
+          16154.002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104628,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2967.843,
+          3288.1567,
+          16145.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6042039
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104629,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          2967.843,
+          3049.3335,
+          16145.544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6042039
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104630,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3081.4912,
+          2937.1462,
+          16146.951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104631,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3330.7388,
+          2937.1462,
+          16146.951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104632,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3581.5745,
+          2937.1462,
+          16146.951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104633,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3687.9883,
+          3050.647,
+          16146.951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104634,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3040.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104635,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4094.8955,
+          3145.9116,
+          15899.3
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104636,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          4192.8613,
+          3103.5571,
+          15894.858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104637,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4194.918,
+          3111.6816,
+          15912.613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104638,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3296.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104639,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3735.5327,
+          3295.593,
+          15900.155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104640,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3946.7417,
+          3295.593,
+          15900.155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104641,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3690.4612,
+          3309.8818,
+          15891.518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104642,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3073.5781,
+          2934.359,
+          15890.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104643,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3328.2705,
+          2934.359,
+          15890.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104644,
+        "id": "in_hlaalu_hall_rail",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3168.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104645,
+        "id": "in_hlaalu_hall_rail",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3168.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104646,
+        "id": "in_hlaalu_hall_rail",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3168.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104647,
+        "id": "light_de_lantern_03_200",
+        "temporary": true,
+        "translation": [
+          3779.9526,
+          2987.8176,
+          15644.94
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104648,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3785.3403,
+          2989.5276,
+          15663.421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104649,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3210.7036,
+          3245.9067,
+          15556.671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104650,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3008.1643,
+          3535.3748,
+          15556.671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104651,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3331.2566,
+          3620.2114,
+          15556.671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104652,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3550.2695,
+          3572.4268,
+          16175.149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104653,
+        "id": "light_de_lantern_03_200",
+        "temporary": true,
+        "translation": [
+          3396.054,
+          3042.2595,
+          16157.395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104654,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          3536.8062,
+          3617.1138,
+          15901.702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4685855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104655,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3530.855,
+          3611.213,
+          15919.457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104656,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          3335.1533,
+          3204.4573,
+          15901.702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.968584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104657,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3328.8457,
+          3209.9763,
+          15919.457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104658,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          3269.5564,
+          3637.6494,
+          15901.702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.968584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104659,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3263.2488,
+          3643.1685,
+          15919.457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104660,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3354.5266,
+          3408.5247,
+          16069.111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2500002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104661,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3402.8606,
+          3047.1482,
+          16175.149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104662,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          3548.213,
+          3564.3022,
+          16157.395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104663,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3457.2302,
+          3242.253,
+          15557.312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104664,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          3893.5642,
+          3495.088,
+          15512.677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4831876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104665,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3007.09,
+          3048.3909,
+          16069.111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4500005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104666,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          3869.971,
+          2988.78,
+          16009.3545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 100
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104667,
+        "id": "light_de_lantern_08_177_01",
+        "temporary": true,
+        "translation": [
+          3315.7017,
+          3358.869,
+          16420.26
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104668,
+        "id": "light_de_lantern_08_177_01",
+        "temporary": true,
+        "translation": [
+          3578.8572,
+          3361.4214,
+          16420.26
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104669,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3321.3296,
+          3358.3457,
+          16438.74
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 104670,
+        "id": "bk_yellowbook426",
+        "temporary": true,
+        "translation": [
+          3800.879,
+          2988.261,
+          16014.329
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1331856
+        ],
+        "owner": "Orvas Dren Druglord",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Plantación Dren, Villa de Dren",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 40
+    },
+    "points": [
+      {
+        "location": [
+          3343,
+          3083,
+          16197
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3453,
+          3074,
+          16197
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3350,
+          3283,
+          16197
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3841,
+          3296,
+          15948
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3845,
+          3100,
+          15941
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3828,
+          3548,
+          15941
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3328,
+          3546,
+          15941
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3090,
+          3537,
+          15941
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3319,
+          3046,
+          15944
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3085,
+          3046,
+          15941
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3436,
+          3038,
+          15941
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3844,
+          3050,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4119,
+          3043,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3842,
+          3535,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3591,
+          3546,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3583,
+          3305,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3338,
+          3305,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3340,
+          3570,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3084,
+          3544,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3086,
+          3290,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3060,
+          3039,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3188,
+          3023,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3573,
+          3038,
+          15429
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3845,
+          3042,
+          15432
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3841,
+          3326,
+          15432
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3602,
+          3329,
+          15429
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3778,
+          3505,
+          15429
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3602,
+          3531,
+          15429
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3228,
+          3543,
+          15429
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3074,
+          3479,
+          15432
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3106,
+          3321,
+          15432
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3075,
+          3286,
+          15941
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2964,
+          3303,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2892,
+          3018,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3630,
+          3298,
+          16005
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3588,
+          3555,
+          15941
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3196,
+          3288,
+          15941
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3593,
+          3055,
+          15781
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3842,
+          3298,
+          15685
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3317,
+          3044,
+          15557
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYZQQAAkcRFRA7nAMAAAAAAKwoSju4ygVEBkZMAXdvSyG2SRXK5EneI5C7xz2Yt8tZw3HGQnFE4uudwzmFqxtuOSFdgwYXPBPwwD8BHQBTy3K1fHcj8bD5PjazN7JMTT6Q2UuWnfl+ZrZiBMh6ZtYrWd/M+qhMQWIz83vJYmbWL/mAVGDDmXmtZN1l9pLlBro="
+  }
+]

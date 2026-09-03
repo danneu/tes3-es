@@ -1,0 +1,174 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "contratar un explorador",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1911356352752820007",
+    "prev_id": "",
+    "next_id": "31046653311261338",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athellor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesito que investigues los lugares antiguos de Solstheim. Túmulos funerarios, piedras en pie, esa clase de cosas. ¿Quién sabe la información que pueden aportar? Aquí tienes 200 monedas para gastos de viaje, equipamiento, o cualquier otra cosa que necesites. Si encuentras alguna prueba concluyente de la existencia de Falmer, tráemela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition 10\r\nplayer->additem \"gold_001\" 200\r\nJournal \"BM_Falmer\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31046653311261338",
+    "prev_id": "1911356352752820007",
+    "next_id": "39182989713099575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athellor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, eso ES decepcionante. Escuchaste con tanta atención mi historia, que pensé que ibas a ayúdame. Bueno, vale. Si cambias de opinión, ya sabes donde estoy. A no ser, claro está, que encuentre a alguien que esté interesado. Buenos días, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -20\r\nJournal \"BM_Falmer\" 40\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "39182989713099575",
+    "prev_id": "31046653311261338",
+    "next_id": "165517272108861004",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athellor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Escucha, %PCName... Pareces ser una persona competente. ¡Y escuchaste educadamente a mis divagaciones! ¿Te interesaría ayudarme en mi investigación? Necesito alguien que me ayude explorando e investigando. Te pagaré, por supuesto, con algo de oro por adelantado. ¿Qué te parece?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Falmer",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Falmer",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Parece interesante, Athellor. ¿Qué tendría que hacer?\" 1 \"Me temo que no, Athellor. Tengo cosas más importantes que hacer.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "165517272108861004",
+    "prev_id": "39182989713099575",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athellor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya he contratado a un explorador: tú. Y ahora, por favor, pongámonos en marcha. Estoy ansioso por echarles un ojo a las pruebas que puedas encontrar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Falmer",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Falmer",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

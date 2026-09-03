@@ -1,0 +1,76 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        11,
+        -12
+      ]
+    },
+    "region": "Azura's Coast Region",
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 225387,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          94665.18,
+          -95818.31,
+          288.172
+        ],
+        "rotation": [
+          5.982989,
+          0.19896753,
+          2.8832839
+        ],
+        "destination": {
+          "translation": [
+            4000.7654,
+            4546.0635,
+            246.982
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.8797932
+          ],
+          "cell": "Naufragio Preludio, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 225388,
+        "id": "Ex_DE_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          95016.12,
+          -96727.734,
+          129.65192
+        ],
+        "rotation": [
+          5.982989,
+          0.19896753,
+          2.8832839
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            4152.029,
+            4293.1313,
+            134.29286
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.0839968
+          ],
+          "cell": "Naufragio Preludio, Camarote"
+        }
+      }
+    ]
+  }
+]

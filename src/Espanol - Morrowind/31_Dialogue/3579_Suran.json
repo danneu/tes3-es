@@ -1,0 +1,224 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Suran",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2058725008273927969",
+    "prev_id": "",
+    "next_id": "11514224612669130081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está en la orilla norte del Lago Masobi, en la esquina noroeste de las Islas Ascadian. Puedes ir allí yendo al este desde Pelagiad y por el lado norte de la Plantación Dren, siguiendo los caminos hacia el este hasta que llegues a Suran, o puedes coger un Zancador de Ciénagas desde Molag Mar o Vivec.",
+    "filters": [],
+    "script_text": "ShowMap Suran\r\n;Nileno for quest"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11514224612669130081",
+    "prev_id": "2058725008273927969",
+    "next_id": "2263148461362419329",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un concurrido puerto en la orilla norte del Lago Masobi, en la esquina noroeste de las Islas Ascadian. Puedes llegar allí yendo al este desde Pelagiad y bordeando el lado norte de la Plantación Dren, siguiendo los caminos hacia el este hasta que alcances Suran. También puedes coger un Zancador de Ciénagas hasta allí desde Molag Mar o Vivec.",
+    "filters": [],
+    "script_text": "ShowMap Suran\r\n;Nileno for quest"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2263148461362419329",
+    "prev_id": "11514224612669130081",
+    "next_id": "11919185251934719304",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Suran es un pueblo mercantil en el Lago Masobi, pasarela a los lagos, granjas y plantaciones de la región de las Islas Ascadian. Los peregrinos que visitan los lugares de peregrinaje del Templo de los Campos de Kummu y el Santuario de Molag Bal se alojan en Suran. Suran provee de comida y servicios a los granjeros y dueños de plantaciones de Islas Ascadian, las ricas tierras al sur y oeste de Suran. En este lugar de lagos e islas los viajeros necesitan caminar sobre el agua, levitar o ser buenos nadadores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Suran\r\n;Suran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11919185251934719304",
+    "prev_id": "2263148461362419329",
+    "next_id": "145671177717527496",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Suran es una villa agrícola en la esquina nordeste de la fértil región de las Islas Ascadian. Dos lugares de peregrinaje están cerca: los Campos de Kummu y el Santuario de Molag Bal.",
+    "filters": [],
+    "script_text": "ShowMap Suran\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "145671177717527496",
+    "prev_id": "11919185251934719304",
+    "next_id": "2053114457131932301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Suran es una villa agrícola en la esquina nordeste de la fértil región de las Islas Ascadian. Dos lugares de peregrinaje están cerca: los Campos de Kummu y el Santuario de Molag Bal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Suran\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2053114457131932301",
+    "prev_id": "145671177717527496",
+    "next_id": "29004220062364425351",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Suran es una villa agrícola en la esquina nordeste de la fértil región de las Islas Ascadian. Dos lugares de peregrinaje están cerca: los Campos de Kummu y el Santuario de Molag Bal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Suran\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29004220062364425351",
+    "prev_id": "2053114457131932301",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Suran es una villa agrícola en la esquina nordeste de la fértil región de las Islas Ascadian. Dos lugares de peregrinaje están cerca: los Campos de Kummu y el Santuario de Molag Bal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Suran\r\n;scout; savant;"
+  }
+]

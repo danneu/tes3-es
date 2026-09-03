@@ -1,0 +1,1150 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Favor",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1427024818124768213",
+    "prev_id": "266351095457551500",
+    "next_id": "21620292953016531237",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes pensar que yo soy idiota, %PCRace. ¡Como si tú fueses capaz de reunir un conjunto de armadura daédrica! ¿Te crees muy bromista no? Bueno, ¡yo te enseñaré a reírte de mí! Sólo espera, %PCName. ¡¡¡Te vas a enterar, cuando menos lo esperes!!!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 16
+        }
+      }
+    ],
+    "script_text": "Journal MS_Natural 10\r\nStartScript GaenorTimer\r\nsetdisposition 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21620292953016531237",
+    "prev_id": "1427024818124768213",
+    "next_id": "1077923272908815004",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Disculpa, ¿Qué? Oh, venga. ¡Mírate! ¡Estoy seguro de que tienes un escondite de lleno de armas de ébano en algún lugar! ¡Probablemente tengas tu propia mina de ébano! Sé que te sobra, ¡así que dame!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "Choice: \"Bien, toma.\" 14 \"He dicho que no.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1077923272908815004",
+    "prev_id": "21620292953016531237",
+    "next_id": "26515240481753828440",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya. Qué gran espada. He tenido algunas espadas durante mi vida, pero esta... esta es exquisita. De acuerdo, es claro que tienes algunas conexiones. ¿Qué te parece conseguirme, mi gran camarada, una juego completo de armadura daédrica? Estoy seguro de que hay suficientes por ahí como para que puedas encontrarla, y traérmela. ¿Qué dices?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "ebony shortsword",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"ebony shortsword\" 1\r\nChoice: \"Claro, lo haré.\" 16 \"No, no lo creo.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26515240481753828440",
+    "prev_id": "1077923272908815004",
+    "next_id": "24729302372747010443",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué?, ¿no la tienes? ¡Entonces no me ofrezcas algo que no tienes! Silencio. Hay alguien. Pero escucha. No necesito tanto esa espada, así que no pasa nada. Lo que me vendría muy bien es un conjunto completo de armadura daédrica. Estoy seguro de que tienes alguna extra por ahí, ¿verdad? ¿O podrías desenterrar alguna? ¿Qué me dices, %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "ebony shortsword",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Claro, me pongo a ello.\" 16 \"No. Lo siento.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24729302372747010443",
+    "prev_id": "26515240481753828440",
+    "next_id": "19686209801618223790",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te crees que soy tan estúpido? Nadie va por ahí con un millón en oro encima; ¡eso es ridículo! ¡No soportaré este tipo de paternalismo! ¡NO PERMITIRÉ QUE SE BURLEN DE MÍ! Ya verás, %PCName. TODOS lo veréis. ¡Te vas a enterar!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      }
+    ],
+    "script_text": "Journal MS_Natural 10\r\nStartScript GaenorTimer\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19686209801618223790",
+    "prev_id": "24729302372747010443",
+    "next_id": "33095906142065911",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No?....   ¿NO? ¡Tú no me dices \"no\" a mí! ¡NADIE DICE \"NO\" a GAENOR! Oh, no te pienses que me olvidaré de esto. Me acordaré de ti, %PCRace, y te lo haré pagar. ¡Te lo prometo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      }
+    ],
+    "script_text": "Journal MS_Natural 10\r\nStartScript GaenorTimer\r\nsetdisposition 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "33095906142065911",
+    "prev_id": "19686209801618223790",
+    "next_id": "15591283942662814665",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy hablando el mismo idioma, ¿de acuerdo? Quiero decir, ¿entiendes lo que digo? Bueno, ¿entonces por qué parece que no puedes entender que necesito el dinero? ¡Dámelo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": "Choice: \"Bien, tómalo.\" 5 \"No. Y deja de pedirlo.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15591283942662814665",
+    "prev_id": "33095906142065911",
+    "next_id": "2235218479785929814",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? Espera - intentémoslo otra vez. Necesito diez mil piezas de oro. Vas a dármelas, ¿de acuerdo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice: \"Oh, sí. Aquí las tienes.\" 9 \"No. Lo siento.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2235218479785929814",
+    "prev_id": "15591283942662814665",
+    "next_id": "6718108301769924924",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé ni que decir. Nunca seré capaz de devolverte este favor. Me has devuelto la fe en el mundo, %PCName. Y vaya, ¡tienes tanto dinero! Apuesto a que tienes un millón en oro. De hecho, ¡apuesto a que tienes diez millones! ¡Debes ser el %PCRace con más dinero de toda la historia! Deberías darme un millón, ¿no crees? ¡Así los dos seríamos millonarios!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "GreaterEqual",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 10000
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"gold_001\" 10000\r\nStartScript GetPCGold\r\nChoice: \"Claro. Toma.\" 13 \"Ni hablar.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6718108301769924924",
+    "prev_id": "2235218479785929814",
+    "next_id": "20718143721639116037",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ya veo. Crees que todo esto es una especie de chiste. Ofrecerme dinero que no tienes. Bueno, no se reirán de mí. ¿ME OYES? ¡No me quedaré callado mientras se ríen de mí! Te vas a enterar, %PCRace. ¡Ya verás quien es el último en reír!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "Less",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 100000
+        }
+      }
+    ],
+    "script_text": "Journal MS_Natural 10\r\nStartScript GaenorTimer\r\nsetdisposition 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20718143721639116037",
+    "prev_id": "6718108301769924924",
+    "next_id": "29910251821498311074",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te carcome la avaricia o qué? Ahora en serio, ¿no puedes desprenderte de cien piezas de oro? Alguna vez he regalado diez veces más que eso; ¡cien piezas de oro no es nada! Venga, en serio, ¡dámelas de una vez!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "Choice: \"Bien. Toma.\" 3 \"No es que no.\" 12\r\nmoddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29910251821498311074",
+    "prev_id": "20718143721639116037",
+    "next_id": "2523348661641021446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ja ja. Menudo fallo de comunicación tenemos aquí, ¿no? Veo que no me hago entender. Deja que lo intente de nuevo una última vez, ¿de acuerdo? Son diez piezas de oro. Sé que las tienes. No las echarás en falta. ¡Las necesito más que tú! Dámelas, ¿de acuerdo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "Choice: \"Bien, toma.\" 1 \"No. Y no va en broma.\" 12\r\nmoddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2523348661641021446",
+    "prev_id": "29910251821498311074",
+    "next_id": "2241912665309717701",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, venga. Hemos llegado muy lejos con esto. Ya has demostrado tener una gran generosidad; ¿por qué no dar ese último paso para impresionarme de verdad? No te estoy pidiendo que me des a tu primogénito... En serio. Piénsalo un momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "Choice: \"Bueno, de acuerdo.\" 5 \"No, y lo digo en serio.\" 11\r\nmoddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2241912665309717701",
+    "prev_id": "2523348661641021446",
+    "next_id": "9667147082712717734",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Vaya! No tienes ni idea de lo que esto significa para mí, %PCName. ¡Nunca he tenido tanto oro en toda mí vida! Bueno, diablos. Tienes dinero de sobra, ¿no es así? Apuesto a que podrías deshacerte de otras 10000 piezas de oro, ¿a que sí? Venga. Sé que las tienes. ¡Pásamelas!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "GreaterEqual",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"gold_001\" 1000\r\nStartScript GetPCGold\r\nChoice: \"De acuerdo, aquí las tienes.\" 9 \"Ni hablar.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9667147082712717734",
+    "prev_id": "2241912665309717701",
+    "next_id": "164070102684613596",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm, no parece que tengas tanto. Bueno, no soy tan maniático. simplemente cogeré un sable corto de ébano. ¿Tienes uno para darme?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "Less",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "Choice: \"De acuerdo, aquí la tienes.\"  14 \"Ni hablar.\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "164070102684613596",
+    "prev_id": "9667147082712717734",
+    "next_id": "9350226882929132340",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ejem. Emm, quizá no esté siendo claro. Lo que intento decir es que de verdad que apreciaría si pudieras ayudarme un poco. Sólo son cien piezas de oro. Estoy seguro de que las tienes, y de que ni siquiera las echarás en falta. Venga. De verdad. ¡Ayúdame!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Choice: \"De acuerdo, aquí las tienes.\" 3 \"No, de verdad. Va en serio.\" 8\r\nmoddisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9350226882929132340",
+    "prev_id": "164070102684613596",
+    "next_id": "184559762346714804",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres alguien de verdad, %PCName. ¡Veo que vamos ha salir de esta famosos! De acuerdo, seré directo. Si pudieras darme otras, oh, mil piezas de oro o así. Has sido tan amable conmigo, y está claro que tienes el dinero...  Sólo un poco más de ayuda, eso es todo lo que pido. Lo harás, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "GreaterEqual",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"gold_001\" 100\r\nStartScript GetPCGold\r\nChoice: \"De acuerdo. Aquí tienes.\" 5 \"No, eso es demasiado. Lo siento.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "184559762346714804",
+    "prev_id": "9350226882929132340",
+    "next_id": "1749437732779125280",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me encanta que quieras ayudar, ¿pero no tienes esa cantidad? ¿Es ésto así? Hmm. Bueno, quizá podamos pensar en otro tipo de trato. ¿Tienes, que sé yo, un bonito sable corto de ébano para darme? Quiero decir, eso sería más de cincuenta piezas de oro, lo sé, pero solucionaría todos mis problemas. ¿Qué opinas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "Less",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice: \"De acuerdo, toma.\" 14 \"No, no lo creo.\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1749437732779125280",
+    "prev_id": "184559762346714804",
+    "next_id": "2076874752574127188",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes la seguridad de eso? Quiero decir, mírate, es obvio que eres un %PCRace con recursos. Imagino que ni siquiera te enterarías de que te falta esa cantidad de dinero. Piénsalo unos segundos. Piensa en cuanto significaría para mí, en la enorme ayuda que sería.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice: \"Bueno, de acuerdo. Toma.\" 1 \"No, de verdad que no.\" 7\r\nmoddisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2076874752574127188",
+    "prev_id": "1749437732779125280",
+    "next_id": "1821522740927813172",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Espléndido! En verdad lo aprecio, y debo decir, que eres un alma caritativa. De hecho, ya que estamos charlando y nos llevamos tan bien, ¿crees que puedes darme otras cien? Estoy seguro de que podré devolvértelas en unos pocos días. Siempre he tenido una suerte tremenda el lo que se refiere a estas cosas. Así, ¿qué dices?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "GreaterEqual",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"gold_001\" 50\r\nStartScript GetPCGold\r\nChoice: \"Supongo que sí.\" 3 \"No, no lo creo. Lo siento.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1821522740927813172",
+    "prev_id": "2076874752574127188",
+    "next_id": "1225621782201019766",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me encanta que quieras ayudar, ¿pero no tienes esa cantidad? ¿Es ésto así? Hmm. Bueno, quizá podamos pensar en otro tipo de trato. ¿Tienes, que sé yo, una bonita sable corto ébano para darme? Quiero decir, eso es más de cincuenta piezas de oro, lo sé, pero solucionaría todos mis problemas. ¿Qué opinas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "Less",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice: \"De acuerdo, aquí tienes.\"  14 \"Ni hablar.\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1225621782201019766",
+    "prev_id": "1821522740927813172",
+    "next_id": "16126113032611217218",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me alegra que lo preguntes. Como te habrás dado cuenta, no estoy en mi mejor momento. Estoy un poco, como decirlo, bajo de suerte, lo cual, si me permites que te lo diga, no es normal en mí. De todos modos, estoy buscando reunir un pequeño capital que me permita que volver a empezar una vida aquí en Mournhold - acabo de llegar también - y pensé que quizá tú podrías ser capaz de ayudarme. Creo que podrías darme, digamos, ¿cincuenta piezas de oro?",
+    "filters": [],
+    "script_text": "Choice: \"Claro, porque no.\" 1 \"No, no lo creo. Lo siento.\" 2\r\nStartScript GetPCGold"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16126113032611217218",
+    "prev_id": "1225621782201019766",
+    "next_id": "20109703929214667",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo más favores que pedirte, %PCName. Has hecho más que suficiente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 170
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20109703929214667",
+    "prev_id": "16126113032611217218",
+    "next_id": "31347164141689419920",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por auxiliarme, %PCName. Me temo que hay más trabajo serio por hacer, ahora que he averiguado que la Plaga Carmesí está detrás de todo esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31347164141689419920",
+    "prev_id": "20109703929214667",
+    "next_id": "69713042325132634",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo sé, lo sé. Es una tarea. Te pido disculpas, pero debe hacerse.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "69713042325132634",
+    "prev_id": "31347164141689419920",
+    "next_id": "3270259621624513081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que no suene a una imposición, pero hay otro individuo enfermo que necesita curación. Athelyn Malas está afuera, en el jardín del Templo; los Recusadores no le dejarán entrar. Han visto un aumento de la gente que pide curación al Templo, y temo que concederle acceso sólo extenderá la enfermedad que quiera que porte. ¿Puedes llevarle una poción de Curar Enfermedad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3270259621624513081",
+    "prev_id": "69713042325132634",
+    "next_id": "3019210122399819207",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por llevar la poción, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3019210122399819207",
+    "prev_id": "3270259621624513081",
+    "next_id": "467429055423419646",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si pudieras entregarle esa poción, %PCName, te lo agradecería muchísmo. La cosa está tan liada por aquí que yo simplemente no puedo hacerlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "467429055423419646",
+    "prev_id": "3019210122399819207",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Bueno. No es mucho en realidad. En realidad es un simple reparto que hay que hacer. Geon Auline informó de que estaba enfermo a comienzos de semana, pero se niega a venir al Templo a por curación. Un sinsentido más entre los muchos que tiene. De todos modos, si no viene a nosotros, entonces tenemos que tomar la iniciativa e ir a él. ¿Le llevarás está poción de Curar Enfermedad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PlagueActivate",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

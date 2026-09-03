@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "puede alcanzarse",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13275126611408728289",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Comprendo. Tú, también, eres una especie de nómada. Entonces mandaré un mensaje a este amigo tuyo, Caius Cosades. Conozco el club del Muro Sur y a su propietario, Bacola Closcius, y mandaré un mensaje a través de él a tu amigo Caius acerca de la localización actual del campamento Urshilaku.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 31
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

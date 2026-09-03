@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "raíz de bulbo de corcho",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30255250301318815941",
+    "prev_id": "",
+    "next_id": "2288830922624716942",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los árboles de bulbo de corcho son cultivados por sus duras y fibrosas raíces que tienen modestas propiedades mágicas. En Vvardenfell la raíz de bulbo de corcho se utiliza en lugar de la madera, ya que los árboles no crecen en tan desapacible medio ambiente. El bulbo de corcho donde mejor crece es en las Islas Ascadian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2288830922624716942",
+    "prev_id": "30255250301318815941",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los árboles de bulbo de corcho son cultivados por sus duras y fibrosas raíces que tienen modestas propiedades mágicas. En Vvardenfell la raíz de bulbo de corcho se utiliza en lugar de la madera, ya que los árboles no crecen en tan desapacible medio ambiente. El bulbo de corcho donde mejor crece es en las Islas Ascadian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist"
+  }
+]

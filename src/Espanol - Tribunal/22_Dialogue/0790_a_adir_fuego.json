@@ -1,0 +1,116 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "añadir fuego",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25944178841732031948",
+    "prev_id": "",
+    "next_id": "2933617991132817912",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dwarven ghost_radac",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso ya lo hemos hecho. ¡Presta atención!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2933617991132817912",
+    "prev_id": "25944178841732031948",
+    "next_id": "268003201103871266",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dwarven ghost_radac",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo haremos cuando me traigas el Alquitrán de Pyroil. ¿Exactamente que es lo que no entiendes? Oh... ya veo. Si tu diosa hubiera querido que tuvieras ese Alquitran de Pyroil, ¡hubiese hecho que apareciera aquí mismo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "268003201103871266",
+    "prev_id": "2933617991132817912",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dwarven ghost_radac",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, si eso es todo lo que quieres hacer... No necesitas un místico, granuja. Puedo encargarme de eso por ti. Aunque necesitaremos algo de Alquitran de Pyroil. Solía tener algo por aquí... pero eso fue hace mucho tiempo. Puedes encontrar en las cuevas inferiores de Norenen-dur, en la ciudadela de Myn Dhrur. Es una vieja ruina más abajo de Bamz-Amschend. Joder, nadie es feliz con una simple hoja que atraviese hueso... se necesitan efectos especiales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": "Journal TR_Blade 75"
+  }
+]

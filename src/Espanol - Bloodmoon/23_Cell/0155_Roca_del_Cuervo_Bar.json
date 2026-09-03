@@ -1,0 +1,7309 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Roca del Cuervo, Bar",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1449758,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        22,
+        32,
+        21,
+        0
+      ],
+      "sunlight_color": [
+        11,
+        12,
+        17,
+        0
+      ],
+      "fog_color": [
+        30,
+        31,
+        22,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 2190,
+        "id": "athellor",
+        "temporary": false,
+        "translation": [
+          129.44519,
+          -220.75647,
+          62.502213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2191,
+        "id": "Seler Favelnim",
+        "temporary": false,
+        "translation": [
+          301.54178,
+          179.14116,
+          75.85466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2192,
+        "id": "Afer Flaccus",
+        "temporary": false,
+        "translation": [
+          -409.72455,
+          -562.3182,
+          78.055435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2193,
+        "id": "Alcedonia Amnis",
+        "temporary": false,
+        "translation": [
+          538.43604,
+          568.4099,
+          80.60366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2194,
+        "id": "Unel Lloran",
+        "temporary": false,
+        "translation": [
+          -70.304,
+          520.0311,
+          90.34851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2195,
+        "id": "Ex_colony_bardoor",
+        "temporary": false,
+        "translation": [
+          610.8714,
+          1.6000831,
+          60.981636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -196393.27,
+            161635.97,
+            949.9713
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2196,
+        "id": "Rent_colony_door",
+        "temporary": false,
+        "translation": [
+          -7.670197,
+          -551.66315,
+          334.2461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "lock_level": 30
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2197,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          1111.7152,
+          120.83214,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2198,
+        "id": "BM_colony_bar-inn01.NIF",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2199,
+        "id": "light_logpile_177",
+        "temporary": true,
+        "translation": [
+          -324.57178,
+          590.5171,
+          122.44506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2200,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          337.8452,
+          655.6354,
+          237.15434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2201,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          265.72302,
+          643.45575,
+          237.54562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2202,
+        "id": "furn_com_rm_winerack",
+        "temporary": true,
+        "translation": [
+          79.98258,
+          686.2046,
+          142.42628
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          3.141592
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2203,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          62.715237,
+          677.0707,
+          191.51355
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2204,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          77.37283,
+          680.7732,
+          73.417076
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2205,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          42.932934,
+          684.0393,
+          98.16412
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2206,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          62.274155,
+          678.37897,
+          73.04159
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2207,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          117.18415,
+          683.2927,
+          204.15709
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2208,
+        "id": "p_restore_health_q",
+        "temporary": true,
+        "translation": [
+          58.710636,
+          685.211,
+          85.709305
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2209,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          60.913574,
+          675.6765,
+          139.03847
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2210,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          81.821815,
+          681.05334,
+          148.66692
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2211,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          98.29301,
+          683.9829,
+          187.76668
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2212,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          44.62775,
+          683.5117,
+          202.6558
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2213,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          98.14214,
+          683.9734,
+          162.29787
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2214,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          117.14679,
+          677.67896,
+          73.417076
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2215,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          177.77264,
+          683.75195,
+          124.37308
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2216,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          196.32089,
+          683.9734,
+          162.29787
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2217,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          142.8065,
+          683.5117,
+          202.6558
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2218,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          159.96701,
+          683.4391,
+          165.12724
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2219,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          196.47176,
+          683.9829,
+          187.76668
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2220,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          180.00058,
+          681.05334,
+          148.66692
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2221,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          214.52986,
+          683.16223,
+          152.64952
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2222,
+        "id": "p_restore_health_q",
+        "temporary": true,
+        "translation": [
+          195.86423,
+          687.89124,
+          85.868195
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2223,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          215.36287,
+          683.2927,
+          75.78876
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2224,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          139.79051,
+          683.98303,
+          73.50325
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2225,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          141.11168,
+          684.0393,
+          98.16412
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2226,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          196.58162,
+          679.4021,
+          111.86273
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2227,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          178.16159,
+          682.74,
+          101.74106
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2228,
+        "id": "furn_com_rm_winerack",
+        "temporary": true,
+        "translation": [
+          178.16135,
+          686.2046,
+          142.42628
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          3.141592
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2229,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          77.766235,
+          678.4789,
+          98.47083
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2230,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          41.611767,
+          683.98303,
+          73.50325
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2231,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          97.28321,
+          676.6082,
+          86.78244
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2232,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          -57.445408,
+          -916.7405,
+          252.37653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2233,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          336.5767,
+          574.6265,
+          237.15434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2234,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          329.19498,
+          468.56732,
+          120.21181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2235,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          337.8452,
+          655.6354,
+          125.09637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2236,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          336.5767,
+          574.6265,
+          125.77733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2237,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          -57.445408,
+          -916.7405,
+          126.50537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2238,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -85.19247,
+          -348.42896,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2239,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -64.962135,
+          -396.88443,
+          82.41273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2240,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          -67.73844,
+          -351.43365,
+          92.61836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2241,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -60.015667,
+          -298.56006,
+          82.41272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2242,
+        "id": "furn_com_rm_stool_01",
+        "temporary": true,
+        "translation": [
+          19.160154,
+          -352.6003,
+          82.37314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2243,
+        "id": "furn_com_rm_stool_01",
+        "temporary": true,
+        "translation": [
+          -259.2838,
+          -347.48932,
+          82.37314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2244,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -337.7142,
+          -293.64734,
+          82.41272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2245,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          -345.27255,
+          -347.60413,
+          92.61836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2246,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -347.90964,
+          -402.90955,
+          82.41273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2247,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -365.4275,
+          -342.95862,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2248,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -401.40793,
+          -318.6787,
+          122.1755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.512391
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2249,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -397.1577,
+          -331.14328,
+          122.333336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2250,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -509.45132,
+          -129.77394,
+          265.41925
+        ],
+        "rotation": [
+          0.0,
+          4.9741883,
+          0.0
+        ],
+        "scale": 2.0,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2251,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -322.6149,
+          -131.8204,
+          139.54214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7123902
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2252,
+        "id": "furn_com_rm_stool_01",
+        "temporary": true,
+        "translation": [
+          -267.4316,
+          -150.5336,
+          82.37314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2253,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -345.1613,
+          -103.30483,
+          82.41272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2254,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          -349.02158,
+          -147.7341,
+          92.61836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2255,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -352.62003,
+          -203.21649,
+          82.41273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2256,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -396.82495,
+          -149.02519,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2257,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -355.33102,
+          -158.74414,
+          122.1755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2258,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -396.23148,
+          -127.97836,
+          122.333336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2292042
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2259,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -354.5721,
+          -174.36635,
+          123.15002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2260,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -100.80253,
+          -149.85791,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2261,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -84.70933,
+          -206.44753,
+          82.41273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2262,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          -87.0514,
+          -156.96864,
+          92.61836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2263,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -80.33312,
+          -108.109436,
+          82.41272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2264,
+        "id": "furn_com_rm_stool_01",
+        "temporary": true,
+        "translation": [
+          -0.15283251,
+          -158.1353,
+          82.37314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2265,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -140.30919,
+          -151.51013,
+          139.54214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7123902
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2266,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -117.367424,
+          -162.4998,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2267,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -101.146065,
+          -163.5239,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2268,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -117.02389,
+          -148.83382,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2269,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -327.37042,
+          -333.67093,
+          139.54214
+        ],
+        "rotation": [
+          3.1415932,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2270,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -115.72779,
+          -349.73193,
+          138.568
+        ],
+        "rotation": [
+          3.1415932,
+          3.1415927,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2271,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -288.14075,
+          -349.15073,
+          138.568
+        ],
+        "rotation": [
+          3.1415932,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2272,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -100.8993,
+          -349.783,
+          138.568
+        ],
+        "rotation": [
+          3.1415932,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2273,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -128.24803,
+          -339.88086,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2274,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -85.62156,
+          -364.00568,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2275,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -127.07055,
+          -354.12643,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2276,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -69.15743,
+          -343.5011,
+          139.54214
+        ],
+        "rotation": [
+          3.1415932,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2277,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -350.80527,
+          -126.24957,
+          123.15002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2278,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -353.92297,
+          -140.30371,
+          122.1755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2279,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -383.7535,
+          -174.26167,
+          123.15002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2280,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -378.62958,
+          -125.44973,
+          123.15002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2281,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -356.38873,
+          -149.1696,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2282,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -382.7238,
+          -147.22731,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2283,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -338.78717,
+          -148.57915,
+          127.664406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2284,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -380.15198,
+          -141.31749,
+          122.1755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2285,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -379.99786,
+          -156.82414,
+          122.1755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2286,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -353.42932,
+          -620.1241,
+          99.99399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.468707
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2287,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -274.74255,
+          -604.4001,
+          99.99399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.68591404
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2288,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -351.7958,
+          -703.00775,
+          99.99399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8687062
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2289,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -272.27048,
+          -699.5617,
+          99.99399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1855206
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2290,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -447.88602,
+          -890.25934,
+          147.51833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6859384
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2291,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -286.43555,
+          -620.7655,
+          120.58428
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2292,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -289.97833,
+          -691.0747,
+          120.58429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1853985
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2293,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -302.74728,
+          -701.4494,
+          120.04924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831862
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2294,
+        "id": "furn_com_rm_table_03",
+        "temporary": true,
+        "translation": [
+          -315.8777,
+          -657.2204,
+          91.46818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2295,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -275.58084,
+          -685.4827,
+          119.7676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3000007
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2296,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -275.19165,
+          -674.4696,
+          119.609764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2297,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -417.5679,
+          -942.9581,
+          168.35757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2298,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -298.7483,
+          -610.82166,
+          119.7676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.102212
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2299,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -297.95575,
+          -634.84796,
+          119.60977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2300,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -268.4251,
+          -633.9425,
+          120.04924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2853985
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2301,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          834.7065,
+          730.9172,
+          184.85951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22920465
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2302,
+        "id": "furn_com_rm_barstool",
+        "temporary": true,
+        "translation": [
+          720.819,
+          417.44287,
+          90.42993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2303,
+        "id": "furn_com_rm_barstool",
+        "temporary": true,
+        "translation": [
+          490.38602,
+          404.4009,
+          90.42993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2304,
+        "id": "furn_com_rm_barstool",
+        "temporary": true,
+        "translation": [
+          572.52606,
+          410.26337,
+          90.42993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2305,
+        "id": "furn_com_rm_barstool",
+        "temporary": true,
+        "translation": [
+          649.40344,
+          418.4494,
+          90.42993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2306,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -346.08276,
+          -689.33856,
+          120.58429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1853985
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2307,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -357.5431,
+          -678.687,
+          120.04924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.268584
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2308,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -333.9688,
+          -701.97174,
+          119.7676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.585398
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2309,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -326.83527,
+          -705.72437,
+          119.609764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.568585
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2310,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          834.8597,
+          701.89496,
+          184.807
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2311,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          -70.316986,
+          693.03705,
+          126.50537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2312,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          -70.316986,
+          693.03705,
+          252.37653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2313,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          -240.73201,
+          -916.7405,
+          126.50537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2314,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          -240.73201,
+          -916.7405,
+          252.37653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2315,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          -148.26535,
+          -916.7405,
+          126.50537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2316,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          -148.26535,
+          -916.7405,
+          252.37653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2317,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -468.6005,
+          -179.44734,
+          406.29337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.511677
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2318,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -455.99307,
+          -710.2904,
+          362.03067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2319,
+        "id": "active_com_bed_04",
+        "temporary": true,
+        "translation": [
+          -380.3623,
+          -593.16064,
+          365.47366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2320,
+        "id": "com_chest_01",
+        "temporary": true,
+        "translation": [
+          -241.20122,
+          -592.77057,
+          350.84442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2321,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -403.3209,
+          -600.6456,
+          391.43823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.22,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2322,
+        "id": "com_closet_01_mclothes",
+        "temporary": true,
+        "translation": [
+          -411.34448,
+          -912.61456,
+          416.53043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2323,
+        "id": "furn_com_rm_shelf_01",
+        "temporary": true,
+        "translation": [
+          -203.36853,
+          -520.64044,
+          484.53522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2324,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          -172.00421,
+          -491.05045,
+          508.1463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2325,
+        "id": "furn_com_rm_shelf_01",
+        "temporary": true,
+        "translation": [
+          -146.54909,
+          -488.9474,
+          484.53522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2326,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          980.2746,
+          425.1807,
+          134.45312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707963
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2327,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          966.52606,
+          451.97626,
+          127.5806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.453982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2328,
+        "id": "com_hutch_01_misc",
+        "temporary": true,
+        "translation": [
+          970.6844,
+          204.16216,
+          144.54715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2329,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          961.98083,
+          486.67792,
+          127.5806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.453982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2330,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          988.3924,
+          208.15932,
+          199.47383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2331,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          987.17926,
+          255.17882,
+          199.47383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2332,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          985.7398,
+          238.455,
+          199.47383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2333,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          988.3793,
+          224.24855,
+          199.47383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2334,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          987.17926,
+          255.17882,
+          170.77983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2335,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          985.7398,
+          238.455,
+          170.77983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2336,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          988.3793,
+          224.24855,
+          170.77983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2337,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          988.3924,
+          208.15932,
+          170.77983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2338,
+        "id": "furn_com_rm_shelf_01",
+        "temporary": true,
+        "translation": [
+          -185.94122,
+          -233.08188,
+          484.53522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2339,
+        "id": "furn_com_rm_shelf_01",
+        "temporary": true,
+        "translation": [
+          -17.792246,
+          -885.02216,
+          484.53522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2340,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -409.05728,
+          -86.93356,
+          391.43823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.19,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2341,
+        "id": "active_com_bed_04",
+        "temporary": true,
+        "translation": [
+          -371.6184,
+          -85.24595,
+          365.47366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2342,
+        "id": "com_chest_01",
+        "temporary": true,
+        "translation": [
+          -232.45699,
+          -84.85591,
+          350.84442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2343,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -461.72946,
+          -196.57841,
+          362.03067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2344,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -409.89307,
+          -329.14938,
+          391.43823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "scale": 1.22,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2345,
+        "id": "active_com_bed_04",
+        "temporary": true,
+        "translation": [
+          -372.4542,
+          -327.46176,
+          365.47366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2346,
+        "id": "com_chest_01",
+        "temporary": true,
+        "translation": [
+          -233.29298,
+          -327.0717,
+          350.84442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2347,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -462.56525,
+          -438.79416,
+          362.03067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2348,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -500.58313,
+          355.94427,
+          255.88728
+        ],
+        "rotation": [
+          0.0,
+          5.183186,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2349,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -500.58313,
+          382.98923,
+          255.88728
+        ],
+        "rotation": [
+          0.0,
+          5.183186,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2350,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -500.58313,
+          409.9784,
+          255.88728
+        ],
+        "rotation": [
+          0.0,
+          5.183186,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2351,
+        "id": "com_cupboard_01_pos",
+        "temporary": true,
+        "translation": [
+          -499.02054,
+          381.70084,
+          217.92027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2352,
+        "id": "furn_com_rm_stool_01",
+        "temporary": true,
+        "translation": [
+          -484.5703,
+          387.05585,
+          82.37314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2353,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          506.19534,
+          704.9744,
+          106.54277
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000008
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2354,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          506.19534,
+          704.9744,
+          94.45531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831872
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2355,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          434.96097,
+          708.23,
+          102.995995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2356,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          656.1294,
+          730.1629,
+          94.36853
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2357,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          597.2408,
+          721.4342,
+          94.58205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2358,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -380.859,
+          -327.34872,
+          123.15002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2359,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -509.45132,
+          -382.0131,
+          265.41925
+        ],
+        "rotation": [
+          0.0,
+          4.9741883,
+          0.0
+        ],
+        "scale": 2.0,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2360,
+        "id": "com_hutch_01_misc",
+        "temporary": true,
+        "translation": [
+          -428.25586,
+          -909.791,
+          142.1249
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9707956
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2361,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          786.91943,
+          713.9515,
+          193.61754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10275278
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2362,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          814.5795,
+          725.5971,
+          184.85951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0999998
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2363,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -428.96002,
+          -925.6475,
+          138.7603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2364,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -415.82562,
+          -911.35333,
+          138.7603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2365,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -391.4125,
+          -938.27783,
+          138.7603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2366,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -404.5469,
+          -952.572,
+          138.7603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2367,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -437.2324,
+          -924.74243,
+          168.35757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2368,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -405.61212,
+          -922.4378,
+          138.7603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2369,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -418.74652,
+          -936.732,
+          138.7603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2370,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -427.0189,
+          -935.8269,
+          168.35757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2371,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -406.94897,
+          -959.8226,
+          168.35757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2372,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          969.2492,
+          167.63603,
+          147.87027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707963
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2373,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          443.18866,
+          731.6695,
+          193.05989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2374,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          459.2779,
+          731.68256,
+          193.05989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2375,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          428.9822,
+          729.03,
+          193.05989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2376,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          412.25842,
+          730.4694,
+          193.05989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2377,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          497.30502,
+          727.645,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2378,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          511.51147,
+          730.2845,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2379,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          527.60077,
+          730.29755,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2380,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          418.61713,
+          705.06384,
+          160.24579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2381,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          440.7058,
+          709.9683,
+          160.24579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2382,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          415.49298,
+          711.41504,
+          193.05989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2383,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          432.21677,
+          709.97565,
+          193.05989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2384,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          446.42322,
+          712.6151,
+          193.05989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2385,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          462.51245,
+          712.6282,
+          193.05989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2386,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          498.2018,
+          706.2213,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2387,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          512.40826,
+          708.8608,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2388,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          528.49756,
+          708.87384,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2389,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          414.42273,
+          730.0363,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2390,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          431.1465,
+          728.5969,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2391,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          445.35297,
+          731.2364,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2392,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          461.4422,
+          731.24945,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2393,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          415.31952,
+          708.6126,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2394,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          432.0433,
+          707.1732,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2395,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          446.24976,
+          709.8127,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2396,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          462.339,
+          709.82574,
+          239.48752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2397,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          529.41046,
+          705.4615,
+          199.93242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2398,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          537.62756,
+          731.1386,
+          199.93242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2399,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          501.10345,
+          700.36975,
+          199.93242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2400,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          509.3205,
+          726.0469,
+          199.93242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2401,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          471.07693,
+          708.4997,
+          160.24579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2402,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          519.8095,
+          707.51996,
+          160.24579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2403,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -59.01313,
+          -155.10156,
+          139.54214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7123902
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2404,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -286.33887,
+          72.86697,
+          106.6723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977882
+        ],
+        "scale": 1.22,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2405,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -403.55487,
+          51.43026,
+          107.73219
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.997787
+        ],
+        "scale": 1.25,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2406,
+        "id": "barrel_02",
+        "temporary": true,
+        "translation": [
+          -406.01328,
+          200.99591,
+          127.72253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2407,
+        "id": "barrel_02",
+        "temporary": true,
+        "translation": [
+          -378.98654,
+          109.27531,
+          121.948784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "scale": 0.91,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2408,
+        "id": "barrel_02",
+        "temporary": true,
+        "translation": [
+          -298.8232,
+          175.6397,
+          117.45808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "scale": 0.84000003,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2409,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -346.84302,
+          264.6341,
+          85.329796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.241593
+        ],
+        "scale": 0.68,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2410,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -346.84302,
+          264.6341,
+          128.77272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.526991
+        ],
+        "scale": 0.68,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2411,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -466.00412,
+          277.95062,
+          85.329796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6707964
+        ],
+        "scale": 0.68,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2412,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -466.00412,
+          277.95062,
+          128.77272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9561943
+        ],
+        "scale": 0.68,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2413,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -407.29492,
+          282.30597,
+          85.329796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8415933
+        ],
+        "scale": 0.68,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2414,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -407.9631,
+          266.421,
+          128.77272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1269913
+        ],
+        "scale": 0.68,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2415,
+        "id": "barrel_02",
+        "temporary": true,
+        "translation": [
+          -367.69385,
+          165.2561,
+          117.34156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "scale": 0.84000003,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2416,
+        "id": "barrel_02",
+        "temporary": true,
+        "translation": [
+          -442.11993,
+          127.393394,
+          119.382675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "scale": 0.87000006,
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2417,
+        "id": "com_cupboard_01_pos",
+        "temporary": true,
+        "translation": [
+          -497.06738,
+          -131.38994,
+          214.23444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2418,
+        "id": "com_cupboard_01_pos",
+        "temporary": true,
+        "translation": [
+          -497.06738,
+          -380.10406,
+          214.23444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2419,
+        "id": "com_cupboard_01_pos",
+        "temporary": true,
+        "translation": [
+          -497.06738,
+          -660.7817,
+          214.23444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2420,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -125.991646,
+          -637.0901,
+          136.44505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.04159355
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2421,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -94.9627,
+          -624.5775,
+          137.79478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.04159355
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2422,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -42.724323,
+          -690.14355,
+          96.81112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2561944
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2423,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -73.87377,
+          -656.13086,
+          129.49353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.04159355
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2424,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          185.39014,
+          -862.2546,
+          121.55334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2425,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          185.4319,
+          -880.67596,
+          121.55334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2426,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          113.32319,
+          -937.24567,
+          149.91273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2427,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          109.0594,
+          -956.94324,
+          149.75664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2428,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          201.08235,
+          -857.92773,
+          201.70824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2429,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          178.41202,
+          -872.9322,
+          154.63933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2430,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          153.77943,
+          -910.0895,
+          137.23482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4685836
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2431,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          148.7558,
+          -892.24396,
+          147.91597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2432,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          138.9794,
+          -905.09045,
+          148.22595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.868584
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2433,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          129.72331,
+          -918.1452,
+          148.40236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1685843
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2434,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          162.34863,
+          -904.72986,
+          193.32393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6685843
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2435,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          -101.03419,
+          -652.9363,
+          94.14626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.04159355
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2436,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -143.07303,
+          -592.57697,
+          98.8872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5393806
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2437,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -146.66142,
+          -701.79724,
+          96.92997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8393824
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2438,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -57.956604,
+          -589.8867,
+          97.94747
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15619382
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2439,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          498.2164,
+          448.33746,
+          147.99744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2440,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          605.89087,
+          705.1112,
+          145.68518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2441,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          575.0592,
+          442.20807,
+          147.99744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2442,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          644.54297,
+          460.2606,
+          147.99744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2443,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          495.76352,
+          473.98077,
+          147.99744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2444,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          624.5696,
+          727.34607,
+          145.68518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2445,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          575.2101,
+          705.1682,
+          145.68518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2446,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          576.9214,
+          728.22705,
+          145.68518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2447,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          591.8448,
+          703.15985,
+          145.68518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2448,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          593.5561,
+          726.2187,
+          145.68518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2449,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          607.6022,
+          728.17004,
+          145.68518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2450,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          209.1165,
+          -506.70566,
+          104.54525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2451,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          202.39311,
+          -461.50278,
+          121.55334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2452,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          206.96172,
+          -429.4086,
+          120.71819
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2453,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          215.44853,
+          -474.4991,
+          121.55334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2454,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          217.9063,
+          -545.0439,
+          116.90121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2455,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          200.65947,
+          -537.9921,
+          149.91273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2456,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          211.5728,
+          -554.93536,
+          149.91273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2457,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          197.73589,
+          -510.55228,
+          149.0403
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2458,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          196.69731,
+          -477.2899,
+          149.0403
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2459,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          206.62822,
+          -419.85062,
+          201.70824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2460,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          201.79668,
+          -434.0939,
+          154.63933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2461,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          210.06401,
+          -490.18283,
+          137.23482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2462,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          200.24052,
+          -520.0113,
+          192.27058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2463,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          198.71635,
+          -531.47845,
+          192.27058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2464,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          198.87016,
+          -543.81476,
+          192.27058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2465,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          218.63994,
+          -535.43365,
+          192.27058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2466,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          212.33354,
+          -480.3337,
+          193.32393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2467,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          125.74132,
+          -924.23505,
+          192.27058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2468,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          116.55507,
+          -931.2658,
+          192.27058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.868584
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2469,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          107.94075,
+          -940.09766,
+          192.27058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1685843
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2470,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          127.846436,
+          -948.15063,
+          192.27058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2471,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          154.96605,
+          -899.0602,
+          119.08772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2472,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          96.62898,
+          -956.3466,
+          106.581
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.926991
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2473,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          125.18641,
+          -929.86945,
+          119.08772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2474,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          145.0617,
+          -907.0305,
+          119.08772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2475,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          111.28439,
+          -946.5353,
+          106.46312
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2476,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          187.59438,
+          -864.58276,
+          154.63933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48539877
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2477,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          78.3458,
+          729.2675,
+          367.21338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5393806
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2478,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          133.74663,
+          661.5325,
+          363.5878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.04159355
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2479,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          203.84013,
+          614.91846,
+          367.21338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2561944
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2480,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          105.590614,
+          698.06586,
+          407.28183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.04159355
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2481,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          160.90703,
+          658.3379,
+          397.85687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.04159355
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2482,
+        "id": "furn_com_rm_stool_01",
+        "temporary": true,
+        "translation": [
+          -26.764349,
+          -882.63574,
+          352.97723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2483,
+        "id": "colony red LG",
+        "temporary": true,
+        "translation": [
+          -119.20287,
+          448.28854,
+          197.93178
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2484,
+        "id": "BM_colony_wall02",
+        "temporary": true,
+        "translation": [
+          2.509029,
+          -813.6208,
+          334.66992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2485,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -470.90472,
+          -712.546,
+          406.29337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2486,
+        "id": "Furn_colony_shelf05",
+        "temporary": true,
+        "translation": [
+          176.51549,
+          -935.5955,
+          339.3847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2487,
+        "id": "Furn_colony_shelf04",
+        "temporary": true,
+        "translation": [
+          134.83447,
+          -985.7244,
+          334.1739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2488,
+        "id": "Furn_colony_shelf04",
+        "temporary": true,
+        "translation": [
+          231.22597,
+          -891.2492,
+          334.1739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2489,
+        "id": "Furn_colony_shelf01",
+        "temporary": true,
+        "translation": [
+          210.66739,
+          -519.482,
+          334.1739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2490,
+        "id": "Ex_colony_door08",
+        "temporary": true,
+        "translation": [
+          -1.922223,
+          -105.69157,
+          334.24622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2491,
+        "id": "Ex_colony_door08",
+        "temporary": true,
+        "translation": [
+          -1.7664003,
+          -356.00787,
+          334.24622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2492,
+        "id": "colony red MED",
+        "temporary": true,
+        "translation": [
+          371.05304,
+          300.3547,
+          230.9987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2493,
+        "id": "colony red LG",
+        "temporary": true,
+        "translation": [
+          394.40848,
+          -514.3327,
+          501.22858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2494,
+        "id": "colony red LG",
+        "temporary": true,
+        "translation": [
+          -124.647285,
+          -254.01361,
+          399.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2495,
+        "id": "light_com_candle_09_128",
+        "temporary": true,
+        "translation": [
+          -195.39088,
+          -525.11304,
+          515.6087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0854003
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2496,
+        "id": "Light_Com_Candle_12_77",
+        "temporary": true,
+        "translation": [
+          -58.05653,
+          -357.75656,
+          129.01842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 1119092736,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2497,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          758.60345,
+          313.72684,
+          298.3064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2498,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          664.0032,
+          83.30675,
+          299.7262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2499,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          1.2613891,
+          -569.5365,
+          229.66367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2500,
+        "id": "light_de_candle_05",
+        "temporary": true,
+        "translation": [
+          530.6092,
+          454.97372,
+          159.8576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2501,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          956.21313,
+          204.6532,
+          141.61095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2502,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          -194.93181,
+          -866.71967,
+          200.97884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2503,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          479.37683,
+          721.22186,
+          240.03145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2504,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          197.04343,
+          -876.4555,
+          201.78479
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2505,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          631.4369,
+          708.2313,
+          153.92735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2506,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          950.6805,
+          73.97691,
+          200.97884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2507,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          -466.49982,
+          -211.37193,
+          396.3364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2508,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          197.95607,
+          746.475,
+          472.1947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2509,
+        "id": "Light_Com_Candle_12_77",
+        "temporary": true,
+        "translation": [
+          -101.65155,
+          -652.8766,
+          130.61172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 1119092736,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2510,
+        "id": "Light_Com_Candle_12_77",
+        "temporary": true,
+        "translation": [
+          -328.9949,
+          -661.6426,
+          127.06605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 1119092736,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2511,
+        "id": "Light_Com_Candle_12_77",
+        "temporary": true,
+        "translation": [
+          -342.73407,
+          -353.65833,
+          129.01842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 1119092736,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2512,
+        "id": "Light_Com_Candle_12_77",
+        "temporary": true,
+        "translation": [
+          -328.3843,
+          -160.89891,
+          129.01842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 1119092736,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2513,
+        "id": "Light_Com_Candle_12_77",
+        "temporary": true,
+        "translation": [
+          -80.2166,
+          -155.38185,
+          129.01842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 1119092736,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2514,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          501.199,
+          248.73773,
+          296.94974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2515,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          -263.72913,
+          -786.0963,
+          568.9612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2516,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          157.21936,
+          -839.54034,
+          472.1947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2517,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          17.574816,
+          -661.42053,
+          510.86807
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2518,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          20.754395,
+          -465.1864,
+          510.86807
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2519,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          -434.06308,
+          -716.2055,
+          396.3364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2520,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          -452.40094,
+          -437.03534,
+          396.3364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2521,
+        "id": "BM_colony_wall03",
+        "temporary": true,
+        "translation": [
+          -1.9109448,
+          63.76959,
+          334.25778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2522,
+        "id": "BM_colony_wall03",
+        "temporary": true,
+        "translation": [
+          -1.9109448,
+          -186.81195,
+          334.25778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2523,
+        "id": "Light_Com_Candle_12_77",
+        "temporary": true,
+        "translation": [
+          132.16914,
+          659.7581,
+          399.50354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 1119092736,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2524,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          1.2613891,
+          -210.5068,
+          229.66367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2525,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          -263.72913,
+          -111.43345,
+          568.9612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2526,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          -263.72913,
+          -381.9719,
+          568.9612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2527,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          -320.67075,
+          -890.73254,
+          200.97884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2528,
+        "id": "light_com_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          -104.02322,
+          -858.958,
+          200.97884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2529,
+        "id": "light_com_sconce_01",
+        "temporary": true,
+        "translation": [
+          20.754395,
+          -218.49628,
+          510.86807
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2530,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          672.4066,
+          716.8697,
+          213.30338
+        ],
+        "rotation": [
+          3.1415932,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2531,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          605.51385,
+          720.15735,
+          201.42563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2532,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          609.3266,
+          701.0087,
+          201.42563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2533,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          578.15076,
+          721.411,
+          201.42563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2534,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          581.9635,
+          702.2624,
+          201.42563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2535,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          590.2569,
+          720.114,
+          201.42563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2536,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          594.06964,
+          700.9654,
+          201.42563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123895
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2537,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          655.5025,
+          708.9786,
+          202.87012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2538,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          479.37683,
+          721.22186,
+          193.78592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2539,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          492.856,
+          701.41833,
+          153.92735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2540,
+        "id": "colony red LG",
+        "temporary": true,
+        "translation": [
+          -145.91219,
+          -854.612,
+          425.6883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2541,
+        "id": "colony red MED",
+        "temporary": true,
+        "translation": [
+          747.10846,
+          308.73608,
+          230.9987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2542,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          693.5061,
+          708.4519,
+          199.75797
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2543,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          960.21326,
+          614.62775,
+          202.53267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2544,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          963.60004,
+          545.9497,
+          138.12279
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2545,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          709.7036,
+          713.3058,
+          206.77982
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2546,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          714.8136,
+          708.2348,
+          199.75797
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2547,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          724.4422,
+          710.8071,
+          199.54604
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2548,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          719.92303,
+          711.0922,
+          207.13371
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2549,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          714.8136,
+          708.2348,
+          213.03963
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2550,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          704.44476,
+          707.9652,
+          199.54604
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2551,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          963.4485,
+          476.5788,
+          187.04541
+        ],
+        "rotation": [
+          3.1415932,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2552,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          698.132,
+          710.7655,
+          206.95596
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          1.5707964
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2553,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          703.22485,
+          707.38043,
+          213.40431
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2554,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          957.60516,
+          600.0529,
+          202.53267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2555,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          961.60913,
+          494.7922,
+          187.04541
+        ],
+        "rotation": [
+          3.1415932,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2556,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          963.09985,
+          584.4469,
+          202.53267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2557,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          961.7778,
+          530.8253,
+          130.61055
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2558,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          962.76935,
+          540.63403,
+          130.61055
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2559,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          963.0453,
+          552.0322,
+          130.61055
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2560,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          964.9013,
+          187.8383,
+          147.87027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707963
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2561,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          967.0594,
+          226.8506,
+          140.4563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.453982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2562,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          966.2353,
+          250.51836,
+          140.4563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.453982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2563,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          961.54877,
+          468.52216,
+          127.5806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.453982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2564,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -318.6988,
+          -643.32117,
+          134.95212
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6859384
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2565,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -324.20215,
+          -687.5592,
+          126.19409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2566,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -301.59418,
+          -667.3522,
+          126.19409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2567,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -282.41486,
+          -645.7444,
+          126.19408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22920465
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2568,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          761.9183,
+          717.4901,
+          193.61754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6859384
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2569,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          815.1868,
+          701.47015,
+          184.807
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9853984
+        ],
+        "owner": "Alcedonia Amnis",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Roca del Cuervo, Bar",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 32
+    },
+    "points": [
+      {
+        "location": [
+          668,
+          89,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          880,
+          156,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          847,
+          630,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          418,
+          635,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          775,
+          328,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          130,
+          322,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          107,
+          573,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          134,
+          84,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -167,
+          580,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -369,
+          384,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -72,
+          226,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -188,
+          84,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -436,
+          -42,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          104,
+          -51,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          86,
+          -820,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -424,
+          -789,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -433,
+          -482,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          111,
+          -435,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -409,
+          230,
+          196
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -408,
+          80,
+          198
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -55,
+          80,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          178,
+          69,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          85,
+          -154,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          81,
+          -404,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          72,
+          -594,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          71,
+          -905,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          153,
+          523,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -346,
+          -182,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -348,
+          -430,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -80,
+          -606,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -88,
+          -917,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -356,
+          -780,
+          334
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYJQQAEkYPFTBxzgHAwMDAAELNHFhq5gTr923/FH+QP9ceXziuaNwxnmiIwxVbgxPY11PBgAIXNOqAM0/oZ7lypiePBB0AKwQMlfWozIbKAmQNsr6Z9cysILNXFk/IupPEU/lmZjZUfrssp8qyyreGzEcRW4qEn1mPmujqXjvzB1mDrDMzG0AX"
+  }
+]

@@ -1,0 +1,900 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Urshilaku, Yurt de Shara",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2501654,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        22,
+        44,
+        38,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 37002,
+        "id": "shara",
+        "temporary": false,
+        "translation": [
+          -122.24372,
+          57.680428,
+          -41.830284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37003,
+        "id": "ninirrasour",
+        "temporary": false,
+        "translation": [
+          135.12416,
+          103.76214,
+          -40.403915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37004,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          21.868,
+          -31.132,
+          65.558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -28350.805,
+            150719.81,
+            782.4474
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.600467
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37005,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -15.229985,
+          125.32354,
+          14.295027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37006,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          39.95498,
+          149.10623,
+          13.016008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999997
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37007,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          203.46764,
+          -130.6465,
+          -36.51564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831874
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37008,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -173.80101,
+          -99.19744,
+          -10.969612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831875
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37009,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -152.9221,
+          -160.2642,
+          -10.230774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000005
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37010,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          104.84532,
+          -246.46956,
+          -35.085175
+        ],
+        "rotation": [
+          1.3000005,
+          5.083186,
+          5.1831856
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37011,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          70.153915,
+          -259.43622,
+          -20.567787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37012,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -29.923885,
+          136.40758,
+          10.296453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37013,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -32.458145,
+          136.98714,
+          10.807345
+        ],
+        "rotation": [
+          0.1,
+          6.0824723,
+          0.49982753
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37014,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -39.295,
+          -250.416,
+          -22.404
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831609
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37015,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -194.29576,
+          -37.017056,
+          -17.86628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000005
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37016,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -194.69632,
+          -35.381477,
+          -39.3246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37017,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -196.84482,
+          -33.956505,
+          -28.749771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37018,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -106.69455,
+          -210.40694,
+          -26.616364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7000005
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37019,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -103.920425,
+          -211.68457,
+          -38.529648
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999998
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37020,
+        "id": "light_ashl_lantern_06",
+        "temporary": true,
+        "translation": [
+          -75.459305,
+          -120.05591,
+          126.40633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37021,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          9.994115,
+          155.5509,
+          24.998396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37022,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          32.228554,
+          171.2405,
+          23.717281
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37023,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          -20.97631,
+          158.68787,
+          13.931913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37024,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          55.194,
+          159.428,
+          9.353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6994343
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37025,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          57.202057,
+          159.95343,
+          9.852284
+        ],
+        "rotation": [
+          5.883186,
+          6.0824723,
+          2.3998277
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37026,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          204.96342,
+          61.232536,
+          -36.51564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1831878
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37027,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          233.14929,
+          -33.436234,
+          -27.293125
+        ],
+        "rotation": [
+          1.4901161e-08,
+          0.10000002,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37028,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          249.26866,
+          -50.03098,
+          -41.010414
+        ],
+        "rotation": [
+          0.0,
+          0.10000002,
+          0.0
+        ],
+        "owner": "shara",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37029,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          21.868,
+          -31.132,
+          65.558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37030,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          15.197108,
+          -32.469707,
+          17.890202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37031,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -63.55139,
+          144.53741,
+          -27.568626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37032,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          14.647017,
+          151.51286,
+          -23.560425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37033,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          78.48513,
+          179.82352,
+          -33.752655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37034,
+        "id": "furn_ashl_bugbowl_03",
+        "temporary": true,
+        "translation": [
+          -113.40801,
+          129.6555,
+          -38.755226
+        ],
+        "rotation": [
+          3.2000005,
+          3.2000003,
+          1.4999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37035,
+        "id": "furn_ashl_bugbowl_02",
+        "temporary": true,
+        "translation": [
+          -156.956,
+          111.7764,
+          -13.69693
+        ],
+        "rotation": [
+          1.9999998,
+          0.89999944,
+          4.9831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37036,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          -179.78438,
+          -30.542412,
+          42.10313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37037,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          222.99144,
+          -25.97064,
+          42.10313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37038,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          16.410482,
+          165.38579,
+          42.10313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37039,
+        "id": "in_ashl_tent_banner_04",
+        "temporary": true,
+        "translation": [
+          -95.49001,
+          -226.55437,
+          56.032715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37040,
+        "id": "in_ashl_tent_banner_13",
+        "temporary": true,
+        "translation": [
+          127.90917,
+          -228.09616,
+          57.058914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37041,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          346.84534,
+          -352.89832,
+          32.71762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37042,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          21.927528,
+          -41.96713,
+          -29.832033
+        ],
+        "rotation": [
+          2.8000002,
+          3.6999998,
+          4.5831885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37043,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          9.395082,
+          -37.85107,
+          -35.003757
+        ],
+        "rotation": [
+          0.10000002,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37044,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -2.4986901,
+          -40.65991,
+          -36.52222
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          3.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37045,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          17.974653,
+          -25.417542,
+          -29.418062
+        ],
+        "rotation": [
+          6.183186,
+          2.6999996,
+          5.1831865
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Urshilaku, Yurt de Shara",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          38,
+          -168,
+          -46
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          140,
+          1,
+          -46
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          23,
+          81,
+          -48
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -79,
+          34,
+          -46
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -72,
+          -139,
+          -46
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -103,
+          -57,
+          -49
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          119,
+          -100,
+          -46
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYVQEA2A4AAAAEAAAABgAAAAIBAAAAAwUABQQAAQAAAAUAMofczBc38MysLStf"
+  }
+]

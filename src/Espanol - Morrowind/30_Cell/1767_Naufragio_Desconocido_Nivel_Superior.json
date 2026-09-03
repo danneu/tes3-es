@@ -1,0 +1,323 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Desconocido, Nivel Superior",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        2631703,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        35,
+        54,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 57214,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          3970.606,
+          4398.377,
+          -709.756
+        ],
+        "rotation": [
+          6.0824723,
+          3.541273,
+          3.096214
+        ],
+        "destination": {
+          "translation": [
+            -6162.151,
+            192420.6,
+            -979.891
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.15381
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57215,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          4080.938,
+          3250.562,
+          -1150.223
+        ],
+        "rotation": [
+          6.0824723,
+          0.3996804,
+          0.0418879
+        ],
+        "scale": 1.07,
+        "destination": {
+          "translation": [
+            4182.4385,
+            4060.8477,
+            -1035.858
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Naufragio Desconocido, Nivel Inferior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57216,
+        "id": "in_de_shipwreck_top",
+        "temporary": true,
+        "translation": [
+          4061.379,
+          4017.421,
+          -869.682
+        ],
+        "rotation": [
+          6.0824723,
+          0.3996804,
+          3.1834805
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57217,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4735.1797,
+          4268.4224,
+          -900.53754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57218,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          3825.403,
+          3838.9717,
+          -1144.93
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57219,
+        "id": "misc_dwrv_coin00",
+        "temporary": true,
+        "translation": [
+          4062.8672,
+          3860.3398,
+          -1039.6116
+        ],
+        "rotation": [
+          6.0737457,
+          0.3996804,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57220,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          3838.4905,
+          3569.45,
+          -1188.4801
+        ],
+        "rotation": [
+          0.0,
+          2.1,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57221,
+        "id": "crate_01_de_r_clothes01",
+        "temporary": true,
+        "translation": [
+          4013.8303,
+          4812.739,
+          -830.6053
+        ],
+        "rotation": [
+          6.0737457,
+          0.40142572,
+          0.4
+        ],
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57222,
+        "id": "crate_01_dwrv_stuff",
+        "temporary": true,
+        "translation": [
+          4152.058,
+          4374.4497,
+          -860.7831
+        ],
+        "rotation": [
+          6.0737457,
+          0.40142572,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57223,
+        "id": "crate_01_de_r_clothes01",
+        "temporary": true,
+        "translation": [
+          3976.705,
+          4712.7144,
+          -867.77734
+        ],
+        "rotation": [
+          6.0737457,
+          0.40142572,
+          0.70000005
+        ],
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57224,
+        "id": "barrel_01_drinks",
+        "temporary": true,
+        "translation": [
+          3946.426,
+          4798.113,
+          -790.5087
+        ],
+        "rotation": [
+          6.0737457,
+          0.40142572,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57225,
+        "id": "barrel_02_marshmerrow",
+        "temporary": true,
+        "translation": [
+          4073.8367,
+          4733.053,
+          -822.84106
+        ],
+        "rotation": [
+          2.7831874,
+          5.1831865,
+          5.4831853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57226,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          4105.8433,
+          4008.4612,
+          -998.92804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57227,
+        "id": "contain_corpse10",
+        "temporary": true,
+        "translation": [
+          3878.414,
+          3550.312,
+          -1152.245
+        ],
+        "rotation": [
+          0.0,
+          0.60039324,
+          1.8832103
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57228,
+        "id": "contain_corpse20",
+        "temporary": true,
+        "translation": [
+          4051.4092,
+          4699.6274,
+          -847.31305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57229,
+        "id": "misc_dwrv_coin00",
+        "temporary": true,
+        "translation": [
+          4048.4907,
+          3822.0256,
+          -1053.6039
+        ],
+        "rotation": [
+          6.0737457,
+          0.3996804,
+          0.0
+        ]
+      }
+    ]
+  }
+]

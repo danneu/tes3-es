@@ -1,0 +1,2808 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Milie Hastien: Ropero Exquisito",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1321040,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 118003,
+        "id": "milie hastien",
+        "temporary": false,
+        "translation": [
+          -248.85089,
+          42.75645,
+          11.503948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118004,
+        "id": "chest_small_02_gold_50",
+        "temporary": false,
+        "translation": [
+          -259.917,
+          121.86667,
+          76.049
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118005,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -128.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -25572.139,
+            -9718.943,
+            1367.296
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118006,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -256.0,
+          384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -25516.857,
+            -10150.058,
+            1122.2406
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118007,
+        "id": "active_de_pr_bed_22",
+        "temporary": true,
+        "translation": [
+          229.93541,
+          -33.80402,
+          306.54608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118008,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          325.41064,
+          581.0115,
+          394.66406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118009,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          298.633,
+          -33.11578,
+          315.398
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2587504
+        ],
+        "scale": 1.2800001,
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118010,
+        "id": "light_de_candle_red_01_64",
+        "temporary": true,
+        "translation": [
+          41.598408,
+          -91.77007,
+          340.10675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118011,
+        "id": "light_de_candle_red_01_64",
+        "temporary": true,
+        "translation": [
+          -43.688,
+          -92.583,
+          340.10712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118012,
+        "id": "bk_BookDawnAndDusk",
+        "temporary": true,
+        "translation": [
+          0.22114307,
+          -102.70602,
+          352.67282
+        ],
+        "rotation": [
+          1.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118013,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -53.70324,
+          331.24094,
+          349.96228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8955784
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118014,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -64.30516,
+          291.98544,
+          312.35345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0955787
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118015,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -57.580162,
+          328.97876,
+          312.35345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8955784
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118016,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -52.659714,
+          315.37228,
+          312.35345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.395579
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118017,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -63.4723,
+          267.75134,
+          318.77417
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8955784
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118018,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -56.441895,
+          276.05786,
+          392.66608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8955784
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118019,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -56.973694,
+          194.45016,
+          348.00323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8955784
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118020,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -61.375,
+          213.76,
+          303.77
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8957224
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118021,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -58.565258,
+          203.38156,
+          393.40866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8955784
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118022,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -54.86185,
+          294.5156,
+          348.00323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8955784
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118023,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -66.39322,
+          248.23886,
+          317.206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8957224
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118024,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -66.473145,
+          237.29375,
+          346.41205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.91239
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118025,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -51.082317,
+          220.89737,
+          346.60187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.71239
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118026,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -44.918224,
+          241.03465,
+          346.60187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5123894
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118027,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -63.17491,
+          258.82965,
+          347.15497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.21239
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118028,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -46.95235,
+          265.3094,
+          347.15497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.21239
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118029,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -61.739456,
+          272.12375,
+          347.15497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.21239
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118030,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -47.0736,
+          249.0575,
+          408.80383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.21239
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118031,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -51.15981,
+          236.25082,
+          408.80383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.21239
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118032,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -61.714848,
+          253.1333,
+          408.80383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.21239
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118033,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -67.45514,
+          237.21388,
+          408.80383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.21239
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118034,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -53.245262,
+          304.53592,
+          410.12024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7123915
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118035,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -53.985672,
+          328.60925,
+          410.39594
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7123915
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118036,
+        "id": "light_de_candle_16_64",
+        "temporary": true,
+        "translation": [
+          -57.74225,
+          567.54724,
+          331.72098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118037,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          322.41754,
+          57.487587,
+          394.66406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118038,
+        "id": "in_hlaalu_door",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 30
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118039,
+        "id": "crate_01_de_r_clothes01",
+        "temporary": true,
+        "translation": [
+          309.37665,
+          566.706,
+          36.99977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118040,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          309.0391,
+          493.58237,
+          36.99978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118041,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          304.98685,
+          440.8081,
+          10.61789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118042,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          299.34155,
+          434.20972,
+          22.948412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118043,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          303.15396,
+          431.9308,
+          33.582237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118044,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          307.25815,
+          429.37363,
+          43.493374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183186
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118045,
+        "id": "Com_Sack_02_Gold_05",
+        "temporary": true,
+        "translation": [
+          199.84712,
+          580.4935,
+          28.752314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118046,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          257.48718,
+          503.71936,
+          34.44944
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118047,
+        "id": "crate_01_de_fclothes",
+        "temporary": true,
+        "translation": [
+          248.10791,
+          566.0445,
+          31.879732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.84000003,
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118048,
+        "id": "crate_01_de_mclothes",
+        "temporary": true,
+        "translation": [
+          312.9562,
+          517.9791,
+          94.59978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.8,
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118049,
+        "id": "exquisite_skirt_01",
+        "temporary": true,
+        "translation": [
+          3.5478172,
+          -61.727024,
+          131.06128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831867
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118050,
+        "id": "extravagant_robe_01_h",
+        "temporary": true,
+        "translation": [
+          33.192284,
+          -62.02765,
+          131.49564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831848
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118051,
+        "id": "extravagant_shirt_01",
+        "temporary": true,
+        "translation": [
+          61.751987,
+          -62.332912,
+          131.49562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831854
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118052,
+        "id": "expensive_skirt_03",
+        "temporary": true,
+        "translation": [
+          36.861828,
+          -62.57973,
+          81.20482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831857
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118053,
+        "id": "exquisite_skirt_01",
+        "temporary": true,
+        "translation": [
+          66.55751,
+          -62.64561,
+          81.20482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831847
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118054,
+        "id": "expensive_glove_left_01",
+        "temporary": true,
+        "translation": [
+          -61.919235,
+          -55.1504,
+          33.282906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831866
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118055,
+        "id": "expensive_glove_right_01",
+        "temporary": true,
+        "translation": [
+          -42.652874,
+          -63.172596,
+          33.282906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.083186
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118056,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          -283.2404,
+          112.508675,
+          36.7257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118057,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          -219.24039,
+          112.508675,
+          36.7257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118058,
+        "id": "chest_small_01_miliehas",
+        "temporary": true,
+        "translation": [
+          -304.79187,
+          -64.335495,
+          44.628475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118059,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -299.58267,
+          124.85484,
+          69.74891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118060,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          161.02173,
+          -68.45576,
+          138.52562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118061,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -132.74603,
+          -59.061546,
+          138.06909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8833575
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118062,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118063,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118064,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118065,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118066,
+        "id": "in_hlaalu_hall_4way",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118067,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118068,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118069,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118070,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118071,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118072,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118073,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118074,
+        "id": "in_hlaalu_hall_stairsr",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118075,
+        "id": "in_hlaalu_hall_rail",
+        "temporary": true,
+        "translation": [
+          128.0,
+          256.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118076,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          7.8857694,
+          10.375097,
+          261.64508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.34
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118077,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -0.98954296,
+          -96.272064,
+          341.759
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118078,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -60.04484,
+          261.94968,
+          336.0976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5623908
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118079,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -39.13642,
+          555.4492,
+          292.02682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118080,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          25.012344,
+          581.8883,
+          280.7236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118081,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -66.75257,
+          511.55676,
+          280.724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118082,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          1.5762808,
+          -62.492817,
+          85.57981
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118083,
+        "id": "extravagant_robe_01",
+        "temporary": true,
+        "translation": [
+          78.579254,
+          -65.08201,
+          33.167747
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999997
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118084,
+        "id": "extravagant_robe_02",
+        "temporary": true,
+        "translation": [
+          42.92601,
+          -62.561996,
+          33.16775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831877
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118085,
+        "id": "extravagant_shoes_01",
+        "temporary": true,
+        "translation": [
+          -69.50718,
+          -61.120846,
+          81.166115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831862
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118086,
+        "id": "extravagant_shoes_02",
+        "temporary": true,
+        "translation": [
+          -48.52036,
+          -62.11684,
+          81.2266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831877
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118087,
+        "id": "exquisite_robe_01",
+        "temporary": true,
+        "translation": [
+          12.011,
+          -63.038,
+          32.468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2829642
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118088,
+        "id": "expensive_shoes_02",
+        "temporary": true,
+        "translation": [
+          -26.253817,
+          -63.09616,
+          81.166115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118089,
+        "id": "expensive_skirt_01",
+        "temporary": true,
+        "translation": [
+          -24.972452,
+          -63.923904,
+          131.48344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118090,
+        "id": "expensive_skirt_03",
+        "temporary": true,
+        "translation": [
+          -55.953022,
+          -64.3495,
+          131.49562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831857
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118091,
+        "id": "furn_spinningwheel_01",
+        "temporary": true,
+        "translation": [
+          -43.03189,
+          559.4909,
+          338.82477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3249996
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118092,
+        "id": "misc_shears_01",
+        "temporary": true,
+        "translation": [
+          -21.272186,
+          548.37787,
+          322.93887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 1.22,
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118093,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          -28.068367,
+          543.1237,
+          327.38416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.408186
+        ],
+        "scale": 1.1700001,
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118094,
+        "id": "misc_de_cloth10",
+        "temporary": true,
+        "translation": [
+          -32.275333,
+          527.86505,
+          321.83875
+        ],
+        "rotation": [
+          6.1831856,
+          0.10000002,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118095,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -523.49445,
+          189.711,
+          160.29987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118096,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          -36.30354,
+          539.10126,
+          327.38416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118097,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          -35.321396,
+          548.3981,
+          327.38416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.408186
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118098,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          -131.2398,
+          256.26144,
+          3.5676374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118099,
+        "id": "de_p_chest_02_gold_25",
+        "temporary": true,
+        "translation": [
+          -302.603,
+          -58.862,
+          22.487
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 45
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118100,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          307.1831,
+          567.4348,
+          92.34317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.575
+        ],
+        "owner": "milie hastien",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118101,
+        "id": "furn_de_loom_01",
+        "temporary": true,
+        "translation": [
+          -30.243427,
+          558.0328,
+          57.30625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118102,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          39.516754,
+          559.3681,
+          24.723568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118103,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118104,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118105,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          0.0,
+          384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118106,
+        "id": "furn_planter_04",
+        "temporary": true,
+        "translation": [
+          104.21183,
+          258.74774,
+          5.352935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118107,
+        "id": "flora_gold_kanet_01",
+        "temporary": true,
+        "translation": [
+          102.29863,
+          302.7353,
+          56.535717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.5,
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118108,
+        "id": "flora_stoneflower_01",
+        "temporary": true,
+        "translation": [
+          89.51705,
+          260.44174,
+          66.72142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "scale": 0.5,
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118109,
+        "id": "flora_willow_flower_01",
+        "temporary": true,
+        "translation": [
+          106.39447,
+          218.57224,
+          60.66841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "scale": 0.5,
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118110,
+        "id": "flora_grass_02",
+        "temporary": true,
+        "translation": [
+          97.04125,
+          237.74063,
+          49.95026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118111,
+        "id": "flora_grass_02",
+        "temporary": true,
+        "translation": [
+          100.46872,
+          286.35782,
+          54.60313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118112,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          101.86482,
+          260.62927,
+          59.26697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118113,
+        "id": "misc_clothbolt_01",
+        "temporary": true,
+        "translation": [
+          -202.50114,
+          110.198105,
+          74.496735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118114,
+        "id": "misc_clothbolt_02",
+        "temporary": true,
+        "translation": [
+          -214.08739,
+          111.62182,
+          74.496735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7296213
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118115,
+        "id": "misc_clothbolt_03",
+        "temporary": true,
+        "translation": [
+          -227.29192,
+          116.58155,
+          74.368416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.548107
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118116,
+        "id": "misc_shears_01",
+        "temporary": true,
+        "translation": [
+          -251.61835,
+          99.77534,
+          70.39808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000001
+        ],
+        "scale": 1.8800001,
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118117,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -294.833,
+          99.648,
+          86.563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118118,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          172.15965,
+          -0.54077744,
+          3.5676374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118119,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          -176.82109,
+          -0.54077744,
+          3.5676374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118120,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          63.250664,
+          512.1121,
+          3.5676374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118121,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          -288.22067,
+          332.02435,
+          240.7163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.2600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118122,
+        "id": "light_de_lantern_03_200",
+        "temporary": true,
+        "translation": [
+          0.26013976,
+          559.592,
+          214.94942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118123,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -285.4833,
+          328.67142,
+          262.54337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118124,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3.203051,
+          556.4982,
+          234.68068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118125,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          104.49359,
+          267.11197,
+          138.96074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118126,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          105.29439,
+          267.15173,
+          219.74721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118127,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          364.39285,
+          11.030333,
+          234.73932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118128,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -364.99564,
+          255.13284,
+          233.7605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118129,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          5.915241,
+          -108.562065,
+          234.73932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118130,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          249.03069,
+          -108.562065,
+          234.73932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118131,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -244.8175,
+          -107.580826,
+          233.7605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118132,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -364.99564,
+          10.711834,
+          233.7605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118133,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          235.88802,
+          404.47958,
+          218.0625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118134,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -109.01115,
+          506.14926,
+          233.97737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118135,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          365.95462,
+          511.17413,
+          233.97737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118136,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          0.6960411,
+          620.4774,
+          233.97737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118137,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          235.88802,
+          620.4774,
+          218.0625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118138,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          253.59882,
+          148.18015,
+          491.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118139,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          237.28479,
+          107.15773,
+          475.97998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118140,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -109.55241,
+          253.17827,
+          491.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118141,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -109.55241,
+          501.3123,
+          491.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118142,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          12.107727,
+          622.28357,
+          491.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118143,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          242.0255,
+          622.28357,
+          491.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118144,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          364.3472,
+          501.41345,
+          491.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118145,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          364.3472,
+          264.04416,
+          491.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118146,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          363.3835,
+          0.280718,
+          491.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118147,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          237.28479,
+          -109.108574,
+          473.19513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118148,
+        "id": "common_robe_02_hh",
+        "temporary": true,
+        "translation": [
+          -15.652,
+          -63.535,
+          33.168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1834805
+        ],
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118149,
+        "id": "extravagant_robe_01_h",
+        "temporary": true,
+        "translation": [
+          3.826405,
+          -65.41872,
+          81.20482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831859
+        ],
+        "owner": "milie hastien",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Milie Hastien: Ropero Exquisito",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 12
+    },
+    "points": [
+      {
+        "location": [
+          -254,
+          257,
+          6
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -188,
+          -10,
+          6
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -14,
+          39,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -5,
+          271,
+          6
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          6,
+          464,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          161,
+          494,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          226,
+          27,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          256,
+          272,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          239,
+          505,
+          262
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          23,
+          491,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          29,
+          270,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8,
+          5,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBY9QEAhAIWAAAAAwAAAAIAAAABBgACAAAABAUHCAAAAAcAAAAJCgsAAAAKAAAACAAgi5d8R+UBGy/53swaN7Bn5Qs="
+  }
+]

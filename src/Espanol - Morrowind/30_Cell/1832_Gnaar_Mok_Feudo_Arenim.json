@@ -1,0 +1,4892 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Gnaar Mok, Feudo Arenim",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1515584,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        55,
+        55,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        64,
+        32,
+        23,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 66812,
+        "id": "almse arenim",
+        "temporary": false,
+        "translation": [
+          4872.047,
+          3326.187,
+          8332.839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66813,
+        "id": "drarus berano",
+        "temporary": false,
+        "translation": [
+          4623.853,
+          4045.2678,
+          8853.408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66814,
+        "id": "dridas salvani",
+        "temporary": false,
+        "translation": [
+          4045.579,
+          4082.8223,
+          8615.365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66815,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          3840.0,
+          4480.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -62144.0,
+            27840.0,
+            672.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.3561945
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66816,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          4224.0,
+          3840.0,
+          8960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -62512.64,
+            28190.725,
+            937.314
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.7853982
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66817,
+        "id": "in_hlaalu_door",
+        "temporary": true,
+        "translation": [
+          4545.301,
+          4479.9995,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66818,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          4667.8647,
+          4674.226,
+          8714.231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66819,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          3519.6335,
+          3775.5266,
+          8715.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66820,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          4630.682,
+          4319.326,
+          8867.94
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66821,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          4375.187,
+          3299.1091,
+          8355.94
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1665926
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66822,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          4379.4385,
+          3617.68,
+          8355.94
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1081853
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66823,
+        "id": "de_r_drawers_01_mcloth",
+        "temporary": true,
+        "translation": [
+          4611.282,
+          3642.5352,
+          8373.67
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66824,
+        "id": "de_r_closet_01_mcloth04",
+        "temporary": true,
+        "translation": [
+          4623.684,
+          3276.7134,
+          8404.775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1834805
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66825,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          4632.678,
+          3633.0173,
+          8421.745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66826,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          4598.884,
+          3644.7898,
+          8422.231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66827,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          4651.509,
+          3642.644,
+          8422.34
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283038
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66828,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          4593.5957,
+          3660.9724,
+          8444.55
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5581849
+        ],
+        "scale": 1.3900001,
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66829,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          4928.987,
+          3900.132,
+          8459.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66830,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          5280.4746,
+          4393.6357,
+          8357.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66831,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          5354.373,
+          4384.066,
+          8357.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66832,
+        "id": "crate_02_de_mclothes",
+        "temporary": true,
+        "translation": [
+          5314.631,
+          4390.809,
+          8421.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.082399
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66833,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          5111.339,
+          4351.303,
+          8358.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66834,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          5118.111,
+          4403.758,
+          8358.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183187
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66835,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          5062.194,
+          4379.915,
+          8358.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000005
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66836,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          5095.5415,
+          4386.2354,
+          8424.977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183187
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66837,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          5065.517,
+          4308.3555,
+          8358.371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66838,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          5074.1704,
+          4249.714,
+          8353.426
+        ],
+        "rotation": [
+          3.9269907,
+          1.5707964,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66839,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          5214.2144,
+          4413.9595,
+          8389.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66840,
+        "id": "barrel_02_Ingred",
+        "temporary": true,
+        "translation": [
+          5428.0825,
+          4393.5713,
+          8389.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66841,
+        "id": "barrel_02_Ingred",
+        "temporary": true,
+        "translation": [
+          5432.6665,
+          4240.5303,
+          8389.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66842,
+        "id": "barrel_02_Ingred",
+        "temporary": true,
+        "translation": [
+          5407.7163,
+          4310.2046,
+          8389.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66843,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          5319.401,
+          4047.8005,
+          8424.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66844,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          5398.0874,
+          4053.7695,
+          8357.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66845,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          5308.6196,
+          4044.1958,
+          8357.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66846,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          5403.56,
+          4043.4902,
+          8421.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999998
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66847,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          5245.6333,
+          4050.9585,
+          8389.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66848,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          5190.2144,
+          4028.7002,
+          8389.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66849,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          5436.7017,
+          4114.5146,
+          8381.915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66850,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          3563.6956,
+          3749.5342,
+          8709.022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66851,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3579.2502,
+          3742.9802,
+          8710.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66852,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3580.365,
+          3753.9976,
+          8710.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66853,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3590.4492,
+          3754.3462,
+          8710.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000003
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66854,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3589.3345,
+          3743.3289,
+          8710.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66855,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3610.7942,
+          3753.861,
+          8710.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66856,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3609.6794,
+          3742.8438,
+          8710.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831869
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66857,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3599.5952,
+          3742.495,
+          8710.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66858,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          3541.1033,
+          3748.9385,
+          8705.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66859,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          3712.2844,
+          3969.782,
+          8654.679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66860,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          3694.7268,
+          3968.683,
+          8654.084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831875
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66861,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          3729.8455,
+          3967.7993,
+          8654.084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66862,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          3699.889,
+          3986.6125,
+          8661.087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783185
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66863,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          3740.5955,
+          3950.4324,
+          8660.834
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66864,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          3668.6218,
+          3966.0789,
+          8660.834
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66865,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          3778.9363,
+          3979.9797,
+          8661.087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.198227
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66866,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          3757.1726,
+          3958.489,
+          8668.595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66867,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          3724.1646,
+          4001.1152,
+          8656.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66868,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          3798.9297,
+          3973.2822,
+          8656.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66869,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          3712.6829,
+          3946.0247,
+          8656.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.083187185
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66870,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          3634.269,
+          3976.291,
+          8656.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4824488
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66871,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          3682.8147,
+          3952.1653,
+          8670.349
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66872,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          3748.678,
+          3999.9607,
+          8657.322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66873,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          3799.5642,
+          3974.207,
+          8658.962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66874,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          3711.782,
+          3945.566,
+          8658.962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66875,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          3656.5576,
+          3980.7024,
+          8657.322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66876,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3738.57,
+          4002.7625,
+          8655.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000004
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66877,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3800.2876,
+          3958.0122,
+          8655.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831863
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66878,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3637.984,
+          3992.8108,
+          8655.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1999999
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66879,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          3698.5974,
+          3944.5925,
+          8655.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831863
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66880,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3636.7878,
+          3958.0667,
+          8655.409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66881,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3637.2988,
+          3962.9075,
+          8655.065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66882,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3735.6057,
+          3945.1665,
+          8655.409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66883,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3729.7144,
+          3944.7769,
+          8655.065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66884,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3797.0007,
+          3987.0317,
+          8655.065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831857
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66885,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3797.945,
+          3992.5784,
+          8655.409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831857
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66886,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          3710.1096,
+          4003.3652,
+          8655.065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4831856
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66887,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          3704.2632,
+          4004.784,
+          8655.409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831857
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66888,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          3822.1252,
+          3747.2012,
+          8699.366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66889,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3864.9634,
+          3738.1724,
+          8699.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66890,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3852.5862,
+          3739.0156,
+          8699.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66891,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3854.3687,
+          3753.4563,
+          8699.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831862
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66892,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3866.6055,
+          3751.5593,
+          8699.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831866
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66893,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3841.8245,
+          3742.5857,
+          8699.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66894,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3842.983,
+          3753.6086,
+          8699.937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66895,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          4051.1123,
+          3748.84,
+          8707.269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66896,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          4075.046,
+          3749.1313,
+          8709.203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000038
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66897,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          4097.5894,
+          3749.2646,
+          8709.203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999996
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66898,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          4120.138,
+          3745.666,
+          8709.203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999014
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66899,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4250.9966,
+          4037.7695,
+          8709.792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66900,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4250.842,
+          4037.7158,
+          8711.619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66901,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4250.746,
+          4036.6199,
+          8715.461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66902,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4250.936,
+          4035.9224,
+          8713.386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66903,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4273.052,
+          4032.7434,
+          8709.792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999998
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66904,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4273.2095,
+          4032.7886,
+          8711.594
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999998
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66905,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4272.9033,
+          4032.4897,
+          8713.77
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999998
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66906,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4273.088,
+          4032.2424,
+          8715.697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66907,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          4300.9155,
+          4038.2249,
+          8712.963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66908,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          4334.438,
+          4040.414,
+          8712.963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66909,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          4376.872,
+          4029.9456,
+          8707.148
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831848
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66910,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4262.4214,
+          4029.6677,
+          8672.709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66911,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4278.878,
+          4046.4287,
+          8672.709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66912,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4319.263,
+          4032.1934,
+          8672.709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66913,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4302.935,
+          4046.555,
+          8672.709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66914,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          4289.205,
+          4027.3708,
+          8672.709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66915,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          4251.007,
+          4045.3748,
+          8672.709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66916,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4342.454,
+          4046.2231,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66917,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4342.9434,
+          4029.9683,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66918,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4354.411,
+          4030.554,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1168146
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66919,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4354.281,
+          4045.9836,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083185
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66920,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4378.1064,
+          4028.674,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66921,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4366.1494,
+          4044.3433,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66922,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4377.976,
+          4044.1038,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.916815
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66923,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4366.6387,
+          4028.0884,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6973373
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66924,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4401.855,
+          4028.4558,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.279636
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66925,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4389.898,
+          4044.125,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66926,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4401.7246,
+          4043.8855,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7654827
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66927,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4390.387,
+          4027.87,
+          8673.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3495564
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66928,
+        "id": "chest_small_01_empty",
+        "temporary": true,
+        "translation": [
+          4389.772,
+          4035.498,
+          8615.121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9834807
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66929,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          4348.2217,
+          4033.8406,
+          8616.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66930,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          4305.846,
+          4040.199,
+          8616.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1991885
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66931,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          4704.983,
+          4075.23,
+          8967.958
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66932,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          4702.034,
+          4099.003,
+          8961.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66933,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          4695.667,
+          4120.225,
+          8948.758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66934,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          4696.528,
+          4055.3506,
+          8955.776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66935,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          4560.6445,
+          3820.1726,
+          8901.934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66936,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          4582.832,
+          3803.2996,
+          8911.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66937,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          4610.002,
+          3819.0305,
+          8897.961
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66938,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          4635.86,
+          3799.197,
+          8901.047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66939,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          4601.189,
+          3807.6768,
+          8896.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0707964
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66940,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          4558.7026,
+          3784.5974,
+          8913.792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66941,
+        "id": "light_de_candle_05_64",
+        "temporary": true,
+        "translation": [
+          4630.526,
+          3648.3123,
+          8433.273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "almse arenim",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66942,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          3756.075,
+          4280.494,
+          8714.98
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66943,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4631.34,
+          4388.765,
+          8890.365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "scale": 1.1600001,
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66944,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4311.289,
+          3617.865,
+          8379.104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1700001,
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66945,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4304.4756,
+          3300.636,
+          8377.954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.02443461
+        ],
+        "scale": 1.1700001,
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66946,
+        "id": "light_de_lantern_10_128",
+        "temporary": true,
+        "translation": [
+          4478.005,
+          4183.076,
+          9002.271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66947,
+        "id": "de_p_chest_02_pos3",
+        "temporary": true,
+        "translation": [
+          5434.881,
+          4130.969,
+          8342.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "almse arenim",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66948,
+        "id": "light_de_lantern_14",
+        "temporary": true,
+        "translation": [
+          4557.8374,
+          3425.058,
+          8546.596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "almse arenim",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66949,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          3839.9995,
+          8960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66950,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3839.9995,
+          8960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66951,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4352.0,
+          8960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66952,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          3839.9995,
+          8960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66953,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4096.0,
+          8960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66954,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4096.0,
+          8960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66955,
+        "id": "in_hlaalu_hall_stairsr",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4352.0,
+          8832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66956,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4096.0005,
+          4608.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66957,
+        "id": "in_hlaalu_room_rail",
+        "temporary": true,
+        "translation": [
+          4480.0,
+          4352.0,
+          8960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66958,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4608.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66959,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4608.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66960,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4352.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66961,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4480.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66962,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          4224.0,
+          4352.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66963,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          3840.0005,
+          4480.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66964,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          3584.0007,
+          3839.9995,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66965,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          4600.319,
+          3805.9968,
+          8866.175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66966,
+        "id": "in_hlaalu_hall_stairs",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3839.9995,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66967,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          4096.0,
+          8576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66968,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4095.9995,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66969,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          4224.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66970,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          4224.0,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66971,
+        "id": "in_hlaalu_hall_stairs",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          3839.9995,
+          8576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66972,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4095.9995,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66973,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          3839.9995,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66974,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          3327.9995,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66975,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          3583.9995,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66976,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3327.9995,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66977,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3583.9995,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66978,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          5120.0,
+          4352.0,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66979,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          5120.0,
+          4096.0,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66980,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          5376.0,
+          4352.0,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66981,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          5376.0,
+          4096.0,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66982,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          4739.538,
+          3581.5105,
+          8406.81
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66983,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          3583.9995,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66984,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          3327.9995,
+          8448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66985,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          4329.8164,
+          3456.0166,
+          8407.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66986,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          4554.701,
+          3421.3982,
+          8560.836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66987,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          4475.689,
+          4190.882,
+          9016.92
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66988,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          4604.5586,
+          3862.5938,
+          8855.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66989,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          3713.3955,
+          3960.0662,
+          8577.289
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.5100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66990,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          3717.9087,
+          3973.3054,
+          8619.422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66991,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3721.0264,
+          4048.8572,
+          8624.564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1663713
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66992,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3609.2747,
+          3972.8044,
+          8624.564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.666372
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66993,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3723.772,
+          3907.0945,
+          8627.7295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1663713
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66994,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          3864.297,
+          3948.161,
+          8624.564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1663713
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66995,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          4328.433,
+          4036.8335,
+          8661.259
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66996,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3743.9995,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66997,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3743.9995,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66998,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3743.9995,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 66999,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          3868.5056,
+          4273.9385,
+          8603.218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67000,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          4406.6333,
+          4680.2393,
+          8599.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67001,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          4293.291,
+          4676.5015,
+          8599.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67002,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          4704.0,
+          4095.9995,
+          8960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67003,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          4472.0,
+          4359.9995,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67004,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4062.2612,
+          3516.7004,
+          9036.589
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67005,
+        "id": "light_de_candle_16_64",
+        "temporary": true,
+        "translation": [
+          3675.55,
+          3978.3342,
+          8663.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67006,
+        "id": "light_de_candle_16_64",
+        "temporary": true,
+        "translation": [
+          3763.724,
+          3983.0715,
+          8663.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67007,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          3480.7947,
+          3844.8296,
+          8788.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67008,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          3480.7947,
+          4099.765,
+          8788.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67009,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          3480.7947,
+          4346.471,
+          8788.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67010,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          3593.1543,
+          4461.0005,
+          8788.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67011,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          4713.5757,
+          4600.931,
+          8788.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67012,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          4113.6064,
+          4712.083,
+          8788.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67013,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          4350.707,
+          4712.083,
+          8788.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67014,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          4592.8027,
+          4712.083,
+          8788.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67015,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          3989.489,
+          4580.449,
+          8788.948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67016,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          3668.7742,
+          3762.3145,
+          8636.407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0581865
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67017,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          3616.4631,
+          3770.8489,
+          8622.556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67018,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3577.3367,
+          3773.6697,
+          8601.432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67019,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3743.6018,
+          3763.7683,
+          8601.432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22499998
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67020,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3705.9084,
+          3761.0742,
+          8601.432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.575
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67021,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          4247.634,
+          4332.8857,
+          9041.756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67022,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          4591.6963,
+          4455.5913,
+          9046.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67023,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          4711.8833,
+          4320.7324,
+          9046.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67024,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          4711.8833,
+          3856.7668,
+          9046.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67025,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          4587.2393,
+          3739.0342,
+          9046.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67026,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          4352.7236,
+          3739.0342,
+          9046.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67027,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          4247.634,
+          4089.064,
+          9041.756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67028,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4543.4907,
+          4415.007,
+          8965.034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.608186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67029,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          4604.5854,
+          3690.5813,
+          8535.071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67030,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          4247.877,
+          3344.0503,
+          8535.071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67031,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          4247.877,
+          3565.7183,
+          8535.071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67032,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          4376.2075,
+          3690.5813,
+          8535.071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67033,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4712.1763,
+          3591.157,
+          8360.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65000004
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67034,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4705.304,
+          3641.411,
+          8360.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500001
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67035,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4318.6274,
+          3433.736,
+          8348.024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.375
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67036,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4675.8374,
+          3595.3962,
+          8348.024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.475
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67037,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4522.793,
+          3653.8882,
+          8348.024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.475
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67038,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4280.068,
+          3427.3977,
+          8348.024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999997
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67039,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          4853.2617,
+          3223.3982,
+          8535.071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67040,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          4368.978,
+          3223.3982,
+          8535.071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67041,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4798.5967,
+          3263.0586,
+          8360.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67042,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4750.4126,
+          3258.6714,
+          8360.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.725
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67043,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4741.496,
+          3288.5923,
+          8343.81
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.67499995
+        ],
+        "scale": 0.86,
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67044,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          4589.0483,
+          3638.236,
+          8422.231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67045,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          4582.6714,
+          3651.1553,
+          8440.215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3331857
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67046,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          4574.344,
+          3659.4548,
+          8438.318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67047,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3840.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67048,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4096.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67049,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4352.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67050,
+        "id": "in_hlaalu_room_door1",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3840.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67051,
+        "id": "in_hlaalu_hall_4way",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4096.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67052,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4352.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67053,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4352.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67054,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4096.0,
+          8704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67055,
+        "id": "torch_157",
+        "temporary": true,
+        "translation": [
+          5031.4575,
+          4221.444,
+          8430.334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1129447424,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67056,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          5039.7837,
+          4221.234,
+          8568.828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67057,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          5023.5938,
+          4221.365,
+          8443.247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67058,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          4542.2173,
+          3840.0244,
+          8834.787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.0300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67059,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          4607.0464,
+          4285.409,
+          8834.787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67060,
+        "id": "light_de_candle_16_64",
+        "temporary": true,
+        "translation": [
+          4140.205,
+          3750.3276,
+          8702.275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "almse arenim",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67061,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          4458.7915,
+          4098.3047,
+          8787.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67062,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          4540.7007,
+          4027.9207,
+          8714.589
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67063,
+        "id": "de_r_chest_01_mcloth4",
+        "temporary": true,
+        "translation": [
+          4678.152,
+          4161.018,
+          8859.613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67064,
+        "id": "chest_small_01_silverwa",
+        "temporary": true,
+        "translation": [
+          4260.915,
+          4036.059,
+          8615.121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2428217
+        ],
+        "owner": "almse arenim",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67065,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          4041.785,
+          4664.177,
+          8715.012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Gnaar Mok, Feudo Arenim",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 32
+    },
+    "points": [
+      {
+        "location": [
+          3584,
+          4136,
+          8581
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          4352,
+          8581
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3841,
+          3828,
+          8581
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3839,
+          4119,
+          8581
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3840,
+          4352,
+          8581
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4096,
+          3840,
+          8581
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4096,
+          4096,
+          8581
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4096,
+          4352,
+          8581
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4098,
+          4586,
+          8581
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4352,
+          3840,
+          8837
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4352,
+          4096,
+          8837
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4347,
+          4119,
+          8581
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4352,
+          4608,
+          8581
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4607,
+          3365,
+          8325
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4588,
+          3544,
+          8325
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4608,
+          4096,
+          8837
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4608,
+          4096,
+          8581
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4608,
+          4352,
+          8581
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4608,
+          4608,
+          8581
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4864,
+          3356,
+          8325
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4864,
+          3584,
+          8325
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4864,
+          3840,
+          8325
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5101,
+          4108,
+          8325
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5184,
+          4308,
+          8325
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5343,
+          4142,
+          8325
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4810,
+          4092,
+          8453
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4357,
+          4331,
+          8709
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4525,
+          3910,
+          8837
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4373,
+          3846,
+          8501
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4576,
+          3850,
+          8403
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3626,
+          3842,
+          8581
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          5329,
+          4306,
+          8325
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYzQMAQkYPFRCxnAMAAAAAwEPZm2F1puu+5sufAuil5RwvHG444xHemDvigfbBH0HigDdXfJ0xV05aoC9q4+nK5MgfARcASxiZmnxfMz+M2BIye8lixeir8r3kO1XWm5ktleVURs7M4lGG3cy6VWY7s0yV78ysQ2UGRh8AEg=="
+  }
+]

@@ -1,0 +1,524 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Dwemer",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1958550751691917436",
+    "prev_id": "",
+    "next_id": "2989311363691021326",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dwemer son la legendaria raza perdida de Enanos cuyas ruinas y espléndidos artefactos están esparcidos por todo Tamriel. Los Elfos usan el término \"Dwemer,\" que connota indistintamente \"honda-excavación,\" \"profundo,\" y \"estrechamente-aconsejado\"; el término Imperial es \"Enano,\" derivado de la fábula del afectuoso aprecio de las razas Gigantes por sus \"pequeños\" amigos Dwemer. Hay varios lugares Dwemer en Vvardenfell, y muchos han encontrado artefactos Dwemer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2989311363691021326",
+    "prev_id": "1958550751691917436",
+    "next_id": "7559167152078917413",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En efecto, sin falsa modestia, puedo decir que soy un experto en los Dwemer. Pero no soy generoso con mi conocimiento y no compartiré lo que sé hasta que nos conozcamos mejor y seamos aliados cercanos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7559167152078917413",
+    "prev_id": "2989311363691021326",
+    "next_id": "1569591412834830282",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dwemer, literalmente, 'el Profundo, o Hondamente-Aconsejado o Reservado Pueblo', es la legendaria raza perdida de Enanos cuyas ruinas y espléndidos artefactos están esparcidos por todo Tamriel. Los Elfos usan el término 'Dwemer,' que connota indistintamente \"honda-excavación,\" \"profundo,\" y \"estrechamente-aconsejado\"; el término Imperial es \"Enano,\" derivado de la fábula del afectuoso aprecio de las razas Gigantes por sus \"pequeños\" amigos Dwemer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1569591412834830282",
+    "prev_id": "7559167152078917413",
+    "next_id": "3157330849197815539",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ales julalanie",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dwemer, literalmente, 'el Profundo, o Hondamente-Aconsejado o Reservado Pueblo', es la legendaria raza perdida de Enanos cuyas ruinas y espléndidos artefactos están esparcidos por todo Tamriel. Los Elfos usan el término 'Dwemer,' que connota indistintamente \"honda-excavación,\" \"profundo,\" y \"estrechamente-aconsejado\"; el término Imperial es \"Enano,\" derivado de la fábula del afectuoso aprecio de las razas Gigantes por sus \"pequeños\" amigos Dwemer.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3157330849197815539",
+    "prev_id": "1569591412834830282",
+    "next_id": "17009228512170412890",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dwemer eran antiguos enemigos de los Dunmer, pero hace mucho que murieron, destruidos en una guerra santa por San Nerevar y el Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17009228512170412890",
+    "prev_id": "3157330849197815539",
+    "next_id": "32599161571864522456",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dwemer eran antiguos enemigos de los Dunmer, pero hace mucho que murieron, destruidos en una guerra santa por San Nerevar y el Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32599161571864522456",
+    "prev_id": "17009228512170412890",
+    "next_id": "265952798465961659",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dwemer eran antiguos enemigos de los Dunmer, pero hace mucho que murieron, destruidos en una guerra santa por San Nerevar y el Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "265952798465961659",
+    "prev_id": "32599161571864522456",
+    "next_id": "13981249721333719448",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dwemer eran antiguos enemigos de los Dunmer, pero hace mucho que murieron, destruidos en una guerra santa por San Nerevar y el Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13981249721333719448",
+    "prev_id": "265952798465961659",
+    "next_id": "1296471372023416106",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "San Nerevar y el Tribunal derrotaron a los Dwemer en guerra santa, y les hicieron desaparecer de la faz de la tierra por sus blasfemias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1296471372023416106",
+    "prev_id": "13981249721333719448",
+    "next_id": "26400115362251521571",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "San Nerevar y el Tribunal derrotaron a los Dwemer en guerra santa, y les hicieron desaparecer de la faz de la tierra por sus blasfemias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26400115362251521571",
+    "prev_id": "1296471372023416106",
+    "next_id": "192848952935816111",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "San Nerevar y el Tribunal derrotaron a los Dwemer en guerra santa, y les hicieron desaparecer de la faz de la tierra por sus blasfemias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "192848952935816111",
+    "prev_id": "26400115362251521571",
+    "next_id": "787650953250120486",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "San Nerevar y el Tribunal derrotaron a los Dwemer en guerra santa, y les hicieron desaparecer de la faz de la tierra por sus blasfemias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "787650953250120486",
+    "prev_id": "192848952935816111",
+    "next_id": "344411946532220059",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Les llaman 'Enanos' en el Oeste. En su estupidez y orgullo, los Dwemer conspiraron para crear un dios para servirles y destruir a los Dunmer. Pero ahora no existen.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "344411946532220059",
+    "prev_id": "787650953250120486",
+    "next_id": "2469799532454114066",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Les llaman 'Enanos' en el Oeste. En su estupidez y orgullo, los Dwemer conspiraron para crear un dios para servirles y destruir a los Dunmer. Pero ahora no existen.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2469799532454114066",
+    "prev_id": "344411946532220059",
+    "next_id": "27245126462691831330",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Les llaman 'Enanos' en el Oeste. En su estupidez y orgullo, los Dwemer conspiraron para crear un dios para servirles y destruir a los Dunmer. Pero ahora no existen.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27245126462691831330",
+    "prev_id": "2469799532454114066",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Les llaman 'Enanos' en el Oeste. En su estupidez y orgullo, los Dwemer conspiraron para crear un dios para servirles y destruir a los Dunmer. Pero ahora no existen.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  }
+]

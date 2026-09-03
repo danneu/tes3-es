@@ -1,0 +1,210 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "visitar a alguien",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1758018448169332723",
+    "prev_id": "",
+    "next_id": "2435555341558612371",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alvela saram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la llave. Ahora muévete. Y recuerda lo que dije. No derrames la sangre de un Ordenanza. No traiciones nuestra confianza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2435555341558612371",
+    "prev_id": "1758018448169332723",
+    "next_id": "3009666792526426372",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "alvela saram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Algunos de nosotros sentimos simpatía por los sacerdotes Disidentes, pero mata a un Ordenanza, y perderás esa simpatía. Tienes un rango en el Templo, quizás puedas abrirte camino. Aquí está la llave de la entrada. Ahora muévete.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Alvela Saram; Journal \"A2_4_MiloGone\" >= 10; \r\nremoveitem \"Key_Ministry_Ext\" 1\r\nplayer->additem \"Key_Ministry_Ext\" 1\r\nJournal \"A2_4_MiloGone\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3009666792526426372",
+    "prev_id": "2435555341558612371",
+    "next_id": "26889233861670824623",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "alvela saram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Mehra dijo que vendrías. Diré que me subyugaste con magia y robaste mi llave. Abre las tres puertas exteriores. La puerta superior de atrás es la mejor. Necesitarás otras llaves para las demás puertas interiores. Busca las llaves en escritorios; nadie lleva llaves mientras está de servicio. Mehra está en Prisión, en la celda más lejana a la derecha. Mehra dijo que traerías pergaminos para salir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26889233861670824623",
+    "prev_id": "3009666792526426372",
+    "next_id": "143728122798129799",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alvela saram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Algunos de nosotros sentimos simpatía por los sacerdotes Disidentes, pero mata a un Ordenanza, y perderás esa simpatía. Aquí está la llave de la entrada. Ahora muévete.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Alvela Saram; Journal \"A2_4_MiloGone\" >= 10; \r\nremoveitem \"Key_Ministry_Ext\" 1\r\nplayer->additem \"Key_Ministry_Ext\" 1\r\nJournal \"A2_4_MiloGone\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "143728122798129799",
+    "prev_id": "26889233861670824623",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alvela saram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mehra dijo que vendrías. Diré que me subyugaste con magia y robaste mi llave. Abre las tres puertas exteriores. La puerta superior de atrás es la mejor. Necesitarás otras llaves para las demás puertas interiores. Busca las llaves en escritorios; nadie lleva llaves mientras está de servicio. Mehra está en Prisión, en la celda más lejana a la derecha. Mehra dijo que traerías pergaminos para salir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 1"
+  }
+]

@@ -1,0 +1,387 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "objeto en particular",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60904987147624345",
+    "prev_id": "",
+    "next_id": "3656299073157832712",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me temo que no queda nada, %PCName. La Venta de la Propiedad fue bastante bien, y se vendió todo. Lo siento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3656299073157832712",
+    "prev_id": "60904987147624345",
+    "next_id": "1529280242219727022",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esa es la daga que estabas buscando, ¿no es así %PCName?  Si eso es todo lo que querías, me temo que tendrás que esperar a la subasta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1529280242219727022",
+    "prev_id": "3656299073157832712",
+    "next_id": "27406250231192927623",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una Daga Droth? Sí, de hecho tenía una. Te lo mencionaría supongo. Bueno, te la daré gustosa. Para ser sincera, no me gustan las armas. Por favor quédatela, y recuerda a Sandas con cariño. Estoy segura de que él querría que la tuvieras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "Droth_var",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "silver dagger_droth_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->additem \"silver dagger_droth_unique\" 1\r\ncom_chest_02_thendas1->removeitem \"silver dagger_droth_unique\" 1\r\nJournal MS_EstateSale 40\r\nset Droth_var to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27406250231192927623",
+    "prev_id": "1529280242219727022",
+    "next_id": "2425234843148230141",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una Daga Droth?  Hmm. Creo que había alguna aquí, por algún lado, pero no recuerdo donde. Tendría que buscarla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2425234843148230141",
+    "prev_id": "27406250231192927623",
+    "next_id": "2621532112754915121",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien entonces. Me alegro de deshacerme de ella. Pero cuidado con Geon Auline. Es un hombre pequeño y desagradable que ha estado buscándola desde hace algún tiempo. Terminé negándome a vendérsela sólo por fastidiarle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "GreaterEqual",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      }
+    ],
+    "script_text": "set Droth_var to 1\r\nplayer->removeitem \"gold_001\" 600\r\nplayer->additem \"silver dagger_droth_unique\" 1\r\ncom_chest_02_thendas1->removeitem \"silver dagger_droth_unique\" 1\r\nJournal MS_EstateSale 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2621532112754915121",
+    "prev_id": "2425234843148230141",
+    "next_id": "16125440533925872",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Acepto el trato, pero parece que no tienes el dinero. Vuelve cuando lo tengas y la daga será tuya.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "Less",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16125440533925872",
+    "prev_id": "2621532112754915121",
+    "next_id": "1851311281698627220",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como quieras. La venderé en la subasta y probablemente me darán más dinero por ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1851311281698627220",
+    "prev_id": "16125440533925872",
+    "next_id": "3241226142238515224",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una Daga Droth?  Bueno, menuda coincidencia. De hecho mi marido poseía una. Un objeto raro. Honestamente no tengo ni idea de dónde lo consiguió, y para ser franca, no me gusta la pinta que tiene. Pareces una buena persona, así que haremos el trato. Me gustaría deshacerme de ella, así que te la doy por 600 piezas de oro. ¿Te interesa?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "silver dagger_droth_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "StartScript GetPCGold\r\nChoice: \"Acepto tu ofrecimiento.\" 1 \"No, gracias.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3241226142238515224",
+    "prev_id": "1851311281698627220",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Arnsa Thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una qué?  ¿Una Daga Droth dices? Creo recordar que vi una. Pero no recuerdo dónde la puse. ¿En uno de estos cofres, quizá?...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

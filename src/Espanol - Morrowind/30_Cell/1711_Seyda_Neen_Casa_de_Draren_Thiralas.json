@@ -1,0 +1,1106 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Seyda Neen, Casa de Draren Thiralas",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1585739,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        80,
+        71,
+        63,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        75,
+        50,
+        24,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 50569,
+        "id": "draren thiralas",
+        "temporary": false,
+        "translation": [
+          -28.232456,
+          99.32299,
+          -116.93401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1269903
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50570,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -87.572,
+          -144.0,
+          -16.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -11123.556,
+            -67827.64,
+            403.44116
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.097788
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50571,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          118.29115,
+          -90.183784,
+          -53.04029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50572,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          -4.310633,
+          30.254011,
+          104.73641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50573,
+        "id": "com_cupboard_01_pos",
+        "temporary": true,
+        "translation": [
+          -88.12679,
+          208.22308,
+          12.011313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50574,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -221.10406,
+          19.680733,
+          -108.579956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999997
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50575,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -169.8096,
+          201.2303,
+          -67.25388
+        ],
+        "rotation": [
+          3.441593,
+          3.1415927,
+          4.712389
+        ],
+        "scale": 1.1600001,
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50576,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          98.4375,
+          -121.45782,
+          -43.6601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50577,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          181.86258,
+          -93.262054,
+          -43.6601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50578,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          127.222,
+          -71.732,
+          -56.995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50579,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          113.37097,
+          -74.33735,
+          -59.12993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50580,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          144.85474,
+          -72.83906,
+          -58.690456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50581,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          107.40528,
+          -73.68363,
+          -58.97209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50582,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          -210.04889,
+          -50.60458,
+          -94.371796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50583,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          217.86693,
+          13.968481,
+          -96.272484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "scale": 1.2600001,
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50584,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          180.37122,
+          -109.63216,
+          -42.84321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50585,
+        "id": "in_nord_house_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50586,
+        "id": "in_nord_doorf_01",
+        "temporary": true,
+        "translation": [
+          -103.5716,
+          -160.0,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50587,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -239.72527,
+          127.20404,
+          144.86879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50588,
+        "id": "furn_com_p_table_01",
+        "temporary": true,
+        "translation": [
+          136.31174,
+          -96.26974,
+          -92.43889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50589,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          124.88974,
+          -33.6755,
+          -104.20113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50590,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -219.8428,
+          121.94454,
+          -96.749626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50591,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          45.73105,
+          -170.03885,
+          25.71461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50592,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          164.55093,
+          -170.03885,
+          25.71461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50593,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          -222.31151,
+          -121.374405,
+          -93.00099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50594,
+        "id": "active_com_bed_03",
+        "temporary": true,
+        "translation": [
+          130.92413,
+          142.26118,
+          -97.58295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "draren thiralas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50595,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -72.46107,
+          213.12413,
+          56.022057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2999997
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50596,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -60.64945,
+          208.57738,
+          56.022057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50597,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          -158.8479,
+          117.64622,
+          -82.19893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50598,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -224.26167,
+          116.70958,
+          -107.15062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50599,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -212.34831,
+          122.02503,
+          -107.15062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50600,
+        "id": "misc_com_iron_ladle",
+        "temporary": true,
+        "translation": [
+          -152.02678,
+          119.647156,
+          -105.73394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50601,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          162.06848,
+          -93.10765,
+          -57.96865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50602,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          137.54636,
+          -107.028496,
+          -52.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.082399
+        ],
+        "owner": "draren thiralas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50603,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          -28.607477,
+          174.85655,
+          -104.632195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000002
+        ],
+        "scale": 1.32,
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50604,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          -27.60013,
+          173.15392,
+          -119.04822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.32,
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50605,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -101.942764,
+          196.86456,
+          -92.449684
+        ],
+        "rotation": [
+          0.40000007,
+          0.0,
+          4.6831865
+        ],
+        "scale": 1.32,
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50606,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -226.111,
+          -51.794,
+          -33.966446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.982989
+        ],
+        "scale": 1.2600001,
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50607,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -105.20335,
+          173.33035,
+          -94.65267
+        ],
+        "rotation": [
+          0.40000007,
+          0.0,
+          4.6831865
+        ],
+        "scale": 1.32,
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50608,
+        "id": "com_chest_01_misc06",
+        "temporary": true,
+        "translation": [
+          8.556,
+          -119.485,
+          -109.701
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0997047
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50609,
+        "id": "furn_com_p_shelf_03",
+        "temporary": true,
+        "translation": [
+          241.86522,
+          147.74687,
+          -26.24498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50610,
+        "id": "light_com_candle_01_off",
+        "temporary": true,
+        "translation": [
+          236.37785,
+          178.99103,
+          -3.090929
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8269911
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50611,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -102.64283,
+          215.14764,
+          53.037308
+        ],
+        "rotation": [
+          5.1831865,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2900001,
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50612,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          235.56154,
+          131.50117,
+          -5.7181916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50613,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          241.06465,
+          145.73584,
+          -5.7181916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50614,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          242.12735,
+          160.22234,
+          1.2214203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50615,
+        "id": "dark_128_d_01",
+        "temporary": true,
+        "translation": [
+          220.911,
+          208.425,
+          -145.824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50616,
+        "id": "Light_Com_Candle_11",
+        "temporary": true,
+        "translation": [
+          -227.04,
+          -124.974,
+          -42.804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3825216
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50617,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -31.070074,
+          -414.03275,
+          -46.371826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50618,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          255.28484,
+          -86.47076,
+          107.45307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50619,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -265.0069,
+          -54.299442,
+          107.45307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50620,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          158.85713,
+          222.9846,
+          107.45307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50621,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          255.28484,
+          39.537895,
+          107.45307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50622,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          32.640274,
+          222.9846,
+          107.45307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50623,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          27.85545,
+          19.995602,
+          -128.21373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 50624,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          200.01654,
+          142.39252,
+          -70.78
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.117158
+        ],
+        "scale": 1.21,
+        "owner": "draren thiralas",
+        "health_left": 1,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Seyda Neen, Casa de Draren Thiralas",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          -109,
+          -87,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -87,
+          100,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2,
+          20,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          136,
+          35,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBY9QAAsAgAAAABAAAAAgABAAAAAwAAAAIAAAACACsEDAAJ"
+  }
+]

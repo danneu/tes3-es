@@ -1,0 +1,2186 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vos, Granja de Ulvil Llothas",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1516077,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        83,
+        71,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        45,
+        34,
+        23,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 24018,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -128.0,
+          -192.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            96640.0,
+            115744.0,
+            1563.7047
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24019,
+        "id": "crate_02_steel_weapons",
+        "temporary": true,
+        "translation": [
+          228.99123,
+          43.619015,
+          -222.74428
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24020,
+        "id": "crate_02_moonsugar",
+        "temporary": true,
+        "translation": [
+          297.81168,
+          38.55598,
+          -223.75227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000002
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24021,
+        "id": "crate_02_imp_armormult",
+        "temporary": true,
+        "translation": [
+          303.6226,
+          49.976696,
+          -158.74428
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24022,
+        "id": "com_sack_02_gold_100",
+        "temporary": true,
+        "translation": [
+          221.39604,
+          46.402206,
+          -169.4496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24023,
+        "id": "de_r_chest_01_gav",
+        "temporary": true,
+        "translation": [
+          286.27457,
+          -23.983112,
+          -233.38698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999996
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24024,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          -32.64225,
+          -500.7499,
+          -193.08005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24025,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -13.836749,
+          -483.47342,
+          -197.3338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24026,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          37.53353,
+          -524.20056,
+          -196.61682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.783187
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24027,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          21.195757,
+          -537.6468,
+          -192.15213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24028,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -1.095679,
+          -490.3627,
+          -198.49026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000006
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24029,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          36.884136,
+          -538.71954,
+          -197.14752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24030,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          15.536213,
+          -503.1639,
+          -182.77173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24031,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          272.70633,
+          -319.46985,
+          -242.74623
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.66,
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24032,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          280.74817,
+          -317.7001,
+          -240.67345
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.70000005,
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24033,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          276.73083,
+          -320.43198,
+          -242.0714
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.61,
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24034,
+        "id": "bookskill_spear4",
+        "temporary": true,
+        "translation": [
+          285.09033,
+          -319.131,
+          -242.5761
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.67,
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24035,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          289.16776,
+          -319.83408,
+          -242.31125
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.63000005,
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24036,
+        "id": "bk_DoorsOfTheSpirit",
+        "temporary": true,
+        "translation": [
+          269.06558,
+          -328.0974,
+          -191.56131
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1853982
+        ],
+        "scale": 0.70000005,
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24037,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          295.03793,
+          -306.52814,
+          -174.23138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.268584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24038,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -21.218203,
+          62.73915,
+          -134.1788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24039,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -45.990498,
+          61.50802,
+          -134.1788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24040,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          -2.989448,
+          65.64715,
+          -129.16995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24041,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          -15.761872,
+          80.19765,
+          -129.16995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24042,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          25.50681,
+          62.065884,
+          -119.67802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24043,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -3.0543606,
+          78.049126,
+          -119.98661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.92500013
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24044,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          38.4407,
+          68.57597,
+          -121.22149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5249996
+        ],
+        "scale": 0.95000005,
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24045,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          232.5872,
+          -555.3466,
+          -223.02786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4901161e-08
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24046,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          157.44354,
+          -549.7121,
+          -221.41936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24047,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          185.051,
+          -550.375,
+          -184.06908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24048,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          185.05101,
+          -550.37463,
+          -171.93553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24049,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          42.700916,
+          -248.92552,
+          43.590427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5499999
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24050,
+        "id": "de_p_closet_02_gavin",
+        "temporary": true,
+        "translation": [
+          23.856579,
+          47.165943,
+          79.30383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24051,
+        "id": "de_p_desk_01_pos5",
+        "temporary": true,
+        "translation": [
+          302.1174,
+          -225.4395,
+          53.527412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24052,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          290.8844,
+          -195.96577,
+          73.413826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24053,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          292.07172,
+          -239.09619,
+          73.88239
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9706734
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24054,
+        "id": "light_de_candle_blue_01_64",
+        "temporary": true,
+        "translation": [
+          299.5855,
+          -275.34793,
+          79.34216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24055,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          74.697525,
+          -275.3227,
+          37.589447
+        ],
+        "rotation": [
+          3.2831852,
+          6.0000005,
+          0.7500002
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24056,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24057,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24058,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -0.00024414062,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24059,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -0.00024414062,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24060,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24061,
+        "id": "in_velothismall_ramp_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24062,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -511.99994,
+          -128.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24063,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -511.9997,
+          -128.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24064,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.00024414062,
+          -511.9997,
+          -128.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24065,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -255.99976,
+          -128.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24066,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.00024414062,
+          -0.00024414062,
+          -128.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24067,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -0.00024414062,
+          -128.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24068,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          -128.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24069,
+        "id": "in_velothismall_wall_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -224.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24070,
+        "id": "in_velothismall_wall_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24071,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -127.999756,
+          -255.99976,
+          -256.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24072,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -4.817837,
+          71.689514,
+          -125.00941
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24073,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          -7.0576425,
+          -528.8895,
+          -226.86739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24074,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -27.973694,
+          -437.73212,
+          -222.94739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24075,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          67.02465,
+          -532.8782,
+          -222.94736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24076,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          280.23468,
+          -319.44418,
+          -224.92789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24077,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          231.3029,
+          -330.05148,
+          -235.8756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24078,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          127.75394,
+          -175.57005,
+          -2.9900255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "scale": 1.45
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24079,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -320.0,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24080,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -52.613342,
+          49.12068,
+          -211.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24081,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -5.8920894,
+          69.82965,
+          -214.3643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24082,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -61.444973,
+          12.0735035,
+          -235.43758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.575
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24083,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -14.013273,
+          32.739487,
+          -235.73854
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.325
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24084,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          65.99453,
+          18.64301,
+          -220.74567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000001
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24085,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          65.38226,
+          58.002537,
+          -220.74567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24086,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          13.463552,
+          73.9814,
+          -119.80551
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24087,
+        "id": "Furn_de_rug_big_08",
+        "temporary": true,
+        "translation": [
+          69.27199,
+          -394.74777,
+          -260.3814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4749999
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24088,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          485.07562,
+          -605.2393,
+          -33.51164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24089,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -96.13423,
+          -36.33578,
+          -33.51164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24090,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          11.514811,
+          -605.2393,
+          -33.51164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24091,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          247.52954,
+          -605.2393,
+          -33.51164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24092,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          607.5005,
+          -488.02924,
+          -33.51164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24093,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          550.4835,
+          -536.19507,
+          -124.32672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24094,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          608.7366,
+          -25.27614,
+          223.32236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24095,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          352.25293,
+          -214.7323,
+          223.32236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24096,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          491.0313,
+          96.29062,
+          223.32236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24097,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          243.98161,
+          96.29062,
+          223.32236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24098,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -97.170135,
+          -26.613745,
+          223.32236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24099,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -97.170135,
+          -236.05486,
+          223.32236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24100,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          28.63985,
+          -351.1999,
+          223.32236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24101,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          231.2792,
+          -351.1999,
+          223.32236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24102,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          541.02856,
+          36.980034,
+          134.16975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24103,
+        "id": "light_de_lamp_05_77",
+        "temporary": true,
+        "translation": [
+          -39.277508,
+          -290.65274,
+          134.16975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2081857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24104,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          250.67465,
+          -237.62825,
+          35.370136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24105,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          186.45259,
+          57.57993,
+          35.254387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331865
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24106,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          250.53552,
+          -309.70807,
+          37.690704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.933185
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24107,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          195.90065,
+          -309.56442,
+          37.690704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.108186
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24108,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          220.88377,
+          -284.90036,
+          22.686424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331855
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24109,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          162.8801,
+          -323.50775,
+          21.269133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.833185
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24110,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          316.29755,
+          -174.55403,
+          105.461494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4250001
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24111,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          321.2912,
+          -173.6669,
+          105.461494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.075
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24112,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          317.97546,
+          -169.05122,
+          105.461494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.95
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24113,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -26.086472,
+          -108.850876,
+          70.07843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24114,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -26.086472,
+          -108.850876,
+          70.07843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.57500005
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24115,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          -27.96666,
+          -109.80184,
+          3.0517578e-05
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.73
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24116,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          135.78381,
+          61.317085,
+          35.254387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6581855
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24117,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          87.112686,
+          43.804256,
+          158.99687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24118,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          69.599556,
+          34.023205,
+          156.10526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331855
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24119,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -12.143245,
+          37.924213,
+          158.7105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24120,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          27.315912,
+          43.728752,
+          158.7105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24121,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          56.464355,
+          46.772644,
+          156.10526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24122,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          53.454857,
+          32.246128,
+          156.10526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.325
+        ],
+        "owner": "ulvil llothas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24123,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -8.51557,
+          -529.4811,
+          -197.73477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24124,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -8.31559,
+          -529.1288,
+          -169.81863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000003
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24125,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -8.31559,
+          -529.1288,
+          -171.65736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24126,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -25.864819,
+          0.32140493,
+          -124.33327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6977873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24127,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -46.090046,
+          -20.857077,
+          134.16975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24128,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -96.13423,
+          -489.43152,
+          -33.51164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24129,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          258.5138,
+          28.728586,
+          -169.94194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24130,
+        "id": "light_de_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          -75.17949,
+          -250.81961,
+          -11.668709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vos, Granja de Ulvil Llothas",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 14
+    },
+    "points": [
+      {
+        "location": [
+          4,
+          -86,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -9,
+          -255,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          242,
+          -445,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          369,
+          -517,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          512,
+          -341,
+          -220
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          509,
+          -139,
+          -1
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          458,
+          -13,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          323,
+          11,
+          2
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          79,
+          -53,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          170,
+          -167,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          242,
+          -102,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          131,
+          -163,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          84,
+          -413,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          502,
+          -458,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYnQIAJAMiAAAAAQAAAAsAAgwDDQAAAAUAAAANAAAABAAAAAYHCQAAAAgHAQAAAAoDAAAABAAAAA0AbyAAjH6BxMw8YMPMrC+ZnZkArL1ktjPLS74DQAI="
+  }
+]

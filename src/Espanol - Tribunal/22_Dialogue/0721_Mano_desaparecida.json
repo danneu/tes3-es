@@ -1,0 +1,414 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Mano desaparecida",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2244963181225619151",
+    "prev_id": "",
+    "next_id": "90541724054896996",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has hecho bien a nuestra paz y seguridad eliminando esa amenaza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MissingHand_02",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "90541724054896996",
+    "prev_id": "2244963181225619151",
+    "next_id": "31555148181785223735",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Almalexia te mira con frialdad.] ¿A lo mejor te crees demasiado noble para aceptar el don de tu Señora? Muy bien. Como desees.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -30\r\nJournal TR_MissingHand_02 110\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31555148181785223735",
+    "prev_id": "90541724054896996",
+    "next_id": "2777611346982719707",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te bendigo con mi don, y te marco como uno de los míos. Sé siempre leal en tu servicio, y podrás esperar premios más generosos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "player->addspell \"her_reflected_glory\"\r\nmoddisposition 10\r\nJournal TR_MissingHand_02 100\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2777611346982719707",
+    "prev_id": "31555148181785223735",
+    "next_id": "7908292132907331651",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te bendigo con mi don, y te marco como uno de los míos. Sé siempre leal en tu servicio, y podrás esperar premios más generosos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "player->addspell \"her_protection\"\r\nmoddisposition 10\r\nJournal TR_MissingHand_02 100\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7908292132907331651",
+    "prev_id": "2777611346982719707",
+    "next_id": "1316095581012624187",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te bendigo con mi don, y te marco como uno de los míos. Sé siempre leal en tu servicio, y podrás esperar premios más generosos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "player->addspell \"her_ironskin\"\r\nmoddisposition 10\r\nJournal TR_MissingHand_02 100\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1316095581012624187",
+    "prev_id": "7908292132907331651",
+    "next_id": "1431830951526621158",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Salas Valor está muerto? El dolor es casi mayor del que puedo soportar... pero me has servido fielmente, y tengo en mente concederte una bendición divina. ¿Querrías una piel tan dura que el hierro? ¿Querrías mi protección contra el terror paralizante? ¿O desearías estar bañado permanentemente con el cálido bienestar de mi gloria reflejada? Rápido, ¡Ahora! ¡Escoge! ¡No debes hacer esperar a tu Divinidad!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MissingHand_02",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Choice \"¡Piel de hierro, por favor!\" 2 \"¡Protección contra la parálisis, por favor!\" 3 \"¡Cálida gloria reflejada, por favor!\" 4 \"Eh... nada de momento... pero gracias.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1431830951526621158",
+    "prev_id": "1316095581012624187",
+    "next_id": "1951372141438230186",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando hayas eliminado la amenaza que Salas Valor representa para nuestra paz y seguridad, vuelve y dame informe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MissingHand_02",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1951372141438230186",
+    "prev_id": "1431830951526621158",
+    "next_id": "215509482220231081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Salas Valor está muerto? El dolor es mayor del que puedo soportar... pero de alguna manera te has anticipado a mis necesidades y servido con lealtad. ¡Es una señal! Este milagro precisa que te conceda una bendición divina. ¿Te gustaría tener una piel tan dura como el hierro? ¿Querrías la fuerza terrible del relámpago domada para ser tu protector? ¿O desearías bañarte permanentemente con el cálido bienestar de mi gloria? Rápido, ¡Escoge! ¡No hagas esperar a tu Divinidad!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_MissingHand_01",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Choice \"¡Piel de hierro, por favor!\" 2 \"¡Relámpago domado, por favor!\" 3 \"¡Cálida gloria, por favor!\" 4 \"Eh... nada de momento... pero gracias.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215509482220231081",
+    "prev_id": "1951372141438230186",
+    "next_id": "2132427622171729603",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora Salas Valor frecuenta las calles y alcantarillas de Mournhold. Sus salvajes y descuidadas formas asustan a la gente, pero incluso mis Recusadores tienen miedo de enfrentarse a tan pavoroso maestro de las armas y mago de la guerra. Te lo ruego, busca a Salas Valor. Libra de esta amenaza a mi amado pueblo, y trae la paz a este sagrado lugar llamado Mournhold.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR_MissingHand_02 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2132427622171729603",
+    "prev_id": "215509482220231081",
+    "next_id": "1981517974516222457",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Uno de mis guardias, una de mis Manos de Almalexia, que juró honrar, proteger y servirme ha perdido la razón. Salas Valor me ha abandonado, y ahora vomita viles y difamadoras mentiras a quien quiera escucharle. Me da lástima, sé que no es responsable de sus acciones. El esplendor de un dios puede arrastrar incluso al más fuerte de los mortales hasta la locura. Pero ahora hace que represente una amenaza y es muy peligroso. Temo que quizá no sea capaz de poner fin a esto sin acabar con su vida.",
+    "filters": [],
+    "script_text": "Choice \"Continúa\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1981517974516222457",
+    "prev_id": "2132427622171729603",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Godsreach",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Alguien que llevaba la armadura de las Manos de Almalexia ha estado caminando por el Barrio Paraíso, mascullándose a sí mismo y actuando de forma extraña. ¿Es quién estás buscando? Ten cuidado. No me gustaría tener que enzarzarme con un miembro de la guardia personal de Almalexia de mal humor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MissingHand_02",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Salas Valor",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "aguardiente de Dagoth",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2558428123181963399",
+    "prev_id": "",
+    "next_id": "260026297523526316",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth endus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando estés preparado, entonces. Tú eres el retador y yo soy tu anfitrión. Así que el honor reclama que tú lances el primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C2_Sunder",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Dagoth Endus [mages, summoning]; Journal \"C2_Sunder\" >= 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "260026297523526316",
+    "prev_id": "2558428123181963399",
+    "next_id": "1077130385364227457",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth endus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Una pena. Pero entonces, es una pena malgastarlo con un cobarde como tú. ¿Qué hago hablando? Espero tu primer golpe, retador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Dagoth Endus [mages, summoning]; CHOICE 2;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1077130385364227457",
+    "prev_id": "260026297523526316",
+    "next_id": "1365141253254118128",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth endus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces bebo a tu salud. Brindemos...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Dagoth Endus [mages, summoning]; CHOICE 1; \r\nplayer->additem \"potion_Ancient_brandy\" 1\r\nJournal \"C2_Sunder\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1365141253254118128",
+    "prev_id": "1077130385364227457",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth endus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un néctar sin igual, destilado generaciones antes de la de los antepasados de tus antepasados. Y un apropiado brindis para nuestro desafío. ¿Te gustaría probarlo?",
+    "filters": [],
+    "script_text": ";Dagoth Endus [mages, summoning]; \r\nChoice \"Sí, dame un poco.\" 1 \"No, gracias.\" 2"
+  }
+]

@@ -1,0 +1,1298 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Granja de Sterdecan",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1973790,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        30,
+        30,
+        30,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 52391,
+        "id": "j'oren_dar",
+        "temporary": false,
+        "translation": [
+          71.81941,
+          533.3916,
+          -221.03009
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.983189
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52392,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          118.519,
+          92.227,
+          -152.436
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            35332.67,
+            -37033.305,
+            795.188
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.3853983
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52393,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          -262.292,
+          554.752,
+          -148.687
+        ],
+        "rotation": [
+          0.0,
+          0.017453292,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            34945.633,
+            -37798.168,
+            757.45825
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.7415931
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52394,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -269.8605,
+          134.20094,
+          -159.94193
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52395,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -285.49945,
+          242.37741,
+          -159.94193
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831875
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52396,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          -40.21396,
+          650.60004,
+          -207.40332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1160017
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52397,
+        "id": "misc_com_iron_ladle",
+        "temporary": true,
+        "translation": [
+          164.39432,
+          442.77765,
+          -202.40579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52398,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -265.1748,
+          221.784,
+          -164.82233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831877
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52399,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -257.9246,
+          157.4145,
+          -164.49377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831873
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52400,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -265.26422,
+          222.46501,
+          -162.97246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52401,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -278.17355,
+          146.80038,
+          -163.45876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831873
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52402,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -267.29852,
+          239.34804,
+          -165.7888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831877
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52403,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -260.40036,
+          174.95024,
+          -165.81116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831873
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52404,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -264.29727,
+          204.6436,
+          -165.0304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831872
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52405,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -250.39163,
+          142.46117,
+          -165.0304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831876
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52406,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          182.8092,
+          113.993866,
+          -215.92636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831859
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52407,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          215.60559,
+          131.1128,
+          -195.20949
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52408,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -304.32687,
+          266.78564,
+          -148.59473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52409,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -293.65396,
+          177.7407,
+          -149.18665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831878
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52410,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -306.79642,
+          250.27484,
+          -150.14369
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52411,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -277.50223,
+          272.6059,
+          -148.74472
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52412,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -231.57391,
+          657.4428,
+          -192.87436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52413,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -175.23245,
+          661.49207,
+          -190.27237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52414,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          -79.014,
+          128.944,
+          -210.052
+        ],
+        "rotation": [
+          6.2308254,
+          0.06981317,
+          3.1991885
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52415,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -111.13221,
+          670.385,
+          -199.4246
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          4.4831867
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52416,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -134.38135,
+          653.9036,
+          -204.47235
+        ],
+        "rotation": [
+          0.40000007,
+          6.1831856,
+          5.083186
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52417,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -121.155945,
+          679.18787,
+          -199.4246
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          4.7831864
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52418,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          -174.70428,
+          405.21136,
+          -193.23724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52419,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          -223.74648,
+          376.64667,
+          -194.854
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831878
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52420,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          -226.04144,
+          439.18362,
+          -194.43886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831877
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52421,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          38.585037,
+          647.85657,
+          -222.94218
+        ],
+        "rotation": [
+          6.2779493,
+          6.2430425,
+          0.0
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52422,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          41.511894,
+          648.6572,
+          -199.02078
+        ],
+        "rotation": [
+          6.2779493,
+          6.2430425,
+          3.1000004
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52423,
+        "id": "com_sack_01_saltrice_5",
+        "temporary": true,
+        "translation": [
+          36.71319,
+          650.1416,
+          -211.29196
+        ],
+        "rotation": [
+          6.2779493,
+          6.2430425,
+          3.4000003
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52424,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -309.31204,
+          309.43576,
+          -202.97762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5000001
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52425,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -272.39075,
+          314.57245,
+          -205.09482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52426,
+        "id": "light_de_lantern_04",
+        "temporary": true,
+        "translation": [
+          163.67026,
+          312.60495,
+          17.161947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.89999974
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52427,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          -249.61066,
+          485.69702,
+          -167.58911
+        ],
+        "rotation": [
+          1.4901161e-08,
+          0.1999999,
+          5.4831862
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52428,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          173.96248,
+          646.1112,
+          -221.44139
+        ],
+        "rotation": [
+          0.0,
+          0.061086524,
+          0.0005159378
+        ],
+        "owner": "sterdecan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52429,
+        "id": "in_de_shack_01",
+        "temporary": true,
+        "translation": [
+          -32.0,
+          400.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52430,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          169.90875,
+          450.2544,
+          -155.12167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52431,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          -273.7131,
+          196.1981,
+          -199.33972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000016
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52432,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          166.00803,
+          449.85696,
+          -179.31035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52433,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          231.20938,
+          245.3722,
+          -206.88284
+        ],
+        "rotation": [
+          1.4,
+          5.583186,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52434,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          228.16864,
+          191.5608,
+          -192.7791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52435,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -96.54747,
+          316.30008,
+          2.049119
+        ],
+        "rotation": [
+          6.1831856,
+          5.683186,
+          1.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52436,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -152.83194,
+          326.68878,
+          52.264153
+        ],
+        "rotation": [
+          0.20000002,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52437,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -101.33913,
+          326.99493,
+          43.3785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11681185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52438,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -154.09793,
+          334.3331,
+          -4.75434
+        ],
+        "rotation": [
+          0.19999984,
+          5.983186,
+          1.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52439,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -165.71588,
+          325.30258,
+          35.24583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999973
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52440,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -207.36317,
+          320.083,
+          0.7758167
+        ],
+        "rotation": [
+          5.783186,
+          5.983186,
+          1.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52441,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -203.04549,
+          329.64618,
+          41.929604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11681185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52442,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          1.6055679,
+          133.16852,
+          -195.62222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52443,
+        "id": "furn_crate_lid_01",
+        "temporary": true,
+        "translation": [
+          9.108414,
+          128.90674,
+          -162.06354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52444,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -256.70987,
+          221.7872,
+          -214.97531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52445,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -245.12357,
+          169.1534,
+          -216.05707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52446,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          8.735352,
+          130.1362,
+          -139.32623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52447,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          373.24158,
+          771.0896,
+          -69.43898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52448,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -256.28534,
+          130.2402,
+          -166.17644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sterdecan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52449,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -258.73016,
+          124.43619,
+          -166.12859
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "sterdecan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52450,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -230.2924,
+          134.60515,
+          -166.23494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "sterdecan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52451,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          165.92142,
+          309.302,
+          43.511253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831874
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52452,
+        "id": "light_de_lantern_04",
+        "temporary": true,
+        "translation": [
+          -148.18019,
+          550.82996,
+          -38.654358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52453,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -144.2859,
+          551.7312,
+          -12.305057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831883
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52454,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          157.96902,
+          584.14514,
+          -204.78825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sterdecan",
+        "health_left": 1125515264,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Granja de Sterdecan",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 9
+    },
+    "points": [
+      {
+        "location": [
+          -162,
+          204,
+          -223
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -70,
+          563,
+          -227
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          72,
+          365,
+          -222
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          23,
+          553,
+          -233
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -93,
+          381,
+          -226
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -13,
+          237,
+          -227
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          125,
+          191,
+          -227
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          170,
+          302,
+          -221
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -194,
+          549,
+          -231
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYLQIAhAIcAAAABAAAAAUAAAACAAAAAwgAAAABBwAAAAYBBAABAgYAAAABAAAACwAvBL4y9xQFCAABduaLG7hUZj/z25nfySYY"
+  }
+]

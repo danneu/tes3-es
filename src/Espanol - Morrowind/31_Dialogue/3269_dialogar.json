@@ -1,0 +1,128 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "dialogar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2541711780999925546",
+    "prev_id": "",
+    "next_id": "15345307451513614460",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mervs uvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dialogar implica las artes asociadas de comunicación verbal, entretenimiento y persuasión. Un maestro en dialogar comprende las sutilezas del lenguaje y juega con el significado sin misterios ocultos. Un animador con la habilidad de dialogar sabe cómo impresionar a su audiencia, cómo reforzar la moraleja de los relatos y cómo hacer que un relato cobre vida para el oyente. Un diplomático, o un estafador de charla rápida, puede cambiar las opiniones y emociones de un oyente para lograr sus propios fines.",
+    "filters": [],
+    "script_text": ";bard; knight; agent; bard"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15345307451513614460",
+    "prev_id": "2541711780999925546",
+    "next_id": "338511016186313421",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dumbuk gro-bolak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dialogar implica las artes asociadas de comunicación verbal, entretenimiento y persuasión. Un maestro en dialogar comprende las sutilezas del lenguaje y juega con el significado sin misterios ocultos. Un animador con la habilidad de dialogar sabe cómo impresionar a su audiencia, cómo reforzar la moraleja de los relatos y cómo hacer que un relato cobre vida para el oyente. Un diplomático, o un estafador de charla rápida, puede cambiar las opiniones y emociones de un oyente para lograr sus propios fines.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";bard; knight; agent; bard"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "338511016186313421",
+    "prev_id": "15345307451513614460",
+    "next_id": "25461311671869422523",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ales julalanie",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dialogar implica las artes asociadas de comunicación verbal, entretenimiento y persuasión. Un maestro en dialogar comprende las sutilezas del lenguaje y juega con el significado sin misterios ocultos. Un animador con la habilidad de dialogar sabe cómo impresionar a su audiencia, cómo reforzar la moraleja de los relatos y cómo hacer que un relato cobre vida para el oyente. Un diplomático, o un estafador de charla rápida, puede cambiar las opiniones y emociones de un oyente para lograr sus propios fines.",
+    "filters": [],
+    "script_text": ";bard; knight; agent; bard"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25461311671869422523",
+    "prev_id": "338511016186313421",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La disciplina dialogar es el arte de ejercer influencia sobre los demás por medio de la persuasión verbal. Aquellos diestros en dialogar pueden inspirar confianza y fe en los demás, haciendo al oyente más dispuesto a divulgar información o encargar labores importantes al orador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Fighters Guild; Mages Guild; Thieves Guild;"
+  }
+]

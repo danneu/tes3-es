@@ -1,0 +1,128 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "FG_RatHunt",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "68311573612315980",
+    "prev_id": "",
+    "next_id": "202951107727136556",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eydis Ojo-de-Fuego me dijo que hablase con Drarayne Thelas sobre unas ratas que han infestado su casa. Su casa está aquí en Balmora, en el lado este de la ciudad, cerca del rio.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "202951107727136556",
+    "prev_id": "68311573612315980",
+    "next_id": "3041418828111636",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Drarayne Thelas me dijo que tiene una rata atrapada en su dormitorio y que hay otras en su almacén, escaleras arriba. Me ha dado la llave para entrar. Debo encontrar y matar a todas las ratas y volver donde ella cuando lo haya hecho.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3041418828111636",
+    "prev_id": "202951107727136556",
+    "next_id": "309741434027016795",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Drarayne Thelas me dio las gracias por librarme de las ratas y me pagó 100 de oro.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309741434027016795",
+    "prev_id": "3041418828111636",
+    "next_id": "22394294079377608",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 105,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Informé a Eydis Ojo-de-Fuego de que había matado las ratas que plagaban la casa de Drarayne Thelas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22394294079377608",
+    "prev_id": "309741434027016795",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 110,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eydis Ojo-de-Fuego advirtió que Drarayne Thelas estaba muerta y su problema de ratas ya no importaba.",
+    "filters": [],
+    "script_text": ""
+  }
+]

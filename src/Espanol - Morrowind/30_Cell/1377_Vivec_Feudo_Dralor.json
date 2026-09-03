@@ -1,0 +1,6500 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Feudo Dralor",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2106679,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        58,
+        53,
+        48,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        55,
+        37,
+        32,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 2546,
+        "id": "favela dralor",
+        "temporary": false,
+        "translation": [
+          151.651,
+          285.9824,
+          -301.9113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2547,
+        "id": "galviso heran",
+        "temporary": false,
+        "translation": [
+          -400.0,
+          240.0,
+          -560.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2548,
+        "id": "uthrel sarys",
+        "temporary": false,
+        "translation": [
+          618.5071,
+          -6.214653,
+          -797.281
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2549,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -320.0,
+          -576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            92.89054,
+            653.33484,
+            1586.4724
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Plaza Redoran"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2550,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -64.0,
+          -832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2551,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -256.0,
+          -832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2552,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          448.0,
+          -128.0,
+          -832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2553,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          448.0,
+          -576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2554,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          448.0,
+          -320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2555,
+        "id": "active_de_r_bed_06",
+        "temporary": true,
+        "translation": [
+          63.53784,
+          106.150696,
+          -289.0592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2556,
+        "id": "de_r_closet_01_mcloth01",
+        "temporary": true,
+        "translation": [
+          -101.454956,
+          275.46695,
+          -240.22418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2557,
+        "id": "fevela_dralor_chest",
+        "temporary": true,
+        "translation": [
+          239.127,
+          295.66733,
+          -268.851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2558,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -89.41826,
+          35.993526,
+          -191.50986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2559,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          214.77156,
+          32.741062,
+          -191.50986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2560,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          30.778,
+          33.185,
+          -265.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8118725
+        ],
+        "scale": 1.13,
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2561,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          96.375,
+          35.697,
+          -265.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5132004
+        ],
+        "scale": 1.09,
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2562,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -205.81677,
+          356.34027,
+          -447.50986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331836
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2563,
+        "id": "de_r_closet_01_empty",
+        "temporary": true,
+        "translation": [
+          -420.961,
+          362.039,
+          -496.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2564,
+        "id": "de_r_drawers_01_miscblu",
+        "temporary": true,
+        "translation": [
+          -247.79523,
+          -2.4682207,
+          -527.32965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2565,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          278.2642,
+          379.57715,
+          -447.5099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2566,
+        "id": "de_r_closet_01_mcloth02",
+        "temporary": true,
+        "translation": [
+          882.817,
+          252.651,
+          -752.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2567,
+        "id": "de_r_closet_01_fcloth04",
+        "temporary": true,
+        "translation": [
+          -412.555,
+          103.223,
+          -752.322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2568,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          -479.43808,
+          303.0619,
+          -801.05927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2569,
+        "id": "active_de_r_bed_17",
+        "temporary": true,
+        "translation": [
+          600.97266,
+          233.21408,
+          -801.194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2570,
+        "id": "de_r_drawers_01_empty",
+        "temporary": true,
+        "translation": [
+          -760.1589,
+          221.58365,
+          -783.32965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2571,
+        "id": "de_r_drawers_01_mcloth",
+        "temporary": true,
+        "translation": [
+          576.9082,
+          364.2588,
+          -783.32965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2572,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -747.78064,
+          611.78546,
+          -703.5099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2573,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -748.03564,
+          -216.75919,
+          -701.0195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2574,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -579.31116,
+          25.86455,
+          -662.2468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2575,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -751.91876,
+          324.85895,
+          -703.5099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2576,
+        "id": "crate_01_de_weapons",
+        "temporary": true,
+        "translation": [
+          114.876,
+          364.22,
+          -800.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2577,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          92.79614,
+          291.2365,
+          -793.54675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2578,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          94.09326,
+          328.7718,
+          -729.54675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2579,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          15.77,
+          290.289,
+          -800.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2580,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          43.650635,
+          368.2766,
+          -800.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2581,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          24.569092,
+          325.3332,
+          -729.54675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2582,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          265.675,
+          378.051,
+          -798.629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7838001
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2583,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          382.96155,
+          376.01944,
+          -798.6292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2584,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          350.59924,
+          375.3007,
+          -732.05225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2585,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          323.91907,
+          374.28516,
+          -798.6292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2586,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -411.31802,
+          301.54883,
+          -775.7335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2587,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          529.53485,
+          233.75996,
+          -776.94183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1400001,
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2588,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          220.06348,
+          20.841309,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2589,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          233.6001,
+          20.795013,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2590,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          232.53467,
+          7.186096,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2591,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          220.45508,
+          7.1990814,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9867227
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2592,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          244.68457,
+          21.21605,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2593,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          257.15625,
+          7.56102,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.23716688
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2594,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          258.2212,
+          21.169754,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.137167
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2595,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          245.07617,
+          7.573822,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40353775
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2596,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          293.98096,
+          21.603561,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2597,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          306.45264,
+          7.948532,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9539819
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2598,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          307.51758,
+          21.557098,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2599,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          282.89648,
+          21.182358,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2600,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          281.83154,
+          7.5737915,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2601,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          269.75146,
+          7.586426,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.071683
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2602,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          269.35986,
+          21.22882,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2603,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          342.94775,
+          23.121658,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2604,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          355.41943,
+          9.466629,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2605,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          356.48438,
+          23.075195,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2606,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          343.33936,
+          9.479248,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.620353
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2607,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          331.86328,
+          22.700455,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2608,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          330.79834,
+          9.091888,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2609,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          318.71826,
+          9.104507,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2610,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          318.32666,
+          22.746918,
+          -740.473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.053982258
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2611,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          354.2583,
+          23.298813,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3876114
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2612,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          227.578,
+          21.57077,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2613,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          227.57751,
+          5.9704285,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2614,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          242.42468,
+          7.2202454,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2615,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          242.9325,
+          21.697968,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8876114
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2616,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          256.55505,
+          20.511978,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2617,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          270.24304,
+          19.655975,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2618,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          282.80505,
+          4.1518707,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7035375
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2619,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          340.2583,
+          21.607788,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2620,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          340.68115,
+          7.677994,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3203526
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2621,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          366.74414,
+          7.285919,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2622,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          354.2583,
+          23.298813,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2623,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          354.09277,
+          7.820923,
+          -690.1822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2624,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          331.3601,
+          6.4477234,
+          -788.6376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48318538
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2625,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          368.75134,
+          25.491241,
+          -788.6376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2626,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          357.7893,
+          6.1643295,
+          -788.6376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2627,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          317.78723,
+          26.102448,
+          -788.6376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.166371
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2628,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          344.3982,
+          25.812637,
+          -788.6376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.566371
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2629,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          246.0426,
+          7.1116867,
+          -788.6376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2630,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          209.25684,
+          8.296997,
+          -788.6376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2631,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          229.89148,
+          26.163101,
+          -788.6376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8831856
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2632,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          218.31482,
+          170.3206,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2633,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          208.20728,
+          169.57477,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2634,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          207.34094,
+          181.21222,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2635,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          217.82544,
+          181.20831,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2636,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          238.66602,
+          171.13219,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2637,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          227.69214,
+          182.02379,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2638,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          238.17664,
+          182.0199,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2639,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          228.55847,
+          170.38635,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2640,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          258.48035,
+          171.70071,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2641,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          247.50647,
+          182.59233,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2642,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          257.99097,
+          182.58844,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2643,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          248.3728,
+          170.9549,
+          -747.3865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2644,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          321.609,
+          174.895,
+          -747.728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2645,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          355.94446,
+          175.66414,
+          -747.7278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2646,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          229.41675,
+          181.50507,
+          -782.56555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2647,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          339.12512,
+          175.86757,
+          -794.6206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2123876
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2648,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          284.48187,
+          178.56496,
+          -794.6206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2649,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          229.41675,
+          181.50507,
+          -794.6206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2650,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          640.5943,
+          168.68571,
+          -517.1262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2651,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          672.8773,
+          171.22554,
+          -517.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2652,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          677.5087,
+          169.48508,
+          -516.66125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2653,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          656.08154,
+          170.0001,
+          -516.0537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2654,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          732.0562,
+          169.76926,
+          -517.1262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2655,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          764.33923,
+          172.30908,
+          -517.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2656,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          768.97064,
+          170.56862,
+          -516.9209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2657,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          747.54346,
+          171.08365,
+          -516.0538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2658,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          675.0966,
+          217.22708,
+          -517.1261
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2659,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          642.8136,
+          214.68724,
+          -517.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2660,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          638.1822,
+          216.42772,
+          -516.9209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2661,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          659.6094,
+          215.91269,
+          -516.0538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2662,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          768.76465,
+          217.18602,
+          -517.1262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2663,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          736.4816,
+          214.64618,
+          -517.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2664,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          731.8502,
+          216.38666,
+          -516.9208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2665,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          753.2774,
+          215.87163,
+          -516.0538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2666,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          388.03342,
+          167.39305,
+          -517.1262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2667,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          420.31644,
+          169.93288,
+          -517.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2668,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          424.94785,
+          168.19241,
+          -516.9209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2669,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          403.52066,
+          168.70744,
+          -516.0538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2670,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          419.47537,
+          219.13254,
+          -517.24445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2671,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          387.19235,
+          216.59273,
+          -517.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2672,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          382.56097,
+          218.33318,
+          -517.0743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2673,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          403.98813,
+          217.81818,
+          -516.0537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2674,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          474.39084,
+          167.74538,
+          -517.1262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2675,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          506.6739,
+          170.2852,
+          -517.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2676,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          511.30527,
+          168.54474,
+          -516.9209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2677,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          489.87808,
+          169.05977,
+          -516.0538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2678,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          507.85687,
+          217.80743,
+          -517.1262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2679,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          475.57385,
+          215.26764,
+          -517.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2680,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          470.94247,
+          217.00809,
+          -516.9209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2681,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          492.36963,
+          216.49307,
+          -516.0538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2682,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          736.0,
+          192.0,
+          -518.2462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2683,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          416.0,
+          192.0,
+          -518.2462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2684,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          453.8579,
+          177.99121,
+          -500.1416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2685,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          709.3562,
+          202.53539,
+          -500.1416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2686,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          480.0,
+          192.0,
+          -518.2462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2687,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          672.0,
+          192.0,
+          -518.2462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2688,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          728.637,
+          183.1954,
+          -511.06677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2689,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          640.5722,
+          184.22055,
+          -511.06677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2690,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          649.44794,
+          200.40709,
+          -511.06677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2691,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          765.7069,
+          204.09958,
+          -511.06677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2692,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          390.69818,
+          184.69298,
+          -511.0668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2693,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          475.93304,
+          182.26718,
+          -511.6304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2694,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          506.14392,
+          204.01758,
+          -511.63034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2695,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          422.37433,
+          207.06995,
+          -511.0668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2696,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          429.95267,
+          183.00116,
+          -501.67267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3853983
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2697,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          781.5431,
+          187.45609,
+          -501.67273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2698,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -637.6545,
+          62.622578,
+          -502.44385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2699,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -532.7084,
+          -15.607658,
+          -453.7324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831859
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2700,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -611.5,
+          60.370674,
+          -512.26636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2701,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -653.3897,
+          116.42417,
+          -512.26636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2702,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -499.32486,
+          -14.607986,
+          -461.95728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2703,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -478.936,
+          -18.866,
+          -461.362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2704,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -765.7168,
+          -8.643435,
+          -756.0327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.375
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2705,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          -767.02545,
+          -80.37055,
+          -705.7419
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2706,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -764.43274,
+          -60.865643,
+          -705.7419
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2707,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -767.2945,
+          -40.766983,
+          -756.0327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2708,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -757.5994,
+          12.706485,
+          -803.9014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2709,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -759.6661,
+          -68.55133,
+          -753.02893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831863
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2710,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -759.3733,
+          -66.994644,
+          -747.0224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.083186
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2711,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -764.92017,
+          -67.42844,
+          -741.01245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831853
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2712,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          865.2943,
+          -101.870865,
+          -706.3371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2713,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          877.672,
+          -172.66083,
+          -705.7419
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2714,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          875.445,
+          -114.918,
+          -705.742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7665677
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2715,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          870.5841,
+          -38.881096,
+          -756.0327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2663703
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2716,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          871.8723,
+          -61.119583,
+          -756.0327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2717,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          877.6141,
+          -111.49983,
+          -756.0327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2718,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          873.8128,
+          -44.133953,
+          -705.1918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2719,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          870.62933,
+          -86.346275,
+          -804.11804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2720,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          872.37646,
+          -161.72809,
+          -788.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2721,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          871.9925,
+          -184.16417,
+          -788.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2722,
+        "id": "light_de_candle_18_64",
+        "temporary": true,
+        "translation": [
+          91.93293,
+          278.6,
+          -750.6129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2723,
+        "id": "light_de_paper_lantern_128_01",
+        "temporary": true,
+        "translation": [
+          63.92991,
+          -140.00069,
+          -625.6073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2724,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          832.0,
+          64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2725,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          576.0,
+          64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2726,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          -192.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2727,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          64.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2728,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          576.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2729,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          576.0,
+          576.0,
+          -832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2730,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          -192.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2731,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          576.0,
+          -576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2732,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          576.0,
+          576.0,
+          -576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2733,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          576.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2734,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          320.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2735,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          576.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2736,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          576.0,
+          -832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2737,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          576.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2738,
+        "id": "in_velothismall_room_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          192.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2739,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          576.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2740,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          320.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2741,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          320.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2742,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2743,
+        "id": "in_v_s_int_corner_02",
+        "temporary": true,
+        "translation": [
+          320.0,
+          64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2744,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -192.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2745,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          576.0,
+          320.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2746,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          320.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2747,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2748,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          576.0,
+          -192.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2749,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -704.0,
+          576.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2750,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          832.0,
+          576.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2751,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -704.0,
+          576.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2752,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          832.0,
+          576.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2753,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          832.0,
+          -192.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2754,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          576.0,
+          320.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2755,
+        "id": "in_v_s_int_corner_02",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2756,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          319.99988,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2757,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -704.0,
+          -192.00006,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2758,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          -704.0,
+          320.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2759,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          64.0,
+          64.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2760,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          576.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2761,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -192.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2762,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -704.0,
+          64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2763,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          832.0,
+          320.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2764,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          -704.0,
+          320.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2765,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          -320.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2766,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -320.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2767,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          448.0,
+          -192.0,
+          -832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2768,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -320.0,
+          -576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2769,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          448.0,
+          -320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2770,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -64.0,
+          -832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2771,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -192.0,
+          -832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2772,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          448.0,
+          -576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2773,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          59.063896,
+          270.2062,
+          -322.62683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.4900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2774,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          448.0,
+          192.0,
+          -546.82556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2775,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          704.0,
+          192.0,
+          -546.82556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2776,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          542.29553,
+          202.13611,
+          -579.922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2777,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          384.08917,
+          119.16513,
+          -530.2518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2778,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          657.4211,
+          269.50342,
+          -532.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2779,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          767.0841,
+          266.0641,
+          -532.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2780,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          749.75726,
+          116.49182,
+          -532.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2781,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          666.14404,
+          115.12786,
+          -532.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2782,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          496.76575,
+          116.320915,
+          -532.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2783,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          512.9758,
+          266.55762,
+          -532.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2784,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          420.95273,
+          269.5093,
+          -532.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2785,
+        "id": "in_velothismall_rail_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2786,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          -64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2787,
+        "id": "in_velothismall_rail_01",
+        "temporary": true,
+        "translation": [
+          352.0,
+          -64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2788,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -64.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2789,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -496.63956,
+          -22.473919,
+          -450.7151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2790,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -644.66486,
+          76.04615,
+          -547.2111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2791,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -541.28436,
+          62.84007,
+          -532.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2792,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -669.21313,
+          179.04686,
+          -532.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2793,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -419.73914,
+          182.00885,
+          -579.8859
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2794,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          832.0,
+          320.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2795,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          320.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2796,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          320.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2797,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          -192.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2798,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -704.0,
+          64.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2799,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          -192.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2800,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          -192.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2801,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          64.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2802,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          832.0,
+          64.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2803,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          576.0,
+          64.0,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2804,
+        "id": "in_v_s_int_column_01",
+        "temporary": true,
+        "translation": [
+          703.76807,
+          59.796303,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2805,
+        "id": "in_v_s_int_column_01",
+        "temporary": true,
+        "translation": [
+          -575.7671,
+          59.948166,
+          -704.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2806,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -577.70435,
+          -153.18347,
+          -832.85065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2807,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -580.63116,
+          216.02844,
+          -832.73175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2808,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -665.9751,
+          -239.10678,
+          -788.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5415924
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2809,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -745.59033,
+          -158.09143,
+          -788.4089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.512389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2810,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          -575.8345,
+          17.803116,
+          -666.7089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2811,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -757.3557,
+          -4.275179,
+          -751.63184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2812,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          284.6814,
+          178.31732,
+          -749.1414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2813,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -237.1149,
+          -184.34052,
+          -553.6026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2814,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          375.46808,
+          -188.60083,
+          -553.6026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2815,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          65.7636,
+          -67.18627,
+          -578.85406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2816,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          185.79492,
+          366.84598,
+          -803.333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2817,
+        "id": "furn_crate_lid_01",
+        "temporary": true,
+        "translation": [
+          193.2345,
+          369.1435,
+          -769.7784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2818,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          874.01794,
+          -108.10373,
+          -751.63184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2819,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          678.08026,
+          -145.54817,
+          -833.5215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2820,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          288.0,
+          16.0,
+          -752.05054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2821,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          578.8237,
+          -23.279942,
+          -352.84927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2822,
+        "id": "furn_de_tapestry_01",
+        "temporary": true,
+        "translation": [
+          598.3926,
+          410.49707,
+          -352.84927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2823,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          61.218147,
+          -593.44257,
+          -752.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2824,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -32.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2825,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          288.0,
+          128.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2826,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -160.0,
+          100.525505,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2827,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -800.0,
+          547.77814,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2828,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          670.1119,
+          250.75047,
+          -834.91516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2829,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          882.8513,
+          620.5918,
+          -447.5099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2830,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -752.55536,
+          631.9872,
+          -447.50986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.658185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2831,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -751.3027,
+          49.1289,
+          -447.50986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.433184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2832,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -207.09799,
+          417.10513,
+          -352.84927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2833,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          244.10155,
+          98.55169,
+          -284.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2250004
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2834,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          248.21841,
+          205.183,
+          -284.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2835,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          244.8232,
+          152.24588,
+          -284.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3500003
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2836,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          223.93788,
+          125.78934,
+          -301.19366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083186
+        ],
+        "scale": 0.87000006,
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2837,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          219.59842,
+          182.64441,
+          -296.0012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2838,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -758.3455,
+          -24.711006,
+          -756.0327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2839,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -755.6851,
+          -73.89389,
+          -788.39996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1250001
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2840,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -762.4947,
+          -85.15454,
+          -788.39996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2841,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -767.3793,
+          -73.48297,
+          -788.39996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4250001
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2842,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -764.3085,
+          -62.48765,
+          -786.1946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2843,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -772.18176,
+          -50.082108,
+          -788.0914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2844,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -760.8512,
+          -27.556372,
+          -788.2189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2845,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -762.0285,
+          59.78306,
+          -803.9014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "favela dralor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2846,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -751.83136,
+          69.54057,
+          -754.9539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2847,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -753.8469,
+          12.726774,
+          -754.9539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2848,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -764.1339,
+          41.172626,
+          -754.9539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2849,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -759.34467,
+          4.6125383,
+          -691.49176
+        ],
+        "rotation": [
+          0.04999914,
+          0.0,
+          1.5999999
+        ],
+        "scale": 0.93000007,
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2850,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -759.3174,
+          -19.365816,
+          -699.5046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2851,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -758.338,
+          50.042896,
+          -699.9733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ],
+        "scale": 0.93000007,
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2852,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -800.0,
+          224.0,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2853,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          -139.0872,
+          -281.84692,
+          -412.88577
+        ],
+        "rotation": [
+          0.54999995,
+          0.0,
+          1.579203
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2854,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          62.647087,
+          -139.21999,
+          -587.5942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.59000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2855,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          700.20984,
+          26.023714,
+          -666.9506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2856,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          703.6865,
+          17.962286,
+          -671.4127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2857,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          882.8513,
+          620.5918,
+          -703.5099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2858,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          541.362,
+          -180.62871,
+          -591.0725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "scale": 0.59000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2859,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          537.77747,
+          -181.30568,
+          -596.92804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2860,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          576.644,
+          366.5231,
+          -734.6593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2861,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          576.0644,
+          365.80963,
+          -696.51447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.87000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2862,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          614.32056,
+          366.7847,
+          -717.1498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2863,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          535.6156,
+          367.249,
+          -717.1498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2864,
+        "id": "light_de_paper_lantern_128_01",
+        "temporary": true,
+        "translation": [
+          59.96972,
+          392.4043,
+          -116.99791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2865,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          58.686897,
+          393.185,
+          -78.98477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.59000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2866,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          274.75345,
+          410.49707,
+          -352.84927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2867,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          68.908676,
+          662.40674,
+          -90.026985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2868,
+        "id": "light_de_paper_lantern_128_01",
+        "temporary": true,
+        "translation": [
+          67.37073,
+          383.2786,
+          -369.3159
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2869,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          66.08789,
+          384.0593,
+          -331.30276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.59000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2870,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          366.51596,
+          274.81403,
+          -703.77325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3499975
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2871,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -352.22894,
+          306.54507,
+          -605.69806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2872,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          485.0878,
+          228.18668,
+          -602.8933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2873,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          926.47217,
+          191.5403,
+          -352.24722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2874,
+        "id": "chest_small_02_silverwa",
+        "temporary": true,
+        "translation": [
+          251.23122,
+          176.9256,
+          -696.951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2875,
+        "id": "chest_small_02_rndgold",
+        "temporary": true,
+        "translation": [
+          325.772,
+          175.142,
+          -696.951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2876,
+        "id": "bookskill_unarmored2",
+        "temporary": true,
+        "translation": [
+          874.03906,
+          -164.61876,
+          -753.02466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favela dralor",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Feudo Dralor",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 63
+    },
+    "points": [
+      {
+        "location": [
+          -634,
+          573,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -338,
+          567,
+          -449
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          67,
+          557,
+          -320
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          444,
+          581,
+          -437
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          787,
+          578,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          823,
+          444,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          857,
+          330,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          861,
+          127,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          792,
+          31,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          758,
+          352,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          410,
+          355,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          279,
+          287,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          275,
+          76,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          352,
+          30,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -699,
+          453,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -647,
+          294,
+          -573
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -489,
+          240,
+          -573
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -386,
+          81,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -164,
+          272,
+          -573
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -159,
+          85,
+          -573
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          66,
+          93,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          59,
+          338,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          116,
+          -53,
+          -573
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          9,
+          -53,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          60,
+          -251,
+          -574
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          250,
+          -191,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -136,
+          -202,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          67,
+          385,
+          -320
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -6,
+          271,
+          -317
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          157,
+          267,
+          -317
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          63,
+          -177,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          222,
+          -177,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -82,
+          -184,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -274,
+          -192,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          400,
+          -192,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -446,
+          -196,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -630,
+          -144,
+          -829
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -668,
+          -7,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -497,
+          -2,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -513,
+          148,
+          -829
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -661,
+          149,
+          -829
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -658,
+          358,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -741,
+          457,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -614,
+          565,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -337,
+          582,
+          -705
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          57,
+          575,
+          -576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          447,
+          579,
+          -693
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          733,
+          579,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          829,
+          476,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          782,
+          341,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          786,
+          148,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          577,
+          97,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          790,
+          -74,
+          -829
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          575,
+          -68,
+          -829
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          783,
+          -222,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          491,
+          -196,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          603,
+          -212,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          64,
+          1,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          161,
+          96,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          354,
+          97,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          83,
+          184,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          186,
+          252,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          289,
+          272,
+          -832
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYVQcAokshJ0BvNQfDMAzDMAzDMAwDxzdefP0Prbm5jIwHdGH6pixZUnChBcmDpd9cZPNMyDWZa85Zugum4vGPS+WWDo4NjYxPKBOMCwsJRYVE4hOYCIju3EH+cIdrm/YNe1n2x4DdokCvWqCuqaI+vVJIOHq3Ll2PoIM70p8XPM4NCAYE3hAQ4QAfCUWoYbSBBBxrz5AiozYHEBBCbNUBhzCDLxJ+ob+uIc7tzPTNfMHzwANRXJGb4YGf/eloUfrZQ8lLdMHBoAO8z+AiY9wjxze9yI1mkmOOb77Jxgrb3wxdnu0z/JcZDj9owSk1"
+  }
+]

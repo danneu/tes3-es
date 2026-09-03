@@ -1,0 +1,223 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "zancador de ciénagas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1086792951001923252",
+    "prev_id": "",
+    "next_id": "498011328136232056",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen captain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los zancadores de ciénagas llevan pasajeros y carga entre poblaciones de Vvardenfell. Las tarifas dependen de la distancia a viajar. El zancador de ciénagas es un insecto gigante. Un compartimento para pasajeros y carga es horadado en el caparazón de la criatura; el conductor dirige a la bestia manipulando directamente los órganos y tejidos expuestos. Los zancadores de ciénagas viajan entre Ald'ruhn, Balmora, Seyda Neen, Suran, Gnisis, Molag Mar, Maar Gan y el Embarcadero Norte cerca de Vivec.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "498011328136232056",
+    "prev_id": "1086792951001923252",
+    "next_id": "2449787962253016471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los zancadores de ciénagas llevan pasajeros y carga entre poblaciones de Vvardenfell. Las tarifas dependen de la distancia a viajar. El zancador de ciénagas es un insecto gigante. Un compartimento para pasajeros y carga es horadado en el caparazón de la criatura; el conductor dirige a la bestia manipulando directamente los órganos y tejidos expuestos. Los zancadores de ciénagas viajan entre Ald'ruhn, Balmora, Seyda Neen, Suran, Gnisis, Molag Mar, Maar Gan y el Embarcadero Norte cerca de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2449787962253016471",
+    "prev_id": "498011328136232056",
+    "next_id": "1065819281286015560",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Caravaner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los zancadores de ciénagas llevan pasajeros y carga entre poblaciones de Vvardenfell. Las tarifas dependen de la distancia a viajar. El zancador de ciénagas es un insecto gigante. Un compartimento para pasajeros y carga es horadado en el caparazón de la criatura; el conductor dirige a la bestia manipulando directamente los órganos y tejidos expuestos. Los zancadores de ciénagas viajan entre Ald'ruhn, Balmora, Seyda Neen, Suran, Gnisis, Molag Mar, Maar Gan y el Embarcadero Norte cerca de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1065819281286015560",
+    "prev_id": "2449787962253016471",
+    "next_id": "7028227761239711061",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los zancadores de ciénagas llevan pasajeros y carga entre poblaciones de Vvardenfell. Las tarifas dependen de la distancia a viajar. El zancador de ciénagas es un insecto gigante. Un compartimento para pasajeros y carga es horadado en el caparazón de la criatura; el conductor dirige a la bestia manipulando directamente los órganos y tejidos expuestos. Los zancadores de ciénagas viajan entre Ald'ruhn, Balmora, Seyda Neen, Suran, Gnisis, Molag Mar, Maar Gan y el Embarcadero Norte cerca de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7028227761239711061",
+    "prev_id": "1065819281286015560",
+    "next_id": "1112482371635820291",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los zancadores de ciénagas llevan pasajeros y carga entre poblaciones de Vvardenfell. Las tarifas dependen de la distancia a viajar. El zancador de ciénagas es un insecto gigante. Un compartimento para pasajeros y carga es horadado en el caparazón de la criatura; el conductor dirige a la bestia manipulando directamente los órganos y tejidos expuestos. Los zancadores de ciénagas viajan entre Ald'ruhn, Balmora, Seyda Neen, Suran, Gnisis, Molag Mar, Maar Gan y el Embarcadero Norte cerca de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1112482371635820291",
+    "prev_id": "7028227761239711061",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los zancadores de ciénagas llevan pasajeros y carga entre poblaciones de Vvardenfell. Las tarifas dependen de la distancia a viajar. El zancador de ciénagas es un insecto gigante. Un compartimento para pasajeros y carga es horadado en el caparazón de la criatura; el conductor dirige a la bestia manipulando directamente los órganos y tejidos expuestos. Los zancadores de ciénagas viajan entre Ald'ruhn, Balmora, Seyda Neen, Suran, Gnisis, Molag Mar, Maar Gan y el Embarcadero Norte cerca de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

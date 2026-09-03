@@ -1,0 +1,2521 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Mournhold, Mansión Andoren",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        86,
+        66,
+        58,
+        0
+      ],
+      "sunlight_color": [
+        26,
+        23,
+        21,
+        0
+      ],
+      "fog_color": [
+        36,
+        47,
+        49,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 1990,
+        "id": "deldrise andoren",
+        "temporary": false,
+        "translation": [
+          -43.65481,
+          387.31918,
+          -96.90323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.916813
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1991,
+        "id": "In_MH_door_01",
+        "temporary": false,
+        "translation": [
+          0.14609236,
+          -143.89421,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -2045.449,
+            1912.9171,
+            596.8532
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.0123897
+          ],
+          "cell": "Mournhold, Barrio Paraíso"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1992,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1993,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1994,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1995,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1996,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1997,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1998,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1999,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2000,
+        "id": "in_MH_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2001,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          -227.73749,
+          -94.44413,
+          -9.467838
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2002,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          -349.88715,
+          260.34827,
+          -9.662224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2003,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          -33.786057,
+          608.53937,
+          -13.339506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2004,
+        "id": "in_MH_int_stairs_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2005,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2006,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2007,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2008,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2009,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2010,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2011,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2012,
+        "id": "in_MH_int_rail_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2013,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -313.00845,
+          -0.403678,
+          -55.47084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2014,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -275.8282,
+          389.26422,
+          5.978759
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.175
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2015,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          365.10312,
+          35.22941,
+          74.6074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2016,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -210.60912,
+          166.67511,
+          -83.96091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5999992
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2017,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -257.44666,
+          416.2046,
+          -127.45003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2018,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -312.63666,
+          456.94162,
+          -83.84889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3749989
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2019,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -320.36795,
+          514.62036,
+          -92.670044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8749996
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2020,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -279.35928,
+          551.1708,
+          -92.670044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1249976
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2021,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -275.1503,
+          498.23358,
+          -101.8453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3668134
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2022,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -250.15215,
+          450.66736,
+          -98.145836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.024999686
+        ],
+        "scale": 1.34,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2023,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -249.4852,
+          448.0008,
+          -106.68283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.258185
+        ],
+        "scale": 1.34,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2024,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -250.61168,
+          446.1576,
+          -118.67521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.024999686
+        ],
+        "scale": 1.34,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2025,
+        "id": "Furn_De_r_Table_09",
+        "temporary": true,
+        "translation": [
+          -134.16853,
+          -41.91949,
+          -363.74
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999998
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2026,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -143.30376,
+          -43.95558,
+          -325.03726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.24380463
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2027,
+        "id": "de_r_drawers_01_fcloth",
+        "temporary": true,
+        "translation": [
+          66.85538,
+          261.2503,
+          -335.32965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2028,
+        "id": "chest_small_01_gold_50",
+        "temporary": true,
+        "translation": [
+          75.793816,
+          291.94455,
+          -281.9343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999999
+        ],
+        "scale": 0.75000006,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2029,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          72.6667,
+          266.39288,
+          -267.86548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4146011
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2030,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          231.89261,
+          -81.14203,
+          -2.8668478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2031,
+        "id": "de_r_closet_01_fcloth01",
+        "temporary": true,
+        "translation": [
+          -255.35716,
+          535.70776,
+          -309.01068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 0.94000006,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2032,
+        "id": "de_r_chest_01_drink01",
+        "temporary": true,
+        "translation": [
+          235.92583,
+          -67.992546,
+          -105.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2033,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -291.40527,
+          254.09123,
+          -92.890434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2034,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -201.36748,
+          306.4143,
+          -83.96088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7168162
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2035,
+        "id": "Furn_De_r_Winerack",
+        "temporary": true,
+        "translation": [
+          81.20053,
+          482.96036,
+          -50.133057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2036,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          -114.62119,
+          227.03207,
+          -129.79663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.34
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2037,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          -294.5281,
+          265.0609,
+          -39.580704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.014601
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2038,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          39.296192,
+          566.4645,
+          5.9787445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2039,
+        "id": "Furn_de_rug_big_08",
+        "temporary": true,
+        "translation": [
+          -127.208084,
+          249.35838,
+          -387.5933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2040,
+        "id": "active_de_r_bed_06",
+        "temporary": true,
+        "translation": [
+          -242.21297,
+          20.59845,
+          -353.0592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2041,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          8.87261,
+          368.1931,
+          -383.45004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2042,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -72.4608,
+          -23.31499,
+          -380.48
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2043,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -29.279047,
+          499.84174,
+          -127.91604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2044,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          162.64496,
+          510.68463,
+          -383.93954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2045,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          0.26246667,
+          619.7152,
+          -183.42345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831873
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2046,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -363.42627,
+          255.11456,
+          -181.97266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5831875
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2047,
+        "id": "Furn_De_r_Table_09",
+        "temporary": true,
+        "translation": [
+          -298.0302,
+          263.97653,
+          -360.74103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999998
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2048,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -280.22864,
+          346.61322,
+          -336.99088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2049,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          303.41757,
+          -31.623951,
+          5.9787636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2050,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -319.59903,
+          315.31873,
+          -241.35715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2051,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -300.85376,
+          261.31036,
+          -337.48044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383187
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2052,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          -296.9137,
+          273.13403,
+          -331.46872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2053,
+        "id": "bk_guide_to_ald_ruhn",
+        "temporary": true,
+        "translation": [
+          -297.49075,
+          266.31296,
+          -328.46295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2054,
+        "id": "bk_HomiliesOfBlessedAlmalexia",
+        "temporary": true,
+        "translation": [
+          -315.54,
+          211.97716,
+          -366.31824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2055,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -302.3497,
+          205.21228,
+          -378.0219
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2056,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -307.388,
+          208.54982,
+          -372.78122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2057,
+        "id": "de_r_chest_01_drink01",
+        "temporary": true,
+        "translation": [
+          304.8732,
+          29.727102,
+          -297.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2058,
+        "id": "de_r_chest_01_drink01",
+        "temporary": true,
+        "translation": [
+          198.6403,
+          -60.528873,
+          -361.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999994
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2059,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          312.94186,
+          55.55038,
+          -351.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2060,
+        "id": "crate_02_de_fclothes",
+        "temporary": true,
+        "translation": [
+          296.88138,
+          -27.450253,
+          -351.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783185
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2061,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          5.501732,
+          -107.9049,
+          -183.69034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08318663
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2062,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -309.20938,
+          -86.12888,
+          -177.06512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48318723
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2063,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          111.27106,
+          261.2784,
+          -184.40506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.766374
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2064,
+        "id": "chest_small_02_silverwa",
+        "temporary": true,
+        "translation": [
+          278.28683,
+          -28.965683,
+          -313.69998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5831867
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2065,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          76.194016,
+          484.6305,
+          -15.821455
+        ],
+        "rotation": [
+          1.5707964,
+          1.5831865,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2066,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          77.597946,
+          500.87167,
+          -2.9805627
+        ],
+        "rotation": [
+          1.5707964,
+          1.6138163,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2067,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          77.96187,
+          463.94406,
+          -4.245774
+        ],
+        "rotation": [
+          1.5707964,
+          1.5831865,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2068,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          77.92196,
+          463.1661,
+          -54.184555
+        ],
+        "rotation": [
+          1.5707964,
+          1.5999995,
+          2.1707964
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2069,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          83.96809,
+          480.80377,
+          -40.735104
+        ],
+        "rotation": [
+          1.5707964,
+          1.6999999,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2070,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          74.55022,
+          500.69095,
+          -54.875263
+        ],
+        "rotation": [
+          1.5707964,
+          1.6831863,
+          0.3
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2071,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          75.33173,
+          463.79196,
+          -79.00721
+        ],
+        "rotation": [
+          1.5707964,
+          1.5831872,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2072,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          76.267555,
+          501.32703,
+          -103.2828
+        ],
+        "rotation": [
+          1.5707964,
+          1.7168131,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2073,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -302.93124,
+          299.88116,
+          -41.963764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2074,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          65.27588,
+          235.34929,
+          -287.03986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2123885
+        ],
+        "scale": 0.88000005,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2075,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -322.3703,
+          36.333096,
+          -14.169872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831873
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2076,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -309.2941,
+          282.69992,
+          -43.7175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.485398
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2077,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -288.81427,
+          245.16434,
+          -51.049225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2078,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -300.68665,
+          238.52823,
+          -51.049225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2079,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          80.590805,
+          326.47836,
+          -130.64218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2080,
+        "id": "flora_plant_02",
+        "temporary": true,
+        "translation": [
+          37.37453,
+          355.64865,
+          -92.96593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "scale": 0.83000004,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2081,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          43.16115,
+          357.2118,
+          -130.64218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2082,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -282.60605,
+          293.5296,
+          -53.72449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2674289
+        ],
+        "scale": 0.65000004,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2083,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -321.7286,
+          -4.064785,
+          -59.431614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2084,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -312.56168,
+          -21.279045,
+          -60.02681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2085,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -305.36688,
+          -44.004536,
+          -58.03578
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2086,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -309.44583,
+          3.5280232,
+          -14.169872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2087,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -295.49136,
+          -55.950443,
+          -6.760981
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2088,
+        "id": "chest_small_01_gold_50",
+        "temporary": true,
+        "translation": [
+          232.28568,
+          -79.520386,
+          -6.646848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999997
+        ],
+        "scale": 1.09,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2089,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -299.75223,
+          -39.783394,
+          -6.7609806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183187
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2090,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          303.5216,
+          562.0702,
+          -383.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2091,
+        "id": "flora_plant_03",
+        "temporary": true,
+        "translation": [
+          304.72278,
+          560.50116,
+          -339.58887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2092,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          72.49988,
+          278.35724,
+          -127.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "scale": 0.54
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2093,
+        "id": "flora_sedge_02",
+        "temporary": true,
+        "translation": [
+          78.50906,
+          323.88812,
+          -74.981514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "scale": 1.13,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2094,
+        "id": "Flora_plant_01",
+        "temporary": true,
+        "translation": [
+          68.74355,
+          276.03674,
+          -94.59785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2095,
+        "id": "flora_sedge_02",
+        "temporary": true,
+        "translation": [
+          64.18829,
+          189.94968,
+          -72.93844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831857
+        ],
+        "scale": 1.13,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2096,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          65.4252,
+          186.86539,
+          -128.59909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831857
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2097,
+        "id": "flora_plant_02",
+        "temporary": true,
+        "translation": [
+          -165.98843,
+          -70.97059,
+          -90.535904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 0.83000004,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2098,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -168.82538,
+          -65.69045,
+          -128.21217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2099,
+        "id": "Flora_plant_01",
+        "temporary": true,
+        "translation": [
+          -208.36922,
+          -61.61641,
+          -97.684135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2100,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -212.04243,
+          -59.16646,
+          -131.08626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.54
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2101,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          85.22721,
+          -75.23087,
+          -128.58562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2102,
+        "id": "flora_plant_02",
+        "temporary": true,
+        "translation": [
+          90.422264,
+          -72.240974,
+          -90.90935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "scale": 0.83000004,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2103,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -316.76428,
+          12.21608,
+          -98.755905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6674289
+        ],
+        "scale": 0.65000004,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2104,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -315.81833,
+          37.24591,
+          -98.755905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6674289
+        ],
+        "scale": 0.65000004,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2105,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -303.98047,
+          -17.683357,
+          -96.080635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2106,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -315.27985,
+          -10.1127405,
+          -96.080635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2107,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -294.29248,
+          -44.21225,
+          -96.080635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2108,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -303.8626,
+          -34.547684,
+          -96.080635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2109,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -311.1438,
+          13.0997,
+          -60.02681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2110,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -324.36182,
+          26.592684,
+          -60.02681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2111,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -244.54158,
+          -55.153637,
+          -326.52957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0331874
+        ],
+        "scale": 0.98,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2112,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -303.47302,
+          -27.06979,
+          -326.28165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.233187
+        ],
+        "scale": 1.0300001,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2113,
+        "id": "Expensive_shirt_Mournhold",
+        "temporary": true,
+        "translation": [
+          -251.58926,
+          97.35577,
+          -331.6636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2114,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -239.22993,
+          569.9816,
+          -83.84889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3749989
+        ],
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2115,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -194.46327,
+          579.701,
+          -94.88666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.274999
+        ],
+        "scale": 0.75000006,
+        "owner": "deldrise andoren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2116,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -127.550896,
+          259.49344,
+          111.37802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2117,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -127.06792,
+          264.76422,
+          -144.61618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2118,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          594.32916,
+          242.07674,
+          -209.79318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Mournhold, Mansión Andoren",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 16
+    },
+    "points": [
+      {
+        "location": [
+          1,
+          -69,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -5,
+          49,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          197,
+          3,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          254,
+          104,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -198,
+          23,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4,
+          489,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -149,
+          509,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          255,
+          408,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          133,
+          510,
+          -382
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -166,
+          475,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -216,
+          192,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -38,
+          136,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          70,
+          -2,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -40,
+          308,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          202,
+          39,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -44,
+          260,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYrQIA9AIkAAAAAQACAAAABAAAAA8DBw8AAAAGBQMAAAAICQoLAAAADQwLAAAADgwEBgAAAA8AV2T5Qh6w4WbWl8xm5geyvOR7VNaVzIbKb2YWkO/NfAZQBA=="
+  }
+]

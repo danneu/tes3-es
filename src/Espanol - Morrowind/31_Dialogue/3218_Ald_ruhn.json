@@ -1,0 +1,331 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ald'ruhn",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2405019711740331778",
+    "prev_id": "",
+    "next_id": "70831081107337819",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Ald'ruhn tiene dos distritos principales. El Consejo Redoran y los feudos bajo el caparazón del Cangrejo Emperador son conocidos como \"Ald'ruhn-bajo-Skar.\"",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "70831081107337819",
+    "prev_id": "2405019711740331778",
+    "next_id": "242525259210912593",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para llegar a Ald'ruhn desde Balmora a pie, toma el camino norte desde Balmora a Caldera. Sal de Caldera a través de la puerta noroeste. Aunque Ald'ruhn está hacia el norte donde vuela el guñazú, el camino va lejos al oeste para evitar los yermos de ceniza, girando al final al este, incluso al sureste, antes de aproximarse a Ald'ruhn. Es un largo viaje por tierras desoladas y es fácil perderse si dejas el camino. Como alternativa puedes pagar un pasaje en un zancador de ciénagas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_10_MehraMilo",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Ald-ruhn"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "242525259210912593",
+    "prev_id": "70831081107337819",
+    "next_id": "1702127014174238501",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Iulus Truptor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald'ruhn es la sede del distrito de la Casa Redoran y una extensa población. La mejor forma de viajar allí es con un guía del gremio. Ve al norte desde Ebonheart a pie, cruza el puente hacia el Complejo Hlaalu de Vivec, cruza el Complejo Redoran y encontrarás el Gremio de los Magos en el nivel superior del Cuartel Extranjero. Paga a un guía del gremio en el Gremio de los Magos para que te transporte a Ald'ruhn.",
+    "filters": [],
+    "script_text": "ShowMap Ald-ruhn"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1702127014174238501",
+    "prev_id": "242525259210912593",
+    "next_id": "868322640100876681",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "navam veran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald'ruhn es la sede del distrito de la Casa Redoran, y un gran asentamiento. La mayoría de los ciudadanos son Dunmer, la mayor parte miembros o seguidores de la Casa Redoran. Las cámaras del Consejo Redoran y los feudos Redoran están arriba al norte, en el caparazón de un cangrejo gigante extinguido. La mayoría de clubes, comerciantes y gremios están en la parte suroeste y central. El Templo de Ald'ruhn está al este. El Fuerte Buckmoth, la guarnición de la Legión, al sur, fuera de los muros de la ciudad.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "868322640100876681",
+    "prev_id": "1702127014174238501",
+    "next_id": "4214176761550310366",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald'ruhn es la sede del distrito de la Casa Redoran, y una gran población. Las cámaras del Consejo Redoran se encuentran dentro del caparazón de un antiguo cangrejo gigante extinguido. Los caminos llevan al norte a los pueblos de Maar Gan y Gnisis y al sur a Balmora.",
+    "filters": [],
+    "script_text": "ShowMap \"Ald-ruhn\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4214176761550310366",
+    "prev_id": "868322640100876681",
+    "next_id": "710625100147307344",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald'ruhn es la sede del distrito de la Casa Redoran, y una gran población. Las cámaras del Consejo Redoran se encuentran dentro del caparazón de un antiguo cangrejo gigante extinguido. Los caminos llevan al norte a los pueblos de Maar Gan y Gnisis y al sur a Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Ald-ruhn\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "710625100147307344",
+    "prev_id": "4214176761550310366",
+    "next_id": "2419525360610915246",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald'ruhn es la sede del distrito de la Casa Redoran, y una gran población. Las cámaras del Consejo Redoran se encuentran dentro del caparazón de un antiguo cangrejo gigante extinguido. Los caminos llevan al norte a los pueblos de Maar Gan y Gnisis y al sur a Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Ald-ruhn\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2419525360610915246",
+    "prev_id": "710625100147307344",
+    "next_id": "28867147331488614692",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald'ruhn es la sede del distrito de la Casa Redoran, y una gran población. Las cámaras del Consejo Redoran se encuentran dentro del caparazón de un antiguo cangrejo gigante extinguido. Los caminos llevan al norte a los pueblos de Maar Gan y Gnisis y al sur a Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Ald-ruhn\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28867147331488614692",
+    "prev_id": "2419525360610915246",
+    "next_id": "15613239263116928604",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte de la Legión Buckmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald'ruhn es la sede del distrito de la Casa Redoran, y una gran población. Las cámaras del Consejo Redoran se encuentran dentro del caparazón de un antiguo cangrejo gigante extinguido. Los caminos llevan al norte a los pueblos de Maar Gan y Gnisis y al sur a Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Ald-ruhn\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15613239263116928604",
+    "prev_id": "28867147331488614692",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ald'ruhn es la sede del distrito de la Casa Redoran, y una gran población. Las cámaras del Consejo Redoran se encuentran dentro del caparazón de un antiguo cangrejo gigante extinguido. Los caminos llevan al norte a los pueblos de Maar Gan y Gnisis y al sur a Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Ald-ruhn\"\r\n;scout; savant;"
+  }
+]

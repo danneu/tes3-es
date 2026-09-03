@@ -1,0 +1,102 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Valle del Viento",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8875309581628931680",
+    "prev_id": "",
+    "next_id": "13686240592336212166",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay dos valles en las laderas nordeste de la Montaña Roja. Al oeste está el Valle del Campamento Desértico; los campamentos no tienen agua pero están al abrigo del viento. Las Cavernas Dun-Ahhe están allí. El Valle del Viento está al este; discurre un largo trecho recto hacia el sur entre los Dientes de Airan y se eleva hacia la Montaña Roja. La desembocadura de estos valles está al este a lo largo de la costa. Pasa Bthuand, una ruina Dwemer y al mismo pasar Zergonipal, una ruina Daédrica, gira al sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Zergonipal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13686240592336212166",
+    "prev_id": "8875309581628931680",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay dos valles en las laderas nordeste de la Montaña Roja. Al oeste está el Valle del Campamento Desértico; los campamentos no tienen agua pero están al abrigo del viento. Las Cavernas Dun-Ahhe están allí. El Valle del Viento está al este; discurre un largo trecho recto hacia el sur entre los Dientes de Airan y se eleva hacia la Montaña Roja. La desembocadura de estos valles está al este a lo largo de la costa. Pasa Bthuand, una ruina Dwemer y al mismo pasar Zergonipal, una ruina Daédrica, gira al sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Zergonipal"
+  }
+]

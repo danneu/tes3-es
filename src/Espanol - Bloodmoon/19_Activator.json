@@ -1,0 +1,2722 @@
+[
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_axe_hrothmund",
+    "name": "Hacha de Hrothmund",
+    "script": "HrothmundAxe",
+    "mesh": "w\\W_Nord_battleaxe.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Act_BM_garden_plot_01",
+    "name": "Tierra Fértil",
+    "script": "plantScript",
+    "mesh": "f\\Act_BM_garden_plot_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Act_BM_imp_plat_01",
+    "name": "",
+    "script": "fortDisableScript",
+    "mesh": "x\\Ex_imp_plat_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Act_BM_imp_plat_02",
+    "name": "",
+    "script": "fortEnableScript",
+    "mesh": "x\\Ex_imp_rubble_03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_pipe_01",
+    "name": "Estalagmita Hueca",
+    "script": "stal1Script",
+    "mesh": "f\\Act_BM_pipe_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_pipe_02",
+    "name": "Estalagmita Hueca",
+    "script": "stal2Script",
+    "mesh": "f\\Act_BM_pipe_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_pipe_03",
+    "name": "Estalagmita Hueca",
+    "script": "stal3Script",
+    "mesh": "f\\Act_BM_pipe_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_pipe_04",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Act_BM_pipe_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_pipe_05",
+    "name": "",
+    "script": "stalloopScript",
+    "mesh": "f\\Act_BM_pipe_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_pipe_06",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Act_BM_pipe_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_rubble_01",
+    "name": "",
+    "script": "fortEnableScript",
+    "mesh": "x\\Ex_imp_rubble_06.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_rubble_02",
+    "name": "",
+    "script": "fortEnableScript",
+    "mesh": "x\\Ex_imp_rubble_07.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_steam_01",
+    "name": "",
+    "script": "stalsteamScript",
+    "mesh": "f\\act_BM_pipe_parts00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_steam_02",
+    "name": "",
+    "script": "stalsteamScript",
+    "mesh": "f\\act_BM_pipe_parts00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_steam_03",
+    "name": "",
+    "script": "stalsteamScript",
+    "mesh": "f\\act_BM_pipe_parts00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_steam_04",
+    "name": "",
+    "script": "stalsteamScript",
+    "mesh": "f\\act_BM_pipe_parts00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_steam_05",
+    "name": "",
+    "script": "stalsteamScript",
+    "mesh": "f\\act_BM_pipe_parts00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_steam_06",
+    "name": "",
+    "script": "stalsteamScript",
+    "mesh": "f\\act_BM_pipe_parts00.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_beast_01",
+    "name": "Piedra de la Bestia",
+    "script": "stoneBeastsScript",
+    "mesh": "f\\Act_BM_stone_beast_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_earth_01",
+    "name": "Piedra de la Tierra",
+    "script": "stoneEarthScript",
+    "mesh": "f\\Act_BM_stone_earth_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_erlendr",
+    "name": "Piedra de Erlendr",
+    "script": "stoneErlendrScript",
+    "mesh": "f\\Terrain_rock_BM_79.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_hunroor",
+    "name": "Piedra de Hunroor",
+    "script": "stoneHunroorScript",
+    "mesh": "f\\Terrain_rock_BM_74.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_nikulas",
+    "name": "Piedra de Nikulas",
+    "script": "stoneNikulasScript",
+    "mesh": "f\\Terrain_rock_BM_78.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_sun_01",
+    "name": "Piedra del Sol",
+    "script": "stoneSunScript",
+    "mesh": "f\\Act_BM_stone_sun_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_tree_01",
+    "name": "Piedra del Árbol",
+    "script": "stoneTreesScript",
+    "mesh": "f\\Act_BM_stone_tree_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_ulfgar",
+    "name": "Piedra de Ulfgar",
+    "script": "stoneUlfgarScript",
+    "mesh": "f\\Terrain_rock_BM_75.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_water_01",
+    "name": "Piedra del Agua",
+    "script": "stoneWaterScript",
+    "mesh": "f\\Act_BM_stone_water_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_stone_wind_01",
+    "name": "Piedra del Viento",
+    "script": "stoneWindScript",
+    "mesh": "f\\Act_BM_stone_wind_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Act_BM_stoneeffect_01",
+    "name": "",
+    "script": "stoneeffectbeastScript",
+    "mesh": "i\\active_dag_port10.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_tree_01",
+    "name": "Primera Semilla del Árbol",
+    "script": "",
+    "mesh": "f\\Act_BM_tree_03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_tree_02",
+    "name": "Primer arbolito",
+    "script": "",
+    "mesh": "f\\Act_BM_tree_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_tree_03",
+    "name": "Primer árbol",
+    "script": "",
+    "mesh": "f\\Act_BM_tree_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_wall_01",
+    "name": "",
+    "script": "fortDisableScript",
+    "mesh": "x\\Ex_imp_wall_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_wall_02",
+    "name": "",
+    "script": "fortEnableScript",
+    "mesh": "x\\Ex_imp_rubble_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_wall_03",
+    "name": "",
+    "script": "fortEnableScript",
+    "mesh": "x\\Ex_imp_rubble_08.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_wall_arch_01",
+    "name": "",
+    "script": "fortDisableScript",
+    "mesh": "x\\Ex_imp_wall_arch_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_wall_arch_02",
+    "name": "",
+    "script": "fortEnableScript",
+    "mesh": "x\\Ex_imp_rubble_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_wall_corner_01",
+    "name": "",
+    "script": "fortDisableScript",
+    "mesh": "x\\Ex_imp_wall_corner_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_wall_corner_02",
+    "name": "",
+    "script": "fortEnableScript",
+    "mesh": "x\\Ex_imp_rubble_04.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_wall_corner_03",
+    "name": "",
+    "script": "fortDisableScript",
+    "mesh": "x\\Ex_imp_wall_corner_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_well_01",
+    "name": "",
+    "script": "fortDisableScript",
+    "mesh": "x\\Ex_nord_well_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_well_02",
+    "name": "",
+    "script": "fortEnableScript",
+    "mesh": "x\\Ex_imp_rubble_05.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Act_Ex_DE_ship_door",
+    "name": "Puerta Obstruída",
+    "script": "",
+    "mesh": "d\\Ex_DE_ship_door.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Act_Ex_DE_ship_door_baro",
+    "name": "Puerta Obstruída",
+    "script": "ColonyBaroShip",
+    "mesh": "d\\Ex_DE_ship_door.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Act_Ex_DE_ship_trapdoor",
+    "name": "Trampilla Obstruída",
+    "script": "",
+    "mesh": "d\\Ex_DE_ship_trapdoor.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "BM_Ice_Wall",
+    "name": "Pared de Hielo",
+    "script": "icewallScript",
+    "mesh": "f\\BM_ice_wall.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "BM_wereeffect",
+    "name": "",
+    "script": "wereeffectScript",
+    "mesh": "were_morph.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "BM_wereeffect2",
+    "name": "",
+    "script": "wereeffectScript",
+    "mesh": "were_morph01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "BM_wereeffect3",
+    "name": "",
+    "script": "wereeffectScript",
+    "mesh": "were_morph.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "BM_whitebear_thirsk",
+    "name": "",
+    "script": "meadhallhead",
+    "mesh": "m\\BearWhitePlaque.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "BM_whitewolf_thirsk",
+    "name": "",
+    "script": "meadhallhead",
+    "mesh": "m\\WolfWhitePlaque.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_01",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Flora_tree_BM_snow_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_01_F3",
+    "name": "",
+    "script": "ColonyFactor3_D",
+    "mesh": "f\\Flora_tree_BM_snow_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_01_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Flora_tree_BM_snow_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_01_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Flora_tree_BM_snow_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_01_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Flora_tree_BM_snow_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_01_S4",
+    "name": "",
+    "script": "Colony_D_3_F",
+    "mesh": "f\\Flora_tree_BM_snow_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_01_T1",
+    "name": "",
+    "script": "ColonyServTraderDisable",
+    "mesh": "f\\Flora_tree_BM_snow_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_01_T2",
+    "name": "",
+    "script": "ColonyServSmithDisable",
+    "mesh": "f\\Flora_tree_BM_snow_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_02",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Flora_tree_BM_snow_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_02_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Flora_tree_BM_snow_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_02_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Flora_tree_BM_snow_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_02_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Flora_tree_BM_snow_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_02_S4",
+    "name": "",
+    "script": "Colony_D_3_F",
+    "mesh": "f\\Flora_tree_BM_snow_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_04",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Flora_tree_BM_snow_04.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_04_F2",
+    "name": "",
+    "script": "ColonyFactor2_D",
+    "mesh": "f\\Flora_tree_BM_snow_04.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_04_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Flora_tree_BM_snow_04.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_04_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Flora_tree_BM_snow_04.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_04_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Flora_tree_BM_snow_04.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_04_S4",
+    "name": "",
+    "script": "Colony_D_3_F",
+    "mesh": "f\\Flora_tree_BM_snow_04.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05_F1",
+    "name": "",
+    "script": "ColonyFactor1_D",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05_F2",
+    "name": "",
+    "script": "ColonyFactor2_D",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05_F3",
+    "name": "",
+    "script": "ColonyFactor3_D",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05_S4",
+    "name": "",
+    "script": "Colony_D_3_F",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05_T1",
+    "name": "",
+    "script": "ColonyServTraderDisable",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Flora_tree_BM_snow_05_T2",
+    "name": "",
+    "script": "ColonyServSmithDisable",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_19",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_19.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_19_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_19.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_19_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_19.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_20",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_20.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_20_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_20.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_20_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_20.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_23",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_23.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_23_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_23.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_23_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_23.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_27",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_27.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_27_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_27.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_27_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_27.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_59",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_59.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_59_F1",
+    "name": "",
+    "script": "ColonyFactor1_D",
+    "mesh": "f\\Terrain_rock_BM_59.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_59_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_59.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_59_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_59.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_59_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Terrain_rock_BM_59.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_59_T1",
+    "name": "",
+    "script": "ColonyServTraderDisable",
+    "mesh": "f\\Terrain_rock_BM_59.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_60",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_60.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_60_F1",
+    "name": "",
+    "script": "ColonyFactor1_D",
+    "mesh": "f\\Terrain_rock_BM_60.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_60_F2",
+    "name": "",
+    "script": "ColonyFactor2_D",
+    "mesh": "f\\Terrain_rock_BM_60.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_60_F3",
+    "name": "",
+    "script": "ColonyFactor3_D",
+    "mesh": "f\\Terrain_rock_BM_60.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_60_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_60.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_60_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_60.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_60_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Terrain_rock_BM_60.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_60_S4",
+    "name": "",
+    "script": "Colony_D_3_F",
+    "mesh": "f\\Terrain_rock_BM_60.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_60_T2",
+    "name": "",
+    "script": "ColonyServSmithDisable",
+    "mesh": "f\\Terrain_rock_BM_60.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_61",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_61.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_61_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_61.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_61_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_61.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_61_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Terrain_rock_BM_61.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_61_S4",
+    "name": "",
+    "script": "Colony_D_3_F",
+    "mesh": "f\\Terrain_rock_BM_61.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_61_T2",
+    "name": "",
+    "script": "ColonyServSmithDisable",
+    "mesh": "f\\Terrain_rock_BM_61.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_63",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_63.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_63_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_63.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_63_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_63.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_63_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Terrain_rock_BM_63.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_63_S4",
+    "name": "",
+    "script": "Colony_D_3_F",
+    "mesh": "f\\Terrain_rock_BM_63.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_64",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_64.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_64_F2",
+    "name": "",
+    "script": "ColonyFactor2_D",
+    "mesh": "f\\Terrain_rock_BM_64.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_64_F3",
+    "name": "",
+    "script": "ColonyFactor3_D",
+    "mesh": "f\\Terrain_rock_BM_64.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_64_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_64.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_64_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_64.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_64_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Terrain_rock_BM_64.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_64_S4",
+    "name": "",
+    "script": "Colony_D_3_F",
+    "mesh": "f\\Terrain_rock_BM_64.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_65",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Terrain_rock_BM_65.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_65_F1",
+    "name": "",
+    "script": "ColonyFactor1_D",
+    "mesh": "f\\Terrain_rock_BM_65.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_65_F3",
+    "name": "",
+    "script": "ColonyFactor3_D",
+    "mesh": "f\\Terrain_rock_BM_65.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_65_S1",
+    "name": "",
+    "script": "Colony_D_1_I",
+    "mesh": "f\\Terrain_rock_BM_65.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_65_S2",
+    "name": "",
+    "script": "Colony_D_1_F",
+    "mesh": "f\\Terrain_rock_BM_65.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_65_S3",
+    "name": "",
+    "script": "Colony_D_2_F",
+    "mesh": "f\\Terrain_rock_BM_65.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_65_S4",
+    "name": "",
+    "script": "Colony_D_3_F",
+    "mesh": "f\\Terrain_rock_BM_65.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony Terrain_rock_BM_65_T1",
+    "name": "",
+    "script": "ColonyServTraderDisable",
+    "mesh": "f\\Terrain_rock_BM_65.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Colony_Assassin_act",
+    "name": "",
+    "script": "ColonyAssassinItems",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_co_ship_trapdoorb",
+    "name": "Trampilla Obstruída",
+    "script": "ColonyBaroShip",
+    "mesh": "d\\Ex_DE_ship_trapdoor.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_Bar_Inn01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_Bar_Inn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_Bar_Inn01_2",
+    "name": "",
+    "script": "Colony_E_2_F",
+    "mesh": "x\\Ex_colony_Bar_Inn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_SOP01",
+    "name": "",
+    "script": "ColonyServSmith",
+    "mesh": "x\\Ex_colony_SOP01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_SOP01_2",
+    "name": "",
+    "script": "ColonyServTrader",
+    "mesh": "x\\Ex_colony_SOP01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_SOP02",
+    "name": "",
+    "script": "ColonyServTrader",
+    "mesh": "x\\Ex_colony_SOP01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_SOP02_2",
+    "name": "",
+    "script": "Colony_E_2_F",
+    "mesh": "x\\Ex_colony_SOP02_2.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_SOP02b_2",
+    "name": "",
+    "script": "ColonyServSmith",
+    "mesh": "x\\Ex_colony_SOP02_2.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_barn01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_barn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_barn01_1",
+    "name": "",
+    "script": "Colony_E_1_F",
+    "mesh": "x\\Ex_colony_barn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_barn02",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_barn02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_barn02_2",
+    "name": "",
+    "script": "Colony_E_2_F",
+    "mesh": "x\\Ex_colony_barn02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_chimney01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_chimney01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_chimney01_1",
+    "name": "",
+    "script": "Colony_E_1_F",
+    "mesh": "x\\Ex_colony_chimney01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_chimney01_2",
+    "name": "",
+    "script": "Colony_E_2_F",
+    "mesh": "x\\Ex_colony_chimney01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_chimney01_3",
+    "name": "",
+    "script": "Colony_E_3_F",
+    "mesh": "x\\Ex_colony_chimney01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_barn01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_barn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_barn01_1",
+    "name": "",
+    "script": "Colony_E_1_M",
+    "mesh": "x\\Ex_colony_const_barn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_barn01_2",
+    "name": "",
+    "script": "Colony_E_2_M",
+    "mesh": "x\\Ex_colony_const_barn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_barn01_2_2t",
+    "name": "",
+    "script": "ColonyServTraderConst",
+    "mesh": "x\\Ex_colony_const_barn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_barn01_2_ser",
+    "name": "",
+    "script": "ColonyServSmithConst",
+    "mesh": "x\\Ex_colony_const_barn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_barn01_4",
+    "name": "",
+    "script": "ColonyFactor1_Mid",
+    "mesh": "x\\Ex_colony_const_barn01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_brick01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick01_1",
+    "name": "",
+    "script": "Colony_E_1_M",
+    "mesh": "x\\Ex_colony_const_brick01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick01_3",
+    "name": "",
+    "script": "Colony_E_3_M",
+    "mesh": "x\\Ex_colony_const_brick01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick01_4",
+    "name": "",
+    "script": "Colony_E_4_M",
+    "mesh": "x\\Ex_colony_const_brick01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick01_4 F3",
+    "name": "",
+    "script": "ColonyFactor3_Mid",
+    "mesh": "x\\Ex_colony_const_brick01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick01_4 f2",
+    "name": "",
+    "script": "ColonyFactor2_Mid",
+    "mesh": "x\\Ex_colony_const_brick01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick02",
+    "name": "",
+    "script": "Colony_E_1_M",
+    "mesh": "x\\Ex_colony_const_brick02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick02-4",
+    "name": "",
+    "script": "Colony_E_4_M",
+    "mesh": "x\\Ex_colony_const_brick02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick02-4 F1",
+    "name": "",
+    "script": "ColonyFactor1_Mid",
+    "mesh": "x\\Ex_colony_const_brick02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick02_2",
+    "name": "",
+    "script": "Colony_E_2_M",
+    "mesh": "x\\Ex_colony_const_brick02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_brick02_3",
+    "name": "",
+    "script": "Colony_E_3_M",
+    "mesh": "x\\Ex_colony_const_brick02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_house01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house01_1",
+    "name": "",
+    "script": "Colony_E_1_M",
+    "mesh": "x\\Ex_colony_const_house01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house01_2",
+    "name": "",
+    "script": "Colony_E_2_M",
+    "mesh": "x\\Ex_colony_const_house01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house01_3",
+    "name": "",
+    "script": "Colony_E_3_M",
+    "mesh": "x\\Ex_colony_const_house01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house01_4",
+    "name": "",
+    "script": "ColonyFactor3_Mid",
+    "mesh": "x\\Ex_colony_const_house01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house02",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house02_1",
+    "name": "",
+    "script": "Colony_D_1_Mine",
+    "mesh": "x\\Ex_colony_const_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house02_2",
+    "name": "",
+    "script": "Colony_E_2_M",
+    "mesh": "x\\Ex_colony_const_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house02_2_ser",
+    "name": "",
+    "script": "ColonyServSmithConst",
+    "mesh": "x\\Ex_colony_const_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house02_2t",
+    "name": "",
+    "script": "ColonyServTraderConst",
+    "mesh": "x\\Ex_colony_const_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house02_3",
+    "name": "",
+    "script": "Colony_E_3_M",
+    "mesh": "x\\Ex_colony_const_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house02_4",
+    "name": "",
+    "script": "ColonyFactor1_Mid",
+    "mesh": "x\\Ex_colony_const_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house03",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_house03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house03_1",
+    "name": "",
+    "script": "Colony_E_1_M",
+    "mesh": "x\\Ex_colony_const_house03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house03_2",
+    "name": "",
+    "script": "Colony_E_2_M",
+    "mesh": "x\\Ex_colony_const_house03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house03_3",
+    "name": "",
+    "script": "Colony_E_3_M",
+    "mesh": "x\\Ex_colony_const_house03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_house03_4",
+    "name": "",
+    "script": "ColonyFactor2_Mid",
+    "mesh": "x\\Ex_colony_const_house03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_struc01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_struc01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_struc01_1",
+    "name": "",
+    "script": "Colony_D_1_Mine",
+    "mesh": "x\\Ex_colony_const_struc01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_struc01_2",
+    "name": "",
+    "script": "Colony_E_2_M",
+    "mesh": "x\\Ex_colony_const_struc01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_struc01_4",
+    "name": "",
+    "script": "Colony_E_4_M",
+    "mesh": "x\\Ex_colony_const_struc01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_struc01_4 F1",
+    "name": "",
+    "script": "ColonyFactor1_Mid",
+    "mesh": "x\\Ex_colony_const_struc01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_struc01_4 F2",
+    "name": "",
+    "script": "ColonyFactor2_Mid",
+    "mesh": "x\\Ex_colony_const_struc01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_struc01_4 F3",
+    "name": "",
+    "script": "ColonyFactor3_Mid",
+    "mesh": "x\\Ex_colony_const_struc01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_struc02",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_struc02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_struc03",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_struc03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_stud01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_stud01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_stud01_2",
+    "name": "",
+    "script": "Colony_E_2_M",
+    "mesh": "x\\Ex_colony_const_stud01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_stud01_4",
+    "name": "",
+    "script": "Colony_E_4_M",
+    "mesh": "x\\Ex_colony_const_stud01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_stud01_4 F1",
+    "name": "",
+    "script": "ColonyFactor1_Mid",
+    "mesh": "x\\Ex_colony_const_stud01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_stud01_4 F2",
+    "name": "",
+    "script": "ColonyFactor2_Mid",
+    "mesh": "x\\Ex_colony_const_stud01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_stud01_4 F3",
+    "name": "",
+    "script": "ColonyFactor3_Mid",
+    "mesh": "x\\Ex_colony_const_stud01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_wood01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_const_wood01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_wood01_2",
+    "name": "",
+    "script": "Colony_E_2_M",
+    "mesh": "x\\Ex_colony_const_wood01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_wood01_4",
+    "name": "",
+    "script": "Colony_E_4_M",
+    "mesh": "x\\Ex_colony_const_wood01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_const_wood01_4 F2",
+    "name": "",
+    "script": "ColonyFactor2_Mid",
+    "mesh": "x\\Ex_colony_const_wood01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_house01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house01_1",
+    "name": "",
+    "script": "Colony_E_1_F",
+    "mesh": "x\\Ex_colony_house01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house01_2",
+    "name": "",
+    "script": "Colony_E_2_F",
+    "mesh": "x\\Ex_colony_house01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house01_3",
+    "name": "",
+    "script": "Colony_E_3_F",
+    "mesh": "x\\Ex_colony_house01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house02",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house02_1",
+    "name": "",
+    "script": "Colony_E_1_F",
+    "mesh": "x\\Ex_colony_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house02_2",
+    "name": "",
+    "script": "Colony_E_2_F",
+    "mesh": "x\\Ex_colony_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house02_3",
+    "name": "",
+    "script": "Colony_E_3_F",
+    "mesh": "x\\Ex_colony_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house02b_2",
+    "name": "",
+    "script": "Colony_E_2_F",
+    "mesh": "x\\Ex_colony_house02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house03",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_house03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house03_3",
+    "name": "",
+    "script": "Colony_E_3_F",
+    "mesh": "x\\Ex_colony_house03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_house03b_3",
+    "name": "",
+    "script": "Colony_E_3_F",
+    "mesh": "x\\Ex_colony_house03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_mine_entrance01",
+    "name": "",
+    "script": "Colony_E_1_Mine",
+    "mesh": "x\\Ex_colony_mine_entrance01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_mine_entrance01_1",
+    "name": "",
+    "script": "Colony_E_1_Mine",
+    "mesh": "x\\Ex_colony_mine_entrance01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_miners_office01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_miners_office01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_miners_office01_1",
+    "name": "",
+    "script": "Colony_E_1_F",
+    "mesh": "x\\Ex_colony_miners_office01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_ouside_tend01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_ouside_tend01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_p_residence01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_p_residence01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_p_residence01a_4",
+    "name": "",
+    "script": "ColonyFactor1_Final",
+    "mesh": "x\\Ex_colony_p_residence01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_p_residence01b_4",
+    "name": "",
+    "script": "ColonyFactor2_Final",
+    "mesh": "x\\Ex_colony_p_residence01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_p_residence01c_4",
+    "name": "",
+    "script": "ColonyFactor3_Final",
+    "mesh": "x\\Ex_colony_p_residence01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "Ex_colony_pier01",
+    "name": "",
+    "script": "ColonyDock",
+    "mesh": "x\\Ex_colony_pier01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_step01_4",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_step01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_tower01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_tower01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_tower01_4",
+    "name": "",
+    "script": "Colony_E_4_F",
+    "mesh": "x\\Ex_colony_tower01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_01",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_wall_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_01M_3",
+    "name": "",
+    "script": "Colony_E_3_M",
+    "mesh": "x\\Ex_colony_wall_01M.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_01M_4",
+    "name": "",
+    "script": "Colony_E_4_M",
+    "mesh": "x\\Ex_colony_wall_01M.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_01_3",
+    "name": "",
+    "script": "Colony_E_3_F",
+    "mesh": "x\\Ex_colony_wall_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_01_4",
+    "name": "",
+    "script": "Colony_E_4_F",
+    "mesh": "x\\Ex_colony_wall_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_02",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_wall_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_02M",
+    "name": "",
+    "script": "Colony_E_4_M",
+    "mesh": "x\\Ex_colony_wall_02M.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_02M_3",
+    "name": "",
+    "script": "Colony_E_3_M",
+    "mesh": "x\\Ex_colony_wall_02M.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_02_3",
+    "name": "",
+    "script": "Colony_E_4_F",
+    "mesh": "x\\Ex_colony_wall_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_02_4",
+    "name": "",
+    "script": "Colony_E_4_F",
+    "mesh": "x\\Ex_colony_wall_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_03",
+    "name": "",
+    "script": "",
+    "mesh": "x\\Ex_colony_wall_03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_03M_3",
+    "name": "",
+    "script": "Colony_E_3_M",
+    "mesh": "x\\Ex_colony_wall_03M.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_03M_4",
+    "name": "",
+    "script": "Colony_E_4_M",
+    "mesh": "x\\Ex_colony_wall_03M.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_03_3",
+    "name": "",
+    "script": "Colony_E_3_F",
+    "mesh": "x\\Ex_colony_wall_03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Ex_colony_wall_03_4",
+    "name": "",
+    "script": "Colony_E_4_F",
+    "mesh": "x\\Ex_colony_wall_03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Flora_tree_BM_snow_05_1",
+    "name": "",
+    "script": "Colony_E_1_M",
+    "mesh": "f\\Flora_tree_BM_snow_05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "In_Thirsk_archpiece01",
+    "name": "Escombros",
+    "script": "ThirskRubble",
+    "mesh": "i\\In_Thirsk_archpiece01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "In_Thirsk_archpiece02",
+    "name": "Escombros",
+    "script": "ThirskRubble",
+    "mesh": "i\\In_Thirsk_archpiece02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "In_Thirsk_beampiece01",
+    "name": "Escombros",
+    "script": "ThirskRubble",
+    "mesh": "i\\In_Thirsk_beampiece01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "In_Thirsk_beampiece03",
+    "name": "Escombros",
+    "script": "ThirskRubble",
+    "mesh": "i\\In_Thirsk_beampiece03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "In_Thirsk_columnpiece01",
+    "name": "Escombros",
+    "script": "ThirskRubble",
+    "mesh": "i\\In_Thirsk_columnpiece01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "In_Thirsk_columnpiece02",
+    "name": "Escombros",
+    "script": "ThirskRubble",
+    "mesh": "i\\In_Thirsk_columnpiece02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_BM_Ice",
+    "name": "Sound_BM_Ice",
+    "script": "Sound_BM_IceSheet",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "Sound_rock_crumbling_00",
+    "name": "Sound_Cave_Wind00",
+    "script": "",
+    "mesh": "EditorMarker.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "a_ex_colonyboat",
+    "name": "Bote de remos",
+    "script": "Colony_first_boat",
+    "mesh": "x\\Ex_longboat02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "a_ex_de_rowboat_colony",
+    "name": "",
+    "script": "Float",
+    "mesh": "x\\Ex_De_Rowboat.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "a_furn_com_table_colony",
+    "name": "",
+    "script": "Colony_E_1_F",
+    "mesh": "f\\Furn_Com_Table_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "ac_furn_rug_colony",
+    "name": "",
+    "script": "ColonyRugTrap",
+    "mesh": "f\\Furn_rug_big_04_Collision.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "ac_furn_rug_colony2",
+    "name": "",
+    "script": "Colony_E_1_F",
+    "mesh": "f\\Furn_rug_big_04_Collision.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_BM_beast_parts",
+    "name": "",
+    "script": "",
+    "mesh": "f\\act_BM_beast_parts.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_BM_earth_parts",
+    "name": "",
+    "script": "",
+    "mesh": "f\\act_BM_earth_parts.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_BM_sun_parts",
+    "name": "",
+    "script": "stoneeffect1Script",
+    "mesh": "f\\act_BM_sun_parts.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_BM_tree_parts",
+    "name": "",
+    "script": "",
+    "mesh": "f\\act_BM_tree_parts.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_BM_water_parts",
+    "name": "",
+    "script": "",
+    "mesh": "f\\act_BM_water_parts.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_BM_wind_parts",
+    "name": "",
+    "script": "",
+    "mesh": "f\\act_BM_wind_parts.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_bm_snowdoor1",
+    "name": "",
+    "script": "skaalaradoorScript",
+    "mesh": "f\\Terrain_BM_snow_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_bm_snowdoor2",
+    "name": "",
+    "script": "penumbradoorScript",
+    "mesh": "f\\Terrain_rock_BM_26.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_bm_snowdoor3",
+    "name": "",
+    "script": "karstcavdoorScript",
+    "mesh": "f\\Terrain_BM_ice_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_bm_snowdoor4",
+    "name": "",
+    "script": "stahldoorScript",
+    "mesh": "f\\Terrain_BM_ice_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_bm_snowdoor5",
+    "name": "",
+    "script": "fjalddoorScript",
+    "mesh": "f\\Terrain_BM_ice_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_bm_tombdoor1",
+    "name": "",
+    "script": "musicdoorScript",
+    "mesh": "f\\Terrain_rock_BM_73.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_bm_tombdoor2",
+    "name": "",
+    "script": "musicdoor2Script",
+    "mesh": "f\\Terrain_rock_BM_73.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_bm_tombdoor3",
+    "name": "",
+    "script": "glendoorScript",
+    "mesh": "f\\Terrain_rock_BM_66.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_bm_tombdoor4",
+    "name": "",
+    "script": "glendoor2Script",
+    "mesh": "f\\Terrain_rock_BM_66.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_ex_colony_root_1",
+    "name": "",
+    "script": "ColonyRoot1",
+    "mesh": "f\\Flora_root_WG_01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_ex_colony_root_1b",
+    "name": "",
+    "script": "ColonyRoot2",
+    "mesh": "f\\Act_BM_root_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_ex_colony_root_2",
+    "name": "",
+    "script": "ColonyRoot1",
+    "mesh": "f\\Flora_root_WG_02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_ex_colony_root_2b",
+    "name": "",
+    "script": "ColonyRoot2",
+    "mesh": "f\\Act_BM_root_02.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_ex_colony_root_3",
+    "name": "",
+    "script": "ColonyRoot1a",
+    "mesh": "f\\Flora_root_WG_03.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_ex_colony_root_3b",
+    "name": "",
+    "script": "ColonyRoot2",
+    "mesh": "f\\Act_BM_root_03.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_ex_colony_root_4",
+    "name": "",
+    "script": "ColonyRoot1",
+    "mesh": "f\\Flora_root_WG_04.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_ex_colony_root_4b",
+    "name": "",
+    "script": "ColonyRoot2",
+    "mesh": "f\\Act_BM_root_04.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_werewolf_statue",
+    "name": "Estatua de Hielo Hombre-lobo",
+    "script": "",
+    "mesh": "i\\act_werewolf_statue.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "act_werewolf_statue_1",
+    "name": "Estatua de Hielo Hombre-lobo",
+    "script": "werestatue1Script",
+    "mesh": "i\\act_werewolf_statue.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "act_werewolf_statue_2",
+    "name": "Estatua de Hielo Hombre-lobo",
+    "script": "werestatue2Script",
+    "mesh": "i\\act_werewolf_statue.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_attacksound",
+    "name": "",
+    "script": "skaaldoorSound",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_carius",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_hunter1",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_hunter2",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_hunter3",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_huntercentral",
+    "name": "",
+    "script": "hunterScript",
+    "mesh": "EditorMarker.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_huntscream1",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_huntscream2",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_karstaag",
+    "name": "",
+    "script": "karstaagentryScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_penumbra",
+    "name": "",
+    "script": "penumbraScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_penumbra2",
+    "name": "",
+    "script": "penumbra2Script",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_penumbra3",
+    "name": "",
+    "script": "icewallcrackScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_rigmor",
+    "name": "",
+    "script": "",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_skaaltrack1",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_skaaltrack2",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_skaaltrack3",
+    "name": "",
+    "script": "",
+    "mesh": "EditorMarker.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_skaaltrackcentral",
+    "name": "",
+    "script": "weretrackerScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_smugglers",
+    "name": "",
+    "script": "smugcheckScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_stalreset",
+    "name": "",
+    "script": "stalresetScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_stonesound1",
+    "name": "",
+    "script": "stoneeffect1Script",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_stonesound2",
+    "name": "",
+    "script": "stoneeffect2Script",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_stonesound3",
+    "name": "",
+    "script": "stoneeffect3Script",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_stonesound4",
+    "name": "",
+    "script": "stoneeffect4Script",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_stonesound5",
+    "name": "",
+    "script": "stoneeffect5Script",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_stonesound6",
+    "name": "",
+    "script": "stoneeffect6Script",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_BM_tracker1",
+    "name": "",
+    "script": "trackerScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "active_frostattack_unique",
+    "name": "",
+    "script": "cariusgoneScript",
+    "mesh": "f\\Furn_Ashl_Chime_01.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "active_glacier_wind",
+    "name": "",
+    "script": "",
+    "mesh": "f\\active_glacier_wind.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "active_kolfinna_beddisable",
+    "name": "Cama",
+    "script": "BedDisable",
+    "mesh": "f\\Furn_Com_Bed_03.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "active_kolfinna_bedenable",
+    "name": "Cama",
+    "script": "BedEnable",
+    "mesh": "f\\Furn_Com_Bed_03.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "bm_aesliipforcefield",
+    "name": "Barrera de Aesliip",
+    "script": "forcefieldScript",
+    "mesh": "f\\BM_forcefield.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "bm_griss_skull",
+    "name": "Calavera de Griss el Amarillo",
+    "script": "GrissSkull",
+    "mesh": "m\\misc_skull00.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "PERSISTENT",
+    "id": "bm_light_penumbra2",
+    "name": "",
+    "script": "pentorch2Script",
+    "mesh": "f\\act_light_sconce_off.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_1",
+    "name": "",
+    "script": "Colony_E_1_F",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_2",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_3",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_4",
+    "name": "",
+    "script": "",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_4_1",
+    "name": "",
+    "script": "Colony_E_1_F",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_4_2",
+    "name": "",
+    "script": "Colony_E_2_F",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_4_3",
+    "name": "",
+    "script": "Colony_E_3_F",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_4_4",
+    "name": "",
+    "script": "Colony_E_4_F",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_4_4_F1",
+    "name": "",
+    "script": "ColonyFactor1_Final",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_4_4_F2",
+    "name": "",
+    "script": "ColonyFactor2_Final",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_4_4_F3",
+    "name": "",
+    "script": "ColonyFactor3_Final",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "colony_smoke_smith",
+    "name": "",
+    "script": "ColonyServSmith",
+    "mesh": "chimney_smoke_small.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "ex_co_ship_baro",
+    "name": "",
+    "script": "ColonyBaroShip",
+    "mesh": "x\\Ex_DE_ship.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "ex_co_shipwreck",
+    "name": "",
+    "script": "ColonyShipwreck",
+    "mesh": "x\\Ex_DE_shipWreck.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "in_co_mine_boulder0_2",
+    "name": "",
+    "script": "ColonyMineBoulder2",
+    "mesh": "i\\in_moldboulder00.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "in_co_mine_boulder1_2",
+    "name": "",
+    "script": "ColonyMineBoulder2",
+    "mesh": "i\\in_moldboulder01.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "in_co_mine_boulder2_2",
+    "name": "",
+    "script": "ColonyMineBoulder2",
+    "mesh": "i\\in_moldboulder02.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "in_co_mine_boulder3",
+    "name": "",
+    "script": "ColonyMineBoulder1",
+    "mesh": "i\\in_moldboulder03.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "in_co_mine_boulder3_2",
+    "name": "",
+    "script": "ColonyMineBoulder2",
+    "mesh": "i\\in_moldboulder03.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "in_co_mine_boulder5",
+    "name": "",
+    "script": "ColonyMineBoulder1",
+    "mesh": "i\\in_moldboulder05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "in_co_mine_boulder5_2",
+    "name": "",
+    "script": "ColonyMineBoulder2",
+    "mesh": "i\\in_moldboulder05.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "sprigganup",
+    "name": "",
+    "script": "sprigganeffect",
+    "mesh": "spriggan_summon.NIF"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "teleport_enabler",
+    "name": "",
+    "script": "enable_teleport",
+    "mesh": "box.nif"
+  },
+  {
+    "type": "Activator",
+    "flags": "",
+    "id": "wildwerewolf",
+    "name": "",
+    "script": "sprigganeffect",
+    "mesh": "were_morph.NIF"
+  }
+]

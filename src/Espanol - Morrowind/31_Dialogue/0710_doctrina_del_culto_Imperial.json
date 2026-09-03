@@ -1,0 +1,368 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "doctrina del culto Imperial",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32766151232851324457",
+    "prev_id": "",
+    "next_id": "2773719852676918111",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "También decimos: no os dañéis los unos a los otros. Está prohibido atacar a otra persona del culto Imperial y, por supuesto, prohibido matar a otro miembro. Está prohibido robar a otro miembro, tanto un robo flagrante como robar bolsillos encubiertamente. Está prohibido entrar a la fuerza en la propiedad privada de otro miembro, entendiendo propiedad privada como cualquier cosa detrás de una puerta cerrada con llave. Rompe cualquiera de estas reglas, y serás expulsado del culto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2773719852676918111",
+    "prev_id": "32766151232851324457",
+    "next_id": "20524287722718822899",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "También decimos: no os dañéis los unos a los otros. Está prohibido atacar a otra persona del culto Imperial y, por supuesto, prohibido matar a otro miembro. Está prohibido robar a otro miembro, tanto un robo flagrante como robar bolsillos encubiertamente. Está prohibido entrar a la fuerza en la propiedad privada de otro miembro, entendiendo propiedad privada como cualquier cosa detrás de una puerta cerrada con llave. Rompe cualquiera de estas reglas, y serás expulsado del culto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20524287722718822899",
+    "prev_id": "2773719852676918111",
+    "next_id": "12240140712626816890",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "También decimos: no os dañéis los unos a los otros. Está prohibido atacar a otra persona del culto Imperial y, por supuesto, prohibido matar a otro miembro. Está prohibido robar a otro miembro, tanto un robo flagrante como robar bolsillos encubiertamente. Está prohibido entrar a la fuerza en la propiedad privada de otro miembro, entendiendo propiedad privada como cualquier cosa detrás de una puerta cerrada con llave. Rompe cualquiera de estas reglas, y serás expulsado del culto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12240140712626816890",
+    "prev_id": "20524287722718822899",
+    "next_id": "4537116762174511574",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "También decimos: no os dañéis los unos a los otros. Está prohibido atacar a otra persona del culto Imperial y, por supuesto, prohibido matar a otro miembro. Está prohibido robar a otro miembro, tanto un robo flagrante como robar bolsillos encubiertamente. Está prohibido entrar a la fuerza en la propiedad privada de otro miembro, entendiendo propiedad privada como cualquier cosa detrás de una puerta cerrada con llave. Rompe cualquiera de estas reglas, y serás expulsado del culto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4537116762174511574",
+    "prev_id": "12240140712626816890",
+    "next_id": "28505157263243918061",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "También decimos: no os dañéis los unos a los otros. Está prohibido atacar a otra persona del culto Imperial y, por supuesto, prohibido matar a otro miembro. Está prohibido robar a otro miembro, tanto un robo flagrante como robar bolsillos encubiertamente. Está prohibido entrar a la fuerza en la propiedad privada de otro miembro, entendiendo propiedad privada como cualquier cosa detrás de una puerta cerrada con llave. Rompe cualquiera de estas reglas, y serás expulsado del culto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28505157263243918061",
+    "prev_id": "4537116762174511574",
+    "next_id": "3204931205981425685",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "También decimos: no os dañéis los unos a los otros. Está prohibido atacar a otra persona del culto Imperial y, por supuesto, prohibido matar a otro miembro. Está prohibido robar a otro miembro, tanto un robo flagrante como robar bolsillos encubiertamente. Está prohibido entrar a la fuerza en la propiedad privada de otro miembro, entendiendo propiedad privada como cualquier cosa detrás de una puerta cerrada con llave. Rompe cualquiera de estas reglas, y serás expulsado del culto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3204931205981425685",
+    "prev_id": "28505157263243918061",
+    "next_id": "1099151811304922870",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos a los Nueve Divinos como modelos para vivir una buena y virtuosa vida. Cada uno de los Nueve representa diferentes aspectos de la vida y cómo debe ser vivida. Pero la frase más simple de nuestras doctrinas es: ayudar y proteger unos a otros. El más fuerte es, el más débil es, el que más responsabilidad tiene de ayudar y proteger a los demás. El primer deber de uno es para con sus compañeros miembros del  Culto Imperial. Después de eso, uno debe ayudar y proteger a cualquier persona necesitada.",
+    "filters": [],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1099151811304922870",
+    "prev_id": "3204931205981425685",
+    "next_id": "3034235782467924146",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos a los Nueve Divinos como modelos para vivir una buena y virtuosa vida. Cada uno de los Nueve representa diferentes aspectos de la vida y cómo debe ser vivida. Pero la frase más simple de nuestras doctrinas es: ayudar y proteger unos a otros. El más fuerte es, el más débil es, el que más responsabilidad tiene de ayudar y proteger a los demás. El primer deber de uno es para con sus compañeros miembros del  Culto Imperial. Después de eso, uno debe ayudar y proteger a cualquier persona necesitada.",
+    "filters": [],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3034235782467924146",
+    "prev_id": "1099151811304922870",
+    "next_id": "26930303051780323041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos a los Nueve Divinos como modelos para vivir una buena y virtuosa vida. Cada uno de los Nueve representa diferentes aspectos de la vida y cómo debe ser vivida. Pero la frase más simple de nuestras doctrinas es: ayudar y proteger unos a otros. El más fuerte es, el más débil es, el que más responsabilidad tiene de ayudar y proteger a los demás. El primer deber de uno es para con sus compañeros miembros del  Culto Imperial. Después de eso, uno debe ayudar y proteger a cualquier persona necesitada.",
+    "filters": [],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26930303051780323041",
+    "prev_id": "3034235782467924146",
+    "next_id": "78081883988338627",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos a los Nueve Divinos como modelos para vivir una buena y virtuosa vida. Cada uno de los Nueve representa diferentes aspectos de la vida y cómo debe ser vivida. Pero la frase más simple de nuestras doctrinas es: ayudar y proteger unos a otros. El más fuerte es, el más débil es, el que más responsabilidad tiene de ayudar y proteger a los demás. El primer deber de uno es para con sus compañeros miembros del  Culto Imperial. Después de eso, uno debe ayudar y proteger a cualquier persona necesitada.",
+    "filters": [],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "78081883988338627",
+    "prev_id": "26930303051780323041",
+    "next_id": "18239119183266925548",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos a los Nueve Divinos como modelos para vivir una buena y virtuosa vida. Cada uno de los Nueve representa diferentes aspectos de la vida y cómo debe ser vivida. Pero la frase más simple de nuestras doctrinas es: ayudar y proteger unos a otros. El más fuerte es, el más débil es, el que más responsabilidad tiene de ayudar y proteger a los demás. El primer deber de uno es para con sus compañeros miembros del  Culto Imperial. Después de eso, uno debe ayudar y proteger a cualquier persona necesitada.",
+    "filters": [],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18239119183266925548",
+    "prev_id": "78081883988338627",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos a los Nueve Divinos como modelos para vivir una buena y virtuosa vida. Cada uno de los Nueve representa diferentes aspectos de la vida y cómo debe ser vivida. Pero la frase más simple de nuestras doctrinas es: ayudar y proteger unos a otros. El más fuerte es, el más débil es, el que más responsabilidad tiene de ayudar y proteger a los demás. El primer deber de uno es para con sus compañeros miembros del  Culto Imperial. Después de eso, uno debe ayudar y proteger a cualquier persona necesitada.",
+    "filters": [],
+    "script_text": "Choice \"Continúa.\" 1"
+  }
+]

@@ -1,0 +1,4263 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Caldera, Gremio de Magos",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4160,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        64,
+        16,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 110036,
+        "id": "ernand thierry",
+        "temporary": false,
+        "translation": [
+          725.2475,
+          289.2089,
+          158.43936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110037,
+        "id": "medila indaren",
+        "temporary": false,
+        "translation": [
+          768.0,
+          676.0,
+          164.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110038,
+        "id": "eraamion",
+        "temporary": false,
+        "translation": [
+          422.94165,
+          840.3642,
+          408.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9584067
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110039,
+        "id": "folms mirel",
+        "temporary": false,
+        "translation": [
+          816.8979,
+          749.7727,
+          412.35083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.112389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110040,
+        "id": "emelia duronia",
+        "temporary": false,
+        "translation": [
+          430.9907,
+          227.70361,
+          400.8527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110041,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          1056.0,
+          816.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -13191.901,
+            19662.219,
+            1657.213
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.7853982
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110042,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          717.024,
+          885.578,
+          284.643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.098107
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110043,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          678.02313,
+          886.85675,
+          284.64276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110044,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          695.11,
+          883.359,
+          284.643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110045,
+        "id": "in_c_door_wood_square",
+        "temporary": true,
+        "translation": [
+          637.82263,
+          152.18901,
+          143.27365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110046,
+        "id": "light_com_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          607.02496,
+          -173.53961,
+          617.7872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1130102784,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110047,
+        "id": "light_com_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          645.9621,
+          -171.56816,
+          278.38916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1130102784,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110048,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          483.33322,
+          -113.75814,
+          860.7844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110049,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          915.9745,
+          -261.11377,
+          818.2752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110050,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          351.50104,
+          819.00415,
+          179.25441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1103983
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110051,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          549.94714,
+          884.6376,
+          186.30531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ],
+        "scale": 1.2,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110052,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          403.348,
+          712.813,
+          179.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5497787
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110053,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          369.6876,
+          869.4429,
+          149.19395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110054,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          371.59082,
+          872.18317,
+          159.69553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110055,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          369.942,
+          873.708,
+          170.7
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3825955
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110056,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          487.097,
+          881.319,
+          176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110057,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          660.127,
+          885.644,
+          242.187
+        ],
+        "rotation": [
+          0.60039324,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110058,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          810.233,
+          592.923,
+          218.817
+        ],
+        "rotation": [
+          0.49916416,
+          5.883505,
+          0.699877
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110059,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          646.6181,
+          886.1682,
+          242.18744
+        ],
+        "rotation": [
+          0.60000074,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110060,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          742.088,
+          885.818,
+          242.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.72,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110061,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          738.406,
+          888.365,
+          237.998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110062,
+        "id": "ingred_corkbulb_root_01",
+        "temporary": true,
+        "translation": [
+          760.807,
+          882.71704,
+          236.85423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110063,
+        "id": "BookSkill_Conjuration3",
+        "temporary": true,
+        "translation": [
+          647.299,
+          887.156,
+          281.713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.85,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110064,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          763.57715,
+          889.8076,
+          211.09581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110065,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          712.01996,
+          888.52057,
+          205.01584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110066,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          729.1714,
+          893.3118,
+          205.01584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110067,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          688.122,
+          891.601,
+          201.33821
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110068,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          698.0298,
+          885.97876,
+          201.33821
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110069,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          698.27826,
+          896.36,
+          201.33821
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110070,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          641.4845,
+          894.89136,
+          208.89038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110071,
+        "id": "chest_small_01_gold_25",
+        "temporary": true,
+        "translation": [
+          706.828,
+          884.651,
+          162.285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15,
+        "trap": "shocking touch"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110072,
+        "id": "chest_small_01_ingred10",
+        "temporary": true,
+        "translation": [
+          660.811,
+          883.462,
+          162.285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110073,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          704.4238,
+          543.5282,
+          600.5524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110074,
+        "id": "com_cupboard_01_booze",
+        "temporary": true,
+        "translation": [
+          960.0,
+          920.8562,
+          536.695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110075,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          978.346,
+          896.394,
+          474.076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110076,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          990.3911,
+          896.56775,
+          474.07562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.075
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110077,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          996.24854,
+          886.36676,
+          474.07562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110078,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          1001.147,
+          898.32166,
+          474.07562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708185
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110079,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          901.37634,
+          883.3864,
+          477.79352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110080,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          961.8529,
+          893.74854,
+          475.97244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110081,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          935.5935,
+          874.95764,
+          475.97244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.608185
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110082,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          952.794,
+          875.944,
+          475.972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.607743
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110083,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          853.9693,
+          599.7005,
+          471.35635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110084,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          902.3422,
+          581.6222,
+          471.35635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110085,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          914.7319,
+          612.2433,
+          461.97626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110086,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          867.8579,
+          640.1125,
+          461.97626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110087,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          911.179,
+          640.164,
+          469.343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699877
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110088,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          907.2678,
+          387.37103,
+          461.08334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110089,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          847.747,
+          392.9584,
+          461.08334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110090,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          886.56335,
+          406.4368,
+          468.45047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          7.450581e-09
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110091,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          914.4464,
+          354.16782,
+          472.36032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110092,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          855.6566,
+          337.72473,
+          460.97156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110093,
+        "id": "apparatus_m_calcinator_01",
+        "temporary": true,
+        "translation": [
+          504.286,
+          -9.463,
+          778.556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.969026
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110094,
+        "id": "apparatus_m_retort_01",
+        "temporary": true,
+        "translation": [
+          535.40204,
+          13.306742,
+          778.7975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110095,
+        "id": "apparatus_m_mortar_01",
+        "temporary": true,
+        "translation": [
+          497.54886,
+          -41.556427,
+          778.67236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1581855
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110096,
+        "id": "apparatus_m_alembic_01",
+        "temporary": true,
+        "translation": [
+          577.4024,
+          -4.4357347,
+          778.3072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.825
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110097,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          540.8192,
+          -16.635035,
+          790.64996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110098,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          537.789,
+          -31.007002,
+          790.64996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110099,
+        "id": "ingred_alit_hide_01",
+        "temporary": true,
+        "translation": [
+          557.9107,
+          -23.615108,
+          778.7323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110100,
+        "id": "ingred_crab_meat_01",
+        "temporary": true,
+        "translation": [
+          604.21967,
+          -54.47391,
+          723.397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110101,
+        "id": "ingred_hound_meat_01",
+        "temporary": true,
+        "translation": [
+          572.0396,
+          -30.102337,
+          778.7042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110102,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          661.69525,
+          544.3555,
+          344.80612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110103,
+        "id": "light_com_lamp_02",
+        "temporary": true,
+        "translation": [
+          1047.2981,
+          201.88342,
+          540.3732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110104,
+        "id": "p_burden_s",
+        "temporary": true,
+        "translation": [
+          746.3049,
+          894.79956,
+          207.58386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110105,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          448.0,
+          288.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110106,
+        "id": "in_c_djamb_plain_square",
+        "temporary": true,
+        "translation": [
+          704.0,
+          160.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110107,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          448.0,
+          800.0,
+          400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110108,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          704.0,
+          544.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110109,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          960.0,
+          544.0,
+          400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110110,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          960.0,
+          288.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110111,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          960.0,
+          544.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110112,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          960.0,
+          800.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110113,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          704.0,
+          800.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110114,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          576.0,
+          672.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110115,
+        "id": "in_c_plain_endcap",
+        "temporary": true,
+        "translation": [
+          448.0,
+          800.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110116,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          576.0,
+          416.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110117,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          960.0,
+          288.0,
+          400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110118,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          704.0,
+          800.0,
+          400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110119,
+        "id": "in_c_plain_endcap",
+        "temporary": true,
+        "translation": [
+          448.0,
+          288.0,
+          400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110120,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          576.0,
+          416.0,
+          400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110121,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          704.0,
+          288.0,
+          400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110122,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          960.0,
+          800.0,
+          400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110123,
+        "id": "in_common_tower_thatch",
+        "temporary": true,
+        "translation": [
+          704.0,
+          32.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110124,
+        "id": "in_c_stair_plain_tall_01",
+        "temporary": true,
+        "translation": [
+          448.0,
+          544.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110125,
+        "id": "in_c_plain_room_center",
+        "temporary": true,
+        "translation": [
+          704.0,
+          544.0,
+          400.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110126,
+        "id": "in_nord_doorf_02",
+        "temporary": true,
+        "translation": [
+          1072.0,
+          800.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110127,
+        "id": "in_c_railing_01",
+        "temporary": true,
+        "translation": [
+          568.0,
+          560.0,
+          440.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110128,
+        "id": "in_c_plain_room_entry",
+        "temporary": true,
+        "translation": [
+          704.0,
+          288.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110129,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          611.04095,
+          -179.98737,
+          615.3634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110130,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          639.42004,
+          -175.22896,
+          276.16626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110131,
+        "id": "furn_com_r_table_01",
+        "temporary": true,
+        "translation": [
+          820.7697,
+          527.72363,
+          178.72311
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110132,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          1028.3369,
+          371.38892,
+          160.84671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9457965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110133,
+        "id": "furn_com_r_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          703.9711,
+          885.4352,
+          236.21872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110134,
+        "id": "furn_com_tapestry_05",
+        "temporary": true,
+        "translation": [
+          592.01764,
+          543.608,
+          351.79892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110135,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          922.40125,
+          191.5018,
+          162.80344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110136,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          957.5103,
+          873.15436,
+          429.04868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110137,
+        "id": "furn_com_rm_table_03",
+        "temporary": true,
+        "translation": [
+          893.63776,
+          612.7957,
+          427.74493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110138,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          896.41833,
+          669.3451,
+          436.4243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.21681365
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110139,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          950.37494,
+          613.4151,
+          436.4243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110140,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          902.81555,
+          555.5916,
+          436.4243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110141,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          840.5449,
+          613.09875,
+          436.4243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.599999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110142,
+        "id": "furn_com_rm_table_03",
+        "temporary": true,
+        "translation": [
+          890.7782,
+          374.20435,
+          426.85208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110143,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          856.47485,
+          419.247,
+          435.5314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.799999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110144,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          939.91064,
+          415.1793,
+          435.5314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110145,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          934.6496,
+          336.36472,
+          435.5314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110146,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          849.9754,
+          340.23285,
+          435.5314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110147,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1071.6132,
+          287.99185,
+          607.9523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110148,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          335.7619,
+          286.90286,
+          353.5476
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110149,
+        "id": "furn_com_rm_table_03",
+        "temporary": true,
+        "translation": [
+          544.754,
+          -26.210695,
+          751.0858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110150,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          704.3644,
+          175.35849,
+          606.7762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110151,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          448.82623,
+          431.27002,
+          606.7762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110152,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          704.57434,
+          198.59259,
+          418.8034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110153,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          368.87042,
+          287.55063,
+          418.8034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110154,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          985.48694,
+          1383.9535,
+          480.00012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110155,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          627.269,
+          -362.195,
+          176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35081118
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110156,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          580.59406,
+          -297.87692,
+          176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110157,
+        "id": "crate_01_armor_leather",
+        "temporary": true,
+        "translation": [
+          533.6316,
+          -247.28905,
+          176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.508185
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110158,
+        "id": "crate_02_de_mclothes",
+        "temporary": true,
+        "translation": [
+          483.349,
+          -63.565857,
+          176.00002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110159,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          476.86417,
+          -124.52435,
+          200.65068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.658186
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110160,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          489.90036,
+          -205.82574,
+          185.63574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8500001
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110161,
+        "id": "Com_Sack_02_Gold_05",
+        "temporary": true,
+        "translation": [
+          475.81976,
+          -168.59468,
+          166.09897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9499999
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110162,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          527.258,
+          -180.74081,
+          164.0294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.275
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110163,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          527.66516,
+          -268.91122,
+          228.15265
+        ],
+        "rotation": [
+          5.9581847,
+          0.2749993,
+          3.9331856
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110164,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          541.25653,
+          -254.81479,
+          214.2835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.775
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110165,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          536.24286,
+          -259.33258,
+          221.83101
+        ],
+        "rotation": [
+          6.0831847,
+          0.15,
+          3.9581857
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110166,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          569.7562,
+          -301.28766,
+          229.827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4241886
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110167,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          667.6521,
+          -306.07,
+          179.25438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7581854
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110168,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          701.7151,
+          -359.83768,
+          179.25438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000005
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110169,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          544.9892,
+          -97.89176,
+          740.18756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110170,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          567.771,
+          -71.919,
+          779.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110171,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          518.8388,
+          -66.97504,
+          779.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331856
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110172,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          532.5334,
+          -53.023216,
+          779.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.233186
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110173,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          550.9448,
+          -65.24204,
+          779.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1000001
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110174,
+        "id": "ingred_bc_spore_pod",
+        "temporary": true,
+        "translation": [
+          573.3193,
+          -41.778744,
+          781.20245
+        ],
+        "rotation": [
+          0.0,
+          4.7581854,
+          0.075000055
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110175,
+        "id": "ingred_dreugh_wax_01",
+        "temporary": true,
+        "translation": [
+          518.73944,
+          -66.22367,
+          780.1734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110176,
+        "id": "ingred_fire_salts_01",
+        "temporary": true,
+        "translation": [
+          532.93896,
+          -53.169003,
+          778.7042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110177,
+        "id": "ingred_green_lichen_01",
+        "temporary": true,
+        "translation": [
+          551.33307,
+          -65.33011,
+          778.63245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110178,
+        "id": "ingred_resin_01",
+        "temporary": true,
+        "translation": [
+          567.368,
+          -71.25,
+          778.623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110179,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          767.70386,
+          525.6854,
+          140.15227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.575
+        ],
+        "scale": 1.6600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110180,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          745.2606,
+          529.2469,
+          397.40494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.575
+        ],
+        "scale": 1.6600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110181,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          354.2317,
+          712.5574,
+          200.65074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.875
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110182,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          355.06036,
+          764.8385,
+          185.63579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110183,
+        "id": "com_sack_02",
+        "temporary": true,
+        "translation": [
+          577.45544,
+          856.0031,
+          165.73636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7500002
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110184,
+        "id": "com_sack_02",
+        "temporary": true,
+        "translation": [
+          388.44165,
+          745.4092,
+          166.75879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000005
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110185,
+        "id": "com_sack_02",
+        "temporary": true,
+        "translation": [
+          439.73746,
+          705.1235,
+          165.73636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.375
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110186,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          602.582,
+          888.376,
+          171.316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831609
+        ],
+        "scale": 1.19,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110187,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          746.87476,
+          880.9644,
+          167.91646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110188,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          738.2879,
+          892.281,
+          167.91646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110189,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          748.5538,
+          896.00684,
+          167.91646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110190,
+        "id": "p_fortify_magicka_s",
+        "temporary": true,
+        "translation": [
+          763.36,
+          889.171,
+          170.349
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110191,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          658.005,
+          893.5018,
+          209.0715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.858186
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110192,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          828.927,
+          561.157,
+          230.347
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110193,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          672.2566,
+          897.29474,
+          210.12166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110194,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          645.795,
+          883.26227,
+          210.12167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110195,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          1027.2526,
+          218.79979,
+          160.84671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110196,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          960.1652,
+          174.97722,
+          338.939
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110197,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          960.2654,
+          913.57275,
+          338.93903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1373887
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110198,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          1071.947,
+          288.57635,
+          338.93903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110199,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          1071.947,
+          544.9709,
+          338.93903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110200,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          861.2132,
+          893.83453,
+          179.25441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.27499938
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110201,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          807.2785,
+          883.8421,
+          179.25441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.808185
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110202,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          679.0633,
+          886.806,
+          210.12166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110203,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          834.445,
+          543.326,
+          218.438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110204,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          816.111,
+          552.629,
+          213.76
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6076694
+        ],
+        "scale": 1.1,
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110205,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          823.105,
+          545.80347,
+          213.75983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110206,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          1035.7471,
+          754.3077,
+          435.25443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.633186
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110207,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          1029.0924,
+          810.8136,
+          435.25443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9331858
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110208,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          937.5598,
+          896.0454,
+          474.46768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.008186
+        ],
+        "scale": 0.72,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110209,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          1010.5518,
+          778.72235,
+          422.1943
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5581856
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110210,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          984.6454,
+          850.91376,
+          457.4362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1081853
+        ],
+        "scale": 1.13,
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110211,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          957.523,
+          849.367,
+          457.542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7749262
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110212,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          974.4605,
+          854.0204,
+          457.94223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 1.24,
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110213,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          450.11533,
+          175.50604,
+          607.9523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110214,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          372.9665,
+          266.93668,
+          466.0371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110215,
+        "id": "p_poison_resistance_s",
+        "temporary": true,
+        "translation": [
+          529.56964,
+          -21.12339,
+          793.08215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110216,
+        "id": "chest_01_v_potion_al_03",
+        "temporary": true,
+        "translation": [
+          500.564,
+          716.217,
+          159.997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ernand thierry",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110217,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          448.25934,
+          399.96478,
+          607.9523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110218,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          335.91336,
+          799.8963,
+          606.7762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110219,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          447.5227,
+          911.6572,
+          606.7762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110220,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          363.6102,
+          286.90018,
+          162.80345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110221,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1071.6132,
+          800.24347,
+          607.9523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110222,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1071.6132,
+          546.85254,
+          607.9523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110223,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          959.6623,
+          175.50604,
+          607.9523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110224,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          335.91336,
+          543.2338,
+          606.7762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110225,
+        "id": "furn_c_t_ritual_01",
+        "temporary": true,
+        "translation": [
+          335.7619,
+          286.90286,
+          607.9523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110226,
+        "id": "furn_com_r_chair_01",
+        "temporary": true,
+        "translation": [
+          745.08984,
+          487.58276,
+          190.21828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110227,
+        "id": "light_com_candle_05_64",
+        "temporary": true,
+        "translation": [
+          748.079,
+          888.381,
+          286.105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110228,
+        "id": "light_com_lamp_02",
+        "temporary": true,
+        "translation": [
+          428.9742,
+          876.0156,
+          281.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110229,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          592.63806,
+          59.188194,
+          759.98914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1277037
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110230,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          712.3948,
+          -167.51639,
+          759.98914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1277037
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110231,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          652.1347,
+          -54.363358,
+          759.98914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3277035
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110232,
+        "id": "Furn_De_Railing_06",
+        "temporary": true,
+        "translation": [
+          573.0938,
+          87.7167,
+          748.23114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110233,
+        "id": "light_com_candle_02_64",
+        "temporary": true,
+        "translation": [
+          837.6778,
+          511.60226,
+          230.09096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110234,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          695.22894,
+          886.3954,
+          239.1446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ],
+        "scale": 1.72,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110235,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          684.14,
+          887.711,
+          239.145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7993608
+        ],
+        "scale": 1.72,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110236,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          717.74475,
+          888.2618,
+          239.04399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.4200001,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110237,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          708.2674,
+          885.6861,
+          239.78053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4200001,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110238,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          704.52875,
+          -352.02274,
+          926.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.258185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110239,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          523.45374,
+          -257.58264,
+          926.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.97563905
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110240,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          828.7726,
+          461.89307,
+          222.17496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110241,
+        "id": "flora_willow_flower_01",
+        "temporary": true,
+        "translation": [
+          830.8432,
+          467.1118,
+          248.86147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110242,
+        "id": "flora_willow_flower_02",
+        "temporary": true,
+        "translation": [
+          828.1844,
+          464.86514,
+          246.07587
+        ],
+        "rotation": [
+          0.2,
+          0.6,
+          1.8000002
+        ],
+        "scale": 0.55,
+        "owner_faction": "Mages Guild",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110243,
+        "id": "light_com_chandelier_03",
+        "temporary": true,
+        "translation": [
+          388.35696,
+          287.5908,
+          611.0889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110244,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          470.7672,
+          288.09204,
+          398.15692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110245,
+        "id": "com_closet_01_mirel",
+        "temporary": true,
+        "translation": [
+          704.0911,
+          875.02856,
+          482.3566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "folms mirel",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 90
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110246,
+        "id": "bk_charterMG",
+        "temporary": true,
+        "translation": [
+          796.9193,
+          511.90414,
+          216.45422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5600001
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Caldera, Gremio de Magos",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 39
+    },
+    "points": [
+      {
+        "location": [
+          969,
+          793,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          958,
+          533,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          926,
+          325,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          712,
+          284,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          736,
+          791,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          513,
+          786,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          657,
+          489,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          470,
+          282,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          448,
+          409,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          434,
+          529,
+          270
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          439,
+          645,
+          388
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          446,
+          782,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          685,
+          761,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          703,
+          544,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          699,
+          269,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          495,
+          312,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          888,
+          241,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1014,
+          481,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          825,
+          752,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          709,
+          20,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          888,
+          -73,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          899,
+          -178,
+          157
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          841,
+          -247,
+          227
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          789,
+          -322,
+          281
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          707,
+          -369,
+          290
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          487,
+          -184,
+          434
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          647,
+          22,
+          526
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          746,
+          43,
+          544
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          897,
+          -80,
+          674
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          859,
+          -225,
+          683
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          689,
+          -297,
+          723
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          573,
+          -179,
+          723
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          599,
+          -293,
+          368
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1018,
+          674,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          598,
+          -95,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1008,
+          273,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          925,
+          748,
+          400
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          748,
+          -131,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          673,
+          659,
+          145
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYnQQAksYRFxB3zgEAAAAAAICCv2DmQasbMQ6B9TYFX1fvcS8RTSQRyOONOygRY3FIkbnlEIZVfnlD3LXDH2YoEAZPSfPA7+uCBKjufBMiIKACQWY7mxhZLd9xZi+zDJRvlplZ5iOzs3jO9/nK7MtiznpntpEs32a55Dvkc2fFsCk/s5SPzG4W71lvZlO5g+1ed4NjWOkC"
+  }
+]

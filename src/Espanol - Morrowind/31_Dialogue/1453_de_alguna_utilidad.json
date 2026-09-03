@@ -1,0 +1,163 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "de alguna utilidad",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2513430664228633970",
+    "prev_id": "",
+    "next_id": "61247831742318017",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "teris raledran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo que llevar mi cargamento a Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MV_RichTrader",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_RichTrader",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "61247831742318017",
+    "prev_id": "2513430664228633970",
+    "next_id": "2211478082729315767",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "teris raledran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Eres un buen tipo! ¡Mira, Rollie, te dije que todavía hay algunas personas buenas en estas tierras! Rollie se ha hecho tan pesimista en su avanzada edad... ¡pero le dije que encontraríamos a alguien que nos ayudase! Cuando lleguemos allí, te daré una gratificación. Creo que 100 septims parece justo. ¿Por qué no nos ponemos los tres en marcha?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RichTrader\" 20\r\n\"Teris Raledran\"->AiFollow Player 0,0,0,0,0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2211478082729315767",
+    "prev_id": "61247831742318017",
+    "next_id": "9316114671971210465",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "teris raledran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Siento oír eso. Bueno, Rollie, parece que estamos solos. Quizás encontremos a algún otro que nos quiera ayudar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RichTrader\" 25\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9316114671971210465",
+    "prev_id": "2211478082729315767",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "teris raledran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya ves, Rollie y yo nos dirigimos a Vivec para entregar este cargamento de ropajes a Agrippina Herrenia la ropera. En verdad son algunos de los mejores ropajes que hayas visto nunca... ¿quizás te interesen algunos? Bien, no obstante, he oído el rumor de que el camino a Vivec se ha hecho bastante peligroso últimamente. ¿Estarías dispuesto a escoltarnos a los dos? Rollie y yo estaríamos muy agradecidos y encantados de ofrecerte alguna compensación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_RichTrader",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RichTrader\" 10\r\nChoice \"Ciertamente, puedo ayudarte... a los dos... a llegar a Vivec.\" 1 \"Lo siento. No tengo tiempo para esto en este momento.\" 2"
+  }
+]

@@ -1,0 +1,7887 @@
+[
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "Blood_Feast_Shield",
+    "name": "Escudo de Gesta de Sangre",
+    "script": "",
+    "mesh": "a\\TowerShield_steel.NIF",
+    "icon": "a\\Tx_towershield_steel.tga",
+    "enchanting": "blood feast_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_steel",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 20.0,
+      "value": 1000,
+      "health": 360,
+      "enchantment": 750,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "Gauntlet_of_Glory_left",
+    "name": "Guante Izq. de Gloria",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Gauntlet_GND.nif",
+    "icon": "a\\Tx_NordicFur_gauntlet.tga",
+    "enchanting": "Glory_left_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_nordicfur_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 1.5,
+      "value": 1100,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "Mountain Spirit",
+    "name": "Espíritu de Montaña",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Gah_Julan_CGND.NIF",
+    "icon": "a\\TX_Bonemold_Gah_Julan_c.tga",
+    "enchanting": "protector_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_bonemold_gah_julan_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 24.0,
+      "value": 3600,
+      "health": 510,
+      "enchantment": 160,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "azura's servant",
+    "name": "Sirviente de Azura",
+    "script": "",
+    "mesh": "a\\Shield_Daedric.nif",
+    "icon": "a\\TX_shield_daedric.tga",
+    "enchanting": "azura's servant_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_daedric",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 45.0,
+      "value": 30000,
+      "health": 1600,
+      "enchantment": 1500,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "blessed_shield",
+    "name": "Escudo Bendito",
+    "script": "",
+    "mesh": "a\\shield_steel.NIF",
+    "icon": "a\\Tx_shield_steel.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_steel",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 15.0,
+      "value": 130,
+      "health": 300,
+      "enchantment": 500,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "blessed_tower_shield",
+    "name": "Escudo-Torre Bendito",
+    "script": "",
+    "mesh": "a\\TowerShield_steel.NIF",
+    "icon": "a\\Tx_towershield_steel.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_steel",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 15.0,
+      "value": 130,
+      "health": 300,
+      "enchantment": 500,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bloodworm_helm_unique",
+    "name": "Casco de Sangre de Gusano",
+    "script": "",
+    "mesh": "a\\A_Trollbone_Helm.NIF",
+    "icon": "a\\tx_Trollbone_helm.tga",
+    "enchanting": "grip of death",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_trollbone_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 8.0,
+      "value": 34000,
+      "health": 600,
+      "enchantment": 1500,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonedancer gauntlet",
+    "name": "Guantelete de Hueso Danzante",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Gauntlet_GND.nif",
+    "icon": "a\\TX_Chitin_gauntlet.tga",
+    "enchanting": "bonedancer_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_m_chitin_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 1.0,
+      "value": 130,
+      "health": 50,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_armun-an_cuirass",
+    "name": "Coraza de Hueso de Armun-An",
+    "script": "",
+    "mesh": "a\\A_Bonemold_cuirass_GND.nif",
+    "icon": "a\\TX_Bonemold_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_bonemold_cuirass_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 24.0,
+      "value": 350,
+      "health": 480,
+      "enchantment": 160,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_armun-an_helm",
+    "name": "Casco Nativo de Hueso Armun-An",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Armun_An_helm.nif",
+    "icon": "a\\TX_Bonemold_Armun_An_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_bonemold_armun_an_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 150,
+      "health": 180,
+      "enchantment": 200,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_armun-an_pauldron_l",
+    "name": "Hombrera de Hueso Izq. Armun-An",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Armun_UA_GND.nif",
+    "icon": "a\\TX_Bonemold_Armun_An_Pau.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_bonemold_armun_an_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_bonemold_armun_an_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 8.0,
+      "value": 120,
+      "health": 150,
+      "enchantment": 16,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_armun-an_pauldron_r",
+    "name": "Hombrera de Hueso Der. Armun-An",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Armun_UA_GND.nif",
+    "icon": "a\\TX_Bonemold_Armun_An_Pau.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_bonemold_armun_an_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_bonemold_armun_an_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 8.0,
+      "value": 120,
+      "health": 150,
+      "enchantment": 16,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_boots",
+    "name": "Botas de Hueso",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Boot_GND.nif",
+    "icon": "a\\TX_Bonemold_boots.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_bonemold_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_bonemold_boots_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_bonemold_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_bonemold_boots_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 16.0,
+      "value": 100,
+      "health": 150,
+      "enchantment": 70,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_bracer_left",
+    "name": "Muñequera de Hueso Izquierda",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Bracer_GND.nif",
+    "icon": "a\\TX_Bonemold_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "a_bonemold_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 4.0,
+      "value": 50,
+      "health": 75,
+      "enchantment": 160,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_bracer_right",
+    "name": "Muñequera de Hueso Derecha",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Bracer_GND.nif",
+    "icon": "a\\TX_Bonemold_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "a_bonemold_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 4.0,
+      "value": 50,
+      "health": 75,
+      "enchantment": 160,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_chuzei_helm",
+    "name": "Casco Nativo de Hueso Chuzei",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Chuzei_helmet.nif",
+    "icon": "a\\TX_Bonemold_chuzei_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_bonemold_chuzei_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 175,
+      "health": 170,
+      "enchantment": 200,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_cuirass",
+    "name": "Coraza de Hueso",
+    "script": "",
+    "mesh": "a\\A_Bonemold_cuirass_GND.nif",
+    "icon": "a\\TX_Bonemold_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_bonemold_cuirass_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 24.0,
+      "value": 350,
+      "health": 480,
+      "enchantment": 160,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_founders_helm",
+    "name": "Casco del Fundador Redoran",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Helmet.nif",
+    "icon": "a\\TX_Bonemold_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_bonemold_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.4,
+      "value": 150,
+      "health": 180,
+      "enchantment": 200,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_gah-julan_cuirass",
+    "name": "Coraza de Hueso Gah-Julan",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Gah_Julan_CGND.NIF",
+    "icon": "a\\TX_Bonemold_Gah_Julan_c.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_bonemold_gah_julan_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 24.0,
+      "value": 360,
+      "health": 510,
+      "enchantment": 160,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_gah-julan_helm",
+    "name": "Casco Nativo de Hueso Gah-Julan",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Gah_Julan_h.nif",
+    "icon": "a\\TX_Bonemold_Gah_Julan_h.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_bonemold_gah_julan_h",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 165,
+      "health": 160,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_gah-julan_hhda",
+    "name": "Casco Nativo de Hueso Gah-Julan",
+    "script": "disguisedArmor",
+    "mesh": "a\\A_Bonemold_Gah_Julan_h.nif",
+    "icon": "a\\TX_Bonemold_Gah_Julan_h.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_bonemold_gah_julan_h",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 167,
+      "health": 160,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_gah-julan_pauldron_l",
+    "name": "Hombrera Izq de Hueso Gah-Julan",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Gah_J_UA_GND.nif",
+    "icon": "a\\TX_Bonemold_Gah_Julan_Pau.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_bonemold_gah_julan_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_bonemold_gah_julan_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 8.0,
+      "value": 140,
+      "health": 170,
+      "enchantment": 16,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_gah-julan_pauldron_r",
+    "name": "Hombrera Der de Hueso Gah-Julan",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Gah_J_UA_GND.nif",
+    "icon": "a\\TX_Bonemold_Gah_Julan_Pau.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_bonemold_gah_julan_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_bonemold_gah_julan_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 8.0,
+      "value": 140,
+      "health": 170,
+      "enchantment": 16,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_greaves",
+    "name": "Grebas de Hueso",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Greaves_GND.nif",
+    "icon": "a\\TX_Bonemold_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_bonemold_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_bonemold_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_bonemold_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "a_bonemold_greaves_k",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "a_bonemold_greaves_k",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 13.4,
+      "value": 220,
+      "health": 150,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_helm",
+    "name": "Casco de Hueso",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Helmet.nif",
+    "icon": "a\\TX_Bonemold_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_bonemold_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 150,
+      "health": 180,
+      "enchantment": 200,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_pauldron_l",
+    "name": "Hombrera Izq. de Hueso",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Pauldron_GND.nif",
+    "icon": "a\\TX_Bonemold_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_bonemold_pauldron_ua",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 8.0,
+      "value": 120,
+      "health": 150,
+      "enchantment": 16,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_pauldron_r",
+    "name": "Hombrera Der. de Hueso",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Pauldron_GND.nif",
+    "icon": "a\\TX_Bonemold_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_bonemold_pauldron_ua",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 8.0,
+      "value": 120,
+      "health": 150,
+      "enchantment": 16,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_shield",
+    "name": "Escudo de Hueso",
+    "script": "",
+    "mesh": "a\\Shield_bonemold.NIF",
+    "icon": "a\\tx_bonemold_shield.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_bonemold",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 10.0,
+      "value": 170,
+      "health": 300,
+      "enchantment": 400,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_towershield",
+    "name": "Escudo-Torre de Hueso",
+    "script": "",
+    "mesh": "a\\Towershield_bonemold.nif",
+    "icon": "a\\tx_towershield_bonemold.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_bonemold",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.0,
+      "value": 250,
+      "health": 340,
+      "enchantment": 600,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_tshield_hlaaluguard",
+    "name": "Escudo Defensor Hlaalu",
+    "script": "",
+    "mesh": "a\\Towershield_Hlaluu.NIF",
+    "icon": "a\\tx_Towershield_Hlaalu.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_hlaluu",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.0,
+      "value": 250,
+      "health": 340,
+      "enchantment": 600,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_tshield_hrlb",
+    "name": "Escudo de Enseña Redoran",
+    "script": "",
+    "mesh": "a\\Towershield_RedoranM.NIF",
+    "icon": "a\\Tx_Towershield_RedoranM.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_bonemold",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.0,
+      "value": 250,
+      "health": 340,
+      "enchantment": 600,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_tshield_redoranguard",
+    "name": "Escudo Defensor Redoran",
+    "script": "",
+    "mesh": "a\\Towershield_RedoranM.NIF",
+    "icon": "a\\Tx_Towershield_RedoranM.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_redoranm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.0,
+      "value": 250,
+      "health": 340,
+      "enchantment": 600,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bonemold_tshield_telvanniguard",
+    "name": "Escudo Defensor Telvanni",
+    "script": "",
+    "mesh": "a\\Towershield_Telvanni.NIF",
+    "icon": "a\\tx_towershield_Telv.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_telvanni",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.0,
+      "value": 250,
+      "health": 340,
+      "enchantment": 600,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "boneweave gauntlet",
+    "name": "Guantelete de Hueso Trenzado",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Gauntlet_GND.nif",
+    "icon": "a\\TX_Chitin_gauntlet.tga",
+    "enchanting": "boneweave_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_m_chitin_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 1.0,
+      "value": 130,
+      "health": 50,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "boots of blinding speed[unique]",
+    "name": "Botas de Velocidad Cegadora",
+    "script": "",
+    "mesh": "a\\A_Netch_M_boot_GND.nif",
+    "icon": "a\\Tx_Netch_boots.tga",
+    "enchanting": "blinding speed",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_netch_m_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_netch_m_boot_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_netch_m_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_netch_m_boot_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 8.0,
+      "value": 500,
+      "health": 50,
+      "enchantment": 26,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "boots_apostle_unique",
+    "name": "Botas del Apóstol",
+    "script": "",
+    "mesh": "a\\A_art_Apostle_Boots_GND.NIF",
+    "icon": "a\\A_boots_apostle.tga",
+    "enchanting": "weight of the apostle",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_art_apostle_boots_r",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_apostle_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_art_apostle_boots_r",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_apostle_boots_f",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 10.0,
+      "value": 55000,
+      "health": 800,
+      "enchantment": 700,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bound_boots",
+    "name": "Botas Vinculadas",
+    "script": "",
+    "mesh": "a\\A_Daedric_Boots_GND.nif",
+    "icon": "a\\Tx_Daedric_boots.tga",
+    "enchanting": "bound boots_effect_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_daedric_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_daedric_boots_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_daedric_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_daedric_boots_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 0.0,
+      "value": 0,
+      "health": 800,
+      "enchantment": 263,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bound_cuirass",
+    "name": "Coraza Vinculada",
+    "script": "",
+    "mesh": "a\\A_Daedric_cuirass_GND.nif",
+    "icon": "a\\Tx_Daedric_cuirass.tga",
+    "enchanting": "bound cuirass_effects_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_daedric_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 0.0,
+      "value": 0,
+      "health": 2400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bound_gauntlet_left",
+    "name": "Guantelete Izq. Vinculado",
+    "script": "",
+    "mesh": "a\\A_Daedric_gauntlet_GND.nif",
+    "icon": "a\\Tx_Daedric_gauntlet.tga",
+    "enchanting": "bound gauntlet_left_effect_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_daedric_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 0.0,
+      "value": 0,
+      "health": 400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bound_gauntlet_right",
+    "name": "Guantelete Der. Vinculado",
+    "script": "",
+    "mesh": "a\\A_Daedric_gauntlet_GND.nif",
+    "icon": "a\\Tx_Daedric_gauntlet.tga",
+    "enchanting": "bound gauntlet_right_effect_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_daedric_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 0.0,
+      "value": 0,
+      "health": 400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bound_helm",
+    "name": "Casco Vinculado",
+    "script": "",
+    "mesh": "a\\A_Daedric_terrifying_h.nif",
+    "icon": "a\\TX_Daedric_terrifying_h.tga",
+    "enchanting": "bound helm_effect_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_daedric_terrifying_h",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 0.0,
+      "value": 0,
+      "health": 750,
+      "enchantment": 750,
+      "armor_rating": 75
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "bound_shield",
+    "name": "Escudo Vinculado",
+    "script": "",
+    "mesh": "a\\Shield_Daedric.nif",
+    "icon": "a\\TX_shield_daedric.tga",
+    "enchanting": "bound shield_effect_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_daedric",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 0.0,
+      "value": 0,
+      "health": 1600,
+      "enchantment": 1500,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "cephalopod_helm",
+    "name": "Casco de Cefalópodo Telvanni",
+    "script": "",
+    "mesh": "a\\A_Cephalopod_helm.NIF",
+    "icon": "a\\Tx_cephalopod_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_cephalopod_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 50,
+      "health": 80,
+      "enchantment": 1000,
+      "armor_rating": 8
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "cephalopod_helm_HTNK",
+    "name": "Casco de Cefalópodo de Gothren",
+    "script": "",
+    "mesh": "a\\A_Cephalopod_helm.NIF",
+    "icon": "a\\Tx_cephalopod_helm.tga",
+    "enchanting": "cephalopod_HTNK_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_cephalopod_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 50,
+      "health": 80,
+      "enchantment": 1000,
+      "armor_rating": 8
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chest of fire",
+    "name": "Peto de Fuego",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Cuirass_GND.nif",
+    "icon": "a\\TX_Chitin_curaiss.tga",
+    "enchanting": "fire shield_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_m_chitin_chest",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 6.0,
+      "value": 80,
+      "health": 300,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin boots",
+    "name": "Botas de Quitina",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Boot_GND.nif",
+    "icon": "a\\TX_Chitin_boot.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_m_chitin_f_boots",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_m_chitin_a_boot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_m_chitin_f_boots",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_m_chitin_a_boot",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 6.0,
+      "value": 13,
+      "health": 100,
+      "enchantment": 44,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin cuirass",
+    "name": "Coraza de Quitina",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Cuirass_GND.nif",
+    "icon": "a\\TX_Chitin_curaiss.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_m_chitin_chest",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 6.0,
+      "value": 45,
+      "health": 300,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin greaves",
+    "name": "Grebas de Quitina",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Greaves_GND.nif",
+    "icon": "a\\TX_Chitin_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_m_chitin_g_greaves",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_m_chitin_ul_greaves",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_m_chitin_ul_greaves",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 5.4,
+      "value": 29,
+      "health": 100,
+      "enchantment": 13,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin guantlet - left",
+    "name": "Guante Izq. de Quitina",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Gauntlet_GND.nif",
+    "icon": "a\\TX_Chitin_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_m_chitin_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 1.0,
+      "value": 9,
+      "health": 50,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin guantlet - right",
+    "name": "Guante Der. de Quitina",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Gauntlet_GND.nif",
+    "icon": "a\\TX_Chitin_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_m_chitin_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 1.0,
+      "value": 9,
+      "health": 50,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin helm",
+    "name": "Casco de Quitina",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Helmet.nif",
+    "icon": "a\\TX_Chitin_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_m_chitin_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.0,
+      "value": 19,
+      "health": 100,
+      "enchantment": 125,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin pauldron - left",
+    "name": "Hombrera Izq. de Quitina",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_UA_Pauldron.nif",
+    "icon": "a\\TX_Chitin_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_m_chitin_ua_pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "A_M_Chitin_pauldron_CL",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 2.0,
+      "value": 16,
+      "health": 100,
+      "enchantment": 10,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin pauldron - right",
+    "name": "Hombrera Der. de Quitina",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_UA_Pauldron.nif",
+    "icon": "a\\TX_Chitin_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_m_chitin_ua_pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "A_M_Chitin_pauldron_CL",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 2.0,
+      "value": 16,
+      "health": 100,
+      "enchantment": 10,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin_mask_helm",
+    "name": "Casco-Máscara de Quitina",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Helmet.nif",
+    "icon": "a\\TX_Chitin_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_m_chitin_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.0,
+      "value": 19,
+      "health": 100,
+      "enchantment": 125,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin_shield",
+    "name": "Escudo de Quitina",
+    "script": "",
+    "mesh": "a\\Shield_Chitin.NIF",
+    "icon": "a\\Tx_shield_chitin.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_chitin",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 4.0,
+      "value": 22,
+      "health": 200,
+      "enchantment": 250,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin_towershield",
+    "name": "Escudo-Torre de Quitina",
+    "script": "",
+    "mesh": "a\\TowerShield_Chitin.NIF",
+    "icon": "a\\Tx_Towershield_chitin.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_chitin",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 6.0,
+      "value": 32,
+      "health": 240,
+      "enchantment": 375,
+      "armor_rating": 12
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "chitin_watchman_helm",
+    "name": "Casco de Vigía Redoran",
+    "script": "",
+    "mesh": "a\\A_WatchmansHelm.NIF",
+    "icon": "a\\Tx_watchmansHelm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_watchmanshelm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.0,
+      "value": 24,
+      "health": 110,
+      "enchantment": 125,
+      "armor_rating": 11
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "cloth bracer left",
+    "name": "Muñequera Izq. de Tela",
+    "script": "",
+    "mesh": "c\\C_M_Bracer_W_clothwrap02.nif",
+    "icon": "c\\TX_C_bracerCloth.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "c_m_bracer_w_clothwrap02",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 1.5,
+      "value": 3,
+      "health": 20,
+      "enchantment": 60,
+      "armor_rating": 4
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "cloth bracer right",
+    "name": "Muñequera Der. de Tela",
+    "script": "",
+    "mesh": "c\\C_M_Bracer_W_clothwrap02.nif",
+    "icon": "c\\TX_C_bracerCloth.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "c_m_bracer_w_clothwrap02",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 1.5,
+      "value": 3,
+      "health": 20,
+      "enchantment": 60,
+      "armor_rating": 4
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "conoon_chodala_boots_unique",
+    "name": "Botas de Conoon Chodala",
+    "script": "",
+    "mesh": "a\\A_Boot_hvy_leather_GND.NIF",
+    "icon": "a\\Tx_Boot_heavy_leather.tga",
+    "enchanting": "wideranging_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_boots_heavy_leather",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_boots_heavy_leather",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 8.0,
+      "value": 100,
+      "health": 500,
+      "enchantment": 26,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "cuirass_savior_unique",
+    "name": "Coraza de Piel del Salvador",
+    "script": "",
+    "mesh": "a\\A_art_cuirass_savior_GND.NIF",
+    "icon": "a\\A_cuirass_savior.tga",
+    "enchanting": "hircine's blessing",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_art_cuirass_savior_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 15.0,
+      "value": 150000,
+      "health": 2400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_boots",
+    "name": "Botas Daédricas",
+    "script": "",
+    "mesh": "a\\A_Daedric_Boots_GND.nif",
+    "icon": "a\\Tx_Daedric_boots.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_daedric_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_daedric_boots_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_daedric_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_daedric_boots_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 60.0,
+      "value": 20000,
+      "health": 800,
+      "enchantment": 263,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_cuirass",
+    "name": "Coraza Daédrica",
+    "script": "",
+    "mesh": "a\\A_Daedric_cuirass_GND.nif",
+    "icon": "a\\Tx_Daedric_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_daedric_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 90.0,
+      "value": 70000,
+      "health": 2400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_cuirass_htab",
+    "name": "Coraza Daédrica",
+    "script": "",
+    "mesh": "a\\A_Daedric_cuirass_GND.nif",
+    "icon": "a\\Tx_Daedric_cuirass.tga",
+    "enchanting": "theranafeather_en_uniq",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_daedric_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 90.0,
+      "value": 70000,
+      "health": 2400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_fountain_helm",
+    "name": "Rostro Daédrico de Inspiración",
+    "script": "",
+    "mesh": "a\\A_Daedric_fountain_h.NIF",
+    "icon": "a\\TX_Daedric_fountain_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_daedric_fountain_h",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 15.0,
+      "value": 13000,
+      "health": 650,
+      "enchantment": 750,
+      "armor_rating": 65
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_gauntlet_left",
+    "name": "Guantelete Daédrico Izq.",
+    "script": "",
+    "mesh": "a\\A_Daedric_gauntlet_GND.nif",
+    "icon": "a\\Tx_Daedric_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_daedric_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 15.0,
+      "value": 14000,
+      "health": 400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_gauntlet_right",
+    "name": "Guantelete Daédrico Der.",
+    "script": "",
+    "mesh": "a\\A_Daedric_gauntlet_GND.nif",
+    "icon": "a\\Tx_Daedric_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_daedric_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 15.0,
+      "value": 14000,
+      "health": 400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_god_helm",
+    "name": "Rostro Daédrico de Dios",
+    "script": "",
+    "mesh": "a\\A_Daedric_god_h.NIF",
+    "icon": "a\\TX_Daedric_god_h.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_daedric_god_h",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 15.0,
+      "value": 15000,
+      "health": 800,
+      "enchantment": 750,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_greaves",
+    "name": "Grebas Daédricas",
+    "script": "",
+    "mesh": "a\\A_Daedric_Greaves_GND.nif",
+    "icon": "a\\Tx_Daedric_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_daedric_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_daedric_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_daedric_greaves_ul",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 54.0,
+      "value": 44000,
+      "health": 800,
+      "enchantment": 75,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_greaves_htab",
+    "name": "Grebas Daédricas",
+    "script": "",
+    "mesh": "a\\A_Daedric_Greaves_GND.nif",
+    "icon": "a\\Tx_Daedric_greaves.tga",
+    "enchanting": "theranafeather_en_uniq",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_daedric_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_daedric_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_daedric_greaves_ul",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 54.0,
+      "value": 60000,
+      "health": 800,
+      "enchantment": 75,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_helm_clavicusvile",
+    "name": "Máscara de Clavicus Vile",
+    "script": "",
+    "mesh": "a\\A_Masque_Clavicus_Vile.NIF",
+    "icon": "a\\tx_Masque_Clavicus.tga",
+    "enchanting": "Masque of Clavicus",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_masque_clavicus_vile",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 15.0,
+      "value": 15000,
+      "health": 800,
+      "enchantment": 750,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_pauldron_left",
+    "name": "Hombrera Daédrica Izq.",
+    "script": "",
+    "mesh": "a\\A_Daedric_Pauldron_GND.nif",
+    "icon": "a\\Tx_Daedric_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_daedric_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_daedric_pauldron_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 30.0,
+      "value": 24000,
+      "health": 800,
+      "enchantment": 60,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_pauldron_right",
+    "name": "Hombrera Daédrica Der.",
+    "script": "",
+    "mesh": "a\\A_Daedric_Pauldron_GND.nif",
+    "icon": "a\\Tx_Daedric_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_daedric_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_daedric_pauldron_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 30.0,
+      "value": 24000,
+      "health": 800,
+      "enchantment": 60,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_shield",
+    "name": "Escudo Daédrico",
+    "script": "",
+    "mesh": "a\\Shield_Daedric.nif",
+    "icon": "a\\TX_shield_daedric.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_daedric",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 45.0,
+      "value": 34000,
+      "health": 1600,
+      "enchantment": 1500,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_terrifying_helm",
+    "name": "Rostro Daédrico de Terror",
+    "script": "",
+    "mesh": "a\\A_Daedric_terrifying_h.nif",
+    "icon": "a\\TX_Daedric_terrifying_h.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_daedric_terrifying_h",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 15.0,
+      "value": 14000,
+      "health": 750,
+      "enchantment": 750,
+      "armor_rating": 75
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "daedric_towershield",
+    "name": "Escudo-Torre Daédrico",
+    "script": "",
+    "mesh": "a\\Towershield_Daedric.nif",
+    "icon": "a\\TX_Towershield_daedric.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_daedric",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 45.0,
+      "value": 50000,
+      "health": 1600,
+      "enchantment": 2250,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "PERSISTENT",
+    "id": "darksun_shield_unique",
+    "name": "Escudo de Sol Oscuro",
+    "script": "darksunScript",
+    "mesh": "a\\Shield_ebony.NIF",
+    "icon": "a\\tx_shield_ebony.tga",
+    "enchanting": "darksun_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_ebony",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 30.0,
+      "value": 17000,
+      "health": 1200,
+      "enchantment": 1000,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "demon cephalopod",
+    "name": "Cefalópodo Diabólico",
+    "script": "",
+    "mesh": "a\\A_Cephalopod_helm.NIF",
+    "icon": "a\\Tx_cephalopod_helm.tga",
+    "enchanting": "bound cuirass_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_cephalopod_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 1500,
+      "health": 80,
+      "enchantment": 1000,
+      "armor_rating": 8
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "demon helm",
+    "name": "Casco Diabólico",
+    "script": "",
+    "mesh": "a\\A_DustAdept_Helm.NIF",
+    "icon": "a\\Tx_dustAdept_helm.tga",
+    "enchanting": "bound gauntlets_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_dustadept_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.5,
+      "value": 800,
+      "health": 50,
+      "enchantment": 250,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "demon mole crab",
+    "name": "Cangrejo Lunar Diabólico",
+    "script": "",
+    "mesh": "a\\A_molecrab_helm.NIF",
+    "icon": "a\\tx_molecrab_helm.tga",
+    "enchanting": "bound boots_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_molecrab_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 900,
+      "health": 60,
+      "enchantment": 500,
+      "armor_rating": 6
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "devil cephalopod helm",
+    "name": "Casco de Cefalópodo Diabólico",
+    "script": "",
+    "mesh": "a\\A_Cephalopod_helm.NIF",
+    "icon": "a\\Tx_cephalopod_helm.tga",
+    "enchanting": "devil cephalopod",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_cephalopod_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 1700,
+      "health": 80,
+      "enchantment": 1000,
+      "armor_rating": 8
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "devil helm",
+    "name": "Casco Diabólico",
+    "script": "",
+    "mesh": "a\\A_DustAdept_Helm.NIF",
+    "icon": "a\\Tx_dustAdept_helm.tga",
+    "enchanting": "devil helm_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_dustadept_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.5,
+      "value": 1000,
+      "health": 50,
+      "enchantment": 250,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "devil mole crab helm",
+    "name": "Casco Cangrejo Lunar Diabólico",
+    "script": "",
+    "mesh": "a\\A_molecrab_helm.NIF",
+    "icon": "a\\tx_molecrab_helm.tga",
+    "enchanting": "devil mole crab",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_molecrab_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 1200,
+      "health": 50,
+      "enchantment": 500,
+      "armor_rating": 6
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dragonbone_cuirass_unique",
+    "name": "Coraza de Hueso de Dragón",
+    "script": "",
+    "mesh": "a\\A_art_dragon_GND.NIF",
+    "icon": "a\\A_cuirass_dragon.tga",
+    "enchanting": "dragon aura",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_art_dragon_cuirass_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 50.0,
+      "value": 180000,
+      "health": 3000,
+      "enchantment": 1500,
+      "armor_rating": 100
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dragonscale_cuirass",
+    "name": "Coraza Imperial Escama Dragón",
+    "script": "",
+    "mesh": "a\\A_Dragonscale_Cuir_GND.NIF",
+    "icon": "a\\tx_dragonscale_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_dragonscale_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 24.0,
+      "value": 340,
+      "health": 600,
+      "enchantment": 160,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dragonscale_helm",
+    "name": "Casco Imperial Escama de Dragón",
+    "script": "",
+    "mesh": "a\\A_Dragonscale_Helm.NIF",
+    "icon": "a\\tx_dragonscale_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_dragonscale_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 130,
+      "health": 200,
+      "enchantment": 200,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dragonscale_towershield",
+    "name": "Escudo-Torre Escamas de Dragón",
+    "script": "",
+    "mesh": "a\\Towershield_Dragonscale.NIF",
+    "icon": "a\\tx_Towershield_dragon.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_dragonscale",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 12.0,
+      "value": 230,
+      "health": 440,
+      "enchantment": 600,
+      "armor_rating": 22
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dreugh_cuirass",
+    "name": "Coraza de Dreugh",
+    "script": "",
+    "mesh": "a\\A_Dreugh_Cuirass_GND.NIF",
+    "icon": "a\\tx_dreugh_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_dreugh_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 27.0,
+      "value": 5250,
+      "health": 1200,
+      "enchantment": 180,
+      "armor_rating": 40
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dreugh_cuirass_ttrm",
+    "name": "Coraza de Dreugh",
+    "script": "",
+    "mesh": "a\\A_Dreugh_Cuirass_GND.NIF",
+    "icon": "a\\tx_dreugh_cuirass.tga",
+    "enchanting": "daedric endurance_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_dreugh_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 27.0,
+      "value": 5250,
+      "health": 1200,
+      "enchantment": 180,
+      "armor_rating": 40
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dreugh_helm",
+    "name": "Casco de Dreugh",
+    "script": "",
+    "mesh": "a\\A_Dreugh_Helm.NIF",
+    "icon": "a\\tx_dreugh_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_dreugh_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.5,
+      "value": 2250,
+      "health": 400,
+      "enchantment": 225,
+      "armor_rating": 40
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dreugh_shield",
+    "name": "Escudo de Dreugh",
+    "script": "",
+    "mesh": "a\\Shield_dreugh.NIF",
+    "icon": "a\\tx_shield_dreugh.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_dreugh",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.5,
+      "value": 2550,
+      "health": 800,
+      "enchantment": 450,
+      "armor_rating": 40
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dust_adept_helm",
+    "name": "Casco d Adepto d Lodo Telvanni",
+    "script": "",
+    "mesh": "a\\A_DustAdept_Helm.NIF",
+    "icon": "a\\Tx_dustAdept_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_dustadept_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.5,
+      "value": 30,
+      "health": 50,
+      "enchantment": 250,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_boots",
+    "name": "Botas Dwemer",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Boots_GND.nif",
+    "icon": "a\\TX_Dwemer_boots.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_dwemer_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_dwemer_boots_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_dwemer_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_dwemer_boots_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 20.0,
+      "value": 300,
+      "health": 200,
+      "enchantment": 88,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_boots of flying",
+    "name": "Botas de Vuelo Dwemer",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Boots_GND.nif",
+    "icon": "a\\TX_Dwemer_boots.tga",
+    "enchanting": "wild levitate_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_dwemer_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_dwemer_boots_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_dwemer_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_dwemer_boots_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 20.0,
+      "value": 470,
+      "health": 200,
+      "enchantment": 88,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_bracer_left",
+    "name": "Muñequera Izq. Dwemer",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Bracer_W.nif",
+    "icon": "a\\TX_Dwemer_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "a_dwemer_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 5.0,
+      "value": 150,
+      "health": 100,
+      "enchantment": 200,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_bracer_right",
+    "name": "Muñequera Der. Dwemer",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Bracer_W.nif",
+    "icon": "a\\TX_Dwemer_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "a_dwemer_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 5.0,
+      "value": 150,
+      "health": 100,
+      "enchantment": 200,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_cuirass",
+    "name": "Coraza Dwemer",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Cuir_GND.NIF",
+    "icon": "a\\TX_Dwemer_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_dwemer_cuirass_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 30.0,
+      "value": 1050,
+      "health": 600,
+      "enchantment": 200,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_greaves",
+    "name": "Grebas Dwemer",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Greaves_GND.nif",
+    "icon": "a\\TX_Dwemer_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_dwemer_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_dwemer_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_dwemer_greaves_ul",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 18.0,
+      "value": 660,
+      "health": 200,
+      "enchantment": 25,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_helm",
+    "name": "Casco Dwemer",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Helmet.NIF",
+    "icon": "a\\TX_Dwemer_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_dwemer_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 450,
+      "health": 200,
+      "enchantment": 250,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_pauldron_left",
+    "name": "Hombrera Izq. Dwemer",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Pauldron_UA.nif",
+    "icon": "a\\TX_Dwemer_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_dwemer_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_dwemer_cl_pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 10.0,
+      "value": 360,
+      "health": 200,
+      "enchantment": 20,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_pauldron_right",
+    "name": "Hombrera Derecha Dwemer",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Pauldron_UA.nif",
+    "icon": "a\\TX_Dwemer_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_dwemer_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_dwemer_cl_pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 10.0,
+      "value": 360,
+      "health": 200,
+      "enchantment": 20,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "dwemer_shield",
+    "name": "Escudo Dwemer",
+    "script": "",
+    "mesh": "a\\Shield_Dwemer.nif",
+    "icon": "a\\Tx_Dwemer_shield.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_dwemer",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 15.0,
+      "value": 510,
+      "health": 400,
+      "enchantment": 500,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebon_plate_cuirass_unique",
+    "name": "Arnés de Ébano",
+    "script": "",
+    "mesh": "a\\A_art_ebon_Cuirass_GND.NIF",
+    "icon": "a\\A_cuirass_ebon.tga",
+    "enchanting": "watchful spirit",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_ebon_cuirass_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 20.0,
+      "value": 120000,
+      "health": 3000,
+      "enchantment": 600,
+      "armor_rating": 100
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_boots",
+    "name": "Botas de Ébano",
+    "script": "",
+    "mesh": "a\\A_Ebony_Boot_GND.nif",
+    "icon": "a\\Tx_Ebony_boot.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_ebony_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_ebony_boot_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_ebony_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_ebony_boot_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 40.0,
+      "value": 10000,
+      "health": 600,
+      "enchantment": 175,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_bracer_left",
+    "name": "Muñequera de Ébano Izq.",
+    "script": "",
+    "mesh": "a\\A_Ebony_Bracer_w.nif",
+    "icon": "a\\Tx_Ebony_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "a_ebony_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 10.0,
+      "value": 5000,
+      "health": 300,
+      "enchantment": 400,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_bracer_left_tgeb",
+    "name": "Muñequera de Ébano Izq.",
+    "script": "",
+    "mesh": "a\\A_Ebony_Bracer_w.nif",
+    "icon": "a\\Tx_Ebony_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "a_ebony_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 10.0,
+      "value": 5000,
+      "health": 300,
+      "enchantment": 400,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_bracer_right",
+    "name": "Muñequera de Ébano Der.",
+    "script": "",
+    "mesh": "a\\A_Ebony_Bracer_w.nif",
+    "icon": "a\\Tx_Ebony_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "a_ebony_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 10.0,
+      "value": 5000,
+      "health": 300,
+      "enchantment": 400,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_bracer_right_tgeb",
+    "name": "Muñequera de Ébano Der.",
+    "script": "",
+    "mesh": "a\\A_Ebony_Bracer_w.nif",
+    "icon": "a\\Tx_Ebony_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "a_ebony_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 10.0,
+      "value": 5000,
+      "health": 300,
+      "enchantment": 400,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_closed_helm",
+    "name": "Casco Integral de Ébano",
+    "script": "",
+    "mesh": "a\\A_Ebony_Helmet.nif",
+    "icon": "a\\Tx_Ebony_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_ebony_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 10.0,
+      "value": 15000,
+      "health": 600,
+      "enchantment": 500,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_closed_helm_fghl",
+    "name": "Casco de Ébano de Sarano",
+    "script": "",
+    "mesh": "a\\A_Ebony_Helmet.nif",
+    "icon": "a\\Tx_Ebony_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_ebony_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 10.0,
+      "value": 15000,
+      "health": 600,
+      "enchantment": 500,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_cuirass",
+    "name": "Coraza de Ébano",
+    "script": "",
+    "mesh": "a\\A_Ebony_Cuirass_GND.nif",
+    "icon": "a\\Tx_Ebony_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_ebony_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 60.0,
+      "value": 35000,
+      "health": 1800,
+      "enchantment": 400,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_greaves",
+    "name": "Grebas de Ébano",
+    "script": "",
+    "mesh": "a\\A_Ebony_Greaves_GND.nif",
+    "icon": "a\\Tx_Ebony_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_ebony_g_greaves",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_ebony_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_ebony_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "a_ebony_greaves_k",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "a_ebony_greaves_k",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 36.0,
+      "value": 22000,
+      "health": 600,
+      "enchantment": 50,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_pauldron_left",
+    "name": "Hombrera de Ébano Izq.",
+    "script": "",
+    "mesh": "a\\A_Ebony_Pauldron_GND.nif",
+    "icon": "a\\Tx_Ebony_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_ebony_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "a_ebony_pauldron_fa",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_ebony_cl_pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 20.0,
+      "value": 12000,
+      "health": 600,
+      "enchantment": 40,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_pauldron_right",
+    "name": "Hombrera de Ébano Der.",
+    "script": "",
+    "mesh": "a\\A_Ebony_Pauldron_GND.nif",
+    "icon": "a\\Tx_Ebony_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_ebony_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "a_ebony_pauldron_fa",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_ebony_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_ebony_cl_pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 20.0,
+      "value": 12000,
+      "health": 600,
+      "enchantment": 40,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_shield",
+    "name": "Escudo de Ébano",
+    "script": "",
+    "mesh": "a\\Shield_ebony.NIF",
+    "icon": "a\\tx_shield_ebony.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_ebony",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 30.0,
+      "value": 17000,
+      "health": 1200,
+      "enchantment": 1000,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_shield_auriel",
+    "name": "Escudo de Auriel",
+    "script": "",
+    "mesh": "a\\Shield_Art_Auriel.NIF",
+    "icon": "a\\tx_shield_auriel.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_art_auriel",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 30.0,
+      "value": 17000,
+      "health": 1200,
+      "enchantment": 1000,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "ebony_towershield",
+    "name": "Escudo-Torre de Ébano",
+    "script": "",
+    "mesh": "a\\TowerShield_ebony.NIF",
+    "icon": "a\\tx_towershield_ebony.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_ebony",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 30.0,
+      "value": 25000,
+      "health": 1200,
+      "enchantment": 1500,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "erur_dan_cuirass_unique",
+    "name": "Coraza de Erur-Dan",
+    "script": "",
+    "mesh": "a\\A_Bonemold_cuirass_GND.nif",
+    "icon": "a\\TX_Bonemold_cuirass.tga",
+    "enchanting": "renewal_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_bonemold_cuirass_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 24.0,
+      "value": 350,
+      "health": 1800,
+      "enchantment": 160,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "feather_shield",
+    "name": "Escudo de Plumas",
+    "script": "",
+    "mesh": "a\\A_Shield_Imperial.nif",
+    "icon": "a\\Tx_Imperial_shield.tga",
+    "enchanting": "feather_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "a_shield_imperial",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 6.0,
+      "value": 120,
+      "health": 240,
+      "enchantment": 150,
+      "armor_rating": 12
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fiend helm",
+    "name": "Casco Maldito",
+    "script": "",
+    "mesh": "a\\A_DustAdept_Helm.NIF",
+    "icon": "a\\Tx_dustAdept_helm.tga",
+    "enchanting": "fiend_helm_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_dustadept_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.5,
+      "value": 6000,
+      "health": 50,
+      "enchantment": 250,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_bearskin_cuirass",
+    "name": "Coraza de Piel de Oso Nórdico",
+    "script": "",
+    "mesh": "a\\A_fur_cuirass_GND.NIF",
+    "icon": "a\\Tx_fur_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_fur_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 9.0,
+      "value": 35,
+      "health": 150,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_boots",
+    "name": "Botas de Cuero Nórdico",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Boot_GND.nif",
+    "icon": "a\\Tx_NordicFur_boots.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_nordicfur_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_nordicfur_boot_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_nordicfur_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_nordicfur_boot_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 6.0,
+      "value": 10,
+      "health": 50,
+      "enchantment": 26,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_bracer_left",
+    "name": "Muñequera de Cuero Nórdico Izq.",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Bracer_W.NIF",
+    "icon": "a\\tx_NordicFur_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "A_NordicFur_Bracer_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 1.5,
+      "value": 5,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_bracer_right",
+    "name": "Muñequera de Cuero Nórdico Der.",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Bracer_W.NIF",
+    "icon": "a\\tx_NordicFur_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "A_NordicFur_Bracer_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 1.5,
+      "value": 5,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_colovian_helm",
+    "name": "Casco de Cuero Coloviano",
+    "script": "",
+    "mesh": "a\\A_Helm_Colovian.NIF",
+    "icon": "a\\Tx_Fur_Colovian_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_helm_colovian",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 25,
+      "health": 70,
+      "enchantment": 75,
+      "armor_rating": 7
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_cuirass",
+    "name": "Coraza de Cuero Nórdico",
+    "script": "",
+    "mesh": "a\\A_NordicFur_M_Cuirass_GND.nif",
+    "icon": "a\\Tx_NordicFur_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_nordicfur_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 9.0,
+      "value": 35,
+      "health": 150,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_gauntlet_left",
+    "name": "Guante Izq. de Piel Nórdica",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Gauntlet_GND.nif",
+    "icon": "a\\Tx_NordicFur_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_nordicfur_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 1.5,
+      "value": 7,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_gauntlet_right",
+    "name": "Guante Der. de Cuero Nórdico",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Gauntlet_GND.nif",
+    "icon": "a\\Tx_NordicFur_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_nordicfur_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 1.5,
+      "value": 7,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_greaves",
+    "name": "Grebas de Cuero Nórdico",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Greave_GND.nif",
+    "icon": "a\\TX_NordicFur_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_nordicfur_greave_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_nordicfur_greave_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_nordicfur_greave_ul",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 5.4,
+      "value": 22,
+      "health": 50,
+      "enchantment": 10,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_helm",
+    "name": "Casco de Cuero Nórdico",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Helmet.nif",
+    "icon": "a\\TX_NordicFur_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_nordicfur_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.5,
+      "value": 15,
+      "health": 50,
+      "enchantment": 75,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_pauldron_left",
+    "name": "Hombrera Izq. de Cuero Nórdico",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Pauldron_GND.nif",
+    "icon": "a\\Tx_NordicFur_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_nordicfur_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_nordicfur_pauldron_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 3.0,
+      "value": 12,
+      "health": 50,
+      "enchantment": 10,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "fur_pauldron_right",
+    "name": "Hombrera Der. de Cuero Nórdico",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Pauldron_GND.nif",
+    "icon": "a\\Tx_NordicFur_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_nordicfur_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_nordicfur_pauldron_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 3.0,
+      "value": 12,
+      "health": 50,
+      "enchantment": 10,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "gauntlet _horny_fist_l",
+    "name": "Guante Izq. del Puño Óseo",
+    "script": "",
+    "mesh": "a\\A_Netch_M_gauntlet_GND.nif",
+    "icon": "a\\Tx_Netch_gauntlet.tga",
+    "enchanting": "masterful horny fist_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_netch_m_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 1.0,
+      "value": 40,
+      "health": 50,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "gauntlet_fists_l_unique",
+    "name": "Guante Izq. Puño de Randagulf",
+    "script": "",
+    "mesh": "a\\A_art_gauntlet_fist_GND.NIF",
+    "icon": "a\\A_gauntlet_fists.tga",
+    "enchanting": "randagulf's agility",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_art_fists_gauntlets",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 16.0,
+      "value": 35000,
+      "health": 450,
+      "enchantment": 600,
+      "armor_rating": 90
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "gauntlet_fists_r_unique",
+    "name": "Guante Der. Puño de Randagulf",
+    "script": "",
+    "mesh": "a\\A_art_gauntlet_fist_GND.NIF",
+    "icon": "a\\A_gauntlet_fists.tga",
+    "enchanting": "randagulf's strength",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_art_fists_gauntlets",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 16.0,
+      "value": 35000,
+      "health": 450,
+      "enchantment": 600,
+      "armor_rating": 90
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "gauntlet_horny_fist_r",
+    "name": "Guante Der. del Puño Óseo",
+    "script": "",
+    "mesh": "a\\A_Netch_M_gauntlet_GND.nif",
+    "icon": "a\\Tx_Netch_gauntlet.tga",
+    "enchanting": "masterful horny fist_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_netch_m_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 1.0,
+      "value": 40,
+      "health": 50,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "gauntlet_of_glory_right",
+    "name": "Guante Der. de Gloria",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Gauntlet_GND.nif",
+    "icon": "a\\Tx_NordicFur_gauntlet.tga",
+    "enchanting": "Glory_right_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_nordicfur_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 1.5,
+      "value": 1100,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_boots",
+    "name": "Botas de Vidrio",
+    "script": "",
+    "mesh": "a\\A_Glass_Boots_GND.nif",
+    "icon": "a\\TX_Glass_boots.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_glass_boots_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_glass_boots_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_glass_boots_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_glass_boots_f",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 3.0,
+      "value": 8000,
+      "health": 500,
+      "enchantment": 100,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_bracer_left",
+    "name": "Muñequera de Vidrio Izq.",
+    "script": "",
+    "mesh": "a\\A_Glass_Bracer_W.nif",
+    "icon": "a\\TX_Glass_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "a_glass_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 3.0,
+      "value": 4000,
+      "health": 400,
+      "enchantment": 100,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_bracer_right",
+    "name": "Muñequera de Vidrio Der.",
+    "script": "",
+    "mesh": "a\\A_Glass_Bracer_W.nif",
+    "icon": "a\\TX_Glass_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "a_glass_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 3.0,
+      "value": 4000,
+      "health": 400,
+      "enchantment": 100,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_cuirass",
+    "name": "Coraza de Vidrio",
+    "script": "",
+    "mesh": "a\\A_Glass_cuirass_GND.nif",
+    "icon": "a\\TX_Glass_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_glass_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 18.0,
+      "value": 28000,
+      "health": 1500,
+      "enchantment": 120,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_greaves",
+    "name": "Grebas de Vidrio",
+    "script": "",
+    "mesh": "a\\A_Glass_Greaves_GND.nif",
+    "icon": "a\\TX_Glass_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_glass_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_glass_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "a_glass_greaves_k",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_glass_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "a_glass_greaves_k",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 9.0,
+      "value": 17600,
+      "health": 500,
+      "enchantment": 100,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_helm",
+    "name": "Casco de Vidrio",
+    "script": "",
+    "mesh": "a\\A_Glass_Helmet.nif",
+    "icon": "a\\TX_Glass_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_glass_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 3.0,
+      "value": 12000,
+      "health": 500,
+      "enchantment": 150,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_pauldron_left",
+    "name": "Hombrera Izq. de Vidrio",
+    "script": "",
+    "mesh": "a\\A_Glass_Pauldron_GND.nif",
+    "icon": "a\\TX_Glass_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_glass_cl_pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_glass_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "a_glass_pauldron_fa",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 3.0,
+      "value": 9600,
+      "health": 500,
+      "enchantment": 15,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_pauldron_right",
+    "name": "Hombrera Derecha de Vidrio",
+    "script": "",
+    "mesh": "a\\A_Glass_Pauldron_GND.nif",
+    "icon": "a\\TX_Glass_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_glass_cl_pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_glass_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "a_glass_pauldron_fa",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 3.0,
+      "value": 9600,
+      "health": 500,
+      "enchantment": 15,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_shield",
+    "name": "Escudo de Vidrio",
+    "script": "",
+    "mesh": "a\\Shield_Glass.nif",
+    "icon": "a\\TX_shield_glass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_glass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 9.0,
+      "value": 13600,
+      "health": 1000,
+      "enchantment": 300,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "glass_towershield",
+    "name": "Escudo-Torre de Vidrio",
+    "script": "",
+    "mesh": "a\\Towershield_Glass.nif",
+    "icon": "a\\TX_towershield_glass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_glass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 9.0,
+      "value": 20000,
+      "health": 1100,
+      "enchantment": 450,
+      "armor_rating": 55
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "gondolier_helm",
+    "name": "Escudo de Gondolier",
+    "script": "",
+    "mesh": "a\\A_Gondolier_M_Helmet.NIF",
+    "icon": "a\\tx_gondolier_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "A_Gondolier_M_Helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 10,
+      "health": 100,
+      "enchantment": 100,
+      "armor_rating": 1
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "heart wall",
+    "name": "Muro de Fibra",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Gah_Julan_CGND.NIF",
+    "icon": "a\\TX_Bonemold_Gah_Julan_c.tga",
+    "enchanting": "great resist magicka_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_bonemold_gah_julan_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 24.0,
+      "value": 100,
+      "health": 510,
+      "enchantment": 160,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "heavy_leather_boots",
+    "name": "Botas Pesadas de Cuero",
+    "script": "",
+    "mesh": "a\\A_Boot_hvy_leather_GND.NIF",
+    "icon": "a\\Tx_Boot_heavy_leather.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_boots_heavy_leather",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_boots_heavy_leather",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 8.0,
+      "value": 100,
+      "health": 500,
+      "enchantment": 26,
+      "armor_rating": 50
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "helm of holy fire",
+    "name": "Casco de Fuego Sagrado",
+    "script": "",
+    "mesh": "a\\A_Dreugh_Helm.NIF",
+    "icon": "a\\tx_dreugh_helm.tga",
+    "enchanting": "fire shield_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_dreugh_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.5,
+      "value": 7050,
+      "health": 400,
+      "enchantment": 225,
+      "armor_rating": 40
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "helm of wounding",
+    "name": "Casco de Herir",
+    "script": "",
+    "mesh": "a\\A_Dwemer_Helmet.NIF",
+    "icon": "a\\TX_Dwemer_helmet.tga",
+    "enchanting": "wound_enu",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_dwemer_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 500,
+      "health": 200,
+      "enchantment": 250,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "helm_bearclaw_unique",
+    "name": "Casco de Oreyn Garra-de-Oso",
+    "script": "",
+    "mesh": "a\\A_art_helm_bearclaw.NIF",
+    "icon": "a\\A_helm_bearclaw.tga",
+    "enchanting": "oreyn's courage",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_art_helm_bearclaw",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 10.0,
+      "value": 125000,
+      "health": 900,
+      "enchantment": 1200,
+      "armor_rating": 90
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "holy_shield",
+    "name": "Escudo Sagrado",
+    "script": "",
+    "mesh": "a\\Shield_bonemold.NIF",
+    "icon": "a\\tx_bonemold_shield.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_bonemold",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 12.0,
+      "value": 220,
+      "health": 300,
+      "enchantment": 400,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "holy_tower_shield",
+    "name": "Escudo-Torre Sagrado",
+    "script": "",
+    "mesh": "a\\Towershield_bonemold.nif",
+    "icon": "a\\tx_towershield_bonemold.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_bonemold",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 15.0,
+      "value": 3100,
+      "health": 340,
+      "enchantment": 600,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "icecap_unique",
+    "name": "El Casquete Glaciar",
+    "script": "",
+    "mesh": "a\\A_NordicFur_Helmet.nif",
+    "icon": "a\\TX_NordicFur_helmet.tga",
+    "enchanting": "icecap_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_nordicfur_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.5,
+      "value": 65,
+      "health": 50,
+      "enchantment": 75,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial boots",
+    "name": "Botas Imperiales de Acero",
+    "script": "",
+    "mesh": "a\\A_Imperial_A_Boot_GND.nif",
+    "icon": "a\\Tx_Imperial_boot.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "imperial boot foot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "imperial boot ankle",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "imperial boot ankle",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "imperial boot foot",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 19.0,
+      "value": 50,
+      "health": 170,
+      "enchantment": 88,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial cuirass_armor",
+    "name": "Coraza Imperial de Acero",
+    "script": "LegionUniform",
+    "mesh": "a\\A_Imperial_M_Cuirass_GND.nif",
+    "icon": "a\\Tx_Imperial_curaiss.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "imperial cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 29.0,
+      "value": 150,
+      "health": 460,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial helmet armor",
+    "name": "Yelmo Imperial de Acero",
+    "script": "",
+    "mesh": "a\\A_Imperial_M_Helmet.nif",
+    "icon": "a\\Tx_Imperial_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "imperial helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 70,
+      "health": 160,
+      "enchantment": 250,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial helmet armor_Dae_curse",
+    "name": "Yelmo Imperial de Acero",
+    "script": "BILL_MarksDaedraSummon",
+    "mesh": "a\\A_Imperial_M_Helmet.nif",
+    "icon": "a\\Tx_Imperial_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "imperial helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 70,
+      "health": 160,
+      "enchantment": 250,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial left gauntlet",
+    "name": "Guante Imperial Izq. de Acero",
+    "script": "",
+    "mesh": "a\\A_Imperial_A_Gauntlet_GND.nif",
+    "icon": "a\\Tx_Imperial_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_imperial_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 5.0,
+      "value": 33,
+      "health": 80,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial left pauldron",
+    "name": "Hombrera Imperial Izq. de Acero",
+    "script": "",
+    "mesh": "a\\A_Imperial_Pauldron_GND.nif",
+    "icon": "a\\Tx_Imperial_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "imperial cl pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "imperial ua",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 10.0,
+      "value": 53,
+      "health": 160,
+      "enchantment": 20,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial right gauntlet",
+    "name": "Guante Imperial Der. de Acero",
+    "script": "",
+    "mesh": "a\\A_Imperial_A_Gauntlet_GND.nif",
+    "icon": "a\\Tx_Imperial_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_imperial_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 5.0,
+      "value": 33,
+      "health": 80,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial right pauldron",
+    "name": "Hombrera Imperial Der. de Acero",
+    "script": "",
+    "mesh": "a\\A_Imperial_Pauldron_GND.nif",
+    "icon": "a\\Tx_Imperial_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "imperial cl pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "imperial ua",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 10.0,
+      "value": 53,
+      "health": 160,
+      "enchantment": 20,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial shield",
+    "name": "Escudo Imperial",
+    "script": "",
+    "mesh": "a\\A_Shield_Imperial.nif",
+    "icon": "a\\Tx_Imperial_shield.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "a_shield_imperial",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 14.0,
+      "value": 78,
+      "health": 320,
+      "enchantment": 500,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial_chain_coif_helm",
+    "name": "Cofia de Malla Imperial",
+    "script": "",
+    "mesh": "a\\A_M_ImperialChain_Helmet.nif",
+    "icon": "a\\Tx_ImperialChain_Helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_m_imperialchain_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 3.5,
+      "value": 35,
+      "health": 100,
+      "enchantment": 175,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial_chain_cuirass",
+    "name": "Coraza de Malla Imperial",
+    "script": "LegionUniform",
+    "mesh": "a\\A_M_ImperialChain_C_GND.nif",
+    "icon": "a\\Tx_ImperialChain_Cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_m_imperialchain_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 21.0,
+      "value": 90,
+      "health": 300,
+      "enchantment": 140,
+      "armor_rating": 12
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial_chain_greaves",
+    "name": "Grebas de Malla Imperiales",
+    "script": "",
+    "mesh": "a\\A_M_ImperialChain_Gr_GND.nif",
+    "icon": "a\\Tx_ImperialChain_Greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_m_imperialchain_gr_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_m_imperialchain_gr_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_m_imperialchain_gr_ul",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 10.0,
+      "value": 50,
+      "health": 200,
+      "enchantment": 70,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial_chain_pauldron_left",
+    "name": "Hombrera de Malla Imperial Izq.",
+    "script": "",
+    "mesh": "a\\A_M_ImperialChain_Pa_UA.nif",
+    "icon": "a\\Tx_ImperialChain_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_m_imperialchain_pa_ua",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 10.0,
+      "value": 28,
+      "health": 200,
+      "enchantment": 70,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial_chain_pauldron_right",
+    "name": "Hombrera de Malla Imperial Der.",
+    "script": "",
+    "mesh": "a\\A_M_ImperialChain_Pa_GND.nif",
+    "icon": "a\\Tx_ImperialChain_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_m_imperialchain_pa_ua",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 10.0,
+      "value": 28,
+      "health": 200,
+      "enchantment": 70,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial_greaves",
+    "name": "Grebas Imperiales de Acero",
+    "script": "",
+    "mesh": "a\\A_Imperial_Greaves_GND.NIF",
+    "icon": "a\\Tx_Imperial_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_imperial_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_imperial_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_imperial_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "a_imperial_greaves_k",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "a_imperial_greaves_k",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 17.0,
+      "value": 98,
+      "health": 170,
+      "enchantment": 25,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial_helm_frald_uniq",
+    "name": "Casco de Graff el Blanco",
+    "script": "",
+    "mesh": "a\\A_Imperial_M_Helmet.nif",
+    "icon": "a\\Tx_Imperial_helmet.tga",
+    "enchanting": "fralds_helm_uniq",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "imperial helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 70,
+      "health": 160,
+      "enchantment": 250,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "imperial_studded_cuirass",
+    "name": "Coraza Imperial de Cuero Tachon",
+    "script": "",
+    "mesh": "a\\A_StuddedLeather_C_GND.nif",
+    "icon": "a\\Tx_StuddedLeather_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_studdedleather_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 9.0,
+      "value": 65,
+      "health": 300,
+      "enchantment": 60,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "indoril boots",
+    "name": "Botas Indoril",
+    "script": "",
+    "mesh": "a\\A_Indoril_M_boot_GND.nif",
+    "icon": "a\\Tx_Indoril_boot.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_indoril_m_f_boot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_indoril_m_a_boot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_indoril_m_a_boot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_indoril_m_f_boot",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 18.0,
+      "value": 2000,
+      "health": 450,
+      "enchantment": 26,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "indoril cuirass",
+    "name": "Coraza Indoril",
+    "script": "OrdinatorUniform",
+    "mesh": "a\\A_Indoril_M_Cuirass_GND.nif",
+    "icon": "a\\Tx_Indoril_curaiss.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_indoril_m_chest",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 27.0,
+      "value": 7000,
+      "health": 1350,
+      "enchantment": 180,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "indoril helmet",
+    "name": "Casco Indoril",
+    "script": "OrdinatorUniform",
+    "mesh": "a\\A_Indoril_M_Helmet.nif",
+    "icon": "a\\Tx_Indoril_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "indoril hlelmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.5,
+      "value": 3000,
+      "health": 450,
+      "enchantment": 225,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "indoril left gauntlet",
+    "name": "Guante Izq. Indoril",
+    "script": "",
+    "mesh": "a\\A_Indoril_M_Gauntlet_GND.nif",
+    "icon": "a\\Tx_Indoril_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_indoril_m_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 4.5,
+      "value": 1400,
+      "health": 225,
+      "enchantment": 60,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "indoril pauldron left",
+    "name": "Hombrera Izq. Indoril",
+    "script": "",
+    "mesh": "a\\A_Indoril_M_Pauldron_GND.nif",
+    "icon": "a\\Tx_Indoril_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_indoril_m_ua_pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_indoril_m_cl_pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 9.0,
+      "value": 2400,
+      "health": 450,
+      "enchantment": 10,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "indoril pauldron right",
+    "name": "Hombrera Der. Indoril",
+    "script": "",
+    "mesh": "a\\A_Indoril_M_Pauldron_GND.nif",
+    "icon": "a\\Tx_Indoril_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_indoril_m_ua_pauldron",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_indoril_m_cl_pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 9.0,
+      "value": 2400,
+      "health": 450,
+      "enchantment": 10,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "indoril right gauntlet",
+    "name": "Guante Der. Indoril",
+    "script": "",
+    "mesh": "a\\A_Indoril_M_Gauntlet_GND.nif",
+    "icon": "a\\Tx_Indoril_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_indoril_m_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 4.5,
+      "value": 1400,
+      "health": 225,
+      "enchantment": 60,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "indoril shield",
+    "name": "Escudo Indoril",
+    "script": "",
+    "mesh": "a\\Shield_Indoril.nif",
+    "icon": "a\\Tx_Indoril_shield.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "Shield_Indoril",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.5,
+      "value": 2000,
+      "health": 900,
+      "enchantment": 450,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron boots",
+    "name": "Botas de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Boot_GND.nif",
+    "icon": "a\\Tx_Iron_boots.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_iron_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_iron_boot_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_iron_boot_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_iron_boot_f",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 19.0,
+      "value": 20,
+      "health": 450,
+      "enchantment": 26,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_bracer_left",
+    "name": "Muñequera Izq. de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Bracer_W.nif",
+    "icon": "a\\Tx_Iron_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "A_Iron_Bracer_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 5.0,
+      "value": 10,
+      "health": 50,
+      "enchantment": 200,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_bracer_right",
+    "name": "Muñequera Der. de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Bracer_W.nif",
+    "icon": "a\\Tx_Iron_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "A_Iron_Bracer_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 5.0,
+      "value": 10,
+      "health": 50,
+      "enchantment": 200,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_cuirass",
+    "name": "Coraza de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Cuirass_GND.nif",
+    "icon": "a\\Tx_Iron_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_iron_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 30.0,
+      "value": 70,
+      "health": 2000,
+      "enchantment": 200,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_gauntlet_left",
+    "name": "Guante Izq. de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Gauntlet_GND.nif",
+    "icon": "a\\Tx_Iron_Gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_iron_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 7.0,
+      "value": 14,
+      "health": 50,
+      "enchantment": 25,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_gauntlet_right",
+    "name": "Guante Der. de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Gauntlet_GND.nif",
+    "icon": "a\\Tx_Iron_Gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_iron_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 7.0,
+      "value": 14,
+      "health": 50,
+      "enchantment": 10,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_greaves",
+    "name": "Grebas de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Greaves_GND.nif",
+    "icon": "a\\Tx_Iron_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_iron_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_iron_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_iron_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "a_iron_greaves_k",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "a_iron_greaves_k",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 18.0,
+      "value": 44,
+      "health": 100,
+      "enchantment": 25,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_helmet",
+    "name": "Yelmo de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Helm_01.nif",
+    "icon": "a\\Tx_Iron_Helm_01.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_iron_helm_01",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 30,
+      "health": 100,
+      "enchantment": 25,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_pauldron_left",
+    "name": "Hombrera Izq. de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Pauldron_GND.nif",
+    "icon": "a\\Tx_Iron_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_iron_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_iron_pauldron_cl",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "a_iron_pauldron_fa",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 10.0,
+      "value": 24,
+      "health": 100,
+      "enchantment": 20,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_pauldron_right",
+    "name": "Hombrera Der. de Hierro",
+    "script": "",
+    "mesh": "a\\A_Iron_Pauldron_GND.nif",
+    "icon": "a\\Tx_Iron_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_iron_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_iron_pauldron_cl",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "a_iron_pauldron_fa",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 10.0,
+      "value": 24,
+      "health": 100,
+      "enchantment": 20,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_shield",
+    "name": "Escudo de Hierro",
+    "script": "",
+    "mesh": "a\\Shield_iron.NIF",
+    "icon": "a\\tx_shield_iron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_iron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 15.0,
+      "value": 34,
+      "health": 200,
+      "enchantment": 500,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "iron_towershield",
+    "name": "Escudo-Torre de Hierro",
+    "script": "",
+    "mesh": "a\\TowerShield_iron.NIF",
+    "icon": "a\\tx_Towershield_iron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_iron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 18.0,
+      "value": 50,
+      "health": 240,
+      "enchantment": 750,
+      "armor_rating": 12
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "lbonemold brace of horny fist",
+    "name": "Muñequera de Hueso de Puño Óseo",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Bracer_GND.nif",
+    "icon": "a\\TX_Bonemold_bracer.tga",
+    "enchanting": "dynamic horny fist_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "a_bonemold_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 4.0,
+      "value": 30,
+      "health": 75,
+      "enchantment": 160,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "left cloth horny fist bracer",
+    "name": "Muñequera Iz d Tela d Puño Óseo",
+    "script": "",
+    "mesh": "c\\C_M_Bracer_W_clothwrap02.nif",
+    "icon": "c\\TX_C_bracerCloth.tga",
+    "enchanting": "dynamic horny fist_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "c_m_bracer_w_clothwrap02",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 1.5,
+      "value": 7,
+      "health": 20,
+      "enchantment": 60,
+      "armor_rating": 4
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "left gauntlet of the horny fist",
+    "name": "Guante Izq. del Puño Óseo",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Gauntlet_GND.nif",
+    "icon": "a\\TX_Chitin_gauntlet.tga",
+    "enchanting": "masterful horny fist_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_m_chitin_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 1.0,
+      "value": 15,
+      "health": 50,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "left leather bracer",
+    "name": "Muñequera Izq. de Cuero",
+    "script": "",
+    "mesh": "c\\C_M_Bracer_W_leather01.nif",
+    "icon": "c\\TX_C_bracerleather01.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "c_m_bracer_w_leather01",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 1.5,
+      "value": 5,
+      "health": 20,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "left_horny_fist_gauntlet",
+    "name": "Guante Izq. del Puño Óseo",
+    "script": "",
+    "mesh": "a\\A_Netch_M_gauntlet_GND.nif",
+    "icon": "a\\Tx_Netch_gauntlet.tga",
+    "enchanting": "dynamic horny fist_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_netch_m_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 3.0,
+      "value": 10,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "lords_cuirass_unique",
+    "name": "Malla del Lord",
+    "script": "LegionUniform",
+    "mesh": "a\\A_art_cuirass_lords_GND.NIF",
+    "icon": "a\\A_cuirass_lords.tga",
+    "enchanting": "lord's praise",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_cuirass_lords_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 30.0,
+      "value": 190000,
+      "health": 3000,
+      "enchantment": 600,
+      "armor_rating": 100
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "merisan helm",
+    "name": "Casco de Merisan",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Helmet.nif",
+    "icon": "a\\TX_Chitin_helmet.tga",
+    "enchanting": "rest of st. merris_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_m_chitin_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.0,
+      "value": 45,
+      "health": 100,
+      "enchantment": 125,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "merisan_cuirass",
+    "name": "Coraza de Merisan",
+    "script": "",
+    "mesh": "a\\A_Netch_M_cuirass_GND.nif",
+    "icon": "a\\Tx_Netch_cuirass.tga",
+    "enchanting": "rest of st. merris_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_netch_m_chest",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 12.0,
+      "value": 55,
+      "health": 150,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "mole_crab_helm",
+    "name": "Casco d Cangrejo Lunar Telvanni",
+    "script": "",
+    "mesh": "a\\A_molecrab_helm.NIF",
+    "icon": "a\\tx_molecrab_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_molecrab_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 2.0,
+      "value": 19,
+      "health": 60,
+      "enchantment": 500,
+      "armor_rating": 6
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "morag_tong_helm",
+    "name": "Casco de Morag Tong",
+    "script": "",
+    "mesh": "a\\A_MoragTong_Helm.NIF",
+    "icon": "a\\Tx_MoragTong_Helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_moragtong_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 3.0,
+      "value": 20,
+      "health": 120,
+      "enchantment": 200,
+      "armor_rating": 12
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_boiled_cuirass",
+    "name": "Coraza de Cuero Cocido de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_M_cuirass_GND.nif",
+    "icon": "a\\Tx_Netch_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_netch_m_chest",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 12.0,
+      "value": 37,
+      "health": 210,
+      "enchantment": 60,
+      "armor_rating": 7
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_boiled_helm",
+    "name": "Casco de Cuero Cocido de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_boiled_helm.NIF",
+    "icon": "a\\Tx_Netch_boiled_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_netch_boiled_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 3.0,
+      "value": 17,
+      "health": 70,
+      "enchantment": 75,
+      "armor_rating": 7
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_boots",
+    "name": "Botas de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_M_boot_GND.nif",
+    "icon": "a\\Tx_Netch_boots.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_netch_m_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_netch_m_boot_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_netch_m_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_netch_m_boot_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 8.0,
+      "value": 10,
+      "health": 50,
+      "enchantment": 26,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_cuirass",
+    "name": "Coraza de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_M_Currais2_GND.NIF",
+    "icon": "a\\Tx_Netch_cuirass2.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "A_Netch_M_cuirass2",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 12.0,
+      "value": 35,
+      "health": 150,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_gauntlet_left",
+    "name": "Guante Izq. de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_M_gauntlet_GND.nif",
+    "icon": "a\\Tx_Netch_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_netch_m_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 3.0,
+      "value": 7,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_gauntlet_right",
+    "name": "Guante Der. de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_M_gauntlet_GND.nif",
+    "icon": "a\\Tx_Netch_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_netch_m_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 3.0,
+      "value": 7,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_greaves",
+    "name": "Grebas de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_M_Greave_GND.nif",
+    "icon": "a\\Tx_Netch_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_netch_m_greave_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_netch_m_greave_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_netch_m_greave_ul",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 7.0,
+      "value": 22,
+      "health": 50,
+      "enchantment": 10,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_helm",
+    "name": "Casco de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_M_Helmet.nif",
+    "icon": "a\\Tx_Netch_Helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_netch_m_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 3.0,
+      "value": 15,
+      "health": 50,
+      "enchantment": 75,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_pauldron_left",
+    "name": "Hombrera Izq. de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_M_Pauldron_GND.nif",
+    "icon": "a\\Tx_Netch_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_netch_m_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_netch_m_pauldron_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 4.0,
+      "value": 12,
+      "health": 50,
+      "enchantment": 10,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_pauldron_right",
+    "name": "Hombrera Der. de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\A_Netch_M_Pauldron_GND.nif",
+    "icon": "a\\Tx_Netch_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_netch_m_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_netch_m_pauldron_cl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 4.0,
+      "value": 12,
+      "health": 50,
+      "enchantment": 10,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_shield",
+    "name": "Escudo de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\Shield_Netch_leather.NIF",
+    "icon": "a\\Tx_shield_Nordic_leather.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_netch_leather",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 6.0,
+      "value": 17,
+      "health": 100,
+      "enchantment": 150,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "netch_leather_towershield",
+    "name": "Escudo-Torre de Cuero de Netch",
+    "script": "",
+    "mesh": "a\\TowerShield_Netch_leather.NIF",
+    "icon": "a\\Tx_Towershield_Netch.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_netch_leather",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 9.0,
+      "value": 25,
+      "health": 100,
+      "enchantment": 225,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "newtscale_cuirass",
+    "name": "Coraza Imperial Escama d Tritón",
+    "script": "",
+    "mesh": "a\\A_Newstscale_C_GND.NIF",
+    "icon": "a\\tx_Newtscale_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_newtscale_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 9.0,
+      "value": 100,
+      "health": 300,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "nordic_iron_cuirass",
+    "name": "Coraza Nórdica de Hierro",
+    "script": "",
+    "mesh": "a\\A_NordicIron_C_GND.NIF",
+    "icon": "a\\Tx_NordicIron_Cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_nordiciron_c",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 35.0,
+      "value": 130,
+      "health": 480,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "nordic_iron_helm",
+    "name": "Casco Nórdico de Hierro",
+    "script": "",
+    "mesh": "a\\A_NordicIron_Helm.NIF",
+    "icon": "a\\tx_NordicIron_Helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_nordiciron_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 8.0,
+      "value": 50,
+      "health": 160,
+      "enchantment": 250,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "nordic_leather_shield",
+    "name": "Escudo Nórdico de Cuero",
+    "script": "",
+    "mesh": "a\\Shield_Nordic_leather.NIF",
+    "icon": "a\\Tx_shield_Nordic_leather.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_nordic_leather",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 4.5,
+      "value": 25,
+      "health": 100,
+      "enchantment": 150,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "nordic_ringmail_cuirass",
+    "name": "Coraza de Malla Nórdica",
+    "script": "",
+    "mesh": "a\\A_Ringmail_Cuirass_GND.nif",
+    "icon": "a\\Tx_Ringmail_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_ringmail_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 21.0,
+      "value": 80,
+      "health": 300,
+      "enchantment": 140,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "orcish_boots",
+    "name": "Botas Orcas",
+    "script": "",
+    "mesh": "a\\A_Orcish_Boots_GND.nif",
+    "icon": "a\\TX_Orcish_boots.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_orcish_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_orcish_boot_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_orcish_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_orcish_boot_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 17.0,
+      "value": 800,
+      "health": 300,
+      "enchantment": 105,
+      "armor_rating": 30
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "orcish_bracer_left",
+    "name": "Muñequera Izq. Orca",
+    "script": "",
+    "mesh": "a\\A_Orcish_Bracer_GND.nif",
+    "icon": "a\\TX_Orcish_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "a_orcish_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 4.4,
+      "value": 400,
+      "health": 150,
+      "enchantment": 240,
+      "armor_rating": 30
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "orcish_bracer_right",
+    "name": "Muñequera Der. Orca",
+    "script": "",
+    "mesh": "a\\A_Orcish_Bracer_GND.nif",
+    "icon": "a\\TX_Orcish_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "a_orcish_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 4.4,
+      "value": 400,
+      "health": 150,
+      "enchantment": 240,
+      "armor_rating": 30
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "orcish_cuirass",
+    "name": "Coraza Orca",
+    "script": "",
+    "mesh": "a\\A_Orcish_Cuirass_GND.nif",
+    "icon": "a\\TX_Orcish_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_orcish_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 26.5,
+      "value": 2800,
+      "health": 900,
+      "enchantment": 240,
+      "armor_rating": 30
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "orcish_greaves",
+    "name": "Grebas Orcas",
+    "script": "",
+    "mesh": "a\\A_Orcish_Greaves_GND.nif",
+    "icon": "a\\TX_Orcish_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_orcish_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_orcish_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_orcish_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "a_orcish_greaves_k",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "a_orcish_greaves_k",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 13.45,
+      "value": 1760,
+      "health": 300,
+      "enchantment": 30,
+      "armor_rating": 30
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "orcish_helm",
+    "name": "Casco Orco",
+    "script": "",
+    "mesh": "a\\A_Orcish_Helmet.nif",
+    "icon": "a\\TX_Orcish_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_orcish_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.4,
+      "value": 1200,
+      "health": 300,
+      "enchantment": 300,
+      "armor_rating": 30
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "orcish_pauldron_left",
+    "name": "Hombrera Izq. Orca",
+    "script": "",
+    "mesh": "a\\A_Orcish_Pauldron_GND.nif",
+    "icon": "a\\TX_Orcish_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_orcish_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "A_Orcish_CL_Pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 8.0,
+      "value": 960,
+      "health": 300,
+      "enchantment": 24,
+      "armor_rating": 30
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "orcish_pauldron_right",
+    "name": "Hombrera Der. Orca",
+    "script": "",
+    "mesh": "a\\A_Orcish_Pauldron_UA.nif",
+    "icon": "a\\TX_Orcish_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_orcish_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "A_Orcish_CL_Pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 8.0,
+      "value": 960,
+      "health": 300,
+      "enchantment": 24,
+      "armor_rating": 30
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "orcish_towershield",
+    "name": "Escudo-Torre Orco",
+    "script": "",
+    "mesh": "a\\Towershield_Orcish.nif",
+    "icon": "a\\TX_towershield_orcish.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_orcish",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.4,
+      "value": 2000,
+      "health": 640,
+      "enchantment": 900,
+      "armor_rating": 32
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "rbonemold bracer of horny fist",
+    "name": "Muñequera de Hueso de Puño Óseo",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Bracer_GND.nif",
+    "icon": "a\\TX_Bonemold_bracer.tga",
+    "enchanting": "dynamic horny fist_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "a_bonemold_bracer_w",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 4.0,
+      "value": 30,
+      "health": 75,
+      "enchantment": 160,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "redoran_master_helm",
+    "name": "Casco de Maestro Redoran",
+    "script": "",
+    "mesh": "a\\A_RedoranMaster_H.NIF",
+    "icon": "a\\tx_redoranMaster_h.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_redoranmaster_h",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.5,
+      "value": 3000,
+      "health": 450,
+      "enchantment": 225,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "right cloth horny fist bracer",
+    "name": "Muñequera Der. d Tela Puño Óseo",
+    "script": "",
+    "mesh": "c\\C_M_Bracer_W_clothwrap02.nif",
+    "icon": "c\\TX_C_bracerCloth.tga",
+    "enchanting": "dynamic horny fist_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "c_m_bracer_w_clothwrap02",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 1.5,
+      "value": 7,
+      "health": 20,
+      "enchantment": 60,
+      "armor_rating": 4
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "right gauntlet of horny fist",
+    "name": "Guante Der. del Puño Óseo",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Gauntlet_GND.nif",
+    "icon": "a\\TX_Chitin_gauntlet.tga",
+    "enchanting": "masterful horny fist_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_m_chitin_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 1.0,
+      "value": 15,
+      "health": 50,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "right horny fist gauntlet",
+    "name": "Guante Der. del Puño Óseo",
+    "script": "",
+    "mesh": "a\\A_Netch_M_gauntlet_GND.nif",
+    "icon": "a\\Tx_Netch_gauntlet.tga",
+    "enchanting": "dynamic horny fist_enu",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_netch_m_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 3.0,
+      "value": 10,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "right leather bracer",
+    "name": "Muñequera Der. de Cuero",
+    "script": "",
+    "mesh": "c\\C_M_Bracer_W_leather01.nif",
+    "icon": "c\\TX_C_bracerleather01.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "c_m_bracer_w_leather01",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 1.5,
+      "value": 5,
+      "health": 25,
+      "enchantment": 60,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "saint's shield",
+    "name": "Escudo del Santo",
+    "script": "",
+    "mesh": "a\\Shield_ebony.NIF",
+    "icon": "a\\tx_shield_ebony.tga",
+    "enchanting": "saint's shield_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_ebony",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 30.0,
+      "value": 15000,
+      "health": 1200,
+      "enchantment": 1000,
+      "armor_rating": 60
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "shadow_shield",
+    "name": "Escudo de Sombra",
+    "script": "",
+    "mesh": "a\\Shield_Dwemer.nif",
+    "icon": "a\\Tx_Dwemer_shield.tga",
+    "enchanting": "shadow_shield_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_dwemer",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 15.0,
+      "value": 2400,
+      "health": 2000,
+      "enchantment": 500,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "shield of the undaunted",
+    "name": "Escudo del Intrépido",
+    "script": "",
+    "mesh": "a\\Shield_Chitin.NIF",
+    "icon": "a\\Tx_shield_chitin.tga",
+    "enchanting": "stamina_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_chitin",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 4.0,
+      "value": 35,
+      "health": 300,
+      "enchantment": 250,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "shield of wounds",
+    "name": "Escudo de Heridas",
+    "script": "",
+    "mesh": "a\\Shield_Dwemer.nif",
+    "icon": "a\\Tx_Dwemer_shield.tga",
+    "enchanting": "wound_enu",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_dwemer",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 15.0,
+      "value": 620,
+      "health": 400,
+      "enchantment": 500,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "shield_of_light",
+    "name": "Escudo de Luz",
+    "script": "",
+    "mesh": "a\\A_Shield_Imperial.nif",
+    "icon": "a\\Tx_Imperial_shield.tga",
+    "enchanting": "light_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "a_shield_imperial",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 6.0,
+      "value": 85,
+      "health": 100,
+      "enchantment": 375,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "silver_cuirass",
+    "name": "Coraza Imperial de Plata",
+    "script": "",
+    "mesh": "a\\A_Silver_Cuir_GND.NIF",
+    "icon": "a\\tx_silver_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_silver_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 30.0,
+      "value": 280,
+      "health": 540,
+      "enchantment": 160,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "silver_dukesguard_cuirass",
+    "name": "Coraza de Plata de Duque",
+    "script": "LegionUniform",
+    "mesh": "a\\A_silver_duke_GND.NIF",
+    "icon": "a\\tx_silver_dukes_cuir.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_silver_cuirass_duke",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 30.0,
+      "value": 350,
+      "health": 600,
+      "enchantment": 160,
+      "armor_rating": 20
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "silver_helm",
+    "name": "Casco Imperial de Plata",
+    "script": "",
+    "mesh": "a\\A_Helm_silver.NIF",
+    "icon": "a\\tx_helm_silver.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_helm_silver",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 120,
+      "health": 170,
+      "enchantment": 200,
+      "armor_rating": 17
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "slave_bracer_left",
+    "name": "Esposa Izq. de Esclavo",
+    "script": "",
+    "mesh": "c\\C_Slave_Bracer.NIF",
+    "icon": "c\\tx_slavebracer.tga",
+    "enchanting": "slave_bracer_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "c_slave_bracer",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 5.0,
+      "value": 5,
+      "health": 25,
+      "enchantment": 200,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "slave_bracer_right",
+    "name": "Esposa Der. de Esclavo",
+    "script": "",
+    "mesh": "c\\C_Slave_Bracer.NIF",
+    "icon": "c\\tx_slavebracer.tga",
+    "enchanting": "slave_bracer_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "c_slave_bracer",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 5.0,
+      "value": 5,
+      "health": 25,
+      "enchantment": 200,
+      "armor_rating": 5
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "PERSISTENT",
+    "id": "spell_breaker_unique",
+    "name": "Triturador de Hechizos",
+    "script": "",
+    "mesh": "a\\A_art_shield_breaker.NIF",
+    "icon": "a\\A_shield_breaker.tga",
+    "enchanting": "Spell Breaker",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "a_art_shield_breaker",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 25.0,
+      "value": 115000,
+      "health": 1400,
+      "enchantment": 600,
+      "armor_rating": 70
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "spirit of indoril",
+    "name": "Espíritu de Indoril",
+    "script": "",
+    "mesh": "a\\Shield_Indoril.nif",
+    "icon": "a\\Tx_Indoril_shield.tga",
+    "enchanting": "summon ancestral ghost_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "Shield_Indoril",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.5,
+      "value": 5400,
+      "health": 900,
+      "enchantment": 450,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_boots",
+    "name": "Botas de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Boots_GND.nif",
+    "icon": "a\\Tx_Steel_boot.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_steel_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_steel_boot_f",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_steel_boot_a",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_steel_boot_a",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 20.0,
+      "value": 40,
+      "health": 150,
+      "enchantment": 88,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_cuirass",
+    "name": "Coraza de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Cuirass_GND.nif",
+    "icon": "a\\TX_Steel_curaiss.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_steel_cuirass",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 30.0,
+      "value": 150,
+      "health": 450,
+      "enchantment": 200,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_gauntlet_left",
+    "name": "Guante Izq. de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Gauntlet_GND.NIF",
+    "icon": "a\\TX_Steel_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_steel_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 5.0,
+      "value": 28,
+      "health": 75,
+      "enchantment": 200,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_gauntlet_right",
+    "name": "Guante Der. de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Gauntlet_GND.NIF",
+    "icon": "a\\TX_Steel_gauntlet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_steel_gauntlet",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 5.0,
+      "value": 28,
+      "health": 75,
+      "enchantment": 200,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_greaves",
+    "name": "Grebas de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Greaves_GND.nif",
+    "icon": "a\\TX_Steel_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_steel_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_steel_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_steel_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "a_steel_greaves_k",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "a_steel_greaves_k",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 18.0,
+      "value": 88,
+      "health": 150,
+      "enchantment": 25,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_helm",
+    "name": "Casco de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Helmet.nif",
+    "icon": "a\\TX_Steel_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_steel_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 60,
+      "health": 150,
+      "enchantment": 250,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_pauldron_left",
+    "name": "Hombrera Izq. de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Pauldron_GND.nif",
+    "icon": "a\\TX_Steel_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "a_steel_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_steel_pauldron_cl",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "a_steel_pauldron_fa",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 10.0,
+      "value": 48,
+      "health": 150,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_pauldron_right",
+    "name": "Hombrera Der. de Acero",
+    "script": "",
+    "mesh": "a\\A_Steel_Pauldron_GND.nif",
+    "icon": "a\\TX_Steel_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "a_steel_pauldron_ua",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_steel_pauldron_cl",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "a_steel_pauldron_fa",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 10.0,
+      "value": 48,
+      "health": 150,
+      "enchantment": 20,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_shield",
+    "name": "Escudo de Acero",
+    "script": "",
+    "mesh": "a\\shield_steel.NIF",
+    "icon": "a\\Tx_shield_steel.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_steel",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 15.0,
+      "value": 68,
+      "health": 300,
+      "enchantment": 500,
+      "armor_rating": 15
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "steel_towershield",
+    "name": "Escudo-Torre de Acero",
+    "script": "",
+    "mesh": "a\\TowerShield_steel.NIF",
+    "icon": "a\\Tx_towershield_steel.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_steel",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 20.0,
+      "value": 100,
+      "health": 360,
+      "enchantment": 750,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "storm helm",
+    "name": "Escudo de Tormenta",
+    "script": "",
+    "mesh": "a\\A_Bonemold_Gah_Julan_h.nif",
+    "icon": "a\\TX_Bonemold_Gah_Julan_h.tga",
+    "enchanting": "lightning shield_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_bonemold_gah_julan_h",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 4.0,
+      "value": 215,
+      "health": 160,
+      "enchantment": 200,
+      "armor_rating": 16
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "succour of indoril",
+    "name": "Auxilio de Indoril",
+    "script": "",
+    "mesh": "a\\Shield_Indoril.nif",
+    "icon": "a\\Tx_Indoril_shield.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "Shield_Indoril",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 13.5,
+      "value": 4200,
+      "health": 900,
+      "enchantment": 450,
+      "armor_rating": 45
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "templar boots",
+    "name": "Botas Imperiales Templares",
+    "script": "",
+    "mesh": "a\\A_Templar_M_Boot_GND.nif",
+    "icon": "a\\Tx_Templar_boot.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_templar_m_f_boot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "a_templar_m_a_boot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_templar_m_f_boot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "a_templar_m_a_boot",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 20.0,
+      "value": 50,
+      "health": 180,
+      "enchantment": 88,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "templar bracer left",
+    "name": "Brazal Templar Imperial Izq.",
+    "script": "",
+    "mesh": "a\\A_Templar_M_W_Bracer.nif",
+    "icon": "a\\Tx_Templar_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "a_templar_m_w_bracer",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftBracer",
+      "weight": 5.0,
+      "value": 25,
+      "health": 90,
+      "enchantment": 200,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "templar bracer right",
+    "name": "Brazal Templar Imperial Der.",
+    "script": "",
+    "mesh": "a\\A_Templar_M_W_Bracer.nif",
+    "icon": "a\\Tx_Templar_bracer.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "a_templar_m_w_bracer",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightBracer",
+      "weight": 5.0,
+      "value": 25,
+      "health": 90,
+      "enchantment": 200,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "templar_cuirass",
+    "name": "Coraza Imp.de Caballero Templar",
+    "script": "LegionUniform",
+    "mesh": "a\\A_Templar_M_Cuirass_GND.nif",
+    "icon": "a\\Tx_Templar_curaiss.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "templar_chest",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 30.0,
+      "value": 175,
+      "health": 540,
+      "enchantment": 200,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "templar_greaves",
+    "name": "Grebas Templares Imperiales",
+    "script": "",
+    "mesh": "a\\A_Templar_Greaves_GND.NIF",
+    "icon": "a\\tx_Templar_greaves.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "a_templar_greaves_g",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "a_templar_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "a_templar_greaves_ul",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "a_templar_greaves_k",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "a_templar_greaves_k",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Greaves",
+      "weight": 18.0,
+      "value": 110,
+      "health": 180,
+      "enchantment": 25,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "templar_helmet_armor",
+    "name": "Yelmo Templar Imperial",
+    "script": "",
+    "mesh": "a\\A_Templar_M_Helmet.nif",
+    "icon": "a\\Tx_Templar_helmet.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "templar_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 5.0,
+      "value": 75,
+      "health": 180,
+      "enchantment": 250,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "templar_pauldron_left",
+    "name": "Hombrera Templar Imperial Izq.",
+    "script": "",
+    "mesh": "a\\A_Templar_M_CL_Pauldron.nif",
+    "icon": "a\\Tx_Templar_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftPauldron",
+        "male_bodypart": "a_templar_m_cl_pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftPauldron",
+      "weight": 10.0,
+      "value": 60,
+      "health": 180,
+      "enchantment": 20,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "templar_pauldron_right",
+    "name": "Hombrera Templar Imperial Der.",
+    "script": "",
+    "mesh": "a\\A_Templar_M_CL_Pauldron.nif",
+    "icon": "a\\Tx_Templar_pauldron.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightPauldron",
+        "male_bodypart": "a_templar_m_cl_pauldron",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightPauldron",
+      "weight": 10.0,
+      "value": 60,
+      "health": 180,
+      "enchantment": 20,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "tenpaceboots",
+    "name": "Botas de Diez Pasos",
+    "script": "",
+    "mesh": "a\\A_TenPaceboot_GND.NIF",
+    "icon": "a\\tx_TenPaceBoot.tga",
+    "enchanting": "tenpaceboots_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "a_tenpaceboot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "a_tenpaceboot",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Boots",
+      "weight": 60.0,
+      "value": 140000,
+      "health": 800,
+      "enchantment": 263,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "the_chiding_cuirass",
+    "name": "La Coraza Gruñona",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Cuirass_GND.nif",
+    "icon": "a\\TX_Chitin_curaiss.tga",
+    "enchanting": "weariness_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_m_chitin_chest",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 6.0,
+      "value": 280,
+      "health": 300,
+      "enchantment": 100,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "towershield_eleidon_unique",
+    "name": "Custodia de Eleidon",
+    "script": "",
+    "mesh": "a\\A_art_towershield_eleidon.NIF",
+    "icon": "a\\A_shieled_eleidon.tga",
+    "enchanting": "eleidon's grace",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "a_art_towershield_eleidon",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 30.0,
+      "value": 200000,
+      "health": 2000,
+      "enchantment": 30000,
+      "armor_rating": 100
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "trollbone_cuirass",
+    "name": "Coraza Nórdica de Hueso de Trol",
+    "script": "",
+    "mesh": "a\\A_Trollbone_Cuirass_GND.NIF",
+    "icon": "a\\tx_trollbone_cuirass.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "a_trollbone_cuir",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Cuirass",
+      "weight": 32.0,
+      "value": 165,
+      "health": 540,
+      "enchantment": 160,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "trollbone_helm",
+    "name": "Casco Nórdico de Hueso de Troll",
+    "script": "",
+    "mesh": "a\\A_Trollbone_Helm.NIF",
+    "icon": "a\\tx_Trollbone_helm.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Hair",
+        "male_bodypart": "a_trollbone_helm",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 8.0,
+      "value": 65,
+      "health": 180,
+      "enchantment": 200,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "trollbone_shield",
+    "name": "Escudo Nórdico de Hueso de Trol",
+    "script": "",
+    "mesh": "a\\TowerShield_Trollbone.NIF",
+    "icon": "a\\tx_towershield_trollbone.tga",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_trollbone",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 16.0,
+      "value": 78,
+      "health": 360,
+      "enchantment": 400,
+      "armor_rating": 18
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "velothian shield",
+    "name": "Escudo Velothiánico",
+    "script": "",
+    "mesh": "a\\Shield_Chitin.NIF",
+    "icon": "a\\Tx_shield_chitin.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_chitin",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 4.0,
+      "value": 85,
+      "health": 200,
+      "enchantment": 250,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "velothian_helm",
+    "name": "Casco Velothiano",
+    "script": "",
+    "mesh": "a\\A_M_Chitin_Helmet.nif",
+    "icon": "a\\TX_Chitin_helmet.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Head",
+        "male_bodypart": "a_m_chitin_helmet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Helmet",
+      "weight": 1.0,
+      "value": 75,
+      "health": 100,
+      "enchantment": 125,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "velothis_shield",
+    "name": "Escudo Velothiano",
+    "script": "",
+    "mesh": "a\\A_Shield_Imperial.nif",
+    "icon": "a\\Tx_Imperial_shield.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "a_shield_imperial",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 4.0,
+      "value": 85,
+      "health": 200,
+      "enchantment": 250,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "veloths_shield",
+    "name": "Escudo de Veloth",
+    "script": "",
+    "mesh": "a\\Shield_Chitin.NIF",
+    "icon": "a\\Tx_shield_chitin.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "shield_chitin",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 4.0,
+      "value": 85,
+      "health": 200,
+      "enchantment": 250,
+      "armor_rating": 10
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "veloths_tower_shield",
+    "name": "Escudo-Torre de Veloth",
+    "script": "",
+    "mesh": "a\\TowerShield_Netch_leather.NIF",
+    "icon": "a\\Tx_Towershield_Netch.tga",
+    "enchanting": "veloth's benison_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Shield",
+        "male_bodypart": "towershield_netch_leather",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "Shield",
+      "weight": 9.0,
+      "value": 150,
+      "health": 100,
+      "enchantment": 225,
+      "armor_rating": 12
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "wraithguard",
+    "name": "Guardamano Espectral",
+    "script": "wraithguardScript",
+    "mesh": "a\\A_ART_Wraithguard_GND.NIF",
+    "icon": "a\\TX_Art_wraithguard.tga",
+    "enchanting": "wraithguard_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "a_art_wraithguard",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "RightGauntlet",
+      "weight": 15.0,
+      "value": 500000,
+      "health": 400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  },
+  {
+    "type": "Armor",
+    "flags": "",
+    "id": "wraithguard_jury_rig",
+    "name": "Guardamano Espectral",
+    "script": "ouch_wraithguard",
+    "mesh": "a\\A_Art_Wraithguard_GND.NIF",
+    "icon": "a\\TX_Art_wraithguard.tga",
+    "enchanting": "wraithguard_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "a_daedric_gauntlet",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "armor_type": "LeftGauntlet",
+      "weight": 15.0,
+      "value": 10000,
+      "health": 400,
+      "enchantment": 600,
+      "armor_rating": 80
+    }
+  }
+]

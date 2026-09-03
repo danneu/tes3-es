@@ -1,0 +1,224 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Jardines Colgantes",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "112851134753721713",
+    "prev_id": "",
+    "next_id": "2598929877557431806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Le hablaste a Senilias Cadiusus de ésto? Puede ser la clave de traducción que han estado buscando. Si encuentras cualquier otro libro Dwemer, quizás podría intentar traducirlo con esta clave.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2598929877557431806",
+    "prev_id": "112851134753721713",
+    "next_id": "56423937307620645",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "senilias cadiusus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hm. Este libro está escrito tanto en Dwemer como en Aldmeris. ¡Si puedes encontrar a un erudito que sepa leer Aldmeris, esta podría ser bien la clave de traducción que hemos estado buscando! Es un descubrimiento muy excitante. Sólo deseo que Anes Vendu pueda compartirlo con nosotros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "56423937307620645",
+    "prev_id": "2598929877557431806",
+    "next_id": "1921224556549223597",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "pania cadiusus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Francamente, todos estos estudios me aburren. Si insistes en hablar sobre Enanos deberías hablar con mi padre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1921224556549223597",
+    "prev_id": "56423937307620645",
+    "next_id": "2503230385730616",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hoy día éste es un libro interesante, %PCName. Parece estar escrito tanto en Dwemer como en Aldmeris. Si pudieses encontrar a un erudito de los Dwemer que sepa Aldmeris, podrías traducir porciones del texto Dwemer. Este libro no tiene precio en las manos adecuadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2503230385730616",
+    "prev_id": "1921224556549223597",
+    "next_id": "211354075813411933",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que has encontrado un libro. Déjame ver... Sí, está escrito tanto en Dwemer como en Aldmeris. Guardaría este libro en algún lugar seguro. Quizás encuentres otros libros en lenguaje Dwemer, y podría usar este libro para traducirlos. Si encuentras algo de interés, trae ambos libros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "211354075813411933",
+    "prev_id": "2503230385730616",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, este libro está escrito tanto en Aldmeris como en Dwemer. Muchos libros fueron escritos en ambos lenguajes en los días de Resdayn cuando Dunmer y Dwemer gobernaban juntos pacíficamente. Me ofrecería a traducirlo, pero este no es más que una aburrida guía de viaje. Si encuentras más libros en Dwemer, podría traducirlos para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_hanginggardenswasten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

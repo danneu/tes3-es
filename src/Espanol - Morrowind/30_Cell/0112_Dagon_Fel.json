@@ -1,0 +1,504 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Dagon Fel",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        7,
+        22
+      ]
+    },
+    "region": "Sheogorad",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 196525,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          60151.11,
+          181159.22,
+          651.003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -303.551,
+            262.751,
+            208.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.441863
+          ],
+          "cell": "Dagon Fel, El Fin del Mundo"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196526,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          61240.62,
+          181156.53,
+          743.98
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.43458697
+        ],
+        "destination": {
+          "translation": [
+            12.565,
+            -8.379,
+            208.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.0839968
+          ],
+          "cell": "Dagon Fel, Torre de Vigilancia"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196528,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          60514.54,
+          180597.73,
+          683.787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -140.086,
+            -65.777,
+            -45.782
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.7993608
+          ],
+          "cell": "Dagon Fel, Heifnir: Mercader"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196530,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          60254.992,
+          182066.92,
+          560.659
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            511.3393,
+            87.94018,
+            -45.15173
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.7853982
+          ],
+          "cell": "Dagon Fel, Alquiler Camas Fin del Mundo"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196542,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          62589.816,
+          182536.86,
+          253.764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4800392
+        ],
+        "destination": {
+          "translation": [
+            47.31573,
+            -28.015858,
+            117.529
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.8834314
+          ],
+          "cell": "Dagon Fel, Casa de Fjorrod"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196543,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          62720.555,
+          181931.98,
+          349.704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1450832
+        ],
+        "owner": "itar the gentle",
+        "health_left": 1,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            55.793,
+            -89.01,
+            91.795
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.682792
+          ],
+          "cell": "Dagon Fel, Casa de Itar el Gentil"
+        },
+        "lock_level": 25,
+        "key": "key_itar"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196544,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          61392.445,
+          183057.36,
+          229.833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.085742
+        ],
+        "destination": {
+          "translation": [
+            71.634,
+            -26.305,
+            115.322
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.7839475
+          ],
+          "cell": "Dagon Fel, Casa de Fanar Barba-Horca"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196545,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          61004.15,
+          183133.73,
+          316.477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1450832
+        ],
+        "owner": "mette",
+        "health_left": 1,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            54.344,
+            -84.405,
+            93.104
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.3825955
+          ],
+          "cell": "Dagon Fel, Casa de Mette"
+        },
+        "lock_level": 25,
+        "key": "key_mette"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196547,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          58890.344,
+          182440.22,
+          429.558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2203536
+        ],
+        "destination": {
+          "translation": [
+            -85.27335,
+            -97.20509,
+            109.19263
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.5853982
+          ],
+          "cell": "Dagon Fel, Casa de Greidil Medio-Troll"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196548,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          60782.83,
+          183796.31,
+          308.044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.057595864
+        ],
+        "destination": {
+          "translation": [
+            163.721,
+            126.741,
+            106.211
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.468043
+          ],
+          "cell": "Dagon Fel, Casa de Onmi Boca-Dura"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196549,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          62275.98,
+          183378.06,
+          306.621
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2639866
+        ],
+        "owner": "anja swift-sailer",
+        "health_left": 1,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            50.176,
+            -24.287,
+            100.687
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.082399
+          ],
+          "cell": "Dagon Fel, Casa de Anja Navegante-Veloz"
+        },
+        "lock_level": 30
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196550,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          62991.074,
+          183381.55,
+          297.832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2796946
+        ],
+        "destination": {
+          "translation": [
+            66.751,
+            -105.133,
+            92.275
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.682792
+          ],
+          "cell": "Dagon Fel, Casa de Hurg"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 199067,
+        "id": "door_dwrv_load00",
+        "temporary": false,
+        "translation": [
+          64424.0,
+          186752.0,
+          168.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2253685
+        ],
+        "destination": {
+          "translation": [
+            -87.288,
+            264.731,
+            1232.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Dagon Fel, Torre Desocupada"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 276775,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          60390.652,
+          184257.12,
+          312.481
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -140.751,
+            -64.921,
+            106.211
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.029670596
+          ],
+          "cell": "Dagon Fel, Casa de Onmi Boca-Dura"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 313069,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          63129.23,
+          184751.38,
+          177.059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "destination": {
+          "translation": [
+            57.789932,
+            -141.8496,
+            -69.85161
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.11681366
+          ],
+          "cell": "Flecha, Nivel Superior"
+        },
+        "lock_level": 25
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 313070,
+        "id": "Ex_DE_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          62283.926,
+          185403.27,
+          184.021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4838243
+        ],
+        "scale": 1.0200001,
+        "destination": {
+          "translation": [
+            -125.7466,
+            -264.58484,
+            -137.66895
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            6.2831855
+          ],
+          "cell": "Flecha, Camarote"
+        },
+        "lock_level": 30
+      }
+    ]
+  }
+]

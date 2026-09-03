@@ -1,0 +1,282 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ayudar a un pobre peregrino",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1014823998936411752",
+    "prev_id": "",
+    "next_id": "106626729589614645",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fonus rathryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por tu ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_PoorPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "106626729589614645",
+    "prev_id": "1014823998936411752",
+    "next_id": "18841244891597816788",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fonus rathryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, necesito llegar allí tan pronto como sea posible.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_PoorPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MV_PoorPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 23
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18841244891597816788",
+    "prev_id": "106626729589614645",
+    "next_id": "309231431952022127",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fonus rathryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Excelente! Pongámonos en marcha entonces. Está en la ribera oeste, así que tenemos que darnos prisa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_PoorPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 23
+        }
+      }
+    ],
+    "script_text": "journal \"MV_PoorPilgrim\" 24\r\n\"Fonus Rathryon\"->AiFollow, Player, 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309231431952022127",
+    "prev_id": "18841244891597816788",
+    "next_id": "2844820962548420459",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fonus rathryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Excelente! Pongámonos en marcha entonces. Está en la ribera oeste, así que tenemos que darnos prisa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "journal \"MV_PoorPilgrim\" 20\r\n\"Fonus Rathryon\"->AiFollow, Player, 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2844820962548420459",
+    "prev_id": "309231431952022127",
+    "next_id": "17999150131453115356",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fonus rathryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Bien, quizás encuentre a algún otro que pueda ayudarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "journal \"MV_PoorPilgrim\" 23\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17999150131453115356",
+    "prev_id": "2844820962548420459",
+    "next_id": "2672126521573514293",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fonus rathryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aún necesito llegar a la Cueva Koal. ¿Estás seguro de que no querrás ayudarme?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_PoorPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 23
+        }
+      }
+    ],
+    "script_text": "Choice \"Puedo escoltarte a la Cueva Koal.\" 1 \"Lo siento, no puedo ayudarte.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2672126521573514293",
+    "prev_id": "17999150131453115356",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fonus rathryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estado intentando llegar donde el Hombre Rubicundo, pero me he perdido. Si fueses tan amable de ayudar, puedo pargarte 150 septims una vez lleguemos. Necesito llegar allí bastante rápido, no obstante. Voy de peregrinaje, y hay otros con los que debo encontrarme allí. Debo estar en el Hombre Rubicundo, en la Cueva Koal, dentro de dos días. ¿Puedes ayudar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_PoorPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "journal \"MV_PoorPilgrim\" 10\r\nChoice \"Puedo escoltarte a la Cueva Koal.\" 1 \"Lo siento. No puedo ayudarte.\" 2"
+  }
+]

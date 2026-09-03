@@ -1,0 +1,282 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ashlanders odian a los forasteros",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2416674201522110901",
+    "prev_id": "",
+    "next_id": "13627521131444740",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Bookseller",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de los Ashlanders desean a todos los forasteros y sus falsos dioses fuera de Morrowind. Al menos, los Ashlanders desean que los demonios forasteros les dejen en paz. Los Ashlanders creen que es vergonzoso atacar a personas desarmadas, pero matarán sin titubeos a cualquier persona armada que les ofenda o a sus leyes de clan. Ningún Ashlander es tan tonto como para hacer la guerra a el Imperio. Aunque si tal guerra pudiera ganarse muchos Ashlanders darían con gusto sus vidas para ganarla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13627521131444740",
+    "prev_id": "2416674201522110901",
+    "next_id": "70842322873220328",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Bard",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de los Ashlanders desean a todos los forasteros y sus falsos dioses fuera de Morrowind. Al menos, los Ashlanders desean que los demonios forasteros les dejen en paz. Los Ashlanders creen que es vergonzoso atacar a personas desarmadas, pero matarán sin titubeos a cualquier persona armada que les ofenda o a sus leyes de clan. Ningún Ashlander es tan tonto como para hacer la guerra a el Imperio. Aunque si tal guerra pudiera ganarse muchos Ashlanders darían con gusto sus vidas para ganarla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "70842322873220328",
+    "prev_id": "13627521131444740",
+    "next_id": "1019220081550315368",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de los Ashlanders desean a todos los forasteros y sus falsos dioses fuera de Morrowind. Al menos, los Ashlanders desean que los demonios forasteros les dejen en paz. Los Ashlanders creen que es vergonzoso atacar a personas desarmadas, pero matarán sin titubeos a cualquier persona armada que les ofenda o a sus leyes de clan. Ningún Ashlander es tan tonto como para hacer la guerra a el Imperio. Aunque si tal guerra pudiera ganarse muchos Ashlanders darían con gusto sus vidas para ganarla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1019220081550315368",
+    "prev_id": "70842322873220328",
+    "next_id": "2428531902312594902",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de los Ashlanders desean a todos los forasteros y sus falsos dioses fuera de Morrowind. Al menos, los Ashlanders desean que los demonios forasteros les dejen en paz. Los Ashlanders creen que es vergonzoso atacar a personas desarmadas, pero matarán sin titubeos a cualquier persona armada que les ofenda o a sus leyes de clan. Ningún Ashlander es tan tonto como para hacer la guerra a el Imperio. Aunque si tal guerra pudiera ganarse muchos Ashlanders darían con gusto sus vidas para ganarla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2428531902312594902",
+    "prev_id": "1019220081550315368",
+    "next_id": "17235143183169831218",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ningún Ashlander es lo bastante tonto como para hacer la guerra contra el Imperio. No obstante, si tal guerra pudiese ganarse, muchos Ashlanders estarían dispuestos a dar sus vidas para ganar tal guerra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17235143183169831218",
+    "prev_id": "2428531902312594902",
+    "next_id": "18930189101305619139",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ashlanders creen vergonzoso atacar a personas desarmadas, pero matarán sin vacilación a una persona armada que les ofenda a ellos o las leyes de su clan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18930189101305619139",
+    "prev_id": "17235143183169831218",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de los Ashlanders desean a todos los forasteros y sus falsos dioses fuera de Morrowind. Al menos, los Ashlanders desean que los demonios forasteros les dejen en paz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout ; savant; bard; bookseller;"
+  }
+]

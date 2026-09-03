@@ -1,0 +1,4407 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Mevel Fererus: Mercader",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 9162,
+        "id": "ordinator stationary",
+        "temporary": false,
+        "translation": [
+          4679.3247,
+          4864.5737,
+          13065.72
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.341593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9163,
+        "id": "mevel fererus",
+        "temporary": false,
+        "translation": [
+          4719.591,
+          4490.3994,
+          13065.798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.958185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9164,
+        "id": "in_v_s_trapdoor_02",
+        "temporary": false,
+        "translation": [
+          -765.41394,
+          4419.466,
+          13184.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            4803.8794,
+            4371.2734,
+            13146.692
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Vivec, Mevel Fererus: Mercader"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9165,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          4416.0,
+          4960.0,
+          13056.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -158.59286,
+            609.5634,
+            -1741.0673
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Plaza de San Delyn"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9166,
+        "id": "in_v_s_trapdoor_01",
+        "temporary": false,
+        "translation": [
+          4864.0,
+          4384.0,
+          13054.275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -856.6488,
+            4412.0386,
+            13021.449
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Vivec, Mevel Fererus: Mercader"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9167,
+        "id": "active_de_r_bed_06",
+        "temporary": true,
+        "translation": [
+          -1269.5143,
+          4581.607,
+          12958.94
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9168,
+        "id": "de_r_closet_01_mcloth03",
+        "temporary": true,
+        "translation": [
+          -1018.0434,
+          4643.808,
+          13007.775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9169,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -981.58,
+          4487.9346,
+          13098.385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9170,
+        "id": "de_r_drawers_01_miscblu",
+        "temporary": true,
+        "translation": [
+          -1250.7599,
+          4306.625,
+          12976.67
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9171,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -851.3573,
+          4298.8633,
+          13022.471
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707967
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9172,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -857.4935,
+          4296.908,
+          13020.971
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707967
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9173,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -863.7538,
+          4299.1255,
+          13020.971
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707967
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9174,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          -870.2919,
+          4305.5474,
+          13020.071
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707967
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9175,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -907.1981,
+          4298.5503,
+          13008.6
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9707963
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9176,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -907.73425,
+          4297.5415,
+          13060.271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9177,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -960.771,
+          4299.7617,
+          13053.663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9178,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -982.538,
+          4297.6143,
+          13003.968
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9179,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -957.9741,
+          4298.276,
+          13003.968
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9180,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -874.27185,
+          4295.711,
+          12963.561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9181,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -937.1035,
+          4293.9795,
+          12955.931
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831875
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9182,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -993.8105,
+          4296.804,
+          12974.536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9183,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          -802.6835,
+          4618.7856,
+          12987.248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9184,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          -742.35095,
+          4565.686,
+          12987.248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9185,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          -742.5023,
+          4629.331,
+          12989.439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2999997
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9186,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -733.3856,
+          4627.2246,
+          13005.201
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5000005
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9187,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -753.4354,
+          4640.0444,
+          12991.794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5000005
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9188,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -751.786,
+          4627.508,
+          12991.794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9189,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -756.9994,
+          4561.0454,
+          12986.104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831854
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9190,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -725.75183,
+          4571.209,
+          12986.309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831854
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9191,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -729.10144,
+          4572.414,
+          12985.965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831854
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9192,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -806.20154,
+          4604.73,
+          12985.863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000067
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9193,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -809.14685,
+          4602.731,
+          12986.155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000067
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9194,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -798.97546,
+          4633.975,
+          12986.104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000067
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9195,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          -742.82556,
+          4565.2646,
+          12989.809
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9196,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          -778.85095,
+          4619.794,
+          12988.189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9197,
+        "id": "light_de_candle_05_64",
+        "temporary": true,
+        "translation": [
+          -742.7831,
+          4593.904,
+          12996.512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983184
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9198,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -1235.4008,
+          4652.004,
+          12986.485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831855
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9199,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -1299.4814,
+          4651.896,
+          12986.485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9200,
+        "id": "iron dagger",
+        "temporary": true,
+        "translation": [
+          4424.82,
+          4609.698,
+          13132.558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "mevel fererus",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9201,
+        "id": "iron longsword",
+        "temporary": true,
+        "translation": [
+          4417.457,
+          4621.092,
+          13132.41
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "mevel fererus",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9202,
+        "id": "iron shortsword",
+        "temporary": true,
+        "translation": [
+          4419.775,
+          4652.042,
+          13132.459
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "mevel fererus",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9203,
+        "id": "iron war axe",
+        "temporary": true,
+        "translation": [
+          4420.954,
+          4683.404,
+          13133.452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "mevel fererus",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9204,
+        "id": "netch_leather_cuirass",
+        "temporary": true,
+        "translation": [
+          4427.1255,
+          4707.157,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9205,
+        "id": "netch_leather_helm",
+        "temporary": true,
+        "translation": [
+          4430.6875,
+          4620.6685,
+          13090.273
+        ],
+        "rotation": [
+          0.0,
+          0.48539808,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9206,
+        "id": "netch_leather_shield",
+        "temporary": true,
+        "translation": [
+          4428.5317,
+          4598.1987,
+          13086.361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9207,
+        "id": "netch_leather_helm",
+        "temporary": true,
+        "translation": [
+          4430.6655,
+          4643.661,
+          13090.273
+        ],
+        "rotation": [
+          0.0,
+          0.48539808,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9208,
+        "id": "netch_leather_cuirass",
+        "temporary": true,
+        "translation": [
+          4427.658,
+          4673.424,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9209,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          4277.865,
+          4606.4224,
+          13134.295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9210,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          4277.4863,
+          4579.231,
+          13134.295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9211,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          4277.865,
+          4606.4224,
+          13133.536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9212,
+        "id": "misc_com_plate_03",
+        "temporary": true,
+        "translation": [
+          4277.4863,
+          4579.231,
+          13133.536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9213,
+        "id": "misc_com_plate_05",
+        "temporary": true,
+        "translation": [
+          4277.549,
+          4637.349,
+          13134.295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8933615
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9214,
+        "id": "misc_com_plate_05",
+        "temporary": true,
+        "translation": [
+          4277.5474,
+          4663.1553,
+          13134.295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.222565
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9215,
+        "id": "misc_com_plate_05",
+        "temporary": true,
+        "translation": [
+          4277.5474,
+          4663.1553,
+          13133.536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9216,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          4280.1436,
+          4673.478,
+          13183.338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9217,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          4277.951,
+          4710.574,
+          13183.338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9218,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          4277.782,
+          4600.2607,
+          13183.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9219,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          4278.1826,
+          4638.0513,
+          13183.152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9220,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          4287.602,
+          4720.7173,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9221,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          4271.986,
+          4720.143,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9222,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          4287.85,
+          4703.6157,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4504442
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9223,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          4272.036,
+          4704.243,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5336292
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9224,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          4286.8794,
+          4687.608,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.266371
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9225,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          4271.263,
+          4687.0337,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9226,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          4287.8545,
+          4668.4214,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9227,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          4271.0796,
+          4667.885,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9228,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          4287.068,
+          4652.176,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8663711
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9229,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          4270.293,
+          4651.639,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9230,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          4286.126,
+          4635.2075,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9231,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          4269.351,
+          4634.671,
+          13083.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.28318518
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9232,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          4278.653,
+          4583.027,
+          13084.861
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.583186
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9233,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          4279.023,
+          4617.301,
+          13084.861
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4336296
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9234,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          4278.67,
+          4600.575,
+          13084.861
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7663713
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9235,
+        "id": "de_r_chest_01_gold1",
+        "temporary": true,
+        "translation": [
+          4808.208,
+          4515.978,
+          13078.613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9236,
+        "id": "common_pants_01",
+        "temporary": true,
+        "translation": [
+          4125.882,
+          4572.5146,
+          13131.964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9237,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          4125.616,
+          4593.085,
+          13131.964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9238,
+        "id": "common_pants_03",
+        "temporary": true,
+        "translation": [
+          4123.7407,
+          4618.1367,
+          13131.265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9239,
+        "id": "common_pants_04",
+        "temporary": true,
+        "translation": [
+          4126.074,
+          4636.9463,
+          13131.964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9240,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          4126.164,
+          4660.5957,
+          13131.964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9241,
+        "id": "common_shirt_02",
+        "temporary": true,
+        "translation": [
+          4125.726,
+          4682.9297,
+          13131.964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9242,
+        "id": "common_shirt_03",
+        "temporary": true,
+        "translation": [
+          4125.068,
+          4704.876,
+          13131.265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9243,
+        "id": "common_shoes_04",
+        "temporary": true,
+        "translation": [
+          4126.861,
+          4626.4272,
+          13083.949
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9244,
+        "id": "common_shoes_05",
+        "temporary": true,
+        "translation": [
+          4126.737,
+          4599.823,
+          13084.091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9245,
+        "id": "common_shoes_03",
+        "temporary": true,
+        "translation": [
+          4128.0977,
+          4575.943,
+          13083.975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9246,
+        "id": "common_skirt_01",
+        "temporary": true,
+        "translation": [
+          4127.758,
+          4649.803,
+          13082.793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9247,
+        "id": "common_skirt_02",
+        "temporary": true,
+        "translation": [
+          4126.6167,
+          4673.1665,
+          13083.927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9248,
+        "id": "common_skirt_03",
+        "temporary": true,
+        "translation": [
+          4127.492,
+          4696.728,
+          13083.927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9249,
+        "id": "common_skirt_05",
+        "temporary": true,
+        "translation": [
+          4126.4595,
+          4721.2227,
+          13083.927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9250,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4271.8125,
+          4693.4624,
+          13138.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9251,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4271.6304,
+          4724.906,
+          13138.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9252,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4284.846,
+          4724.2207,
+          13138.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9253,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4284.998,
+          4714.067,
+          13138.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9254,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4271.6772,
+          4714.5444,
+          13138.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9255,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4272.1396,
+          4704.423,
+          13138.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9256,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4284.544,
+          4704.2183,
+          13138.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9257,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4284.946,
+          4693.8384,
+          13138.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9258,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4830.342,
+          4263.9985,
+          13099.752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5853983
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9259,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4875.6836,
+          4263.1997,
+          13099.752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7853984
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9260,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4853.0034,
+          4263.807,
+          13099.752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6853983
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9261,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          4806.4062,
+          4263.2295,
+          13137.952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.666371
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9262,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          4871.1553,
+          4262.1523,
+          13137.952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3159263
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9263,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          4839.4624,
+          4263.2417,
+          13137.952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7327412
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9264,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          4762.7046,
+          4260.0566,
+          13145.8545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9265,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          4781.2437,
+          4259.1597,
+          13145.8545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9266,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          4723.995,
+          4263.047,
+          13131.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2342424
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9267,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          4742.5933,
+          4262.848,
+          13131.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.266371
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9268,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4809.322,
+          4255.8076,
+          13100.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1495557
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9269,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4809.6045,
+          4271.9365,
+          13100.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9270,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4797.52,
+          4256.491,
+          13100.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7663713
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9271,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4797.8027,
+          4272.62,
+          13100.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8168145
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9272,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4785.222,
+          4256.271,
+          13100.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9273,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4706.0107,
+          4568.7783,
+          13137.924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.166815
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9274,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4772.981,
+          4255.837,
+          13100.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5663705
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9275,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4759.544,
+          4255.9326,
+          13100.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9276,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4759.8267,
+          4272.0615,
+          13100.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0168147
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9277,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          4767.4414,
+          4265.3164,
+          13188.043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831854
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9278,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          4730.825,
+          4265.9204,
+          13188.043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.783186
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9279,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          4844.687,
+          4264.067,
+          13188.043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.666863
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9280,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          4805.7124,
+          4264.509,
+          13188.043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999992
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9281,
+        "id": "in_velothismall_room_12",
+        "temporary": true,
+        "translation": [
+          4480.0,
+          4704.0,
+          13184.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9282,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          4480.0005,
+          4960.0,
+          13056.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9283,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          4800.5317,
+          4263.581,
+          13136.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9284,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          4126.317,
+          4645.0522,
+          13136.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9285,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          4278.25,
+          4647.283,
+          13136.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9286,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          4429.85,
+          4642.983,
+          13136.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9287,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -765.41394,
+          4355.466,
+          13056.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9288,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -765.41394,
+          4611.4663,
+          13056.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9289,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -1021.414,
+          4355.466,
+          13056.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9290,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -1277.4137,
+          4611.4663,
+          13056.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712388
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9291,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -1277.4147,
+          4355.467,
+          13056.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9292,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -1021.4135,
+          4611.466,
+          13056.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9293,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -1104.5461,
+          4484.4736,
+          12927.044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9294,
+        "id": "in_v_s_int_column_01",
+        "temporary": true,
+        "translation": [
+          -1016.561,
+          4484.3193,
+          13056.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9295,
+        "id": "furn_com_lantern_hook_02",
+        "temporary": true,
+        "translation": [
+          -974.27295,
+          4484.6094,
+          13095.145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9296,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -762.1161,
+          4604.6606,
+          12956.789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.397788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9297,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -726.69666,
+          4511.5405,
+          12971.591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9298,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -866.077,
+          4632.884,
+          12971.591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9299,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -935.7378,
+          4297.9795,
+          13008.368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9300,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          4798.8955,
+          4751.6367,
+          13084.789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9301,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          4754.984,
+          4849.444,
+          13099.591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9302,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          4890.5464,
+          4699.8135,
+          13099.591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9303,
+        "id": "furn_de_rug_01",
+        "temporary": true,
+        "translation": [
+          4480.0,
+          4880.0,
+          13057.537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9304,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          5408.0,
+          4480.0,
+          13152.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9305,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          4662.909,
+          4557.042,
+          13149.909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9306,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          4280.433,
+          4396.6895,
+          13196.655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.508185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9307,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          4351.574,
+          4875.3286,
+          13190.841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.508185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9308,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          4640.0,
+          4512.0,
+          13088.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9309,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          4832.0,
+          4576.0,
+          13088.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9310,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          4768.0,
+          4576.0,
+          13088.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9311,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          4640.0,
+          4448.0,
+          13088.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9312,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          4704.0,
+          4576.0,
+          13088.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9313,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          4640.0,
+          4576.0,
+          13088.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9314,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          4896.0,
+          4576.0,
+          13088.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9315,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          4315.8193,
+          4416.6123,
+          13051.627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.9200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9316,
+        "id": "furn_de_tapestry_08",
+        "temporary": true,
+        "translation": [
+          4630.896,
+          4228.1055,
+          13279.439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9317,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          4498.3765,
+          4225.5425,
+          13284.226
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9318,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          4371.593,
+          4223.13,
+          13270.727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9319,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          4848.71,
+          4829.612,
+          13278.598
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9123898
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9320,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          4107.51,
+          4222.2827,
+          13276.542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9321,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          4372.3735,
+          4277.2515,
+          13112.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9322,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          4264.029,
+          4270.0767,
+          13097.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.758185
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9323,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          4477.6084,
+          4266.8755,
+          13100.151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9324,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          4318.9355,
+          4270.943,
+          13112.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9325,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          4424.4653,
+          4270.176,
+          13097.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000005
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9326,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4887.337,
+          4527.2793,
+          13075.583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7581842
+        ],
+        "scale": 1.01,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9327,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4454.707,
+          4306.9404,
+          13081.681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9328,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4300.678,
+          4319.9663,
+          13140.133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.62500006
+        ],
+        "scale": 0.86,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9329,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4401.7944,
+          4304.603,
+          13081.681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.975
+        ],
+        "scale": 1.0500001,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9330,
+        "id": "crate_01_mevelfererus",
+        "temporary": true,
+        "translation": [
+          4197.254,
+          4287.026,
+          13089.542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9331,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          4130.82,
+          4284.396,
+          13089.542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9332,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          4163.495,
+          4281.3154,
+          13153.687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9333,
+        "id": "crate_01_armorbonemold_",
+        "temporary": true,
+        "translation": [
+          4050.8296,
+          4385.2637,
+          13088.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9334,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          4286.1963,
+          4330.857,
+          13088.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2331853
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9335,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          4050.9658,
+          4457.986,
+          13088.179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.158185
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9336,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4106.2305,
+          4767.667,
+          13078.337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5750004
+        ],
+        "scale": 1.0300001,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9337,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4272.4453,
+          4330.9014,
+          13132.186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9
+        ],
+        "scale": 0.77000004,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9338,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4271.1094,
+          4333.347,
+          13124.435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ],
+        "scale": 0.77000004,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9339,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4053.2173,
+          4304.303,
+          13107.93
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.125
+        ],
+        "scale": 1.4300001,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9340,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4208.9478,
+          4866.357,
+          13091.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9341,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4612.702,
+          4269.169,
+          13091.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1250002
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9342,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4043.3936,
+          4518.527,
+          13091.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.44999978
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9343,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4342.0776,
+          4303.1123,
+          13081.681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9344,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4220.445,
+          4350.7256,
+          13081.681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6331854
+        ],
+        "scale": 1.44,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9345,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4040.0938,
+          4577.584,
+          13091.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4499998
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9346,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4166.92,
+          4838.5024,
+          13091.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.125
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9347,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4114.5513,
+          4414.528,
+          13081.681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3249999
+        ],
+        "scale": 1.44,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9348,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4137.078,
+          4801.7236,
+          13076.972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.325
+        ],
+        "scale": 1.32,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9349,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          4000.3123,
+          4527.6562,
+          13277.451
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.55
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9350,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          4051.2786,
+          4750.7725,
+          13277.792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1249995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9351,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          4238.816,
+          4226.0205,
+          13278.598
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9352,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          4616.423,
+          4882.534,
+          13190.841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.508185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9353,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4126.23,
+          4354.4727,
+          13091.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9354,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4919.1094,
+          4466.804,
+          13091.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.425
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9355,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4519.3496,
+          4261.4844,
+          13081.681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "scale": 1.0500001,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9356,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4667.4316,
+          4272.171,
+          13091.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3500001
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9357,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4922.423,
+          4517.183,
+          13091.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.875
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9358,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4635.418,
+          4294.1255,
+          13079.63
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ],
+        "scale": 1.01,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9359,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4893.378,
+          4487.165,
+          13075.583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.458185
+        ],
+        "scale": 1.01,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9360,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          4785.505,
+          4272.4,
+          13100.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7168148
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9361,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          4693.0835,
+          4580.7764,
+          13127.178
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3331857
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9362,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -1345.5427,
+          4409.7744,
+          12960.147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.525
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9363,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -1335.8704,
+          4358.9204,
+          12960.147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9364,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          4297.7046,
+          4921.083,
+          13216.25
+        ],
+        "rotation": [
+          5.783185,
+          0.0,
+          4.6123886
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9365,
+        "id": "iron broadsword",
+        "temporary": true,
+        "translation": [
+          4419.725,
+          4566.235,
+          13133.205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "mevel fererus",
+        "health_left": 600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9366,
+        "id": "de_r_chest_01_mcloth2",
+        "temporary": true,
+        "translation": [
+          -1268.2565,
+          4449.0537,
+          12950.613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9367,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          4958.6025,
+          4402.3203,
+          13278.598
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9368,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          4815.812,
+          4766.065,
+          13134.381
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9369,
+        "id": "misc_clothbolt_01",
+        "temporary": true,
+        "translation": [
+          4793.9614,
+          4719.1113,
+          13119.994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000131
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9370,
+        "id": "misc_clothbolt_02",
+        "temporary": true,
+        "translation": [
+          4808.869,
+          4732.96,
+          13119.994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999933
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9371,
+        "id": "misc_clothbolt_03",
+        "temporary": true,
+        "translation": [
+          4799.248,
+          4724.746,
+          13132.449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9372,
+        "id": "misc_shears_01",
+        "temporary": true,
+        "translation": [
+          4768.546,
+          4751.487,
+          13114.176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 1.7300001,
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9373,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          4896.587,
+          4582.1357,
+          13175.333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "scale": 1.32
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9374,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          4900.608,
+          4579.1074,
+          13120.899
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9375,
+        "id": "light_de_lamp_06_128",
+        "temporary": true,
+        "translation": [
+          -1165.5222,
+          4655.7124,
+          13064.235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7249986
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9376,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -670.9908,
+          4374.7793,
+          13154.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9377,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -820.8519,
+          4258.7314,
+          13154.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9378,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -1247.5812,
+          4258.7314,
+          13154.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9379,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -1371.8308,
+          4388.71,
+          13154.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9380,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -1247.5812,
+          4708.4824,
+          13154.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9381,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -1371.8308,
+          4564.079,
+          13154.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9382,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -820.8519,
+          4708.4824,
+          13154.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9383,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -670.9908,
+          4580.9937,
+          13154.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9384,
+        "id": "misc_de_lute_01",
+        "temporary": true,
+        "translation": [
+          -1262.8448,
+          4302.841,
+          13025.405
+        ],
+        "rotation": [
+          0.0,
+          0.10000002,
+          4.912389
+        ],
+        "owner": "mevel fererus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9385,
+        "id": "light_de_candle_05_64",
+        "temporary": true,
+        "translation": [
+          -1198.9939,
+          4301.6807,
+          13036.168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "mevel fererus",
+        "health_left": 1123024896,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Mevel Fererus: Mercader",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 22
+    },
+    "points": [
+      {
+        "location": [
+          4203,
+          4492,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4192,
+          4728,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4352,
+          4453,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4357,
+          4807,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4501,
+          4429,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4514,
+          4607,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4509,
+          4752,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4484,
+          4879,
+          13058
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4858,
+          4365,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4615,
+          4668,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4640,
+          4801,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4606,
+          4364,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4700,
+          4668,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4353,
+          4653,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4251,
+          4816,
+          13056
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1111,
+          4389,
+          12928
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1120,
+          4541,
+          12931
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -903,
+          4387,
+          12928
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -797,
+          4387,
+          12928
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -836,
+          4508,
+          12928
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -937,
+          4561,
+          12928
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1260,
+          4384,
+          12928
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYVQMAcoUMEVCHLgcwMzMRL4I3oI2vvkYpZ8099xc4u+DtgBOiiJdkIKMUIk8/xc1CPz9ersKHDwIWACDLUPlWMhsqv6t8T5blDvmCrDOZndjIzXwgs6uyDEXgZr6Zme3M8qj8nsrCS/5g4AEgAQ=="
+  }
+]

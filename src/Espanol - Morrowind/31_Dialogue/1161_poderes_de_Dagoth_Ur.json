@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "poderes de Dagoth Ur",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "946308735915506",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es capaz de meter su mente en los sueños de víctimas susceptibles a grandes distancias. Las víctimas acaban o convencidas por sus coerciones o locas. También parece casi invulnerable al daño físico y mágico. Su carne, y la carne de sus seguidores, evoluciona hacia una forma mutable y mágica. Dagoth Ur y sus rangos más altos pueden controlar las manifestaciones deformadas de su carne; los rangos más bajos pierden el control de sus cuerpos y se convierten en monstruos corprus sin discernimiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50;"
+  }
+]

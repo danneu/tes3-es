@@ -1,0 +1,3040 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tureynulal, Librería de Kagrenac",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        663080,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        20,
+        10,
+        0
+      ],
+      "fog_color": [
+        40,
+        30,
+        10,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 35882,
+        "id": "dagoth molos",
+        "temporary": false,
+        "translation": [
+          -246.21988,
+          -1221.9203,
+          -186.19836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35883,
+        "id": "dagoth tureynul",
+        "temporary": false,
+        "translation": [
+          20.310778,
+          -2078.873,
+          -186.1317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35884,
+        "id": "skeleton hero dead",
+        "temporary": false,
+        "translation": [
+          -655.85516,
+          -558.5408,
+          -376.64777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.950444
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35885,
+        "id": "bk_galur_rithari's_papers",
+        "temporary": false,
+        "translation": [
+          -618.2595,
+          -1700.3134,
+          -155.74905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35886,
+        "id": "door_dwrv_load00",
+        "temporary": false,
+        "translation": [
+          -256.0,
+          160.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            33527.402,
+            74814.16,
+            14975.295
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.600467
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35887,
+        "id": "door_dwrv_loadup00",
+        "temporary": false,
+        "translation": [
+          -624.0,
+          -256.0,
+          256.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            57.785,
+            65.67,
+            89.211
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.9269907
+          ],
+          "cell": "Tureynulal, Ojo de Duggan"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35888,
+        "id": "door_dwrv_loadup00",
+        "temporary": false,
+        "translation": [
+          128.0,
+          -256.0,
+          256.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            45.115,
+            50.14,
+            209.993
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.9269907
+          ],
+          "cell": "Tureynulal, Ojo de Thom Wye"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35889,
+        "id": "door_dwrv_loaddown00",
+        "temporary": false,
+        "translation": [
+          -1016.0,
+          -512.0,
+          -368.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            9.0,
+            -258.0,
+            113.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Tureynulal, Vejiga de Clovis"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35890,
+        "id": "door_dwrv_loaddown00",
+        "temporary": false,
+        "translation": [
+          504.0,
+          -512.0,
+          -368.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            1260.0,
+            -260.0,
+            133.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Tureynulal, Vejiga de Clovis"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35891,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          -1.5328522,
+          -1682.598,
+          -129.06442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35892,
+        "id": "door_dwrv_inner00",
+        "temporary": true,
+        "translation": [
+          -368.0,
+          -480.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35893,
+        "id": "door_dwrv_inner00",
+        "temporary": true,
+        "translation": [
+          -480.0,
+          -368.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35894,
+        "id": "door_dwrv_inner00",
+        "temporary": true,
+        "translation": [
+          -480.0,
+          -144.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35895,
+        "id": "door_dwrv_inner00",
+        "temporary": true,
+        "translation": [
+          -32.0,
+          -144.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35896,
+        "id": "door_dwrv_inner00",
+        "temporary": true,
+        "translation": [
+          -32.0,
+          -368.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35897,
+        "id": "door_dwrv_inner00",
+        "temporary": true,
+        "translation": [
+          -144.0,
+          -480.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35898,
+        "id": "door_dwrv_inner00",
+        "temporary": true,
+        "translation": [
+          -144.0,
+          -1568.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35899,
+        "id": "door_dwrv_inner00",
+        "temporary": true,
+        "translation": [
+          -368.0,
+          -1568.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35900,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -1544.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35901,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          136.0,
+          224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35902,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -504.0,
+          224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35903,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          -456.0,
+          -256.0,
+          224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35904,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          -56.0,
+          -256.0,
+          224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35905,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          -1136.0,
+          -512.0,
+          -208.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35906,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          624.0,
+          -512.0,
+          -208.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35907,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -1592.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35908,
+        "id": "light_6th_candle_02",
+        "temporary": true,
+        "translation": [
+          -5.6050873,
+          -1707.1697,
+          -100.18537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35909,
+        "id": "light_6th_candle_03",
+        "temporary": true,
+        "translation": [
+          -725.14166,
+          -1828.4459,
+          -51.129917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3663707
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35910,
+        "id": "light_6th_candle_04",
+        "temporary": true,
+        "translation": [
+          -254.75143,
+          -2227.6914,
+          -97.736946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.14955562
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35911,
+        "id": "light_6th_candle_05",
+        "temporary": true,
+        "translation": [
+          -722.077,
+          -2197.899,
+          -54.319
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831609
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35912,
+        "id": "bk_6thhouseravings",
+        "temporary": true,
+        "translation": [
+          -22.238693,
+          -1730.1256,
+          -134.2944
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35913,
+        "id": "bk_BlasphemousRevenants",
+        "temporary": true,
+        "translation": [
+          47.53383,
+          -1724.6338,
+          -131.01425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35914,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          216.64703,
+          -1952.5093,
+          -69.00156
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35915,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          221.34607,
+          -1958.5347,
+          -69.05043
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35916,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          215.34055,
+          -1964.7979,
+          -67.71097
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35917,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          209.84814,
+          -1971.3484,
+          -69.377525
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35918,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          213.93509,
+          -1977.5774,
+          -62.773884
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35919,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          214.96954,
+          -1983.7825,
+          -69.66721
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35920,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          209.49002,
+          -1989.6531,
+          -63.071247
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35921,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          198.27646,
+          -1995.97,
+          -70.868256
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35922,
+        "id": "bk_BiographyBarenziah1",
+        "temporary": true,
+        "translation": [
+          209.42734,
+          -2014.4668,
+          -68.05535
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35923,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          216.38962,
+          -1943.6768,
+          -80.56916
+        ],
+        "rotation": [
+          6.2831855,
+          5.4977875,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35924,
+        "id": "bk_BiographyBarenziah2",
+        "temporary": true,
+        "translation": [
+          212.96747,
+          -2020.446,
+          -68.04883
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35925,
+        "id": "bk_BiographyBarenziah3",
+        "temporary": true,
+        "translation": [
+          201.14545,
+          -2026.699,
+          -67.95854
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35926,
+        "id": "bk_BlasphemousRevenants",
+        "temporary": true,
+        "translation": [
+          203.24152,
+          -2033.1201,
+          -117.9354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.941593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35927,
+        "id": "bk_BookDawnAndDusk",
+        "temporary": true,
+        "translation": [
+          215.69205,
+          -1964.956,
+          -119.53449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35928,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          211.46844,
+          -2033.2363,
+          -68.79391
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35929,
+        "id": "bk_BookOfLifeAndService",
+        "temporary": true,
+        "translation": [
+          208.36322,
+          -2039.7075,
+          -68.658394
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35930,
+        "id": "bk_BookOfRestAndEndings",
+        "temporary": true,
+        "translation": [
+          218.17181,
+          -2046.0134,
+          -67.53829
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35931,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          207.69708,
+          -2052.06,
+          -63.158783
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35932,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          208.95099,
+          -2227.9968,
+          -81.436775
+        ],
+        "rotation": [
+          6.2831855,
+          5.497787,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35933,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          204.02298,
+          -2005.1934,
+          -81.739555
+        ],
+        "rotation": [
+          6.2831855,
+          5.4977875,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35934,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          205.81757,
+          -2061.156,
+          -81.24445
+        ],
+        "rotation": [
+          6.2831855,
+          5.4977875,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35935,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          209.31299,
+          -2119.6035,
+          -62.320217
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35936,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          214.8241,
+          -2125.6362,
+          -62.25446
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35937,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          211.71204,
+          -2131.5676,
+          -62.258797
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35938,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          211.59476,
+          -2187.2166,
+          -70.343636
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35939,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          209.4866,
+          -2111.0527,
+          -80.692406
+        ],
+        "rotation": [
+          6.2831855,
+          5.4977875,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35940,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          212.18466,
+          -2194.3328,
+          -71.41268
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35941,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          214.7898,
+          -2200.4607,
+          -71.38564
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35942,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          208.0181,
+          -2206.7505,
+          -71.33007
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35943,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          206.58893,
+          -2212.8044,
+          -71.218056
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35944,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          210.1018,
+          -2219.053,
+          -71.022606
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35945,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          -726.48065,
+          -2158.4036,
+          -81.352486
+        ],
+        "rotation": [
+          0.0,
+          0.7853982,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35946,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          212.4006,
+          -2178.4497,
+          -81.66611
+        ],
+        "rotation": [
+          6.2831855,
+          5.497787,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35947,
+        "id": "bk_darkestdarkness",
+        "temporary": true,
+        "translation": [
+          -727.15155,
+          -2168.7112,
+          -56.805737
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35948,
+        "id": "bk_DoorsOfTheSpirit",
+        "temporary": true,
+        "translation": [
+          -731.62317,
+          -2183.896,
+          -119.41188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.512389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35949,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          -723.6847,
+          -2178.915,
+          -80.720726
+        ],
+        "rotation": [
+          0.0,
+          0.7853982,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35950,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -727.5708,
+          -2149.853,
+          -67.533745
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35951,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -717.78577,
+          -2134.65,
+          -71.41945
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35952,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -721.18616,
+          -2141.9138,
+          -74.22804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35953,
+        "id": "bk_fivesongsofkingwulfharth",
+        "temporary": true,
+        "translation": [
+          -720.563,
+          -2128.359,
+          -63.805843
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35954,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          -724.0335,
+          -2121.788,
+          -67.95813
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35955,
+        "id": "bk_HomiliesOfBlessedAlmalexia",
+        "temporary": true,
+        "translation": [
+          -728.29816,
+          -1921.8647,
+          -118.70445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35956,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -726.1257,
+          -1933.7036,
+          -69.00245
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35957,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          -554.6974,
+          -1703.8145,
+          -81.88827
+        ],
+        "rotation": [
+          0.7853982,
+          6.2831855,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35958,
+        "id": "bk_HouseOfTroubles_o",
+        "temporary": true,
+        "translation": [
+          -727.4073,
+          -1845.1687,
+          -118.17041
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35959,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -735.3347,
+          -1927.2661,
+          -69.962166
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35960,
+        "id": "bk_istunondescosmology",
+        "temporary": true,
+        "translation": [
+          -732.5218,
+          -1921.3604,
+          -70.09411
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35961,
+        "id": "bk_LegendaryScourge",
+        "temporary": true,
+        "translation": [
+          -732.4065,
+          -1915.2201,
+          -69.342964
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35962,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          -721.9814,
+          -1909.2045,
+          -70.38728
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35963,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -730.6336,
+          -1903.0488,
+          -69.63629
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35964,
+        "id": "bk_MixedUnitTactics",
+        "temporary": true,
+        "translation": [
+          -723.08295,
+          -1885.85,
+          -70.9488
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35965,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          -728.8437,
+          -1942.3442,
+          -80.58578
+        ],
+        "rotation": [
+          0.0,
+          0.7853982,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35966,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -732.2499,
+          -1879.4504,
+          -63.456303
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35967,
+        "id": "bk_Mysticism",
+        "temporary": true,
+        "translation": [
+          -726.47284,
+          -1873.6652,
+          -63.597115
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35968,
+        "id": "bk_nchunaksfireandfaith",
+        "temporary": true,
+        "translation": [
+          -730.0483,
+          -1867.4166,
+          -63.7464
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35969,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          -728.8438,
+          -1894.263,
+          -81.37206
+        ],
+        "rotation": [
+          0.0,
+          0.7853982,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35970,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          -730.36053,
+          -1858.7251,
+          -81.97968
+        ],
+        "rotation": [
+          0.0,
+          0.7853982,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35971,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          -622.0001,
+          -1703.6562,
+          -67.54794
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35972,
+        "id": "bk_OriginOfTheMagesGuild",
+        "temporary": true,
+        "translation": [
+          -615.79126,
+          -1702.4569,
+          -69.91044
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35973,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          -609.7273,
+          -1698.5251,
+          -67.52823
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35974,
+        "id": "bk_PigChildren",
+        "temporary": true,
+        "translation": [
+          -603.4977,
+          -1701.4779,
+          -62.43421
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35975,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          -595.5566,
+          -1702.6628,
+          -56.731102
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35976,
+        "id": "bk_RealBarenziah1",
+        "temporary": true,
+        "translation": [
+          -587.2394,
+          -1702.0969,
+          -62.83234
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35977,
+        "id": "bk_realbarenziah2",
+        "temporary": true,
+        "translation": [
+          -580.94165,
+          -1696.0901,
+          -62.970848
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35978,
+        "id": "bk_realbarenziah3",
+        "temporary": true,
+        "translation": [
+          -575.3667,
+          -1709.8738,
+          -63.118645
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35979,
+        "id": "bk_realbarenziah4",
+        "temporary": true,
+        "translation": [
+          -569.1301,
+          -1704.6554,
+          -63.263344
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35980,
+        "id": "bk_RealBarenziah5",
+        "temporary": true,
+        "translation": [
+          -563.06836,
+          -1710.9152,
+          -63.41532
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35981,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          -630.61926,
+          -1702.5658,
+          -80.68079
+        ],
+        "rotation": [
+          0.7853982,
+          6.2831855,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35982,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -546.5325,
+          -1706.9008,
+          -68.05475
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35983,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -538.8519,
+          -1702.0682,
+          -57.782925
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35984,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -530.85205,
+          -1709.282,
+          -71.14825
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35985,
+        "id": "bk_tamrielicreligions",
+        "temporary": true,
+        "translation": [
+          -524.6511,
+          -1710.1343,
+          -71.12281
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35986,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -518.3392,
+          -1706.281,
+          -68.49472
+        ],
+        "rotation": [
+          4.712389,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35987,
+        "id": "bk_truenatureoforcs",
+        "temporary": true,
+        "translation": [
+          -501.78455,
+          -1709.2677,
+          -66.955315
+        ],
+        "rotation": [
+          4.712389,
+          3.926991,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35988,
+        "id": "bk_vampiresofvvardenfell1",
+        "temporary": true,
+        "translation": [
+          -610.95166,
+          -1701.3378,
+          -119.8216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35989,
+        "id": "bk_vampiresofvvardenfell2",
+        "temporary": true,
+        "translation": [
+          -560.7998,
+          -1705.236,
+          -119.04922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35990,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          -734.90765,
+          -1920.5078,
+          -155.31718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35991,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -731.44946,
+          -1857.116,
+          -156.02359
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35992,
+        "id": "bk_wildelves",
+        "temporary": true,
+        "translation": [
+          -733.3815,
+          -2162.8833,
+          -155.39
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35993,
+        "id": "BookSkill_Alchemy5",
+        "temporary": true,
+        "translation": [
+          -722.596,
+          -2104.7388,
+          -155.0698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35994,
+        "id": "BookSkill_Athletics5",
+        "temporary": true,
+        "translation": [
+          211.26877,
+          -2136.185,
+          -119.84176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35995,
+        "id": "BookSkill_Blunt Weapon4",
+        "temporary": true,
+        "translation": [
+          215.39795,
+          -2216.9568,
+          -156.08102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35996,
+        "id": "BookSkill_Medium Armor3",
+        "temporary": true,
+        "translation": [
+          217.52737,
+          -1985.6765,
+          -154.56497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35997,
+        "id": "glass_greaves",
+        "temporary": true,
+        "translation": [
+          217.22162,
+          -2191.6687,
+          -122.91896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35998,
+        "id": "mole_crab_helm",
+        "temporary": true,
+        "translation": [
+          197.5683,
+          -2134.2068,
+          -151.70352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35999,
+        "id": "p_fortify_agility_s",
+        "temporary": true,
+        "translation": [
+          -555.115,
+          -1705.4921,
+          -144.57402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36000,
+        "id": "p_jump_q",
+        "temporary": true,
+        "translation": [
+          -508.62744,
+          -1707.6366,
+          -107.0358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36001,
+        "id": "dwrv_desk_tureynul",
+        "temporary": true,
+        "translation": [
+          -29.925003,
+          -2259.979,
+          -130.517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0839968
+        ],
+        "lock_level": 28,
+        "key": "key_tureynul",
+        "trap": "dread curse: intelligence"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36002,
+        "id": "light_6th_candle_04",
+        "temporary": true,
+        "translation": [
+          -20.770264,
+          -2277.4543,
+          -37.25831
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8159266
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36003,
+        "id": "BookSkill_Block4",
+        "temporary": true,
+        "translation": [
+          -9.284927,
+          -2256.0947,
+          -107.38643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36004,
+        "id": "in_dwrv_corr1_00",
+        "temporary": true,
+        "translation": [
+          -960.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36005,
+        "id": "in_dwrv_corr4_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -1152.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36006,
+        "id": "in_dwrv_corr1_00",
+        "temporary": true,
+        "translation": [
+          448.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36007,
+        "id": "in_dwrv_corr2_04",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -1472.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36008,
+        "id": "in_dwrv_corr2_01",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          -832.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36009,
+        "id": "in_dwrv_corr4_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36010,
+        "id": "in_dwrv_corr2_00",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36011,
+        "id": "in_dwrv_corr2_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -832.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36012,
+        "id": "in_dwrv_corr2_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -832.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36013,
+        "id": "in_dwrv_corr4_04",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -1792.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36014,
+        "id": "in_dwrv_corr2_00",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36015,
+        "id": "in_dwrv_corr2_04",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -576.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36016,
+        "id": "in_dwrv_corr2_03",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          -2112.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36017,
+        "id": "in_dwrv_corr2_03",
+        "temporary": true,
+        "translation": [
+          -576.0,
+          -1792.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36018,
+        "id": "in_dwrv_corr2_03",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -1856.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36019,
+        "id": "in_dwrv_corr2_03",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -2176.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36020,
+        "id": "in_dwrv_corr3_02",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -2176.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36021,
+        "id": "in_dwrv_corr2_00",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -1152.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36022,
+        "id": "in_dwrv_corr1_00",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36023,
+        "id": "in_dwrv_corr2_00",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          -1152.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36024,
+        "id": "in_dwrv_corr1_00",
+        "temporary": true,
+        "translation": [
+          -576.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36025,
+        "id": "in_dwrv_doorjam00",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          160.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36026,
+        "id": "in_dwrv_doorjam00",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -480.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36027,
+        "id": "in_dwrv_doorjam00",
+        "temporary": true,
+        "translation": [
+          -480.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36028,
+        "id": "in_dwrv_doorjam00",
+        "temporary": true,
+        "translation": [
+          -32.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36029,
+        "id": "in_dwrv_doorjam00",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -1568.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36030,
+        "id": "furn_dwrv_table20",
+        "temporary": true,
+        "translation": [
+          -262.443,
+          -2227.1672,
+          -160.493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36031,
+        "id": "furn_dwrv_table00",
+        "temporary": true,
+        "translation": [
+          13.9509735,
+          -1715.0333,
+          -163.32492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36032,
+        "id": "furn_dwrv_stool10",
+        "temporary": true,
+        "translation": [
+          3.783799,
+          -1780.2167,
+          -173.8833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.932741
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36033,
+        "id": "furn_dwrv_stool10",
+        "temporary": true,
+        "translation": [
+          107.742004,
+          -1730.0873,
+          -173.8833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1663705
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36034,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          -727.43695,
+          -2129.091,
+          -131.5636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36035,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          214.0476,
+          -2194.8186,
+          -131.5636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36036,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          211.69983,
+          -2018.7751,
+          -131.5636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36037,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          -547.7711,
+          -1703.956,
+          -131.5636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831868
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36038,
+        "id": "furn_dwrv_bookshelf00",
+        "temporary": true,
+        "translation": [
+          -729.1819,
+          -1865.7717,
+          -131.5636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36039,
+        "id": "furn_6th_banner",
+        "temporary": true,
+        "translation": [
+          -256.49957,
+          -2278.4194,
+          -80.76706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831884
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36040,
+        "id": "in_dwrv_corr1_00",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          64.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36041,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -746.5907,
+          67.02777,
+          80.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36042,
+        "id": "Sound_Dwemer_Ruin00",
+        "temporary": true,
+        "translation": [
+          123.71986,
+          -237.54817,
+          256.2716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36043,
+        "id": "Sound_Dwemer_Ruin00",
+        "temporary": true,
+        "translation": [
+          -625.2813,
+          -274.70963,
+          256.8956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36044,
+        "id": "Sound_Dwemer_Ruin00",
+        "temporary": true,
+        "translation": [
+          -1006.09644,
+          -538.7932,
+          -371.13666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36045,
+        "id": "Sound_Dwemer_Ruin00",
+        "temporary": true,
+        "translation": [
+          509.46072,
+          -513.9361,
+          -373.80017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36046,
+        "id": "in_6th_all_lev+2",
+        "temporary": true,
+        "translation": [
+          -262.05264,
+          -282.72662,
+          0.95547485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36047,
+        "id": "in_6th_ash_lev+2",
+        "temporary": true,
+        "translation": [
+          -540.1518,
+          -1989.3937,
+          -191.04453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36048,
+        "id": "light_6th_candle_02",
+        "temporary": true,
+        "translation": [
+          -518.6583,
+          -1712.8865,
+          -124.89284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36049,
+        "id": "Light_De_Lamp_09_Red",
+        "temporary": true,
+        "translation": [
+          206.42041,
+          -1892.8444,
+          -55.69891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36050,
+        "id": "Light_De_Lamp_09_Red",
+        "temporary": true,
+        "translation": [
+          90.955284,
+          -2255.1394,
+          -55.69891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36051,
+        "id": "Light_De_Lamp_09_Red",
+        "temporary": true,
+        "translation": [
+          -474.3993,
+          -2263.324,
+          -55.698925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tureynulal, Librería de Kagrenac",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 22
+    },
+    "points": [
+      {
+        "location": [
+          -837,
+          -513,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -568,
+          -2148,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -578,
+          -1813,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -512,
+          -256,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -256,
+          -2119,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -256,
+          -1792,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -256,
+          -1536,
+          -192
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -256,
+          -1280,
+          -192
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -256,
+          -1024,
+          -192
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -256,
+          -256,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -256,
+          0,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          77,
+          -2146,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          -256,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          307,
+          -505,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -253,
+          -620,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -447,
+          -1143,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -640,
+          -681,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -641,
+          -1002,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          133,
+          -657,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          129,
+          -972,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -56,
+          -1141,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          83,
+          -1898,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYFQMA8oQLEUDlag3DMAy/7gbJJkOZOWEpV7f8+GLZLyktGS8uIIAnP+JoOO3KpODo5+brgRQAV0PgJt+LSZia7wn54qOGyHeEzGay3Njcnflmmnszn5lZd2YGsrhpFGQ2M4s3ChM="
+  }
+]

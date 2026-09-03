@@ -1,0 +1,118 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Templo de Mournhold",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        71,
+        71,
+        71,
+        0
+      ],
+      "sunlight_color": [
+        242,
+        217,
+        217,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 1218,
+        "id": "In_MH_temple_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1219,
+        "id": "In_MH_door_02",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          1152.0,
+          -640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1220,
+        "id": "In_MH_door_02",
+        "temporary": true,
+        "translation": [
+          -953.5809,
+          -564.14294,
+          -638.22144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1887903
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1221,
+        "id": "In_MH_door_02",
+        "temporary": true,
+        "translation": [
+          955.483,
+          -564.9772,
+          -637.53217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2359877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1222,
+        "id": "life ring",
+        "temporary": true,
+        "translation": [
+          -0.7603307,
+          -478.2197,
+          -645.3468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

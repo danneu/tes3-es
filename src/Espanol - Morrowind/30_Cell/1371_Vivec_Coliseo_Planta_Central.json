@@ -1,0 +1,4359 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Coliseo, Planta Central",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1121843,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        56,
+        50,
+        44,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        51,
+        30,
+        17,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 1365,
+        "id": "farmin",
+        "temporary": false,
+        "translation": [
+          4184.9585,
+          4542.555,
+          18100.31
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1366,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          2626.1597,
+          3854.6492,
+          18104.057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1367,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          5009.6113,
+          3326.1992,
+          18108.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1368,
+        "id": "Alvura Othrenim",
+        "temporary": false,
+        "translation": [
+          3496.4626,
+          4148.7617,
+          18084.812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1369,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          1408.0,
+          3392.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            33892.04,
+            -87549.234,
+            1891.73
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1370,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          1408.0,
+          4928.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            33918.34,
+            -86293.08,
+            1873.1301
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1371,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          3776.0,
+          2688.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            36541.844,
+            -88450.21,
+            1882.47
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1372,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          3776.0,
+          5504.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            36543.992,
+            -85314.62,
+            1895.3783
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1373,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          6271.999,
+          4800.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            39163.84,
+            -86266.63,
+            1884.917
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1374,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          6271.999,
+          3264.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            39176.004,
+            -87580.25,
+            1878.5448
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1375,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          5312.0,
+          4736.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            0.0,
+            -32.0,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Coliseo, Cuarteles de Luchadores"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1376,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          2432.0,
+          4160.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            -1024.0,
+            -256.0,
+            320.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Vivec, Coliseo, Planta de Canalización"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1377,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          5248.0,
+          4032.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            3072.0,
+            -256.0,
+            336.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Vivec, Coliseo, Planta de Canalización"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1378,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          5248.0,
+          4288.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            12.113573,
+            -205.38867,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.1707963
+          ],
+          "cell": "Vivec, Coliseo, Cuarteles de Luchadores"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1379,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          5440.0,
+          4992.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            41.23844,
+            541.9573,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "cell": "Vivec, Coliseo, Cuarteles de Luchadores"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1380,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          2624.0,
+          4480.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -6.544157,
+            3.4912078,
+            -27.794586
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Coliseo, Entrenamiento de Luchadores"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1381,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          3008.0,
+          3712.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            515.9998,
+            -1028.3981,
+            -46.04173
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Coliseo, Entrenamiento de Luchadores"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1382,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          4800.0,
+          3712.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            3.3960183,
+            3.962628,
+            -32.04756
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Celdas del Coliseo"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1383,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          3904.0,
+          3456.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            11.163061,
+            -748.94165,
+            -376.1188
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Foso del Coliseo"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1384,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          3776.0,
+          4736.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            15.804055,
+            758.4463,
+            -374.35532
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Foso del Coliseo"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1385,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          1600.0001,
+          3328.0,
+          18512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1386,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          3136.0,
+          3328.0,
+          18256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1387,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          2496.0,
+          3328.0,
+          18256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1388,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          6207.999,
+          3328.0,
+          18512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1389,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          4544.0,
+          3328.0,
+          18256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1390,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          5184.0,
+          3328.0,
+          18256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1391,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          1472.5851,
+          4859.083,
+          18512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1392,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          6084.9814,
+          4862.2266,
+          18512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1393,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          5184.0,
+          4864.0,
+          18256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1394,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          4544.0,
+          4864.0,
+          18256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1395,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          3136.0,
+          4864.0,
+          18256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1396,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          2496.0,
+          4864.0,
+          18256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1397,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          2608.53,
+          4100.1577,
+          18240.797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1398,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3715.9307,
+          3529.6868,
+          18176.404
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1399,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3974.4497,
+          3533.5034,
+          18176.787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1400,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          5084.5,
+          4097.96,
+          18232.164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5762787e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1401,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          4608.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1402,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3584.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1403,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4096.001,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1404,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1405,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          6144.0,
+          3328.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1406,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          5376.001,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1407,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          5120.001,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1408,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4608.001,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1409,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4352.001,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1410,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          2560.0,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1411,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1412,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1413,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1414,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4096.001,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1415,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4352.001,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1416,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          5120.001,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1417,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          6144.0,
+          4864.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1418,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          4352.001,
+          3840.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1419,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          4864.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1420,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          3328.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1421,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          2304.0,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1422,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          2560.0,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1423,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1424,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.001,
+          3584.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1425,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.001,
+          4608.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1426,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          4352.001,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1427,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          3840.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1428,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1429,
+        "id": "in_velothismall_4way_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1430,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1431,
+        "id": "in_velothismall_4way_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1432,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          2816.0,
+          3840.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1433,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          6271.999,
+          4864.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1434,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          6271.999,
+          3328.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1435,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          5504.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1436,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          2688.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1437,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          1408.0002,
+          3328.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1438,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          2432.0,
+          4096.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1439,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          1408.0002,
+          4864.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1440,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          5376.0,
+          4736.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1441,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          2637.7595,
+          4100.1934,
+          18248.777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1442,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          5760.0,
+          4864.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1443,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          1920.0,
+          3328.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1444,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          1920.0,
+          4864.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1445,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          5248.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1446,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          2944.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1447,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          3328.0,
+          4096.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1448,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          2816.0,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1449,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1450,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4096.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1451,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1452,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1453,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          5248.0,
+          4096.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5762787e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1454,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          5056.0,
+          4097.837,
+          18240.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5762787e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1455,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          3840.0005,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1456,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          3840.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1457,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3840.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1458,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1459,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4096.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1460,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4608.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1461,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1462,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4096.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1463,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3840.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1464,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3840.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1465,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3584.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1466,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4608.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1467,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3584.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1468,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4608.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1469,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3584.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1470,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4096.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1471,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3584.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1472,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3584.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1473,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4096.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1474,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          2560.0,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1475,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          2304.0,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1476,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          2560.0,
+          4096.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1477,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          2560.0,
+          3840.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1478,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3328.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1479,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          5248.0,
+          4352.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1480,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          5120.0,
+          4352.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1481,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3328.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1482,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          4480.0,
+          3072.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1483,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          4608.001,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1484,
+        "id": "in_velothismall_4way_01",
+        "temporary": true,
+        "translation": [
+          5376.0,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1485,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          2560.0,
+          4480.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1486,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          3712.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1487,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          3712.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1488,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          5376.0,
+          4992.0,
+          18048.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1489,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          5800.6294,
+          4244.865,
+          18128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1490,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          5760.0,
+          3328.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1491,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          5120.0,
+          3839.9995,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1492,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          3072.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1493,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3072.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1494,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          5120.0,
+          4096.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1495,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1496,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3072.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1497,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          3200.0,
+          3072.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1498,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          2816.0,
+          3072.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1499,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          3328.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1500,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          2816.0,
+          3328.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1501,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3456.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1502,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4736.0,
+          18304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1503,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          2816.0005,
+          4864.0005,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1504,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          2816.0005,
+          5120.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1505,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          3200.0005,
+          5120.0005,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1506,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0002,
+          5119.9995,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1507,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4864.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1508,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4864.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1509,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4864.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1510,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          4480.0,
+          5120.0,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1511,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          5119.9995,
+          18432.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1512,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          5120.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1513,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          4864.0,
+          4864.0,
+          18176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1514,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3282.8074,
+          4241.93,
+          18176.453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4581857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1515,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4384.873,
+          4239.069,
+          18175.8
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0250001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1516,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3279.5837,
+          3956.47,
+          18176.129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1517,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4392.698,
+          3963.6636,
+          18176.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7250001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1518,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3712.342,
+          4665.1147,
+          18176.492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1519,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          3981.8044,
+          4664.707,
+          18175.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1520,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          2763.9634,
+          3021.146,
+          18175.838
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1521,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4911.739,
+          3031.117,
+          18176.47
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1522,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          2766.4224,
+          5167.0576,
+          18175.084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1523,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4916.5244,
+          5160.92,
+          18176.086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1524,
+        "id": "torch_128",
+        "temporary": true,
+        "translation": [
+          3765.514,
+          5482.15,
+          18460.795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1525,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          3765.5068,
+          5490.106,
+          18473.621
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1526,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          3919.8303,
+          4746.2734,
+          18470.861
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1527,
+        "id": "torch_128",
+        "temporary": true,
+        "translation": [
+          3919.8237,
+          4754.2295,
+          18458.035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1528,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          3921.6177,
+          2696.3552,
+          18456.418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1529,
+        "id": "torch_128",
+        "temporary": true,
+        "translation": [
+          3921.6108,
+          2704.3113,
+          18443.592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1530,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          3761.2039,
+          3445.751,
+          18463.082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1531,
+        "id": "torch_128",
+        "temporary": true,
+        "translation": [
+          3761.211,
+          3437.795,
+          18450.256
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1532,
+        "id": "Furn_de_rug_big_08",
+        "temporary": true,
+        "translation": [
+          4227.1357,
+          4096.4194,
+          18044.783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1533,
+        "id": "Furn_de_rug_big_08",
+        "temporary": true,
+        "translation": [
+          3451.6013,
+          4096.4194,
+          18044.783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.32
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1534,
+        "id": "Ex_waterfall_mist_s_01",
+        "temporary": true,
+        "translation": [
+          4416.154,
+          3601.5854,
+          18057.057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1535,
+        "id": "ex_vivec_waterspout_02",
+        "temporary": true,
+        "translation": [
+          4431.4736,
+          3604.19,
+          18237.209
+        ],
+        "rotation": [
+          0.0,
+          0.4,
+          6.283185
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1536,
+        "id": "ex_vivec_waterfall_01",
+        "temporary": true,
+        "translation": [
+          4443.378,
+          3604.5764,
+          18121.979
+        ],
+        "rotation": [
+          0.0,
+          0.20051594,
+          1.5707958
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1537,
+        "id": "ex_vivec_waterspout_02",
+        "temporary": true,
+        "translation": [
+          4431.1807,
+          3603.8694,
+          18072.086
+        ],
+        "rotation": [
+          3.1415927,
+          1.3248031,
+          6.283185
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1538,
+        "id": "ex_vivec_waterspout_02",
+        "temporary": true,
+        "translation": [
+          3248.5574,
+          3607.0046,
+          18237.209
+        ],
+        "rotation": [
+          0.0,
+          5.883186,
+          3.1415927
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1539,
+        "id": "ex_vivec_waterfall_01",
+        "temporary": true,
+        "translation": [
+          3241.359,
+          3607.467,
+          18117.926
+        ],
+        "rotation": [
+          0.0,
+          6.1837015,
+          4.712389
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1540,
+        "id": "ex_vivec_waterspout_02",
+        "temporary": true,
+        "translation": [
+          3247.737,
+          3608.862,
+          18076.58
+        ],
+        "rotation": [
+          3.1415927,
+          5.0248027,
+          3.1415927
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1541,
+        "id": "Ex_waterfall_mist_s_01",
+        "temporary": true,
+        "translation": [
+          3267.5515,
+          3607.0393,
+          18057.057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1542,
+        "id": "ex_vivec_waterspout_02",
+        "temporary": true,
+        "translation": [
+          3248.5574,
+          4589.8115,
+          18237.209
+        ],
+        "rotation": [
+          0.0,
+          5.883186,
+          3.1415927
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1543,
+        "id": "ex_vivec_waterfall_01",
+        "temporary": true,
+        "translation": [
+          3241.359,
+          4590.274,
+          18117.926
+        ],
+        "rotation": [
+          0.0,
+          6.1837015,
+          4.712389
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1544,
+        "id": "ex_vivec_waterspout_02",
+        "temporary": true,
+        "translation": [
+          3247.737,
+          4591.669,
+          18076.58
+        ],
+        "rotation": [
+          3.1415927,
+          5.0248027,
+          3.1415927
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1545,
+        "id": "Ex_waterfall_mist_s_01",
+        "temporary": true,
+        "translation": [
+          3268.3613,
+          4589.846,
+          18057.057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1546,
+        "id": "ex_vivec_waterspout_02",
+        "temporary": true,
+        "translation": [
+          4431.4736,
+          4583.9253,
+          18237.209
+        ],
+        "rotation": [
+          0.0,
+          0.4,
+          6.283185
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1547,
+        "id": "ex_vivec_waterspout_02",
+        "temporary": true,
+        "translation": [
+          4431.1807,
+          4583.6045,
+          18072.086
+        ],
+        "rotation": [
+          3.1415927,
+          1.3248031,
+          6.283185
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1548,
+        "id": "ex_vivec_waterfall_01",
+        "temporary": true,
+        "translation": [
+          4443.378,
+          4584.3115,
+          18121.979
+        ],
+        "rotation": [
+          0.0,
+          0.20051594,
+          1.5707958
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1549,
+        "id": "Ex_waterfall_mist_s_01",
+        "temporary": true,
+        "translation": [
+          4418.241,
+          4581.321,
+          18057.057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1550,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          4374.659,
+          3614.4736,
+          18141.037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1551,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          4374.659,
+          4590.7104,
+          18141.037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1552,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          3302.2573,
+          3614.4736,
+          18141.037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1553,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          3302.2573,
+          4590.7104,
+          18141.037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1554,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3838.3684,
+          3679.9458,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1555,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3842.9563,
+          4510.209,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1556,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3679.9949,
+          4098.0156,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1557,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3997.9553,
+          3911.2952,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1558,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3997.9553,
+          4100.453,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1559,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3997.9553,
+          4285.955,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1560,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3679.9949,
+          4287.1733,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1561,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3679.9949,
+          3912.514,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1562,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3228.8572,
+          4091.0723,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1563,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4450.1724,
+          4100.4536,
+          18268.639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1564,
+        "id": "furn_de_bannerpost_02",
+        "temporary": true,
+        "translation": [
+          3075.425,
+          3930.2043,
+          18252.414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1565,
+        "id": "furn_bannerd_wa_shop_V_AFT",
+        "temporary": true,
+        "translation": [
+          3075.2273,
+          3928.0542,
+          18175.926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1566,
+        "id": "furn_bannerd_wa_shop_V_AFT",
+        "temporary": true,
+        "translation": [
+          2470.9556,
+          4388.479,
+          18164.627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1567,
+        "id": "furn_de_bannerpost_02",
+        "temporary": true,
+        "translation": [
+          2468.8057,
+          4388.677,
+          18241.115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ],
+        "scale": 0.61
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Coliseo, Planta Central",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 91
+    },
+    "points": [
+      {
+        "location": [
+          2304,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2304,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2560,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2560,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2560,
+          4096,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2560,
+          4352,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2560,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2816,
+          3072,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2816,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2816,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2816,
+          4352,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2816,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2837,
+          5120,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3072,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3072,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3072,
+          4352,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3072,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3328,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3410,
+          3585,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3328,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3392,
+          4096,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3328,
+          4352,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3397,
+          4583,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3328,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          3072,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          3328,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          3584,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3584,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3584,
+          4096,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3584,
+          4352,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3584,
+          4608,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3584,
+          4864,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          5120,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3840,
+          3328,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3840,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3840,
+          3614,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3835,
+          4583,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3840,
+          4864,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3840,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4096,
+          3072,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4096,
+          3328,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4096,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4096,
+          3584,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4096,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4096,
+          4096,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4096,
+          4352,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4096,
+          4608,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4096,
+          4864,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4096,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4096,
+          5120,
+          18304
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4352,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4269,
+          3583,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4352,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4272,
+          4096,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4352,
+          4352,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4278,
+          4574,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4352,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4608,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4608,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4608,
+          4352,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4608,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4864,
+          3072,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4864,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4864,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4864,
+          4352,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4864,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4843,
+          5117,
+          18048
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5120,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5120,
+          3840,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5120,
+          4096,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5120,
+          4352,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5120,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5376,
+          3328,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5376,
+          4864,
+          18048
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1906,
+          3330,
+          18188
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1499,
+          3329,
+          18304
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3216,
+          3072,
+          18188
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3833,
+          2971,
+          18163
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3838,
+          2769,
+          18266
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4493,
+          3065,
+          18175
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5768,
+          3323,
+          18188
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6113,
+          3339,
+          18304
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          6106,
+          4871,
+          18304
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          5778,
+          4871,
+          18188
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4471,
+          5120,
+          18188
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3839,
+          5358,
+          18239
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3214,
+          5120,
+          18188
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1536,
+          4866,
+          18304
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1924,
+          4869,
+          18176
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYDQoAsg8tLzCzNgPAwMDAwMDAwMDAwMDAQEVoRnf//vb9//73v6+59ra9tv767z2vrt///v8p18l9ZDc3m9dWNPc8Md9qXma0WQ3nchntsbew/MS2opKCYvLXF2uVsEhwIx1Pwe4S+WCukBbIP87yWNlw/jqK47tq497MNX7KOKniqtQvjhp1p5CHcQjSLQ4yUYzemV4Slbo7TFwi4kEUasgB/cOwoHCPTMIBjkBwgR984AZzLzjMA74TWKhBqIEELrp1UCJBjN4GETAIQh7Xtxpjc0V6oiV+9MOiXSafpPczoSnzOym/TFxk242WuGnxn0X4vuCa/ZDC3/NmzTv3iwlf6tMaPy638Trn6de4rI4PxSZviLF+9wv0108gPY8acE/6DedPTD/k+Ir3O368N9f+lu3ls5vcXZvF48Ad/0e4KihV"
+  }
+]

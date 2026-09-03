@@ -1,0 +1,1069 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Dagon Fel, Casa de Hurg",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": -100.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 101810,
+        "id": "hurg",
+        "temporary": false,
+        "translation": [
+          -3.4156115,
+          98.69025,
+          12.696548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101811,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          166.60594,
+          -161.75989,
+          92.989525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            62989.65,
+            183247.28,
+            288.82
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.0997047
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101812,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          111.13459,
+          -20.328506,
+          80.32135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561943
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101813,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          -110.073074,
+          18.301014,
+          101.65924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101814,
+        "id": "crate_01",
+        "temporary": true,
+        "translation": [
+          144.69441,
+          71.87769,
+          88.405945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4123893
+        ],
+        "scale": 0.5,
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101815,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -116.92124,
+          -56.9537,
+          36.502
+        ],
+        "rotation": [
+          4.6999993,
+          3.383187,
+          5.3123894
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101816,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          123.09016,
+          42.860863,
+          79.146866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7123904
+        ],
+        "scale": 0.83000004,
+        "owner": "hurg",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101817,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          11.847115,
+          -233.26157,
+          30.958652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3127084
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101818,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          -78.59256,
+          -233.8671,
+          42.29387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101819,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          -115.58622,
+          -180.70474,
+          73.48137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101820,
+        "id": "com_sack_02",
+        "temporary": true,
+        "translation": [
+          -68.36156,
+          -184.01666,
+          34.882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5131264
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101821,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -19.841192,
+          116.35023,
+          202.74196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2123909
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101822,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -44.558815,
+          224.7262,
+          42.227463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831854
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101823,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -124.725235,
+          219.43784,
+          42.376877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831852
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101824,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          -77.68329,
+          220.00647,
+          106.32526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101825,
+        "id": "light_de_lantern_02-177",
+        "temporary": true,
+        "translation": [
+          -120.62305,
+          216.79616,
+          103.20221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ],
+        "owner": "hurg",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101826,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          147.30986,
+          33.362247,
+          72.86919
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7561944
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101827,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          6.582512,
+          252.50531,
+          72.03996
+        ],
+        "rotation": [
+          0.0,
+          0.10000002,
+          3.926991
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101828,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -25.406815,
+          -204.41483,
+          37.58696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.71239
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101829,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          136.35982,
+          0.26390558,
+          74.8642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9561942
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101830,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          124.11338,
+          16.956356,
+          74.2216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8393807
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101831,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          120.23032,
+          20.375113,
+          73.955734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.739356
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101832,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          150.57158,
+          -46.905704,
+          89.5733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0561945
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101833,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          140.20393,
+          -34.158497,
+          90.57526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.256194
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101834,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -99.03204,
+          44.154564,
+          14.351489
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.412389
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101835,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -120.098915,
+          12.191228,
+          16.068384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.412389
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101836,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -117.03599,
+          28.180023,
+          27.671797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9123907
+        ],
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101837,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -109.294014,
+          118.73739,
+          21.38429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "scale": 1.32,
+        "owner": "hurg",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101838,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -57.152866,
+          -155.78674,
+          199.17656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2123909
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101839,
+        "id": "In_De_Shack_04",
+        "temporary": true,
+        "translation": [
+          -0.986,
+          -0.226,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101840,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          84.75498,
+          184.3335,
+          81.310455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101841,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -121.470924,
+          -124.21202,
+          69.99907
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          2.5123909
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101842,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -105.481346,
+          160.78464,
+          70.59575
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          1.1123921
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101843,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          135.19363,
+          6.7820888,
+          40.3593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5561941
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101844,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          94.01033,
+          -20.562927,
+          27.331953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4561937
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101845,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          143.87553,
+          106.24371,
+          28.902267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6561954
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101846,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -53.48123,
+          -156.17029,
+          204.79764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.412391
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101847,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          86.06326,
+          71.49932,
+          235.43913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8123896
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101848,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -16.725798,
+          116.38927,
+          207.73808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0123878
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101849,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          79.10504,
+          64.96564,
+          216.58899
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.512389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101850,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          60.40043,
+          40.829433,
+          221.93611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4123898
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101851,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          79.330765,
+          73.10549,
+          185.00288
+        ],
+        "rotation": [
+          0.65619427,
+          0.45840654,
+          6.283185
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101852,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          54.285965,
+          43.266655,
+          188.08975
+        ],
+        "rotation": [
+          2.3561945,
+          3.1415927,
+          6.283185
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101853,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          25.465298,
+          -372.4845,
+          249.7784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101854,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          142.3553,
+          46.389183,
+          73.76371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hurg",
+        "health_left": 0,
+        "object_count": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101855,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          58.270508,
+          168.81467,
+          34.54604
+        ],
+        "rotation": [
+          6.0999985,
+          1.0,
+          2.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101856,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          63.487534,
+          171.60413,
+          27.114594
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101857,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          70.70081,
+          177.1044,
+          33.6117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101858,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          77.368355,
+          174.4867,
+          40.265724
+        ],
+        "rotation": [
+          3.0999997,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101859,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          84.6312,
+          176.9079,
+          37.212242
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          6.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101860,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          95.277466,
+          171.19528,
+          27.965042
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.3831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101861,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          79.86554,
+          189.11041,
+          27.333084
+        ],
+        "rotation": [
+          0.10000001,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101862,
+        "id": "Light_Fire_NoSmoke_177",
+        "temporary": true,
+        "translation": [
+          74.20929,
+          172.81891,
+          1.7008557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101863,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -109.87778,
+          90.85994,
+          87.56899
+        ],
+        "rotation": [
+          5.883186,
+          0.0,
+          4.783186
+        ],
+        "owner": "hurg",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101864,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          96.284706,
+          13.744947,
+          -18.92056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Dagon Fel, Casa de Hurg",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          100,
+          -191,
+          12
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -36,
+          -111,
+          12
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -18,
+          94,
+          9
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          7,
+          -23,
+          13
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY3QAAmAgAAAABAAAAAwADAQAAAAIAAAACAC9GDAAJ"
+  }
+]

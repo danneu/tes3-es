@@ -1,0 +1,102 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Dientes de Airan",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "100711405879315001",
+    "prev_id": "",
+    "next_id": "8472156921952114134",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dientes de Airan son dos pilares de piedra en la desembocadura del Valle del Viento. El Valle del Viento discurre hacia el sur desde el mar en el nordeste de Vvardenfell, al este de las ruinas Dwemer Bthuand, al este de la Daédrica Zergonipal. Permanecemos alejados del valle; los vientos aullan y los espíritus están siempre despiertos. La Tumba Ancestral Dareleth está en este valle. Es una insensatez molestar a los espíritus en su lugar de descanso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Zergonipal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8472156921952114134",
+    "prev_id": "100711405879315001",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dientes de Airan son dos pilares de piedra en la desembocadura del Valle del Viento. El Valle del Viento discurre hacia el sur desde el mar en el nordeste de Vvardenfell, al este de las ruinas Dwemer Bthuand, al este de la Daédrica Zergonipal. Permanecemos alejados del valle; los vientos aullan y los espíritus están siempre despiertos. La Tumba Ancestral Dareleth está en este valle. Es una insensatez molestar a los espíritus en su lugar de descanso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Zergonipal"
+  }
+]

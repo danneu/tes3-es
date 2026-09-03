@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Cyrodiil",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2519088302265817520",
+    "prev_id": "",
+    "next_id": "2145718927171091637",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cyrodiil es la cuna de la gran cultura Humana Imperial de Tamriel. Es la región más grande del continente y más lo es su interminable jungla. La Ciudad Imperial está en el centro, en el fértil Valle Nibenay. El densamente poblado valle central está rodeado por bosques salvajes surcados por grandes rios hasta los pantanos de Argonia y Bahía Topal. La región se eleva gradualmente hacia el oeste y bruscamente hacia el norte. Entre su costa oeste y su valle central hay bosques de hoja caduca y manglares.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2145718927171091637",
+    "prev_id": "2519088302265817520",
+    "next_id": "1348194212385593",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cyrodiil es la cuna de la gran cultura Humana Imperial de Tamriel. Es la región más grande del continente y más lo es su interminable jungla. La Ciudad Imperial está en el centro, en el fértil Valle Nibenay. El densamente poblado valle central está rodeado por bosques salvajes surcados por grandes rios hasta los pantanos de Argonia y Bahía Topal. La región se eleva gradualmente hacia el oeste y bruscamente hacia el norte. Entre su costa oeste y su valle central hay bosques de hoja caduca y manglares.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1348194212385593",
+    "prev_id": "2145718927171091637",
+    "next_id": "1187832405752432570",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cyrodiil es la cuna de la gran cultura Humana Imperial de Tamriel. Es la región más grande del continente y más lo es su interminable jungla. La Ciudad Imperial está en el centro, en el fértil Valle Nibenay. El densamente poblado valle central está rodeado por bosques salvajes surcados por grandes rios hasta los pantanos de Argonia y Bahía Topal. La región se eleva gradualmente hacia el oeste y bruscamente hacia el norte. Entre su costa oeste y su valle central hay bosques de hoja caduca y manglares.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1187832405752432570",
+    "prev_id": "1348194212385593",
+    "next_id": "310014210296214268",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cyrodiil es la cuna de la gran cultura Humana Imperial de Tamriel. Es la región más grande del continente y más lo es su interminable jungla. La Ciudad Imperial está en el centro, en el fértil Valle Nibenay. El densamente poblado valle central está rodeado por bosques salvajes surcados por grandes rios hasta los pantanos de Argonia y Bahía Topal. La región se eleva gradualmente hacia el oeste y bruscamente hacia el norte. Entre su costa oeste y su valle central hay bosques de hoja caduca y manglares.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "310014210296214268",
+    "prev_id": "1187832405752432570",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cyrodiil es la cuna de la gran cultura Humana Imperial de Tamriel. Es la región más grande del continente y más lo es su interminable jungla. La Ciudad Imperial está en el centro, en el fértil Valle Nibenay. El densamente poblado valle central está rodeado por bosques salvajes surcados por grandes rios hasta los pantanos de Argonia y Bahía Topal. La región se eleva gradualmente hacia el oeste y bruscamente hacia el norte. Entre su costa oeste y su valle central hay bosques de hoja caduca y manglares.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  }
+]

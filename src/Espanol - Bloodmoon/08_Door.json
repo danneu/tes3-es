@@ -1,0 +1,782 @@
+[
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "BM_IC_door_01",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\BM_IC_door_01.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "BM_IC_door_pelt",
+    "name": "Cortina de Piel de Oso",
+    "script": "",
+    "mesh": "d\\BM_IC_door_pelt.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "BM_IC_door_pelt_dark",
+    "name": "Cortina de Piel de Oso",
+    "script": "",
+    "mesh": "d\\BM_IC_door_pelt_dark.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "BM_IC_door_pelt_wolf",
+    "name": "Cortina de Piel de Oso",
+    "script": "WolfDoorScript",
+    "mesh": "d\\BM_IC_door_pelt.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "BM_KA_door",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\BM_KA_door.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "BM_KA_door_dark",
+    "name": "Entrada",
+    "script": "",
+    "mesh": "d\\BM_KA_door_dark.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "BM_KA_door_dark_02",
+    "name": "Salida",
+    "script": "",
+    "mesh": "d\\BM_KA_door_dark.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "BM_KA_door_dark_SG",
+    "name": "Entrada",
+    "script": "",
+    "mesh": "d\\BM_KA_door_dark.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "BM_KA_door_dark_udyr",
+    "name": "Entrada",
+    "script": "LairDoor",
+    "mesh": "d\\BM_KA_door_dark.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "BM_KarstCav_Door",
+    "name": "Pasaje al Castillo Karstaag",
+    "script": "karstaagdoor2Script",
+    "mesh": "d\\BM_KA_door_dark.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "BM_kartaag_Door",
+    "name": "Entrada al Castillo Karstaag",
+    "script": "karstaagdoor1Script",
+    "mesh": "d\\BM_KA_door_dark.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "BM_mazegate_01",
+    "name": "Un Portón Místico",
+    "script": "mazegate1Script",
+    "mesh": "f\\Active_BM_Forcefield.NIF",
+    "open_sound": "mysticism area",
+    "close_sound": "mysticism area"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "BM_mazegate_02",
+    "name": "Un Portón Místico",
+    "script": "mazegate2Script",
+    "mesh": "f\\Active_BM_Forcefield.NIF",
+    "open_sound": "mysticism area",
+    "close_sound": "mysticism area"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "BM_mazegate_03",
+    "name": "Un Portón Místico",
+    "script": "mazegate3Script",
+    "mesh": "f\\Active_BM_Forcefield.NIF",
+    "open_sound": "mysticism area",
+    "close_sound": "mysticism area"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_BM_tomb_door_01",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Ex_BM_tomb_door_01.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_BM_tomb_door_02",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Ex_BM_tomb_door_02.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_BM_tomb_door_03",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Ex_BM_tomb_door_03.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "Ex_BM_tomb_door_skaalara",
+    "name": "Puerta",
+    "script": "",
+    "mesh": "d\\Ex_BM_tomb_door_02.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_S_door",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_S_door.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_S_door_double",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_S_door_double.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "Ex_S_door_double_GH",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_S_door_double.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_S_door_double_fixed",
+    "name": "Puerta de Madera",
+    "script": "ThirskFixed",
+    "mesh": "d\\Ex_S_door_double.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_S_door_double_fixing",
+    "name": "Puerta de Madera",
+    "script": "ThirskRepair",
+    "mesh": "d\\Ex_S_door_double.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "Ex_S_door_rigmor",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_S_door.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "Ex_S_door_rigmor2",
+    "name": "Puerta de Madera",
+    "script": "rigmorDoorScript",
+    "mesh": "d\\Ex_S_door.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_co_ship_cabindoor",
+    "name": "Puerta",
+    "script": "ColonyShipwreckDoor",
+    "mesh": "d\\Ex_DE_ship_door.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_bardoor",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_2_F",
+    "mesh": "d\\Ex_colony_bardoor.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door01.NIF",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door01_1B.NIF",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_1_F",
+    "mesh": "d\\Ex_colony_door01.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door02",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door02.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door02_1",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_1_F",
+    "mesh": "d\\Ex_colony_door02.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door02_2",
+    "name": "Puerta de Madera",
+    "script": "ColonyServTrader",
+    "mesh": "d\\Ex_colony_door02.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door02b_2",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_2_F",
+    "mesh": "d\\Ex_colony_door02.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door03",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_4_F",
+    "mesh": "d\\Ex_colony_door03.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door03 int",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door03.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door03_1",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_1_F",
+    "mesh": "d\\Ex_colony_door03.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door03_1_uryn",
+    "name": "Puerta de Madera",
+    "script": "Colony_Door_Uryn",
+    "mesh": "d\\Ex_colony_door03.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door03_2",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_2_F",
+    "mesh": "d\\Ex_colony_door03.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door03_4",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_4_F",
+    "mesh": "d\\Ex_colony_door03.NIF",
+    "open_sound": "",
+    "close_sound": ""
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door03_4a",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_4_F",
+    "mesh": "d\\Ex_colony_door03.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door03_int",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door03.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door04",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door04.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door04_1",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_1_F",
+    "mesh": "d\\Ex_colony_door04.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door04_2",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_2_F",
+    "mesh": "d\\Ex_colony_door04.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door04_2b",
+    "name": "Puerta de Madera",
+    "script": "ColonyServSmith",
+    "mesh": "d\\Ex_colony_door04.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door04_3",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_3_F",
+    "mesh": "d\\Ex_colony_door04.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door04b_3",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_3_F",
+    "mesh": "d\\Ex_colony_door04.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door04c_3",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_3_F",
+    "mesh": "d\\Ex_colony_door04.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05_2",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_2_F",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05_3",
+    "name": "Puerta de Madera",
+    "script": "Colony_E_3_F",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05_int",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05_int_a",
+    "name": "Puerta de Madera",
+    "script": "ColonyFactor1_Final",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05_int_b",
+    "name": "Puerta de Madera",
+    "script": "ColonyFactor2_Final",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05_int_c",
+    "name": "Puerta de Madera",
+    "script": "ColonyFactor3_Final",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05a_4",
+    "name": "Puerta de Madera",
+    "script": "ColonyFactor1_Final",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05b_4",
+    "name": "Puerta de Madera",
+    "script": "ColonyFactor2_Final",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door05c_4",
+    "name": "Puerta de Madera",
+    "script": "ColonyFactor3_Final",
+    "mesh": "d\\Ex_colony_door05.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door06",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door06.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door07",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door07.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "Ex_colony_door08",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door08.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "Ex_colony_minedoor",
+    "name": "Puerta de Madera",
+    "script": "ColonyMineDoor",
+    "mesh": "d\\Ex_colony_minedoor.NIF",
+    "open_sound": "Door Heavy Open",
+    "close_sound": "Door Heavy Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "In_S_door",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\In_S_door.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "In_thirsk_door",
+    "name": "Puerta de la Cámara",
+    "script": "",
+    "mesh": "d\\In_thirsk_door.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "In_thirsk_door_main_1",
+    "name": "Puerta al Salón del Aguamiel",
+    "script": "ThirskDoorsOpen",
+    "mesh": "d\\Door_Thirsk_double01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "In_thirsk_door_main_1_b",
+    "name": "Puerta al Salón del Aguamiel",
+    "script": "ThirskDoorsClosed",
+    "mesh": "d\\Door_Thirsk_double01.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "In_thirsk_door_main_2",
+    "name": "Puerta al Salón del Aguamiel",
+    "script": "ThirskDoorsOpen",
+    "mesh": "d\\Door_Thirsk_double00.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "In_thirsk_door_main_2_b",
+    "name": "Puerta al Salón del Aguamiel",
+    "script": "ThirskDoorsClosed",
+    "mesh": "d\\Door_Thirsk_double00.NIF",
+    "open_sound": "Door Latched One Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "Rent_colony_door",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_colony_door07.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched Two Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "door_ravenrock_mine",
+    "name": "Puerta de la Mina",
+    "script": "ColonyMineDoor",
+    "mesh": "d\\door_cavern_doors10.nif",
+    "open_sound": "Wooden Door Open 1",
+    "close_sound": "Wooden Door Close 1"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "ex_BM_ringdoor",
+    "name": "Puerta",
+    "script": "ringdoorScript",
+    "mesh": "d\\Ex_DAE_door_load_oval.NIF",
+    "open_sound": "Door Stone Open",
+    "close_sound": "Door Stone Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_S_door_rounded",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\ex_S_door_rounded.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_S_fence_gate",
+    "name": "Portón",
+    "script": "",
+    "mesh": "d\\ex_S_fence_gate.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "ex_S_fence_gate_uni",
+    "name": "Portón",
+    "script": "",
+    "mesh": "d\\ex_S_fence_gate.NIF",
+    "open_sound": "Door Creaky Open",
+    "close_sound": "Door Creaky Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_co_ship_trapdoor",
+    "name": "Trampilla",
+    "script": "ColonyShipwreckDoor",
+    "mesh": "d\\Ex_DE_ship_trapdoor.NIF",
+    "open_sound": "Door Metal Open",
+    "close_sound": "Door Metal Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_nord_door_gyldenhul",
+    "name": "Puerta de Madera",
+    "script": "",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "PERSISTENT",
+    "id": "ex_nord_door_lair",
+    "name": "Puerta de Madera",
+    "script": "LairDoor",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  },
+  {
+    "type": "Door",
+    "flags": "",
+    "id": "ex_nord_door_wolf",
+    "name": "Puerta de Madera",
+    "script": "WolfDoorScript",
+    "mesh": "d\\Ex_nord_door_01.NIF",
+    "open_sound": "Door Latched Two Open",
+    "close_sound": "Door Latched One Close"
+  }
+]

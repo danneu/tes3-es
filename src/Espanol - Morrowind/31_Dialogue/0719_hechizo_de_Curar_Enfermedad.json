@@ -1,0 +1,116 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "hechizo de Curar Enfermedad",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2186419384304659958",
+    "prev_id": "",
+    "next_id": "287852786910279005",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No necesito ningún hechizo ahora, amigo! ¡Echaré los ojos de la bruja en mi sopa!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_ParalyzedBarbarian",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "287852786910279005",
+    "prev_id": "2186419384304659958",
+    "next_id": "887017512825419136",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien hecho, %PCName! ¡Para ser un usuario de la magia tienes mucho honor! Toma ésto, el casco de mi familia, El Casquete Glaciar. Fue llevado por mi padre, y su padre, y por su padre antes que él. Te protegerá de la más fría de las noches. Llévalo con honor. Ahora, tengo que ir a matar a esa bruja. ¡Clavaré su cabeza en una estaca para que todos la vean!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_ParalyzedBarbarian",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_ParalyzedBarbarian\" 100\r\nRemoveItem \"Icecap_unique\" 1\r\nPlayer->AddItem \"Icecap_unique\" 1\r\nJournal \"MV_ParalyzedBarbarian\" 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "887017512825419136",
+    "prev_id": "287852786910279005",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Adelante! ¡Lanza tu hechizo! Hisin Profundo-Raed no teme a nada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_ParalyzedBarbarian",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

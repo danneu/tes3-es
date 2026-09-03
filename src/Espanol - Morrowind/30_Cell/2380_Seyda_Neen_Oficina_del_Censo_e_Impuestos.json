@@ -1,0 +1,5042 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Seyda Neen, Oficina del Censo e Impuestos",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3682087,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        45,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        87,
+        58,
+        13,
+        0
+      ],
+      "fog_color": [
+        39,
+        47,
+        56,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 146669,
+        "id": "chargen door guard",
+        "temporary": false,
+        "translation": [
+          74.13107,
+          190.57509,
+          212.70296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146670,
+        "id": "chargen captain",
+        "temporary": false,
+        "translation": [
+          1366.2745,
+          -380.32373,
+          195.7529
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146671,
+        "id": "chargen class",
+        "temporary": false,
+        "translation": [
+          242.30084,
+          -111.0582,
+          211.01582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146672,
+        "id": "chargen stuff room",
+        "temporary": false,
+        "translation": [
+          448.0,
+          896.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146673,
+        "id": "chargen door hall",
+        "temporary": false,
+        "translation": [
+          258.299,
+          255.69,
+          189.974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0200001,
+        "lock_level": 100
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146674,
+        "id": "chargen door exit",
+        "temporary": false,
+        "translation": [
+          800.0788,
+          908.5172,
+          302.65765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.2,
+        "destination": {
+          "translation": [
+            -11056.069,
+            -72286.27,
+            239.658
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.497787
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146675,
+        "id": "chargen statssheet",
+        "temporary": false,
+        "translation": [
+          149.17279,
+          -182.6723,
+          261.45
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.43117
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146676,
+        "id": "stolen_goods",
+        "temporary": false,
+        "translation": [
+          -62.987995,
+          201.69159,
+          219.99075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Imperial Legion",
+        "owner_faction_rank": 7,
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146677,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -176.0,
+          -145.14055,
+          306.80164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.24,
+        "destination": {
+          "translation": [
+            -9877.732,
+            -72420.78,
+            205.7422
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.3561945
+          ],
+          "cell": ""
+        },
+        "lock_level": 100
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146678,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          1151.4413,
+          -260.26938,
+          302.7736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2700001,
+        "destination": {
+          "translation": [
+            -10739.62,
+            -72034.89,
+            232.00002
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.926991
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146679,
+        "id": "CharGen Exit Door",
+        "temporary": false,
+        "translation": [
+          1184.5953,
+          -732.53094,
+          304.0019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.2700001,
+        "destination": {
+          "translation": [
+            -10198.942,
+            -71534.18,
+            232.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.7853982
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146680,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          62.86047,
+          -465.38297,
+          206.94522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000004
+        ],
+        "scale": 0.84000003,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146681,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          29.313063,
+          -457.50073,
+          251.65154
+        ],
+        "rotation": [
+          0.0,
+          0.18539816,
+          1.5707964
+        ],
+        "scale": 1.1400001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146682,
+        "id": "chest_small_02_rndgold",
+        "temporary": true,
+        "translation": [
+          262.3933,
+          -204.75641,
+          270.3488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1853982
+        ],
+        "scale": 1.23,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146683,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -167.625,
+          37.341,
+          350.266
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.1415927
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146684,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -168.268,
+          43.402,
+          350.266
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.1415927
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146685,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -168.618,
+          49.542,
+          350.266
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          3.1415927
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146686,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -165.946,
+          90.083,
+          329.523
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          3.0421088
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146687,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -166.38275,
+          25.156723,
+          345.12082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146688,
+        "id": "light_com_candle_02_64",
+        "temporary": true,
+        "translation": [
+          234.24619,
+          -170.0302,
+          278.25
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146689,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          209.97414,
+          -200.88597,
+          268.0173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146690,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          224.305,
+          -212.041,
+          277.116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5996804
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146691,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          160.87439,
+          -463.41275,
+          345.26505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1685843
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146692,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          134.18481,
+          -476.07227,
+          345.26505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146693,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          143.13165,
+          -463.9599,
+          345.26505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146694,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          150.48892,
+          -476.95557,
+          345.26505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1685843
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146695,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          254.34317,
+          -468.1359,
+          334.93527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.37111574
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146696,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          222.8736,
+          -471.64713,
+          334.9351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146697,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          231.84164,
+          -477.5511,
+          334.9351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146698,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          233.09933,
+          -466.2988,
+          334.9351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146699,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          243.35838,
+          -476.6087,
+          334.9351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1707966
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146700,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          243.83064,
+          -463.9047,
+          334.9351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1707966
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146701,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          178.89352,
+          -470.64545,
+          342.3294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3707967
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146702,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          142.0291,
+          -473.6654,
+          292.10544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146703,
+        "id": "misc_lw_platter",
+        "temporary": true,
+        "translation": [
+          191.06314,
+          -483.02103,
+          300.6223
+        ],
+        "rotation": [
+          1.1853982,
+          0.0,
+          0.0
+        ],
+        "scale": 0.61,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146704,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          227.13649,
+          -471.9156,
+          261.4849
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146705,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          163.60593,
+          -468.7451,
+          245.49033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146706,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          204.15387,
+          -473.4646,
+          245.49033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146707,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          183.24146,
+          -470.2018,
+          245.49033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.97079676
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146708,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          251.72409,
+          -471.78244,
+          302.25882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.57079685
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146709,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          165.0214,
+          -462.4504,
+          212.73695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1955782
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146710,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          132.04663,
+          -479.33206,
+          212.73695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0123901
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146711,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          131.87245,
+          -465.4453,
+          212.73695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3123894
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146712,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          145.6562,
+          -477.94086,
+          212.73695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1123909
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146713,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          146.2877,
+          -464.687,
+          212.73695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.295577
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146714,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          159.31418,
+          -479.01184,
+          212.73695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.778764
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146715,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          141.80276,
+          -470.01566,
+          259.67462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146716,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          201.15977,
+          -471.4769,
+          221.49498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8707962
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146717,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          246.33975,
+          -469.07953,
+          221.49498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3707967
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146718,
+        "id": "light_com_candle_03_64",
+        "temporary": true,
+        "translation": [
+          -158.444,
+          210.883,
+          255.81
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146719,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -131.62889,
+          186.70271,
+          249.856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146720,
+        "id": "chargen dagger",
+        "temporary": true,
+        "translation": [
+          519.53925,
+          708.8171,
+          267.18826
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          6.0981803
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146721,
+        "id": "misc_imp_silverware_cup",
+        "temporary": true,
+        "translation": [
+          557.2823,
+          695.64105,
+          255.42723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146722,
+        "id": "misc_imp_silverware_plate_01",
+        "temporary": true,
+        "translation": [
+          580.2399,
+          704.106,
+          251.124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146723,
+        "id": "Misc_Imp_Silverware_Bowl",
+        "temporary": true,
+        "translation": [
+          597.20966,
+          685.90265,
+          253.05365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.168584
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146724,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          595.76215,
+          708.031,
+          250.62218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146725,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          558.5713,
+          710.8136,
+          250.4844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000001
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146726,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          703.07166,
+          991.4379,
+          329.44354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146727,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          460.14862,
+          980.59766,
+          302.18246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.91239
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146728,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          493.82727,
+          986.8711,
+          302.18246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146729,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          491.7237,
+          979.65704,
+          302.18246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.91239
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146730,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          481.8169,
+          986.9753,
+          302.18246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.91239
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146731,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          474.1732,
+          978.0888,
+          302.18246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.81239
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146732,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          470.1548,
+          989.2353,
+          302.18246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146733,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          408.93195,
+          988.6356,
+          291.85257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146734,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          400.88193,
+          979.20825,
+          291.8526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269917
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146735,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          395.92108,
+          987.65686,
+          291.85257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.226992
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146736,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          387.12476,
+          980.94946,
+          291.8526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8269913
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146737,
+        "id": "misc_imp_silverware_pitcher",
+        "temporary": true,
+        "translation": [
+          489.292,
+          978.651,
+          257.306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9130282
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146738,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          392.16504,
+          980.5367,
+          246.77376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146739,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          418.93356,
+          983.7879,
+          244.65569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146740,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          440.47086,
+          983.2989,
+          244.61845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146741,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          375.459,
+          592.60895,
+          247.9626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7415931
+        ],
+        "scale": 1.2,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146742,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          403.90054,
+          976.8861,
+          215.82957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146743,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          428.19467,
+          978.64417,
+          215.82954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146744,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          427.82504,
+          984.23145,
+          297.07663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2999997
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146745,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          446.12885,
+          988.3309,
+          297.07663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146746,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          382.78146,
+          979.5877,
+          213.66396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831863
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146747,
+        "id": "com_basket_01_chpfood",
+        "temporary": true,
+        "translation": [
+          618.615,
+          973.796,
+          235.363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4401913
+        ],
+        "scale": 1.23,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146748,
+        "id": "light_com_candle_08_64",
+        "temporary": true,
+        "translation": [
+          1323.2506,
+          -459.36435,
+          267.30655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146749,
+        "id": "light_com_candle_08_64",
+        "temporary": true,
+        "translation": [
+          1223.717,
+          -562.1848,
+          267.307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146750,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          1307.858,
+          -499.84375,
+          274.393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7993608
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146751,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          1296.7181,
+          -508.8413,
+          265.29416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146752,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          1266.0433,
+          -552.7722,
+          258.53418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6500001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146753,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          1432.9705,
+          -288.2371,
+          291.55884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146754,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          1485.1266,
+          -296.5009,
+          209.79192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146755,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          1394.1968,
+          -278.1854,
+          249.2836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146756,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          1420.1907,
+          -276.32858,
+          249.2836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146757,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          1420.7961,
+          -286.7062,
+          249.2836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146758,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          1408.8569,
+          -274.45248,
+          249.2836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146759,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          1402.1802,
+          -285.1481,
+          249.2836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146760,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          1439.0798,
+          -282.20694,
+          256.76257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5000003
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146761,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          1330.4238,
+          -285.7737,
+          254.72824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146762,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          1344.9568,
+          -295.38333,
+          217.35716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146763,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          1362.3591,
+          -287.28543,
+          217.35716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831863
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146764,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          1350.6863,
+          -283.53018,
+          259.59244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383187
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146765,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          1399.5896,
+          -284.2769,
+          307.25482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146766,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          192.0,
+          -384.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146767,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          128.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146768,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          1424.0,
+          -368.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146769,
+        "id": "in_c_plain_hall_small",
+        "temporary": true,
+        "translation": [
+          192.0,
+          640.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146770,
+        "id": "in_c_plain_hall_small",
+        "temporary": true,
+        "translation": [
+          192.0,
+          384.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146771,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          192.0,
+          128.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146772,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          64.0,
+          256.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146773,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          320.0,
+          768.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146774,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          704.0,
+          640.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146775,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          448.0,
+          640.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146776,
+        "id": "in_c_djamb_plain_square",
+        "temporary": true,
+        "translation": [
+          192.0,
+          256.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146777,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          -384.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146778,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          1424.0,
+          -624.0004,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146779,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -48.003784,
+          -495.94476,
+          464.4063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146780,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          192.0,
+          -128.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146781,
+        "id": "furn_com_coatofarms_01",
+        "temporary": true,
+        "translation": [
+          299.17456,
+          -0.24523544,
+          319.81433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146782,
+        "id": "furn_com_r_table_01",
+        "temporary": true,
+        "translation": [
+          200.42757,
+          -196.48296,
+          226.7231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146783,
+        "id": "furn_com_coatofarms_01",
+        "temporary": true,
+        "translation": [
+          299.17456,
+          -255.51575,
+          319.81433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146784,
+        "id": "furn_com_r_chair_01",
+        "temporary": true,
+        "translation": [
+          220.92397,
+          -287.85068,
+          236.95192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146785,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          1080.0581,
+          -494.20123,
+          209.80594
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146786,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -147.17726,
+          199.13431,
+          219.74495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146787,
+        "id": "furn_com_rm_shelf_01",
+        "temporary": true,
+        "translation": [
+          -167.80106,
+          65.86841,
+          305.5153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146788,
+        "id": "furn_com_r_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          193.0481,
+          -471.3176,
+          285.87744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146789,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          578.0534,
+          686.3934,
+          221.04868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146790,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          555.4464,
+          651.9902,
+          228.42424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146791,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          658.27167,
+          706.13104,
+          228.42424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146792,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          704.89526,
+          1016.0048,
+          394.29297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146793,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          336.2272,
+          639.77136,
+          394.29297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146794,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          376.0724,
+          625.84094,
+          210.80344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146795,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          782.9243,
+          643.535,
+          210.80344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146796,
+        "id": "furn_com_r_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          435.285,
+          981.364,
+          284.751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146797,
+        "id": "furn_com_r_table_01",
+        "temporary": true,
+        "translation": [
+          1294.2626,
+          -528.4573,
+          224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146798,
+        "id": "furn_com_r_chair_01",
+        "temporary": true,
+        "translation": [
+          1342.9316,
+          -589.1834,
+          240.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146799,
+        "id": "furn_com_r_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          1381.6101,
+          -287.99417,
+          285.7953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146800,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          1047.0673,
+          -369.4585,
+          401.03397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146801,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          80.11916,
+          382.84888,
+          392.58112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146802,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          1069.4315,
+          226.95976,
+          176.70393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146803,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          224.85814,
+          -467.2292,
+          221.49498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6539829
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146804,
+        "id": "furn_com_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -176.09238,
+          -384.42526,
+          392.90857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146805,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          448.31647,
+          528.2846,
+          394.29297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146806,
+        "id": "com_basket_01_chpfood",
+        "temporary": true,
+        "translation": [
+          549.123,
+          966.013,
+          243.824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7822757
+        ],
+        "scale": 1.47,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146807,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          789.614,
+          549.1643,
+          329.44354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146808,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          704.64984,
+          528.2846,
+          394.29297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146809,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          815.60583,
+          640.5737,
+          394.29297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146810,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          -64.02501,
+          61.6742,
+          393.67026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146811,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          187.32948,
+          512.0377,
+          388.83423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146812,
+        "id": "furn_com_pm_stool_02",
+        "temporary": true,
+        "translation": [
+          1275.6083,
+          -291.58707,
+          210.47292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1123896
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146813,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          1535.6777,
+          -369.31104,
+          400.78506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146814,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          303.38852,
+          383.61972,
+          392.58112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146815,
+        "id": "furn_com_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -64.92526,
+          239.36702,
+          392.90857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146816,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          303.38852,
+          641.5176,
+          392.58112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146817,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          80.11916,
+          897.97986,
+          392.58112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146818,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          1535.6777,
+          -622.1601,
+          400.0879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146819,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          1321.7256,
+          -281.9202,
+          254.72824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146820,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          1325.042,
+          -289.60123,
+          217.35716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146821,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          1424.7039,
+          -735.8664,
+          400.3435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146822,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          1046.9158,
+          -623.72675,
+          401.03397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146823,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          1429.4075,
+          -277.01804,
+          342.149
+        ],
+        "rotation": [
+          5.1836276,
+          0.0,
+          4.082325
+        ],
+        "scale": 1.21,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146824,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          1332.0178,
+          -277.0184,
+          342.14886
+        ],
+        "rotation": [
+          5.1831865,
+          0.0,
+          4.0831876
+        ],
+        "scale": 1.21,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146825,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          1364.374,
+          -277.0184,
+          342.14886
+        ],
+        "rotation": [
+          5.1831865,
+          0.0,
+          4.0831876
+        ],
+        "scale": 1.21,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146826,
+        "id": "misc_imp_silverware_plate_03",
+        "temporary": true,
+        "translation": [
+          1396.9307,
+          -277.0184,
+          342.14886
+        ],
+        "rotation": [
+          5.1831865,
+          0.0,
+          4.0831876
+        ],
+        "scale": 1.21,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146827,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          1513.0933,
+          -264.64658,
+          265.933
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "scale": 1.35,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146828,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          1369.0818,
+          -281.05667,
+          249.89003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831862
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146829,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          1384.1841,
+          -285.06216,
+          249.89003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.299999
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146830,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          1328.6069,
+          -286.69754,
+          292.0233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146831,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          1371.7686,
+          -288.7957,
+          288.93677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146832,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          1351.2415,
+          -287.3356,
+          288.93677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8000002
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146833,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          1391.7942,
+          -289.04984,
+          221.41283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146834,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          249.512,
+          -467.36362,
+          261.4849
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146835,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -150.85423,
+          -341.07513,
+          210.80342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146836,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          1080.6898,
+          -498.39307,
+          344.29706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146837,
+        "id": "furn_com_lantern_hook",
+        "temporary": true,
+        "translation": [
+          1071.234,
+          -495.98715,
+          340.64197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146838,
+        "id": "light_com_candle_05",
+        "temporary": true,
+        "translation": [
+          491.0538,
+          977.46606,
+          334.47797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5853983
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146839,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          414.3046,
+          984.83887,
+          215.82954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146840,
+        "id": "Misc_Imp_Silverware_Bowl",
+        "temporary": true,
+        "translation": [
+          469.10788,
+          983.3585,
+          245.5371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831872
+        ],
+        "scale": 1.2800001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146841,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          467.66064,
+          993.19556,
+          337.25723
+        ],
+        "rotation": [
+          5.2831864,
+          0.0,
+          4.583187
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146842,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          383.7989,
+          993.19556,
+          337.25723
+        ],
+        "rotation": [
+          5.2831864,
+          0.0,
+          4.3831873
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146843,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          412.03052,
+          993.19556,
+          337.25723
+        ],
+        "rotation": [
+          5.2831864,
+          0.0,
+          4.3831873
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146844,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          440.07233,
+          993.19556,
+          337.25723
+        ],
+        "rotation": [
+          5.2831864,
+          0.0,
+          4.1831875
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146845,
+        "id": "misc_imp_silverware_pitcher",
+        "temporary": true,
+        "translation": [
+          590.759,
+          666.5785,
+          263.7843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6168149
+        ],
+        "scale": 0.88000005,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146846,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -144.68112,
+          -444.54855,
+          208.27771
+        ],
+        "rotation": [
+          6.083186,
+          0.49999937,
+          0.8168152
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146847,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -41.241974,
+          -479.04596,
+          209.72888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146848,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -39.131905,
+          -465.87442,
+          209.72888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146849,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -38.85498,
+          -473.71356,
+          217.56766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5000014
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146850,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -146.52998,
+          -458.63406,
+          204.08759
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 1.48,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146851,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -138.36087,
+          -464.71274,
+          214.09024
+        ],
+        "rotation": [
+          5.8831863,
+          0.49999994,
+          0.9168146
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146852,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -134.2488,
+          -458.48776,
+          209.08862
+        ],
+        "rotation": [
+          3.7252903e-07,
+          0.4,
+          4.4000015
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146853,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -143.3458,
+          -453.93158,
+          212.58745
+        ],
+        "rotation": [
+          3.7252903e-07,
+          0.4,
+          4.2000017
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146854,
+        "id": "Light_Fire_NoSmoke",
+        "temporary": true,
+        "translation": [
+          -40.193,
+          -471.753,
+          180.08209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146855,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -156.90993,
+          83.398766,
+          210.803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146856,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          196.78839,
+          -466.18994,
+          334.85043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6000001
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146857,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          211.89078,
+          -466.49133,
+          334.85043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146858,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          204.41965,
+          -476.1397,
+          334.85043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146859,
+        "id": "note to hrisskar",
+        "temporary": true,
+        "translation": [
+          515.369,
+          707.032,
+          250.3
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0824723
+        ],
+        "scale": 1.47
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146860,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          379.77695,
+          596.42126,
+          236.5761
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.3800001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146861,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          371.21716,
+          588.908,
+          236.5761
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0000005
+        ],
+        "scale": 1.2600001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146862,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          377.63275,
+          588.5919,
+          244.5875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000005
+        ],
+        "scale": 1.2600001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146863,
+        "id": "furn_c_t_theif_01",
+        "temporary": true,
+        "translation": [
+          304.166,
+          128.422,
+          394.7
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146864,
+        "id": "furn_c_t_wizard_01",
+        "temporary": true,
+        "translation": [
+          303.346,
+          -127.873,
+          394.7
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146865,
+        "id": "furn_c_t_warrior_01",
+        "temporary": true,
+        "translation": [
+          304.308,
+          -383.718,
+          394.7
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146866,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          229.32059,
+          -471.25333,
+          292.59534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "scale": 0.87000006,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146867,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          1338.9176,
+          -535.983,
+          189.88997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146868,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          64.87943,
+          100.23451,
+          190.75679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.46
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146869,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          194.42743,
+          451.34924,
+          189.88997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146870,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          575.4326,
+          679.5452,
+          189.88997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146871,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          171.9296,
+          -220.79807,
+          189.40004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.32
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146872,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          194.42743,
+          828.94025,
+          189.88997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146873,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          80.11916,
+          640.2964,
+          392.58112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146874,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          553.9949,
+          665.40985,
+          251.08904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0001473
+        ],
+        "scale": 1.5200001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146875,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          375.09555,
+          593.9446,
+          232.28246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8824725
+        ],
+        "scale": 1.6500001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146876,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          -169.55685,
+          -474.2367,
+          265.95868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146877,
+        "id": "Key_SN_Warehouse",
+        "temporary": true,
+        "translation": [
+          1448.2947,
+          -292.06418,
+          286.34763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Imperial Legion",
+        "owner_faction_rank": 5,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146878,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          1417.3936,
+          -286.41083,
+          217.35716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146879,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          1434.6923,
+          -291.86902,
+          217.35716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146880,
+        "id": "chest_small_02_lockprac",
+        "temporary": true,
+        "translation": [
+          474.232,
+          979.161,
+          210.818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146881,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          1231.1843,
+          -434.72803,
+          403.29047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146882,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          692.1772,
+          1461.7605,
+          82.24921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999993
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146883,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          421.7891,
+          1705.249,
+          96.29817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8539824
+        ],
+        "scale": 1.3800001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146884,
+        "id": "Com_Basket_01_chargen",
+        "temporary": true,
+        "translation": [
+          356.18097,
+          1673.0122,
+          107.010376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977882
+        ],
+        "scale": 1.22,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146885,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          482.46378,
+          1730.254,
+          103.28113
+        ],
+        "rotation": [
+          0.30000004,
+          5.883187,
+          5.783186
+        ],
+        "scale": 1.8000001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146886,
+        "id": "Com_Basket_chargen2",
+        "temporary": true,
+        "translation": [
+          371.05624,
+          1739.6077,
+          113.70874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.197788
+        ],
+        "scale": 1.4100001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146887,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          415.04767,
+          1705.6895,
+          71.91047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8539824
+        ],
+        "scale": 1.3800001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146888,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          414.6124,
+          1703.2976,
+          84.78107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0539823
+        ],
+        "scale": 1.3800001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146889,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          517.0843,
+          1727.1282,
+          103.28113
+        ],
+        "rotation": [
+          0.5,
+          5.883186,
+          5.4977875
+        ],
+        "scale": 1.96,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146890,
+        "id": "in_c_plain_corner",
+        "temporary": true,
+        "translation": [
+          192.0,
+          1408.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146891,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          745.2941,
+          1460.3323,
+          127.18794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146892,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          345.31726,
+          1540.7994,
+          203.96439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146893,
+        "id": "light_com_torch_01_128",
+        "temporary": true,
+        "translation": [
+          353.3775,
+          1540.9989,
+          192.18198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146894,
+        "id": "in_c_plain_3way",
+        "temporary": true,
+        "translation": [
+          192.0,
+          896.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146895,
+        "id": "in_c_plain_stair_short",
+        "temporary": true,
+        "translation": [
+          192.0,
+          1152.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146896,
+        "id": "in_c_stone_3way",
+        "temporary": true,
+        "translation": [
+          448.0,
+          1408.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146897,
+        "id": "in_c_door_arched",
+        "temporary": true,
+        "translation": [
+          324.52405,
+          1342.1992,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146898,
+        "id": "in_c_djamb_stone_arched",
+        "temporary": true,
+        "translation": [
+          320.0,
+          1408.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146899,
+        "id": "in_c_stone_endcap",
+        "temporary": true,
+        "translation": [
+          704.0,
+          1408.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146900,
+        "id": "in_c_stone_endcap",
+        "temporary": true,
+        "translation": [
+          448.0,
+          1664.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146901,
+        "id": "CharGen_Bed",
+        "temporary": true,
+        "translation": [
+          507.49808,
+          1602.8784,
+          72.293076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146902,
+        "id": "Furn_Com_Kegstand",
+        "temporary": true,
+        "translation": [
+          745.2941,
+          1362.957,
+          127.18794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146903,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          686.9228,
+          1362.5657,
+          82.24921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146904,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          198.70406,
+          1520.786,
+          274.7378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146905,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          79.32557,
+          1408.1198,
+          274.7378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146906,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          192.10428,
+          65.41443,
+          393.67026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146907,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          206.60513,
+          -175.17058,
+          261.72958
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4123893
+        ],
+        "scale": 1.34,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146908,
+        "id": "Misc_Inkwell",
+        "temporary": true,
+        "translation": [
+          206.64673,
+          -174.757,
+          267.26575
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146909,
+        "id": "Misc_Quill",
+        "temporary": true,
+        "translation": [
+          208.90634,
+          -178.47083,
+          278.85077
+        ],
+        "rotation": [
+          4.3831863,
+          2.8999996,
+          6.0831857
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146910,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          -64.106804,
+          -194.77435,
+          394.71252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146911,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          552.4344,
+          665.4133,
+          256.01947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6853982
+        ],
+        "scale": 1.2600001,
+        "owner": "a shady smuggler",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146912,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          573.3488,
+          682.0358,
+          258.21484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146913,
+        "id": "ingred_crab_meat_01",
+        "temporary": true,
+        "translation": [
+          580.67175,
+          704.05634,
+          251.01483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146914,
+        "id": "pick_apprentice_01",
+        "temporary": true,
+        "translation": [
+          616.5512,
+          699.9092,
+          250.10124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146915,
+        "id": "light_com_candle_10_128",
+        "temporary": true,
+        "translation": [
+          626.3521,
+          690.26434,
+          259.9022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146916,
+        "id": "Flame Light",
+        "temporary": true,
+        "translation": [
+          276.0239,
+          -386.6377,
+          331.2943
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146917,
+        "id": "Flame Light",
+        "temporary": true,
+        "translation": [
+          276.13217,
+          124.7549,
+          331.2943
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146918,
+        "id": "in_c_plain_room_entry",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          -128.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146919,
+        "id": "in_c_djamb_plain_square",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          -128.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146920,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          704.0,
+          896.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146921,
+        "id": "in_c_wall_plain",
+        "temporary": true,
+        "translation": [
+          1032.0,
+          -376.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146922,
+        "id": "in_c_plain_room_entry",
+        "temporary": true,
+        "translation": [
+          1168.0,
+          -368.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146923,
+        "id": "in_c_djamb_plain_square",
+        "temporary": true,
+        "translation": [
+          1168.0,
+          -240.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146924,
+        "id": "in_c_wall_plain",
+        "temporary": true,
+        "translation": [
+          1032.0,
+          -616.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146925,
+        "id": "in_c_plain_room_entry",
+        "temporary": true,
+        "translation": [
+          1168.0,
+          -624.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146926,
+        "id": "in_c_djamb_plain_square",
+        "temporary": true,
+        "translation": [
+          1168.0,
+          -752.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146927,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          1040.0,
+          -496.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146928,
+        "id": "Flame Light",
+        "temporary": true,
+        "translation": [
+          276.13217,
+          -130.1794,
+          331.2943
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146929,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          187.32948,
+          896.07263,
+          391.03067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146930,
+        "id": "light_com_torch_01_128",
+        "temporary": true,
+        "translation": [
+          584.51196,
+          1506.437,
+          192.18198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "a shady smuggler",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146931,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          584.3125,
+          1514.4973,
+          203.96439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146932,
+        "id": "in_c_doorframe_01",
+        "temporary": true,
+        "translation": [
+          816.0,
+          891.6887,
+          320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146933,
+        "id": "light_com_chandelier_01_177",
+        "temporary": true,
+        "translation": [
+          447.92636,
+          1664.414,
+          262.83426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146934,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          120.90678,
+          1478.1942,
+          200.75497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146935,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          198.59407,
+          1409.2975,
+          262.83426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146936,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          371.40717,
+          975.645,
+          298.83798
+        ],
+        "rotation": [
+          3.1415927,
+          4.4505897,
+          1.5707964
+        ],
+        "scale": 0.83000004
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Seyda Neen, Oficina del Censo e Impuestos",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 20
+    },
+    "points": [
+      {
+        "location": [
+          130,
+          -369,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -62,
+          -306,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -58,
+          -122,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          178,
+          120,
+          195
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          177,
+          -79,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -61,
+          107,
+          195
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          194,
+          433,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          191,
+          654,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          212,
+          869,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          427,
+          863,
+          192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          431,
+          581,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          719,
+          579,
+          193
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          742,
+          869,
+          192
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1206,
+          -373,
+          192
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1207,
+          -659,
+          192
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1486,
+          -409,
+          192
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          197,
+          1414,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          485,
+          1413,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          410,
+          1582,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          605,
+          1413,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYFQMAxAMsAAAAAQACAwAAAAQAAAAFBQYDAwMAAAAHCAkAAAAQCgAAAAwLDgAAAA8AAAANCAAAABESAAAAExEAAAAPADNZDzjrXXYz072Z9cysL5kdlR/I8tMcyGxmFjfzveQ7gCI="
+  }
+]

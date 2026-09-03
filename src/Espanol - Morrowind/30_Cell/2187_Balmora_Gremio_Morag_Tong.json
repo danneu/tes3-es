@@ -1,0 +1,4715 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Gremio Morag Tong",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4277280,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        45,
+        45,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        84,
+        18,
+        18,
+        0
+      ],
+      "fog_color": [
+        32,
+        68,
+        65,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 118150,
+        "id": "shannat pansamsi",
+        "temporary": false,
+        "translation": [
+          -143.07373,
+          249.31781,
+          22.72214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118151,
+        "id": "nachael",
+        "temporary": false,
+        "translation": [
+          144.18944,
+          534.5733,
+          12.9079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999992
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118152,
+        "id": "gilyan sedas",
+        "temporary": false,
+        "translation": [
+          944.8241,
+          -142.60602,
+          9.80496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.808187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118153,
+        "id": "ethasi rilvayn",
+        "temporary": false,
+        "translation": [
+          389.32336,
+          319.19427,
+          529.1945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118154,
+        "id": "methas hlaalu",
+        "temporary": false,
+        "translation": [
+          1278.0165,
+          247.92953,
+          -231.33237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          9.536743e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118155,
+        "id": "Angahran",
+        "temporary": false,
+        "translation": [
+          968.34314,
+          332.94684,
+          17.611572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118156,
+        "id": "in_hlaalu_door",
+        "temporary": false,
+        "translation": [
+          64.0,
+          -400.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -26639.646,
+            -11314.235,
+            1110.44
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118157,
+        "id": "in_hlaalu_door",
+        "temporary": true,
+        "translation": [
+          640.0,
+          960.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lock_level": 95,
+        "key": "key_balmorag_tong_01",
+        "trap": "deadly poison"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118158,
+        "id": "de_p_desk_01_shannat pa",
+        "temporary": true,
+        "translation": [
+          -76.78,
+          220.87,
+          57.683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118159,
+        "id": "de_p_desk_01_nachael",
+        "temporary": true,
+        "translation": [
+          158.661,
+          437.386,
+          57.683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1834805
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118160,
+        "id": "de_p_desk_01_gilyn seda",
+        "temporary": true,
+        "translation": [
+          888.33,
+          -286.599,
+          57.683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1834805
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118161,
+        "id": "de_p_desk_01_ethasi ril",
+        "temporary": true,
+        "translation": [
+          1110.757,
+          -294.158,
+          57.683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.159046
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118162,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          1135.1415,
+          198.90244,
+          67.78245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2631254
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118163,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          1124.277,
+          436.94,
+          67.783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3492131
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118164,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          1118.3491,
+          501.862,
+          67.78275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6499999
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118165,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          802.9704,
+          515.35913,
+          67.78275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7099999
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118166,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          809.24335,
+          460.71796,
+          67.78275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2099987
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118167,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          821.44086,
+          489.49683,
+          68.421974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7131815
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118168,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          1111.3751,
+          527.96423,
+          68.421974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118169,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          1114.51,
+          462.60315,
+          68.422035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3299985
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118170,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          1155.7332,
+          213.59918,
+          68.422035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.99999845
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118171,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          810.57965,
+          433.29156,
+          68.422035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.193182
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118172,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          1169.5492,
+          198.59491,
+          61.768795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2631803
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118173,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          1133.1156,
+          476.27075,
+          61.768795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4799967
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118174,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          1122.3375,
+          544.72296,
+          61.768795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.27999514
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118175,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          800.85455,
+          489.95215,
+          61.768795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6931806
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118176,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          807.8934,
+          412.8521,
+          61.768795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.59318
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118177,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          819.458,
+          391.029,
+          67.783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1797689
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118178,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          829.8476,
+          412.75482,
+          68.422035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8999985
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118179,
+        "id": "Light_De_Lamp_08_Red",
+        "temporary": true,
+        "translation": [
+          204.34814,
+          203.35849,
+          650.97845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118180,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          304.93842,
+          441.29633,
+          12.820203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5830872
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118181,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          321.7385,
+          432.19635,
+          12.820203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1693705
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118182,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          342.43848,
+          428.79657,
+          16.320196
+        ],
+        "rotation": [
+          0.2617994,
+          0.2617994,
+          5.4454274
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118183,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          334.43848,
+          447.79633,
+          13.820203
+        ],
+        "rotation": [
+          5.951573,
+          0.0,
+          0.10471976
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118184,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          319.43842,
+          450.79633,
+          12.820203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.281219
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118185,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          274.0142,
+          429.58722,
+          131.02733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.227188
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118186,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          269.06427,
+          424.63757,
+          87.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3269918
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118187,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          276.84256,
+          462.1142,
+          81.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5269911
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118188,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          283.91348,
+          334.83502,
+          38.74721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2269914
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118189,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          272.59988,
+          472.01373,
+          131.02727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269912
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118190,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          271.89285,
+          450.09332,
+          131.02727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5269914
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118191,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          281.79224,
+          346.85593,
+          130.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4269922
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118192,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          280.37805,
+          394.9392,
+          131.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6269917
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118193,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          284.62064,
+          411.9096,
+          87.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.226991
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118194,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          270.47864,
+          411.9096,
+          87.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3269916
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118195,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          284.62064,
+          399.18176,
+          87.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.526993
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118196,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          271.89285,
+          399.18176,
+          87.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0269923
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118197,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          283.20645,
+          426.0517,
+          87.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269912
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118198,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          274.72122,
+          475.54926,
+          38.74721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269912
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118199,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          278.25668,
+          440.90094,
+          38.74721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2269914
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118200,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          281.0852,
+          406.95996,
+          38.74721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3269918
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118201,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          285.32767,
+          373.01874,
+          38.74721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1269917
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118202,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          279.67102,
+          381.50412,
+          93.82371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5269916
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118203,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          283.91348,
+          337.6635,
+          93.82371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269912
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118204,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          280.37805,
+          359.5838,
+          93.82371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.926992
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118205,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          653.46277,
+          -325.38354,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118206,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          574.19336,
+          -306.0031,
+          48.24406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831863
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118207,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          553.99274,
+          -301.86487,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118208,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          654.5967,
+          -306.0042,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7663717
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118209,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          497.36768,
+          -306.38953,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118210,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          510.30157,
+          -306.82828,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6977869
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118211,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          523.8885,
+          -307.29965,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09778737
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118212,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          537.5647,
+          -304.8208,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5809736
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118213,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          553.40326,
+          -303.9333,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0809746
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118214,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          598.2788,
+          -325.78143,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118215,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          597.744,
+          -311.283,
+          147.622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4835298
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118216,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          611.10254,
+          -327.29596,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118217,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          611.278,
+          -311.83716,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118218,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          624.7843,
+          -325.9402,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118219,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          651.58875,
+          -310.10992,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118220,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          639.82794,
+          -327.21875,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118221,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          623.0298,
+          -311.65314,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118222,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          637.1355,
+          -312.39178,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118223,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          571.34076,
+          -321.99188,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9831856
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118224,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          501.16827,
+          -319.90546,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118225,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          517.901,
+          -321.1399,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831861
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118226,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          535.8685,
+          -321.59833,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831861
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118227,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          553.9046,
+          -320.65662,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08318472
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118228,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          498.8769,
+          -300.30634,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118229,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          517.494,
+          -300.55255,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118230,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          536.75134,
+          -302.16205,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118231,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          653.9574,
+          -324.43005,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118232,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          601.4192,
+          -321.71338,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118233,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          619.529,
+          -324.15344,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118234,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          637.09094,
+          -324.76678,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118235,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          601.5669,
+          -303.01666,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831861
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118236,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          619.602,
+          -304.4344,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08318567
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118237,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          637.7942,
+          -306.71014,
+          98.30541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7663717
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118238,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          573.5546,
+          -325.7068,
+          48.24406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1663713
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118239,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          497.67108,
+          -326.51782,
+          48.24406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.18318614
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118240,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          524.7519,
+          -324.04926,
+          48.24406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6831862
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118241,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          549.859,
+          -326.5775,
+          48.24406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0663714
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118242,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          497.34674,
+          -303.7046,
+          48.24406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118243,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          522.76697,
+          -303.23853,
+          48.24406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8831861
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118244,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          549.6193,
+          -306.76556,
+          48.24406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.983185
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118245,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          625.10944,
+          -303.16193,
+          48.244045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831844
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118246,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          600.8947,
+          -326.60254,
+          48.244045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.583186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118247,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          600.37585,
+          -303.75104,
+          48.244045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.48318514
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118248,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          622.1004,
+          -321.49603,
+          48.244045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831845
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118249,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          649.21216,
+          -319.8982,
+          48.244045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2663693
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118250,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          652.6294,
+          -301.7162,
+          48.244045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2663693
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118251,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          495.634,
+          -318.53735,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483186
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118252,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          508.5679,
+          -318.97614,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6977869
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118253,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          522.1547,
+          -319.4475,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09778737
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118254,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          535.83093,
+          -316.96863,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5809736
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118255,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          551.6695,
+          -316.08112,
+          147.6221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0809746
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118256,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          574.3156,
+          -310.9743,
+          130.72105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118257,
+        "id": "in_hlaalu_roomt_cornd_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118258,
+        "id": "in_hlaalu_roomt_corner_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118259,
+        "id": "in_hlaalu_roomt_side",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118260,
+        "id": "in_hlaalu_roomt_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118261,
+        "id": "in_hlaalu_roomt_corner_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118262,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          1024.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118263,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          512.00024,
+          767.9999,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118264,
+        "id": "in_hlaalu_hall_stairsr",
+        "temporary": true,
+        "translation": [
+          1023.9999,
+          1024.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118265,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          384.00012,
+          767.9999,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118266,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          1023.9999,
+          896.0001,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118267,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          640.0001,
+          767.9998,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118268,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1024.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118269,
+        "id": "in_hlaalu_hall_stairsr",
+        "temporary": true,
+        "translation": [
+          256.00006,
+          767.99994,
+          512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118270,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          1024.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118271,
+        "id": "in_hlaalu_roomt_sided",
+        "temporary": true,
+        "translation": [
+          512.0,
+          384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118272,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          768.0001,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118273,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          640.0001,
+          767.9998,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118274,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          1408.0,
+          768.0001,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118275,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          1408.0,
+          768.0001,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118276,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          1023.9999,
+          896.0001,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118277,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          640.0,
+          1024.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118278,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          512.0001,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118279,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          256.00003,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118280,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -135.0154,
+          121.43552,
+          3.552328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118281,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          7.055604,
+          129.48306,
+          3.552328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118282,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          147.44641,
+          121.435394,
+          3.552328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118283,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          250.8304,
+          370.5894,
+          3.552328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118284,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -3.9179304,
+          529.5492,
+          3.552328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118285,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          1169.4458,
+          124.95317,
+          3.343165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118286,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          892.1914,
+          124.95332,
+          3.343165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118287,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          751.32513,
+          -253.74391,
+          3.343165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118288,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          751.32526,
+          -93.35541,
+          3.343165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118289,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          1006.6787,
+          365.95328,
+          3.072129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118290,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          120.77185,
+          84.966095,
+          27.217466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118291,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -125.37789,
+          84.966095,
+          27.217466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118292,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          1032.7089,
+          441.7224,
+          46.84
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5123887
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118293,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          1168.3977,
+          272.42822,
+          48.591137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.21642083
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118294,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          1196.613,
+          517.531,
+          48.591152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4992378
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118295,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          910.9483,
+          505.57947,
+          46.8395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118296,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          738.828,
+          438.55002,
+          46.8395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118297,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          727.35455,
+          541.4564,
+          47.84
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.099852
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118298,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          1133.3849,
+          187.75891,
+          32.8395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118299,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          831.05084,
+          458.39008,
+          32.8395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5434604
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118300,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          1029.9852,
+          526.64404,
+          46.8395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.841592
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118301,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          1114.7856,
+          489.11407,
+          32.8395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118302,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          1196.0364,
+          419.12268,
+          51.284454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7994344
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118303,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          18.892738,
+          370.7963,
+          3.072768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.5600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118304,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          384.00012,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118305,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          710.71344,
+          -163.07047,
+          26.96007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118306,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          321.43845,
+          439.7964,
+          11.820195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.969026
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118307,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          277.54965,
+          406.25293,
+          85.13731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6268687
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118308,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          576.51227,
+          -313.40393,
+          84.831085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0123877525
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118309,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          562.1539,
+          -668.0281,
+          84.99994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118310,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          1201.8818,
+          266.66678,
+          -242.68933
+        ],
+        "rotation": [
+          1.0,
+          0.0,
+          3.522787
+        ],
+        "scale": 1.25,
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118311,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          1210.4546,
+          268.2183,
+          -242.1863
+        ],
+        "rotation": [
+          4.0831876,
+          0.0,
+          6.172787
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118312,
+        "id": "Light_De_Lamp_09_Red",
+        "temporary": true,
+        "translation": [
+          995.1087,
+          182.66394,
+          140.30458
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.97499996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118313,
+        "id": "Light_De_Lamp_09_Red",
+        "temporary": true,
+        "translation": [
+          -30.334,
+          517.357,
+          141.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3753932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118314,
+        "id": "Light_De_Lamp_09_Red",
+        "temporary": true,
+        "translation": [
+          -171.02463,
+          167.59283,
+          141.17247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118315,
+        "id": "Light_De_Lamp_09_Red",
+        "temporary": true,
+        "translation": [
+          -155.23161,
+          -283.8044,
+          139.93765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118316,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          379.0592,
+          1019.9213,
+          261.08374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118317,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          548.11,
+          445.374,
+          560.591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6493361
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118318,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          489.07104,
+          545.82965,
+          563.7557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118319,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          214.96611,
+          308.95505,
+          563.7557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.624999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118320,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          545.6552,
+          323.83615,
+          560.5909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118321,
+        "id": "Light_De_Lamp_08_Red",
+        "temporary": true,
+        "translation": [
+          577.30383,
+          570.3031,
+          650.97845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118322,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          486.63028,
+          230.78845,
+          563.7557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118323,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          386.4077,
+          210.59178,
+          563.7557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0749998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118324,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          283.9574,
+          230.94183,
+          563.7557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7249997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118325,
+        "id": "Light_De_Lamp_08_Red",
+        "temporary": true,
+        "translation": [
+          566.844,
+          202.953,
+          650.978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4838243
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118326,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -400.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118327,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118328,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118329,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          512.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118330,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118331,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118332,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          384.0,
+          384.0,
+          512.994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118333,
+        "id": "in_hlaalu_roomt_post",
+        "temporary": true,
+        "translation": [
+          768.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118334,
+        "id": "in_hlaalu_roomt_post",
+        "temporary": true,
+        "translation": [
+          256.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118335,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          1031.5575,
+          118.5692,
+          3.343165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118336,
+        "id": "furn_planter_03",
+        "temporary": true,
+        "translation": [
+          510.04633,
+          133.44025,
+          5.000023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.56
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118337,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          1002.06445,
+          -125.1132,
+          3.072129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118338,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          517.80176,
+          373.01318,
+          3.072129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.5600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118339,
+        "id": "Flora_Ash_Grass_R_01",
+        "temporary": true,
+        "translation": [
+          485.22665,
+          174.70381,
+          70.161575
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3707964
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118340,
+        "id": "Flora_Ash_Grass_R_01",
+        "temporary": true,
+        "translation": [
+          553.79504,
+          166.81998,
+          62.77498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1707966
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118341,
+        "id": "Flora_Ash_Grass_R_01",
+        "temporary": true,
+        "translation": [
+          467.12335,
+          123.67164,
+          62.648865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3707962
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118342,
+        "id": "Flora_Ash_Grass_R_01",
+        "temporary": true,
+        "translation": [
+          522.4562,
+          107.42572,
+          55.81404
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9707963
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118343,
+        "id": "flora_ashtree_05",
+        "temporary": true,
+        "translation": [
+          491.47116,
+          138.00514,
+          174.96065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118344,
+        "id": "tramaroot_01",
+        "temporary": true,
+        "translation": [
+          474.85367,
+          161.75545,
+          61.639446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 0.5,
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118345,
+        "id": "tramaroot_02",
+        "temporary": true,
+        "translation": [
+          491.9981,
+          145.17148,
+          72.590965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5,
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118346,
+        "id": "tramaroot_03",
+        "temporary": true,
+        "translation": [
+          499.79193,
+          103.86282,
+          60.51393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 0.5,
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118347,
+        "id": "tramaroot_04",
+        "temporary": true,
+        "translation": [
+          548.09924,
+          106.02711,
+          57.24842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831858
+        ],
+        "scale": 0.5,
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118348,
+        "id": "tramaroot_05",
+        "temporary": true,
+        "translation": [
+          501.07083,
+          178.23882,
+          62.150196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.483185
+        ],
+        "scale": 0.5,
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118349,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          1282.4218,
+          209.79697,
+          -243.50342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118350,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          1207.915,
+          268.005,
+          -233.208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4836771
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118351,
+        "id": "light_de_lantern_12",
+        "temporary": true,
+        "translation": [
+          1333.029,
+          439.5091,
+          -34.59695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118352,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          1335.2091,
+          436.3767,
+          -15.087859
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118353,
+        "id": "light_de_lantern_12",
+        "temporary": true,
+        "translation": [
+          1328.4788,
+          1070.0928,
+          213.92049
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4685845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118354,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          1331.546,
+          1072.3633,
+          233.4296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4685845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118355,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          768.0,
+          1024.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118356,
+        "id": "light_de_lantern_12",
+        "temporary": true,
+        "translation": [
+          719.5462,
+          969.7204,
+          482.97147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4685845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118357,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          722.61346,
+          971.991,
+          502.4805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4685845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118358,
+        "id": "light_de_lantern_12",
+        "temporary": true,
+        "translation": [
+          187.1717,
+          1097.2649,
+          479.79977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75619507
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118359,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          189.44215,
+          1094.1975,
+          499.30887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75619507
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118360,
+        "id": "light_de_lantern_12",
+        "temporary": true,
+        "translation": [
+          271.54578,
+          707.4984,
+          727.27435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75619507
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118361,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          273.81622,
+          704.431,
+          746.7834
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75619507
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118362,
+        "id": "light_de_lantern_12",
+        "temporary": true,
+        "translation": [
+          61.95083,
+          -371.35956,
+          222.35408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75619555
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118363,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          64.22126,
+          -374.42694,
+          241.86317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1561955
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118364,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          42.74357,
+          -132.99136,
+          3.072129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.5600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118365,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          517.80176,
+          -132.99136,
+          3.072129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.5600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118366,
+        "id": "light_de_lantern_14_static",
+        "temporary": true,
+        "translation": [
+          618.4412,
+          129.27701,
+          298.956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118367,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          621.4217,
+          125.736435,
+          397.14645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118368,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          386.5148,
+          125.46332,
+          398.06146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118369,
+        "id": "light_de_lantern_14_static",
+        "temporary": true,
+        "translation": [
+          389.14755,
+          121.709,
+          298.956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118370,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          147.03264,
+          506.07416,
+          746.23645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118371,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          508.46014,
+          620.4115,
+          746.23645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118372,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          620.2977,
+          506.59372,
+          746.23645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118373,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          620.2977,
+          260.35327,
+          746.23645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118374,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          508.50928,
+          147.33046,
+          746.23645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118375,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          267.03723,
+          147.33046,
+          746.23645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118376,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          147.03264,
+          255.2056,
+          746.23645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118377,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          250.83046,
+          529.5492,
+          3.552328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118378,
+        "id": "de_r_chest_01_vault_01",
+        "temporary": true,
+        "translation": [
+          -169.451,
+          579.178,
+          56.221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.82000005,
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 90,
+        "trap": "touchdrain security"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118379,
+        "id": "In_Hlaalu_Platform_01",
+        "temporary": true,
+        "translation": [
+          -125.299446,
+          665.6677,
+          21.339262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118380,
+        "id": "de_r_chest_02_thief1",
+        "temporary": true,
+        "translation": [
+          -83.291,
+          579.482,
+          56.221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.82000005,
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 65,
+        "trap": "curse agility"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118381,
+        "id": "Light_De_Lamp_09_Red",
+        "temporary": true,
+        "translation": [
+          217.05821,
+          531.1765,
+          141.19669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118382,
+        "id": "In_Hlaalu_Door_01",
+        "temporary": true,
+        "translation": [
+          1344.0,
+          384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 100,
+        "key": "key_balmorag_tong_02",
+        "trap": "potent poison"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118383,
+        "id": "Misc_Inkwell",
+        "temporary": true,
+        "translation": [
+          195.34845,
+          443.275,
+          79.700714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118384,
+        "id": "Misc_Quill",
+        "temporary": true,
+        "translation": [
+          178.81232,
+          441.38156,
+          74.76118
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831857
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118385,
+        "id": "Misc_Inkwell",
+        "temporary": true,
+        "translation": [
+          -75.03462,
+          241.41768,
+          80.22739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118386,
+        "id": "Misc_Quill",
+        "temporary": true,
+        "translation": [
+          -78.26446,
+          239.26231,
+          90.59916
+        ],
+        "rotation": [
+          2.2000008,
+          1.1,
+          4.0831857
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118387,
+        "id": "in_hlaalu_wall",
+        "temporary": true,
+        "translation": [
+          384.0,
+          768.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118388,
+        "id": "bk_BlackGlove",
+        "temporary": true,
+        "translation": [
+          900.1397,
+          -280.2957,
+          77.17679
+        ],
+        "rotation": [
+          0.030000001,
+          6.2531853,
+          2.9999993
+        ],
+        "owner_faction": "Morag Tong",
+        "owner_faction_rank": 3,
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Gremio Morag Tong",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 36
+    },
+    "points": [
+      {
+        "location": [
+          -103,
+          -252,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -113,
+          17,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          96,
+          233,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          306,
+          -266,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          374,
+          12,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          302,
+          321,
+          517
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          371,
+          228,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          260,
+          553,
+          517
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          256,
+          1024,
+          261
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          512,
+          -256,
+          5
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          634,
+          -1,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          451,
+          330,
+          517
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          643,
+          254,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          446,
+          474,
+          517
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          512,
+          512,
+          5
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          512,
+          768,
+          133
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          578,
+          1023,
+          262
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          756,
+          41,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          768,
+          256,
+          6
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          904,
+          -180,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1128,
+          37,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          250,
+          751,
+          389
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          990,
+          333,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1140,
+          -184,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -153,
+          385,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -5,
+          387,
+          8
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          84,
+          -261,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          95,
+          12,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          704,
+          1024,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1039,
+          1045,
+          102
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1268,
+          1024,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1272,
+          763,
+          -155
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1284,
+          440,
+          -251
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1287,
+          305,
+          -251
+        ],
+        "auto_generated": 1,
+        "connection_count": 0
+      },
+      {
+        "location": [
+          906,
+          34,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          466,
+          1021,
+          264
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYVQUAQsgTGWCrywEwDMMwDAP8soyVOI5j83LLst9q6xR33kiPo8G44os/xBcFCZ5A0g0/UJXjmjNL4Q5pzxVWPYra3Zl1wpcn0+BK4shf4PR3dsAfAScgcCJieDv7Wc6YIzNn4cj+5sEEdiUwtQN6cvVjmS2zWCPrM2wpy0tGfvPdmY3KoqzL7DdvIQULW/n+zPpInMn3P+s5s22WV/IPZP7JDsJ00kvmbr6GGwY="
+  }
+]

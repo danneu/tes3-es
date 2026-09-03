@@ -1,0 +1,560 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Instructores Espadas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2820632185475114180",
+    "prev_id": "",
+    "next_id": "611315073149616077",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos agentes Espadas ofrecen entrenamiento... no gratis, por supuesto, pero barato para un compañero agente. Busca a Rithleen, Tyermaillin y Nueve-Dedos aquí en Balmora. En Caldera, visita a Surane Leoriane. En Ald'ruhn, a Gildan. Sjorvar Boca-de-Caballo vive en una cabaña al oeste de Ald'ruhn. Y Elone la Exploradora está en la Tienda de Arrile, en Seyda Neen.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "611315073149616077",
+    "prev_id": "2820632185475114180",
+    "next_id": "299520821674915083",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "rithleen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Sí, ofrezco entrenamiento, pero sólo a los Espadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "blades_rithleen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "299520821674915083",
+    "prev_id": "611315073149616077",
+    "next_id": "2357887331113424888",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "rithleen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Sí. No estamos tratando de sacar beneficio de nuestros colegas Espadas, y conforme asciendes de rango, tu descuento aumenta. Aún así, tenemos que vivir, y el entrenamiento no es barato. Bien... el entrenamiento básico de habilidad, si no sabes mucho, puede ser bastante barato. Pero el avanzado, por ejemplo en tus mayores especialidades, puede ser caro. Aquí. Ya no uso esta coraza ni este casco. Quizás puedas conseguir unos cuantos draques por ellos, y ponlos en tu fondo personal de entrenamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "player->additem steel_cuirass 1\r\nplayer->additem steel_helm 1\r\njournal blades_rithleen 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2357887331113424888",
+    "prev_id": "299520821674915083",
+    "next_id": "199125112316114851",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "tyermaillin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Sí, ofrezco entrenamiento, pero sólo a los Espadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "blades_tyermaillin",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199125112316114851",
+    "prev_id": "2357887331113424888",
+    "next_id": "14994101652128814575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "tyermaillin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "El entrenamiento básico de habilidades es barato. Te hacemos descuentos cuanto mayor sea tu rango en los Espadas, y mantenemos nuestros precios bajos. Pero el entrenamiento avanzado nunca es barato, ni siquiera el nuestro. Mira. Para que empieces por algo, aquí tienes mi viejo alambique. Quizás puedas conseguir algo de oro por él o también puedes usarlo si quieres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "player->additem apparatus_j_alembic_01 1\r\njournal blades_tyermaillin 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14994101652128814575",
+    "prev_id": "199125112316114851",
+    "next_id": "2322012302362129478",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "nine_toes",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Sí, ofrezco entrenamiento, pero sólo a los Espadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "blades_Nine_Toes",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2322012302362129478",
+    "prev_id": "14994101652128814575",
+    "next_id": "2971530311182214951",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "nine_toes",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Los conceptos básicos que podemos enseñarte no cuestan mucho. El entrenamiento avanzado, sin embargo, es caro. Si ya sabes bastante, es más difícil enseñarte. Quizás pueda ayudarte. Aquí tienes un poco de azúcar lunar. Sabrás que el comercio con azúcar lunar y skooma va contra la ley, y la mayoría de alquimistas y apotecarios no la comprarán. Pero los Khajiitas sí. Inténtalo con Ajira en el Gremio de Magos de Balmora, o con Ra'Virr, mercader de Balmora. Vende el azúcar y ahorra para tu entrenamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "player->additem ingred_moon_sugar_01 4\r\njournal blades_Nine_Toes 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2971530311182214951",
+    "prev_id": "2322012302362129478",
+    "next_id": "1915820015225438668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "surane leoriane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Sí, ofrezco entrenamiento, pero sólo a los Espadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "blades_Surane",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1915820015225438668",
+    "prev_id": "2971530311182214951",
+    "next_id": "20823195772998220732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "surane leoriane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Por supuesto que podemos entrenarte. Tú pagas, claro, pero mucho menos que si no fueras de los Espadas. ¿Y puedo sugerir que busques a alguien que te enseñe el hechizo Detectar Encantamiento? Cuando estés explorando es bueno saber dónde están los objetos encantados. A veces ahí es donde están los enemigos peligrosos... SUJETANDO los objetos encantados. Y a veces muestra objetos ocultos en profundas aguas o altos saledizos. Visita a Llaros Uvayn la Cuchilla Oscura en el Pabellón del Gobernador de Caldera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "journal blades_Surane 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20823195772998220732",
+    "prev_id": "1915820015225438668",
+    "next_id": "53217046150488862",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "gildan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Sí, ofrezco entrenamiento, pero sólo a los Espadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "blades_Gildan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53217046150488862",
+    "prev_id": "20823195772998220732",
+    "next_id": "922016956251251406",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "gildan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Ciertamente ofrezco entrenamiento básico a precios bajos a colegas. Pero incluso con mis bajos precios, el entrenamiento avanzado no es barato. Lo siento, pero así es. Mira. ¿Puedo hacerte una sugerencia? Ve a ver a Wayn en el Gremio de Luchadores de Balmora. ¿Sabes qué es una cuchilla evasiva? Tiene un encantamiento Paralizante. Y una cuchilla arácnida tiene un encantamiento de Veneno. No se consideran armas honorables y la mayoría de herreros no las venden. Pero de veras que son útiles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "journal blades_Gildan 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "922016956251251406",
+    "prev_id": "53217046150488862",
+    "next_id": "31218253942640724410",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "sjorvar horse-mouth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Sí, ofrezco entrenamiento, pero sólo a los Espadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "blades_Sjorvar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31218253942640724410",
+    "prev_id": "922016956251251406",
+    "next_id": "928375942575631807",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "sjorvar horse-mouth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Sí, puedo entrenarte. Y quizás hacerte una sugerencia. Si vas a explorar, lleva contigo un arma encantada, o algunos pergaminos, o ambas cosas. No puedes herir a un fantasma sin un arma encantada o sin magia. Galbedir en el Gremio de Magos de Balmora normalmente tiene unos cuantos, y también puede encantar objetos para tí; SI puedes permitirte las gemas de alma cargadas que ella vende y SI puedes pagar su servicio de encantación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "journal blades_Sjorvar 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "928375942575631807",
+    "prev_id": "31218253942640724410",
+    "next_id": "10141134311208414374",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Sí, ofrezco entrenamiento, pero sólo a los Espadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "blades_Elone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10141134311208414374",
+    "prev_id": "928375942575631807",
+    "next_id": "8959207152222113989",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "Normalmente no ofrezco entrenamiento, pero ya que eres uno de los nuestros, sólo te cobraré mi tiempo y esfuerzo. Pero la mejor manera de aprender es enseñarte a tí mismo. ¿Por qué no te doy mi vieja copia de 'Guía de Vvardenfell'. Si vas a trabajar con nosotros aquí, sería mejor que supieses algo sobre la región y la gente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "player->additem bk_guide_to_vvardenfell 1\r\njournal blades_Elone 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8959207152222113989",
+    "prev_id": "10141134311208414374",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Blades",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ofrezco entrenamiento, pero sólo a los Espadas.",
+    "filters": [],
+    "script_text": ""
+  }
+]

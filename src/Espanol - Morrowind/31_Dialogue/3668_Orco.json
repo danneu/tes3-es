@@ -1,0 +1,223 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Orco",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14537224102804521957",
+    "prev_id": "",
+    "next_id": "15873220082904018012",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ra'gruzgob",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Orco? ¡Ra'Gruzgob no es Orco!",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15873220082904018012",
+    "prev_id": "14537224102804521957",
+    "next_id": "2619168382311721328",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Orcos son los salvajes mitad hombres que los Occidentales llaman 'humanos'. Deberían volver a sus montañas en el Oeste y dejarnos en paz. El Emperador los utiliza como sus soldados, y en efecto son fieros guerreros, hábiles con el cuero y el acero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Orc ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2619168382311721328",
+    "prev_id": "15873220082904018012",
+    "next_id": "16989109032530530263",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nos llaman bárbaros porque somos bravos en la guerra y reímos ante las adversidades. Pero nos hemos ganado nuestra ciudadanía sirviendo en las legiones y somos tan civilizados como cualquier raza. Hacemos las mejores armas y armaduras del mundo y nuestros guerreros son los más bravos y robustos de Tamriel.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Orc ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16989109032530530263",
+    "prev_id": "2619168382311721328",
+    "next_id": "21265209775643449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los pueblos Orcos de las Montañas Wrothgariana y Cola de Dragón son bravos y robustos bárbaros. Antiguamente eran temidos y odiados por todos en Tamriel. Muchos han logrado una educación y la ciudadanía Imperial por medio del servicio en las legiones. Sus armeros son los mejores del mundo y los guerreros Orcos con armadura pesada son las mejores tropas de primera línea en todo Tamriel. Sus detractores dicen que los Orcos son rudos y crueles, pero ellos dicen que son duros y severos, pero justos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Orc ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21265209775643449",
+    "prev_id": "16989109032530530263",
+    "next_id": "278223239230132690",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los pueblos Orcos de las Montañas Wrothgariana y Cola de Dragón son bravos y robustos bárbaros. Antiguamente eran temidos y odiados por todos en Tamriel. Muchos han logrado una educación y la ciudadanía Imperial por medio del servicio en las legiones. Sus armeros son los mejores del mundo y los guerreros Orcos con armadura pesada son las mejores tropas de primera línea en todo Tamriel. Sus detractores dicen que los Orcos son rudos y crueles, pero ellos dicen que son duros y severos, pero justos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Orc ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "278223239230132690",
+    "prev_id": "21265209775643449",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Orcos son las bestias bárbaras de las Montañas Wrothgariana y Cola de Dragón. Son maravillosos guerreros y armeros, pero no son seres civilizados y adoran a los Malos Daedra. Han llegado a ser veteranos de la legión y establecido en Morrowind, y por ley, tienen derechos como ciudadanos. Muchos nos sirven como mercenarios de confianza y secuaces, y como un pueblo, puede que algún día lleguen a civilizarse. Pero muchos Orcos son salvajes y forajidos, y como raza no son de confianza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "NotEqual",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer;"
+  }
+]

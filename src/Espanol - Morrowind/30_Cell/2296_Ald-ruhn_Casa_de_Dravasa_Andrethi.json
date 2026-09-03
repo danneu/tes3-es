@@ -1,0 +1,2362 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Casa de Dravasa Andrethi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4160,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        64,
+        16,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 134789,
+        "id": "Dravasa Andrethi",
+        "temporary": false,
+        "translation": [
+          0.24278307,
+          364.351,
+          -110.31091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134790,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -9527.581,
+            53898.39,
+            2495.214
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134791,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -305.20453,
+          325.26584,
+          -110.91209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9000003
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134792,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -209.0,
+          -201.0,
+          30.721611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134793,
+        "id": "misc_de_cloth11",
+        "temporary": true,
+        "translation": [
+          -290.0,
+          264.0,
+          -85.96101
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099483766
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134794,
+        "id": "chest_small_01_gold_05",
+        "temporary": true,
+        "translation": [
+          -299.0,
+          141.0,
+          9.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134795,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -253.0,
+          -29.0,
+          -55.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134796,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -299.90424,
+          149.89105,
+          -33.758686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134797,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -291.37546,
+          220.42578,
+          19.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134798,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -251.0,
+          -114.0,
+          -44.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134799,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -288.93994,
+          301.22763,
+          -74.044945
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134800,
+        "id": "active_de_p_bed_04",
+        "temporary": true,
+        "translation": [
+          219.61069,
+          387.15912,
+          -96.2786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083186
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134801,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          179.14638,
+          444.10806,
+          -69.15632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831876
+        ],
+        "scale": 1.1600001,
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134802,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -303.0,
+          144.0,
+          -88.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.833185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134803,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -187.40382,
+          476.00607,
+          -40.24704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.673185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134804,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -178.0,
+          -230.0,
+          14.743223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6031866
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134805,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -190.0,
+          -213.0,
+          30.721611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134806,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -229.0,
+          -176.0,
+          22.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9631848
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134807,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          55.0,
+          125.0,
+          -67.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134808,
+        "id": "misc_de_cloth11",
+        "temporary": true,
+        "translation": [
+          19.599474,
+          118.3184,
+          -67.546455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134809,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -18.0,
+          -41.0,
+          -77.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.030000001
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134810,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -20.0,
+          118.0,
+          -67.54565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134811,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          47.0,
+          -30.0,
+          -77.11712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134812,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          219.51483,
+          215.19325,
+          120.10404
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4008603
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134813,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -204.34561,
+          468.79333,
+          -98.51663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134814,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -207.05713,
+          472.5874,
+          -88.717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6005406
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134815,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          230.57507,
+          -151.25381,
+          2.9733768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134816,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          262.0,
+          -109.0,
+          2.7018087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331847
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134817,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          233.06752,
+          -134.02951,
+          -39.860825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134818,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          238.87584,
+          -152.01057,
+          -39.91214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134819,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          249.69133,
+          -132.7415,
+          -40.01116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134820,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          259.0,
+          -102.0,
+          -41.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.96000004
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134821,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          251.0,
+          -120.0,
+          -87.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134822,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          270.0,
+          -72.0,
+          -87.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331842
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134823,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          286.91965,
+          -62.431843,
+          -86.54203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134824,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          273.78473,
+          -57.649075,
+          -86.529564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134825,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          283.0,
+          -64.0,
+          -117.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.893185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134826,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -223.58182,
+          -140.79291,
+          -59.989567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134827,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -202.0,
+          -114.0,
+          -61.04157
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831858
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134828,
+        "id": "pot_01",
+        "temporary": true,
+        "translation": [
+          1.0,
+          3.0,
+          -54.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134829,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -204.32358,
+          467.65723,
+          -109.26274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134830,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -204.32358,
+          467.65723,
+          -121.04122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134831,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -244.13222,
+          450.70627,
+          -99.71558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134832,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -214.65002,
+          465.661,
+          -40.24704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5231857
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134833,
+        "id": "light_de_candle_10_64",
+        "temporary": true,
+        "translation": [
+          -293.2653,
+          243.5306,
+          7.992269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134834,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -203.0,
+          -213.0,
+          30.721611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134835,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -257.0,
+          -54.0,
+          -46.302372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134836,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -206.0,
+          -185.0,
+          22.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5931854
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134837,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -221.0,
+          -189.0,
+          22.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.673186
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134838,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -214.0,
+          -171.0,
+          22.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.163185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134839,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -193.0,
+          -228.0,
+          14.743223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134840,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -61.0,
+          124.0,
+          -67.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134841,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -279.0,
+          -16.0,
+          -55.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.713186
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134842,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -274.58,
+          58.541,
+          0.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.438446
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134843,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          107.90524,
+          -307.55582,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8899984
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134844,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -297.0,
+          251.0,
+          -35.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.713185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134845,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -297.0,
+          183.0,
+          -34.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134846,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -288.0,
+          213.0,
+          -35.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.54
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134847,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -221.0,
+          -95.0,
+          -54.49061
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5231867
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134848,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -196.0,
+          -202.0,
+          30.721611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134849,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -255.0,
+          -12.0,
+          -60.201393
+        ],
+        "rotation": [
+          6.1959186,
+          0.0,
+          2.4905849
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134850,
+        "id": "misc_de_cloth11",
+        "temporary": true,
+        "translation": [
+          -301.0,
+          181.0,
+          -86.50964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30948377
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134851,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -211.02638,
+          -230.51894,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9449995
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134852,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -243.16252,
+          370.17484,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3881855
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134853,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -140.00092,
+          -308.14786,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1199993
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134854,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -177.92667,
+          -272.8149,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2799994
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134855,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          297.0,
+          -38.0,
+          -86.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134856,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          238.0,
+          -149.0,
+          -87.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1031847
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134857,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          282.0,
+          -81.0,
+          -87.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134858,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          266.0,
+          -92.0,
+          -87.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.833187
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134859,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          290.0,
+          -71.0,
+          -42.180206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134860,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          275.0,
+          -61.0,
+          -42.23798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.923185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134861,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          281.0,
+          -84.0,
+          -41.75081
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4731855
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134862,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          267.0,
+          -74.0,
+          -42.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.833187
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134863,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          297.0,
+          -38.0,
+          -42.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134864,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          245.8401,
+          -126.51489,
+          2.9990194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134865,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          282.0,
+          -81.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4431844
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134866,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          303.0,
+          -50.0,
+          3.8963017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6231856
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134867,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          308.0,
+          -32.0,
+          3.7365613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.743185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134868,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          288.0,
+          -37.0,
+          3.8934445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2631845
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134869,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -287.0,
+          261.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134870,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          -42.0,
+          -29.0,
+          -77.17625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134871,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          83.153694,
+          -32.796635,
+          -116.34368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0981846
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134872,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -213.0,
+          -127.0,
+          -61.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134873,
+        "id": "misc_de_cloth11",
+        "temporary": true,
+        "translation": [
+          -295.0,
+          220.0,
+          -86.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.262669
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134874,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          284.0,
+          -59.0,
+          4.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134875,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          290.0,
+          -22.0,
+          3.723771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134876,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -302.0,
+          280.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134877,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -242.0,
+          454.0,
+          -40.24704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.833185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134878,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -300.0,
+          194.0,
+          2.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.833185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134879,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          243.0,
+          -130.0,
+          -117.00012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134880,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          0.39989433,
+          0.5371,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134881,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134882,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          280.41727,
+          163.7717,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.268584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134883,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -217.33914,
+          -211.37743,
+          6.714978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5500007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134884,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -218.47112,
+          476.5146,
+          -49.045204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3150005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134885,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          -254.29965,
+          -71.53397,
+          -93.82004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0331874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134886,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          -238.2414,
+          -23.30399,
+          -90.67724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.78318727
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134887,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          -208.07675,
+          -151.90683,
+          -90.677246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134888,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          -125.174095,
+          454.93756,
+          -105.642685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134889,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          268.41647,
+          -94.152855,
+          -52.4545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134890,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -8.248641,
+          -167.19142,
+          -129.94225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134891,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134892,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          195.25095,
+          307.4061,
+          164.2845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134893,
+        "id": "furn_de_rope1_01",
+        "temporary": true,
+        "translation": [
+          218.70044,
+          219.8502,
+          147.80374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134894,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          263.19708,
+          141.39229,
+          166.30109
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134895,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -40.274544,
+          316.80722,
+          -127.91607
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.2900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134896,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -294.73315,
+          203.87778,
+          -52.4545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134897,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          272.081,
+          203.175,
+          -110.512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0997047
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134898,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          296.39658,
+          195.74988,
+          -78.69257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134899,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          285.37784,
+          190.85042,
+          -77.7699
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134900,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          254.04654,
+          195.82039,
+          -78.82006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.025
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134901,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          296.52774,
+          212.91159,
+          -88.086624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4581847
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134902,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          283.94794,
+          203.76627,
+          -88.086624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.758185
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134903,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -138.63535,
+          -275.99988,
+          -106.64011
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.65
+        ],
+        "scale": 0.86,
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134904,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -172.56259,
+          -234.58989,
+          -106.79019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.72499996
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134905,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -291.90384,
+          365.78983,
+          -83.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134906,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -268.27133,
+          414.34872,
+          -83.09625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0500002
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134907,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -326.30524,
+          -450.1088,
+          -44.188293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134908,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          266.88516,
+          31.836872,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7731843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134909,
+        "id": "bookskill_mercantile5",
+        "temporary": true,
+        "translation": [
+          -241.7191,
+          -74.770004,
+          -58.394306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1531854
+        ],
+        "owner": "Dravasa Andrethi",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Casa de Dravasa Andrethi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          7,
+          -319,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          137,
+          -143,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -102,
+          -124,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          188,
+          65,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -180,
+          107,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -111,
+          341,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          132,
+          261,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYbQEA4BAAAAABAAAAAgACAAAAAwABAAAABAYFBgUAAAAGAEtluZnvqMyGyg8MOIAu"
+  }
+]

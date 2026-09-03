@@ -1,0 +1,778 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Casa Hlaalu",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14623326412690123935",
+    "prev_id": "",
+    "next_id": "1895417279972315126",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu es una de las tres Grandes Casas Dunmer con asentamientos en Vvardenfell. La Casa Hlaalu siempre ha sido leal al Emperador y a el Imperio. Los Hlaalu acogen la ley Imperial y las Legiones y la libertad de comercio y religión. Aún respetamos las viejas formas Dunmer, los antepasados, el Templo y las casas nobles. Pero los tiempos cambian, y el Imperio cambia con ellos. La Casa Hlaalu espera vivir en paz y armonía con las demás razas y compartir el crecimiento y prosperidad de el Imperio.",
+    "filters": [],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1895417279972315126",
+    "prev_id": "14623326412690123935",
+    "next_id": "1249730581815419782",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu es una de las tres Grandes Casas Dunmer de Vvardenfell. Son leales defensores del Imperio, de mente abierta en cuestiones religiosas y culturales, y avaros y ambiciosos en la mejor tradición Imperial. Es difícil ascender en sus rangos siendo extranjero, pero las Grandes Casas mantienen el poder en Morrowind. Habla con los consejeros Hlaalu si quieres convertirte en un simpatizante Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1249730581815419782",
+    "prev_id": "1895417279972315126",
+    "next_id": "199854037234431735",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los kanes de las Grandes Casas se denominan 'consejeros.' Los kanes de la Casa Hlaalu se reúnen en un lugar junto a un río muy alejado. Llaman al lugar 'Balmora'; 'madera de piedra' en nuestra lengua. Tienes que encontrar a estos consejeros y persuadirles para que te nombren Adalid. No puedo contarte nada de estas gentes. Debes ir allí y enterarte por tí mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2-6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199854037234431735",
+    "prev_id": "1249730581815419782",
+    "next_id": "229821681742524901",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elmussa damori",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Son simples lacayos de la Camonna Tong. Orvas Dren maneja la farsa. El Gremio de Ladrones está luchando por su existencia contra la Casa Hlaalu, y aquí tú estás ayudándoles con sus negocios... Ahora, no todo el mundo en la Casa Hlaalu está en nuestra contra, pero Odral Helvi seguro que sí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_CaptureSpy",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HH_CaptureSpy",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "229821681742524901",
+    "prev_id": "199854037234431735",
+    "next_id": "81956831302239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ambos pertenecemos a la Casa Hlaalu. ¿Estás aquí para discutir negocios?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "81956831302239",
+    "prev_id": "229821681742524901",
+    "next_id": "3107626595270308829",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los consejeros Hlaalu me han conferido el gran honor de entrevistar a aquellos que desean convertirse en miembros de nuestra ilustre casa. ¿Quieres unirte a la Casa Hlaalu?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3107626595270308829",
+    "prev_id": "81956831302239",
+    "next_id": "145603752159487505",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si deseas unirte a mi Casa, habla con Nileno Dorvayn en el Feudo del Consejo Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nileno dorvayn",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "145603752159487505",
+    "prev_id": "3107626595270308829",
+    "next_id": "20376130592873026600",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu siempre ha sido leal al Emperador. Acogemos la ley Imperial y las legiones y el comercio que traen. Aún respetamos las viejas formas Dunmer, los antepasados, el Templo y las casas nobles. Pero los tiempos cambian, y el Imperio cambia con los tiempos. Podemos vivir en armonía con las demás razas. Y compartir la prosperidad de el Imperio.",
+    "filters": [],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20376130592873026600",
+    "prev_id": "145603752159487505",
+    "next_id": "166012938575166710",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres aprender más de mi Casa, ve a Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166012938575166710",
+    "prev_id": "20376130592873026600",
+    "next_id": "4463109422629413947",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu es la única Gran Casa que sabe cómo hacer negocios con el Imperio. Son más tolerantes con los forasteros, como yo, y más propensos a hacer negocios. No son paranoicos e insulares como los Telvanni, ni tratan de convertirte al  Templo del Tribunal como la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4463109422629413947",
+    "prev_id": "166012938575166710",
+    "next_id": "30039168872938027350",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu espera vivir en paz y armonía con las demás razas, y participa del crecimiento y prosperidad del Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30039168872938027350",
+    "prev_id": "4463109422629413947",
+    "next_id": "1288914115230518969",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu todavía respeta las viejas formas Dunmer, los antepasados, el Templo y las casas nobles. Pero los tiempos cambian, y el Imperio cambia con los tiempos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1288914115230518969",
+    "prev_id": "30039168872938027350",
+    "next_id": "70741606358547098",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu ha sido siempre leal al Emperador y a el Imperio. Los Hlaalu aceptan la ley Imperial y las Legiones, y la libertad de comercio y religión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "70741606358547098",
+    "prev_id": "1288914115230518969",
+    "next_id": "3052116393151516323",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu es una de las tres Grandes Casas Dunmer con asentamientos en Vvardenfell. La Casa Hlaalu siempre ha sido leal al Emperador y a el Imperio. Los Hlaalu acogen la ley Imperial y las Legiones y la libertad de comercio y religión. Aún respetamos las viejas formas Dunmer, los antepasados, el Templo y las casas nobles. Pero los tiempos cambian, y el Imperio cambia con ellos. La Casa Hlaalu espera vivir en paz y armonía con las demás razas y compartir el crecimiento y prosperidad de el Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3052116393151516323",
+    "prev_id": "70741606358547098",
+    "next_id": "8493302551179431569",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu es una de las tres Grandes Casas Dunmer con asentamientos en Vvardenfell. La Casa Hlaalu siempre ha sido leal al Emperador y a el Imperio. Los Hlaalu acogen la ley Imperial y las Legiones y la libertad de comercio y religión. Aún respetamos las viejas formas Dunmer, los antepasados, el Templo y las casas nobles. Pero los tiempos cambian, y el Imperio cambia con ellos. La Casa Hlaalu espera vivir en paz y armonía con las demás razas y compartir el crecimiento y prosperidad de el Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8493302551179431569",
+    "prev_id": "3052116393151516323",
+    "next_id": "21111159941028231300",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu es una de las tres Grandes Casas Dunmer con asentamientos en Vvardenfell. La Casa Hlaalu siempre ha sido leal al Emperador y a el Imperio. Los Hlaalu acogen la ley Imperial y las Legiones y la libertad de comercio y religión. Aún respetamos las viejas formas Dunmer, los antepasados, el Templo y las casas nobles. Pero los tiempos cambian, y el Imperio cambia con ellos. La Casa Hlaalu espera vivir en paz y armonía con las demás razas y compartir el crecimiento y prosperidad de el Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21111159941028231300",
+    "prev_id": "8493302551179431569",
+    "next_id": "2464859681687830342",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu, la Gran Casa que defiende fuertemente a el Imperio, está gobernada por mercaderes y príncipes mercantes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2464859681687830342",
+    "prev_id": "21111159941028231300",
+    "next_id": "1211322416980232400",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu siempre ha sido leal al Emperador y a el Imperio. Los Hlaalu aceptan la ley Imperial y las Legiones, y la libertad de comercio y religión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1211322416980232400",
+    "prev_id": "2464859681687830342",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu es una de las tres Grandes Casas Dunmer con asentamientos en Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  }
+]

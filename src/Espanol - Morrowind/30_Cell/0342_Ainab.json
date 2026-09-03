@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ainab",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER",
+      "grid": [
+        1775632,
+        1065353216
+      ]
+    },
+    "water_height": -1600.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        16,
+        24,
+        27,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 277287,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          -574.94495,
+          4799.9683,
+          -1312.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.01,
+        "destination": {
+          "translation": [
+            6655.024,
+            4312.135,
+            220.045
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Ainab, Santuario"
+        }
+      }
+    ]
+  }
+]

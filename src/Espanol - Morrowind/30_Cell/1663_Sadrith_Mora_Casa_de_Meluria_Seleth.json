@@ -1,0 +1,1733 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sadrith Mora, Casa de Meluria Seleth",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2631720,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        40,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 43531,
+        "id": "meluria seleth",
+        "temporary": false,
+        "translation": [
+          -28.84511,
+          -12.551899,
+          139.88326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43532,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          352.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            153326.66,
+            37974.14,
+            1586.078
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.9831855
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43533,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          -133.47092,
+          60.19436,
+          207.98148
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43534,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -109.56233,
+          90.65694,
+          179.12694
+        ],
+        "rotation": [
+          6.0831857,
+          0.2000005,
+          6.0831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43535,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -179.80179,
+          -26.315538,
+          154.15463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43536,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -164.74243,
+          34.44929,
+          134.95877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43537,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -166.84818,
+          34.050266,
+          147.94711
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43538,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -80.76681,
+          -164.01106,
+          159.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43539,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          72.724,
+          -166.53,
+          469.034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4416419
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43540,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          87.98292,
+          -127.39619,
+          455.83716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4415936
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43541,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          101.751144,
+          -141.19305,
+          448.30652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4415936
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43542,
+        "id": "light_de_candle_03_64",
+        "temporary": true,
+        "translation": [
+          116.90379,
+          -172.86462,
+          454.08777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4415936
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43543,
+        "id": "light_de_lamp_06",
+        "temporary": true,
+        "translation": [
+          150.46138,
+          173.52719,
+          528.17303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43544,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          221.79832,
+          108.52238,
+          533.4332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2331858
+        ],
+        "scale": 1.25,
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43545,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          233.0536,
+          51.05648,
+          524.14264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4831867
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43546,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          73.785515,
+          -137.35364,
+          448.2999
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.166373
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43547,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          204.32047,
+          136.05101,
+          479.9697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.766371
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43548,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          250.9305,
+          16.842484,
+          485.4581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43549,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          238.79266,
+          27.485502,
+          485.45798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43550,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          233.28203,
+          11.801976,
+          485.45798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43551,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          244.68118,
+          3.356722,
+          485.45798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43552,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          223.0322,
+          76.549904,
+          480.23166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43553,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          212.47568,
+          94.55064,
+          480.73154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43554,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          240.69295,
+          67.64236,
+          479.8591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43555,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          243.34978,
+          43.189037,
+          452.37204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43556,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          243.49794,
+          -10.289673,
+          451.53683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43557,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          227.37471,
+          57.234425,
+          451.53683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43558,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          253.91136,
+          0.17938694,
+          451.53683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43559,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          208.82407,
+          130.38844,
+          435.3638
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831866
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43560,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          231.37825,
+          94.01493,
+          480.73154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43561,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          250.19695,
+          35.749653,
+          479.8591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.283187
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43562,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          231.30513,
+          47.86173,
+          479.8591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43563,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          227.2365,
+          39.769264,
+          452.37204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43564,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          205.29886,
+          124.524376,
+          480.16577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.866372
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43565,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          194.98605,
+          176.7181,
+          418.99176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.658187
+        ],
+        "scale": 1.1400001,
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43566,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          175.43521,
+          213.96577,
+          415.91016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9249997
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43567,
+        "id": "light_de_candle_16_64",
+        "temporary": true,
+        "translation": [
+          45.004784,
+          169.69125,
+          199.07956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0081854
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43568,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          13.24419,
+          165.37776,
+          192.17247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0081854
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43569,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43570,
+        "id": "in_t_housepod_2flr_stair",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43571,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -197.24611,
+          -66.80353,
+          171.5065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43572,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -70.50788,
+          187.6717,
+          170.87366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43573,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -37.08988,
+          150.90826,
+          258.7923
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0581875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43574,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -28.295362,
+          102.11862,
+          413.54166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.266376
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43575,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          12.030432,
+          12.943784,
+          413.54166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8663764
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43576,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -0.62445474,
+          -84.47317,
+          413.54166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.266376
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43577,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -55.697178,
+          -165.94537,
+          413.54166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.266376
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43578,
+        "id": "in_t_railing_pole",
+        "temporary": true,
+        "translation": [
+          -118.46728,
+          -247.71988,
+          420.87186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1663756
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43579,
+        "id": "furn_de_p_table_06",
+        "temporary": true,
+        "translation": [
+          79.29394,
+          -172.30461,
+          422.0257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4415936
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43580,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          34.486717,
+          -142.30089,
+          425.82684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2393813
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43581,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          42.27047,
+          -223.61484,
+          425.82684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6561933
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43582,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          67.386024,
+          -74.68971,
+          425.82684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.939379
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43583,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          130.03049,
+          -211.49062,
+          425.82684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.856195
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43584,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          228.60463,
+          68.956535,
+          468.0535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831861
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43585,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          23.757898,
+          168.68802,
+          159.02701
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22499998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43586,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          95.363686,
+          177.79158,
+          165.32274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.72500044
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43587,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          420.42392,
+          -206.12527,
+          472.8371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831859
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43588,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -5.5324287,
+          30.128017,
+          124.45462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43589,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          249.70515,
+          -94.27651,
+          436.98816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.825
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43590,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          238.09995,
+          -141.33545,
+          434.4728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.608186
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43591,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          210.37791,
+          -178.48454,
+          419.3422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05000019
+        ],
+        "scale": 1.19,
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43592,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          215.53566,
+          -109.5681,
+          416.29596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43593,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          255.41335,
+          22.751083,
+          403.8807
+        ],
+        "rotation": [
+          6.1081853,
+          0.0,
+          4.4000006
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43594,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          219.46165,
+          116.30464,
+          399.79587
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2750002
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43595,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          246.29387,
+          52.29878,
+          398.20767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2750002
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43596,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          234.3609,
+          94.36506,
+          409.11905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4000006
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43597,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          220.73466,
+          91.164154,
+          435.3638
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831866
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43598,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          242.03658,
+          27.920385,
+          450.45682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43599,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          250.56935,
+          12.050794,
+          450.10638
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43600,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          223.31194,
+          118.25263,
+          479.9697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43601,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          221.85513,
+          129.72862,
+          480.16577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831865
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43602,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          218.55403,
+          141.61598,
+          479.79504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9831868
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43603,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          249.89911,
+          1.8374711,
+          532.52704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43604,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          208.10283,
+          112.51001,
+          479.79504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.166373
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43605,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          243.04922,
+          30.316236,
+          533.4332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "scale": 1.25,
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43606,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          226.88535,
+          73.68008,
+          533.4332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831857
+        ],
+        "scale": 1.25,
+        "owner": "meluria seleth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43607,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -152.10709,
+          -109.57887,
+          189.76363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "meluria seleth",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43608,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -60.356796,
+          -57.35219,
+          659.6992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43609,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          223.45517,
+          -45.90957,
+          597.40326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8249998
+        ],
+        "scale": 0.99000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43610,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -65.84949,
+          -58.43851,
+          624.2177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43611,
+        "id": "flora_bc_vine_04",
+        "temporary": true,
+        "translation": [
+          -118.40191,
+          40.109093,
+          634.5642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.458185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43612,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -101.85747,
+          -139.8311,
+          673.00757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6249999
+        ],
+        "scale": 1.23
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43613,
+        "id": "de_p_chest_02_fclothes3",
+        "temporary": true,
+        "translation": [
+          -147.86,
+          -124.137,
+          145.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8833575
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43614,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          102.12195,
+          -184.59116,
+          449.91153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43615,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          106.016754,
+          -181.3446,
+          449.61224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43616,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          108.0723,
+          -186.72166,
+          449.93475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "meluria seleth",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sadrith Mora, Casa de Meluria Seleth",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 12
+    },
+    "points": [
+      {
+        "location": [
+          168,
+          -7,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -53,
+          -6,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          115,
+          -126,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -33,
+          -208,
+          199
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -200,
+          -105,
+          279
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -205,
+          81,
+          343
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -101,
+          191,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          150,
+          -31,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          111,
+          90,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          55,
+          59,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          50,
+          -34,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          20,
+          206,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYXQIAFAMcAAAAAQAAAAIAAAAJAAAACgAKAwQAAAADAAAABQYLAAAACAAAAAcAAQYAAAAIAAAACgCQ5QkCV8gX5AP5vuQbKg/YmJmvAYQB"
+  }
+]

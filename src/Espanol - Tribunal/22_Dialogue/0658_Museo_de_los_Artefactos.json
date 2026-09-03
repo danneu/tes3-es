@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Museo de los Artefactos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1723296612060123211",
+    "prev_id": "",
+    "next_id": "6202160021480926108",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Museo siempre está interesado en expandir su colección; ¿quieres vender algo?  Aunque debo advertirte que todas las transacciones son finales.  Esto no es una casa de empeños; no puedes venir aquí y reclamar artefactos cuando quieras. puedo decirte que el Museo está preparado para darte el cincuenta por cierto del valor de los artefactos, hasta un total de 30000 monedas de oro; supongo que verás que esta oferta puede darte más beneficios que las de cualquier otro sitio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Museum",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6202160021480926108",
+    "prev_id": "1723296612060123211",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Museo se mantiene gracias a fondos privados, y es un esfuerzo para recolectar y mostrar muchos de los artefactos de este lado del mundo. Si quieres vender algo que creas que puede serle de interés al museo, no dudes en venir, y lo valoraremos. Sin embargo, ten en cuenta que esto es algo importante, y puede acarrear una orden judicial de pena de muerte si intentas algo tonto.",
+    "filters": [],
+    "script_text": "Journal MS_Museum 10"
+  }
+]

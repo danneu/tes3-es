@@ -1,0 +1,71 @@
+# Morrowind English->Spanish translation, kept unpacked as JSON for editing.
+#
+#   just setup     build tes3conv into tools/ (needs cargo)
+#   just unpack    original/*.esp -> src/<plugin>/   (run once, or on upstream update)
+#   just build     src/<plugin>/  -> out/*.esp (openmw.cfg reads out/ and data/
+#                  directly; $OPENMW_DATA optionally copies out/ elsewhere)
+#   just check     compare out/*.esp against original/*.esp with tes3cmd diff
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+tes3conv := justfile_directory() / "tools/bin/tes3conv"
+tes3cmd  := justfile_directory() / "../tes3cmd/tes3cmd"
+split    := "python3 " + justfile_directory() / "scripts/split.py"
+tmp      := justfile_directory() / "tmp"
+
+# OpenMW data directory to install built plugins into. Leave unset to only
+# write out/. Example: OPENMW_DATA="$HOME/Games/Morrowind/Data Files"
+export OPENMW_DATA := env_var_or_default("OPENMW_DATA", "")
+
+default:
+    @just --list
+
+# Build tes3conv from source into tools/
+setup:
+    cargo install --git https://github.com/Greatness7/tes3conv --root tools
+
+# Unpack original/*.esp into src/<plugin>/ (destroys any edits in src/!)
+unpack:
+    mkdir -p "{{tmp}}" src
+    for esp in original/*.esp; do \
+        name=$(basename "$esp" .esp); \
+        echo "unpack: $name"; \
+        "{{tes3conv}}" "$esp" "{{tmp}}/$name.json"; \
+        {{split}} split "{{tmp}}/$name.json" "src/$name"; \
+    done
+
+# Join src/<plugin>/ back into out/<plugin>.esp and install to $OPENMW_DATA
+build:
+    mkdir -p "{{tmp}}" out
+    for dir in src/*/; do \
+        name=$(basename "$dir"); \
+        echo "build: $name"; \
+        {{split}} join "$dir" "{{tmp}}/$name.json"; \
+        "{{tes3conv}}" "{{tmp}}/$name.json" "out/$name.esp"; \
+    done
+    if [ -n "$OPENMW_DATA" ]; then \
+        echo "install: $OPENMW_DATA"; \
+        cp out/*.esp "$OPENMW_DATA/"; \
+    fi
+
+# Report record-level differences between original/ and out/ using tes3cmd.
+# The original is first normalized through tes3conv (which drops empty
+# subrecords and trailing NULs) so that an unedited tree reports no diffs.
+# Runs in tmp/ because tes3cmd diff writes *-diff.txt reports next to inputs.
+check:
+    mkdir -p "{{tmp}}/check"
+    for esp in out/*.esp; do \
+        name=$(basename "$esp"); \
+        echo "== $name"; \
+        "{{tes3conv}}" "original/$name" "{{tmp}}/check/a.json"; \
+        "{{tes3conv}}" "{{tmp}}/check/a.json" "{{tmp}}/check/a.esp"; \
+        cp "$esp" "{{tmp}}/check/b.esp"; \
+        (cd "{{tmp}}/check" && "{{tes3cmd}}" diff --not-equal --1-not-2 --2-not-1 a.esp b.esp 2>&1 | grep -av 'Can.t find "Data Files"') || true; \
+    done
+
+# Grep the unpacked text for a phrase seen in game
+find phrase:
+    grep -rn --include='*.json' -i -- "{{phrase}}" src
+
+clean:
+    rm -rf "{{tmp}}" out

@@ -1,0 +1,92 @@
+[
+  {
+    "type": "Probe",
+    "flags": "",
+    "id": "probe_apprentice_01",
+    "name": "Sonda de Aprendiz",
+    "script": "",
+    "mesh": "m\\Probe_Apprentice_01.NIF",
+    "icon": "m\\Tx_probe_A_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 10,
+      "quality": 0.5,
+      "uses": 25
+    }
+  },
+  {
+    "type": "Probe",
+    "flags": "",
+    "id": "probe_bent",
+    "name": "Sonda doblada",
+    "script": "",
+    "mesh": "m\\Probe_Apprentice_01.NIF",
+    "icon": "m\\Tx_probe_A_01.tga",
+    "data": {
+      "weight": 0.25,
+      "value": 2,
+      "quality": 0.25,
+      "uses": 5
+    }
+  },
+  {
+    "type": "Probe",
+    "flags": "",
+    "id": "probe_grandmaster",
+    "name": "Sonda de Gran Maestro",
+    "script": "",
+    "mesh": "m\\Probe_Grandmaster_01.nif",
+    "icon": "m\\Tx_probe_G_01.tga",
+    "data": {
+      "weight": 0.25,
+      "value": 200,
+      "quality": 1.25,
+      "uses": 25
+    }
+  },
+  {
+    "type": "Probe",
+    "flags": "",
+    "id": "probe_journeyman_01",
+    "name": "Sonda de Oficial",
+    "script": "",
+    "mesh": "m\\Probe_Journeyman_01.NIF",
+    "icon": "m\\Tx_probe_J_01.tga",
+    "data": {
+      "weight": 0.25,
+      "value": 50,
+      "quality": 0.75,
+      "uses": 25
+    }
+  },
+  {
+    "type": "Probe",
+    "flags": "",
+    "id": "probe_master",
+    "name": "Sonda de Maestro",
+    "script": "",
+    "mesh": "m\\Probe_Master_01.nif",
+    "icon": "m\\Tx_probe_M_01.tga",
+    "data": {
+      "weight": 0.25,
+      "value": 100,
+      "quality": 1.0,
+      "uses": 25
+    }
+  },
+  {
+    "type": "Probe",
+    "flags": "",
+    "id": "probe_secretmaster",
+    "name": "Sonda de Maestro Secreto",
+    "script": "",
+    "mesh": "m\\Probe_SecretMaster_01.nif",
+    "icon": "m\\Tx_probe_S_01.tga",
+    "data": {
+      "weight": 0.25,
+      "value": 500,
+      "quality": 1.5,
+      "uses": 25
+    }
+  }
+]

@@ -1,0 +1,180 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Remoto, Nivel Inferior",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        2631703,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        35,
+        54,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 81818,
+        "id": "Slaughterfish_Small",
+        "temporary": false,
+        "translation": [
+          3987.976,
+          4487.5215,
+          -596.8098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81819,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          4211.187,
+          3742.923,
+          -601.238
+        ],
+        "rotation": [
+          5.9864793,
+          3.3335788,
+          0.27925268
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            4065.8943,
+            3696.4128,
+            -892.30005
+          ],
+          "rotation": [
+            5.9864793,
+            0.19896753,
+            5.979498
+          ],
+          "cell": "Naufragio Remoto, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81820,
+        "id": "crate_01_iron_weapons",
+        "temporary": true,
+        "translation": [
+          4168.4434,
+          4299.5205,
+          -634.6566
+        ],
+        "rotation": [
+          5.9864793,
+          0.19198622,
+          1.4000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81821,
+        "id": "crate_01_de_weapons",
+        "temporary": true,
+        "translation": [
+          3974.27,
+          4829.9106,
+          -521.6974
+        ],
+        "rotation": [
+          5.9864793,
+          0.19198622,
+          5.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81822,
+        "id": "crate_02_de_weapons",
+        "temporary": true,
+        "translation": [
+          4058.3784,
+          4787.1436,
+          -516.9413
+        ],
+        "rotation": [
+          5.9864793,
+          0.19198622,
+          0.699877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81823,
+        "id": "in_de_ship_lowerlevel",
+        "temporary": true,
+        "translation": [
+          4049.4324,
+          4389.449,
+          -418.87234
+        ],
+        "rotation": [
+          6.0039325,
+          0.19198622,
+          2.8797932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81824,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4625.6885,
+          4154.202,
+          -686.94415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81825,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          4101.3867,
+          4536.6436,
+          -619.18
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

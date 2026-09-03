@@ -1,0 +1,2236 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Molag Mar, Vasesius Viciulus: Mercader",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1122867,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        51,
+        34,
+        17,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 91429,
+        "id": "vasesius viciulus",
+        "temporary": false,
+        "translation": [
+          4290.8525,
+          3845.173,
+          16191.312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91430,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          3904.0,
+          4416.0,
+          16191.994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            1275.7261,
+            137.08096,
+            -874.7087
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Molag Mar, Planta Central"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91431,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          4215.237,
+          3869.8367,
+          16224.91
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91432,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          4343.237,
+          3933.8367,
+          16225.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91433,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          4215.237,
+          3933.8367,
+          16225.036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91434,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          4279.237,
+          3933.8367,
+          16225.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91435,
+        "id": "Active_De_Bar_Door",
+        "temporary": true,
+        "translation": [
+          4215.237,
+          3837.8367,
+          16256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91436,
+        "id": "imperial_chain_coif_helm",
+        "temporary": true,
+        "translation": [
+          4404.24,
+          4198.0654,
+          16337.825
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          0.6
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91437,
+        "id": "dragonscale_cuirass",
+        "temporary": true,
+        "translation": [
+          4408.6533,
+          4164.225,
+          16327.531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831858
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91438,
+        "id": "dragonscale_helm",
+        "temporary": true,
+        "translation": [
+          4404.1084,
+          4082.594,
+          16336.884
+        ],
+        "rotation": [
+          0.0,
+          0.10000002,
+          1.3000001
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91439,
+        "id": "imperial_chain_cuirass",
+        "temporary": true,
+        "translation": [
+          4404.1577,
+          4118.4077,
+          16281.008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91440,
+        "id": "p_disease_resistance_b",
+        "temporary": true,
+        "translation": [
+          4398.1455,
+          4202.838,
+          16250.878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91441,
+        "id": "p_disease_resistance_b",
+        "temporary": true,
+        "translation": [
+          4418.0356,
+          4193.644,
+          16250.598
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91442,
+        "id": "p_dispel_s",
+        "temporary": true,
+        "translation": [
+          4407.2144,
+          4176.7544,
+          16251.715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91443,
+        "id": "p_feather_b",
+        "temporary": true,
+        "translation": [
+          4411.968,
+          4126.346,
+          16251.38
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91444,
+        "id": "p_fire_shield_q",
+        "temporary": true,
+        "translation": [
+          4399.731,
+          4115.161,
+          16250.085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91445,
+        "id": "p_frost_resistance_s",
+        "temporary": true,
+        "translation": [
+          4404.838,
+          4145.6167,
+          16251.013
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91446,
+        "id": "ingred_racer_plumes_01",
+        "temporary": true,
+        "translation": [
+          4410.6533,
+          4087.3315,
+          16236.221
+        ],
+        "rotation": [
+          0.20000002,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91447,
+        "id": "ingred_raw_glass_01",
+        "temporary": true,
+        "translation": [
+          4403.7207,
+          4060.6467,
+          16237.288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91448,
+        "id": "ingred_shalk_resin_01",
+        "temporary": true,
+        "translation": [
+          4392.1763,
+          4089.1716,
+          16237.62
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91449,
+        "id": "ingred_scuttle_01",
+        "temporary": true,
+        "translation": [
+          4392.156,
+          4101.543,
+          16237.492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91450,
+        "id": "cruel shardblade",
+        "temporary": true,
+        "translation": [
+          4397.639,
+          4145.922,
+          16283.282
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9006635
+        ],
+        "owner": "vasesius viciulus",
+        "charge_left": 1092616192,
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91451,
+        "id": "cruel vipersword",
+        "temporary": true,
+        "translation": [
+          4398.6353,
+          4202.9893,
+          16284.882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9007373
+        ],
+        "owner": "vasesius viciulus",
+        "charge_left": 1101004800,
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91452,
+        "id": "dire shardblade",
+        "temporary": true,
+        "translation": [
+          4400.298,
+          4087.691,
+          16282.052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2007865
+        ],
+        "owner": "vasesius viciulus",
+        "charge_left": 1092616192,
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91453,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          4404.465,
+          3932.9177,
+          16260.94
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91454,
+        "id": "bk_madnessofpelagius",
+        "temporary": true,
+        "translation": [
+          4379.3257,
+          3931.4917,
+          16264.006
+        ],
+        "rotation": [
+          0.0,
+          0.20000002,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91455,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          4338.78,
+          3921.7727,
+          16261.054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91456,
+        "id": "Light_De_Lantern_01_77",
+        "temporary": true,
+        "translation": [
+          4235.777,
+          3913.7798,
+          16294.014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91457,
+        "id": "apparatus_j_mortar_01",
+        "temporary": true,
+        "translation": [
+          4255.031,
+          3935.2734,
+          16257.209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91458,
+        "id": "apparatus_a_calcinator_01",
+        "temporary": true,
+        "translation": [
+          4297.5186,
+          3938.6418,
+          16257.915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8000002
+        ],
+        "scale": 0.75000006,
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91459,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          4212.2666,
+          3885.0635,
+          16257.878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91460,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          4216.172,
+          3866.5396,
+          16257.878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91461,
+        "id": "BookSkill_Athletics3",
+        "temporary": true,
+        "translation": [
+          4056.5037,
+          3999.5996,
+          16255.318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3081865
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91462,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          4033.9668,
+          4015.1833,
+          16261.31
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7081857
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91463,
+        "id": "active_de_pr_bed_24",
+        "temporary": true,
+        "translation": [
+          3932.7646,
+          3250.1895,
+          15986.069
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91464,
+        "id": "de_p_closet_02_de_robes",
+        "temporary": true,
+        "translation": [
+          4015.4272,
+          3463.6233,
+          16015.304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91465,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          3718.8599,
+          3485.24,
+          16010.168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91466,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          4006.843,
+          3480.1746,
+          16100.336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.32,
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91467,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          3706.839,
+          3448.5117,
+          15998.202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91468,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          3716.8137,
+          3532.2053,
+          15993.73
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6269917
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91469,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          3727.1384,
+          3456.755,
+          15992.709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2269907
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91470,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          3776.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91471,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          3776.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91472,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4416.0,
+          16192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91473,
+        "id": "in_velothismall_stairslong_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3904.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91474,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4288.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91475,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          4032.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91476,
+        "id": "in_velothismall_room_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          3392.0,
+          16064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91477,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          4402.629,
+          4129.2593,
+          16271.004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91478,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          4049.639,
+          4007.6284,
+          16221.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91479,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          4226.3296,
+          4149.186,
+          16188.86
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.44
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91480,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3999.4595,
+          4014.477,
+          16414.635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91481,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          4332.952,
+          4381.386,
+          16419.188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91482,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          3708.7983,
+          3489.655,
+          15964.718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91483,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          3736.1526,
+          3572.7278,
+          15973.323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91484,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          3696.6704,
+          3393.9817,
+          15973.323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91485,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          3911.7817,
+          3392.1274,
+          15933.89
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.45
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91486,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4544.0,
+          16256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91487,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          4407.237,
+          3933.837,
+          16224.91
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91488,
+        "id": "Furn_De_Bar_05",
+        "temporary": true,
+        "translation": [
+          4215.237,
+          3725.739,
+          16224.91
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91489,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4032.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91490,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4288.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91491,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          3999.3904,
+          3249.6155,
+          15993.376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24,
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91492,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          3614.1155,
+          3500.3206,
+          16156.257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91493,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          4064.7073,
+          3291.1533,
+          16156.257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91494,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          3614.1155,
+          3288.734,
+          16156.257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91495,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          3747.6594,
+          3165.9746,
+          16156.257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91496,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          3939.6228,
+          3165.9746,
+          16156.257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91497,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          3765.9468,
+          3214.0938,
+          15977.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91498,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          3716.5623,
+          3207.0356,
+          15980.151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91499,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          3656.4353,
+          3202.7878,
+          15992.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91500,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          3684.611,
+          3229.0154,
+          15957.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000007
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91501,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          3738.874,
+          3247.9224,
+          15957.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91502,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          3693.0562,
+          3509.2073,
+          16008.758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.833185
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91503,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          3685.0222,
+          3500.6794,
+          16009.575
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91504,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          3679.0264,
+          3483.2234,
+          16008.748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.024999619
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91505,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          3657.363,
+          3306.0166,
+          15953.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91506,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          4010.619,
+          3412.9092,
+          16104.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91507,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          4017.6255,
+          3445.644,
+          16104.739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91508,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          4008.2017,
+          3430.8635,
+          16104.739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91509,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          3740.1377,
+          3522.2307,
+          15998.202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000001
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91510,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4015.7798,
+          3352.7673,
+          15975.805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91511,
+        "id": "in_velothismall_3way_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          4288.0,
+          16320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91512,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          4446.764,
+          4266.2256,
+          16414.635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91513,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          4336.08,
+          3682.2761,
+          16414.635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91514,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          4116.297,
+          3682.2761,
+          16414.635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91515,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          3999.4595,
+          3802.9548,
+          16414.635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91516,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          4115.6045,
+          4381.386,
+          16419.188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91517,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          4446.764,
+          3803.6687,
+          16414.635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91518,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          4446.764,
+          4042.7285,
+          16414.635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91519,
+        "id": "de_p_chest_02_gold_25",
+        "temporary": true,
+        "translation": [
+          4383.04,
+          3877.744,
+          16209.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91520,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          4403.0356,
+          4336.394,
+          16248.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91521,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          4349.789,
+          4337.3545,
+          16233.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32499996
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91522,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          4397.8774,
+          4281.552,
+          16233.636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91523,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4346.2524,
+          4286.5947,
+          16227.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91524,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4298.6694,
+          4339.7227,
+          16227.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91525,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4360.3286,
+          3989.666,
+          16218.155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ],
+        "scale": 1.25,
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91526,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4404.6685,
+          4015.2495,
+          16218.155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2581854
+        ],
+        "scale": 1.25,
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91527,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          4357.8647,
+          3846.6323,
+          16207.67
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.74999994
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91528,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          4363.529,
+          3870.2832,
+          16232.739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.125
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91529,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          4405.72,
+          3716.4873,
+          16209.792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91530,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          4435.555,
+          3740.214,
+          16244.888
+        ],
+        "rotation": [
+          0.0,
+          5.983185,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91531,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4091.0532,
+          3725.0435,
+          16227.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999998
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91532,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4041.3955,
+          3729.739,
+          16227.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91533,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4124.3794,
+          3716.6367,
+          16213.131
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15000004
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91534,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4033.3918,
+          3766.6504,
+          16214.961
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91535,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4071.7593,
+          3755.4521,
+          16213.131
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000005
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91536,
+        "id": "com_chest_02_v_trader02",
+        "temporary": true,
+        "translation": [
+          4328.731,
+          3720.374,
+          16213.912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91537,
+        "id": "light_de_lantern_09_177",
+        "temporary": true,
+        "translation": [
+          3986.1724,
+          3245.673,
+          16159.539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91538,
+        "id": "light_de_lantern_09_177",
+        "temporary": true,
+        "translation": [
+          3841.7441,
+          4319.199,
+          16440.121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91539,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3989.928,
+          3245.9885,
+          16180.955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91540,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          4306.928,
+          4301.101,
+          16320.404
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 91541,
+        "id": "bk_yellowbookofriddles",
+        "temporary": true,
+        "translation": [
+          4406.57,
+          4124.381,
+          16329.382
+        ],
+        "rotation": [
+          0.030000001,
+          0.0,
+          0.0
+        ],
+        "owner": "vasesius viciulus",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Molag Mar, Vasesius Viciulus: Mercader",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 14
+    },
+    "points": [
+      {
+        "location": [
+          4130,
+          3794,
+          16192
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4139,
+          4011,
+          16192
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4279,
+          4048,
+          16192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4267,
+          4251,
+          16192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4101,
+          4292,
+          16192
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3841,
+          4282,
+          16192
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3839,
+          4162,
+          16192
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3855,
+          3892,
+          16063
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3860,
+          3630,
+          15936
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3860,
+          3516,
+          15939
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3749,
+          3316,
+          15936
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4107,
+          3897,
+          16192
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3929,
+          3384,
+          15938
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3810,
+          3380,
+          15938
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYdQIABAMiAAAACwAAAAQAAAACAAAAAwEEAgMAAAAFBgcICQwAAAANAAkJAAAACgAAAAwAAAAMADNZJpzvLivIDGQB+V4y2yp7oAvI95LZySYY"
+  }
+]

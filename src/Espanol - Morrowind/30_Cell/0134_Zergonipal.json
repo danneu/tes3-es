@@ -1,0 +1,52 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Zergonipal",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        5,
+        15
+      ]
+    },
+    "region": "Ashlands Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 135242,
+        "id": "ex_dae_door_load_oval",
+        "temporary": false,
+        "translation": [
+          45033.555,
+          127073.69,
+          736.0458
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -2.926,
+            5438.042,
+            -166.442
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Zergonipal, Santuario"
+        }
+      }
+    ]
+  }
+]

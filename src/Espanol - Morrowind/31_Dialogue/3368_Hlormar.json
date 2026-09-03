@@ -1,0 +1,115 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hlormar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12731155921335122607",
+    "prev_id": "",
+    "next_id": "326737999315098061",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sosia caristiana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siento oír que está muerto, pero era un estúpido. Esa es la manera en la que los estúpidos encuentran su fin. Y le daré la Partidora de Nubes a alguien que pueda manejar su poder.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_AbusedHealer",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "hlormar wine-sot",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sosia Caristiana"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "326737999315098061",
+    "prev_id": "12731155921335122607",
+    "next_id": "6214273581581826775",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sosia caristiana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo nada más que decir de ese bárbaro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_AbusedHealer",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Sosia Caristiana"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6214273581581826775",
+    "prev_id": "326737999315098061",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sosia caristiana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ja! ¡Ciertamente esa es una historia cómica! La verdadera historia, %PCName, es que acepté a Hlormar como compañero de viaje como protección sólo para el trayecto hasta Caldera. En el camino fue demasiado amigable, hasta el punto de que en verdad tuve que lanzar un hechizo de sueño sobre él. Sólo para darle una lección de modales, Le desnudé y le dejé en la cuneta.  Y para asegurarme de que no me seguiría después para desquitarse, Cogí esa Partidora de Nubes de la que siempre alardea.",
+    "filters": [],
+    "script_text": ";Sosia Caristiana\r\nJournal MV_abusedhealer 40"
+  }
+]

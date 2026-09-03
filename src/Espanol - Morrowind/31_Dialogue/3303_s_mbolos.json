@@ -1,0 +1,229 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "símbolos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4398104201977418823",
+    "prev_id": "",
+    "next_id": "975823041267726206",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la Túnica de Erur-Dan el Sabio. Un objeto con un poder como ese es la clase de símbolo reconocido por todas las tribus. Erur-Dan el Sabio fue un mago y consejero del Ashkhan Assur-Abanba, un legendario líder Erabenimsun de hace tiempo. Pasó a Ranabi de generación en generación. Quizás si le dieses esa túnica a Han-Ammu, la túnica le daría la sabiduría del consejero de un ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "robe_of_erur_dan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5; item \"Robe_of_Erur_Dan\" >= 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "975823041267726206",
+    "prev_id": "4398104201977418823",
+    "next_id": "1370317342619618758",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Llevas el Corazón de Fuego de Sanit-Kil. Es un ejemplo de un símbolo reconocido por todas las tribus. Fue el poder del amuleto de Sanit-Kil, un brujo-guerrero al servicio de la legendaria mujer sabia Kinitu Nila, y el padre de Ahaz lo obtuvo de Kinitu Nila. Quizás si dieras ese amuleto a Han-Ammu, le daría el coraje de un brujo-guerrero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "heart_of_fire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5; item \"Heart_of_Fire\" >= 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1370317342619618758",
+    "prev_id": "975823041267726206",
+    "next_id": "446623263404429056",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Hacha de Guerra de Airan-Ammu que tienes, ese es un ejemplo de un símbolo reconocido por todas las tribus. Fue el hacha del padre de Han-Ammu, que la llevó mientras fue ashkhan, y Ulath-Pal también la llevó. Quizás le dieses ese hacha a Han-Ammu, le daría la confianza de un luchador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "war_axe_airan_ammu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5; item \"War_Axe_Airan_Ammu\" >= 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "446623263404429056",
+    "prev_id": "1370317342619618758",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por símbolos me refiero a las bien conocidas reliquias tribales, objetos de poder heredados a través de generaciones por los gulakhans y ashkhans. Tales símbolos son marcas de poder y distinción, y podrían dar a Han-Ammu las habilidades y confianza que necesita.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  }
+]

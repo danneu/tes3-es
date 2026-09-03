@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "medidas drásticas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29541212373262332385",
+    "prev_id": "",
+    "next_id": "66833522737066",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú entrega el equipamiento como te he pedido, %PCRank. Eso es todo lo que tienes que hacer; te estoy evitando el tener que matarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_13a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "66833522737066",
+    "prev_id": "29541212373262332385",
+    "next_id": "923941791312724337",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si una banda de Nórdicos locos de atar quisieran matarme a mi y a todos los colonos, bastaría para convencer a quien quiera que estuviera interesado, que Roca del Cuervo no merece la pena. Te vas a ocupar de que ocurra así, %PCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_13a",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "923941791312724337",
+    "prev_id": "66833522737066",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He subestimado la determinación de varios de nuestros inversores. Su codicia indomable es lo único que hace que no se retracten de nuestro acuerdo, a pesar de todas las cosas terribles que han ocurrido en Roca del Cuervo. Para hacerles cambiar de opinión, tiene que pasar algo muy desafortunado. Quizá si los Nórdicos nativos de la isla quisieran matarme a mi y a todos los colonos, se pensarían dos veces su elección...",
+    "filters": [],
+    "script_text": "Journal CO_13a 5"
+  }
+]

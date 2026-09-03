@@ -1,0 +1,163 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ilunibi",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "224505250272879331",
+    "prev_id": "",
+    "next_id": "54083088479877367",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cavernas Ilunibi. Así es como llaman a la vieja cueva marina arriba, en el límite norte de la isla, justo en Punta Khartag. No merodees por allí. Es un agujero de contrabandistas, y podrían no recibir bien a visitantes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSneak",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Punta Khartag\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "54083088479877367",
+    "prev_id": "224505250272879331",
+    "next_id": "20013219441605812658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cavernas Ilunibi. Así es como llaman a la vieja cueva marina arriba, en el límite norte de la isla, justo en Punta Khartag. No metas las narices allí. Alguien podría oponerse.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Punta Khartag\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20013219441605812658",
+    "prev_id": "54083088479877367",
+    "next_id": "1590419473271298631",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay una vieja cueva marina cercana, llamada Cavernas Ilunibi, arriba en el límite norte de la isla, justo en Punta Khartag. Sólo hay ratas y algún que otro pez carnicero. A veces contrabandistas y forajidos la usan como escondite, pero es húmeda y sucia, y realmente no es cómoda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Punta Khartag\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1590419473271298631",
+    "prev_id": "20013219441605812658",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raesa pullia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éso es lo que el soldado muerto llamó las cavernas marinas donde encontró la base de la Sexta Casa. No está en nuestros mapas, y nadie aquí ha oído hablar de ellas. Quizás los lugareños en Gnaar Mok puedan decirte dónde encontrarlas. O puede que tengas que buscarlas por tí mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

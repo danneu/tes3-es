@@ -1,0 +1,391 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "monopolio del Gremio de Magos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "107326605158571691",
+    "prev_id": "",
+    "next_id": "365298312950132379",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Creo que tienes todos los votos que necesitas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Monopoly",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "365298312950132379",
+    "prev_id": "107326605158571691",
+    "next_id": "1358223039167801493",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "He accedido a ayudarte a revocar el monopolio del Gremio de Magos. Quizás puedas convencer a los demás consejeros con una apelación a la ecuanimidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "mageMonopolyVote",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1358223039167801493",
+    "prev_id": "365298312950132379",
+    "next_id": "14631252744521520",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, te entiendo, el monopolio del Gremio de Magos no es equitativo. Apoyaré esta resolución para anular el monopolio del Gremio de Magos. Quizás puedas convencer a los demás consejeros con una apelación a la ecuanimidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "bolvyn venim",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "set mageMonopolyVote to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14631252744521520",
+    "prev_id": "1358223039167801493",
+    "next_id": "8530279412096829840",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, te entiendo, el monopolio del Gremio de Magos no es equitativo. Apoyaré esta resolución para anular el monopolio del Gremio de Magos. Quizás puedas convencer a los demás consejeros con una apelación a la ecuanimidad. El único consejero que nunca apoyaría esta resolución es el Gran Maestro Bolvyn Venim.",
+    "filters": [],
+    "script_text": "set mageMonopolyVote to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8530279412096829840",
+    "prev_id": "14631252744521520",
+    "next_id": "2174741125798695",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "No confío en tí. Ni siquiera me gustas. ¿Por qué debería escucharte, Telvanni?",
+    "filters": [],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2174741125798695",
+    "prev_id": "8530279412096829840",
+    "next_id": "29074324782310629070",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bolvyn venim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nunca apoyaría tal ley.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29074324782310629070",
+    "prev_id": "2174741125798695",
+    "next_id": "177323139223797229",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, estoy de acuerdo en que el monopolio del Gremio de Magos es injusto. Apoyaré esta resolución.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "mageMonopolyVote",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "177323139223797229",
+    "prev_id": "29074324782310629070",
+    "next_id": "750397711929024263",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. ¿Por qué ayudaría a los Telvanni? Sal de mi feudo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "750397711929024263",
+    "prev_id": "177323139223797229",
+    "next_id": "245362887113087410",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hm. Parece ser que has matado a demasiados Consejeros Redoran. No creo que podamos conseguir suficientes votos para revocar el monopolio del Gremio de Magos. Bien, no importa, habrá más consejeros que persuadir algún día.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MonopolyVotes",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      }
+    ],
+    "script_text": "Journal HT_Monopoly 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "245362887113087410",
+    "prev_id": "750397711929024263",
+    "next_id": "4175210062967421180",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya convencistes a suficientes Consejeros de la Casa Redoran. Pronto lo llevaremos ante el Gran Consejo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Monopoly",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4175210062967421180",
+    "prev_id": "245362887113087410",
+    "next_id": "13472218821134525522",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has convencido al menos a tres Consejeros. Ésto se merece una gratificación. Quizás puedas usar este guante. Está encantado. Lo encanté yo mismo hace muchos años.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "MonopolyVotes",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Monopoly",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal HT_Monopoly 100\r\nPlayer->AddItem aryongloveleft 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 10\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13472218821134525522",
+    "prev_id": "4175210062967421180",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Según una interpretación del Armisticio, sólo el Gremio de Magos puede oficialmente ofrecer hechizos y entrenamiento a no-miembros. Habla con los Consejeros Redoran en Ald'ruhn. Si logras convencer al menos a tres Consejeros, tendremos el apoyo suficiente en el Gran Consejo. Empezaría con Athyn Sarethi. pues parece tener una mente más abierta.",
+    "filters": [],
+    "script_text": "Journal HT_Monopoly 10"
+  }
+]

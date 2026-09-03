@@ -1,0 +1,3599 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Feudo Sarethi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        8772,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        68,
+        34,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 139910,
+        "id": "athyn sarethi",
+        "temporary": false,
+        "translation": [
+          143.05836,
+          1985.6041,
+          -368.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.573183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139911,
+        "id": "domesea sarethi",
+        "temporary": false,
+        "translation": [
+          -22.226532,
+          2965.1504,
+          -368.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.233186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139912,
+        "id": "redoran guard sarethi3",
+        "temporary": false,
+        "translation": [
+          449.60013,
+          1524.773,
+          -374.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831842
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139913,
+        "id": "redoran guard sarethi4",
+        "temporary": false,
+        "translation": [
+          97.51492,
+          2306.5366,
+          -359.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7931848
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139914,
+        "id": "redoran guard sarethi1",
+        "temporary": false,
+        "translation": [
+          48.0,
+          1664.0,
+          -384.3114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139915,
+        "id": "redoran guard sarethi2",
+        "temporary": false,
+        "translation": [
+          -48.0,
+          1472.0,
+          -384.3114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831861
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139916,
+        "id": "arsyn salas",
+        "temporary": false,
+        "translation": [
+          47.72017,
+          911.13116,
+          -240.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139917,
+        "id": "gragus lleran",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          1040.0,
+          -288.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139918,
+        "id": "in_ar_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -16.0,
+          16.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -1464.0,
+            -96.0,
+            16.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.83950335
+          ],
+          "cell": "Ald-ruhn, Distrito Feudal"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139919,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          768.0,
+          4032.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            437.216,
+            14.675,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Ald-ruhn, Cuarteles de la Guardia Sarethi"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139920,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          4032.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "lock_level": 80,
+        "key": "key_sarethimanor_01"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139921,
+        "id": "de_r_drawers_01_miscblu",
+        "temporary": true,
+        "translation": [
+          408.0,
+          1368.0,
+          -335.32965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1206486
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139922,
+        "id": "de_r_drawers_01_miscblu",
+        "temporary": true,
+        "translation": [
+          673.0,
+          1643.0,
+          -335.32962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6196655
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139923,
+        "id": "active_de_r_bed_06",
+        "temporary": true,
+        "translation": [
+          -1612.0,
+          3684.0,
+          -353.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.133186
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139924,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -1682.0,
+          3717.0,
+          -326.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139925,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -1686.0,
+          3650.0,
+          -327.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139926,
+        "id": "de_r_closet_01_mcloth02",
+        "temporary": true,
+        "translation": [
+          -1444.0,
+          3437.0,
+          -304.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.312635
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139927,
+        "id": "de_r_closet_01_fcloth02",
+        "temporary": true,
+        "translation": [
+          -1112.0,
+          3432.0,
+          -304.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0298915
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139928,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          416.0,
+          1367.0,
+          -272.74326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.87
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139929,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -1513.0658,
+          4204.1553,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5331817
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139930,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -1660.1388,
+          4049.558,
+          -301.8806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.433813
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139931,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          358.0,
+          1366.0,
+          -272.74326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.33
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139932,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -1673.3877,
+          4054.0842,
+          -301.8806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40062705
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139933,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -1667.2922,
+          4065.7397,
+          -301.8806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7838125
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139934,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -1665.3054,
+          4077.742,
+          -301.8806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.72999835
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139935,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -1651.1113,
+          4072.8923,
+          -301.8806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139936,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -1656.9064,
+          4059.0205,
+          -301.8806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.73062825
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139937,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          673.0,
+          1613.0,
+          -287.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.813618
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139938,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -1417.2958,
+          4248.3486,
+          -258.11005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000048
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139939,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -1557.5542,
+          4199.079,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000048
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139940,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -1542.2858,
+          4191.538,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783185
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139941,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -1540.5178,
+          4205.9907,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.573184
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139942,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -1527.8704,
+          4197.3867,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883183
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139943,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          679.0,
+          1663.0,
+          -286.65927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.23
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139944,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1486.1146,
+          4224.246,
+          -350.39008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283183
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139945,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1422.6797,
+          4248.454,
+          -350.39008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.993185
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139946,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -1526.4923,
+          4210.918,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1631813
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139947,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          682.0,
+          1689.0,
+          -286.65927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.96000004
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139948,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -1432.3478,
+          4238.427,
+          -258.21164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8999999
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139949,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -1670.523,
+          4058.3093,
+          -356.06546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0731854
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139950,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -1673.0504,
+          4039.5225,
+          -257.77145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.783188
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139951,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          461.0,
+          1373.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139952,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          449.0,
+          1371.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.113185
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139953,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          460.0,
+          1359.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.113815
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139954,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          447.0,
+          1358.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8838143
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139955,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          436.0,
+          1370.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783814
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139956,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          434.0,
+          1357.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783814
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139957,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1685.6414,
+          3976.1843,
+          -302.0483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183188
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139958,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1471.1675,
+          4228.7837,
+          -302.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4200006
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139959,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -1428.8429,
+          4246.718,
+          -308.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8731856
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139960,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -1522.4858,
+          4197.2812,
+          -309.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0600005
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139961,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -1539.8815,
+          4210.0645,
+          -309.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2400005
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139962,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -1539.9122,
+          4189.449,
+          -309.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4031844
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139963,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -1557.3073,
+          4202.2324,
+          -309.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1931844
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139964,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -1682.1738,
+          3990.9663,
+          -356.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7731867
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139965,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1454.2737,
+          4237.9263,
+          -350.39008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083186
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139966,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          642.0,
+          1510.0,
+          -258.11005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139967,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          632.0,
+          1495.0,
+          -258.21164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999998
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139968,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          612.0,
+          1491.0,
+          -258.11005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.473185
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139969,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          588.0,
+          1458.0,
+          -258.11005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139970,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          571.0,
+          1432.0,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.132866
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139971,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          556.0,
+          1433.0,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.763182
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139972,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          560.0,
+          1420.0,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483183
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139973,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          545.0,
+          1423.0,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1731834
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139974,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          549.0,
+          1409.0,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831844
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139975,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          532.0,
+          1410.0,
+          -259.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139976,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          552.0,
+          1408.0,
+          -309.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.003185
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139977,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          565.0,
+          1422.0,
+          -309.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65999997
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139978,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          544.0,
+          1427.0,
+          -309.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84000003
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139979,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          531.0,
+          1413.0,
+          -309.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.793185
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139980,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          541.0,
+          1419.0,
+          -356.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.473185
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139981,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          588.0,
+          1461.0,
+          -350.39008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831837
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139982,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          612.0,
+          1486.0,
+          -350.39008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139983,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          637.0,
+          1508.0,
+          -350.39008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5931845
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139984,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          632.0,
+          1504.0,
+          -308.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.473185
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139985,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          600.0,
+          1471.0,
+          -302.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0200001
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139986,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          575.0,
+          1448.0,
+          -302.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          8.940697e-08
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139987,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -1652.8854,
+          4089.3499,
+          -294.2871
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.23
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139988,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          373.0,
+          1358.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.113185
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139989,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          385.0,
+          1360.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8838143
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139990,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          398.0,
+          1358.0,
+          -280.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139991,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          398.0,
+          1372.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5338147
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139992,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          388.0,
+          1372.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.113815
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139993,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          373.0,
+          1373.0,
+          -280.2512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139994,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -1545.7609,
+          4203.8643,
+          -356.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8731856
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139995,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1503.1504,
+          4217.334,
+          -302.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000048
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139996,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1678.4639,
+          4014.3655,
+          -302.0483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831865
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139997,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -1452.3289,
+          4242.5293,
+          -258.11005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8731856
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139998,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -1654.9315,
+          4105.83,
+          -356.06546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2731853
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 139999,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -1657.0457,
+          4083.2002,
+          -356.06546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.88999975
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140000,
+        "id": "light_de_lantern_06",
+        "temporary": true,
+        "translation": [
+          -1656.0,
+          4096.0,
+          -229.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140001,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -1487.2831,
+          4221.4824,
+          -258.11005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000048
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140002,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -1682.9816,
+          4009.8672,
+          -257.77145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000055
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140003,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -988.6287,
+          3711.0498,
+          -317.06473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140004,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -972.40875,
+          3677.7024,
+          -320.0727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140005,
+        "id": "in_redoran_l_hall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140006,
+        "id": "in_r_l_long_ramp_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          896.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140007,
+        "id": "in_redoran_l_hall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          4096.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140008,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          4096.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140009,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          4096.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140010,
+        "id": "in_r_l_doorjamb_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140011,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          488.91324,
+          1815.1537,
+          -355.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0704224
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140012,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          520.0,
+          2043.0,
+          -351.62048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140013,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          491.0,
+          2270.0,
+          -355.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0711701
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140014,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          608.0,
+          2090.0,
+          -334.92508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3499997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140015,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          615.0,
+          1985.0,
+          -335.00754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7699993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140016,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          586.98267,
+          1806.021,
+          -340.40884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.069999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140017,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          545.104,
+          1728.8253,
+          -340.40884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.069999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140018,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          552.0016,
+          2346.3855,
+          -340.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0499997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140019,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -162.27768,
+          2058.5278,
+          -340.40887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6931844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140020,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -189.0794,
+          1429.4032,
+          -362.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5649993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140021,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -190.53471,
+          1609.7831,
+          -362.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5649991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140022,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -1485.9724,
+          4222.014,
+          -304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.903183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140023,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          598.0969,
+          2266.5034,
+          -340.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1099997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140024,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -160.38017,
+          1969.4657,
+          -340.40887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.513185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140025,
+        "id": "in_redoran_l_join_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          3712.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140026,
+        "id": "in_redoran_l_join_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          2944.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140027,
+        "id": "in_redoran_s_hall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          3328.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140028,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1536.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140029,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          2560.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140030,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          2560.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140031,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          2048.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140032,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          2048.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140033,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1536.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140034,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          4096.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140035,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          3584.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140036,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -1536.0,
+          4096.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140037,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -1536.0,
+          3584.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140038,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -970.0,
+          3677.0,
+          -355.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.78
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140039,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -890.93884,
+          3739.3728,
+          -340.40884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0146013
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140040,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -919.0,
+          3580.0,
+          -340.40884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.713186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140041,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -1052.9319,
+          3613.4993,
+          -340.40887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9763706
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140042,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          510.71396,
+          2037.4269,
+          -386.27875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500002
+        ],
+        "scale": 1.7800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140043,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -1670.5294,
+          4031.7979,
+          -303.6614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.993185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140044,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          589.0,
+          1459.0,
+          -304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5031824
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140045,
+        "id": "furn_de_lecturn",
+        "temporary": true,
+        "translation": [
+          -73.0,
+          2133.0,
+          -321.07767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59499997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140046,
+        "id": "in_redoran_l_hall_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4096.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140047,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          4096.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140048,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -991.4464,
+          3764.9329,
+          -340.409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.026622
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140049,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -976.62604,
+          3648.0188,
+          -308.3359
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.475
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140050,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -956.16547,
+          3651.2925,
+          -310.36023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140051,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -943.8427,
+          3695.3484,
+          -310.23273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3750002
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140052,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -955.42993,
+          3713.438,
+          -319.78717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0081863
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140053,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -1002.9949,
+          3691.034,
+          -319.78717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9249995
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140054,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -996.8713,
+          3652.164,
+          -319.78717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5249995
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140055,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -935.35425,
+          3665.7646,
+          -319.78717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8081856
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140056,
+        "id": "furn_de_cushion_round_05",
+        "temporary": true,
+        "translation": [
+          -1608.2654,
+          3960.4133,
+          -383.83582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.57500005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140057,
+        "id": "furn_de_cushion_round_04",
+        "temporary": true,
+        "translation": [
+          -1569.1144,
+          4068.8708,
+          -383.8358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3249998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140058,
+        "id": "furn_de_cushion_round_06",
+        "temporary": true,
+        "translation": [
+          -1501.7477,
+          4150.6587,
+          -384.08078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140059,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -979.9443,
+          3465.0476,
+          -334.79028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000002
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140060,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -928.0448,
+          3479.7056,
+          -342.3643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140061,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -966.55804,
+          3513.3057,
+          -348.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140062,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -998.64374,
+          3498.8064,
+          -364.54843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331856
+        ],
+        "scale": 0.96000004,
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140063,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -914.386,
+          3797.6677,
+          -252.59006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140064,
+        "id": "de_r_chest_01_gold1",
+        "temporary": true,
+        "translation": [
+          -1596.692,
+          3460.735,
+          -361.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6337755
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 50,
+        "trap": "freezing touch"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140065,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -1649.7457,
+          3516.2808,
+          -348.74567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.125
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140066,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -1612.7277,
+          3515.481,
+          -361.54086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.975
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140067,
+        "id": "p_fortify_endurance_c",
+        "temporary": true,
+        "translation": [
+          -1595.6604,
+          3491.6277,
+          -367.82275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.125
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140068,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -1069.5559,
+          4094.158,
+          -386.80908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.9000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140069,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -1673.1732,
+          3566.0762,
+          -252.59006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140070,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          679.30475,
+          3978.2312,
+          -252.32672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140071,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -496.59113,
+          4091.9084,
+          -386.26166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140072,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -188.96411,
+          2646.7275,
+          -362.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5649991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140073,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -187.50879,
+          2466.3477,
+          -362.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5649993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140074,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          11.745862,
+          1518.183,
+          -386.4285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.6800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140075,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          524.401,
+          1854.735,
+          -319.812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2430425
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140076,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          532.2613,
+          1994.2817,
+          -316.43207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3931856
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140077,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          537.783,
+          2084.664,
+          -316.43207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35999888
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140078,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          518.281,
+          1975.177,
+          -316.0379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8747295
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140079,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          519.4693,
+          2076.431,
+          -316.0379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140080,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          508.872,
+          2115.7676,
+          -310.6508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331854
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140081,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          510.23907,
+          2094.3115,
+          -310.6508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "athyn sarethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140082,
+        "id": "furn_de_cushion_square_01",
+        "temporary": true,
+        "translation": [
+          354.99146,
+          2694.8774,
+          -384.16736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.125
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140083,
+        "id": "furn_de_cushion_square_02",
+        "temporary": true,
+        "translation": [
+          472.7179,
+          2675.4568,
+          -384.18286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140084,
+        "id": "furn_de_cushion_round_07",
+        "temporary": true,
+        "translation": [
+          315.36688,
+          2443.2979,
+          -383.83575
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.025
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140085,
+        "id": "furn_de_cushion_round_06",
+        "temporary": true,
+        "translation": [
+          353.44223,
+          2699.7273,
+          -375.56506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140086,
+        "id": "furn_de_cushion_square_02",
+        "temporary": true,
+        "translation": [
+          637.8763,
+          2526.8281,
+          -384.18292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2250003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140087,
+        "id": "furn_de_cushion_round_06",
+        "temporary": true,
+        "translation": [
+          571.0043,
+          2620.4653,
+          -384.08075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140088,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          478.38937,
+          2152.309,
+          -246.84293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140089,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          600.3583,
+          1574.9572,
+          -252.59003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140090,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          449.56805,
+          1927.5178,
+          -246.84293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140091,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -5.9540424,
+          292.1926,
+          -131.53255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500002
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140092,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          136.20435,
+          85.75512,
+          3.4099197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140093,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -162.47656,
+          1902.8452,
+          -252.32672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140094,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          450.82874,
+          133.67934,
+          110.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140095,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -691.43225,
+          4239.41,
+          -252.32672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140096,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          512.42395,
+          4091.9084,
+          -386.26166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140097,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          11.745862,
+          2559.7002,
+          -386.4285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.6800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 140098,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          11.745862,
+          2034.3567,
+          -386.4285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.6800001
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Feudo Sarethi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 512,
+      "point_count": 18
+    },
+    "points": [
+      {
+        "location": [
+          -512,
+          4096,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          1536,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          2560,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          3072,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          3584,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          4096,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          445,
+          1547,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          440,
+          2546,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4,
+          1053,
+          -302
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2,
+          603,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          128,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          11,
+          2059,
+          -379
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          369,
+          2051,
+          -379
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          546,
+          4104,
+          -379
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -1030,
+          4097,
+          -378
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1137,
+          3713,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1475,
+          4037,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1414,
+          3593,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYJQIAIgQJDhB1rgEAAEBOAH/QLEkBPz/l/I6CONGRV6sb4cCNDw+e3L4ECwArI+6Q9SuJJeT7SeKV7xCyHiof3MA3s+5ZcQI="
+  }
+]

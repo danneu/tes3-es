@@ -1,0 +1,295 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Papeles de Hospitalidad",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "326358024121223181",
+    "prev_id": "",
+    "next_id": "15866309532730625261",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que ya tienes tus papeles. Bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Hospitality_Papers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; Journal \"Hospitality_Papers\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15866309532730625261",
+    "prev_id": "326358024121223181",
+    "next_id": "13194126731042028920",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Aquí están tus papeles. Te permiten pasear por la ciudad y hablar y hacer negocios con ciudadanos, comerciantes y cantineros en cualquier lugar de Sadrith Mora. Por supuesto, esperamos que te quedes aquí con nosotros en la Posada Pasarela. Viajeros de todas las profesiones y facciones son bienvenidos y acogidos aquí de buen grado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 1; \r\nplayer->removeitem \"gold_001\" 25\r\nplayer->additem \"bk_Hospitality_Papers\" 1\r\nJournal \"Hospitality_Papers\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13194126731042028920",
+    "prev_id": "15866309532730625261",
+    "next_id": "16937286552559714346",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces otra vez. Pero te advierto. No pasees por la ciudad ni hables o hagas negocios con ciudadanos, comerciantes y cantineros en cualquier lugar de Sadrith Mora hasta que tengas los Papeles de Hospitalidad. La falta de respeto a las leyes del Consejo Telvanni no te hará un visitante bienvenido de la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 2; \r\nJournal \"Hospitality_Papers\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16937286552559714346",
+    "prev_id": "13194126731042028920",
+    "next_id": "2383926591909813679",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces otra vez. Pero te advierto. No pasees por la ciudad ni hables o hagas negocios con ciudadanos, comerciantes y cantineros en cualquier lugar de Sadrith Mora hasta que tengas los Papeles de Hospitalidad. La falta de respeto a las leyes del Consejo Telvanni no te hará un visitante bienvenido de la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 2; \r\nJournal \"Hospitality_Papers\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2383926591909813679",
+    "prev_id": "16937286552559714346",
+    "next_id": "693920689290419680",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he dicho que tienes que tener estos papeles. ¿No comprarás estos Papeles de Hospitalidad y acatarás nuestras leyes?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Hospitality_Papers",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; item gold_001 < 25; \r\nChoice \"No tengo 25 de oro.\" 2 \"No en este momento, gracias.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "693920689290419680",
+    "prev_id": "2383926591909813679",
+    "next_id": "297834839313865098",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he dicho que tienes que tener estos papeles. ¿No comprarás estos Papeles de Hospitalidad y acatarás nuestras leyes?",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Hospitality_Papers",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; item gold_001 < 25; \r\n Choice \"Sí, compraré los papeles.\" 1 \"No por el momento, gracias.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "297834839313865098",
+    "prev_id": "693920689290419680",
+    "next_id": "3013649882822521546",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo con los Artículos Colectivos del Consejo de la Gran Casa Telvanni, los visitantes de fuera de la casa y extranjeros en Sadrith Mora no pueden pasear por la ciudad, ni hablar o hacer negocios con ciudadanos, comerciantes o cantineros a menos que tengan Papeles de Hospitalidad. Esto es para el bienestar y seguridad de nuestros visitantes. Como Prefecto de Hospitalidad para Sadrith Mora, Puedo darte estos papeles por 25 de oro. ¿Querrías adquirir estos Papeles de Hospitalidad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; item gold_001 < 25; \r\nChoice \"No tengo 25 de oro.\" 2 \"No en este momento, gracias.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3013649882822521546",
+    "prev_id": "297834839313865098",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo con los Artículos Colectivos del Consejo de la Gran Casa Telvanni, los visitantes de fuera de la casa y extranjeros en Sadrith Mora no pueden pasear por la ciudad, ni hablar o hacer negocios con ciudadanos, comerciantes o cantineros a menos que tengan Papeles de Hospitalidad. Esto es para el bienestar y seguridad de nuestros visitantes. Como Prefecto de Hospitalidad para Sadrith Mora, Puedo darte estos papeles por 25 de oro. ¿Querrías adquirir estos Papeles de Hospitalidad?",
+    "filters": [],
+    "script_text": ";Angaredhel; item gold_001 >= 25;\r\n Choice \"Sí, compraré los papeles.\" 1 \"No en este momento, gracias.\" 3"
+  }
+]

@@ -1,0 +1,1396 @@
+[
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Chest_gatekeeper",
+    "name": "Baúl del Guardián",
+    "script": "",
+    "mesh": "o\\Contain_chest_small_01.nif",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "p_night-eye_c"
+      ],
+      [
+        1,
+        "potion_skooma_01"
+      ],
+      [
+        1,
+        "Key_Gatekeeper"
+      ],
+      [
+        25,
+        "Gold_001"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Com_Basket_01_POS",
+    "name": "Cesto",
+    "script": "",
+    "mesh": "o\\Contain_Com_Basket_01.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_pos"
+      ],
+      [
+        1,
+        "random_loot_special"
+      ],
+      [
+        30,
+        "random_loot_special_marksman"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_plant_01",
+    "name": "Lila Espinosa",
+    "script": "",
+    "mesh": "o\\flora_plant_01.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_bulbs"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "chest_small_02_rndgold",
+    "name": "Cofre Pequeño",
+    "script": "",
+    "mesh": "o\\Contain_chest_small_02.NIF",
+    "encumbrance": 25.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        50,
+        "random gold"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_02_Retene",
+    "name": "Baúl",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        3,
+        "random_book_skill"
+      ],
+      [
+        -5,
+        "random_book_dunmer"
+      ],
+      [
+        -5,
+        "random_book_imperial_dunmer"
+      ],
+      [
+        -5,
+        "random_book_imperial_hlaalu"
+      ],
+      [
+        -3,
+        "random_book_wizard_all"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_02_durgok",
+    "name": "Baúl de Durgok",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "goblin_shield_durgok_uni"
+      ],
+      [
+        622,
+        "Gold_001"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "PERSISTENT",
+    "id": "com_chest_02_thendas1",
+    "name": "Baúl",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "silver dagger_droth_unique"
+      ],
+      [
+        800,
+        "Gold_001"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_02_thendas2",
+    "name": "Baúl",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        800,
+        "Gold_001"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_02_v_indalen",
+    "name": "Baúl de Madera",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 500.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        -200,
+        "silver bolt"
+      ],
+      [
+        -200,
+        "silver arrow"
+      ],
+      [
+        -50,
+        "silver throwing star"
+      ],
+      [
+        -50,
+        "silver dart"
+      ],
+      [
+        -1,
+        "adamantium_axe"
+      ],
+      [
+        -1,
+        "silver war axe"
+      ],
+      [
+        -1,
+        "adamantium_spear"
+      ],
+      [
+        -1,
+        "silver staff"
+      ],
+      [
+        -1,
+        "adamantium_mace"
+      ],
+      [
+        -1,
+        "silver claymore"
+      ],
+      [
+        -1,
+        "adamantium_claymore"
+      ],
+      [
+        -1,
+        "silver longsword"
+      ],
+      [
+        -1,
+        "silver shortsword"
+      ],
+      [
+        -1,
+        "adamantium_shortsword"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_02_v_sosia",
+    "name": "Baúl",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 400.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "adamantium_bracer_right"
+      ],
+      [
+        1,
+        "adamantium_bracer_left"
+      ],
+      [
+        -1,
+        "iron_towershield"
+      ],
+      [
+        -1,
+        "steel_towershield"
+      ],
+      [
+        -1,
+        "steel_shield"
+      ],
+      [
+        -1,
+        "iron_gauntlet_right"
+      ],
+      [
+        -1,
+        "iron_gauntlet_left"
+      ],
+      [
+        -1,
+        "iron boots"
+      ],
+      [
+        -1,
+        "steel_boots"
+      ],
+      [
+        -1,
+        "steel_greaves"
+      ],
+      [
+        -1,
+        "steel_pauldron_right"
+      ],
+      [
+        -1,
+        "steel_pauldron_left"
+      ],
+      [
+        -1,
+        "steel_cuirass"
+      ],
+      [
+        -1,
+        "steel_helm"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_sack_01_saltrice_10",
+    "name": "Saco",
+    "script": "",
+    "mesh": "o\\Contain_Com_Sack_01.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        10,
+        "ingred_saltrice_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_sack_02_pos",
+    "name": "Saco",
+    "script": "",
+    "mesh": "o\\Contain_Com_Sack_02.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_sack_03_ingredients",
+    "name": "Saco",
+    "script": "",
+    "mesh": "o\\Contain_Com_Sack_03.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        7,
+        "random_ingredient"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "contain_corpse_Teran",
+    "name": "Cadáver de un Navegante Perdido",
+    "script": "",
+    "mesh": "o\\contain_corpse10.NIF",
+    "encumbrance": 120.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "ingred_bonemeal_01"
+      ],
+      [
+        1,
+        "p_levitation_b"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "crate_01_eggs10",
+    "name": "Caja",
+    "script": "",
+    "mesh": "o\\Contain_crate_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        10,
+        "food_kwama_egg_02"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "crate_01_float1",
+    "name": "Cajón",
+    "script": "floatAboveStartHeight",
+    "mesh": "o\\Contain_crate_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        15,
+        "random gold"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "crate_01_food",
+    "name": "Caja",
+    "script": "",
+    "mesh": "o\\Contain_crate_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "random_food"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "crate_02_food",
+    "name": "Caja",
+    "script": "",
+    "mesh": "o\\Contain_crate_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        3,
+        "random_food"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "crate_Andren_UNI",
+    "name": "Andren - ¡Fuera!",
+    "script": "",
+    "mesh": "o\\Contain_crate_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "black dart"
+      ],
+      [
+        1,
+        "steel dart"
+      ],
+      [
+        15,
+        "random gold"
+      ],
+      [
+        1,
+        "misc_de_drum_01"
+      ],
+      [
+        1,
+        "misc_de_tankard_01"
+      ],
+      [
+        2,
+        "misc_skull00"
+      ],
+      [
+        3,
+        "misc_skull10"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "crate_Malar_UNI",
+    "name": "Cosas de Malar",
+    "script": "",
+    "mesh": "o\\Contain_crate_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "black dart"
+      ],
+      [
+        1,
+        "steel dart"
+      ],
+      [
+        1,
+        "adamantium boots"
+      ],
+      [
+        2,
+        "ingred_diamond_01"
+      ],
+      [
+        1,
+        "ingred_emerald_01"
+      ],
+      [
+        3,
+        "ingred_ruby_01"
+      ],
+      [
+        15,
+        "random gold"
+      ],
+      [
+        25,
+        "Gold_001"
+      ],
+      [
+        1,
+        "Misc_SoulGem_Greater"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_p_desk_01_llethan",
+    "name": "Escritorio",
+    "script": "",
+    "mesh": "o\\Contain_De_Desk_01.NIF",
+    "encumbrance": 75.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_chest_01_Alusan",
+    "name": "Baúl de Alusannah",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_expensive_de_fclothes_02"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "BLOCKED",
+    "id": "de_r_chest_01_Alusannah",
+    "name": "Baúl de Alusannah",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "potion_comberry_wine_01"
+      ],
+      [
+        2,
+        "potion_cyro_brandy_01"
+      ],
+      [
+        4,
+        "Potion_Local_Brew_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "BLOCKED",
+    "id": "de_r_chest_01_Diradeni",
+    "name": "Baúl de Diradeni Farano",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "potion_comberry_wine_01"
+      ],
+      [
+        2,
+        "potion_cyro_brandy_01"
+      ],
+      [
+        4,
+        "Potion_Local_Brew_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_chest_01_Diradeni2",
+    "name": "Baúl de Diradeni Farano",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        3,
+        "random_common_de_mclothes_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "BLOCKED",
+    "id": "de_r_chest_01_Drusus",
+    "name": "Baúl de Drusus Gratus",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "potion_comberry_wine_01"
+      ],
+      [
+        2,
+        "potion_cyro_brandy_01"
+      ],
+      [
+        4,
+        "Potion_Local_Brew_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "BLOCKED",
+    "id": "de_r_chest_01_Ervis",
+    "name": "Baúl de Ervis Verano",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "potion_comberry_wine_01"
+      ],
+      [
+        2,
+        "potion_cyro_brandy_01"
+      ],
+      [
+        4,
+        "Potion_Local_Brew_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_chest_01_Ervis_V",
+    "name": "Baúl de Ervis Verano",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_exquisite_de_fclothes1"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_chest_01_Velas",
+    "name": "Baúl",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_expensive_de_fclothes_02"
+      ],
+      [
+        5,
+        "p_restore_health_e"
+      ],
+      [
+        5,
+        "p_restore_magicka_e"
+      ],
+      [
+        5,
+        "p_fortify_intelligence_e"
+      ],
+      [
+        5,
+        "p_fortify_luck_e"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "BLOCKED",
+    "id": "de_r_chest_01_aleri",
+    "name": "Baúl de Aleri Aren",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "potion_comberry_wine_01"
+      ],
+      [
+        2,
+        "potion_cyro_brandy_01"
+      ],
+      [
+        4,
+        "Potion_Local_Brew_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_chest_01_aren",
+    "name": "Baúl de Aleri Aren",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_expensive_de_mclothes_02"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_chest_01_dralen",
+    "name": "Baúl de Milvela Dralen",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_expensive_de_mclothes_02"
+      ],
+      [
+        25,
+        "Gold_001"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_chest_01_drusus_g",
+    "name": "Baúl de Drusus Gratus",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        3,
+        "random_extravagant_de_mclothes1"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_chest_01_irano",
+    "name": "Baúl de Ivulen Irano",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        3,
+        "random_common_de_mclothes_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_chest_01_milvela",
+    "name": "Baúl de Milvela Dralen",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "potion_comberry_wine_01"
+      ],
+      [
+        2,
+        "potion_cyro_brandy_01"
+      ],
+      [
+        4,
+        "Potion_Local_Brew_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "BLOCKED",
+    "id": "de_r_chest_irano_unique",
+    "name": "Baúl de Ivulen Irano",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "potion_comberry_wine_01"
+      ],
+      [
+        2,
+        "potion_cyro_brandy_01"
+      ],
+      [
+        4,
+        "Potion_Local_Brew_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_r_closet_01_nermarc",
+    "name": "Armario",
+    "script": "",
+    "mesh": "o\\Contain_De_Closet_01.NIF",
+    "encumbrance": 300.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        -2,
+        "l_m_enchantitem_redoran_rank4"
+      ],
+      [
+        -2,
+        "l_m_enchantitem_redoran_rank6"
+      ],
+      [
+        -2,
+        "l_m_enchantitem_redoran_rank8"
+      ],
+      [
+        -2,
+        "l_m_enchantitem_hlaalu_rank4"
+      ],
+      [
+        -2,
+        "l_m_enchantitem_hlaalu_rank6"
+      ],
+      [
+        -2,
+        "l_m_enchantitem_imperial_rank0"
+      ],
+      [
+        -2,
+        "l_m_enchantitem_telvanni_rank8"
+      ],
+      [
+        -2,
+        "l_m_enchantitem_telvanni_rank6"
+      ],
+      [
+        -2,
+        "l_m_enchantitem_temple_rank6"
+      ],
+      [
+        -2,
+        "l_m_enchantitem_temple_rank4"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "dwrv_chest_Bam",
+    "name": "Baúl Dwemer Adornado",
+    "script": "",
+    "mesh": "o\\contain_dwrv_chest10.nif",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_dwemer_armor"
+      ],
+      [
+        1,
+        "random_dwarven_ingredients"
+      ],
+      [
+        1,
+        "random_dwarven_misc"
+      ],
+      [
+        1,
+        "repair_journeyman_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "dwrv_chest_satchel00",
+    "name": "Baúl Dwemer Adornado",
+    "script": "",
+    "mesh": "o\\contain_dwrv_chest10.nif",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "dwemer_satchel00"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "dwrv_chest_satchel01",
+    "name": "Baúl Dwemer Adornado",
+    "script": "",
+    "mesh": "o\\contain_dwrv_chest10.nif",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "dwemer_satchel00"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "flora_plant_02",
+    "name": "Tallos de Nirthfly",
+    "script": "",
+    "mesh": "o\\flora_plant_02.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_stalks"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "flora_plant_03",
+    "name": "Flores Timsa-Viene",
+    "script": "",
+    "mesh": "o\\flora_plant_03.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_timsa"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "flora_plant_04",
+    "name": "Centeno de la Pradera",
+    "script": "",
+    "mesh": "o\\flora_plant_04.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_rye"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "flora_plant_05",
+    "name": "Buentonel en Flor",
+    "script": "",
+    "mesh": "o\\flora_plant_05.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_sweetpulp"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "flora_plant_06",
+    "name": "Buentonel del Desierto",
+    "script": "",
+    "mesh": "o\\flora_plant_06.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_sweetpulp"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "flora_plant_07",
+    "name": "Col Scrib",
+    "script": "",
+    "mesh": "o\\flora_plant_07.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_cabbage"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "flora_plant_08",
+    "name": "Lloramor Espinoso",
+    "script": "",
+    "mesh": "o\\flora_plant_08.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        2,
+        "random_spines"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "flora_sedge_01",
+    "name": "Juncia Dorado",
+    "script": "",
+    "mesh": "o\\flora_sedge_01.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_golden_sedge"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "flora_sedge_02",
+    "name": "Juncia Noble",
+    "script": "",
+    "mesh": "o\\flora_sedge_02.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_noble_sedge"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_mold15",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Am_15.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_mold16",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Am_16.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_mold17",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Am_17.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_mold18",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Am_18.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_mold19",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Am_19.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_mold20",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Am_20.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_mold21",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Am_21.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_py08",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Apy_08.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_py09",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Apy_09.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_py10",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Apy_10.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_py11",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Apy_11.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_py12",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Apy_12.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_py13",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Apy_13.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_adam_py14",
+    "name": "Adamantio Crudo",
+    "script": "",
+    "mesh": "i\\Contain_rock_Apy_14.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_adamantium"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "BLOCKED",
+    "id": "sack_small_(scale)00",
+    "name": "Pequeño Saco de Tela",
+    "script": "",
+    "mesh": "o\\Contain_Com_Sack_02.NIF",
+    "encumbrance": 20.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random gold_lev_05"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "urn_02_food",
+    "name": "Urna",
+    "script": "",
+    "mesh": "o\\Contain_urn_02.NIF",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "random_de_cheapfood_01_ne"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "urn_03_ingred",
+    "name": "Urna",
+    "script": "",
+    "mesh": "o\\Contain_urn_03.NIF",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "random_ingredient"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "urn_04_food",
+    "name": "Urna",
+    "script": "",
+    "mesh": "o\\Contain_urn_04.NIF",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        4,
+        "random_de_cheapfood_01_nc"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,1335 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Caldera, Casa de Bashuk gra-Bat",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3354918,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        79,
+        71,
+        64,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        38,
+        49,
+        51,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 109069,
+        "id": "bashuk gra-bat",
+        "temporary": false,
+        "translation": [
+          126.431595,
+          81.19993,
+          -113.91855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109070,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          162.084,
+          -343.631,
+          3.566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -10313.273,
+            19837.785,
+            1421.498
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109071,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          -7.686382,
+          26.541859,
+          102.028336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109072,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -130.28267,
+          -132.97218,
+          -101.62647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3581843
+        ],
+        "scale": 1.1,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109073,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -33.618286,
+          -185.74152,
+          -90.528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109074,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -50.09177,
+          -306.87677,
+          7.4250536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.141592
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109075,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -53.66306,
+          -294.14136,
+          7.4254503
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109076,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -104.24166,
+          178.62411,
+          -107.99016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109077,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          365.24664,
+          127.14556,
+          -74.00741
+        ],
+        "rotation": [
+          0.0,
+          5.997787,
+          5.3977876
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109078,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          256.78845,
+          -271.2615,
+          -93.78206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109079,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          257.63632,
+          -200.52217,
+          -93.78206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109080,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          269.214,
+          -241.818,
+          -29.782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.982989
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109081,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          -19.68865,
+          -325.1361,
+          -61.629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109082,
+        "id": "barrel_02_eggs",
+        "temporary": true,
+        "translation": [
+          333.10727,
+          166.08394,
+          -61.629272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109083,
+        "id": "com_hutch_01_wood_bowls",
+        "temporary": true,
+        "translation": [
+          212.67,
+          159.955,
+          -47.227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109084,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          181.41348,
+          174.056,
+          9.057334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109085,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          165.07716,
+          175.95808,
+          9.057334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109086,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          175.36447,
+          178.76596,
+          8.596006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109087,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          216.73386,
+          150.5667,
+          -56.207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109088,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          197.23615,
+          168.52052,
+          -56.20687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999985
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109089,
+        "id": "light_com_lantern_01_77",
+        "temporary": true,
+        "translation": [
+          243.34615,
+          150.39677,
+          -22.522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109090,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          216.66916,
+          169.2187,
+          -25.443558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109091,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          193.46722,
+          170.8395,
+          -25.443558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109092,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          -235.3476,
+          77.48649,
+          -52.36204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1500001,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109093,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          -207.40137,
+          73.48082,
+          -58.382324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109094,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -264.74982,
+          115.18595,
+          -49.273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6300001,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109095,
+        "id": "com_cupboard_01_gavin",
+        "temporary": true,
+        "translation": [
+          77.02235,
+          198.08089,
+          18.098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109096,
+        "id": "com_cupboard_01_gavin",
+        "temporary": true,
+        "translation": [
+          -40.08165,
+          197.83089,
+          18.098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109097,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -58.431656,
+          -239.25142,
+          20.338917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "scale": 1.47,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109098,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -46.694027,
+          -247.95259,
+          14.423918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109099,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -56.01338,
+          -257.43893,
+          13.369917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109100,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -56.234253,
+          -287.9208,
+          149.69579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109101,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -49.70293,
+          -231.59644,
+          9.0795145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.76000005,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109102,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -90.399704,
+          -138.61162,
+          -90.528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109103,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -37.940434,
+          -141.18869,
+          -119.01274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831856
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109104,
+        "id": "bk_notefromirgola",
+        "temporary": true,
+        "translation": [
+          170.3465,
+          157.76433,
+          -57.13499
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19968033
+        ],
+        "scale": 1.44,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109105,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -352.92,
+          -43.218,
+          146.96144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109106,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -216.61238,
+          -176.51236,
+          29.374006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109107,
+        "id": "in_nord_doorf_01",
+        "temporary": true,
+        "translation": [
+          146.084,
+          -359.631,
+          -4.756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109108,
+        "id": "furn_com_p_table_01",
+        "temporary": true,
+        "translation": [
+          -230.3858,
+          95.99057,
+          -91.84912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5123892
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109109,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          -263.76648,
+          38.808933,
+          -103.61137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4123898
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109110,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          -195.80865,
+          151.91684,
+          -103.61137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4123898
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109111,
+        "id": "furn_com_p_shelf_03",
+        "temporary": true,
+        "translation": [
+          -56.375,
+          -268.761,
+          -20.041
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109112,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          -273.54684,
+          -129.22574,
+          -81.68103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109113,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          510.01163,
+          -426.32077,
+          60.91156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109114,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          309.54245,
+          -114.20814,
+          -72.4776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "scale": 1.1800001,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109115,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          54.077076,
+          3.9260054,
+          -128.88641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109116,
+        "id": "active_com_bed_03",
+        "temporary": true,
+        "translation": [
+          308.4993,
+          -47.6955,
+          -98.4151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749999
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109117,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          123.48179,
+          163.45413,
+          -69.13133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4581847
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109118,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          70.985,
+          173.289,
+          -84.146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84997535
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109119,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          42.325947,
+          143.32985,
+          -106.911804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6581852
+        ],
+        "scale": 0.96000004,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109120,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          27.035746,
+          175.4385,
+          -101.901985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109121,
+        "id": "ingred_bonemeal_01",
+        "temporary": true,
+        "translation": [
+          -235.04758,
+          78.01742,
+          -53.397697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109122,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -218.17267,
+          100.43735,
+          -52.70782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.558185
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109123,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -192.24263,
+          91.2748,
+          -58.734394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5750003
+        ],
+        "scale": 1.21,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109124,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -206.77959,
+          102.77834,
+          -58.734394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331855
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109125,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -198.25786,
+          104.291275,
+          -58.734394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1750002
+        ],
+        "scale": 1.21,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109126,
+        "id": "com_chest_01_misc06",
+        "temporary": true,
+        "translation": [
+          308.997,
+          77.873,
+          -106.201
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1241393
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109127,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          322.15298,
+          76.035194,
+          -75.199135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.325
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109128,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          303.48227,
+          72.85456,
+          -81.274155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "scale": 1.6300001,
+        "owner": "bashuk gra-bat",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109129,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -23.192122,
+          -333.7959,
+          -15.63216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.475
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109130,
+        "id": "in_nord_house_02",
+        "temporary": true,
+        "translation": [
+          -0.92,
+          4.782,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109131,
+        "id": "Flame Light_Blue_64",
+        "temporary": true,
+        "translation": [
+          -71.37288,
+          -343.5354,
+          118.74716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109132,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          -244.61636,
+          119.05628,
+          -51.983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bashuk gra-bat",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109133,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          372.35156,
+          -49.842445,
+          114.10912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 109134,
+        "id": "In_Lava_Blacksquare",
+        "temporary": true,
+        "translation": [
+          -314.64343,
+          -417.89462,
+          -123.37693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Caldera, Casa de Bashuk gra-Bat",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          124,
+          -248,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          177,
+          -52,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          13,
+          -51,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -213,
+          -54,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -38,
+          104,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY/QAAiAwAAAABAAAAAgAEAQMCAAAABQAgwM18MzN7MWIASA=="
+  }
+]

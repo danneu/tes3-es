@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Isla Summerset",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "181210435207935152",
+    "prev_id": "",
+    "next_id": "1847143821392013136",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Isla Summerset es una verde y apacible extensión de fértiles tierras de cultivo, parques silvestres y antiguas torres y feudos. La mayoría de los asentamientos son pequeños y están aislados, dominados por las sedes gobernantes del mago o el brujo local. La isla tiene unos cuantos puertos naturales y los nativos son poco amables con los forasteros, así que la ancestral y caballeresca gran cultura de los Aldmer está poco influenciada por el mercantilismo Imperial moderno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1847143821392013136",
+    "prev_id": "181210435207935152",
+    "next_id": "595583551925521793",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Isla Summerset es una verde y apacible extensión de fértiles tierras de cultivo, parques silvestres y antiguas torres y feudos. La mayoría de los asentamientos son pequeños y están aislados, dominados por las sedes gobernantes del mago o el brujo local. La isla tiene unos cuantos puertos naturales y los nativos son poco amables con los forasteros, así que la ancestral y caballeresca gran cultura de los Aldmer está poco influenciada por el mercantilismo Imperial moderno.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "595583551925521793",
+    "prev_id": "1847143821392013136",
+    "next_id": "2103730041628313628",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Isla Summerset es una verde y apacible extensión de fértiles tierras de cultivo, parques silvestres y antiguas torres y feudos. La mayoría de los asentamientos son pequeños y están aislados, dominados por las sedes gobernantes del mago o el brujo local. La isla tiene unos cuantos puertos naturales y los nativos son poco amables con los forasteros, así que la ancestral y caballeresca gran cultura de los Aldmer está poco influenciada por el mercantilismo Imperial moderno.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2103730041628313628",
+    "prev_id": "595583551925521793",
+    "next_id": "2135084312786513801",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Isla Summerset es una verde y apacible extensión de fértiles tierras de cultivo, parques silvestres y antiguas torres y feudos. La mayoría de los asentamientos son pequeños y están aislados, dominados por las sedes gobernantes del mago o el brujo local. La isla tiene unos cuantos puertos naturales y los nativos son poco amables con los forasteros, así que la ancestral y caballeresca gran cultura de los Aldmer está poco influenciada por el mercantilismo Imperial moderno.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2135084312786513801",
+    "prev_id": "2103730041628313628",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Isla Summerset es una verde y apacible extensión de fértiles tierras de cultivo, parques silvestres y antiguas torres y feudos. La mayoría de los asentamientos son pequeños y están aislados, dominados por las sedes gobernantes del mago o el brujo local. La isla tiene unos cuantos puertos naturales y los nativos son poco amables con los forasteros, así que la ancestral y caballeresca gran cultura de los Aldmer está poco influenciada por el mercantilismo Imperial moderno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult; bard, bookseller, savant;"
+  }
+]

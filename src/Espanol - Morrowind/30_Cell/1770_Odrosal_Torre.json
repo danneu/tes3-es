@@ -1,0 +1,910 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Odrosal, Torre",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        663080,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "sunlight_color": [
+        40,
+        30,
+        10,
+        0
+      ],
+      "fog_color": [
+        40,
+        30,
+        10,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 57611,
+        "id": "door_dwrv_loaddown00",
+        "temporary": false,
+        "translation": [
+          200.0,
+          200.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "destination": {
+          "translation": [
+            -1109.9056,
+            -452.31018,
+            -111.74706
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.6000003
+          ],
+          "cell": "Odrosal, Academia de Entrenamiento Dwemer"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57612,
+        "id": "keening",
+        "temporary": true,
+        "translation": [
+          -165.84096,
+          -169.0137,
+          192.58301
+        ],
+        "rotation": [
+          4.683187,
+          0.8000001,
+          3.0831883
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57613,
+        "id": "light_6th_candle_05",
+        "temporary": true,
+        "translation": [
+          -92.24,
+          -243.212,
+          208.772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57614,
+        "id": "light_6th_candle_05",
+        "temporary": true,
+        "translation": [
+          -195.48323,
+          -270.76746,
+          208.77223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57615,
+        "id": "light_6th_candle_05",
+        "temporary": true,
+        "translation": [
+          -271.19284,
+          -194.55055,
+          208.77223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57616,
+        "id": "light_6th_candle_05",
+        "temporary": true,
+        "translation": [
+          -242.7711,
+          -91.956795,
+          208.77223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57617,
+        "id": "light_6th_candle_05",
+        "temporary": true,
+        "translation": [
+          -140.6725,
+          -64.66331,
+          208.77223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57618,
+        "id": "light_6th_candle_05",
+        "temporary": true,
+        "translation": [
+          -65.19966,
+          -140.23259,
+          208.77223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57619,
+        "id": "steam_bluegreen",
+        "temporary": true,
+        "translation": [
+          -166.48203,
+          -167.49542,
+          42.047867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57620,
+        "id": "in_dwr_tower_int00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57621,
+        "id": "furn_6th_ashaltar",
+        "temporary": true,
+        "translation": [
+          -168.0,
+          -168.0,
+          152.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57622,
+        "id": "furn_6th_ashpillar",
+        "temporary": true,
+        "translation": [
+          43.3365,
+          -170.60909,
+          192.36777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57623,
+        "id": "Sound_Dwemer_Ruin00",
+        "temporary": true,
+        "translation": [
+          206.00557,
+          201.39276,
+          139.7806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57624,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          389.09946,
+          469.84988,
+          110.22506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57625,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -183.36075,
+          58.28869,
+          167.00679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20221111
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57626,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -155.45926,
+          50.44584,
+          167.00679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30221105
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57627,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -181.70763,
+          53.54853,
+          249.18135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30221105
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57628,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -159.76608,
+          48.11257,
+          249.18135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30221105
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57629,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -182.9286,
+          55.74714,
+          209.50153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20221111
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57630,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -157.26395,
+          49.36685,
+          209.50153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30221105
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57631,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -186.6165,
+          19.61236,
+          167.00679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.385398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57632,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -193.93242,
+          47.65665,
+          167.00679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.485398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57633,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -192.08998,
+          46.643562,
+          209.50153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.485398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57634,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -184.64072,
+          21.268557,
+          209.50153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.385398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57635,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -183.35925,
+          23.432411,
+          249.18135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.485398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57636,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -189.74403,
+          45.116783,
+          249.18135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.485398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57637,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -152.15422,
+          37.00243,
+          166.6585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3022103
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57638,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -173.85957,
+          15.706211,
+          166.6585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4022105
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57639,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -173.8799,
+          17.80878,
+          209.15323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4022105
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57640,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -154.80145,
+          37.55367,
+          209.15323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3022103
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57641,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -156.50856,
+          38.56405,
+          248.83304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4022105
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57642,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -173.6994,
+          20.60188,
+          248.83304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4022105
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57643,
+        "id": "furn_6th_ashpillar",
+        "temporary": true,
+        "translation": [
+          -176.35413,
+          31.30916,
+          192.36777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57644,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          49.215233,
+          -197.85666,
+          167.00679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3853981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57645,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          21.663977,
+          -188.86041,
+          167.00679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.485398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57646,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          47.76062,
+          -193.05183,
+          249.18135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.485398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57647,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          26.064142,
+          -186.70828,
+          249.18135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.485398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57648,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          48.889107,
+          -195.2993,
+          209.50153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3853981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57649,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          23.51197,
+          -187.8574,
+          209.50153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.485398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57650,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          54.076324,
+          -159.34915,
+          167.00679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57651,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          60.21985,
+          -187.67337,
+          167.00679
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57652,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          58.421093,
+          -186.58455,
+          209.50153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57653,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          52.033417,
+          -160.92175,
+          209.50153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57654,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          50.663086,
+          -163.03047,
+          249.18135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57655,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          56.140697,
+          -184.96156,
+          249.18135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3853983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57656,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          18.920803,
+          -175.29121,
+          166.6585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4853964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57657,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          41.492916,
+          -154.91595,
+          166.6585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5853963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57658,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          41.425747,
+          -157.01755,
+          209.15323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5853963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57659,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          21.542828,
+          -175.95203,
+          209.15323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4853964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57660,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          23.206429,
+          -177.03253,
+          248.83304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5853963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 57661,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          41.129253,
+          -159.80072,
+          248.83304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5853963
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Odrosal, Torre",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          193,
+          189,
+          148
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          167,
+          -215,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -182,
+          189,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYhQAAUAQAAAABAAAAAgABABtAAg=="
+  }
+]

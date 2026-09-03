@@ -1,0 +1,2097 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sadrith Mora, Urtiso Faryon: Hechicero",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1122867,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        40,
+        40,
+        40,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        51,
+        34,
+        17,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 45690,
+        "id": "urtiso faryon",
+        "temporary": false,
+        "translation": [
+          -54.204384,
+          -15.810467,
+          139.63293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4331858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45691,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          352.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            152090.19,
+            38270.95,
+            1138.1732
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.9000001
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45692,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -221.50722,
+          8.74176,
+          432.09995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45693,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -234.81161,
+          65.3198,
+          433.37476
+        ],
+        "rotation": [
+          6.083185,
+          6.0831857,
+          1.4000003
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45694,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          -115.54617,
+          2.8570347,
+          454.96402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45695,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -111.39355,
+          -26.606504,
+          470.63385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45696,
+        "id": "light_de_candle_13_64",
+        "temporary": true,
+        "translation": [
+          -53.78656,
+          -192.88164,
+          459.29556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45697,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -36.12789,
+          -183.44902,
+          472.83923
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45698,
+        "id": "misc_com_plate_05",
+        "temporary": true,
+        "translation": [
+          -36.49945,
+          -215.0373,
+          456.5614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45699,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -50.49689,
+          -218.04301,
+          455.48898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45700,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -26.399446,
+          -204.93428,
+          455.35123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45701,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          130.1307,
+          -231.62434,
+          521.9149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1588006
+        ],
+        "scale": 1.1,
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45702,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          203.21707,
+          -133.77638,
+          521.4086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.266373
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45703,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          218.63184,
+          -150.01935,
+          521.4086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831884
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45704,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          217.62006,
+          -119.17934,
+          521.35657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831884
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45705,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          230.44391,
+          -113.01176,
+          521.35657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831884
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45706,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          158.01512,
+          -178.40778,
+          486.2965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831884
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45707,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          218.61252,
+          -124.486664,
+          432.336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1834068
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45708,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          167.28384,
+          -170.62743,
+          432.38452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831884
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45709,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          149.95834,
+          -180.164,
+          435.93323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831879
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45710,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          129.66548,
+          -200.36227,
+          438.21405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831879
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45711,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          119.95654,
+          -216.0585,
+          437.93213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.38318563
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45712,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -125.10928,
+          143.48596,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7751967
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45713,
+        "id": "chest_small_01_ingredie",
+        "temporary": true,
+        "translation": [
+          68.01518,
+          -165.97972,
+          266.81418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831858
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45714,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          -58.88142,
+          -169.46619,
+          260.0084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45715,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -32.114,
+          -156.3406,
+          259.02457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45716,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -16.046606,
+          -169.88757,
+          259.02457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45717,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          23.474615,
+          -167.4754,
+          259.769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45718,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -8.895874,
+          -165.91504,
+          218.8737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.583186
+        ],
+        "scale": 0.62,
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45719,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          39.464127,
+          -165.40388,
+          213.7253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45720,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          29.05136,
+          -177.78656,
+          213.7253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45721,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          23.253565,
+          -158.44936,
+          213.7253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45722,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          78.02459,
+          -164.78763,
+          214.86826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45723,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -40.29137,
+          -152.45874,
+          186.7887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45724,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -55.782093,
+          -171.14984,
+          186.7887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45725,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -36.643967,
+          -173.51872,
+          186.7887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45726,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          62.286423,
+          -160.88878,
+          177.90921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45727,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          1.5248199,
+          -176.64626,
+          169.99005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45728,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          24.21307,
+          -173.33461,
+          169.99005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45729,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          56.02084,
+          174.27797,
+          261.56763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45730,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45731,
+        "id": "in_t_housepod_2flr_stair",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45732,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -168.4039,
+          109.65615,
+          398.8547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000045
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45733,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          82.89699,
+          -3.9385314,
+          396.4981
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45734,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -17.57206,
+          -2.5228996,
+          396.19696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50000036
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45735,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -101.52738,
+          47.939384,
+          398.8547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45736,
+        "id": "in_t_railing_pole",
+        "temporary": true,
+        "translation": [
+          -232.36559,
+          188.66267,
+          414.4676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45737,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -45.993946,
+          -198.9588,
+          423.90057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45738,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -121.32811,
+          -15.694306,
+          423.90057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45739,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -16.417177,
+          -238.76746,
+          412.5609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45740,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -99.52412,
+          -228.08643,
+          412.5609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45741,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          175.97531,
+          -171.58739,
+          466.7638
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3831902
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45742,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          141.09645,
+          520.96246,
+          -10.347728
+        ],
+        "rotation": [
+          4.9831867,
+          0.8000001,
+          4.2831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45743,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          9.186643,
+          -167.85664,
+          203.9029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45744,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          610.3816,
+          -22.422718,
+          499.25488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45745,
+        "id": "light_de_lantern_07",
+        "temporary": true,
+        "translation": [
+          -141.10477,
+          -21.674026,
+          490.932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45746,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          14.723621,
+          -45.90117,
+          124.742775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45747,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          144.85223,
+          -201.16614,
+          438.21405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831879
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45748,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          135.1433,
+          -216.86237,
+          437.93213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.38318563
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45749,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          222.6793,
+          -133.51715,
+          521.35657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831884
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45750,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          238.90056,
+          -125.91178,
+          521.35657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831884
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45751,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          192.47559,
+          -144.80139,
+          432.38452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831884
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45752,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          184.93076,
+          -167.15715,
+          432.38452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831884
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45753,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -78.83,
+          174.886,
+          154.722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5498524
+        ],
+        "scale": 1.0500001,
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45754,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -159.79085,
+          93.399796,
+          154.7217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5249999
+        ],
+        "scale": 1.34,
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45755,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          184.62746,
+          -173.8818,
+          478.1957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999995
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45756,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          226.38121,
+          -117.17603,
+          479.355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.108186
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45757,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          224.75165,
+          -136.6419,
+          479.62445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3331857
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45758,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          213.45576,
+          -150.83855,
+          479.27878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2999995
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45759,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          200.20383,
+          -164.62712,
+          478.9026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999995
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45760,
+        "id": "ingred_willow_anther_01",
+        "temporary": true,
+        "translation": [
+          225.70392,
+          -116.96212,
+          478.80035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45761,
+        "id": "ingred_sload_soap_01",
+        "temporary": true,
+        "translation": [
+          224.19058,
+          -136.68376,
+          479.2494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45762,
+        "id": "ingred_resin_01",
+        "temporary": true,
+        "translation": [
+          213.603,
+          -150.55844,
+          479.17862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45763,
+        "id": "ingred_pearl_01",
+        "temporary": true,
+        "translation": [
+          157.53513,
+          -174.84615,
+          482.837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45764,
+        "id": "ingred_pearl_01",
+        "temporary": true,
+        "translation": [
+          157.42805,
+          -179.17395,
+          482.837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45765,
+        "id": "ingred_pearl_01",
+        "temporary": true,
+        "translation": [
+          161.6935,
+          -177.88481,
+          482.837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45766,
+        "id": "ingred_pearl_01",
+        "temporary": true,
+        "translation": [
+          160.80205,
+          -182.58913,
+          482.837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45767,
+        "id": "ingred_frost_salts_01",
+        "temporary": true,
+        "translation": [
+          200.75478,
+          -164.43144,
+          478.9811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45768,
+        "id": "ingred_daedra_skin_01",
+        "temporary": true,
+        "translation": [
+          184.29901,
+          -172.73967,
+          478.70145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45769,
+        "id": "apparatus_a_mortar_01",
+        "temporary": true,
+        "translation": [
+          192.8303,
+          -150.24828,
+          521.6218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45770,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          182.94121,
+          -183.92236,
+          523.05585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.87499994
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45771,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          188.20737,
+          -169.34268,
+          523.05585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45772,
+        "id": "misc_flask_01",
+        "temporary": true,
+        "translation": [
+          174.8704,
+          -171.59569,
+          522.0736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45773,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          165.64478,
+          -181.74828,
+          522.56146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45774,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          164.05672,
+          -202.36247,
+          521.9149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9838004
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45775,
+        "id": "com_sack_01_rnd_ingr_5",
+        "temporary": true,
+        "translation": [
+          174.13423,
+          -177.21455,
+          409.20804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.15
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45776,
+        "id": "com_sack_01_rnd_ingr_5",
+        "temporary": true,
+        "translation": [
+          70.119354,
+          -250.13019,
+          399.60635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45777,
+        "id": "com_sack_01_rnd_ingr_5",
+        "temporary": true,
+        "translation": [
+          144.15599,
+          -202.94754,
+          399.60635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45778,
+        "id": "com_sack_01_rnd_ingr_5",
+        "temporary": true,
+        "translation": [
+          198.0966,
+          -153.62457,
+          399.60635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45779,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          104.26486,
+          -266.70084,
+          420.67874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ],
+        "scale": 1.1700001,
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45780,
+        "id": "p_restore_intelligence_c",
+        "temporary": true,
+        "translation": [
+          133.50827,
+          -210.21008,
+          539.66656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45781,
+        "id": "Misc_SoulGem_Common",
+        "temporary": true,
+        "translation": [
+          150.47699,
+          -200.75203,
+          479.62558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45782,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          142.60506,
+          -208.83392,
+          483.3776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1,
+        "soul": "dremora"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45783,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          122.42192,
+          -227.0182,
+          479.28082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331856
+        ],
+        "scale": 1.35,
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45784,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          133.68944,
+          -215.74763,
+          479.28082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45785,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          128.04141,
+          -221.16711,
+          479.28082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.233186
+        ],
+        "scale": 1.11,
+        "owner": "urtiso faryon",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45786,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          69.6681,
+          -231.7263,
+          672.3958
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45787,
+        "id": "flora_bc_vine_04",
+        "temporary": true,
+        "translation": [
+          -111.9757,
+          164.33167,
+          602.3979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45788,
+        "id": "flora_bc_vine_02",
+        "temporary": true,
+        "translation": [
+          -115.84587,
+          101.19913,
+          772.2397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45789,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -145.45055,
+          169.1978,
+          526.7121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45790,
+        "id": "p_restore_magicka_b",
+        "temporary": true,
+        "translation": [
+          149.135,
+          -214.202,
+          537.862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "urtiso faryon",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45791,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -190.89658,
+          -77.07894,
+          434.5891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45792,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          -221.00424,
+          -28.68256,
+          599.6229
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45793,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          130.96472,
+          -147.54364,
+          261.56763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4901161e-08
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 45794,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          192.41339,
+          -55.451775,
+          191.90811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sadrith Mora, Urtiso Faryon: Hechicero",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 12
+    },
+    "points": [
+      {
+        "location": [
+          147,
+          -2,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -140,
+          -90,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          27,
+          -4,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -203,
+          88,
+          199
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -95,
+          214,
+          263
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          84,
+          206,
+          327
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          219,
+          47,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          44,
+          -98,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -94,
+          -101,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          160,
+          -71,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          37,
+          -88,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -68,
+          20,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBY7QEAFAIaAAAAAgAAAAoDAAAAAAELBAUGCQAAAAgHAgAAAAIAAAALAEcgAAF25ruSFWT2kmWofCAzkN9LFsvKEQ=="
+  }
+]

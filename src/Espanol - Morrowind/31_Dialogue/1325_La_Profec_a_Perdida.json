@@ -1,0 +1,91 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "La Profecía Perdida",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "151991598915516193",
+    "prev_id": "",
+    "next_id": "1900326399200225427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He comentado tu copia de 'La Profecía Perdida' con nuestros mejores esfuerzos de interpretación. Aunque un pequeño resumen podría ser: 'Un extranjero, nacido lejos, pero acogido como invitado, se enfrenta a siete maldiciones bajo la Montaña Roja. Su mano, bendecida por Azura, usa una espada maldita para ajusticiar a la Casa Dagoth, o la Casa Dwemer, o ambas.' ¿El Nerevarine? ¿Un extranjero? Éso no agradaría a muchos Ashlanders, y puede ser la explicación de por qué se perdió la profecía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; \r\nJournal \"A2_4_MiloGone\" 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1900326399200225427",
+    "prev_id": "151991598915516193",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Del séptimo signo de la undécima generación,\r\nNingún Sabueso ni Guar, ni Semilla ni Rastrillo,  \r\nSino un nacido de Dragón y marcado por la estrella lejana,\r\nExtranjero Encarnado bajo la Montaña Roja,\r\nInvitado consagrado contra las siete maldiciones,\r\nSu mano Bendecida por la Estrella empuña una espada tres veces maldecida,\r\nPara segar la cosecha de la casa no compungida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; \r\nChoice \"Continúa.\" 1"
+  }
+]

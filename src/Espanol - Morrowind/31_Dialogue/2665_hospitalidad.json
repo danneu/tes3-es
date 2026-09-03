@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "hospitalidad",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3002128591243117024",
+    "prev_id": "",
+    "next_id": "23569254301788524708",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad, Casa de Ahnassi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siempre eres bienvenido, mi amigo MUY especial. La casa de Ahnassi es la casa de %PCName. Coge lo que necesites, da lo que puedas. Lo que Ahnassi tiene es tuyo. Tiene que haber comida y bebida de sobra escaleras abajo, y uns cómoda cama. ¿Quieres la túnica que Ahnassi lleva puesta? Sólo tienes que pedirla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23569254301788524708",
+    "prev_id": "3002128591243117024",
+    "next_id": "107231047211973906",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siempre eres bienvenido, mi amigo MUY especial. La casa de Ahnassi es la casa de %PCName. Coge lo que necesites, da lo que puedas. Lo que Ahnassi tiene es tuyo. Tiene que haber comida y bebida de sobra escaleras abajo, y uns cómoda cama. ¿Quieres la túnica que Ahnassi lleva puesta? Sólo tienes que pedirla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "107231047211973906",
+    "prev_id": "23569254301788524708",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los viajeros son siempre bienvenidos aquí, extranjero. Todo lo que se requiere es que hables y actúes con cortesía y que compartas tus noticias del mundo exterior para pagar por la hospitalidad, pues un jefe sabio se mantiene informado de los acontecimientos.",
+    "filters": [],
+    "script_text": ";Ashkhan Kaushad"
+  }
+]

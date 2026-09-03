@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "armaduras completas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "513748952526924245",
+    "prev_id": "",
+    "next_id": "65191771098835575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lamentablemente, rompiste las reglas del Gremio de Luchadores y has sido expulsado. Primero debes limpiar tu nombre y entonces podré volver a hablar contigo de ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "65191771098835575",
+    "prev_id": "513748952526924245",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La armadura Orca fue un regalo de un Legionario de la Legión Imperial destinado aquí hace varios años. Fue injustamente acusado de asesinato, y fui capaz de averiguar la verdad y liberarle. La armadura de vidrio fue otro regalo, de Athyn Sarethi de la Casa Redoran. Él hizo fabricar la armadura para mí despues de haberme alistado en el Gremio de Luchadores para ayudar a acabar con el último brote de criaturas Infestadas en el veinticuatro que casi destruyó Maar Gan.",
+    "filters": [],
+    "script_text": ""
+  }
+]

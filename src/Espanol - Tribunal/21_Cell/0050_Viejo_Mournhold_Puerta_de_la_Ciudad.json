@@ -1,0 +1,1886 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Viejo Mournhold: Puerta de la Ciudad",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": -150.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        13,
+        14,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        33,
+        65,
+        65,
+        0
+      ],
+      "fog_color": [
+        36,
+        47,
+        49,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 9459,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          -2431.5925,
+          1170.5259,
+          -96.08765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "scale": 1.0200001,
+        "destination": {
+          "translation": [
+            -3001.5251,
+            2648.6833,
+            -806.74835
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Viejo Mournhold: Ruinas Residenciales"
+        },
+        "lock_level": 100,
+        "key": "Key_Gatekeeper"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9460,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          -115.228,
+          -174.512,
+          168.073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0200001,
+        "destination": {
+          "translation": [
+            79.27782,
+            -4789.1274,
+            -2301.7083
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "cell": "Viejo Mournhold: Campo de Batalla"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9461,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          230.17555,
+          1034.538,
+          331.32605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "scale": 1.0200001,
+        "destination": {
+          "translation": [
+            -511.40244,
+            2168.475,
+            -551.2353
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.7123895
+          ],
+          "cell": "Viejo Mournhold: Ruinas de la Armería"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9462,
+        "id": "in_moldcave_doorway00",
+        "temporary": true,
+        "translation": [
+          210.3098,
+          1104.9691,
+          362.3696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9463,
+        "id": "in_moldcave_doorway00",
+        "temporary": true,
+        "translation": [
+          -51.67696,
+          -195.663,
+          201.49718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9464,
+        "id": "in_moldcave_doorway00",
+        "temporary": true,
+        "translation": [
+          -2368.0,
+          1216.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9465,
+        "id": "in_moldcave_sroom3_00",
+        "temporary": true,
+        "translation": [
+          -2368.0,
+          768.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9466,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -2368.0,
+          1024.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9467,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -2368.0,
+          512.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9468,
+        "id": "Light_OM_brazier",
+        "temporary": true,
+        "translation": [
+          -222.55505,
+          906.2867,
+          183.79878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9469,
+        "id": "in_moldcave_stal50",
+        "temporary": true,
+        "translation": [
+          190.53568,
+          -294.80164,
+          351.19843
+        ],
+        "rotation": [
+          0.0,
+          3.0831869,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9470,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -368.7274,
+          705.6847,
+          204.16766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9471,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -443.79758,
+          653.4029,
+          231.83052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9472,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -482.24622,
+          931.73975,
+          165.30418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "scale": 0.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9473,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -326.16174,
+          988.41766,
+          292.39368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9474,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -2271.6174,
+          665.80725,
+          3.1361084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9475,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -832.9573,
+          594.34424,
+          249.5385
+        ],
+        "rotation": [
+          0.0,
+          3.0999994,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9476,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -366.04843,
+          763.4328,
+          289.86194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9477,
+        "id": "flora_root_wg_01",
+        "temporary": true,
+        "translation": [
+          85.183624,
+          276.1324,
+          280.9468
+        ],
+        "rotation": [
+          5.183185,
+          4.0999994,
+          6.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9478,
+        "id": "in_moldboulder03",
+        "temporary": true,
+        "translation": [
+          222.8104,
+          -235.46306,
+          258.2378
+        ],
+        "rotation": [
+          2.2,
+          2.0831878,
+          0.7000002
+        ],
+        "scale": 1.2600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9479,
+        "id": "in_moldcave_stal50",
+        "temporary": true,
+        "translation": [
+          -2447.669,
+          450.50977,
+          122.50107
+        ],
+        "rotation": [
+          0.0,
+          3.0831885,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9480,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          -2516.4937,
+          1039.4907,
+          -33.560753
+        ],
+        "rotation": [
+          4.683187,
+          4.283187,
+          6.1831856
+        ],
+        "scale": 1.32
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9481,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -461.39044,
+          14.67099,
+          157.43002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8977866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9482,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          0.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9483,
+        "id": "in_moldcave_17",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          256.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9484,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -2368.0,
+          1024.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9485,
+        "id": "in_moldcave_sroom2_00",
+        "temporary": true,
+        "translation": [
+          -2368.0,
+          512.0,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9486,
+        "id": "in_moldboulder04",
+        "temporary": true,
+        "translation": [
+          -2152.116,
+          1172.6746,
+          -36.903725
+        ],
+        "rotation": [
+          0.0,
+          5.083186,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9487,
+        "id": "in_mold_rock_24",
+        "temporary": true,
+        "translation": [
+          38.761894,
+          1322.0137,
+          341.98364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9488,
+        "id": "in_mold_rock_01",
+        "temporary": true,
+        "translation": [
+          368.57278,
+          864.23566,
+          325.86798
+        ],
+        "rotation": [
+          5.883186,
+          0.5,
+          0.0
+        ],
+        "scale": 1.5200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9489,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -620.21234,
+          645.8948,
+          161.47508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9490,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -2246.7283,
+          1066.2903,
+          14.410278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 0.55
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9491,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -2319.54,
+          819.3427,
+          13.018036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9492,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -2432.7915,
+          571.5908,
+          36.298706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9493,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -2173.2375,
+          1102.0195,
+          -12.896881
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          5.9831853
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9494,
+        "id": "in_mold_rock_02",
+        "temporary": true,
+        "translation": [
+          -2287.012,
+          472.17773,
+          -14.991943
+        ],
+        "rotation": [
+          0.0,
+          3.283185,
+          3.8831873
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9495,
+        "id": "in_moldcave_stal00",
+        "temporary": true,
+        "translation": [
+          -2496.0,
+          448.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9496,
+        "id": "in_moldcave_stal30",
+        "temporary": true,
+        "translation": [
+          -2519.0596,
+          393.67984,
+          60.985016
+        ],
+        "rotation": [
+          0.0,
+          3.0999994,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9497,
+        "id": "In_OM_rock_stairs",
+        "temporary": true,
+        "translation": [
+          135.14359,
+          631.8315,
+          48.86981
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999893
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9498,
+        "id": "In_OM_spike02",
+        "temporary": true,
+        "translation": [
+          -230.86952,
+          926.64105,
+          -17.703426
+        ],
+        "rotation": [
+          0.0,
+          3.0831852,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9499,
+        "id": "Light_OM_brazier",
+        "temporary": true,
+        "translation": [
+          -2425.43,
+          686.6195,
+          -186.58737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9500,
+        "id": "In_OM_spike01",
+        "temporary": true,
+        "translation": [
+          -445.96414,
+          588.46136,
+          -11.748514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9501,
+        "id": "In_OM_spike03",
+        "temporary": true,
+        "translation": [
+          -2139.0896,
+          931.10114,
+          -149.42943
+        ],
+        "rotation": [
+          0.0,
+          5.7831855,
+          5.4831862
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9502,
+        "id": "in_moldboulder02",
+        "temporary": true,
+        "translation": [
+          -276.4115,
+          -45.232986,
+          200.7072
+        ],
+        "rotation": [
+          1.6000001,
+          5.497787,
+          1.0853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9503,
+        "id": "in_moldcave2_s_00",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          -256.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9504,
+        "id": "in_moldboulder02",
+        "temporary": true,
+        "translation": [
+          315.40942,
+          676.7355,
+          126.00746
+        ],
+        "rotation": [
+          5.1831865,
+          6.183186,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9505,
+        "id": "in_moldcave_sroom4_01",
+        "temporary": true,
+        "translation": [
+          -1856.0,
+          768.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9506,
+        "id": "in_moldboulder04",
+        "temporary": true,
+        "translation": [
+          -497.61172,
+          726.54,
+          230.1921
+        ],
+        "rotation": [
+          0.0,
+          5.2831864,
+          0.0
+        ],
+        "scale": 1.7500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9507,
+        "id": "in_moldboulder00",
+        "temporary": true,
+        "translation": [
+          -2118.0251,
+          544.78955,
+          -201.1207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9508,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          -514.9298,
+          889.5942,
+          -73.68464
+        ],
+        "rotation": [
+          5.883186,
+          1.3000001,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9509,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -571.61505,
+          648.0782,
+          185.80794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9510,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -1442.3163,
+          835.57263,
+          229.3092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.76000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9511,
+        "id": "in_moldboulder00",
+        "temporary": true,
+        "translation": [
+          -854.8121,
+          1013.1906,
+          -85.333115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9512,
+        "id": "in_moldboulder05",
+        "temporary": true,
+        "translation": [
+          -2532.8315,
+          689.27563,
+          47.43518
+        ],
+        "rotation": [
+          5.983185,
+          3.3999994,
+          4.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9513,
+        "id": "contain_corpse00",
+        "temporary": true,
+        "translation": [
+          -2281.632,
+          346.47433,
+          -156.332
+        ],
+        "rotation": [
+          0.0,
+          0.40000007,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9514,
+        "id": "p_levitation_b",
+        "temporary": true,
+        "translation": [
+          -2202.9814,
+          358.05447,
+          -136.74089
+        ],
+        "rotation": [
+          1.5000002,
+          5.0831857,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9515,
+        "id": "p_slowfall_s",
+        "temporary": true,
+        "translation": [
+          -2223.6472,
+          354.77545,
+          -128.17972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9516,
+        "id": "in_moldboulder02",
+        "temporary": true,
+        "translation": [
+          -2237.906,
+          449.2168,
+          -204.22272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9517,
+        "id": "In_OM_rubble01",
+        "temporary": true,
+        "translation": [
+          -2591.4622,
+          753.4673,
+          -288.60254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9518,
+        "id": "In_OM_rubble_Sm",
+        "temporary": true,
+        "translation": [
+          -2233.906,
+          906.47064,
+          -218.21594
+        ],
+        "rotation": [
+          0.0,
+          0.8000001,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9519,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -2322.973,
+          910.76013,
+          -14.644806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9520,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -2347.8933,
+          779.31903,
+          -7.450409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9521,
+        "id": "in_moldboulder00",
+        "temporary": true,
+        "translation": [
+          -617.2705,
+          675.24677,
+          -78.583565
+        ],
+        "rotation": [
+          5.3831863,
+          5.1831865,
+          0.0
+        ],
+        "scale": 0.71000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9522,
+        "id": "In_OM_wall_spike",
+        "temporary": true,
+        "translation": [
+          -1408.0,
+          576.0,
+          -65.126015
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          4.883187
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9523,
+        "id": "in_m_sewer_door_broken",
+        "temporary": true,
+        "translation": [
+          -1302.6224,
+          884.1598,
+          -141.91699
+        ],
+        "rotation": [
+          0.20000002,
+          6.1831856,
+          3.0999992
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9524,
+        "id": "In_OM_wall_spike",
+        "temporary": true,
+        "translation": [
+          -1378.0386,
+          1031.7017,
+          -40.9723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9525,
+        "id": "in_moldtrans_00",
+        "temporary": true,
+        "translation": [
+          -1600.0,
+          768.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9526,
+        "id": "in_moldtrans_00",
+        "temporary": true,
+        "translation": [
+          -576.0,
+          768.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9527,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          -2364.1304,
+          804.27014,
+          57.514557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9528,
+        "id": "furn_moldcave_pool00",
+        "temporary": true,
+        "translation": [
+          -1885.6754,
+          637.19055,
+          -199.99678
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9529,
+        "id": "ex_t_rock_coastal_01",
+        "temporary": true,
+        "translation": [
+          -1908.2122,
+          737.40564,
+          -312.46414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831878
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9530,
+        "id": "ex_t_rock_coastal_02",
+        "temporary": true,
+        "translation": [
+          -1013.9444,
+          1064.8363,
+          -320.08295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9531,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          -1872.8278,
+          619.48773,
+          -74.873886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9532,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -1210.1151,
+          715.12836,
+          199.91307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50000036
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9533,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -983.36615,
+          626.91187,
+          115.90176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50000036
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9534,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -1078.8004,
+          739.8416,
+          208.66673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50000036
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9535,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -1055.409,
+          456.62128,
+          180.20447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9536,
+        "id": "in_moldboulder04",
+        "temporary": true,
+        "translation": [
+          -619.0762,
+          484.90094,
+          65.979996
+        ],
+        "rotation": [
+          0.0,
+          5.083186,
+          1.5000001
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9537,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -731.88666,
+          571.7509,
+          117.294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50000036
+        ],
+        "scale": 0.55
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9538,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -892.42053,
+          636.8028,
+          88.23892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50000036
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9539,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -714.4823,
+          869.69275,
+          128.86453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9540,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          -774.3918,
+          689.4986,
+          211.97983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 0.94000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9541,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -608.0419,
+          862.9367,
+          163.6029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9542,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -812.43915,
+          531.6762,
+          131.10219
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9543,
+        "id": "in_moldboulder04",
+        "temporary": true,
+        "translation": [
+          -606.9677,
+          1042.8308,
+          55.6621
+        ],
+        "rotation": [
+          0.0,
+          5.083186,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9544,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -701.58,
+          936.44617,
+          106.976105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9545,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -777.82465,
+          780.916,
+          77.92103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9546,
+        "id": "ex_t_rock_coastal_01",
+        "temporary": true,
+        "translation": [
+          -1119.9913,
+          843.02734,
+          -442.33237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9547,
+        "id": "ex_t_rock_coastal_01",
+        "temporary": true,
+        "translation": [
+          -919.52985,
+          510.5473,
+          -203.93776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.85
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9548,
+        "id": "furn_moldcave_pool00",
+        "temporary": true,
+        "translation": [
+          -1252.8931,
+          1082.6968,
+          -92.36583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9549,
+        "id": "in_mold_rock_07",
+        "temporary": true,
+        "translation": [
+          -1827.1135,
+          551.7701,
+          -215.54172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 0.64000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9550,
+        "id": "ex_t_rock_coastal_01",
+        "temporary": true,
+        "translation": [
+          -1969.2161,
+          659.93976,
+          -269.27444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.52000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9551,
+        "id": "Sound_Cave_Drip00",
+        "temporary": true,
+        "translation": [
+          -1074.181,
+          789.0437,
+          185.51456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9552,
+        "id": "in_moldboulder00",
+        "temporary": true,
+        "translation": [
+          -1233.5293,
+          948.7748,
+          -122.470795
+        ],
+        "rotation": [
+          0.8000001,
+          0.70000005,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9553,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          -1260.6815,
+          1092.56,
+          53.12611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9554,
+        "id": "in_moldcave2_s_04",
+        "temporary": true,
+        "translation": [
+          -1600.0,
+          768.0,
+          64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9555,
+        "id": "flora_root_wg_01",
+        "temporary": true,
+        "translation": [
+          156.51587,
+          -14.852469,
+          320.0
+        ],
+        "rotation": [
+          5.183185,
+          0.8000001,
+          0.19999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9556,
+        "id": "in_goblins",
+        "temporary": true,
+        "translation": [
+          -2295.942,
+          639.155,
+          -178.20073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9557,
+        "id": "in_goblins",
+        "temporary": true,
+        "translation": [
+          -2342.6836,
+          740.4799,
+          -178.20073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9558,
+        "id": "in_goblins",
+        "temporary": true,
+        "translation": [
+          -257.42273,
+          798.91846,
+          -32.31034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9559,
+        "id": "chest_02_v_potion_p_02",
+        "temporary": true,
+        "translation": [
+          -2188.7817,
+          399.63354,
+          -132.19547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Viejo Mournhold: Puerta de la Ciudad",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 15
+    },
+    "points": [
+      {
+        "location": [
+          -1865,
+          846,
+          -187
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1545,
+          812,
+          -80
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1233,
+          716,
+          -156
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -970,
+          689,
+          -156
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -633,
+          861,
+          -74
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -489,
+          779,
+          -63
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -172,
+          764,
+          -73
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -118,
+          417,
+          -54
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -71,
+          83,
+          44
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -2133,
+          771,
+          -185
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2390,
+          889,
+          -188
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -21,
+          710,
+          -8
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          236,
+          562,
+          161
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          274,
+          736,
+          220
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          55,
+          960,
+          219
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYJQIAhAIcAAAAAQAAAAkAAgMEBQYHAAAACwgAAAAACgYAAAAMDQ4AAAANAAAACwAvWRzN+glZQWYz8wNZQD6Q2UuWmfkOAAk="
+  }
+]

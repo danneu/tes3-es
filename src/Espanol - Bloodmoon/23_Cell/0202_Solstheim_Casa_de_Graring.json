@@ -1,0 +1,1233 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Solstheim, Casa de Graring",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2368282,
+        1061997773
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        26,
+        35,
+        36,
+        0
+      ],
+      "fog_density": 0.8
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 7849,
+        "id": "In_S_door",
+        "temporary": false,
+        "translation": [
+          94.65647,
+          -268.29718,
+          -145.12126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -171700.45,
+            202023.3,
+            583.43994
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.6707964
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7850,
+        "id": "In_S_longhouse_small",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7851,
+        "id": "In_S_doorjam",
+        "temporary": true,
+        "translation": [
+          73.9007,
+          -267.12985,
+          -123.29688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7852,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -782.6238,
+          43.99639,
+          -68.78914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7853,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          0.0,
+          50.860947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7854,
+        "id": "light_logpile10",
+        "temporary": true,
+        "translation": [
+          -296.1208,
+          -10.502869,
+          -223.169
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4853971
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7855,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          323.19095,
+          13.100159,
+          -98.219376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2561944
+        ],
+        "owner": "graring",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7856,
+        "id": "furn_com_cauldron_02",
+        "temporary": true,
+        "translation": [
+          -221.79028,
+          43.323425,
+          -211.3479
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.173008
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7857,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          319.81723,
+          -33.97235,
+          -177.05998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5561955
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7858,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          242.30103,
+          20.865417,
+          61.86914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6561944
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7859,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          -75.2113,
+          -236.39008,
+          61.308167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7860,
+        "id": "furn_de_rope_05",
+        "temporary": true,
+        "translation": [
+          -133.54346,
+          238.75208,
+          40.161884
+        ],
+        "rotation": [
+          0.2,
+          0.2,
+          3.1561944
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7861,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -225.51416,
+          27.05426,
+          12.96925
+        ],
+        "rotation": [
+          0.0,
+          5.4831862,
+          2.6561944
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7862,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          223.03528,
+          41.485413,
+          -3.1504517
+        ],
+        "rotation": [
+          0.0,
+          5.283186,
+          2.6561944
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7863,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -224.94379,
+          100.216736,
+          18.99757
+        ],
+        "rotation": [
+          1.1831868,
+          0.21681234,
+          4.4561934
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7864,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          230.05835,
+          40.963257,
+          42.97943
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4561944
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7865,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -219.46637,
+          58.286377,
+          82.71327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.23938
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7866,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -221.91516,
+          96.32916,
+          63.53652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7561941
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7867,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          -101.91406,
+          275.9072,
+          -126.729675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5561945
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7868,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -218.98108,
+          22.577942,
+          60.552143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4561944
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7869,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          287.18134,
+          -161.854,
+          -218.4295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6561944
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7870,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -94.1167,
+          -221.40356,
+          -217.3129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2730074
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7871,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -132.68658,
+          221.23114,
+          -165.88985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.256194
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7872,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          284.91992,
+          244.01767,
+          -218.25601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2393794
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7873,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          323.96713,
+          241.9975,
+          -184.24396
+        ],
+        "rotation": [
+          0.08539822,
+          5.8977866,
+          4.712389
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7874,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -132.46579,
+          235.84576,
+          11.487393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.63938
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7875,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -130.18796,
+          181.99327,
+          -17.420872
+        ],
+        "rotation": [
+          1.1831868,
+          0.61681235,
+          2.4561937
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7876,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -131.94974,
+          192.72824,
+          28.93697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4561932
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7877,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          0.76387024,
+          56.50919,
+          -5.333137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6561944
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7878,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          -158.19922,
+          208.55106,
+          -206.02216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.060617924
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7879,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          -169.03674,
+          139.40582,
+          -217.26445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.07300711
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7880,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          241.70276,
+          157.08783,
+          -217.3129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.873006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7881,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -221.59467,
+          225.08334,
+          -165.7847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.956193
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7882,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -98.5022,
+          214.02063,
+          -169.2367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47300577
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7883,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          289.44885,
+          117.26428,
+          -217.3129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6730065
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7884,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -187.49963,
+          -149.88129,
+          -223.41519
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0561929
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7885,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -294.7821,
+          182.52905,
+          -201.19937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9730053
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7886,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          -190.06335,
+          213.33185,
+          -158.79163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.256194
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7887,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -234.41888,
+          198.9151,
+          -171.22421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.256194
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7888,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -269.79962,
+          -7.9577637,
+          -223.14615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2561927
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7889,
+        "id": "ingred_rat_meat_01",
+        "temporary": true,
+        "translation": [
+          -267.16626,
+          -14.157532,
+          -222.00583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.07300615
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7890,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -150.75372,
+          186.39459,
+          -171.1768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.256194
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7891,
+        "id": "ingred_rat_meat_01",
+        "temporary": true,
+        "translation": [
+          -266.383,
+          -1.4804688,
+          -221.13835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2561927
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7892,
+        "id": "ingred_rat_meat_01",
+        "temporary": true,
+        "translation": [
+          -275.18475,
+          -6.5649414,
+          -221.83882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7730079
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7893,
+        "id": "BM_Nordic01_Robe",
+        "temporary": true,
+        "translation": [
+          321.35373,
+          1.1774292,
+          -167.24648
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2561944
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7894,
+        "id": "BM_Nordic01_shirt",
+        "temporary": true,
+        "translation": [
+          325.2156,
+          -0.6269531,
+          -162.82056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7895,
+        "id": "BM_Nordic01_shoes",
+        "temporary": true,
+        "translation": [
+          310.9421,
+          -61.91394,
+          -235.25185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6561946
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7896,
+        "id": "BM_Wool01_pants",
+        "temporary": true,
+        "translation": [
+          318.4157,
+          -26.152771,
+          -203.73038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4561937
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7897,
+        "id": "BM_Wool02_shirt",
+        "temporary": true,
+        "translation": [
+          323.51605,
+          -49.29364,
+          -168.56955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6561941
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7898,
+        "id": "BM huntsman axe",
+        "temporary": true,
+        "translation": [
+          317.11966,
+          -33.67395,
+          -131.38753
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8561947
+        ],
+        "owner": "graring",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7899,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          171.00208,
+          -168.03986,
+          10.95898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0707967
+        ],
+        "scale": 0.64000005,
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7900,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          170.95778,
+          -169.18234,
+          -13.857426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0539837
+        ],
+        "scale": 1.1600001,
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7901,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          167.96863,
+          -168.52634,
+          -11.648338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0707967
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7902,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          173.32774,
+          -154.48463,
+          -12.527808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.553983
+        ],
+        "scale": 1.1600001,
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7903,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          171.44789,
+          -152.12428,
+          -12.099892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7904,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          173.28961,
+          -153.54785,
+          10.560719
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.64000005,
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7905,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          321.62024,
+          -85.83087,
+          -125.04295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5561945
+        ],
+        "owner": "graring",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7906,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          179.00333,
+          -22.066284,
+          -2.0223846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6561944
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7907,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          169.22525,
+          -2.395874,
+          -229.55905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9707963
+        ],
+        "scale": 1.9300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7908,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          114.60657,
+          -176.37793,
+          -232.11273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7707963
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7909,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          -76.872925,
+          -1.4743042,
+          -229.4918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.95
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7910,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          -170.19342,
+          -149.08575,
+          -217.15134
+        ],
+        "rotation": [
+          0.012217305,
+          0.0,
+          4.653982
+        ],
+        "scale": 0.97
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7911,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          347.9479,
+          -105.92568,
+          -39.470764
+        ],
+        "rotation": [
+          1.5707964,
+          4.712389,
+          3.1415927
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7912,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          372.86182,
+          -65.10162,
+          23.549255
+        ],
+        "rotation": [
+          1.6000001,
+          0.0,
+          1.5561945
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7913,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          372.86182,
+          -153.51971,
+          23.549255
+        ],
+        "rotation": [
+          1.6000001,
+          0.0,
+          1.5561945
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7914,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          372.8618,
+          149.73279,
+          23.549255
+        ],
+        "rotation": [
+          1.6000001,
+          0.0,
+          1.5561945
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7915,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          348.60916,
+          114.0606,
+          -39.470764
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          3.1415927
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 7916,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          372.8618,
+          61.314697,
+          23.549255
+        ],
+        "rotation": [
+          1.6000001,
+          0.0,
+          1.5561945
+        ],
+        "scale": 1.19
+      }
+    ]
+  }
+]

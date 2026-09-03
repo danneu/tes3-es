@@ -1,0 +1,278 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Desolado, Camarote",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        3289630,
+        1065353216
+      ]
+    },
+    "water_height": 1500.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        30,
+        35,
+        35,
+        0
+      ],
+      "sunlight_color": [
+        44,
+        69,
+        65,
+        0
+      ],
+      "fog_color": [
+        30,
+        50,
+        50,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 103614,
+        "id": "in_de_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          4078.942,
+          4306.8364,
+          857.277
+        ],
+        "rotation": [
+          6.1819563,
+          4.8834314,
+          3.2829642
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            12162.709,
+            -45662.477,
+            -883.232
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103615,
+        "id": "In_DE_shipcabin",
+        "temporary": true,
+        "translation": [
+          4160.086,
+          3962.891,
+          1019.44946
+        ],
+        "rotation": [
+          6.1819563,
+          4.8834314,
+          3.2829642
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103616,
+        "id": "de_p_desk_01",
+        "temporary": true,
+        "translation": [
+          4051.2212,
+          4219.5713,
+          1079.1913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103617,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          4104.8013,
+          4210.49,
+          743.55743
+        ],
+        "rotation": [
+          0.0,
+          5.3831854,
+          5.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103618,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          4092.6855,
+          4201.677,
+          724.7615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103619,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          4044.35,
+          4184.3257,
+          714.5604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103620,
+        "id": "misc_skooma_vial",
+        "temporary": true,
+        "translation": [
+          4074.2976,
+          4152.008,
+          724.64276
+        ],
+        "rotation": [
+          0.0,
+          2.0000002,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103621,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4097.0474,
+          4514.6006,
+          1081.0764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103622,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          4066.9568,
+          4104.382,
+          949.28894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103623,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          4031.8494,
+          3947.095,
+          842.3361
+        ],
+        "rotation": [
+          1.6000003,
+          0.099999905,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103624,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4025.81,
+          4011.048,
+          779.7403
+        ],
+        "rotation": [
+          1.3000002,
+          5.883186,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103625,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          4068.0156,
+          3952.3857,
+          814.9544
+        ],
+        "rotation": [
+          0.0,
+          1.2000002,
+          4.883186
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Naufragio Desolado, Camarote",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 2
+    },
+    "points": [
+      {
+        "location": [
+          4108,
+          4248,
+          755
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4087,
+          3951,
+          816
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYYQAAAgAAAAEAAAAAAAAA"
+  }
+]

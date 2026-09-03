@@ -1,0 +1,823 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Aidanat, Yurt de Abassel",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1513239,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        23,
+        23,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 146422,
+        "id": "madura seran",
+        "temporary": false,
+        "translation": [
+          -4.115756,
+          162.45988,
+          -102.0328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146423,
+        "id": "abassel asserbassalit",
+        "temporary": false,
+        "translation": [
+          141.49649,
+          -7.769276,
+          -88.45052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1081862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146424,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -88101.07,
+            118886.695,
+            1695.0151
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.6831865
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146425,
+        "id": "light_ashl_lantern_07",
+        "temporary": true,
+        "translation": [
+          -4.9097795,
+          -91.737625,
+          73.57333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146426,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          175.02713,
+          -91.71939,
+          -101.63541
+        ],
+        "rotation": [
+          0.034906585,
+          0.064577185,
+          5.180137
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146427,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          95.18664,
+          212.91179,
+          -91.72705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146428,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -164.70728,
+          13.276184,
+          -32.544773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146429,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -208.99655,
+          37.524536,
+          -107.172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2996804
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146430,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -208.43068,
+          74.69896,
+          -105.58446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146431,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -208.04933,
+          52.69,
+          -95.712944
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000001
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146432,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -162.52136,
+          -29.988367,
+          -49.148445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831844
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146433,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -172.94666,
+          -48.6185,
+          -43.8378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146434,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -156.90594,
+          -34.766613,
+          -47.809338
+        ],
+        "rotation": [
+          0.4,
+          6.1831856,
+          3.9831872
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146435,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -166.19696,
+          105.06215,
+          -63.90769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831116
+        ],
+        "scale": 0.83000004,
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146436,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          -158.151,
+          159.274,
+          -77.577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ],
+        "scale": 0.76000005,
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146437,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -113.09177,
+          169.2696,
+          -71.34062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.83000004,
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146438,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -80.522,
+          -188.361,
+          -80.305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20071286
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146439,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          -134.257,
+          -163.01,
+          -78.79
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "scale": 0.76000005,
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146440,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146441,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          38.63526,
+          514.3209,
+          -57.174786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146442,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -176.54785,
+          -37.02498,
+          -81.509056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146443,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -152.90648,
+          -31.38049,
+          -98.083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146444,
+        "id": "in_ashl_tent_banner_08",
+        "temporary": true,
+        "translation": [
+          -5.2067685,
+          197.02214,
+          -23.745764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146445,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -200.76584,
+          2.48971,
+          -20.379585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146446,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          202.10939,
+          5.3579636,
+          -23.751564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146447,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          151.98935,
+          109.692375,
+          -102.176
+        ],
+        "rotation": [
+          6.2308254,
+          0.05235988,
+          4.213225
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146448,
+        "id": "ingred_fire_salts_01",
+        "temporary": true,
+        "translation": [
+          -170.69498,
+          -76.6749,
+          -49.222748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146449,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -174.01462,
+          -73.10118,
+          -49.25138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4100001,
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146450,
+        "id": "ingred_resin_01",
+        "temporary": true,
+        "translation": [
+          -179.2276,
+          -76.1145,
+          -49.304836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1
+        ],
+        "scale": 0.79,
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146451,
+        "id": "ingred_resin_01",
+        "temporary": true,
+        "translation": [
+          -177.4538,
+          -67.73483,
+          -49.347088
+        ],
+        "rotation": [
+          6.1831856,
+          6.1831856,
+          0.0
+        ],
+        "scale": 0.79,
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146452,
+        "id": "ingred_wickwheat_01",
+        "temporary": true,
+        "translation": [
+          -153.9774,
+          -74.63358,
+          -50.16717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000002
+        ],
+        "scale": 0.5,
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146453,
+        "id": "ingred_wickwheat_01",
+        "temporary": true,
+        "translation": [
+          -148.67169,
+          -77.53788,
+          -50.16717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999999
+        ],
+        "scale": 0.5,
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146454,
+        "id": "ingred_wickwheat_01",
+        "temporary": true,
+        "translation": [
+          -149.66986,
+          -73.25111,
+          -50.16717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5,
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146455,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -190.1347,
+          -17.990496,
+          -49.72126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.583186
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146456,
+        "id": "ingred_ash_salts_01",
+        "temporary": true,
+        "translation": [
+          -189.33765,
+          -17.725285,
+          -46.67382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.7900001,
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146457,
+        "id": "light_torch_01_256",
+        "temporary": true,
+        "translation": [
+          -105.04964,
+          118.32011,
+          -47.173405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146458,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -112.81829,
+          97.47996,
+          -89.99227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146459,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -90.35572,
+          116.70486,
+          -81.93416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146460,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -88.3577,
+          142.0699,
+          -84.0592
+        ],
+        "rotation": [
+          6.0831857,
+          0.2,
+          2.3000004
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Aidanat, Yurt de Abassel",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          28,
+          -129,
+          -111
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          138,
+          -50,
+          -110
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -34,
+          41,
+          -109
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -76,
+          -73,
+          -111
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          94,
+          122,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY/QAAmAoAAAADAAAAAQAEAwAAAgIAAAAEAD9zYrbbOYaBLg=="
+  }
+]

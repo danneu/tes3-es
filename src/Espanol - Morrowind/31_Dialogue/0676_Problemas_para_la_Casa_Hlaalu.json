@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Problemas para la Casa Hlaalu",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "145801767162457106",
+    "prev_id": "",
+    "next_id": "2687328628984827309",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarvyn faren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Ahora que la Plaga ha terminado ya no habrá demasiados problemas. Los negocios volverán a la normalidad con el tiempo, aunque aún así va a haber una disputa con el comercio de ébano. La Casa Redoran simplemente no sabe reconocer cuándo ha sido vencida.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2687328628984827309",
+    "prev_id": "145801767162457106",
+    "next_id": "10635168362742624578",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tarvyn faren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Bueno, los bandidos, la Plaga extendiéndose, la Casa Redoran amenazando con la guerra por el comercio de ébano. Nadie quiere hacer negocios en tiempos como éstos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10635168362742624578",
+    "prev_id": "2687328628984827309",
+    "next_id": "2912899652468325286",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu hace mucho que hubiera querido tener la cédula de Caldera, muchas gracias, y dirigir las minas de ebano nosotros mismos. Pero tampoco ha ido tan mal. La Imperial Compañía Minera de Caldera está manejando el dinero y haciendo el trabajo, y nosotros nos estamos llevando la crema de arriba en sobornos y cohechos. No es de extrañar que los Redoran estén enfadados. Y cuando están enfadados son peligrosos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2912899652468325286",
+    "prev_id": "10635168362742624578",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes que ocuparte de los encantadores de demonios. Nos sorprendieron. Los Telvanni tienen estos pequeños grupos agazapados por toda la isla y nosotros hemos hecho bastante poco para detenerles. Va a ser complicado sacarlos de raíz. Va a costar dinero y vidas. Pero será mejor que hagamos la inversión ahora, antes de que sea demasiado tarde.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

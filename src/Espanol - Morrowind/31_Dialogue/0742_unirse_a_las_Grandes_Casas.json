@@ -1,0 +1,151 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "unirse a las Grandes Casas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2017010289150601758",
+    "prev_id": "",
+    "next_id": "2946019955385822744",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los extranjeros pueden unirse a una Gran Casa. Inicialmente se gana el estatus de secuaz, jurando lealtad exclusiva a una casa, pero con ferviente servicio y ascenso en los rangos inferiores, un extranjero puede ser adoptado en una Gran Casa. La adopción y el ascenso a los rangos más altos requiere que un consejero avale el carácter y lealtad del candidato. Encontrar un consejero que avale a un extranjero suele conllevar el desempeño de un gran servicio para el potencial avalador.",
+    "filters": [],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2946019955385822744",
+    "prev_id": "2017010289150601758",
+    "next_id": "2513826123100831876",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los extranjeros pueden unirse a una Gran Casa. Inicialmente se gana el estatus de secuaz, jurando lealtad exclusiva a una casa, pero con ferviente servicio y ascenso en los rangos inferiores, un extranjero puede ser adoptado en una Gran Casa. La adopción y el ascenso a los rangos más altos requiere que un consejero respalde el carácter y lealtad del candidato. Encontrar un consejero que respalde a un extranjero suele conllevar el desempeño de un gran servicio para el potencial avalador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2513826123100831876",
+    "prev_id": "2946019955385822744",
+    "next_id": "393810339184808631",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La adopción y el ascenso a los rangos más altos requiere que un consejero avale el carácter y lealtad del candidato. Encontrar un consejero que avale a un extranjero suele conllevar el desempeño de un gran servicio para el potencial avalador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "393810339184808631",
+    "prev_id": "2513826123100831876",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los extranjeros pueden unirse a una Gran Casa. Inicialmente se gana el estatus de secuaz, jurando lealtad exclusiva a una casa, pero con ferviente servicio y ascenso en los rangos inferiores, un extranjero puede probar su valía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";noble; savant; bard; bookseller;"
+  }
+]

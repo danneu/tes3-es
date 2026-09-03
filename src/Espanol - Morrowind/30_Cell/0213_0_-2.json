@@ -1,0 +1,75 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        0,
+        -2
+      ]
+    },
+    "region": "Molag Mar Region",
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 83130,
+        "id": "door_dwrv_double00",
+        "temporary": false,
+        "translation": [
+          3360.0,
+          -15807.0,
+          3746.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -804.9131,
+            3663.5073,
+            1616.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Arkngthand, Sala Centrifugadora"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 83131,
+        "id": "door_dwrv_double01",
+        "temporary": false,
+        "translation": [
+          3553.0,
+          -15807.0,
+          3746.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -801.0303,
+            3607.414,
+            1616.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Arkngthand, Sala Centrifugadora"
+        }
+      }
+    ]
+  }
+]

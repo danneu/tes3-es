@@ -1,0 +1,185 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "tripulación me ha fallado",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2809824082287683791",
+    "prev_id": "",
+    "next_id": "10970149772467328546",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "louis beauchamp",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Oh... Ya veo. Bueno, um, sí... bien. Si cambias de opinión... es decir, si reconsideras mi oferta... por favor... por favor vuelve y hablaremos de nuevo... ya sabes, yo... bueno. Está bien...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Airship",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Airship\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10970149772467328546",
+    "prev_id": "2809824082287683791",
+    "next_id": "1340425075799211430",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "louis beauchamp",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, bueno... bien. Lo entiendo. Yo... Espera. %PCName, ¿has dicho que ibas a ayudarme? Porque... eso es... esplén... quiero decir, ¡maravilloso! Como dije, el barco volante va... iba hacia el norte, a Solstheim. El Amuleto del Encanto Contagioso está... bueno, se supone que está en... el Túmulo de Hrothmund. En el ojo de la bestia... del lobo, quiero decir. Pero debes... ¡debes pronunciar el nombre del lobo! ¡Para entrar! Di, \"Ondjage.\" Responde mal, y el túmulo quedará sellado... ¡para siempre!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Airship",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Airship\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1340425075799211430",
+    "prev_id": "10970149772467328546",
+    "next_id": "32065163782607818",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "louis beauchamp",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Perdieron el rumbo? O quizá encontraron el amuleto y... ¡se fueron volando para citarse con mujeres! Ninguna dama podría resistirse a un hombre con el Amuleto del Encanto Contagioso ¡y en un barco volante, nada menos! Di, %PCName. No es que estés aquí, bueno, para que te contrate. Pero yo pagaría muchísimo... por encontrar mi barco volador. Necesitaría pruebas de lo que le ha pasado, por supuesto. Evidencias para... para asegurarme. Y, claro... que me trajeras... ¡el amuleto! ¡NECESITO ese amuleto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Airship",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_Airship",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Airship\" 20\r\nChoice \"No, Louis, no puedo ayudarte. Tengo otras cosas que hacer.\" 1 \"Trato hecho, Louis. Iré a Solstheim. Traeré pruebas sobre qué pasó con tu barco y recuperaré el Amuleto del Encanto Contagioso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32065163782607818",
+    "prev_id": "1340425075799211430",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "louis beauchamp",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo... supongo que debería... bueno, ya sabes... haber ido yo mismo. Pero todo eso... volar, y el clima frío... bueno y, ¡quizás el peligro! Eso es lo que me pasa... por intentar... ya sabes, contratar... a alguien para hacer el trabajo... bueno, para hacer la expeción, en realidad...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Airship",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

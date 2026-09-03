@@ -1,0 +1,332 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "reglas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "182829917719530449",
+    "prev_id": "",
+    "next_id": "5110146922059517766",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las reglas para los Espadas son simples. Sigue las ordenes. Mis ordenes. No robes a los Espadas. No ataques a ningún miembro de los Espadas. Reglas simples. Síguelas o serás expulsado. Y una vez eres expulsado estás fuera para siempre.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5110146922059517766",
+    "prev_id": "182829917719530449",
+    "next_id": "26164482857116358",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Reglas? ¡Hay montones! ¡Yo digo: rómpelas todas! O no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_MonsterDisease",
+        "value": {
+          "type": "Integer",
+          "data": 49
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26164482857116358",
+    "prev_id": "5110146922059517766",
+    "next_id": "25215141482939015689",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Blades",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las reglas para los Espadas son simples. Sigue ordenes. No robes a los Espadas. No ataques a nadie de los Espadas. Reglas simples. Síguelas o serás expulsado. Y una vez eres expulsado estás fuera para siempre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "rules_blades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal rules_blades 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25215141482939015689",
+    "prev_id": "26164482857116358",
+    "next_id": "31394300072970130495",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Roba a los tuyos, ataca a los tuyos o mata a los tuyos y serás expulsado de entre los nuestros y considerado nuestro enemigo. No rompas tu palabra de honor. Conoce tu lugar, sirve a tus superiores y cumple con tu deber para con tu Casa. Respeta las enseñanzas del Tribunal. Defiende tu Casa, a tu Gente y tu Honor.",
+    "filters": [],
+    "script_text": "Journal rules_redoran 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31394300072970130495",
+    "prev_id": "25215141482939015689",
+    "next_id": "18325247802902726113",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus tareas son para con tus Lords y hermanos. Siempre procede con honor y valor. Mantén una mente ágil y vigilante y nunca sucumbas a los cobardes trucos de los débiles. Se considera traición luchar o robar a otros miembros de tu gremio. Si quebrantas estas reglas, debes hablar con al menos un Centinela del Gremio para redimirte.",
+    "filters": [],
+    "script_text": "Journal rules_fighters 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18325247802902726113",
+    "prev_id": "31394300072970130495",
+    "next_id": "7347299612038512802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Defiende la ley del Imperio. Enaltece la gloria del Emperador. Sigue las ordenes de tus superiores. Nunca asaltes a un miembro de la Legión ni robes a otro miembro.",
+    "filters": [],
+    "script_text": "Journal rules_legion 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7347299612038512802",
+    "prev_id": "18325247802902726113",
+    "next_id": "15017796158653082",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La %Faction ejecuta escritos y realiza tareas especiales como ordenan las casas gobernantes. Los miembros del Gremio nunca hacen daño ni roban a nadie, salvo al objetivo de un Escrito legal de ejecución. Nunca revelan nuestros secretos ni nuestras identidades. Si rompes cualquiera de estas reglas, tienes que hablar inmediatamente con un Maestro para recuperar tu buena posición o puedes ser el objetivo de una ejecución.",
+    "filters": [],
+    "script_text": "Journal rules_morag 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15017796158653082",
+    "prev_id": "7347299612038512802",
+    "next_id": "384018574277275746",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Realiza aquellas tareas que te sean asignadas por los maestros del Gremio. Aprende de ellos y hazte más fuerte. Comparte siempre tu conocimiento libremente con los demás miembros del Gremio. Nunca ataques o robes a otro miembro del gremio.",
+    "filters": [],
+    "script_text": "Journal rules_mages 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "384018574277275746",
+    "prev_id": "15017796158653082",
+    "next_id": "2352320622809622751",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las reglas de la Casa Hlaalu son sencillas. Nunca debes interferir en los negocios de la Casa Hlaalu. O si lo haces, asegúrate de que no te pillen. Si nunca te cogen robando o atacando a un miembro, estarás bien. Si eres expulsado, tendrás que expiar tus culpas.",
+    "filters": [],
+    "script_text": "Journal rules_hlaalu 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2352320622809622751",
+    "prev_id": "384018574277275746",
+    "next_id": "15413310732884631586",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si robas a otro Telvanni y aún vives, entonces claramente eres digno de lo que sea que robases. Asesinar a tus adversarios por medio de la magia o la traición es la forma tradicional de resolver disputas. Si ganas, entonces claramente tu argumento tiene más mérito. Puedes ser expulsado como en cualquier otra Gran Casa, pero a la mayoría de los Telvanni no les importará o ni siquiera lo sabrán.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "therana",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal rules_telvanni 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15413310732884631586",
+    "prev_id": "2352320622809622751",
+    "next_id": "10197155851661817615",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus cuádruples tareas son para con la Fe, la Familia, los Maestros y todo lo que es bueno. Lleva a cabo búsquedas sagradas y proporciona esplendor al  Templo. Nunca transgredas contra tus hermanos o hermanas, ni en pensamiento ni en obra, pues todos somos un único cuerpo.",
+    "filters": [],
+    "script_text": "Journal rules_temple 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10197155851661817615",
+    "prev_id": "15413310732884631586",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo recuerda que *hay* honor entre los ladrones. No robes a un hermano ladrón. Cualquier otro es un objetivo válido. No ataques a un hermano ladrón. Haz lo que quieras con los demás.",
+    "filters": [],
+    "script_text": "Journal rules_thieves 1"
+  }
+]

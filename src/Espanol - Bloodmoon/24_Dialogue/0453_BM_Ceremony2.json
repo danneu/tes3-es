@@ -1,0 +1,131 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "BM_Ceremony2",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1266521091202437209",
+    "prev_id": "",
+    "next_id": "128025353407524978",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sueño sobre Hircine",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "128025353407524978",
+    "prev_id": "1266521091202437209",
+    "next_id": "118103274223110491",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mientras dormía, tuve un extraño sueño. En él, el príncipe Daedra Hircine me habló, diciéndome que viajara a las Tumbas de Skaalara. Donde debo impedir que los guerreros Skaal recuperen el Tótem de la Garra y el Colmillo. Debo matar a cualquier Skaal que encuentre en las tumbas. Por lo que vi en el sueño, parece que la tumba está en la costa de Felstaad, al sudeste del poblado Skaal.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "118103274223110491",
+    "prev_id": "128025353407524978",
+    "next_id": "3211721974252801158",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He matado a todos los guerreros Skaal que vinieron a recuperar el Tótem de la Garra y el Colmillo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3211721974252801158",
+    "prev_id": "118103274223110491",
+    "next_id": "228962672391562083",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hircine volvió a visitarme en mis sueños. Parecía satisfecho de que hubiera defendido el Tótem de la Garra y el Colmillo del intento de recuperarlo por parte de los Skaal, y me ha bendecido con unas garras más afiladas para desgarrar mejor la carne de mis enemigos.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "228962672391562083",
+    "prev_id": "3211721974252801158",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 105,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He fracasado en mi tarea de proteger el Tótem de la Garra y el Colmillo.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  }
+]

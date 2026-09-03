@@ -1,0 +1,56 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Pasarela",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1749492502145129794",
+    "prev_id": "",
+    "next_id": "24938220543234722849",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pasarela es el Hostal oficial Telvanni para los foráneos que visitan Sadrith Mora. A menos que seas simpatizante o pariente Telvanni, no puedes dormir en ningún otro lugar de Sadrith Mora. A menos que seas simpatizante o pariente Telvanni, no se te permite pasear por Sadrith Mora sin los papeles de Hospitalidad del Prefecto de Hospitalidad, Angaredhel el Dunmer, en Pasarela.",
+    "filters": [],
+    "script_text": ";Sadrith Mora; Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24938220543234722849",
+    "prev_id": "1749492502145129794",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A menos que seas simpatizante o pariente Telvanni, se supone que no puedes dormir en ningún sitio de Sadrith Mora salvo Pasarela, el hostal oficial Telvanni para visitantes foráneos. En teoría, se supone que no puedes pasear por Sadrith Mora si no eres un simpatizante o pariente Telvanni o que tengas los necesarios papeles de Hospitalidad del Prefecto de Hospitalidad, Angaredhel el Dunmer, en Pasarela. En la práctica, no te metas en líos y podrás ir donde quieras y hacer lo que quieras.",
+    "filters": [],
+    "script_text": ";Sadrith Mora; non-Dumer"
+  }
+]

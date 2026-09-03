@@ -1,0 +1,1337 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Mora, Casa de Nona",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3288370,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        50,
+        45,
+        50,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 30411,
+        "id": "nona",
+        "temporary": false,
+        "translation": [
+          -143.06824,
+          -587.0989,
+          347.98297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30412,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          307.999,
+          -635.522,
+          347.983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            109624.26,
+            118278.91,
+            598.434
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.2831116
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30413,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -160.11891,
+          -773.1758,
+          472.89633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000012
+        ],
+        "scale": 1.36,
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30414,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -186.83817,
+          -735.48834,
+          463.57715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0999998
+        ],
+        "scale": 1.4100001,
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30415,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -213.39195,
+          -682.7046,
+          421.1007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000012
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30416,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -232.27464,
+          -675.6619,
+          421.1007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000012
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30417,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -153.886,
+          -769.27203,
+          419.18713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000012
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30418,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -202.32414,
+          -702.32526,
+          434.2912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2999992
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30419,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          125.04249,
+          -544.4384,
+          374.13788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000005
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30420,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          88.93209,
+          -501.0907,
+          379.98322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999996
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30421,
+        "id": "light_de_candle_15",
+        "temporary": true,
+        "translation": [
+          -84.94155,
+          -830.54675,
+          419.12964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "owner": "nona",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30422,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -72.51528,
+          -793.3403,
+          410.0014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.466372
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30423,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -88.58081,
+          -802.0831,
+          427.0112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30424,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -54.40371,
+          -808.8616,
+          409.6304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999942
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30425,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -171.78954,
+          -742.6862,
+          420.22827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000012
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30426,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          -25.527542,
+          -430.0421,
+          434.1857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30427,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -87.91926,
+          -432.4993,
+          412.56387
+        ],
+        "rotation": [
+          6.1831856,
+          5.783186,
+          1.3000001
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30428,
+        "id": "common_shoes_03",
+        "temporary": true,
+        "translation": [
+          -143.7993,
+          -774.3418,
+          374.7874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30429,
+        "id": "common_skirt_03",
+        "temporary": true,
+        "translation": [
+          -175.2221,
+          -758.0379,
+          375.05307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30430,
+        "id": "common_shirt_03",
+        "temporary": true,
+        "translation": [
+          -200.44519,
+          -727.96094,
+          373.05646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30431,
+        "id": "common_pants_01_u",
+        "temporary": true,
+        "translation": [
+          -220.91196,
+          -689.68567,
+          373.6335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "owner": "nona",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30432,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          -44.001,
+          -635.522,
+          347.983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30433,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -192.31383,
+          -726.63495,
+          408.42285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.899999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30434,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -71.793625,
+          -807.367,
+          379.0467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30435,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -28.704258,
+          -793.7328,
+          367.70703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30436,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          29.722355,
+          -431.6599,
+          640.1006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30437,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          101.45968,
+          -414.42636,
+          268.86127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30438,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          -150.16112,
+          -922.1017,
+          303.6924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30439,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -433.62158,
+          -599.9883,
+          626.30994
+        ],
+        "rotation": [
+          0.0,
+          5.883186,
+          1.8999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30440,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -267.03143,
+          -494.1641,
+          338.00116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30441,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          246.66261,
+          -1125.1266,
+          586.2214
+        ],
+        "rotation": [
+          0.6,
+          1.9000003,
+          2.8000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30442,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          462.77502,
+          -870.92285,
+          427.98303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30443,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          -49.65683,
+          -594.85626,
+          344.4314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30444,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          14.269503,
+          -830.9618,
+          392.13406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30445,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          58.820354,
+          -804.67804,
+          389.61868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30446,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          19.15733,
+          -792.9868,
+          371.43683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.458185
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30447,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          0.669754,
+          -909.93396,
+          673.41907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.999999
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30448,
+        "id": "de_p_chest_02_fclothes3",
+        "temporary": true,
+        "translation": [
+          -206.69693,
+          -529.6819,
+          365.47055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.333185
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30449,
+        "id": "de_p_chest_02_fclothes3",
+        "temporary": true,
+        "translation": [
+          -91.46915,
+          -443.43555,
+          365.47055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1081853
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30450,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -167.8132,
+          -773.3397,
+          434.8871
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3581853
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30451,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -164.62462,
+          -783.0583,
+          391.82596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30452,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -159.73299,
+          -764.37885,
+          392.91684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30453,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -174.27754,
+          -767.17706,
+          390.51865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30454,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -176.7095,
+          -752.9713,
+          390.39453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30455,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -189.3593,
+          -744.1284,
+          392.40778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.725
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30456,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -186.19876,
+          -735.6825,
+          420.7493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30457,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -205.7271,
+          -703.98254,
+          420.7493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30458,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -153.06578,
+          -791.4354,
+          390.5716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331854
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30459,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -186.62442,
+          -508.86935,
+          381.33365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9250001
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30460,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -180.86435,
+          -513.21606,
+          381.33365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30461,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -192.0312,
+          -503.84592,
+          381.31027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6331854
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30462,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -205.3626,
+          -515.60034,
+          381.31027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30463,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -187.16183,
+          -514.1321,
+          381.31027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.275
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30464,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -183.05476,
+          -518.4115,
+          381.31027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6331854
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30465,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -98.43857,
+          -448.15552,
+          394.3993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7581854
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30466,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -116.13709,
+          -445.04776,
+          394.3993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30467,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          -108.61678,
+          -460.0747,
+          387.89636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30468,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -320.6516,
+          -640.3346,
+          673.41907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30469,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -51.18594,
+          -365.73825,
+          673.41907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0499995
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30470,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -22.321928,
+          -821.2601,
+          746.2627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30471,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          -45.130657,
+          -873.64716,
+          749.0593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000005
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30472,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -65.088455,
+          -751.9453,
+          809.42365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ],
+        "scale": 1.13
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30473,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -46.288967,
+          -774.517,
+          852.0492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30474,
+        "id": "flora_bc_vine_06",
+        "temporary": true,
+        "translation": [
+          -145.66219,
+          -753.2843,
+          820.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30475,
+        "id": "light_de_lamp_02_blue_128",
+        "temporary": true,
+        "translation": [
+          -241.12846,
+          -616.2554,
+          479.17236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30476,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          104.661,
+          -780.084,
+          383.237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nona",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30477,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          -14.126446,
+          -619.69586,
+          887.73065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30478,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          83.44051,
+          -498.4423,
+          432.83878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183185
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Mora, Casa de Nona",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          -25,
+          -713,
+          348
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          106,
+          -640,
+          349
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -21,
+          -527,
+          349
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -134,
+          -569,
+          349
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -127,
+          -672,
+          348
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYPQEAyBQAAAADAAAAAQAAAAIAAAAEAAMBAgMAAAAFACARwGGp7GZ2ZgB2"
+  }
+]

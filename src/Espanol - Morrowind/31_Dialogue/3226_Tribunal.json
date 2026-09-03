@@ -1,0 +1,272 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Tribunal",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12463293911960522685",
+    "prev_id": "",
+    "next_id": "6391199373262730031",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo cree que Almalexia, Vivec y Sotha Sil eran guardianes mortales de Morrowind que caminaron sobre la tierra, derrotando a los mayores enemigos de los Dunmer, Nórdicos y Enanos, y lograron la esencia divina a través de sobrehumana disciplina y virtud y sobrenatural sabiduría e intuición. Como antepasados, guardan y dan consejos a sus seguidores. Como rígidos padres, castigan el pecado y el error. Como generosos parientes, comparten su recompensa con todos, según las necesidades de cada uno.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6391199373262730031",
+    "prev_id": "12463293911960522685",
+    "next_id": "23871232552328926693",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como amados antepasados, el Tribunal nos guardan y nos dan consejo. Como severos padres, castigan nuestros pecados y errores. Como generosos parientes, comparten su recompensa con todos, de acuerdo a sus necesidades.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23871232552328926693",
+    "prev_id": "6391199373262730031",
+    "next_id": "54431525625265152",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como amados antepasados, el Tribunal nos guardan y nos dan consejo. Como severos padres, castigan nuestros pecados y errores. Como generosos parientes, comparten su recompensa con todos, según las necesidades de cada uno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "54431525625265152",
+    "prev_id": "23871232552328926693",
+    "next_id": "760364871941820978",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como amados antepasados, el Tribunal nos guardan y nos dan consejo. Como severos padres, castigan nuestros pecados y errores. Como generosos parientes, comparten su recompensa con todos, según las necesidades de cada uno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "760364871941820978",
+    "prev_id": "54431525625265152",
+    "next_id": "136822096342024003",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como amados antepasados, el Tribunal nos guardan y nos dan consejo. Como severos padres, castigan nuestros pecados y errores. Como generosos parientes, comparten su recompensa con todos, de acuerdo a sus necesidades.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "136822096342024003",
+    "prev_id": "760364871941820978",
+    "next_id": "4489273772814826032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia, Vivec y Sotha Sil son guardianes mortales de Morrowind que caminaron sobre la tierra, derrotando a los mayores enemigos de los Dunmer, los Nórdicos y los Enanos, y lograron la esencia divina a través de sobrehumana disciplina y virtud y sobrenatural sabiduría e intuición.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4489273772814826032",
+    "prev_id": "136822096342024003",
+    "next_id": "5579183523117113841",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia, Vivec y Sotha Sil son guardianes mortales de Morrowind que caminaron sobre la tierra, derrotando a los mayores enemigos de los Dunmer, los Nórdicos y los Enanos, y lograron la esencia divina a través de sobrehumana disciplina y virtud y sobrenatural sabiduría e intuición.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5579183523117113841",
+    "prev_id": "4489273772814826032",
+    "next_id": "21361216092468317445",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia, Vivec y Sotha Sil son guardianes mortales de Morrowind que caminaron sobre la tierra, derrotando a los mayores enemigos de los Dunmer, los Nórdicos y los Enanos, y lograron la esencia divina a través de sobrehumana disciplina y virtud y sobrenatural sabiduría e intuición.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21361216092468317445",
+    "prev_id": "5579183523117113841",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia, Vivec y Sotha Sil son guardianes mortales de Morrowind que caminaron sobre la tierra, derrotando a los mayores enemigos de los Dunmer, los Nórdicos y los Enanos, y lograron la esencia divina a través de sobrehumana disciplina y virtud y sobrenatural sabiduría e intuición.",
+    "filters": [],
+    "script_text": ";Temple; priests; monks; healers;"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "protect Barenziah",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "767031538762426847",
+    "prev_id": "7547368142016737",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te ha enviado mi hijo a protegerme? ¡Ja! Por favor... No quiero parecer irrespetuosa. No me estoy riendo de ti, ni de los aparentemente nobles sentimientos que mi hijo demuestra. Es sólo que me parece extraño que alguien me quisiera muerta. Y mi hijo sabe tan bien como cualquiera que yo sé protegerme a mí misma. A pesar de todo, haz lo que te ha pedido. Él es el rey, y es mejor satisfacer sus deseos. Ten cuidado, mi amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

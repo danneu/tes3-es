@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "veredicto es tuyo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2034014480294314188",
+    "prev_id": "",
+    "next_id": "2769927219262587697",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El asunto se ha zanjado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2769927219262587697",
+    "prev_id": "2034014480294314188",
+    "next_id": "18708218081390418546",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Entonces, a los lobos! Has demostrado clemencia, %PCName, permitiéndole morir con honor. Después de todo, es posible que tengas más seso de lo que parece. Acompaña al prisionero al exterior, y él aceptará la sentencia. Los chamanes invocarán a los Caenlorn para que lleven a cabo su tarea. Pero primero acepta este pequeño obsequio. No es muy probable, pero quizá tú también tengas cierto parecido con los lobos que reverenciamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "\"rigmor halfhand\"->sethello 0\r\nPlayer->AddItem \"BM Wolf Helmet_heartfang\" 1\r\n\"engar ice-mane\"->ModDisposition 40\r\n\"risi ice-mane\"->ModDisposition 40\r\nBM_wolf_caenlorn1->Enable\r\nBM_wolf_caenlorn2->Enable\r\nBM_wolf_caenlorn3->Enable\r\nJournal BM_Trial 105\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18708218081390418546",
+    "prev_id": "2769927219262587697",
+    "next_id": "732222753309166496",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces debería ser enviado al exilio. Mediamano nunca deberá volver a la aldea Skaal, y para los Skaal ya está muerto. Es una elección cruel la que has tomado, %PCName, pero es quizá una elección sabia. Ven, acepta este obsequio. No es muy probable, pero quizá tú también tengas cierto parecido con los lobos que reverenciamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "\"rigmor halfhand\"->AiWander 0 0 0 0 0 0\r\nPlayer->AddItem \"BM Wolf Helmet_heartfang\" 1\r\n\"engar ice-mane\"->ModDisposition 40\r\n\"risi ice-mane\"->ModDisposition 40\r\nJournal BM_Trial 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "732222753309166496",
+    "prev_id": "18708218081390418546",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mediamano puede ser enviado al exilio permanentemente, o puede servir de alimento a los lobos ceremoniales. ¿Cuál es tu elección?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": "Journal BM_Trial 80\r\nChoice \"Elijo el exilio.\" 1 \"Alimenta a los lobos con el.\" 2"
+  }
+]

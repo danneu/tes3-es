@@ -1,0 +1,76 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        15,
+        11
+      ]
+    },
+    "region": "Azura's Coast Region",
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 225369,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          127137.23,
+          94662.03,
+          -37.646
+        ],
+        "rotation": [
+          5.4838243,
+          0.0,
+          2.3561945
+        ],
+        "destination": {
+          "translation": [
+            3883.631,
+            4286.01,
+            -249.322
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.3561945
+          ],
+          "cell": "Naufragio Perdido, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 225370,
+        "id": "Ex_DE_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          127912.375,
+          94210.695,
+          -440.744
+        ],
+        "rotation": [
+          5.4838243,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.01,
+        "destination": {
+          "translation": [
+            4108.86,
+            4213.358,
+            -250.38512
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.3561945
+          ],
+          "cell": "Naufragio Perdido, Camarote"
+        }
+      }
+    ]
+  }
+]

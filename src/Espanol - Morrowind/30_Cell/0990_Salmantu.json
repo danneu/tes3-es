@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Salmantu",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER",
+      "grid": [
+        1052426,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        20,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        10,
+        15,
+        16,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 277293,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          1470.6317,
+          6163.982,
+          155.61113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            4738.532,
+            3568.0518,
+            170.5139
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.183186
+          ],
+          "cell": "Salmantu, Santuario"
+        }
+      }
+    ]
+  }
+]

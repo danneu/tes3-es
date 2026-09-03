@@ -1,0 +1,1202 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sadrith Mora, Casa del Consejo Telvanni",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3026461,
+        1062836634
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        77,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        28,
+        38,
+        38,
+        0
+      ],
+      "fog_color": [
+        29,
+        46,
+        46,
+        0
+      ],
+      "fog_density": 0.85
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 44902,
+        "id": "mallam ryon",
+        "temporary": false,
+        "translation": [
+          7.6923685,
+          447.7779,
+          360.5723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44903,
+        "id": "arara uvulas",
+        "temporary": false,
+        "translation": [
+          309.73145,
+          316.11517,
+          354.78418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9331856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44904,
+        "id": "galos mathendis",
+        "temporary": false,
+        "translation": [
+          453.9464,
+          -2.0519466,
+          353.22586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5331845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44905,
+        "id": "felisa ulessen",
+        "temporary": false,
+        "translation": [
+          -463.94382,
+          -4.160754,
+          353.2544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44906,
+        "id": "raven omayn",
+        "temporary": false,
+        "translation": [
+          -321.44336,
+          329.45032,
+          360.60385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44907,
+        "id": "enar releth",
+        "temporary": false,
+        "translation": [
+          312.34015,
+          -309.93518,
+          359.024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.443185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44908,
+        "id": "in_t_door_small",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          -504.0,
+          362.9
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            3950.617,
+            4492.431,
+            1232.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.0997047
+          ],
+          "cell": "Sadrith Mora, Casa del Consejo Telvanni, Entrada"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44909,
+        "id": "in_t_door_small",
+        "temporary": false,
+        "translation": [
+          -648.571,
+          -63.443,
+          822.848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7542768
+        ],
+        "scale": 1.0500001,
+        "destination": {
+          "translation": [
+            2904.3828,
+            5107.657,
+            1696.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.683187
+          ],
+          "cell": "Sadrith Mora, Casa del Consejo Telvanni, Entrada"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44910,
+        "id": "small blue light",
+        "temporary": true,
+        "translation": [
+          26.06277,
+          -27.384483,
+          -27.344688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44911,
+        "id": "small blue light",
+        "temporary": true,
+        "translation": [
+          -409.0238,
+          -182.68425,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44912,
+        "id": "small blue light",
+        "temporary": true,
+        "translation": [
+          -642.46893,
+          -361.5394,
+          910.8183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44913,
+        "id": "small blue light",
+        "temporary": true,
+        "translation": [
+          -654.81366,
+          324.46317,
+          389.33142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44914,
+        "id": "small blue light",
+        "temporary": true,
+        "translation": [
+          572.4512,
+          -232.10027,
+          367.92255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44915,
+        "id": "steam_bluegreen",
+        "temporary": true,
+        "translation": [
+          -112.58986,
+          -40.257454,
+          11.717867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44916,
+        "id": "steam_bluegreen",
+        "temporary": true,
+        "translation": [
+          58.3896,
+          104.38393,
+          -34.983948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44917,
+        "id": "steam_bluegreen",
+        "temporary": true,
+        "translation": [
+          47.49349,
+          -90.98484,
+          20.63625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44918,
+        "id": "in_t_councilhall",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44919,
+        "id": "in_t_council_beams",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44920,
+        "id": "in_t_council_beams",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44921,
+        "id": "ex_t_doorway_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -584.0,
+          -16.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44922,
+        "id": "in_t_balconyscreen",
+        "temporary": true,
+        "translation": [
+          2.6646643,
+          637.93286,
+          354.46616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44923,
+        "id": "in_t_balconyscreen",
+        "temporary": true,
+        "translation": [
+          449.59076,
+          450.00397,
+          354.3225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44924,
+        "id": "in_t_balconyscreen",
+        "temporary": true,
+        "translation": [
+          646.4107,
+          1.39609,
+          353.36456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44925,
+        "id": "in_t_balconyscreen",
+        "temporary": true,
+        "translation": [
+          447.23248,
+          -442.64056,
+          356.96973
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44926,
+        "id": "in_t_balconyscreen",
+        "temporary": true,
+        "translation": [
+          -451.9888,
+          449.10068,
+          349.20465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44927,
+        "id": "in_t_balconyscreen",
+        "temporary": true,
+        "translation": [
+          -633.06506,
+          3.9030762,
+          359.4075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44928,
+        "id": "in_t_balconyscreen",
+        "temporary": true,
+        "translation": [
+          -437.94507,
+          -435.35263,
+          351.0357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44929,
+        "id": "Act_Crystal_01_Pulse",
+        "temporary": true,
+        "translation": [
+          -38.130245,
+          13.820413,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44930,
+        "id": "Act_Crystal_01_Pulse",
+        "temporary": true,
+        "translation": [
+          -1032.0,
+          -624.0,
+          744.0
+        ],
+        "rotation": [
+          0.9653981,
+          5.542787,
+          0.015000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44931,
+        "id": "Act_Crystal_01_Pulse",
+        "temporary": true,
+        "translation": [
+          1240.0,
+          288.0,
+          784.0
+        ],
+        "rotation": [
+          0.0,
+          1.23,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44932,
+        "id": "in_t_stairs_wiz_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -403.266,
+          275.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44933,
+        "id": "in_t_council_beams_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44934,
+        "id": "in_t_gatesymbol",
+        "temporary": true,
+        "translation": [
+          15.29823,
+          462.6555,
+          484.06042
+        ],
+        "rotation": [
+          5.863187,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44935,
+        "id": "Act_Crystal_01_Pulse",
+        "temporary": true,
+        "translation": [
+          1152.3403,
+          -237.10675,
+          129.27776
+        ],
+        "rotation": [
+          0.0,
+          1.23,
+          0.56999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44936,
+        "id": "Act_Crystal_01_Pulse",
+        "temporary": true,
+        "translation": [
+          -1031.2379,
+          746.4572,
+          305.4008
+        ],
+        "rotation": [
+          4.8600006,
+          5.6081862,
+          5.713185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44937,
+        "id": "Act_Crystal_01_Pulse",
+        "temporary": true,
+        "translation": [
+          -878.2295,
+          -264.88412,
+          -341.96817
+        ],
+        "rotation": [
+          0.165,
+          5.6100006,
+          0.46499997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44938,
+        "id": "in_t_gatesymbol",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -460.726,
+          482.736
+        ],
+        "rotation": [
+          0.3298672,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44939,
+        "id": "Act_Crystal_02_Pulse",
+        "temporary": true,
+        "translation": [
+          207.42091,
+          466.8997,
+          77.30824
+        ],
+        "rotation": [
+          5.773549,
+          0.029670596,
+          5.8331857
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44940,
+        "id": "Act_Crystal_02_Pulse",
+        "temporary": true,
+        "translation": [
+          -189.64064,
+          454.1714,
+          77.968895
+        ],
+        "rotation": [
+          5.773549,
+          0.029670596,
+          1.0649998
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44941,
+        "id": "Act_Crystal_02_Pulse",
+        "temporary": true,
+        "translation": [
+          460.43408,
+          -198.73035,
+          93.50169
+        ],
+        "rotation": [
+          6.223549,
+          0.59967077,
+          0.060000002
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44942,
+        "id": "Act_Crystal_01_Pulse",
+        "temporary": true,
+        "translation": [
+          513.1333,
+          144.02728,
+          -507.8423
+        ],
+        "rotation": [
+          0.045,
+          0.1950007,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44943,
+        "id": "Act_Crystal_01_Pulse",
+        "temporary": true,
+        "translation": [
+          -473.19394,
+          193.4646,
+          -372.84723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9981856
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44944,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          -6.1772203,
+          2.9118733,
+          -379.04715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94681424
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44945,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          -588.55914,
+          -9.16964,
+          140.60422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.723185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44946,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          -569.4407,
+          389.92737,
+          741.74133
+        ],
+        "rotation": [
+          0.0,
+          3.5231843,
+          0.13318592
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44947,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          825.2917,
+          249.30135,
+          94.60404
+        ],
+        "rotation": [
+          5.8481855,
+          0.3600003,
+          3.763183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44948,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          354.6922,
+          428.27676,
+          -88.3518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1131842
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44949,
+        "id": "in_t_root_wrap_02",
+        "temporary": true,
+        "translation": [
+          -52.49728,
+          -33.6101,
+          843.03485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.223366
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44950,
+        "id": "ex_t_doorway_01",
+        "temporary": true,
+        "translation": [
+          -726.7668,
+          5.620578,
+          450.21405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.753982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44951,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          70.30404,
+          -1051.8176,
+          1096.0729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44952,
+        "id": "in_t_council_beams",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44953,
+        "id": "in_t_council_beams",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44954,
+        "id": "in_t_council_beams",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44955,
+        "id": "in_t_council_beams",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44956,
+        "id": "in_t_council_beams",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44957,
+        "id": "small blue light",
+        "temporary": true,
+        "translation": [
+          649.6754,
+          252.07736,
+          991.1426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44958,
+        "id": "puke water ref 512",
+        "temporary": true,
+        "translation": [
+          -19.60065,
+          24.84547,
+          502.75436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44959,
+        "id": "blue_128_pulse",
+        "temporary": true,
+        "translation": [
+          -14.634898,
+          -58.547493,
+          308.56473
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 44960,
+        "id": "blue_128_pulse",
+        "temporary": true,
+        "translation": [
+          -92.68985,
+          47.668835,
+          335.10312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 19
+    },
+    "points": [
+      {
+        "location": [
+          -331,
+          483,
+          803
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -543,
+          199,
+          801
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -532,
+          -170,
+          799
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -311,
+          -483,
+          799
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          81,
+          -584,
+          801
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          427,
+          -390,
+          799
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          590,
+          -13,
+          801
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          460,
+          353,
+          801
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          118,
+          566,
+          798
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -3,
+          -406,
+          299
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -29,
+          -266,
+          194
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -274,
+          -87,
+          188
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -208,
+          170,
+          188
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          14,
+          265,
+          188
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          274,
+          84,
+          187
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          229,
+          -149,
+          186
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          134,
+          -322,
+          203
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -155,
+          -317,
+          203
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -571,
+          6,
+          798
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYhQIAggQKDkDP1sMwvItmRKlDVEtSNy+XTC1V/Ijb+j3d+HE7QkIA3Jwjh5cnARAAZ8gC8gHDwMgR8r1kBvKbmV83DW5FFsgC8r1kNjO/lfwG0AU="
+  }
+]

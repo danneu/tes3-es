@@ -1,0 +1,860 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "preguntas finales",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15571891510054331",
+    "prev_id": "",
+    "next_id": "2571748642982115907",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que hemos dicho todo lo que había que decir. Ahora sólo los actos pueden resolver este asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2571748642982115907",
+    "prev_id": "15571891510054331",
+    "next_id": "4677250821318325371",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Si estás impaciente por comenzar. Adelante. Tú eres el retador. A tí corresponde el primer movimiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 17
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 17;\r\nsetfight 90\r\nJournal \"C3_DestroyDagoth\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4677250821318325371",
+    "prev_id": "2571748642982115907",
+    "next_id": "10223562561024949",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Akulakhan servirá a tres propósitos. Primero, será el campeón de mis ejércitos, liberando primero Vvardenfell, después Morrowind, y después, quizás el resto de Tamriel. Segundo, servirá como sembrador y cultivador de la sustancia divina derivada del Corazón. Tercero, servirá como el prominente estandarte y símbolo de nuestra causa: desafiar a el Imperio, liberar a los mortales de ancestrales supersticiones y glorificar nuestra cruzada contra los dioses.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 23
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 23;  \r\r\nChoice \"Continúa.\" 16"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10223562561024949",
+    "prev_id": "4677250821318325371",
+    "next_id": "610086641422821251",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo ni idea de lo que les ocurrió a los Dwemer. Se me ha negado la oportunidad de estudiar el Guardamano Espectral, y no estoy seguro de cuánto del saber de Kagrenac fue depositado en sus herramientas, y cuánto en su propia hechicería y maestría. He estudiado mucho a Kagrenac, y he llegado a admirar su sabiduría y habilidad. Algún día, una vez que las campañas de la Sexta Casa estén seguras, espero tener tiempo para dedicarlo a este misterio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 22;  \r\r\nChoice \"Continúa.\" 16"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "610086641422821251",
+    "prev_id": "10223562561024949",
+    "next_id": "74921738309882758",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si por mis crímenes te refieres al inevitable sufrimiento y destrucción provocado por la guerra, entonces acepto la carga del liderazgo. La Sexta Casa no puede ser restaurada sin guerra. La iluminación espiritual no puede crecer sin el riesgo de perturbar el vínculo de la tradición y el rebaño satisfecho. Y las tropas mestizas del Imperio no pueden ser expulsadas de Morrowind sin derramamiento de sangre. Como poseo caridad y compasión, me aflijo. Pero nuestra misión es justa y noble.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 21
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 21;  \r\r\nChoice \"Continúa.\" 16"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "74921738309882758",
+    "prev_id": "610086641422821251",
+    "next_id": "20453221411984831239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Liberaré a los Dunmer del yugo Imperial y derrocaré a los falsos dioses del Templo. Les libraré de sus antiguas supersticiones y les obsequiaré con el íntimo conocimiento de lo divino. Entonces, quizás, cuando las antiguas glorias de Morrowind sean una vez más restablecidas, será cuando habrá que considerar si los Dunmer deberían cultivar ambiciones de imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 20;  \r\r\nChoice \"Continúa.\" 16"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20453221411984831239",
+    "prev_id": "74921738309882758",
+    "next_id": "247972647285714517",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa servirá como el entramado de élite de nuestro movimiento. como cultistas que evolucionan por varios estados de iluminación espiritual, se convertirán, mientras conforman sus habilidades, en sagrados guerreros o sacerdotes. Su deber es prepararse para el servicio; su júbilo y liberación es entrar incluso más profundamente en la honda iluminación espiritual del divino mundo de ensueño.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 19
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 19\r\nChoice \"Continúa.\" 16"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247972647285714517",
+    "prev_id": "20453221411984831239",
+    "next_id": "19991221522926427904",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Seguiré extrayendo poder divino del Corazón y distribuyéndolo a mi progenie y seguidores. Seguiré transmitiendo poder divino sobre los vientos de la plaga, para que toque cada alma de Vvardenfell, y después mucho más allá, a través de las aguas del resto de Morrowind y Tamriel. Con el tiempo, todo mortal en Tamriel sentirá el liberalizador contacto con lo divino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 18
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 18;  \r\nChoice \"Continúa.\" 16"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19991221522926427904",
+    "prev_id": "247972647285714517",
+    "next_id": "1042923846217663637",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cuáles son tus preguntas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 16
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 16;  \r\nChoice \"¿Cuál es tu plan para el Corazón?\" 18 \"¿Cuál es tu plan para la Sexta Casa?\" 19 \"¿Cuál es tu plan para los Dunmer?\" 20 \"¿Cómo justificas tus crímenes?\" 21 \"¿Qué les pasó a los Dwemer?\" 22 \"¿Por qué estás construyendo Akulakhan?\" 23 \"He acabado de hablar, defiéndete.\" 17"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1042923846217663637",
+    "prev_id": "19991221522926427904",
+    "next_id": "1892818683088716091",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, por supuesto. Dudo que ningún plan astuto hubiese sido de mucha utilidad una vez tuviese las herramientas en mis manos. Pero ahora nunca lo sabremos. Lástima. Aunque ahora, si tienes algunas preguntas, hazlas. De lo contrario, tú eres el retador. Espero tu primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 15; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1892818683088716091",
+    "prev_id": "1042923846217663637",
+    "next_id": "6675157001582314861",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya que apenas importa... deja que te asegure... no hay garantías de que vaya a ayudarte una vez ponga mis manos en esas herramientas. Una pena que no intentase negociar contigo. Podría haber hecho las cosas mucho más sencillas. Pero ahora, si tienes preguntas que hacerme, hazlas. De lo contrario, tú eres el retador. Espero tu primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 14; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6675157001582314861",
+    "prev_id": "1892818683088716091",
+    "next_id": "3183226707231774121",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una respuesta interesante. Podrías haber estado dispuesto a unirte a mí, pero nunca a entregar las herramientas. Muy interesante. Estoy contento de no haber intentado negociar contigo. Y ahora, si tienes preguntas que hacer, hazlas. De lo contrario, tú eres el retador. Espero tu primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 13; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3183226707231774121",
+    "prev_id": "6675157001582314861",
+    "next_id": "1908263561298011864",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por tu franca respuesta. Y ahora, si tienes preguntas que hacer, hazlas. De lo contrario, tú eres el retador. Espero tu primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 12; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1908263561298011864",
+    "prev_id": "3183226707231774121",
+    "next_id": "335528375683928239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi pregunta final es: si me hubiese ofrecido a dejarte unirte a mí, ¿me habrías entregado el Guardamano Espectral, el Divisor y la Lamento para sellar nuestro juramento?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 3; \r\nChoice \"No, nunca me habría unido a tí.\" 12 \"No, nunca habría entregado las herramientas.\" 13 \"Sí, quizás, con las garantías pertinentes.\" 14 \"Sí, si tuviese un astuto plan.\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "335528375683928239",
+    "prev_id": "1908263561298011864",
+    "next_id": "234077946420010245",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Quizás todavía queden sorpresas reservadas para mí. O quizás ensombreces tu plan en principio. O quizás eres un fanfarrón por instinto. No importa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 11; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234077946420010245",
+    "prev_id": "335528375683928239",
+    "next_id": "42011261613880933",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes un espíritu noble. Comparto el poder que tengo por el Corazón para ayudar a liberar a los mortales de sus ancestrales miedos a los dioses. ¿Quién sabe de lo que podemos ser capaces una vez que ya no tengamos miedo a la muerte? Tu propósito es digno y te elogio por ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 10; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42011261613880933",
+    "prev_id": "234077946420010245",
+    "next_id": "161812158673301622",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una noble ambición. Y cualquiera que esté en guerra con los Septims debería ser mi amigo. Es una lástima que no podamos confiar el uno en el otro como aliados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 9; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161812158673301622",
+    "prev_id": "42011261613880933",
+    "next_id": "52072529196855721",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Seguirás el modelo del Tribunal? Esa es una torpe y poco emprendedora ambición. Mira lo que el Tribunal ha hecho. Han sacrificado el honor y la dignidad de la raza Dunmer y entregado nuestra antigua tierra a los perros mestizos del Imperio. Puede que tengas buenas intenciones, pero te falta visión. No eres digno del Corazón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 8; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "52072529196855721",
+    "prev_id": "161812158673301622",
+    "next_id": "382730072399829283",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi segunda pregunta es: si tú ganas, ¿qué planeas hacer con el poder del Corazón? ¿Te harás a tí mismo un dios y establecerás una teocracia? ¿O completarás el Akulakhan y le disputarás el control de Tamriel a los Septims? ¿O compartirás el Corazón con tus seguidores, como yo he hecho, y engendrarás una nueva raza de divinos inmortales?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 2; \r\nChoice \"Me haré a mí mismo un dios.\" 8 \"Completaré el Akulakhan.\" 9 \"Compartiré el Corazón.\" 10 \"Tengo mi propio plan secreto para el Corazón.\" 11"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "382730072399829283",
+    "prev_id": "52072529196855721",
+    "next_id": "1596578642857022587",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya mundo... Quizás nunca lo sabremos. Pero como tengo simpatía por tí, y el destino melancólico de todos los mortales, lloraré tu muerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 7; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1596578642857022587",
+    "prev_id": "382730072399829283",
+    "next_id": "28643110711167622166",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres osado. Respeto tu independencia. Tú eres el que muestra a los dioses sus límites. Espero que los bardos ensalcen la gloria de tu muerte en una canción.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 6; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28643110711167622166",
+    "prev_id": "1596578642857022587",
+    "next_id": "309361049185221584",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te saludo por tu fiel servicio a tu señor. Y te maldigo a tí y a tus Emperadores como mis enemigos, por vuestro saqueo y  espolio de Morrowind y la degradación de la raza Dunmer. Tu muerte y humillación será un especial placer para mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 5; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309361049185221584",
+    "prev_id": "28643110711167622166",
+    "next_id": "22753549287659774",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es amargo. Los dioses y destinos son crueles. Una vez te serví fielmente, Lord Nerevar, y tú me pagaste con la muerte. Espero que esta vez seas tú el que pague por tu deslealtad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 4; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22753549287659774",
+    "prev_id": "309361049185221584",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi primera pregunta es: ¿Eres tú realmente Nerevar renacido?",
+    "filters": [],
+    "script_text": ";Dagoth Ur: \r\nChoice \"Por la gracia de los dioses y el destino, yo soy Nerevar renacido.\" 4 \"Soy un leal sirviente del Emperador.\" 5 \"Soy un héroe obstinado y me labro mi propio destino.\" 6 \"No sé más que tú.\" 7"
+  }
+]

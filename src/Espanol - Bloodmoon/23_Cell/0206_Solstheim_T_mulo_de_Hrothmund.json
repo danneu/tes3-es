@@ -1,0 +1,2008 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Solstheim, Túmulo de Hrothmund",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        1118481,
+        1056964608
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        17,
+        17,
+        17,
+        0
+      ],
+      "sunlight_color": [
+        17,
+        17,
+        17,
+        0
+      ],
+      "fog_color": [
+        17,
+        17,
+        17,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 8407,
+        "id": "Act_BM_axe_hrothmund",
+        "temporary": false,
+        "translation": [
+          4151.9453,
+          6552.5625,
+          15766.378
+        ],
+        "rotation": [
+          1.3962634,
+          0.0,
+          4.8694687
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8408,
+        "id": "BM_IC_door_pelt",
+        "temporary": false,
+        "translation": [
+          4081.9197,
+          3900.985,
+          15995.325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "destination": {
+          "translation": [
+            -194387.56,
+            209594.14,
+            3027.146
+          ],
+          "rotation": [
+            6.1831856,
+            0.0,
+            1.6000004
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8409,
+        "id": "amulet of infectious charm",
+        "temporary": true,
+        "translation": [
+          4098.9297,
+          6542.351,
+          15738.011
+        ],
+        "rotation": [
+          0.0,
+          0.40142572,
+          5.078908
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8410,
+        "id": "Furn_pedestal",
+        "temporary": true,
+        "translation": [
+          4103.0757,
+          6554.9165,
+          15661.436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.677482
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8411,
+        "id": "in_BM_Hbane_ent_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4224.0,
+          16000.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8412,
+        "id": "In_BM_cave_trans_03",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4992.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8413,
+        "id": "In_BM_tomb_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          4992.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8414,
+        "id": "In_BM_tomb_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          4992.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8415,
+        "id": "In_BM_tomb_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          5504.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8416,
+        "id": "In_BM_tomb_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          5504.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8417,
+        "id": "In_BM_tomb_3way_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          5504.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8418,
+        "id": "In_BM_T_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          6016.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8419,
+        "id": "In_BM_T_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          6016.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8420,
+        "id": "In_BM_T_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          6016.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8421,
+        "id": "In_BM_T_int_center_01",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          6528.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8422,
+        "id": "In_BM_T_int_wall_02",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          6528.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8423,
+        "id": "In_BM_T_int_wall_02",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          6528.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8424,
+        "id": "In_BM_T_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4608.0,
+          7040.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8425,
+        "id": "In_BM_T_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3584.0,
+          7040.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8426,
+        "id": "In_BM_T_int_wall_02",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          7040.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8427,
+        "id": "In_BM_T_int_column_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          6784.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8428,
+        "id": "In_BM_T_int_column_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          6784.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8429,
+        "id": "In_BM_T_int_column_01",
+        "temporary": true,
+        "translation": [
+          4352.0,
+          6240.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8430,
+        "id": "In_BM_T_int_column_01",
+        "temporary": true,
+        "translation": [
+          3840.0,
+          6240.0,
+          15744.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8431,
+        "id": "Terrain_rock_BM_75",
+        "temporary": true,
+        "translation": [
+          3887.3875,
+          6244.057,
+          15697.508
+        ],
+        "rotation": [
+          0.1,
+          0.3,
+          4.3415914
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8432,
+        "id": "Terrain_rock_BM_33",
+        "temporary": true,
+        "translation": [
+          3831.8428,
+          6295.7725,
+          15701.839
+        ],
+        "rotation": [
+          0.3,
+          0.0,
+          3.5415921
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8433,
+        "id": "Terrain_rock_BM_32",
+        "temporary": true,
+        "translation": [
+          3853.1565,
+          6194.1895,
+          15675.169
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1247787
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8434,
+        "id": "Terrain_rock_BM_04",
+        "temporary": true,
+        "translation": [
+          3456.1511,
+          6675.017,
+          15613.496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4415947
+        ],
+        "scale": 0.82000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8435,
+        "id": "Terrain_rock_BM_05",
+        "temporary": true,
+        "translation": [
+          3516.613,
+          6782.045,
+          15657.596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.424781
+        ],
+        "scale": 0.82000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8436,
+        "id": "Terrain_rock_BM_02",
+        "temporary": true,
+        "translation": [
+          3644.7722,
+          7111.351,
+          15700.0625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2415924
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8437,
+        "id": "Terrain_rock_BM_01",
+        "temporary": true,
+        "translation": [
+          3788.1375,
+          7150.905,
+          15626.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.341593
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8438,
+        "id": "Terrain_rock_BM_76",
+        "temporary": true,
+        "translation": [
+          3861.6301,
+          6791.772,
+          15696.014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.141593
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8439,
+        "id": "Terrain_rock_BM_32",
+        "temporary": true,
+        "translation": [
+          4326.817,
+          6794.7866,
+          15616.394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1415935
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8440,
+        "id": "Terrain_rock_BM_77",
+        "temporary": true,
+        "translation": [
+          4440.8765,
+          6799.0435,
+          15689.106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2415938
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8441,
+        "id": "Terrain_rock_BM_06",
+        "temporary": true,
+        "translation": [
+          4320.249,
+          6737.86,
+          15615.415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5415926
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8442,
+        "id": "Terrain_rock_BM_74",
+        "temporary": true,
+        "translation": [
+          4359.399,
+          6727.533,
+          15725.707
+        ],
+        "rotation": [
+          0.0,
+          5.983186,
+          6.141592
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8443,
+        "id": "Terrain_rock_BM_79",
+        "temporary": true,
+        "translation": [
+          4304.524,
+          7044.9727,
+          15746.198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415915
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8444,
+        "id": "Terrain_rock_BM_02",
+        "temporary": true,
+        "translation": [
+          4183.2974,
+          6542.791,
+          15595.586
+        ],
+        "rotation": [
+          1.2831869,
+          5.799998,
+          3.0415916
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8445,
+        "id": "Terrain_rock_BM_07",
+        "temporary": true,
+        "translation": [
+          4325.313,
+          7104.3413,
+          15702.274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2415934
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8446,
+        "id": "Terrain_rock_BM_32",
+        "temporary": true,
+        "translation": [
+          4397.5703,
+          7074.228,
+          15636.342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415915
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8447,
+        "id": "Terrain_rock_BM_76",
+        "temporary": true,
+        "translation": [
+          4707.0913,
+          6713.3696,
+          15702.802
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          4.241593
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8448,
+        "id": "Terrain_rock_BM_33",
+        "temporary": true,
+        "translation": [
+          4724.432,
+          6644.679,
+          15726.1455
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          0.1415937
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8449,
+        "id": "Terrain_rock_BM_34",
+        "temporary": true,
+        "translation": [
+          4733.1553,
+          6587.065,
+          15696.184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5584055
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8450,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          3913.3347,
+          6632.796,
+          15617.118
+        ],
+        "rotation": [
+          6.1831856,
+          4.483187,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8451,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          3871.4473,
+          6672.524,
+          15621.128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.341593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8452,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          3867.0679,
+          6651.8047,
+          15622.088
+        ],
+        "rotation": [
+          0.0,
+          5.783186,
+          0.6415936
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8453,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          3886.3564,
+          6651.206,
+          15621.128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.941592
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8454,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          3907.1252,
+          6680.914,
+          15616.938
+        ],
+        "rotation": [
+          0.1,
+          4.783187,
+          1.8415943
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8455,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          3901.613,
+          6655.084,
+          15618.8
+        ],
+        "rotation": [
+          4.8831863,
+          5.546656,
+          2.6415954
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8456,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          3936.3047,
+          6647.3916,
+          15616.494
+        ],
+        "rotation": [
+          0.59147,
+          4.6410275,
+          3.5805058
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8457,
+        "id": "Terrain_rock_BM_78",
+        "temporary": true,
+        "translation": [
+          3896.8345,
+          7182.4185,
+          15658.961
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          5.841592
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8458,
+        "id": "BM_IC_med_yellow",
+        "temporary": true,
+        "translation": [
+          4096.154,
+          4235.9424,
+          16248.262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8459,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3403.5935,
+          4242.6807,
+          15812.235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8460,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          3821.5554,
+          4132.1445,
+          15978.783
+        ],
+        "rotation": [
+          4.883185,
+          4.3999996,
+          4.9831843
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8461,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          4308.4746,
+          3923.5679,
+          16005.406
+        ],
+        "rotation": [
+          4.883185,
+          1.9000005,
+          0.1
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8462,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          3853.881,
+          4535.432,
+          15880.173
+        ],
+        "rotation": [
+          0.09999993,
+          0.40000013,
+          3.6999984
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8463,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          4413.138,
+          4402.6665,
+          15843.589
+        ],
+        "rotation": [
+          5.783186,
+          5.883186,
+          3.4831877
+        ],
+        "scale": 1.5300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8464,
+        "id": "Terrain_rock_BM_79",
+        "temporary": true,
+        "translation": [
+          3940.8794,
+          6036.5015,
+          15811.246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.883187
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8465,
+        "id": "Terrain_rock_BM_01",
+        "temporary": true,
+        "translation": [
+          3857.354,
+          5940.135,
+          15688.99
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8466,
+        "id": "Terrain_rock_BM_02",
+        "temporary": true,
+        "translation": [
+          3741.4187,
+          6025.5225,
+          15671.401
+        ],
+        "rotation": [
+          5.883186,
+          0.0,
+          2.5831883
+        ],
+        "scale": 0.54
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8467,
+        "id": "Terrain_rock_BM_06",
+        "temporary": true,
+        "translation": [
+          3994.9285,
+          6125.006,
+          15657.583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8468,
+        "id": "Terrain_rock_BM_07",
+        "temporary": true,
+        "translation": [
+          3920.8357,
+          6128.692,
+          15765.365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8469,
+        "id": "Terrain_rock_BM_32",
+        "temporary": true,
+        "translation": [
+          4016.1365,
+          6177.905,
+          15660.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.283187
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8470,
+        "id": "Terrain_rock_BM_04",
+        "temporary": true,
+        "translation": [
+          4319.218,
+          4902.08,
+          15582.502
+        ],
+        "rotation": [
+          0.1,
+          6.0831857,
+          6.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8471,
+        "id": "Terrain_rock_BM_05",
+        "temporary": true,
+        "translation": [
+          4434.613,
+          5044.154,
+          15654.604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.600001
+        ],
+        "scale": 0.83000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8472,
+        "id": "Terrain_rock_BM_78",
+        "temporary": true,
+        "translation": [
+          4461.9116,
+          5166.945,
+          15622.246
+        ],
+        "rotation": [
+          5.3831863,
+          3.6831882,
+          1.8999996
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8473,
+        "id": "Terrain_rock_BM_08",
+        "temporary": true,
+        "translation": [
+          4774.0386,
+          4992.546,
+          15743.23
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8474,
+        "id": "Terrain_rock_BM_09",
+        "temporary": true,
+        "translation": [
+          4117.1094,
+          5268.7515,
+          15644.583
+        ],
+        "rotation": [
+          0.2,
+          0.5000005,
+          4.3831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8475,
+        "id": "Terrain_rock_BM_75",
+        "temporary": true,
+        "translation": [
+          4416.9507,
+          6203.61,
+          15689.753
+        ],
+        "rotation": [
+          1.4901161e-08,
+          5.583186,
+          0.79999936
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8476,
+        "id": "Terrain_rock_BM_33",
+        "temporary": true,
+        "translation": [
+          4496.6074,
+          6236.98,
+          15708.519
+        ],
+        "rotation": [
+          0.3,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8477,
+        "id": "Terrain_rock_BM_32",
+        "temporary": true,
+        "translation": [
+          4598.317,
+          6211.947,
+          15667.415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831866
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8478,
+        "id": "Terrain_rock_BM_33",
+        "temporary": true,
+        "translation": [
+          4379.4,
+          6361.2446,
+          15710.941
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          1.0831866
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8479,
+        "id": "Terrain_rock_BM_34",
+        "temporary": true,
+        "translation": [
+          4341.9087,
+          6314.6567,
+          15672.81
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.099999
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8480,
+        "id": "Terrain_rock_BM_76",
+        "temporary": true,
+        "translation": [
+          3453.5413,
+          5342.267,
+          15737.63
+        ],
+        "rotation": [
+          0.2,
+          0.2,
+          4.483187
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8481,
+        "id": "Terrain_rock_BM_06",
+        "temporary": true,
+        "translation": [
+          3490.0425,
+          5152.878,
+          15658.175
+        ],
+        "rotation": [
+          0.0,
+          0.3,
+          2.966373
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8482,
+        "id": "Terrain_rock_BM_72",
+        "temporary": true,
+        "translation": [
+          3398.3577,
+          5171.389,
+          15797.464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2831886
+        ],
+        "scale": 0.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8483,
+        "id": "Terrain_rock_BM_78",
+        "temporary": true,
+        "translation": [
+          4527.409,
+          6315.9307,
+          15705.466
+        ],
+        "rotation": [
+          6.083186,
+          5.8831863,
+          2.2999995
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8484,
+        "id": "Terrain_rock_BM_07",
+        "temporary": true,
+        "translation": [
+          4590.813,
+          6255.723,
+          15716.843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8485,
+        "id": "Terrain_rock_BM_79",
+        "temporary": true,
+        "translation": [
+          3847.351,
+          7104.774,
+          15722.204
+        ],
+        "rotation": [
+          0.10000002,
+          0.20000002,
+          2.1831875
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8486,
+        "id": "Terrain_rock_BM_33",
+        "temporary": true,
+        "translation": [
+          3767.1702,
+          7058.691,
+          15732.177
+        ],
+        "rotation": [
+          0.3,
+          0.0,
+          4.8831887
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8487,
+        "id": "Furn_BM_T_torchstand",
+        "temporary": true,
+        "translation": [
+          4055.2185,
+          5120.3267,
+          15613.52
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8488,
+        "id": "Light_BM_tomb",
+        "temporary": true,
+        "translation": [
+          4055.2473,
+          5121.86,
+          15667.292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8489,
+        "id": "Furn_BM_T_torchstand",
+        "temporary": true,
+        "translation": [
+          4761.9736,
+          5586.638,
+          15613.827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8490,
+        "id": "Light_BM_tomb",
+        "temporary": true,
+        "translation": [
+          4762.002,
+          5588.1714,
+          15667.6
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8491,
+        "id": "Furn_BM_T_torchstand",
+        "temporary": true,
+        "translation": [
+          3426.0469,
+          4898.363,
+          15613.967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8492,
+        "id": "Light_BM_tomb",
+        "temporary": true,
+        "translation": [
+          3426.0757,
+          4899.896,
+          15667.739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8493,
+        "id": "Furn_BM_T_torchstand",
+        "temporary": true,
+        "translation": [
+          3494.1838,
+          5674.0967,
+          15614.236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8494,
+        "id": "Light_BM_tomb",
+        "temporary": true,
+        "translation": [
+          3494.2131,
+          5675.63,
+          15668.009
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8495,
+        "id": "Furn_BM_T_torchstand",
+        "temporary": true,
+        "translation": [
+          4275.5854,
+          5867.015,
+          15614.627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8496,
+        "id": "Light_BM_tomb",
+        "temporary": true,
+        "translation": [
+          4277.07,
+          5867.399,
+          15668.399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8497,
+        "id": "Furn_BM_T_torchstand",
+        "temporary": true,
+        "translation": [
+          3939.6812,
+          6812.209,
+          15615.667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8498,
+        "id": "Light_BM_tomb",
+        "temporary": true,
+        "translation": [
+          3940.9038,
+          6811.284,
+          15669.439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8499,
+        "id": "Contain_BM_stalhrim_01",
+        "temporary": true,
+        "translation": [
+          4091.9695,
+          7260.363,
+          15681.319
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8500,
+        "id": "bm_in_nordburial",
+        "temporary": true,
+        "translation": [
+          4624.462,
+          5555.3545,
+          15634.189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8501,
+        "id": "bm_in_nordburial_40",
+        "temporary": true,
+        "translation": [
+          4687.3755,
+          5494.5234,
+          15634.189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8502,
+        "id": "bm_in_nordburial_60",
+        "temporary": true,
+        "translation": [
+          4748.607,
+          5444.9824,
+          15634.189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8503,
+        "id": "contain_corpse00",
+        "temporary": true,
+        "translation": [
+          4095.4878,
+          7249.1997,
+          15686.615
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          1.5000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8504,
+        "id": "contain_corpse00",
+        "temporary": true,
+        "translation": [
+          3544.8047,
+          6392.045,
+          15627.157
+        ],
+        "rotation": [
+          0.08726646,
+          0.29670596,
+          0.20943952
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8505,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          4798.0186,
+          6503.7324,
+          15679.701
+        ],
+        "rotation": [
+          0.0,
+          5.783186,
+          0.6415936
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8506,
+        "id": "Sound_Haunted00",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          7296.0,
+          15616.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8507,
+        "id": "com_chest_02_misc06",
+        "temporary": true,
+        "translation": [
+          4614.5024,
+          6893.671,
+          15637.913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999996
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Solstheim, Túmulo de Hrothmund",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 31
+    },
+    "points": [
+      {
+        "location": [
+          4108,
+          3981,
+          15884
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4093,
+          4243,
+          15835
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4084,
+          4439,
+          15710
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4081,
+          4675,
+          15615
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4094,
+          5009,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3838,
+          4995,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3639,
+          5235,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3606,
+          4929,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3846,
+          5526,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3529,
+          5579,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4099,
+          5560,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4108,
+          5783,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4375,
+          5494,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4673,
+          5535,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4636,
+          5241,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4594,
+          4924,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4580,
+          6034,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4165,
+          6074,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4134,
+          6381,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4425,
+          6591,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3772,
+          6461,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3530,
+          6123,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3527,
+          6444,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3695,
+          6859,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4079,
+          6742,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4605,
+          6849,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4578,
+          6469,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4351,
+          6942,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4603,
+          7026,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3917,
+          6981,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4032,
+          7113,
+          15616
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYTQQAwoYQFlBvzgEwMzMzVWZmm+hPpEE7KYNooBRnntIszy1PmitnkPfGGUeSOxZ3iica4oz98NWuvm5I6hSejtAPYSAIBPwRICCwArnsAZtZBgl8+SaZTWeZ8n1mdpHfVSYH34XYktnz/H/WQ9bI+sns59Pab44l/zmzU4KF5Us+Y9Yzm2X5LrPhwgE="
+  }
+]

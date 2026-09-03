@@ -1,0 +1,1147 @@
+[
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic01_Robe",
+    "name": "Túnica Común",
+    "script": "",
+    "mesh": "c\\C_common_Nordic01_robeGND.NIF",
+    "icon": "c\\Tx_Common_Nordic01_Robe.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_common_Nordic01_R",
+        "female_bodypart": "C_common_Nordic01_robef"
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 3.0,
+      "value": 20,
+      "enchantment": 50
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic01_Robe_whitewalk",
+    "name": "Caminante Blanco",
+    "script": "",
+    "mesh": "c\\C_common_Nordic01_robeGND.NIF",
+    "icon": "c\\Tx_Common_Nordic01_Robe.dds",
+    "enchanting": "whitewalker_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_common_Nordic01_R",
+        "female_bodypart": "C_common_Nordic01_robef"
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 3.0,
+      "value": 20,
+      "enchantment": 50
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic01_gloveL",
+    "name": "Guante Izquierdo",
+    "script": "",
+    "mesh": "c\\C_common_Nordic01GlGND.NIF",
+    "icon": "c\\Tx_Common_Nordic01_Hand.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "C_common_Nordic01_Gl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "LeftGlove",
+      "weight": 1.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic01_gloveR",
+    "name": "Guante Derecho",
+    "script": "",
+    "mesh": "c\\C_common_Nordic01GlGND.NIF",
+    "icon": "c\\Tx_Common_Nordic01_Hand.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "C_common_Nordic01_Gl",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "RightGlove",
+      "weight": 1.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic01_pants",
+    "name": "Pantalones Comunes",
+    "script": "",
+    "mesh": "c\\C_common_Nordic01PGND.NIF",
+    "icon": "c\\Tx_Common_Nordic01_Pants.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_common_Nordic01_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "C_common_Nordic01_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "C_common_Nordic01_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "C_common_Nordic01_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "C_common_Nordic01_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "C_common_Nordic01_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "C_common_Nordic01_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Pants",
+      "weight": 3.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic01_shirt",
+    "name": "Camisa Común",
+    "script": "",
+    "mesh": "c\\C_common_Nordic01ShirtGND.NIF",
+    "icon": "c\\Tx_Common_Nordic01_Shirt.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_common_Nordic01_C",
+        "female_bodypart": "C_common_Nordic01_Skinf"
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "C_common_Nordic01_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "C_common_Nordic01_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "C_common_Nordic01_FA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "C_common_Nordic01_FA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "C_common_Nordic01_W",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "C_common_Nordic01_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shirt",
+      "weight": 3.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic01_shoes",
+    "name": "Zapatos Comunes",
+    "script": "",
+    "mesh": "c\\C_common_Nordic01ShoeGND.NIF",
+    "icon": "c\\Tx_Common_Nordic01_Foot.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "C_common_Nordic01_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "C_common_Nordic01_F",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shoes",
+      "weight": 3.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic02_gloveL",
+    "name": "Guante Izquierdo",
+    "script": "",
+    "mesh": "c\\C_common_Nordic02GlGND.NIF",
+    "icon": "c\\Tx_Common_Nordic02_Hand.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "C_common_Nordic02_GL",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "LeftGlove",
+      "weight": 1.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic02_gloveR",
+    "name": "Guante Derecho",
+    "script": "",
+    "mesh": "c\\C_common_Nordic02GlGND.NIF",
+    "icon": "c\\Tx_Common_Nordic02_Hand.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "C_common_Nordic02_GL",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "RightGlove",
+      "weight": 1.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic02_pants",
+    "name": "Pantalones Comunes",
+    "script": "",
+    "mesh": "c\\C_common_Nordic02PGND.NIF",
+    "icon": "c\\Tx_Common_Nordic02_Pants.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_common_Nordic02_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "C_common_Nordic02_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "C_common_Nordic02_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "C_common_Nordic02_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "C_common_Nordic02_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "C_common_Nordic02_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "C_common_Nordic02_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Pants",
+      "weight": 3.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic02_shirt",
+    "name": "Camisa Común",
+    "script": "",
+    "mesh": "c\\C_common_Nordic02shirtGND.NIF",
+    "icon": "c\\Tx_Common_Nordic02_Shirt.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_common_Nordic02_C",
+        "female_bodypart": "C_common_Nordic02_Skinf"
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "C_common_Nordic02_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "C_common_Nordic02_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "C_common_Nordic02_FA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "C_common_Nordic02_FA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "C_common_Nordic02_W",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "C_common_Nordic02_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shirt",
+      "weight": 3.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Nordic02_shoes",
+    "name": "Zapatos Comunes",
+    "script": "",
+    "mesh": "c\\C_common_Nordic02ShoeGND.NIF",
+    "icon": "c\\Tx_Common_Nordic02_Foot.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "C_common_Nordic02_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "C_common_Nordic02_F",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shoes",
+      "weight": 3.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool01_Robe",
+    "name": "Túnica Común",
+    "script": "",
+    "mesh": "c\\C_common_Wool01_robe_GND.NIF",
+    "icon": "C\\Tx_Common_Wool01_Robe.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_common_Wool01_robe",
+        "female_bodypart": "C_common_Wool01_robef"
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 3.0,
+      "value": 20,
+      "enchantment": 50
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool01_gloveL",
+    "name": "Guante Izquierdo",
+    "script": "",
+    "mesh": "c\\C_common_Wool01GLGND.NIF",
+    "icon": "c\\Tx_Common_Wool01_Hand.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "C_common_Wool01_GL",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "LeftGlove",
+      "weight": 1.0,
+      "value": 4,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool01_gloveR",
+    "name": "Guante Derecho",
+    "script": "",
+    "mesh": "c\\C_common_Wool01GLGND.NIF",
+    "icon": "c\\Tx_Common_Wool01_Hand.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "C_common_Wool01_GL",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "RightGlove",
+      "weight": 1.0,
+      "value": 4,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool01_pants",
+    "name": "Pantalones Comunes",
+    "script": "",
+    "mesh": "c\\C_common_Wool01PGND.NIF",
+    "icon": "c\\Tx_Common_Wool01_Pants.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_common_Wool01_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "C_common_Wool01_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "C_common_Wool01_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "C_common_Wool01_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "C_common_Wool01_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "C_common_Wool01_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "C_common_Wool01_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Pants",
+      "weight": 3.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool01_shirt",
+    "name": "Camisa Común",
+    "script": "",
+    "mesh": "c\\C_common_Wool01ShirtGND.NIF",
+    "icon": "c\\Tx_Common_Wool01_Shirt.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_common_Wool01_C",
+        "female_bodypart": "C_common_Wool01_Skinf"
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "C_common_Wool01_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "C_common_Wool01_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "C_common_Wool01_FA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "C_common_Wool01_FA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "C_common_Wool01_W",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "C_common_Wool01_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shirt",
+      "weight": 3.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool01_shoes",
+    "name": "Zapatos Comunes",
+    "script": "",
+    "mesh": "c\\C_common_Wool01ShoeGND.NIF",
+    "icon": "c\\Tx_Common_Wool01_Foot.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "C_common_Wool01_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "C_common_Wool01_F",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shoes",
+      "weight": 3.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool02_gloveL",
+    "name": "Guante Izquierdo",
+    "script": "",
+    "mesh": "c\\C_common_Wool02GlGND.NIF",
+    "icon": "c\\Tx_Common_Wool02_Hand.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "C_common_Wool02_GL",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "LeftGlove",
+      "weight": 1.0,
+      "value": 4,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool02_gloveR",
+    "name": "Guante Derecho",
+    "script": "",
+    "mesh": "c\\C_common_Wool02GlGND.NIF",
+    "icon": "c\\Tx_Common_Wool02_Hand.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "C_common_Wool02_GL",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "RightGlove",
+      "weight": 1.0,
+      "value": 4,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool02_pants",
+    "name": "Pantalones Comunes",
+    "script": "",
+    "mesh": "c\\C_common_Wool02PGND.NIF",
+    "icon": "c\\Tx_Common_Wool02_Pants.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Groin",
+        "male_bodypart": "C_common_Wool02_G",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightUpperLeg",
+        "male_bodypart": "C_common_Wool02_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperLeg",
+        "male_bodypart": "C_common_Wool02_UL",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "C_common_Wool02_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "C_common_Wool02_A",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftKnee",
+        "male_bodypart": "C_common_Wool02_K",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightKnee",
+        "male_bodypart": "C_common_Wool02_K",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Pants",
+      "weight": 3.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool02_shirt",
+    "name": "Camisa Común",
+    "script": "",
+    "mesh": "c\\C_common_Wool02ShirtGND.NIF",
+    "icon": "c\\Tx_Common_Wool02_Shirt.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "C_common_Wool02_C",
+        "female_bodypart": "C_common_Wool02_Skinf"
+      },
+      {
+        "biped_object_type": "RightUpperArm",
+        "male_bodypart": "C_common_Wool02_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftUpperArm",
+        "male_bodypart": "C_common_Wool02_UA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftForearm",
+        "male_bodypart": "C_common_Wool02_FA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightForearm",
+        "male_bodypart": "C_common_Wool02_FA",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftWrist",
+        "male_bodypart": "C_common_Wool02_W",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightWrist",
+        "male_bodypart": "C_common_Wool02_W",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shirt",
+      "weight": 3.0,
+      "value": 4,
+      "enchantment": 20
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "BM_Wool02_shoes",
+    "name": "Zapatos Comunes",
+    "script": "",
+    "mesh": "c\\C_common_Wool02ShoeGND.NIF",
+    "icon": "c\\Tx_Common_Wool02_Foot.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftFoot",
+        "male_bodypart": "C_common_Wool02_F",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightFoot",
+        "male_bodypart": "C_common_Wool02_F",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Shoes",
+      "weight": 3.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "PERSISTENT",
+    "id": "BM_ring_Aesliip",
+    "name": "Anillo de Aesliip",
+    "script": "",
+    "mesh": "c\\C_Ring_extravagant_2.NIF",
+    "icon": "c\\tx_ring_extravagant02.tga",
+    "enchanting": "bm_aesliip",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 2500,
+      "enchantment": 600
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "PERSISTENT",
+    "id": "BM_ring_hircine",
+    "name": "Anillo de Hircine",
+    "script": "hircineringScript",
+    "mesh": "c\\C_Ring_Hircine.NIF",
+    "icon": "c\\Tx_Ring_Hircine.dds",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 6400,
+      "enchantment": 1200
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "WerewolfRobe",
+    "name": "",
+    "script": "",
+    "mesh": "Add World Art",
+    "icon": "",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "WerewolfSkin",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 1.0,
+      "value": 1,
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "amulet of infectious charm",
+    "name": "Amuleto del Encanto Contagioso",
+    "script": "",
+    "mesh": "c\\Amulet_Expensive_3.nif",
+    "icon": "c\\tx_amulet_expens3.tga",
+    "enchanting": "infectious charm_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Amulet",
+      "weight": 1.0,
+      "value": 20,
+      "enchantment": 150
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "bm_amulspd1",
+    "name": "Amuleto Velocidad del Cazador",
+    "script": "",
+    "mesh": "c\\Amulet_Exquisit_1.NIF",
+    "icon": "c\\tx_amulet_exquisite1.tga",
+    "enchanting": "bm_amulspd",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Amulet",
+      "weight": 1.0,
+      "value": 15000,
+      "enchantment": 1200
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "bm_amulstr1",
+    "name": "Amuleto de Fuerza del Cazador",
+    "script": "",
+    "mesh": "c\\Amulet_Exquisit_1.NIF",
+    "icon": "c\\tx_amulet_exquisite1.tga",
+    "enchanting": "bm_amulstr",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Amulet",
+      "weight": 1.0,
+      "value": 15000,
+      "enchantment": 1200
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "bm_black_glove_l_s",
+    "name": "Engaño",
+    "script": "",
+    "mesh": "c\\C_glove_MoragTong_GND.NIF",
+    "icon": "c\\tx_glove_MoragTong.tga",
+    "enchanting": "deceit_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "LeftHand",
+        "male_bodypart": "c_glove_moragtong",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "LeftGlove",
+      "weight": 1.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "bm_black_glove_r_s",
+    "name": "Traición",
+    "script": "",
+    "mesh": "c\\C_glove_MoragTong_GND.NIF",
+    "icon": "c\\tx_glove_MoragTong.tga",
+    "enchanting": "treachery_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "RightHand",
+        "male_bodypart": "c_glove_moragtong",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "RightGlove",
+      "weight": 1.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "bm_ring_marksman",
+    "name": "Anillo de Ojo del Cuervo",
+    "script": "",
+    "mesh": "c\\C_Ring_expensive_2.NIF",
+    "icon": "c\\tx_ring_expensive02.tga",
+    "enchanting": "deadlyslay_en",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 3000,
+      "enchantment": 150
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "PERSISTENT",
+    "id": "bm_ring_view",
+    "name": "Anillo de Visión de BlueDev",
+    "script": "ringviewScript",
+    "mesh": "c\\C_Ring_exquisite_1.NIF",
+    "icon": "c\\tx_ring_exquisite01.tga",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 240,
+      "enchantment": 1200
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "PERSISTENT",
+    "id": "common_ring_05_BM_UNI",
+    "name": "Anillo Común",
+    "script": "",
+    "mesh": "c\\C_Ring_common05.NIF",
+    "icon": "c\\tx_ring_common05.tga",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "common_robe_unique",
+    "name": "Túnica de Bruja Glenmoril",
+    "script": "",
+    "mesh": "c\\C_common_robe3blk_GND.NIF",
+    "icon": "C\\Tx_Common_Robe3blk.dds",
+    "enchanting": "",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "c_m_robe_common_unique",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 3.0,
+      "value": 2,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "expensive_ring_erna",
+    "name": "Anillo de Erna la Silenciosa",
+    "script": "",
+    "mesh": "c\\C_Ring_expensive_3.nif",
+    "icon": "c\\tx_ring_expensive03.tga",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 30,
+      "enchantment": 150
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "glenmoril_ring_BM",
+    "name": "",
+    "script": "GlenmorilRing",
+    "mesh": "c\\C_Ring_expensive_3.NIF",
+    "icon": "c\\tx_ring_expensive03.tga",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 0,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "hroldar_ring",
+    "name": "",
+    "script": "HroldarRing",
+    "mesh": "c\\C_Ring_expensive_3.NIF",
+    "icon": "c\\tx_ring_expensive03.tga",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 0,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "mantle of woe",
+    "name": "Manto de la tragedia",
+    "script": "",
+    "mesh": "c\\C_M_Robe_Extrav_1_GND.nif",
+    "icon": "c\\tx_robe_extrav_1.tga",
+    "enchanting": "mantle_woe_en",
+    "biped_objects": [
+      {
+        "biped_object_type": "Chest",
+        "male_bodypart": "c_m_robe_extrav_1",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "LeftAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      },
+      {
+        "biped_object_type": "RightAnkle",
+        "male_bodypart": "",
+        "female_bodypart": ""
+      }
+    ],
+    "data": {
+      "clothing_type": "Robe",
+      "weight": 3.0,
+      "value": 10000,
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "ritual_ring",
+    "name": "",
+    "script": "WolfRitualRing",
+    "mesh": "c\\C_Ring_expensive_3.NIF",
+    "icon": "c\\tx_ring_expensive03.tga",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 0,
+      "enchantment": 10
+    }
+  },
+  {
+    "type": "Clothing",
+    "flags": "",
+    "id": "ulfgar_ring",
+    "name": "",
+    "script": "UlfgarRing",
+    "mesh": "c\\C_Ring_expensive_3.NIF",
+    "icon": "c\\tx_ring_expensive03.tga",
+    "enchanting": "",
+    "biped_objects": [],
+    "data": {
+      "clothing_type": "Ring",
+      "weight": 0.1,
+      "value": 0,
+      "enchantment": 10
+    }
+  }
+]

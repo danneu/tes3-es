@@ -1,0 +1,91 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Túmulo de Hrothmund",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1239821639600029168",
+    "prev_id": "",
+    "next_id": "2482780682116930199",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "louis beauchamp",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Túmulo de Hrothmund es una cripta. Se dice que ahí yace... que el túmulo está en el ojo... del lobo. Hay una formación: de roca, de hielo, ese tipo de cosas. Tiene forma de lobo... ¡del lobo que mató a Hrothmund! Se dice que fue enterrado en el ojo del lobo. Y sólo se ve desde el cielo o, bueno, desde una aeronave. Por eso la construí. Construyo el barco volante, contrato a la tripulación, encuentran el túmulo y después, a recuperar el amuleto. ¡Y luego me lo entregan! El plan perfecto, eso creía...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Airship",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Airship",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2482780682116930199",
+    "prev_id": "1239821639600029168",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "louis beauchamp",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una cripta, mira. Situada cerca de... um... bueno, si las historias son ciertas, y yo las creo... bueno, espero que lo sean... El Túmulo de Hrothmund está en el ojo... el ojo del lobo, mira. Sólo puedes ver el ojo, en realidad sólo puedes ver el lobo entero ¡desde el aire! Así que, si me permites decirlo, el barco volante fue una idea brillante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Airship",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

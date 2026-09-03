@@ -1,0 +1,4102 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Aruhn, Puchero y Argamasa",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1973790,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        30,
+        30,
+        30,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 27125,
+        "id": "emusette bracques",
+        "temporary": false,
+        "translation": [
+          -9.110962,
+          207.0326,
+          134.60197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27126,
+        "id": "Drarayne Girith",
+        "temporary": false,
+        "translation": [
+          -97.16198,
+          242.66838,
+          388.46924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27127,
+        "id": "in_t_s_plain_door",
+        "temporary": false,
+        "translation": [
+          432.0,
+          184.0,
+          384.857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            127174.07,
+            46598.363,
+            1551.128
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1831853
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27128,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          123.95811,
+          14.654408,
+          455.41022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27129,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -81.618065,
+          178.24765,
+          408.7793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9415932
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27130,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -144.34235,
+          165.53284,
+          408.7793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9415932
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27131,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          -18.893791,
+          190.9624,
+          408.7793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9415932
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27132,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          -31.60855,
+          253.68675,
+          408.7793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9415932
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27133,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          215.40591,
+          299.16446,
+          441.12485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27134,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          156.01175,
+          374.58182,
+          441.3715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27135,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          199.179,
+          324.43558,
+          441.75613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.824779
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27136,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          233.0946,
+          248.14331,
+          443.06744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27137,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          184.5818,
+          319.9026,
+          532.37805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27138,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          162.395,
+          357.97168,
+          486.68533
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27139,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          216.07861,
+          299.7401,
+          531.00903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27140,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          157.96387,
+          357.2149,
+          532.1466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27141,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          181.81989,
+          325.8935,
+          489.36465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9247785
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27142,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          159.42249,
+          373.08337,
+          486.7595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27143,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          221.64546,
+          279.8814,
+          488.2106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4393806
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27144,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          165.56995,
+          373.2819,
+          532.1466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27145,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          174.38501,
+          359.37668,
+          532.1466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27146,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          198.61516,
+          324.82175,
+          532.37805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27147,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          193.70667,
+          339.104,
+          532.37805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27148,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          177.37042,
+          330.29102,
+          532.37805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27149,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          226.45534,
+          274.9835,
+          532.3858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27150,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          241.1421,
+          263.14865,
+          532.3858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27151,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          237.63513,
+          267.1988,
+          488.2106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8393807
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27152,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          209.42548,
+          300.20618,
+          489.36465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27153,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          200.2911,
+          317.22412,
+          489.36465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27154,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          228.8171,
+          275.20502,
+          443.34482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27155,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          246.23663,
+          261.81448,
+          443.34482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27156,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          165.27348,
+          360.71225,
+          441.3715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27157,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          250.46506,
+          289.4897,
+          387.60165
+        ],
+        "rotation": [
+          4.712389,
+          5.2561927,
+          5.5977874
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27158,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          216.07861,
+          299.7401,
+          441.30984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27159,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -249.72278,
+          216.27396,
+          411.99066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000001
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27160,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -257.38055,
+          219.68304,
+          475.99066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27161,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -249.83658,
+          196.28136,
+          525.86584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27162,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -253.39275,
+          231.15733,
+          523.96906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27163,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -241.72682,
+          209.27173,
+          523.66046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27164,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -245.01764,
+          273.04498,
+          400.51343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000216
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27165,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -187.87971,
+          146.39001,
+          457.4723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27166,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -63.32288,
+          184.17464,
+          441.80252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27167,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -139.96037,
+          171.74057,
+          445.0573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27168,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -106.290276,
+          173.67828,
+          455.71857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999998
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27169,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -39.088047,
+          214.3824,
+          449.21143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27170,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -132.4356,
+          181.54912,
+          449.21143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27171,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -187.35179,
+          95.99828,
+          191.80637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831865
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27172,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -131.67296,
+          86.86547,
+          191.80637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27173,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -133.36705,
+          132.1182,
+          185.89532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27174,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -182.468,
+          129.94218,
+          201.2491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000007
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27175,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -152.4697,
+          73.84519,
+          200.86018
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999894
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27176,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -113.264175,
+          105.35138,
+          185.05614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27177,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -168.66481,
+          63.15393,
+          185.05614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27178,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          79.68754,
+          -311.19647,
+          160.93817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27179,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -126.14993,
+          -249.03876,
+          224.93817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27180,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -115.213806,
+          -250.17093,
+          160.93817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27181,
+        "id": "crate_02_foodMult",
+        "temporary": true,
+        "translation": [
+          -40.268795,
+          -384.91104,
+          152.61818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.74,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27182,
+        "id": "barrel_01_cheapfood20",
+        "temporary": true,
+        "translation": [
+          -141.08499,
+          -180.596,
+          162.30898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27183,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          -95.05447,
+          -308.80493,
+          162.30898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27184,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          111.43185,
+          -184.94035,
+          164.19254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27185,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          92.846664,
+          -233.7705,
+          164.19254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27186,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -85.72882,
+          -182.65868,
+          164.19254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000004
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27187,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          64.684555,
+          -362.29828,
+          213.07822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3005164
+        ],
+        "scale": 1.1600001,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27188,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          38.848923,
+          -379.31863,
+          200.79054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 1.1600001,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27189,
+        "id": "com_sack_01_moon sugar5",
+        "temporary": true,
+        "translation": [
+          76.91825,
+          -317.36984,
+          201.01036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ],
+        "scale": 1.1600001,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27190,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          34.613026,
+          -258.1617,
+          155.00995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "scale": 1.1500001,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27191,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          19.534678,
+          -290.1774,
+          149.39938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27192,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -31.86989,
+          -288.47827,
+          157.21346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "scale": 1.23,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27193,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          120.78306,
+          -134.16188,
+          168.42307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6
+        ],
+        "scale": 1.12,
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27194,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -49.67073,
+          341.99573,
+          192.68007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000002
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27195,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          9.495375,
+          359.80127,
+          192.68007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27196,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -11.491169,
+          362.14743,
+          202.10564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27197,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -8.604758,
+          336.2083,
+          202.8953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27198,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -38.191753,
+          321.5282,
+          187.02957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27199,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -4.395353,
+          382.3339,
+          187.02957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27200,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -143.2767,
+          -167.80574,
+          207.56485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27201,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -219.37271,
+          140.3739,
+          457.6534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27202,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -257.41022,
+          262.55032,
+          441.76645
+        ],
+        "rotation": [
+          6.083185,
+          0.3000005,
+          3.6831899
+        ],
+        "scale": 1.12,
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27203,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          108.07767,
+          26.653004,
+          448.81235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27204,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          60.113758,
+          -215.23941,
+          157.58292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.3800001,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27205,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -100.688675,
+          -146.14525,
+          154.35435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "scale": 1.1700001,
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27206,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -154.85873,
+          -135.45227,
+          152.63858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35619438
+        ],
+        "owner": "telvanni guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27207,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -26.3331,
+          242.48883,
+          457.65338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1164944
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27208,
+        "id": "in_t_manor_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27209,
+        "id": "in_t_manor02_cap_left",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27210,
+        "id": "in_t_manor02_entry_right",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27211,
+        "id": "in_t_manor_stairs_01",
+        "temporary": true,
+        "translation": [
+          -53.21301,
+          -85.33641,
+          112.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27212,
+        "id": "in_t_manor_floor_01",
+        "temporary": true,
+        "translation": [
+          37.495605,
+          68.055626,
+          338.55252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27213,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -223.84897,
+          126.545525,
+          731.1658
+        ],
+        "rotation": [
+          4.5831866,
+          3.9,
+          0.6000011
+        ],
+        "scale": 1.6500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27214,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -142.13649,
+          687.18787,
+          572.3763
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27215,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          -246.52873,
+          -234.40102,
+          1241.9601
+        ],
+        "rotation": [
+          5.9831853,
+          4.4663734,
+          3.116816
+        ],
+        "scale": 1.0600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27216,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -284.9047,
+          195.59904,
+          818.3502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27217,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          23.975164,
+          245.5283,
+          399.15106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27218,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          -180.9711,
+          106.41572,
+          390.56332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27219,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          -101.46117,
+          122.084724,
+          394.05933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27220,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          -26.046114,
+          139.28711,
+          397.32065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27221,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          202.07845,
+          316.57098,
+          459.72153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0539813
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27222,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          30.796568,
+          358.64688,
+          161.17482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6269908
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27223,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          -30.105768,
+          351.98898,
+          157.08893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27224,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -22.560358,
+          290.97534,
+          163.39592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0269907
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27225,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -191.06297,
+          58.841705,
+          161.17479
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5977886
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27226,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -87.17017,
+          338.39267,
+          163.39592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6269917
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27227,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          -157.93527,
+          109.14354,
+          157.08893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27228,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -118.17392,
+          153.33377,
+          163.39592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7269912
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27229,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -197.15895,
+          153.31699,
+          161.17482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.610177
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27230,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -112.70374,
+          71.705215,
+          163.39592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3269925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27231,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          125.665665,
+          11.6355,
+          417.74857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27232,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          99.48075,
+          46.92264,
+          405.6146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27233,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          170.11218,
+          13.68963,
+          405.6146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27234,
+        "id": "in_t_s_djamb_plain",
+        "temporary": true,
+        "translation": [
+          432.0,
+          120.000015,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27235,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          -207.06662,
+          152.81807,
+          408.7793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3707963
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27236,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          473.06415,
+          476.2926,
+          511.49622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27237,
+        "id": "in_t_railing_pole",
+        "temporary": true,
+        "translation": [
+          242.69144,
+          -168.65494,
+          378.32367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27238,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          174.82782,
+          -93.57547,
+          372.81668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9999983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27239,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -120.38843,
+          -58.38448,
+          372.81668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27240,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -19.287727,
+          -42.805855,
+          372.81668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999986
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27241,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          84.14607,
+          -49.055225,
+          372.81668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5999985
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27242,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          160.11038,
+          107.08345,
+          384.54822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831868
+        ],
+        "scale": 0.97
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27243,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -43.818897,
+          299.539,
+          381.56223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7561944
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27244,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          -51.770477,
+          185.26709,
+          124.97095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "scale": 1.5400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27245,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          -6.577335,
+          438.85153,
+          491.60886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831846
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27246,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          -6.577335,
+          438.85153,
+          414.67352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831846
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27247,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          -64.75991,
+          429.27277,
+          414.67352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27248,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          -64.75991,
+          429.27277,
+          491.60886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27249,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          -1.7252866,
+          407.638,
+          387.77774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27250,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          -59.785492,
+          395.59735,
+          387.77774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27251,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          -216.06287,
+          307.99814,
+          491.60886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27252,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          -178.69267,
+          353.63947,
+          491.60886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831853
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27253,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          -178.69267,
+          353.63947,
+          414.67352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831853
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27254,
+        "id": "Furn_De_Kegstand",
+        "temporary": true,
+        "translation": [
+          -216.06287,
+          307.99814,
+          414.67352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27255,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          -190.5639,
+          285.44635,
+          387.77774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27256,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          -154.87334,
+          332.89185,
+          387.77774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000001
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27257,
+        "id": "crate_02_bottle05_16",
+        "temporary": true,
+        "translation": [
+          108.438095,
+          410.82483,
+          464.95053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "scale": 0.85,
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27258,
+        "id": "crate_02_bottle05_16",
+        "temporary": true,
+        "translation": [
+          104.24659,
+          408.85498,
+          410.23273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "scale": 0.85,
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27259,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          277.6532,
+          225.41968,
+          409.1299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 1.1600001,
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27260,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          182.97015,
+          340.31607,
+          408.66696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0999994
+        ],
+        "scale": 1.3700001,
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27261,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          182.97015,
+          340.31607,
+          392.10712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "scale": 1.3700001,
+        "owner": "telvanni guard",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27262,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          181.50235,
+          355.357,
+          441.3715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6247787
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27263,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          228.53848,
+          294.4952,
+          387.60165
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          5.4977875
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27264,
+        "id": "in_t_root_wrap_02",
+        "temporary": true,
+        "translation": [
+          -3.680492,
+          -213.16035,
+          886.9491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831865
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27265,
+        "id": "light_de_lantern_10_128",
+        "temporary": true,
+        "translation": [
+          -143.33597,
+          -149.9631,
+          530.06616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7838738
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27266,
+        "id": "light_de_lantern_10_128",
+        "temporary": true,
+        "translation": [
+          -182.291,
+          -321.987,
+          682.495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27267,
+        "id": "light_de_lantern_10_128",
+        "temporary": true,
+        "translation": [
+          177.204,
+          -248.884,
+          610.599
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583308
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27268,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          -303.001,
+          215.05647,
+          608.055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27269,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          173.82483,
+          -251.62027,
+          675.91223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27270,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          -185.97598,
+          -319.45172,
+          747.3407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27271,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -301.97476,
+          218.45985,
+          558.77124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27272,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          165.03705,
+          -299.51938,
+          1171.7168
+        ],
+        "rotation": [
+          0.1,
+          1.1000004,
+          3.8000007
+        ],
+        "scale": 1.0300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27273,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          -139.97826,
+          -152.5898,
+          579.31866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27274,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -38.831,
+          379.282,
+          201.603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27275,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -213.20805,
+          167.5821,
+          458.8002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27276,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -116.926,
+          186.61,
+          458.79984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27277,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          95.49122,
+          311.036,
+          506.96954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27278,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -42.391144,
+          237.32082,
+          458.8002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27279,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          146.58214,
+          11.7229,
+          450.2896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000012
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27280,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          146.15556,
+          -2.7116075,
+          449.76004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27281,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          143.55374,
+          25.491589,
+          449.1749
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999997
+        ],
+        "scale": 1.1400001,
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27282,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          145.87784,
+          29.842081,
+          449.14267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000004
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27283,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          125.80836,
+          33.664135,
+          451.4557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27284,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          106.694756,
+          2.542091,
+          465.7131
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27285,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          146.04942,
+          8.858992,
+          453.29895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 0.76000005,
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27286,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          147.51859,
+          16.110205,
+          450.2655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831869
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27287,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          124.484,
+          -8.036,
+          466.311
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27288,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -159.12282,
+          126.14621,
+          201.603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27289,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -211.86748,
+          -55.529896,
+          108.18992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30000043
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27290,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          140.67288,
+          369.0829,
+          128.25323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27291,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -171.13887,
+          381.5591,
+          128.25323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27292,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          465.06668,
+          281.06668,
+          111.96713
+        ],
+        "rotation": [
+          0.6999999,
+          0.8,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27293,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          795.5522,
+          -389.3369,
+          945.21295
+        ],
+        "rotation": [
+          3.2831852,
+          1.1,
+          6.1831856
+        ],
+        "scale": 1.7
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27294,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          252.89697,
+          -71.9216,
+          382.82037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.46
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27295,
+        "id": "Flora_tree_AC_04",
+        "temporary": true,
+        "translation": [
+          264.9981,
+          -48.346954,
+          516.55707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27296,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          269.84113,
+          -93.36133,
+          461.68616
+        ],
+        "rotation": [
+          5.983185,
+          5.983186,
+          3.000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27297,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          278.9507,
+          -64.9585,
+          461.68616
+        ],
+        "rotation": [
+          0.0,
+          5.983186,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27298,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          264.72812,
+          -45.593765,
+          461.68616
+        ],
+        "rotation": [
+          0.3999999,
+          6.1831856,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27299,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          230.25708,
+          -49.399895,
+          461.68616
+        ],
+        "rotation": [
+          0.3,
+          0.2,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27300,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          227.24873,
+          -80.76941,
+          461.68616
+        ],
+        "rotation": [
+          6.0831857,
+          0.2,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27301,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          240.7849,
+          -101.29824,
+          461.68616
+        ],
+        "rotation": [
+          5.8831854,
+          1.4901161e-08,
+          1.400001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27302,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          178.08,
+          347.899,
+          486.657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27303,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -368.95474,
+          -172.92863,
+          823.9177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "scale": 1.4900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27304,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          191.72678,
+          -305.12357,
+          588.0661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27305,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          41.112144,
+          -391.20807,
+          588.0661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27306,
+        "id": "crate_02_foodMult",
+        "temporary": true,
+        "translation": [
+          39.32272,
+          -382.0995,
+          160.93817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27307,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          21.594309,
+          -438.31494,
+          133.33762
+        ],
+        "rotation": [
+          1.5707964,
+          0.7853982,
+          0.0
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27308,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -7.542143,
+          -415.03262,
+          133.22173
+        ],
+        "rotation": [
+          1.5707964,
+          1.9000002,
+          0.5
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27309,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -30.431765,
+          -445.4878,
+          133.50706
+        ],
+        "rotation": [
+          1.5707964,
+          6.2831855,
+          5.4977875
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27310,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -46.999157,
+          -429.0777,
+          133.22382
+        ],
+        "rotation": [
+          1.5707964,
+          2.1415925,
+          1.0853982
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27311,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          12.197431,
+          -482.804,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8999996
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27312,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          7.566,
+          -440.255,
+          128.936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27313,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -14.949451,
+          -443.5669,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999996
+        ],
+        "scale": 1.1700001,
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27314,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -14.258872,
+          -434.2153,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999995
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27315,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -0.7497302,
+          -451.5694,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8999996
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27316,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          9.604506,
+          -504.08234,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8999987
+        ],
+        "scale": 1.1600001,
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27317,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          10.490957,
+          -465.7755,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8999996
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27318,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -6.9252863,
+          -401.98212,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27319,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          44.762302,
+          -435.41815,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999998
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27320,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          36.030685,
+          -427.82574,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999997
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27321,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          53.991898,
+          -425.0717,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999997
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27322,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -1.4539628,
+          -403.40988,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27323,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          14.969878,
+          -416.2849,
+          128.936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7996554
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27324,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          1.7213583,
+          -423.30753,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27325,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -42.180332,
+          -413.59238,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27326,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -58.181698,
+          -422.52393,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27327,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -67.37243,
+          -414.30185,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27328,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -69.984436,
+          -398.02182,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27329,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -57.438232,
+          -429.2632,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27330,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -45.162247,
+          -451.12805,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5999992
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27331,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          69.6554,
+          -418.97794,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.799999
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27332,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -24.330395,
+          -413.6777,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.799999
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27333,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -36.33448,
+          -430.8511,
+          128.93639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.799999
+        ],
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27334,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -123.498116,
+          -357.87827,
+          588.0661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999988
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27335,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          95.60392,
+          473.4095,
+          175.26477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27336,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          52.237,
+          444.694,
+          434.719
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.85,
+        "owner": "Drarayne Girith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 27337,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -364.94873,
+          362.02948,
+          468.33463
+        ],
+        "rotation": [
+          5.783186,
+          0.0,
+          2.0000002
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Aruhn, Puchero y Argamasa",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 21
+    },
+    "points": [
+      {
+        "location": [
+          -68,
+          338,
+          383
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -144,
+          260,
+          383
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          143,
+          237,
+          383
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          13,
+          72,
+          379
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          190,
+          152,
+          385
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -255,
+          -101,
+          359
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          15,
+          -306,
+          294
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          165,
+          -171,
+          230
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          182,
+          -25,
+          166
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          125,
+          235,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5,
+          -140,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -14,
+          194,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -126,
+          248,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -168,
+          -252,
+          342
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          51,
+          334,
+          385
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -152,
+          21,
+          373
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          257,
+          19,
+          383
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -78,
+          -25,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          23,
+          -24,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          118,
+          70,
+          129
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -10,
+          78,
+          131
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY/QIAooQKD1C11jAzs8SC3CaYioG0KU9Ht4zfedbV8WOejtSv+EAgX0y5CQ8mB94EFQAQ4Il8d5A4A4EZcx/MOvnM5jDyhHyfyhpkfSHhZj4g65lZXzLbmd/PLEDWM7MeABI="
+  }
+]

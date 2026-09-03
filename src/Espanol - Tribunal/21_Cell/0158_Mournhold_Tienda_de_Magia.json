@@ -1,0 +1,2515 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Mournhold, Tienda de Magia",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        86,
+        66,
+        58,
+        0
+      ],
+      "sunlight_color": [
+        26,
+        23,
+        21,
+        0
+      ],
+      "fog_color": [
+        36,
+        47,
+        49,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 4197,
+        "id": "Ungeleb",
+        "temporary": false,
+        "translation": [
+          -49.470222,
+          334.27087,
+          -118.18904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.783184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4198,
+        "id": "Jeanne Andre",
+        "temporary": false,
+        "translation": [
+          -244.08939,
+          400.39536,
+          -111.56099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4199,
+        "id": "ordinator_mh_stationary",
+        "temporary": false,
+        "translation": [
+          -283.22476,
+          -16.50001,
+          -112.628586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4200,
+        "id": "In_MH_door_01",
+        "temporary": false,
+        "translation": [
+          -0.30375654,
+          -143.92224,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            1184.3298,
+            1144.2327,
+            128.8178
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "cell": "Mournhold, Gran Bazar"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4201,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4202,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          255.99998,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4203,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          512.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4204,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4205,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          255.99998,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4206,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4207,
+        "id": "in_MH_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4208,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4209,
+        "id": "in_MH_int_stairs_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          255.99998,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4210,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4211,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4212,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4213,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          255.99998,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4214,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          255.99998,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4215,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4216,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4217,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4218,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          -222.7264,
+          -94.60976,
+          -8.843889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4219,
+        "id": "in_MH_int_rail_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4220,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          38.2284,
+          256.2163,
+          -92.74311
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4221,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -260.8076,
+          516.521,
+          -98.539795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4222,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          -130.5732,
+          231.85825,
+          -130.76683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "scale": 1.5400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4223,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          -123.80567,
+          237.73744,
+          125.7003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000002
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4224,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          -224.87938,
+          143.04655,
+          161.76367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831866
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4225,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -293.87637,
+          131.69699,
+          189.20572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "scale": 1.12,
+        "owner": "meldor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4226,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -314.44595,
+          246.69395,
+          187.36986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3269928
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4227,
+        "id": "Furn_De_r_Table_09",
+        "temporary": true,
+        "translation": [
+          -316.92032,
+          248.36513,
+          148.54944
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "scale": 0.71000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4228,
+        "id": "de_r_closet_01_fcloth01",
+        "temporary": true,
+        "translation": [
+          -271.66797,
+          -18.127161,
+          207.77585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4229,
+        "id": "de_r_drawers_01_fcloth",
+        "temporary": true,
+        "translation": [
+          -293.04807,
+          549.5483,
+          176.67038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.399999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4230,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -366.9181,
+          259.3898,
+          330.634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5292033
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4231,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          18.91664,
+          520.73254,
+          156.48607
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4232,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          28.175873,
+          533.0189,
+          191.28894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0250001
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4233,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -1.9122703,
+          545.92303,
+          199.19098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000739
+        ],
+        "owner": "fathasa llethri",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4234,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          13.852703,
+          501.6658,
+          203.71765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.126991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4235,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          36.70294,
+          504.82126,
+          191.29565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5750002
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4236,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -61.213295,
+          568.79565,
+          172.60802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2581854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4237,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          18.358438,
+          423.6041,
+          174.78496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0581872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4238,
+        "id": "chest_small_01_gold_50",
+        "temporary": true,
+        "translation": [
+          56.22035,
+          313.70493,
+          -51.18624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2123895
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4239,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          312.34915,
+          5.8670535,
+          -49.13154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4240,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          321.77704,
+          580.2797,
+          76.236305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4241,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          307.44888,
+          563.6262,
+          5.9787674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2750003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4242,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          297.9584,
+          -49.72745,
+          261.03354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.774999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4243,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          319.1118,
+          -70.09554,
+          335.69824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5999985
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4244,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -308.90714,
+          347.46405,
+          189.20578
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "scale": 1.12,
+        "owner": "meldor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4245,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          -230.65837,
+          357.5098,
+          161.76367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831861
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4246,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -317.30453,
+          502.83075,
+          -51.03576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1269925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4247,
+        "id": "p_fortify_magicka_c",
+        "temporary": true,
+        "translation": [
+          45.967674,
+          264.35776,
+          -41.308975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4248,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          28.080162,
+          272.45038,
+          -56.843105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4249,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          54.325436,
+          181.52876,
+          -28.608284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.98539805
+        ],
+        "owner": "Ungeleb",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4250,
+        "id": "ingred_fire_salts_01",
+        "temporary": true,
+        "translation": [
+          316.78714,
+          41.173958,
+          -67.168945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4251,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          316.23526,
+          41.95665,
+          -67.32912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0081863
+        ],
+        "owner": "andilu drothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4252,
+        "id": "ingred_heather_01",
+        "temporary": true,
+        "translation": [
+          317.22214,
+          59.85914,
+          -67.55001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4253,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          315.8944,
+          61.14538,
+          -67.53786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6331863
+        ],
+        "owner": "andilu drothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4254,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          312.60437,
+          25.740423,
+          -56.016956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977882
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4255,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          312.59232,
+          -47.304867,
+          -57.15313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977882
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4256,
+        "id": "potion_t_bug_musk_01",
+        "temporary": true,
+        "translation": [
+          300.82062,
+          -56.14838,
+          -58.268826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977882
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4257,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          310.71838,
+          -35.69568,
+          -57.153126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977882
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4258,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          311.32465,
+          19.217083,
+          -88.930374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8500004
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4259,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          313.6022,
+          17.99784,
+          -98.99336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4260,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          198.13768,
+          22.42736,
+          -98.44522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7581859
+        ],
+        "scale": 1.13,
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4261,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          166.10835,
+          57.601074,
+          -86.36424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05000019
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4262,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          34.917507,
+          346.51642,
+          -99.49141
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2081861
+        ],
+        "scale": 1.09,
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4263,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          219.8078,
+          71.67982,
+          -71.34929
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77472943
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4264,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          317.51624,
+          37.298405,
+          -16.287205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3977878
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4265,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          313.2147,
+          19.856308,
+          -14.9951935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977882
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4266,
+        "id": "potion_skooma_01",
+        "temporary": true,
+        "translation": [
+          325.52853,
+          62.900272,
+          -18.10467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977882
+        ],
+        "owner": "andilu drothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4267,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          312.81873,
+          57.878822,
+          -16.287205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.531418
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4268,
+        "id": "chest_small_02_ingredie",
+        "temporary": true,
+        "translation": [
+          315.91705,
+          -23.271223,
+          -21.78245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000007
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4269,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          44.059586,
+          281.62076,
+          -56.93275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3081865
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4270,
+        "id": "misc_flask_02",
+        "temporary": true,
+        "translation": [
+          304.40906,
+          -43.832157,
+          -105.50271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8831855
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4271,
+        "id": "misc_flask_01",
+        "temporary": true,
+        "translation": [
+          308.87827,
+          -59.803516,
+          -105.89449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999999
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4272,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          312.63498,
+          5.0234294,
+          -64.33552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000003
+        ],
+        "scale": 0.79
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4273,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          109.785805,
+          258.1117,
+          80.895454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6292024
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4274,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -367.06973,
+          254.17352,
+          74.94657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5460161
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4275,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -7.985821,
+          584.9608,
+          -64.33551
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.79
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4276,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          -50.80472,
+          584.7181,
+          -65.89816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1250005
+        ],
+        "scale": 1.09,
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4277,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          -42.32323,
+          577.28723,
+          -65.89816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000005
+        ],
+        "scale": 1.09,
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4278,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          -36.829166,
+          581.6145,
+          -65.89816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.14999971
+        ],
+        "scale": 1.09,
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4279,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          -33.26812,
+          577.3344,
+          -65.89816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2749998
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4280,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          -26.836512,
+          580.8594,
+          -65.581795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4281,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          -19.101608,
+          579.6587,
+          -65.581795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4282,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          -15.3178835,
+          588.07764,
+          -61.71009
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.16792
+        ],
+        "scale": 1.24,
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4283,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          -1.0297618,
+          590.1485,
+          -61.709908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.78539824
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4284,
+        "id": "light_de_lantern_06",
+        "temporary": true,
+        "translation": [
+          32.946995,
+          588.45026,
+          -39.042152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4285,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -313.7296,
+          293.80515,
+          -101.8453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8999999
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4286,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -315.77936,
+          331.59048,
+          -86.36424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000076
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4287,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          -2.1000652,
+          586.98364,
+          -19.964817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3081865
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4288,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          6.756479,
+          578.1416,
+          -16.287197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4289,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          24.377924,
+          577.5788,
+          -16.287197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4290,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -23.901777,
+          582.2352,
+          -22.068483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331854
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4291,
+        "id": "Light_Com_Candle_11_77",
+        "temporary": true,
+        "translation": [
+          -247.56573,
+          542.545,
+          -47.523518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4292,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -255.41364,
+          489.03894,
+          -63.35137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.983187
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4293,
+        "id": "ingred_russula_01",
+        "temporary": true,
+        "translation": [
+          -255.69852,
+          486.99765,
+          -60.257523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7250009
+        ],
+        "scale": 0.66,
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4294,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -215.87215,
+          560.4703,
+          -51.490116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4295,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -214.07999,
+          549.5177,
+          -53.386936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933186
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4296,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -198.88826,
+          551.3441,
+          -53.514423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083185
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4297,
+        "id": "ingred_coprinus_01",
+        "temporary": true,
+        "translation": [
+          -262.64914,
+          518.18066,
+          -63.880768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0331872
+        ],
+        "scale": 0.69000006,
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4298,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -41.82741,
+          581.0526,
+          -88.96338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.15
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4299,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -42.393024,
+          578.53186,
+          -99.02637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4300,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          27.307034,
+          584.03503,
+          -93.064705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5500002
+        ],
+        "scale": 0.67,
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4301,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          28.263523,
+          581.63525,
+          -101.09909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "scale": 0.67,
+        "owner": "andilu drothan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4302,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          26.516495,
+          579.08936,
+          -83.98873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4499998
+        ],
+        "scale": 0.67,
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4303,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -13.302969,
+          571.78577,
+          -121.230675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999945
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4304,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -7.4415684,
+          623.36633,
+          81.5868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1460154
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4305,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -329.39563,
+          577.38306,
+          76.52244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4306,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -326.9358,
+          583.0424,
+          334.65628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4307,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          62.996178,
+          587.15356,
+          336.64633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999997
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4308,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          5.589659,
+          -108.09886,
+          332.5845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.06282986
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4309,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -282.94083,
+          517.3764,
+          -57.570087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4310,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          -293.8267,
+          483.05817,
+          -62.00282
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.16792
+        ],
+        "scale": 1.24,
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4311,
+        "id": "apparatus_j_mortar_01",
+        "temporary": true,
+        "translation": [
+          -316.63452,
+          463.5053,
+          -69.40953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383235
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4312,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          -280.7767,
+          473.9023,
+          -67.61609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2749998
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4313,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          -274.34512,
+          477.42728,
+          -66.98016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "Jeanne Andre",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4314,
+        "id": "chest_small_02_ingredie",
+        "temporary": true,
+        "translation": [
+          -301.4839,
+          542.2444,
+          231.64072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.100002
+        ],
+        "owner": "andilu drothan",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4315,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -132.0923,
+          385.0906,
+          368.0399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4316,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -132.09029,
+          130.08472,
+          368.05746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4317,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -123.77082,
+          128.22179,
+          112.59976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.083187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4318,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -123.20331,
+          383.86774,
+          112.617386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.083187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4319,
+        "id": "chest_01_v_potion_al_04",
+        "temporary": true,
+        "translation": [
+          60.009224,
+          250.90701,
+          -112.0029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4320,
+        "id": "apparatus_g_alembic_01",
+        "temporary": true,
+        "translation": [
+          33.483475,
+          189.70187,
+          -57.782745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831866
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4321,
+        "id": "apparatus_g_mortar_01",
+        "temporary": true,
+        "translation": [
+          7.3585806,
+          231.4092,
+          -57.502617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4322,
+        "id": "apparatus_g_retort_01",
+        "temporary": true,
+        "translation": [
+          19.43045,
+          299.17392,
+          -57.418297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000017
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4323,
+        "id": "apparatus_g_calcinator_01",
+        "temporary": true,
+        "translation": [
+          52.553017,
+          236.70232,
+          -57.338577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3999997
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4324,
+        "id": "apparatus_j_calcinator_01",
+        "temporary": true,
+        "translation": [
+          270.61887,
+          64.24434,
+          -128.02303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ungeleb",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4325,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          529.2626,
+          80.395226,
+          234.88135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Mournhold, Tienda de Magia",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 15
+    },
+    "points": [
+      {
+        "location": [
+          -87,
+          -8,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          111,
+          -6,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -274,
+          18,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -19,
+          486,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -228,
+          408,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          138,
+          508,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          261,
+          404,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          238,
+          102,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          108,
+          9,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -89,
+          19,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -78,
+          251,
+          131
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          40,
+          244,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -74,
+          444,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -222,
+          487,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -234,
+          250,
+          131
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYdQIA5AIkAAAAAQAAAAQAAAACAAAAAwAEAgUDBgcICQoAAAALCwAAAAwAAAAOCg0KAAAADQA7s+zyBfnMzAoyA1le8u3MbKgswBzIbKYRNhAG"
+  }
+]

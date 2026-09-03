@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "cavernas mortuorias Urshilaku",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "197151752525826986",
+    "prev_id": "",
+    "next_id": "109157293168932349",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya has demostrado tu valía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "109157293168932349",
+    "prev_id": "197151752525826986",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cavernas mortuorias yacen al sur-sureste del campamento, una puerta cara al norte en una pequeña colina a medio camino entre nosotros y las laderas de la Montaña Roja. Ve al norte desde el campamento hacia el agua, gira al este. En una pila de rocas en la playa, gira y sigue al sur hasta que encuentres la puerta. Los espíritus de nuestros antepasados guardan las cavernas. Atacarán, y te matarán si pueden. Ábrete paso entre ellos, o evítalos, consigue el arco y vuelve para probar tu valía.",
+    "filters": [],
+    "script_text": ";Sul-Matuul;\r\nJournal \"A2_1_MeetSulMatuul\" 42"
+  }
+]

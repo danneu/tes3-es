@@ -1,0 +1,224 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "negocios acuciantes",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4253175241618111558",
+    "prev_id": "",
+    "next_id": "1701148282063111743",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué bien que las camisas han sido entregadas! Gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_TraderLate",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1701148282063111743",
+    "prev_id": "4253175241618111558",
+    "next_id": "31298159051931415852",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encontraré otra manera de entregar mis camisas. Tú no me eres de ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_TraderLate",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31298159051931415852",
+    "prev_id": "1701148282063111743",
+    "next_id": "5362326491184315061",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, hemos hecho nuestro acuerdo. Ahora ve. Tienes que entregar esas camisas por mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_TraderLate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5362326491184315061",
+    "prev_id": "31298159051931415852",
+    "next_id": "159489297246356020",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? ¡Qué triste! Ambos íbamos a ganar mucho. Quizás ya estás maldecido por Zenithar, ¿sí? Quizás él no acepte tu juramento. Debo irme. No quiero que tu maldición esté cerca de mí. No, no quiero que me la pases.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_TraderLate\" 40\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "159489297246356020",
+    "prev_id": "5362326491184315061",
+    "next_id": "843215059274174023",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente, ¿sí? Ambos ganaremos con ésto... Mantendré mi buen nombre, y tú te beneficiarás de la generosidad de Teneran. Maravilloso. Ten cuidado, %PCName, uno no se puede tomar un juramento hecho a Zenithar a la ligera. No, nunca a la ligera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "AddTopic \"camisas de Rasha\"\r\nJournal \"MV_TraderLate\" 30\r\nRemoveItem \"Exquisite_Shirt_01_Rasha\" 5\r\nPlayer->AddItem \"Exquisite_Shirt_01_Rasha\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "843215059274174023",
+    "prev_id": "159489297246356020",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Muy acuciante. Tengo, como ves, un cargamento de ropa... buena ropa, es para... llevarlo a Ald-ruhn. Pero, me temo que otros negocios me absorben. Quizás, creo, podamos llegar a un arreglo, ¿sí? Si entregaras las camisas de Rasha...estas buenas, buenas camisas... a Bivale Teneran, la ropera en Ald-ruhn, ella te pagará por tus servicios. Y es una mujer generosa. Te pediría que jurases por Zenithar para sellar nuestro acuerdo, no obstante. Sí. ¿Qué piensas de mi oferta, hmmmm?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_TraderLate",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_TraderLate\" 20\r\nChoice \"Juro por Zenithar que entregaré tu cargamento.\" 1 \"Lo siento. No puedo hacer eso ahora.\" 2"
+  }
+]

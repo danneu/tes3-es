@@ -1,0 +1,31 @@
+[
+  {
+    "type": "MagicEffect",
+    "flags": "",
+    "effect_id": "SummonFabricant",
+    "icon": "s\\Tx_S_Smmn_Fabrict.dds",
+    "texture": "vfx_conj_flare02.tga",
+    "bolt_sound": "Alteration Bolt",
+    "cast_sound": "Alteration Cast",
+    "hit_sound": "Alteration Hit",
+    "area_sound": "Alteration Area",
+    "cast_visual": "",
+    "bolt_visual": "",
+    "hit_visual": "",
+    "area_visual": "",
+    "description": "Éste efecto convoca un Fabricante Abichado. Aparece a seis pies enfrente del lanzador y ataca a cualquier entidad que amenace al lanzador hasta que termine el efecto o que la criatura convocada muera. Si se convoca dentro de un pueblo, los guardias te atacarán a tí y a la criatura.",
+    "data": {
+      "school": "Conjuration",
+      "base_cost": 10.0,
+      "flags": "",
+      "color": [
+        244,
+        223,
+        185
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  }
+]

@@ -1,0 +1,283 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Rels Tenim",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53623503436224975",
+    "prev_id": "",
+    "next_id": "2781515578315333264",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado del Gremio de Luchadores. A menos que logres expiar tus culpas no puedo hablarte de este contrato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2781515578315333264",
+    "prev_id": "53623503436224975",
+    "next_id": "10284321213265728830",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las víctimas de Rels Tenim te están agradecidas, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_TenimBounty",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10284321213265728830",
+    "prev_id": "2781515578315333264",
+    "next_id": "1054520043147619122",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, si ya te has ocupado de Rels Tenim, ciertamente te mereces los 200 septims.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_TenimBounty",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "rels tenim",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_TenimBounty 100\r\nPlayer->AddItem Gold_001 200\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1054520043147619122",
+    "prev_id": "10284321213265728830",
+    "next_id": "3090161822041826623",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que Rels Tenim está muerto. Buen trabajo, %PCName. Aquí tienes los 200 septims del contrato.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "rels tenim",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_TenimBounty 100\r\nPlayer->AddItem Gold_001 200\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3090161822041826623",
+    "prev_id": "1054520043147619122",
+    "next_id": "24312103672549026950",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Rels Tenim es un asesino que ha escapado de la justicia. Fue visto por última vez cerca de Vos. Mientras te ocupas del Acechador Corprus,  puede que quieras intentar atrapar a Rels Tenim.",
+    "filters": [],
+    "script_text": "Journal FG_TenimBounty 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24312103672549026950",
+    "prev_id": "3090161822041826623",
+    "next_id": "20172134881549327566",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un hombre fue a la caverna de Shallit, en una pequeña isla al suroeste de Ald Daedroth. Partió de noche cuando ni Masser ni Secunda podían ser vistos. Quizás este es el hombre que buscas. Para llegar allí, debes cruzar el agua hasta la primera isla al norte del campamento. Desde esa isla, viaja al noroeste, dos islas más. En el lado norte de la segunda isla, la entrada a Shallit la encontrarás en la orilla del agua, en una pequeña cueva.",
+    "filters": [],
+    "script_text": "Journal \"FG_TenimBounty\" 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20172134881549327566",
+    "prev_id": "24312103672549026950",
+    "next_id": "3018814831736624468",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Farmer",
+    "speaker_faction": "",
+    "speaker_cell": "Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Rels Tenim? Es un bandido. Robó varios guars y algunos cultivos, y no sé qué más. No sé dónde está ahora, pero los Ahemmusa podrían saberlo. Busca el Campamento Ahemussa, al norte de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3018814831736624468",
+    "prev_id": "20172134881549327566",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Rels Tenim es un ladrón y un forajido. Ha robado a algunos de los granjeros de Vos. Compruébalo hablando con algunos de los granjeros locales. Seguro que sabrán algo de él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,6243 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Mournhold, Mansión Llethan",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        86,
+        66,
+        58,
+        0
+      ],
+      "sunlight_color": [
+        26,
+        23,
+        21,
+        0
+      ],
+      "fog_color": [
+        36,
+        47,
+        49,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 3874,
+        "id": "Anrel",
+        "temporary": false,
+        "translation": [
+          -210.4903,
+          785.01514,
+          -373.34973
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3875,
+        "id": "Donus Serethi",
+        "temporary": false,
+        "translation": [
+          -180.19623,
+          1263.8433,
+          -94.89438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3876,
+        "id": "Ravani Llethan",
+        "temporary": false,
+        "translation": [
+          212.23842,
+          1359.0555,
+          -376.6355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.483185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3877,
+        "id": "In_MH_door_01",
+        "temporary": false,
+        "translation": [
+          -383.6493,
+          240.06664,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            1023.4597,
+            2867.4849,
+            274.9674
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.883186
+          ],
+          "cell": "Mournhold, Barrio Paraíso"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3878,
+        "id": "de_p_desk_01_llethan",
+        "temporary": true,
+        "translation": [
+          628.1387,
+          1629.0532,
+          -335.22513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999895
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3879,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          384.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3880,
+        "id": "in_MH_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3881,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          384.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3882,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          384.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3883,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          640.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3884,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          640.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3885,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          640.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3886,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          896.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3887,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          896.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3888,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          896.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3889,
+        "id": "in_MH_doorjamb_02",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          1024.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3890,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          1664.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3891,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          1152.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3892,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          1664.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3893,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          1408.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3894,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          1408.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3895,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          1152.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3896,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          1152.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3897,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          1152.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3898,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          1408.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3899,
+        "id": "in_MH_doorjamb_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1408.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3900,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          1664.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707971
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3901,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          1664.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3902,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          -384.0002,
+          1407.9999,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707971
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3903,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -640.00024,
+          1408.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3904,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -640.00024,
+          1151.9999,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3905,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0002,
+          1151.9998,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3906,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          -128.00021,
+          1407.9999,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3907,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0001,
+          1663.9999,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3908,
+        "id": "in_MH_int_stairs_01",
+        "temporary": true,
+        "translation": [
+          -384.0001,
+          1664.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3909,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          1664.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3910,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          1664.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3911,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3912,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3913,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3914,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          1152.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3915,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          1152.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3916,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          1152.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3917,
+        "id": "in_MH_doorjamb_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3918,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          1664.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3919,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -640.00024,
+          1152.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3920,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0002,
+          1151.9999,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3921,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          -128.00021,
+          1407.9999,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3922,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -640.00024,
+          1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707971
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3923,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -128.0001,
+          1663.9999,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3924,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          1152.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3925,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          -384.0002,
+          1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3926,
+        "id": "in_MH_int_rail_01",
+        "temporary": true,
+        "translation": [
+          -384.0001,
+          1664.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3927,
+        "id": "In_MH_door_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1472.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3928,
+        "id": "In_MH_door_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1472.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3929,
+        "id": "In_MH_door_02",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          1024.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3930,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          -32.3327,
+          642.9198,
+          -258.7884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3931,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          387.01965,
+          1057.9678,
+          -3.384613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3932,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          377.56396,
+          1057.5786,
+          -264.3724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3933,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          402.9419,
+          1759.0701,
+          -266.90115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707968
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3934,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          393.48608,
+          1758.6807,
+          -5.913292
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707968
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3935,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          -349.0531,
+          1759.5371,
+          0.94377136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707971
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3936,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          613.86914,
+          1160.1925,
+          -47.412052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3937,
+        "id": "bk_progressoftruth",
+        "temporary": true,
+        "translation": [
+          -452.7907,
+          1482.047,
+          -353.605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3123884
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3938,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -473.83954,
+          1474.9589,
+          -234.53435
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3939,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -467.84717,
+          1476.2643,
+          -234.53435
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3940,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -461.82855,
+          1477.037,
+          -234.53435
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3941,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -456.08917,
+          1476.2953,
+          -234.53435
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3942,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -365.34778,
+          1482.4005,
+          -347.60336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.912389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3943,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -450.21814,
+          1477.2069,
+          -234.53435
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3944,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -444.4308,
+          1476.0975,
+          -234.53435
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3945,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -438.2741,
+          1475.1285,
+          -234.53435
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3946,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -366.58044,
+          1482.9208,
+          -353.605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.212389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3947,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -413.14844,
+          1478.6073,
+          -239.67961
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3477864
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3948,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          -389.97028,
+          1478.7225,
+          -291.57272
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3949,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          -401.65283,
+          1477.7313,
+          -291.57272
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3950,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          -395.71838,
+          1478.9005,
+          -291.57272
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3951,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          -359.49573,
+          1478.9147,
+          -292.47272
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3952,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          -383.8344,
+          1479.7428,
+          -292.47272
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3953,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          -377.54742,
+          1481.2352,
+          -292.47272
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3954,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          -371.59662,
+          1479.0922,
+          -292.47272
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3955,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          -365.46155,
+          1483.6764,
+          -292.4723
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3956,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -334.83594,
+          1476.2853,
+          -307.7033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3957,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -432.21783,
+          1477.5004,
+          -234.53435
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3958,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -390.17938,
+          1478.7633,
+          -304.1751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3959,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -393.1823,
+          1515.4851,
+          -172.67963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3960,
+        "id": "chest_small_02_gold_05",
+        "temporary": true,
+        "translation": [
+          -451.646,
+          1479.9484,
+          -302.2763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.996951
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3961,
+        "id": "bk_yellowbookofriddles",
+        "temporary": true,
+        "translation": [
+          -426.138,
+          1479.0468,
+          -238.7819
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3962,
+        "id": "bk_wordsclanmother",
+        "temporary": true,
+        "translation": [
+          -313.7141,
+          1478.7814,
+          -234.39671
+        ],
+        "rotation": [
+          0.0,
+          4.6523886,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3963,
+        "id": "bk_wordsclanmother",
+        "temporary": true,
+        "translation": [
+          -306.2865,
+          1477.8116,
+          -234.53435
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3964,
+        "id": "bookskill_medium armor1",
+        "temporary": true,
+        "translation": [
+          -364.64655,
+          1479.621,
+          -255.27707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8131847
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3965,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          -652.62964,
+          1164.673,
+          -238.66014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3966,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -597.08264,
+          1121.6575,
+          -339.74673
+        ],
+        "rotation": [
+          4.712389,
+          2.3685865,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3967,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -610.61566,
+          1134.5468,
+          -339.74673
+        ],
+        "rotation": [
+          4.712389,
+          2.3685865,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3968,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -606.19586,
+          1130.3182,
+          -339.74673
+        ],
+        "rotation": [
+          4.712389,
+          2.368586,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3969,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -603.51935,
+          1124.4097,
+          -339.7467
+        ],
+        "rotation": [
+          4.712389,
+          2.3685865,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3970,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -578.46985,
+          1097.8121,
+          -339.84674
+        ],
+        "rotation": [
+          4.712389,
+          2.3685865,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3971,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -597.39734,
+          1113.5026,
+          -339.84674
+        ],
+        "rotation": [
+          4.712389,
+          2.3685863,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3972,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -591.92676,
+          1110.431,
+          -340.33148
+        ],
+        "rotation": [
+          4.712389,
+          2.3685865,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3973,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -588.80695,
+          1104.99,
+          -339.84674
+        ],
+        "rotation": [
+          4.712389,
+          2.3685865,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3974,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -585.7851,
+          1099.1486,
+          -339.83475
+        ],
+        "rotation": [
+          4.712389,
+          2.3685865,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3975,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -577.3326,
+          1100.4706,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          2.2853987,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3976,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -602.44464,
+          1119.7511,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          2.285399,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3977,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -598.1251,
+          1115.0118,
+          -290.80966
+        ],
+        "rotation": [
+          4.712389,
+          2.285399,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3978,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -595.0445,
+          1108.5312,
+          -290.80966
+        ],
+        "rotation": [
+          4.712389,
+          2.285399,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3979,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -588.1097,
+          1107.3319,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          2.285399,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3980,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -583.7191,
+          1103.0902,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          2.2853987,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3981,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -673.02997,
+          1176.9106,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3982,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -654.8575,
+          1159.8188,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3983,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -656.9012,
+          1166.796,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3984,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -662.4535,
+          1169.5359,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3985,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -667.72186,
+          1173.5593,
+          -290.80966
+        ],
+        "rotation": [
+          4.712389,
+          2.285398,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3986,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          -692.4333,
+          1215.4674,
+          -291.64862
+        ],
+        "rotation": [
+          5.256932,
+          2.469641,
+          0.3700098
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3987,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          -673.49554,
+          1186.5457,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3988,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          -677.141,
+          1191.8625,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3989,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          -676.2407,
+          1203.3977,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3990,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          -684.5854,
+          1204.148,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3991,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -670.3683,
+          1186.3595,
+          -257.52213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3992,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          -623.87476,
+          1132.129,
+          -349.69415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3993,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -688.5418,
+          1184.2054,
+          -346.84015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999991
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3994,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -688.4534,
+          1176.9486,
+          -352.84195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999992
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3995,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -680.53467,
+          1196.775,
+          -233.61539
+        ],
+        "rotation": [
+          5.0282936,
+          1.6301376,
+          0.3228859
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3996,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -642.4361,
+          1154.4116,
+          -303.41208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8977888
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3997,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -700.5635,
+          1214.2354,
+          -233.77133
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3998,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -697.7998,
+          1207.8477,
+          -233.77133
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 3999,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -691.47284,
+          1205.5453,
+          -233.77133
+        ],
+        "rotation": [
+          4.712389,
+          2.2853982,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4000,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -21.57747,
+          1186.9727,
+          -173.085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4001,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -364.44162,
+          1254.8586,
+          -386.37158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 1.32
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4002,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -117.565956,
+          1154.9791,
+          -300.501
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2977877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4003,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -610.38367,
+          1128.096,
+          -307.81293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4004,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -378.234,
+          1245.8036,
+          -345.832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4005,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -376.1975,
+          1327.1129,
+          -336.9976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4006,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -748.4266,
+          1401.704,
+          -189.4978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5123895
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4007,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          133.58884,
+          1566.9277,
+          -127.45006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4008,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          335.56992,
+          1411.3043,
+          -364.27615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4009,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          387.46463,
+          1346.3462,
+          -355.15204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4010,
+        "id": "Furn_De_rm_Winerack",
+        "temporary": true,
+        "translation": [
+          96.6268,
+          1709.7289,
+          -306.13306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4011,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          433.04938,
+          1407.6338,
+          -364.27618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4012,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          317.73785,
+          1283.9277,
+          -364.27618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4013,
+        "id": "active_de_r_bed_06",
+        "temporary": true,
+        "translation": [
+          385.14877,
+          1638.1182,
+          -97.059265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4014,
+        "id": "de_r_closet_01",
+        "temporary": true,
+        "translation": [
+          650.33655,
+          1656.3845,
+          -48.224167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.98318636
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4015,
+        "id": "de_r_drawers_01",
+        "temporary": true,
+        "translation": [
+          712.2218,
+          1416.2484,
+          -79.32962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4016,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -120.07553,
+          1146.9281,
+          -47.41208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4017,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          525.05725,
+          1701.4501,
+          6.2825775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4018,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          681.0409,
+          1281.6266,
+          6.282593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4019,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -73.20092,
+          1649.6371,
+          -249.71742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4020,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          752.1207,
+          1410.0299,
+          67.356094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.71239
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4021,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          390.77097,
+          1371.8324,
+          -386.92853
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4022,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          428.09094,
+          1462.3757,
+          -129.79663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "scale": 1.4300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4023,
+        "id": "Furn_Planter_MH_01",
+        "temporary": true,
+        "translation": [
+          -377.80438,
+          651.95325,
+          -373.84952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4024,
+        "id": "flora_plant_08",
+        "temporary": true,
+        "translation": [
+          -371.43936,
+          648.1159,
+          -385.96805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4025,
+        "id": "flora_plant_07",
+        "temporary": true,
+        "translation": [
+          -339.77686,
+          575.2287,
+          -366.9613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4026,
+        "id": "flora_plant_06",
+        "temporary": true,
+        "translation": [
+          -330.64178,
+          614.551,
+          -372.4119
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4027,
+        "id": "flora_plant_05",
+        "temporary": true,
+        "translation": [
+          -371.0087,
+          704.39844,
+          -360.3293
+        ],
+        "rotation": [
+          6.1831856,
+          1.4901161e-08,
+          0.0
+        ],
+        "scale": 1.5200001,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4028,
+        "id": "flora_plant_05",
+        "temporary": true,
+        "translation": [
+          -376.71225,
+          571.94525,
+          -371.02518
+        ],
+        "rotation": [
+          6.0831857,
+          0.3,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4029,
+        "id": "flora_plant_06",
+        "temporary": true,
+        "translation": [
+          -408.87698,
+          600.4316,
+          -374.34225
+        ],
+        "rotation": [
+          0.2,
+          0.20000002,
+          0.0
+        ],
+        "scale": 1.6,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4030,
+        "id": "flora_sedge_01",
+        "temporary": true,
+        "translation": [
+          -411.38077,
+          678.31964,
+          -337.9501
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.58,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4031,
+        "id": "flora_plant_05",
+        "temporary": true,
+        "translation": [
+          -441.83823,
+          642.6154,
+          -379.3067
+        ],
+        "rotation": [
+          6.1831856,
+          1.4901161e-08,
+          1.2
+        ],
+        "scale": 1.5200001,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4032,
+        "id": "flora_plant_05",
+        "temporary": true,
+        "translation": [
+          -452.1388,
+          674.4264,
+          -372.83408
+        ],
+        "rotation": [
+          0.1,
+          0.3,
+          1.3000001
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4033,
+        "id": "flora_sedge_01",
+        "temporary": true,
+        "translation": [
+          -320.33264,
+          698.1676,
+          -349.46228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.36,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4034,
+        "id": "flora_plant_05",
+        "temporary": true,
+        "translation": [
+          -316.5931,
+          653.1279,
+          -363.34958
+        ],
+        "rotation": [
+          0.1,
+          5.983186,
+          0.4
+        ],
+        "scale": 1.21,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4035,
+        "id": "flora_plant_07",
+        "temporary": true,
+        "translation": [
+          -293.28748,
+          678.01355,
+          -364.78546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 0.76000005,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4036,
+        "id": "flora_plant_06",
+        "temporary": true,
+        "translation": [
+          -299.17087,
+          626.82245,
+          -387.57272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "scale": 1.2800001,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4037,
+        "id": "flora_sedge_01",
+        "temporary": true,
+        "translation": [
+          -361.10165,
+          608.4201,
+          -350.38727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4300001,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4038,
+        "id": "flora_plant_06",
+        "temporary": true,
+        "translation": [
+          -414.22284,
+          710.96545,
+          -375.95984
+        ],
+        "rotation": [
+          6.0831857,
+          0.09999999,
+          5.683186
+        ],
+        "scale": 1.6,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4039,
+        "id": "flora_plant_07",
+        "temporary": true,
+        "translation": [
+          -386.16498,
+          740.6339,
+          -366.2336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4040,
+        "id": "flora_plant_07",
+        "temporary": true,
+        "translation": [
+          -449.86276,
+          605.0303,
+          -364.87842
+        ],
+        "rotation": [
+          0.1,
+          0.10000002,
+          0.90000004
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4041,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -590.12787,
+          669.52277,
+          -383.91605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4042,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -355.19086,
+          402.79993,
+          -384.15063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4043,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -165.69049,
+          649.5802,
+          -383.91605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4044,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -357.57733,
+          869.37354,
+          -382.9107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4045,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -685.99286,
+          698.0228,
+          -336.79617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4046,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -687.2086,
+          571.1041,
+          -336.79617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4047,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -66.227234,
+          707.3236,
+          -336.79617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4048,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -87.44864,
+          582.1857,
+          -336.79617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4049,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -684.0058,
+          929.33356,
+          -247.1431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4050,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -667.9516,
+          351.8018,
+          -249.71739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4051,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -77.03456,
+          349.09497,
+          -249.7174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4052,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -76.749855,
+          928.11255,
+          -249.71739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4053,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -749.803,
+          637.0531,
+          -193.0286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5123895
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4054,
+        "id": "de_r_drawers_01",
+        "temporary": true,
+        "translation": [
+          -663.04553,
+          1133.7468,
+          -79.32965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.099999
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4055,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          -440.59158,
+          1284.9117,
+          -130.4075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 1.34
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4056,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -745.3205,
+          1168.3135,
+          74.436676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5415927
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4057,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -751.03845,
+          1387.2893,
+          76.45215
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          1.7415928
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4058,
+        "id": "Furn_De_r_Table_09",
+        "temporary": true,
+        "translation": [
+          98.54707,
+          1175.0206,
+          -103.310555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083186
+        ],
+        "scale": 0.85
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4059,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          109.146194,
+          1169.8284,
+          -60.691803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1269922
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4060,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          356.36655,
+          1714.2383,
+          -70.522285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6500009
+        ],
+        "scale": 0.98,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4061,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          420.30582,
+          1701.0696,
+          -70.206474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8500009
+        ],
+        "scale": 1.0300001,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4062,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          92.415405,
+          1162.4468,
+          -78.70915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831873
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4063,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -653.1525,
+          1109.9674,
+          -13.100491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.82699
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4064,
+        "id": "Expensive_shoes_Mournhold",
+        "temporary": true,
+        "translation": [
+          654.5465,
+          1219.6709,
+          -92.86948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4065,
+        "id": "expensive_shoes_03",
+        "temporary": true,
+        "translation": [
+          633.5266,
+          1197.3593,
+          -99.86805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000001
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4066,
+        "id": "expensive_shoes_02",
+        "temporary": true,
+        "translation": [
+          616.45306,
+          1170.0151,
+          -99.862816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4067,
+        "id": "expensive_shoes_01",
+        "temporary": true,
+        "translation": [
+          587.79865,
+          1136.2188,
+          -99.837524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683187
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4068,
+        "id": "Expensive_shirt_Mournhold",
+        "temporary": true,
+        "translation": [
+          598.8883,
+          1139.0697,
+          -52.221416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4069,
+        "id": "extravagant_shoes_01",
+        "temporary": true,
+        "translation": [
+          619.76526,
+          1168.1693,
+          -51.825752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4070,
+        "id": "extravagant_shoes_02",
+        "temporary": true,
+        "translation": [
+          643.9184,
+          1196.0336,
+          -51.765266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4071,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -430.0271,
+          1280.2274,
+          -95.584595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4072,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          421.39365,
+          1179.7007,
+          -123.477844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4073,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -387.43942,
+          1206.4916,
+          -80.969635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4074,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -469.622,
+          1205.9897,
+          -81.00569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000014
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4075,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          199.36516,
+          1142.991,
+          -79.98163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4076,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -435.94913,
+          1356.351,
+          -80.96442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4077,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -418.13605,
+          1292.0908,
+          -47.96738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.226991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4078,
+        "id": "expensive_shirt_03",
+        "temporary": true,
+        "translation": [
+          585.82996,
+          1129.2598,
+          -47.9748
+        ],
+        "rotation": [
+          0.1999999,
+          0.1,
+          2.0000002
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4079,
+        "id": "expensive_shirt_02",
+        "temporary": true,
+        "translation": [
+          654.729,
+          1205.7036,
+          -2.1957169
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4080,
+        "id": "exquisite_shirt_01",
+        "temporary": true,
+        "translation": [
+          635.72546,
+          1181.3455,
+          -1.4962273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000012
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4081,
+        "id": "extravagant_shirt_01",
+        "temporary": true,
+        "translation": [
+          616.36456,
+          1166.7379,
+          -1.4962273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4082,
+        "id": "extravagant_shirt_02",
+        "temporary": true,
+        "translation": [
+          579.2901,
+          1115.0652,
+          -51.787052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4083,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -381.0771,
+          1045.9583,
+          65.82851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.012388706
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4084,
+        "id": "de_r_chest_01_fcloth2",
+        "temporary": true,
+        "translation": [
+          339.37195,
+          1131.2361,
+          -105.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4085,
+        "id": "de_r_chest_01_gold2",
+        "temporary": true,
+        "translation": [
+          -147.359,
+          1697.224,
+          -361.3869
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4086,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          -678.44196,
+          1413.7439,
+          -127.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4087,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -588.70917,
+          1486.9155,
+          -3.6094952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8853977
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4088,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -607.5324,
+          1489.9419,
+          -17.52557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4089,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -625.3809,
+          1489.5195,
+          -6.680113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2123876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4090,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -622.3923,
+          1484.9135,
+          -10.941279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4091,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -631.76715,
+          1491.7952,
+          -10.941279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4092,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -645.3676,
+          1491.6633,
+          -10.941279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4093,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -662.7664,
+          1484.5616,
+          0.3501042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4094,
+        "id": "chest_small_01_ingred10",
+        "temporary": true,
+        "translation": [
+          -672.98926,
+          1147.657,
+          -24.359306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4095,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          712.94574,
+          1415.9539,
+          -29.09031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.88000005,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4096,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -157.48242,
+          1107.2006,
+          -91.224335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "scale": 0.74,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4097,
+        "id": "chest_small_02_silverwa",
+        "temporary": true,
+        "translation": [
+          -347.97156,
+          1237.5432,
+          -304.27515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3831868
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4098,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -380.09024,
+          1283.301,
+          -61.669373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6674289
+        ],
+        "scale": 0.65000004,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4099,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -87.6973,
+          1186.0441,
+          -289.76068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4100,
+        "id": "bk_AlchemistsFormulary",
+        "temporary": true,
+        "translation": [
+          -396.26788,
+          1266.2073,
+          -306.62372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4101,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -69.58157,
+          1224.4688,
+          -286.39862
+        ],
+        "rotation": [
+          1.5707964,
+          5.7072268,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4102,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -72.0092,
+          1210.3003,
+          -287.89865
+        ],
+        "rotation": [
+          1.5707964,
+          5.7072268,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4103,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -80.358185,
+          1208.7495,
+          -287.89865
+        ],
+        "rotation": [
+          1.5707964,
+          5.7072268,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4104,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -95.95124,
+          1195.6533,
+          -301.89813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4105,
+        "id": "bk_BlasphemousRevenants",
+        "temporary": true,
+        "translation": [
+          -126.506546,
+          1126.7765,
+          -339.72943
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4106,
+        "id": "bk_BlueBookOfRiddles",
+        "temporary": true,
+        "translation": [
+          -91.12873,
+          1187.9167,
+          -295.8911
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4107,
+        "id": "bk_BookDawnAndDusk",
+        "temporary": true,
+        "translation": [
+          -85.31538,
+          1192.4027,
+          -349.64877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4108,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          -68.80785,
+          1216.3645,
+          -286.39865
+        ],
+        "rotation": [
+          1.5707964,
+          5.7072268,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4109,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -81.756714,
+          1203.7354,
+          -251.60298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999996
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4110,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -78.65814,
+          1200.1215,
+          -239.5864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4111,
+        "id": "bk_BriefHistoryEmpire3_oh",
+        "temporary": true,
+        "translation": [
+          -76.06452,
+          1197.1276,
+          -233.3963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4112,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -78.96499,
+          1198.5795,
+          -245.59209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4113,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -126.73367,
+          1148.4827,
+          -288.89865
+        ],
+        "rotation": [
+          1.5707964,
+          5.7072268,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4114,
+        "id": "bk_Confessions",
+        "temporary": true,
+        "translation": [
+          -141.12814,
+          1113.5072,
+          -348.30264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4115,
+        "id": "bookskill_speechcraft2",
+        "temporary": true,
+        "translation": [
+          -129.57484,
+          1142.5122,
+          -288.79858
+        ],
+        "rotation": [
+          1.5707964,
+          5.7072268,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4116,
+        "id": "BookSkill_Alchemy1",
+        "temporary": true,
+        "translation": [
+          -142.04332,
+          1110.3749,
+          -250.65958
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4117,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -132.97752,
+          1133.9147,
+          -304.90186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831873
+        ],
+        "scale": 0.79,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4118,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -122.89178,
+          1157.8853,
+          -304.90186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483187
+        ],
+        "scale": 0.79,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4119,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -421.33176,
+          1231.477,
+          -292.1324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.226991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4120,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          559.4517,
+          1090.1503,
+          -339.8489
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2581868
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4121,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          678.93164,
+          1250.3286,
+          -348.67004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7581873
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4122,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          701.8119,
+          1201.1365,
+          -348.67004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7250003
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4123,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          679.45374,
+          1166.0791,
+          -357.8453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.250001
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4124,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          683.80054,
+          1110.3379,
+          -342.02972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7081876
+        ],
+        "scale": 1.34,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4125,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          682.21674,
+          1114.5852,
+          -374.6752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7081876
+        ],
+        "scale": 1.34,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4126,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          682.0225,
+          1112.4337,
+          -358.05228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6581874
+        ],
+        "scale": 1.34,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4127,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          622.2904,
+          1072.9747,
+          -347.4564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2331865
+        ],
+        "scale": 1.3000001,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4128,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          388.0486,
+          1347.8416,
+          -307.5384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4129,
+        "id": "de_r_chest_01_fcloth2",
+        "temporary": true,
+        "translation": [
+          65.614334,
+          1666.4686,
+          -101.41235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4130,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -86.69666,
+          1187.9747,
+          5.06222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999993
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4131,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -84.51506,
+          1201.3998,
+          5.06222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999993
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4132,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -87.65924,
+          1175.3606,
+          4.498614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999999
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4133,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -72.609146,
+          1195.8312,
+          12.393944
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9853984
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4134,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -396.68524,
+          1279.9388,
+          -58.99411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999999
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4135,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -75.47751,
+          1715.1389,
+          6.2825966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4136,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          221.9882,
+          1671.4436,
+          -351.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4137,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          254.00043,
+          1677.9034,
+          -287.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4138,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          307.33368,
+          1704.1207,
+          -348.3619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4139,
+        "id": "sack_small_(scale)00",
+        "temporary": true,
+        "translation": [
+          493.0833,
+          1669.5874,
+          -357.8453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4140,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          535.9556,
+          1682.9465,
+          -325.70377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4141,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          471.9527,
+          1711.8275,
+          -342.36426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4142,
+        "id": "Furn_De_rm_Winerack",
+        "temporary": true,
+        "translation": [
+          91.5447,
+          1112.1442,
+          -306.13303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4143,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          80.091866,
+          1226.1543,
+          -249.71739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4144,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          85.628746,
+          1583.7274,
+          -249.71739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4145,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          350.66333,
+          1108.2091,
+          -351.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4146,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          441.85364,
+          1114.2054,
+          -351.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4147,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          452.80722,
+          1104.1986,
+          -319.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4148,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -99.44049,
+          1185.417,
+          -50.03002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4149,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -113.865234,
+          1162.562,
+          -92.22031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4150,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -163.19986,
+          1092.5752,
+          -50.417107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4151,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -144.62592,
+          1107.5157,
+          -52.40813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4152,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -75.42848,
+          1203.8893,
+          -51.81294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4153,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -109.61604,
+          1155.7476,
+          -44.404045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4154,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -131.90317,
+          1122.2975,
+          -51.81294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4155,
+        "id": "misc_lw_platter",
+        "temporary": true,
+        "translation": [
+          -388.8134,
+          1278.3253,
+          -64.90762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "scale": 0.61,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4156,
+        "id": "misc_lw_cup",
+        "temporary": true,
+        "translation": [
+          -110.1815,
+          1158.1235,
+          7.105364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4157,
+        "id": "misc_lw_flask",
+        "temporary": true,
+        "translation": [
+          -119.47255,
+          1136.9999,
+          10.273486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4158,
+        "id": "misc_lw_bowl_chapel",
+        "temporary": true,
+        "translation": [
+          -77.818886,
+          1187.9318,
+          -92.53989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4159,
+        "id": "misc_lw_cup",
+        "temporary": true,
+        "translation": [
+          -132.42834,
+          1125.225,
+          7.105364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4160,
+        "id": "misc_lw_cup",
+        "temporary": true,
+        "translation": [
+          -145.37329,
+          1120.5187,
+          7.105364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4161,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          393.5462,
+          1378.6766,
+          -311.98215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4162,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          108.69156,
+          1102.8921,
+          -285.7048
+        ],
+        "rotation": [
+          1.5707964,
+          5.2831864,
+          2.1707964
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4163,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          424.8556,
+          1122.5155,
+          -304.14908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4164,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          94.68719,
+          1113.9878,
+          -323.066
+        ],
+        "rotation": [
+          1.5707964,
+          5.283185,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4165,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          108.687454,
+          1102.6019,
+          -337.1963
+        ],
+        "rotation": [
+          1.5707964,
+          5.383186,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4166,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          84.56187,
+          1130.5812,
+          -285.7073
+        ],
+        "rotation": [
+          1.5707964,
+          5.383186,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4167,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          92.9304,
+          1115.4075,
+          -274.0829
+        ],
+        "rotation": [
+          1.5707964,
+          5.2831855,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4168,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          84.39648,
+          1127.8253,
+          -258.9132
+        ],
+        "rotation": [
+          1.5707964,
+          5.113815,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4169,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          85.90445,
+          1690.5969,
+          -307.63092
+        ],
+        "rotation": [
+          1.5707964,
+          3.7999997,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4170,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          98.65958,
+          1706.2911,
+          -296.86932
+        ],
+        "rotation": [
+          1.5707964,
+          3.7,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4171,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          114.55556,
+          1714.2543,
+          -335.47678
+        ],
+        "rotation": [
+          1.5707964,
+          3.6999998,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4172,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          90.613144,
+          1689.8143,
+          -285.08087
+        ],
+        "rotation": [
+          1.5707964,
+          3.783187,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4173,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          126.27689,
+          1729.212,
+          -270.4675
+        ],
+        "rotation": [
+          1.5707964,
+          3.583188,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4174,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          115.83775,
+          1716.5784,
+          -260.8425
+        ],
+        "rotation": [
+          1.5707964,
+          3.9831872,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4175,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          86.812836,
+          1692.7905,
+          -337.0937
+        ],
+        "rotation": [
+          1.5707964,
+          3.8831878,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4176,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          85.32987,
+          1129.4238,
+          -359.38248
+        ],
+        "rotation": [
+          1.5707964,
+          5.399998,
+          0.0
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4177,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          83.49476,
+          1129.4634,
+          -311.56912
+        ],
+        "rotation": [
+          1.5707964,
+          5.3831854,
+          0.3
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4178,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          745.2548,
+          1412.868,
+          -191.15352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.824779
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4179,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          597.31604,
+          1567.6658,
+          -346.67722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.383187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4180,
+        "id": "flora_plant_02",
+        "temporary": true,
+        "translation": [
+          -693.1865,
+          1356.9545,
+          -86.04295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.83000004,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4181,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -699.8462,
+          1357.8641,
+          -127.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.85
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4182,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -322.00186,
+          1538.196,
+          -41.814995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4183,
+        "id": "Flora_plant_01",
+        "temporary": true,
+        "translation": [
+          -327.07828,
+          1534.5634,
+          -10.930343
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.84000003,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4184,
+        "id": "flora_plant_03",
+        "temporary": true,
+        "translation": [
+          -677.2407,
+          1412.1748,
+          -78.65129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.91,
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4185,
+        "id": "bk_Alen_note",
+        "temporary": true,
+        "translation": [
+          588.0024,
+          1646.3973,
+          -317.98358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000009
+        ],
+        "owner": "Ravani Llethan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4186,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          509.56082,
+          1279.5406,
+          111.37345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6391277e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4187,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          508.57614,
+          1535.5585,
+          111.654396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6391277e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4188,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -254.9461,
+          1276.6996,
+          111.72785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4189,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -510.62683,
+          1277.4899,
+          111.710236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4190,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -512.12396,
+          509.45023,
+          -144.67426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4191,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -256.443,
+          508.65997,
+          -144.65663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4192,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -511.87476,
+          1275.894,
+          -145.02821
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4193,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -256.19385,
+          1275.1038,
+          -145.0106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4194,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          515.84656,
+          1280.1484,
+          -144.0769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831869
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4195,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          515.3632,
+          1536.5192,
+          -144.05928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831869
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4196,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          260.57065,
+          385.63315,
+          -300.83527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Mournhold, Mansión Llethan",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 43
+    },
+    "points": [
+      {
+        "location": [
+          -387,
+          405,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -609,
+          409,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -136,
+          405,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -166,
+          657,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -591,
+          650,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -136,
+          873,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -378,
+          924,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -632,
+          877,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -355,
+          1112,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -551,
+          1204,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -358,
+          1406,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -625,
+          1377,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -647,
+          1536,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -537,
+          1661,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -183,
+          1193,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -131,
+          1415,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -145,
+          1599,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          85,
+          1408,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -247,
+          1657,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -127,
+          1531,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -113,
+          1400,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          78,
+          1401,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -399,
+          1447,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -205,
+          1243,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -336,
+          1119,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -554,
+          1138,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -639,
+          1282,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -573,
+          1405,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          244,
+          1518,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          250,
+          1671,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          279,
+          1201,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          548,
+          1608,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          543,
+          1214,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          409,
+          1375,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          634,
+          1419,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          184,
+          1193,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          412,
+          1220,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          666,
+          1451,
+          -383
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          163,
+          1582,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          396,
+          1640,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          398,
+          1490,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          601,
+          1172,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          511,
+          1310,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY/QUAIokWGkDP5sMwDMMwDMMsjx8KhLMg/AG6uaxZiPZT57ptokzbu3MTDfLHs4hGOS7sYixeYbe0Z29Yr04pEpZXLrk0/fBIQhgKH0iE6IIncOg50JnngDdf5+/Mm18CLiCQArGzHtckARbyTRm2z8jF3JyEreSbJt91mX9ix/keBLa5ZvaREgsLzV3MbCFL+c7MHvK7+U2zPLM8Wc6X89/nG8n3kNnNoqwLMxtZ7FmHMrue32KWaW5Zk28gwIENKgw="
+  }
+]

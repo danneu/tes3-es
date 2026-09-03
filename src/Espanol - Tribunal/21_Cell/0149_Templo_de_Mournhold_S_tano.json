@@ -1,0 +1,2577 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Templo de Mournhold: Sótano",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        86,
+        66,
+        58,
+        0
+      ],
+      "sunlight_color": [
+        26,
+        23,
+        21,
+        0
+      ],
+      "fog_color": [
+        36,
+        47,
+        49,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 1223,
+        "id": "Shunari Eye-Fly",
+        "temporary": false,
+        "translation": [
+          132.6538,
+          813.8221,
+          -110.45477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1224,
+        "id": "ordinator_mh_TBasement",
+        "temporary": false,
+        "translation": [
+          143.36603,
+          1016.0951,
+          -114.01809
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.383187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1225,
+        "id": "In_MH_door_02",
+        "temporary": false,
+        "translation": [
+          447.99982,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ],
+        "destination": {
+          "translation": [
+            2163.6328,
+            319.10056,
+            -418.71307
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.8000001
+          ],
+          "cell": "Templo de Mournhold: Salón de los Ministros"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1226,
+        "id": "In_MH_door_02",
+        "temporary": false,
+        "translation": [
+          -576.0,
+          -127.99957,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ],
+        "destination": {
+          "translation": [
+            2173.3599,
+            -282.5564,
+            -411.54123
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.0707965
+          ],
+          "cell": "Templo de Mournhold: Salón de los Ministros"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1227,
+        "id": "Ex_MH_sewer_trapdoor_01",
+        "temporary": false,
+        "translation": [
+          -17.866222,
+          1040.3739,
+          -127.99996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -255.23074,
+            -2782.626,
+            -159.6622
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1831868
+          ],
+          "cell": "Viejo Mournhold: Alcantarillado del Templo"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1228,
+        "id": "in_MH_hall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1229,
+        "id": "in_MH_doorjamb_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1230,
+        "id": "in_MH_stairs_01",
+        "temporary": true,
+        "translation": [
+          512.0001,
+          256.00027,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1231,
+        "id": "in_MH_hall_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          0.00036621094,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1232,
+        "id": "in_MH_doorjamb_02",
+        "temporary": true,
+        "translation": [
+          -512.00024,
+          -127.99963,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1233,
+        "id": "in_MH_stairs_01",
+        "temporary": true,
+        "translation": [
+          -511.99985,
+          256.0004,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1234,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -767.9999,
+          768.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1235,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          -511.99988,
+          512.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707961
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1236,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -255.99986,
+          512.00037,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1237,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          512.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1238,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          -255.99982,
+          768.00037,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1239,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          -511.99982,
+          768.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1240,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -768.0001,
+          1024.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1241,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1024.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1242,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          1280.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707971
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1243,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -255.99985,
+          1280.0002,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1244,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          -255.9999,
+          1024.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1245,
+        "id": "in_MH_int_column_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          896.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1246,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.00024414062,
+          1024.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1247,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.00018310547,
+          768.00037,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1248,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          512.0001,
+          512.00024,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707961
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1249,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          768.0001,
+          512.00024,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1250,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.00012,
+          512.0003,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1251,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          768.00024,
+          768.00024,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707961
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1252,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          512.00024,
+          768.00024,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1253,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          768.00024,
+          1024.0002,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707971
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1254,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.00012,
+          1280.0001,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707971
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1255,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          768.00037,
+          1280.0002,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1256,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          256.00012,
+          1024.0004,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1257,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          512.00024,
+          1024.0002,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1258,
+        "id": "in_MH_int_column_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          896.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1259,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          256.00018,
+          768.00024,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707961
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1260,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1261,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1262,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -498.40015,
+          1327.5582,
+          5.5396485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1263,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -212.06729,
+          469.426,
+          5.9419994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1264,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -783.4935,
+          468.1827,
+          5.5029125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1265,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          799.94995,
+          458.66296,
+          5.496553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1266,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          228.52382,
+          457.41968,
+          5.0574665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1267,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          540.7301,
+          1320.969,
+          5.0942097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1268,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          807.569,
+          664.2921,
+          -87.2684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1269,
+        "id": "sack_small_(scale)00",
+        "temporary": true,
+        "translation": [
+          764.72925,
+          644.4042,
+          -102.74945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1270,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          776.8308,
+          601.16003,
+          -70.6079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1271,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          797.01154,
+          518.3793,
+          -96.90411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.899999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1272,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          721.9626,
+          466.23248,
+          -96.90411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.899999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1273,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          677.4238,
+          1257.4303,
+          -93.57419
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4581857
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1274,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          730.944,
+          1266.3176,
+          -93.57419
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.42499778
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1275,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          789.6822,
+          1094.2876,
+          -102.74942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0500011
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1276,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          843.20996,
+          1078.1405,
+          -81.38266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.508184
+        ],
+        "scale": 1.34,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1277,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          838.6771,
+          1078.2035,
+          -119.57935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.508184
+        ],
+        "scale": 1.34,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1278,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          840.61273,
+          1077.243,
+          -102.95633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4581835
+        ],
+        "scale": 1.34,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1279,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          855.7452,
+          1007.2721,
+          -92.13437
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.03318505
+        ],
+        "scale": 1.3000001,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1280,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          816.966,
+          954.92786,
+          -84.75305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0581849
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1281,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          733.5325,
+          702.5571,
+          -96.90408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1282,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          672.1503,
+          770.2616,
+          -96.904144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1283,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          689.77106,
+          742.76575,
+          -32.90412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1284,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          731.4734,
+          688.59033,
+          -45.222412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1285,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          801.62683,
+          761.4619,
+          -96.90411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999986
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1286,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          602.95154,
+          1297.0988,
+          -96.90411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1287,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          265.8556,
+          775.8392,
+          -96.90408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1288,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          233.67279,
+          748.82623,
+          -32.90412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999985
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1289,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          202.66327,
+          709.8218,
+          -96.90411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1290,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          347.37112,
+          495.21597,
+          -97.81421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1291,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          285.98944,
+          562.9209,
+          -101.4523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1292,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          303.61,
+          535.425,
+          -37.45234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1293,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          255.89392,
+          644.1076,
+          -99.39569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1294,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          286.9997,
+          542.6357,
+          26.547665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1295,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          204.70728,
+          569.35046,
+          -99.39566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1296,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          260.85736,
+          485.5022,
+          -101.87387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1297,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -273.5292,
+          1202.3011,
+          -32.904182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1298,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -236.41216,
+          1141.9519,
+          -96.904144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1299,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          54.422607,
+          752.713,
+          -95.32266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1300,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -30.922867,
+          720.0359,
+          -98.960724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1301,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          1.0893531,
+          726.4957,
+          -34.96073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1302,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          525.62836,
+          1254.4724,
+          -98.960724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1303,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          523.437,
+          1273.2659,
+          -51.109833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1304,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          471.31238,
+          1327.9668,
+          -98.960724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1305,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          325.15372,
+          1334.2583,
+          -89.32504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1306,
+        "id": "sack_small_(scale)00",
+        "temporary": true,
+        "translation": [
+          346.28427,
+          1292.0181,
+          -104.80606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1307,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          389.1566,
+          1305.3774,
+          -72.66451
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1308,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -385.32846,
+          1273.1896,
+          -97.108765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1309,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -313.3563,
+          1301.2518,
+          -33.108803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2168121
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1310,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -311.8253,
+          1333.8734,
+          -97.108795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8168126
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1311,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -300.9174,
+          1243.139,
+          -97.108765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8168126
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1312,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          -807.11224,
+          1232.132,
+          -87.2684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5999985
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1313,
+        "id": "sack_small_(scale)00",
+        "temporary": true,
+        "translation": [
+          -764.0587,
+          1212.7103,
+          -102.74945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5999985
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1314,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -739.2417,
+          1250.1353,
+          -70.6079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5999985
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1315,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -689.78406,
+          1319.5175,
+          -96.90411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6168119
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1316,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -601.26404,
+          1296.8054,
+          -96.90408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6168119
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1317,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -787.6775,
+          1151.0891,
+          -96.90408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.199999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1318,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -798.79456,
+          1060.3807,
+          -96.904144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.199999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1319,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -789.5033,
+          1091.6886,
+          -32.90412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5999985
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1320,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          -775.7615,
+          1158.6599,
+          -45.222412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1321,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -712.90765,
+          1101.7166,
+          -96.90411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1322,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -658.5916,
+          1028.2223,
+          -96.90411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1323,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -693.2553,
+          1070.7468,
+          -24.930126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60818505
+        ],
+        "scale": 1.34
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1324,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -696.1218,
+          1067.2351,
+          -58.021423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60818505
+        ],
+        "scale": 1.34,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1325,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -694.16656,
+          1068.1545,
+          -41.398445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55818486
+        ],
+        "scale": 1.34,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1326,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -812.9915,
+          858.6491,
+          -92.84442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1327,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -795.29584,
+          768.9915,
+          -96.48248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1328,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -796.22076,
+          801.6359,
+          -32.48252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1329,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -811.3592,
+          683.9091,
+          -94.4259
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1330,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -794.7403,
+          695.26166,
+          -30.425972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1331,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -728.9603,
+          721.581,
+          -94.42587
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1332,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -733.85114,
+          822.37494,
+          -96.90408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1333,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -213.57393,
+          584.9657,
+          -93.57419
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1581864
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1334,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -290.46094,
+          1057.2926,
+          -93.57419
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1249986
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1335,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -245.9017,
+          507.164,
+          -102.74945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6500015
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1336,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -263.60492,
+          454.1299,
+          -86.741974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1081848
+        ],
+        "scale": 1.34,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1337,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -263.40997,
+          458.65884,
+          -119.83326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1081848
+        ],
+        "scale": 1.34,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1338,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -264.42633,
+          456.75223,
+          -103.2103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0581846
+        ],
+        "scale": 1.34,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1339,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -334.6807,
+          418.18665,
+          -92.360535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6331851
+        ],
+        "scale": 1.3000001,
+        "owner": "miner arobar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1340,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -768.2913,
+          533.6824,
+          -84.75305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.658186
+        ],
+        "owner": "briras tyravel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1341,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          -201.89249,
+          1045.4194,
+          -96.08405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.29999965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1342,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -293.8909,
+          1239.0255,
+          29.711597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999886
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1343,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -122.49901,
+          1052.3682,
+          -96.08408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.29999965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1344,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          233.02754,
+          1273.3069,
+          -96.99418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1345,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          232.55775,
+          1181.9208,
+          -100.63227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1346,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          238.1369,
+          1214.098,
+          -36.632298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1347,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          199.91142,
+          1101.7258,
+          -98.57566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1348,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          218.45422,
+          1109.5502,
+          -34.57575
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1349,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          288.15182,
+          1122.2764,
+          -98.57563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1350,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          303.38348,
+          1222.0328,
+          -101.05384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1351,
+        "id": "orange light",
+        "temporary": true,
+        "translation": [
+          -548.2596,
+          922.2683,
+          344.56174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1352,
+        "id": "orange light",
+        "temporary": true,
+        "translation": [
+          578.09326,
+          1036.6194,
+          341.30542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1353,
+        "id": "orange light",
+        "temporary": true,
+        "translation": [
+          22.599731,
+          615.9886,
+          298.83102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1354,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -10.990636,
+          1106.5719,
+          81.66068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1355,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -8.793497,
+          1103.0924,
+          100.97338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1356,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -388.391,
+          839.0698,
+          62.815056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1357,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          379.9796,
+          836.441,
+          64.593094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 1358,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -17.770737,
+          -147.68979,
+          -47.99994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000001
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Templo de Mournhold: Sótano",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 27
+    },
+    "points": [
+      {
+        "location": [
+          -684,
+          555,
+          -105
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -629,
+          716,
+          -120
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -689,
+          909,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -515,
+          174,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -516,
+          404,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -473,
+          743,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -423,
+          1087,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -487,
+          1288,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -315,
+          582,
+          -95
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -216,
+          772,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -263,
+          954,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          206,
+          863,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          129,
+          997,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          324,
+          1021,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          503,
+          176,
+          8
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          516,
+          423,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          363,
+          706,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          526,
+          1018,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          674,
+          571,
+          -65
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          670,
+          902,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          740,
+          1020,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          697,
+          1168,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -518,
+          -67,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -615,
+          1137,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          412,
+          1161,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          508,
+          -65,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          527,
+          751,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYdQQAIkcQFWCpzgEwDMMwbJX+BimbulaujCKDpH+IW2h5Lhl8+WuU5sqTIzdc8MLdcdwojBcnWmKYE1/tDPCDJgSuVPbz9EMhIGCicZYPgwjM5TtnNpEsq/JNk7e2NvMl9mQ2yeJvbiHfMbN2zrNGbKaHmJzXhmm+ZXPDmc/HOpcNyXLK7/zG5porBme9MjsAJQ=="
+  }
+]

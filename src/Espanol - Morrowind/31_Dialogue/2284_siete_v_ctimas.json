@@ -1,0 +1,91 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "siete víctimas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12528203581531321491",
+    "prev_id": "",
+    "next_id": "76026875168720375",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los dos Ordenanzas fueron encontrados muertos cerca de la víctima en el Complejo Hlaalu, y creemos que fortuitamente interrumpieron al asesino en mitad de su trabajo. Ambos tenían la garganta rajada con una daga. El que ningún Ordenanza hubiera sacado su arma es extremadamente preocupante. Denota que el asesino posee un extraordinario sigilo o que es un hechicero muy poderoso. Eso es todo lo que sabemos de las víctimas. Y no hay mucha información de testigos, tampoco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Elam Andas; Journal town_Vivec < 50; CHOICE 1; \r\nJournal town_Vivec 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "76026875168720375",
+    "prev_id": "12528203581531321491",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ninguna de las cinco víctimas extranjeros llevaba en Vvardenfell más de una semana. Encontraron dos en los corredores del Cuartel Extranjero, otro en el Ala del Canal del Cuartel Extranjero, otro en los pasillos del Complejo Hlaalu y otro en el agua cerca del Coliseo. Todos iban armados. Sólo uno, un mago, parece haber ofrecido resistencia. Todos tenían la garganta rajada con una daga. Hasta que asesinaron a los Ordenanzas, pensábamos que podría ser un fanático anti-Imperial. Y aún podría serlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Elam Andas; Journal town_Vivec < 50; \r\nChoice \"Continúa.\" 1"
+  }
+]

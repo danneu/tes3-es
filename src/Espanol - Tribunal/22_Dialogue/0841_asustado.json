@@ -1,0 +1,320 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "asustado",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24485218112002724345",
+    "prev_id": "",
+    "next_id": "22541272205309343",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Olvyne Dobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿De verdad piensas eso? No me gusta formar parte de este asunto. Pero si crees que irá bien, quizá tengas razón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22541272205309343",
+    "prev_id": "24485218112002724345",
+    "next_id": "15928189232857727997",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Olvyne Dobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes razón, sé que tienes razón. Tengo que dejar de ser tan cobarde, y asumir mi responsabilidad en todo esto. Se me ha ido de las manos. Veré si puedo hablar con Felvan después de que te hayas ido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal MS_Warlords_a 30\r\nStartScript Warlord_aScript"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15928189232857727997",
+    "prev_id": "22541272205309343",
+    "next_id": "185739022199165880",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Olvyne Dobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Felvan te dijo eso? Quiero decir, no hablamos mucho porque a Dovor no le gusta, pero así es como me siento yo también. Odio haberme involucrado en todo esto. No creí que pudiera solucionarlo. Esto es horrible. ¿Que debería hacer, %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Warlords_a",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice:  \"Entrégate. Sal de este entuerto antes de que se ponga peor.\"  3   \"Relájate, todo irá bien.\"  4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185739022199165880",
+    "prev_id": "15928189232857727997",
+    "next_id": "29381228983238319941",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sigo pensando en ello, %PCName. Dame un poco de tiempo, ¿de acuerdo? Pensar es duro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Warlords_a",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29381228983238319941",
+    "prev_id": "185739022199165880",
+    "next_id": "33683712233101177",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo sé, lo sé. Estoy pensando en que es lo correcto. No sé si puedo. Quiero decir, sería yo contra los otros dos.  No quiero jugar con esa desventaja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Warlords_a",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "33683712233101177",
+    "prev_id": "29381228983238319941",
+    "next_id": "258672057281412611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Eso crees? No quiero causar más problemas.  Sólo quiero que todo termine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "258672057281412611",
+    "prev_id": "33683712233101177",
+    "next_id": "25224297942942128040",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, quizá tengas razón. Aunque no sé si puedo resistir un enfrentamiento con él. Es terriblemente duro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_Warlords_a 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25224297942942128040",
+    "prev_id": "258672057281412611",
+    "next_id": "1420627907170486255",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, no me gusta dónde está yendo esto. Quiero decir, cuando Dovor habla todo tiene sentido, pero cuando pienso en ello yo solo todo se enmaraña. Si haces daño a la gente, ¿no te convierte eso en alguien tan \"malo\" como a la gente \"mala\" a la que se lo haces? Quiero salir de aquí, pero tengo miedo de Dovor. ¿Qué debería hacer?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Warlords_a",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice:  \"Entrégate a las autoridades. Es lo único que puedes hacer.\" 1  \"No te preocupes, tengo la seguridad de que todo irá bien.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1420627907170486255",
+    "prev_id": "25224297942942128040",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Felvan Ienith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, pero no le cuente a Dovor que he dicho nada. ¿Todo este asunto es por su dinero? Bueno... no es del todo cierto. Quiero decir, es listo, fuerte y demás, pero hizo algunas cosas malas para conseguirlo. Yo le ayudé a tomar algo de la gente. Y, bueno, les hizo daño. Mucho. Así que como dije, estoy un poco asustado a veces.",
+    "filters": [],
+    "script_text": "Journal MS_Warlords_a 10"
+  }
+]

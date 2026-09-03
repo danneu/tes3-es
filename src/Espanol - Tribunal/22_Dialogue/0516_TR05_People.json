@@ -1,0 +1,130 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "TR05_People",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9731310422746624085",
+    "prev_id": "",
+    "next_id": "2968921097152038583",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla con la Gente",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2968921097152038583",
+    "prev_id": "9731310422746624085",
+    "next_id": "2247527592445316635",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 1,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienius Delitian, El Capitán de la Guardia de Helseth, quiere saber la fuente de los rumores sobre muerte del Rey Llethan. Tendré que hablar con la gente y ganar su confianza, a ver si hablan sobre la muerte del Rey Llethan.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2247527592445316635",
+    "prev_id": "2968921097152038583",
+    "next_id": "459523579220686675",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Alguien me ha dicho que lleyese en \"La Lengua Común\" que Helseth envenenó a mucha gente en el oeste. Parece que Helseth envenenó a Athyn Llethan. Debo reportar esto a Tienius Delitian.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "459523579220686675",
+    "prev_id": "2247527592445316635",
+    "next_id": "16724327111460330063",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Le dije a Tienius Delitian que la posible fuente de los rumores acerca de la muerte del Rey Llethan era un periódico llamado \"La Lengua Común\".",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16724327111460330063",
+    "prev_id": "459523579220686675",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 110,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Le dí a Tienius Delitian una copia de \"La Lengua Común\", una posible fuente de rumores acerca de la muerte del Rey Llethan. Tienius Delitian parecía satisfecho con mi trabajo. Mencionará mi lealtad y servicios al Rey Helseth, y me dijo que podría darme más trabajo en un futuro.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  }
+]

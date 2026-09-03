@@ -1,0 +1,850 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Gnaar Mok, Choza de Jerian Dolbanitte",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        2630944,
+        1061158912
+      ]
+    },
+    "water_height": 14850.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        32,
+        37,
+        40,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 67170,
+        "id": "jerian dolbanitte",
+        "temporary": false,
+        "translation": [
+          4120.377,
+          4214.943,
+          15009.32
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67171,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          3932.104,
+          3928.675,
+          15072.971
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            -60053.938,
+            27022.174,
+            300.78976
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1831849
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67172,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          4261.746,
+          4125.449,
+          15027.354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.512388
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67173,
+        "id": "light_de_lantern_05_200_S",
+        "temporary": true,
+        "translation": [
+          4319.999,
+          4194.289,
+          15139.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67174,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          4063.739,
+          3973.577,
+          15020.058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67175,
+        "id": "barrel_01_random_pos",
+        "temporary": true,
+        "translation": [
+          4237.726,
+          3971.217,
+          15016.136
+        ],
+        "rotation": [
+          4.712389,
+          2.3561945,
+          5.497787
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67176,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          4313.365,
+          3970.1277,
+          15052.709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67177,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          3869.4778,
+          4225.164,
+          15052.274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67178,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          3907.389,
+          4183.479,
+          15067.487
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831857
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67179,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          3931.4302,
+          4186.92,
+          15065.038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67180,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          3855.71,
+          3970.7388,
+          15006.067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831866
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67181,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          3842.695,
+          3995.8186,
+          15039.111
+        ],
+        "rotation": [
+          0.0,
+          0.2999999,
+          0.0
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67182,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          3963.4324,
+          4186.327,
+          15058.112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67183,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          3902.902,
+          4149.08,
+          15052.39
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831855
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67184,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          3973.268,
+          4174.584,
+          15053.102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67185,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          3939.2021,
+          4161.17,
+          15052.787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67186,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          3974.0085,
+          4173.8774,
+          15055.907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67187,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          3987.52,
+          4182.6514,
+          15052.112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67188,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          3923.6746,
+          4158.14,
+          15051.334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831856
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67189,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          3958.6406,
+          4170.7896,
+          15051.714
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          4.3831854
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67190,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          3885.9531,
+          4140.746,
+          15051.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831856
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67191,
+        "id": "light_de_lantern_10_128_Static",
+        "temporary": true,
+        "translation": [
+          3922.66,
+          4032.5454,
+          15206.513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67192,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          3869.2917,
+          4224.41,
+          15092.926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831875
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67193,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          3842.6,
+          4060.1812,
+          15015.819
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183186
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67194,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          3852.143,
+          4028.8662,
+          15013.585
+        ],
+        "rotation": [
+          0.0,
+          0.4,
+          3.483186
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67195,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          3868.841,
+          4064.7798,
+          15008.743
+        ],
+        "rotation": [
+          0.0,
+          0.70000005,
+          3.1831853
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67196,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4242.263,
+          4233.886,
+          14995.157
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67197,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4211.7817,
+          4238.279,
+          15002.189
+        ],
+        "rotation": [
+          0.0,
+          0.3,
+          0.0
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67198,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          4080.1028,
+          3962.9968,
+          15068.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67199,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          4060.462,
+          3987.444,
+          15053.083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7838001
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67200,
+        "id": "In_De_Shack_04",
+        "temporary": true,
+        "translation": [
+          4096.0,
+          4096.0,
+          15104.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67201,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          3936.8179,
+          4179.13,
+          15018.258
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8977876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67202,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3987.998,
+          4139.196,
+          15007.692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67203,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          3922.35,
+          4107.289,
+          15006.801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67204,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4315.9106,
+          4199.1914,
+          15159.285
+        ],
+        "rotation": [
+          0.1,
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67205,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          4311.0522,
+          4048.2334,
+          15183.844
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67206,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          3912.943,
+          4025.88,
+          15212.926
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67207,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4005.6702,
+          4156.923,
+          15186.621
+        ],
+        "rotation": [
+          0.1,
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67208,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3898.0505,
+          4462.9277,
+          15068.698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67209,
+        "id": "light_com_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          3989.6736,
+          4216.619,
+          15086.247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 1130102784,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67210,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          4248.0674,
+          4189.842,
+          15031.197
+        ],
+        "rotation": [
+          6.0831857,
+          6.1831856,
+          1.5
+        ],
+        "owner": "jerian dolbanitte",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67211,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          4230.281,
+          4170.7314,
+          14966.377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Gnaar Mok, Choza de Jerian Dolbanitte",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          4108,
+          4168,
+          14987
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4165,
+          4055,
+          14987
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3954,
+          4011,
+          14988
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYhQAAUAQAAAACAAAAAQABABtAAg=="
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Aldmeris",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1005424931737131547",
+    "prev_id": "",
+    "next_id": "209182738170817653",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Aldmeris es el lenguaje élfico original, aún hablado como primer idioma entre las comunidades Élficas aisladas, y hablado y escrito por todos los Elfos educados, y es el lenguaje de las artes Élficas. La raíz '-mer' es análoga a la raíz '-hombre' o '-hombres' en el lenguaje humano; de ese modo, los Elfos son mer como los Humanos son hombres.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant;;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "209182738170817653",
+    "prev_id": "1005424931737131547",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Aldmeris es el lenguaje élfico original, aún hablado como primer idioma entre las comunidades Élficas aisladas, y hablado y escrito por todos los Elfos educados, y es el lenguaje de las artes Élficas. La raíz '-mer' es análoga a la raíz '-hombre' o '-hombres' en el lenguaje humano; de ese modo, los Elfos son mer como los Humanos son hombres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant;;"
+  }
+]

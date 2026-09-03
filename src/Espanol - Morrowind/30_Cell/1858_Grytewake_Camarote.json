@@ -1,0 +1,451 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Grytewake, Camarote",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        2631703,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        28,
+        43,
+        43,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 70472,
+        "id": "bedrir",
+        "temporary": false,
+        "translation": [
+          -0.21862614,
+          -97.10145,
+          -161.25215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70473,
+        "id": "in_de_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          -123.639,
+          -356.465,
+          -113.887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            -53994.176,
+            -45450.156,
+            203.71902
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.4838243
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70474,
+        "id": "In_DE_shipcabin",
+        "temporary": true,
+        "translation": [
+          8.0,
+          -8.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70475,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -149.7049,
+          -68.12599,
+          -104.68596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "bedrir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70476,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -134.51224,
+          -80.03304,
+          -95.95211
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bedrir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70477,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -113.168144,
+          -2.5144205,
+          -131.13281
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70478,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -95.66713,
+          -60.86658,
+          -109.184586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bedrir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70479,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -83.610985,
+          -64.74741,
+          -109.06344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bedrir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70480,
+        "id": "text_paper_roll_01",
+        "temporary": true,
+        "translation": [
+          -35.678036,
+          70.1151,
+          -34.02771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ],
+        "owner": "bedrir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70481,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          -45.078693,
+          -300.58896,
+          -12.378906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70482,
+        "id": "furn_com_p_shelf_03",
+        "temporary": true,
+        "translation": [
+          12.1640005,
+          73.524345,
+          -51.912468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.13
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70483,
+        "id": "light_com_candle_10",
+        "temporary": true,
+        "translation": [
+          44.27412,
+          66.413765,
+          -24.795286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70484,
+        "id": "light_com_candle_03",
+        "temporary": true,
+        "translation": [
+          -115.06765,
+          -80.21736,
+          -103.46666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70485,
+        "id": "active_com_bed_02",
+        "temporary": true,
+        "translation": [
+          93.802216,
+          -243.40985,
+          -143.4248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70486,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          17.576778,
+          -316.7703,
+          -152.14258
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70487,
+        "id": "light_de_candle_04",
+        "temporary": true,
+        "translation": [
+          22.714651,
+          -315.42963,
+          -110.15234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70488,
+        "id": "chest_small_01_pos",
+        "temporary": true,
+        "translation": [
+          49.6647,
+          -235.84691,
+          -168.42456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ],
+        "owner": "bedrir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70489,
+        "id": "Com_Chest_11_clothing",
+        "temporary": true,
+        "translation": [
+          107.40265,
+          -122.43382,
+          -159.5273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2539816
+        ],
+        "scale": 0.95000005,
+        "owner": "bedrir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70490,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -113.804016,
+          -61.563396,
+          -143.03836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70491,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -451.51804,
+          -354.4842,
+          -94.72453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70492,
+        "id": "de_r_chest_01_gold1",
+        "temporary": true,
+        "translation": [
+          -43.227,
+          30.444,
+          -153.242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.10145
+        ],
+        "scale": 0.95000005,
+        "owner": "bedrir",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70493,
+        "id": "bookskill_unarmored2",
+        "temporary": true,
+        "translation": [
+          4.898613,
+          71.27626,
+          -22.082233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6931844
+        ],
+        "owner": "bedrir",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 70494,
+        "id": "BookSkill_Medium Armor3",
+        "temporary": true,
+        "translation": [
+          3.3064563,
+          70.34746,
+          -29.721264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.693183
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,169 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Cuartel Extranjero",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        4,
+        -10
+      ]
+    },
+    "region": "Ascadian Isles Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 186501,
+        "id": "ex_vivec_grate_01",
+        "temporary": false,
+        "translation": [
+          33308.938,
+          -77937.58,
+          -247.164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.132866
+        ],
+        "destination": {
+          "translation": [
+            6137.938,
+            550.8951,
+            -114.31003
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Cuartel Extranjero, Planta Subterránea"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 186536,
+        "id": "ex_vivec_grate_01",
+        "temporary": false,
+        "translation": [
+          33314.457,
+          -81627.63,
+          -250.88168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.132866
+        ],
+        "destination": {
+          "translation": [
+            2003.2921,
+            533.68695,
+            -132.21495
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Cuartel Extranjero, Planta Subterránea"
+        }
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Cuartel Extranjero",
+    "data": {
+      "grid": [
+        4,
+        -10
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          3279,
+          7594,
+          99
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2949,
+          7462,
+          86
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3059,
+          7272,
+          85
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3195,
+          7016,
+          86
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2803,
+          7181,
+          209
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2526,
+          7211,
+          -154
+        ],
+        "auto_generated": 1,
+        "connection_count": 0
+      },
+      {
+        "location": [
+          2516,
+          7077,
+          208
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2103,
+          6929,
+          207
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYLQEAyAwAAAABAAIDAAAABAIAAAAGBwAAAAYAAAAEACDrmVlfMhsAHA=="
+  }
+]

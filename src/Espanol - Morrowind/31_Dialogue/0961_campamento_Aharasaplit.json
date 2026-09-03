@@ -1,0 +1,92 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "campamento Aharasaplit",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26654179552308025531",
+    "prev_id": "",
+    "next_id": "12592859164432555",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hjoldir",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Aharasaplit es un campamento proscrito Ashlander en una playa de la costa suroeste de la isla Sheogorad. El campamento se encuentra al suroeste del pueblo de Dagon Fel. Varios senderos llevan cerca del lugar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12592859164432555",
+    "prev_id": "26654179552308025531",
+    "next_id": "485134112932515233",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "heifnir",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Aharasaplit es un campamento proscrito Ashlander en una playa de la costa suroeste de la isla Sheogorad. El campamento se encuentra al suroeste del pueblo de Dagon Fel. Puedes llegar allí tomando uno de los diversos senderos que conducen al lugar.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "485134112932515233",
+    "prev_id": "12592859164432555",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel, El Fin del Mundo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Aharasaplit es un campamento proscrito Ashlander en una playa de la costa suroeste de la isla Sheogorad. El campamento se encuentra al suroeste del pueblo de Dagon Fel. Varios senderos llegan cerca del lugar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,794 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Casa de Sjorvar Boca-de-Caballo",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2896191,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        39,
+        35,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        63,
+        49,
+        44,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 52278,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          -122.234,
+          108.936,
+          1344.884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            -40275.336,
+            34884.87,
+            1309.4453
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5249999
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52279,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          170.78656,
+          159.66167,
+          1299.8123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0623884
+        ],
+        "owner_faction": "Blades",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52280,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          266.75134,
+          374.1007,
+          1421.6544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52281,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          10.090752,
+          153.06511,
+          1291.4916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52282,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -116.258644,
+          391.04016,
+          1341.481
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52283,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -177.47754,
+          390.81696,
+          1341.303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831858
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52284,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -152.20453,
+          395.88174,
+          1336.9514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52285,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -197.9383,
+          150.22697,
+          1277.9807
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831866
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52286,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -210.16513,
+          175.5099,
+          1310.6676
+        ],
+        "rotation": [
+          0.0,
+          0.2999999,
+          0.0
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52287,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          -133.97327,
+          399.78674,
+          1329.6332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52288,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -134.82144,
+          374.88303,
+          1325.247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52289,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -95.593025,
+          375.38196,
+          1327.8206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52290,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -77.301254,
+          380.81775,
+          1323.5613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8081856
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52291,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -105.43445,
+          376.48654,
+          1323.5256
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          4.3831854
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52292,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -211.04816,
+          239.66936,
+          1287.7327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183186
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52293,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -203.89273,
+          208.55946,
+          1285.0186
+        ],
+        "rotation": [
+          0.1,
+          0.4,
+          3.7831857
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52294,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -185.30719,
+          244.65251,
+          1280.5914
+        ],
+        "rotation": [
+          0.0,
+          0.70000005,
+          3.1831853
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52295,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          188.61493,
+          413.37442,
+          1266.837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52296,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          19.46,
+          143.3161,
+          1340.3926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52297,
+        "id": "In_De_Shack_04",
+        "temporary": true,
+        "translation": [
+          42.351734,
+          275.4882,
+          1375.9133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52298,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          -126.19734,
+          390.17212,
+          1290.1711
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.014603138
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52299,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -1.2973931,
+          396.0721,
+          1279.6057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.733186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52300,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -141.18068,
+          329.55737,
+          1278.7141
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52301,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          262.2624,
+          378.6796,
+          1442.6002
+        ],
+        "rotation": [
+          0.1,
+          0.1,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52302,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          257.404,
+          227.7216,
+          1455.7571
+        ],
+        "rotation": [
+          0.2,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52303,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          6.503063,
+          158.18416,
+          1339.1614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1500001
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52304,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          18.978378,
+          156.52301,
+          1339.47
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.508185
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52305,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          243.8519,
+          409.57965,
+          1316.1373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52306,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          270.44754,
+          349.0078,
+          1316.9675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.375
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52307,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          222.26703,
+          375.82617,
+          1283.5524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52308,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          231.50778,
+          340.67657,
+          1280.2516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.225
+        ],
+        "scale": 0.85,
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52309,
+        "id": "common_shirt_01",
+        "temporary": true,
+        "translation": [
+          213.01079,
+          186.84962,
+          1260.3525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7250001
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52310,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -64.47573,
+          -183.30998,
+          1339.4828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52311,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          159.671,
+          417.431,
+          1274.103
+        ],
+        "rotation": [
+          0.0,
+          0.30019662,
+          0.0
+        ],
+        "owner": "sjorvar horse-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52312,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -60.05156,
+          414.45557,
+          1339.3904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52313,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -97.87822,
+          411.31113,
+          1339.3904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0081854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52314,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -77.68545,
+          406.10788,
+          1339.3904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52315,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          241.07617,
+          162.68098,
+          1305.1688
+        ],
+        "rotation": [
+          0.0,
+          0.4,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 52316,
+        "id": "de_p_chest_02_pos4",
+        "temporary": true,
+        "translation": [
+          269.474,
+          267.079,
+          1277.809
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "lock_level": 35,
+        "trap": "trap_frost00"
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Casa de Sjorvar Boca-de-Caballo",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          152,
+          293,
+          1259
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -109,
+          185,
+          1256
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          14,
+          287,
+          1261
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYjQAASAQAAAACAQAAAAIAIIAzpwU="
+  }
+]

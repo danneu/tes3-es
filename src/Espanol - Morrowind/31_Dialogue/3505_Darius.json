@@ -1,0 +1,200 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Darius",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "920322872619313117",
+    "prev_id": "",
+    "next_id": "100492979914133816",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Él desempeña su papel en la ciudad, y mejor mantener sus manos fuera de mis negocios.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "100492979914133816",
+    "prev_id": "920322872619313117",
+    "next_id": "2173453091911826",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chaplain ogrul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Darius es el Comandante de la Guarnición de la Legión Calavera aquí. No es fácil mantener la paz entre los soldados humanos y orcos, pero es un elogio a su reputación y liderazgo que mantenga la guarnición con la moral alta y la unidad de fuerza.",
+    "filters": [],
+    "script_text": ";Gnisis;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2173453091911826",
+    "prev_id": "100492979914133816",
+    "next_id": "336127030179611788",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "widow vabdas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Darius es uno que quiere las tierras de mi esposo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "336127030179611788",
+    "prev_id": "2173453091911826",
+    "next_id": "16433107231225512446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me hablas a mí. ¿Qué quieres saber?",
+    "filters": [],
+    "script_text": "moddisposition -1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16433107231225512446",
+    "prev_id": "336127030179611788",
+    "next_id": "89226864240469501",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis, Tienda de Madach",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está aquí, mira en su oficina, en el nivel inferior.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "89226864240469501",
+    "prev_id": "16433107231225512446",
+    "next_id": "16120119102497229078",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Darius es nuestro Comandante de la Legión Imperial aquí en la Guarnición de la Legión Calavera. Puedes encontrarle bajando las escaleras, en la Tienda de Madach.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16120119102497229078",
+    "prev_id": "89226864240469501",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Darius es el Comandante de la Guarnición de la Legión Calavera aquí. No puede ser fácil mantener la paz entre sus soldados humanos y orcos, pero todos sus hombres hablan bien de él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Gnisis;"
+  }
+]

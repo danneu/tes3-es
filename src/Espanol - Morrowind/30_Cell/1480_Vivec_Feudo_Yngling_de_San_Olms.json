@@ -1,0 +1,2797 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Feudo Yngling de San Olms",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 19242,
+        "id": "star",
+        "temporary": false,
+        "translation": [
+          -191.53252,
+          -184.88977,
+          -248.74828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19243,
+        "id": "shagar gra-snagarz",
+        "temporary": false,
+        "translation": [
+          -597.0976,
+          -392.9065,
+          -250.88011
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.100001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19244,
+        "id": "faulgor",
+        "temporary": false,
+        "translation": [
+          -90.1549,
+          266.49997,
+          -241.69035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831852
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19245,
+        "id": "yngling half-troll",
+        "temporary": false,
+        "translation": [
+          365.48798,
+          -300.84164,
+          -232.13065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19246,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          320.0,
+          -384.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            0.0,
+            0.0,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Vivec, Sótano del Feudo Yngling de San Olms"
+        },
+        "lock_level": 85,
+        "key": "key_yinglingbasement"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19247,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -256.0,
+          448.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -1541.5397,
+            -316.99765,
+            -1804.9255
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Plaza de San Olms"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19248,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19249,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -624.9435,
+          -45.58967,
+          -127.773254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19250,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          495.1606,
+          -144.49573,
+          -127.50983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19251,
+        "id": "active_de_r_bed_19",
+        "temporary": true,
+        "translation": [
+          219.138,
+          -428.819,
+          -225.059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19252,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          142.14337,
+          -402.60092,
+          -127.50983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19253,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          270.383,
+          -490.08212,
+          -127.50983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19254,
+        "id": "de_r_closet_01_mcloth03",
+        "temporary": true,
+        "translation": [
+          420.034,
+          -487.329,
+          -172.122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19255,
+        "id": "de_r_drawers_01_mcloth",
+        "temporary": true,
+        "translation": [
+          504.852,
+          -247.298,
+          -207.33
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19256,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -548.1748,
+          303.94992,
+          -196.17348
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19257,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -549.18115,
+          319.92007,
+          -197.12611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19258,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -547.5244,
+          288.0082,
+          -197.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19259,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -548.9797,
+          284.70676,
+          -196.92079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19260,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -530.9196,
+          288.7327,
+          -191.22711
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19261,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -498.8159,
+          302.6185,
+          -196.17346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.066371
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19262,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -498.20547,
+          286.62827,
+          -197.12611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1663709
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19263,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -499.07114,
+          318.57144,
+          -197.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1663709
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19264,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -497.53445,
+          321.83585,
+          -196.92079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1663709
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19265,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -515.6888,
+          318.2585,
+          -191.22711
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6663709
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19266,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -547.57007,
+          196.98953,
+          -196.173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19267,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -548.5762,
+          212.95966,
+          -197.12611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19268,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -546.91943,
+          181.04767,
+          -197.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19269,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -548.3747,
+          177.74622,
+          -196.92079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19270,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -530.3147,
+          181.77216,
+          -191.22711
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19271,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -497.63077,
+          197.58698,
+          -196.17346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3415928
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19272,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -496.62442,
+          181.61673,
+          -197.12611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19273,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -498.2811,
+          213.52875,
+          -197.2639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19274,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -496.8259,
+          216.83017,
+          -196.92079
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19275,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -512.99286,
+          218.47026,
+          -191.22711
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4415934
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19276,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -524.29266,
+          253.2875,
+          -197.65106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19277,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -530.22144,
+          225.969,
+          -180.2723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.014602974
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19278,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -5.653251,
+          302.78442,
+          -180.0327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.87500006
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19279,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -6.8643107,
+          189.86491,
+          -228.1785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19280,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -14.9189005,
+          210.44968,
+          -220.44006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19281,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          0.9121081,
+          188.51277,
+          -180.6279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.575
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19282,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -10.758124,
+          293.4896,
+          -127.80724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1,
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19283,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -10.784,
+          223.50061,
+          -117.441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19284,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -12.570426,
+          256.15567,
+          -129.74187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19285,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -12.846938,
+          314.83246,
+          -228.06976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19286,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          0.08607363,
+          298.94504,
+          -228.06976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19287,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          -8.764367,
+          172.8025,
+          -112.73861
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          3.1415927
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19288,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -10.258754,
+          185.04956,
+          -111.23861
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19289,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -7.5909057,
+          197.21446,
+          -113.73861
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19290,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -17.341013,
+          203.41924,
+          -113.63857
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19291,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          -8.835874,
+          226.15302,
+          -126.73811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19292,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          172.70349,
+          -475.95508,
+          -199.24022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831853
+        ],
+        "scale": 1.1,
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19293,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          320.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19294,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          320.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19295,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          -448.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19296,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -192.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19297,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          -576.0,
+          -448.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19298,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -575.99927,
+          320.00073,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19299,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          448.0,
+          -448.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19300,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          -448.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19301,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          192.0,
+          -448.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19302,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          448.0,
+          -192.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19303,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          320.0,
+          -448.0,
+          -512.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19304,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          192.0,
+          -448.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19305,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -576.0,
+          -192.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19306,
+        "id": "in_v_s_int_center_02",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19307,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19308,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -576.0,
+          64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19309,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          -192.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19310,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          192.0,
+          -192.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19311,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          448.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19312,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -192.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19313,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          318.07895,
+          -146.61334,
+          -212.40883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19314,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          421.66284,
+          -155.91281,
+          -212.40883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19315,
+        "id": "furn_de_tapestry_08",
+        "temporary": true,
+        "translation": [
+          97.68667,
+          -419.30942,
+          -31.84398
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19316,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -523.1554,
+          256.04996,
+          -226.82553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19317,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -599.9345,
+          305.0009,
+          -212.40881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19318,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -440.9656,
+          304.92288,
+          -212.40881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19319,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -446.042,
+          191.84766,
+          -212.40881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19320,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -598.5018,
+          184.85477,
+          -212.40881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19321,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -7.654452,
+          258.32516,
+          -175.63184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19322,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -88.01591,
+          335.37265,
+          -237.37273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19323,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -108.56103,
+          114.80108,
+          -212.40881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19324,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -317.75723,
+          261.1123,
+          -259.85895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19325,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -633.0239,
+          -179.39612,
+          -233.60254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19326,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -672.0,
+          256.0,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19327,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -672.0,
+          -413.4739,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19328,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -672.0,
+          -184.69563,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19329,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -288.25806,
+          -288.0,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19330,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -549.5089,
+          416.0,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19331,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -317.44016,
+          805.1005,
+          -139.14622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19332,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -556.29834,
+          -541.44855,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2789817
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19333,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          190.0194,
+          -348.26865,
+          -295.69043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19334,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          196.24422,
+          -545.0936,
+          -295.69043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2789817
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19335,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          324.55908,
+          -289.71228,
+          -259.95526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19336,
+        "id": "furn_de_tapestry_08",
+        "temporary": true,
+        "translation": [
+          319.3218,
+          -99.00163,
+          -30.403072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19337,
+        "id": "furn_de_tapestry_08",
+        "temporary": true,
+        "translation": [
+          542.1374,
+          -190.67543,
+          -31.84398
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19338,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          508.069,
+          -395.53,
+          -220.746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.150172
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19339,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          504.13684,
+          -344.44797,
+          -220.74559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.875
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19340,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          479.87262,
+          -371.4694,
+          -231.34726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083185
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19341,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          517.5373,
+          -233.37386,
+          -146.86478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95000005
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19342,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          511.86334,
+          -215.7589,
+          -146.86478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95000005
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19343,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          510.83032,
+          -250.04762,
+          -146.86478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19344,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          517.684,
+          -271.082,
+          -145.573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19345,
+        "id": "furn_de_tapestry_08",
+        "temporary": true,
+        "translation": [
+          225.64233,
+          -541.79987,
+          -31.84398
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19346,
+        "id": "furn_de_tapestry_08",
+        "temporary": true,
+        "translation": [
+          542.1374,
+          -378.1945,
+          -31.84398
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19347,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -4.451481,
+          234.34947,
+          -212.09137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.972788
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19348,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -11.188023,
+          337.72855,
+          -212.21886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19349,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -0.6131567,
+          261.4748,
+          -212.09137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831855
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19350,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -2.753023,
+          270.869,
+          -212.09137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19351,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -5.8277187,
+          248.71094,
+          -210.19455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19352,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -13.003924,
+          265.907,
+          -210.19455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19353,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          1.248446,
+          327.96716,
+          -212.09137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19354,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          3.1859367,
+          285.26556,
+          -212.09137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19355,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -15.813,
+          283.12567,
+          -212.219
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.24958208
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19356,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -7.6249332,
+          329.8778,
+          -180.0327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19357,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -6.0106835,
+          213.1083,
+          -179.1082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19358,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -17.1407,
+          188.62657,
+          -180.6279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19359,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -8.899299,
+          177.4829,
+          -180.6279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19360,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -1.3211102,
+          266.15237,
+          -129.74187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19361,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -5.590553,
+          254.34505,
+          -179.1082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19362,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          30.7106,
+          258.20325,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19363,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          -131.0156,
+          407.23706,
+          -92.433876
+        ],
+        "rotation": [
+          5.783185,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19364,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          516.2223,
+          -291.35147,
+          -158.63806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19365,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          502.92133,
+          -292.06982,
+          -158.6354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19366,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -93.09188,
+          -288.0,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19367,
+        "id": "in_velothismall_rail_01",
+        "temporary": true,
+        "translation": [
+          -80.0,
+          64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19368,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          -48.0,
+          -192.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19369,
+        "id": "in_velothismall_rail_01",
+        "temporary": true,
+        "translation": [
+          -560.0,
+          64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19370,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          -592.0,
+          320.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19371,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -514.7131,
+          276.41815,
+          -180.2723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.197788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19372,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -77.64647,
+          178.46259,
+          -32.55408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19373,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -321.21793,
+          392.58047,
+          -21.958418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19374,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -80.50015,
+          180.6714,
+          -12.946874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.541593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19375,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -318.51004,
+          389.85944,
+          -2.3181093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19376,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          -558.44525,
+          -511.6552,
+          -127.773254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19377,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -317.75723,
+          -125.108025,
+          -259.85895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19378,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -56.67013,
+          -183.48146,
+          -29.79186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19379,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -52.831303,
+          -183.49077,
+          -10.151555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6146019
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19380,
+        "id": "torch_128",
+        "temporary": true,
+        "translation": [
+          303.52267,
+          -525.73944,
+          -362.42566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 1129447424,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19381,
+        "id": "furn_com_torch_ring_01",
+        "temporary": true,
+        "translation": [
+          311.1621,
+          -525.7223,
+          -349.35287
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19382,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -575.1375,
+          63.938004,
+          -304.69107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19383,
+        "id": "furn_de_r_wallscreen_02",
+        "temporary": true,
+        "translation": [
+          -45.344135,
+          63.938004,
+          -304.69107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19384,
+        "id": "BookSkill_Short Blade5",
+        "temporary": true,
+        "translation": [
+          -10.721888,
+          178.7066,
+          -112.7386
+        ],
+        "rotation": [
+          4.712389,
+          6.2831855,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19385,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          109.40535,
+          -152.84966,
+          -29.79186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19386,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          113.24418,
+          -152.85896,
+          -10.151555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6146019
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19387,
+        "id": "bk_yellowbook426",
+        "temporary": true,
+        "translation": [
+          -6.2374706,
+          191.00404,
+          -113.63857
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "yngling half-troll",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Feudo Yngling de San Olms",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 20
+    },
+    "points": [
+      {
+        "location": [
+          -515,
+          -59,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -552,
+          -432,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -554,
+          -211,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -357,
+          -208,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -325,
+          364,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -334,
+          68,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -184,
+          317,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -139,
+          -464,
+          -410
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -208,
+          -200,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -148,
+          203,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -11,
+          -200,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -70,
+          -53,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          124,
+          -198,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          236,
+          -450,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          264,
+          -246,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          396,
+          -391,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -193,
+          -45,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -346,
+          -52,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          394,
+          -264,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -328,
+          226,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYlQMAsgQLD4DpHDMwQ4rbBwsWLNiXKU+sqPdefLGGFjrqww1xYh64ZDz9tCNHCuXuwI8bAAPjMES+p5HYWHZH03kqsafJ7CbL18uyku+qzI7KMlQ+kHkqsVOYc4WsjzIKMruZxc58pkr92UImvpuZ4Ub7rHwB"
+  }
+]

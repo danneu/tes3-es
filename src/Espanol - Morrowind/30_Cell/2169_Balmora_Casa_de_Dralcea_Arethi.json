@@ -1,0 +1,1567 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Casa de Dralcea Arethi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1126995,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        83,
+        50,
+        17,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 115392,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -192.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -16538.521,
+            -14445.888,
+            318.77612
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115393,
+        "id": "active_de_p_bed_15",
+        "temporary": true,
+        "translation": [
+          316.34314,
+          -97.164635,
+          38.7905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115394,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          284.86398,
+          -162.15309,
+          62.841965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.12,
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115395,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          351.68604,
+          -159.64821,
+          62.872616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1,
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115396,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -114.51641,
+          3.7505417,
+          83.52115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.253982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115397,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -78.168785,
+          12.274883,
+          72.2597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.370796
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115398,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -116.07641,
+          -42.24353,
+          72.419754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3707962
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115399,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -68.54916,
+          -27.008636,
+          65.5029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.253982
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115400,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -97.291115,
+          26.426651,
+          81.729706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5957959
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115401,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -123.38917,
+          -19.571114,
+          81.6814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1707962
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115402,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -59.552147,
+          20.48741,
+          66.95967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2957978
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115403,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -83.17489,
+          48.918766,
+          66.52019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4957967
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115404,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -77.19845,
+          46.63077,
+          66.678024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5957973
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115405,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          57.565666,
+          185.52922,
+          47.869602
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115406,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -4.5488186,
+          185.5992,
+          137.3858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115407,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          16.001791,
+          199.53786,
+          94.61383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115408,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -7.461629,
+          186.06496,
+          94.62863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115409,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          26.738697,
+          184.74059,
+          94.37573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115410,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          66.12862,
+          186.11458,
+          93.37549
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115411,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          120.12836,
+          183.66237,
+          152.12973
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6707964
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115412,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          68.12067,
+          180.99855,
+          143.50543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115413,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          81.33971,
+          179.94655,
+          143.84924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115414,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          114.60792,
+          185.6,
+          93.535164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115415,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          126.302795,
+          179.64268,
+          48.892982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115416,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          77.08159,
+          183.26674,
+          47.58939
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115417,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          96.36157,
+          179.56786,
+          47.847523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115418,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          100.43422,
+          195.87306,
+          47.832314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115419,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          11.544276,
+          185.12102,
+          56.786823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0707958
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115420,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          70.83275,
+          200.15797,
+          143.71283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115421,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          60.70315,
+          202.86122,
+          143.71283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115422,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          60.712994,
+          189.02644,
+          143.50543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707961
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115423,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          85.90999,
+          197.21098,
+          144.15303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115424,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          38.125435,
+          187.46495,
+          137.22665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115425,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          20.527119,
+          194.46101,
+          137.22665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115426,
+        "id": "light_de_candle_03_64",
+        "temporary": true,
+        "translation": [
+          -13.513022,
+          -178.4283,
+          72.243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115427,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          16.388763,
+          -165.52693,
+          68.323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115428,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          15.916979,
+          -195.63274,
+          68.323074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3853972
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115429,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -197.95729,
+          185.88045,
+          41.450474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2207966
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115430,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -148.1884,
+          191.51962,
+          41.450443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.920797
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115431,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -252.72737,
+          134.10106,
+          40.174377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1457963
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115432,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -263.3706,
+          46.248165,
+          29.323872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7707968
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115433,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -254.27348,
+          88.150826,
+          26.27008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115434,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          66.83723,
+          -185.70308,
+          139.15845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115435,
+        "id": "light_de_candle_14_64",
+        "temporary": true,
+        "translation": [
+          200.04843,
+          -172.04785,
+          69.424225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115436,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          169.14804,
+          -160.89743,
+          65.6492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6457967
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115437,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          167.81027,
+          -141.28122,
+          79.65745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1457958
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115438,
+        "id": "in_hlaalu_room_door1",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115439,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          320.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115440,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115441,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          64.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115442,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115443,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          320.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115444,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115445,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -67.769196,
+          0.43876088,
+          6.359932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115446,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -54.672413,
+          42.25393,
+          41.788242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84778756
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115447,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          -97.424385,
+          -1.2202964,
+          37.70235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.253982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115448,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -54.924976,
+          -41.43186,
+          44.009342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2977877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115449,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -87.38544,
+          199.03296,
+          37.97263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.11039877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115450,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -138.18669,
+          -43.817482,
+          44.009342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.897789
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115451,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          63.975002,
+          190.21346,
+          81.932144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.005235195
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115452,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          316.61816,
+          76.82183,
+          6.320511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115453,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          7.0929036,
+          -176.30904,
+          37.259586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115454,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -31.876616,
+          -189.78853,
+          24.723698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115455,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -546.39813,
+          -132.21799,
+          137.19495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115456,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -68.84086,
+          34.878853,
+          67.495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8957963
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115457,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          197.03624,
+          -138.5105,
+          65.4014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115458,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -252.43707,
+          190.57172,
+          46.555725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1915927
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115459,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          -12.655315,
+          -245.92986,
+          107.585846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1500006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115460,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          130.11215,
+          -18.023588,
+          87.20464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115461,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          130.11215,
+          -153.46454,
+          87.20464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115462,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          314.9694,
+          -233.99324,
+          239.29031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115463,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -295.36673,
+          -123.19968,
+          239.29031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115464,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          314.4199,
+          234.08905,
+          239.29031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115465,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          426.51834,
+          122.73227,
+          239.29031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115466,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          426.51834,
+          -122.717834,
+          239.29031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115467,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          61.505486,
+          234.08905,
+          239.29031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115468,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -188.83568,
+          234.08905,
+          239.29031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115469,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -295.36673,
+          121.21159,
+          239.29031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115470,
+        "id": "de_p_table_01_pos4",
+        "temporary": true,
+        "translation": [
+          181.1326,
+          -153.50867,
+          35.623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115471,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          327.13257,
+          38.826332,
+          22.408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "dralcea arethi",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 20
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Casa de Dralcea Arethi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -182,
+          -167,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          52,
+          -73,
+          7
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          22,
+          103,
+          1
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          148,
+          105,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          308,
+          140,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -171,
+          106,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -226,
+          -49,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYJQEAsA4AAAABAAAABgACAwAAAAUEAgUAAAAFAEsZAfmCrDMzG0AX"
+  }
+]

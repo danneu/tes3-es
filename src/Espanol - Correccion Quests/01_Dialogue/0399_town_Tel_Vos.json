@@ -1,0 +1,106 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "town_Tel_Vos",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "227132006818161158",
+    "prev_id": "",
+    "next_id": "30227109372672518025",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 35,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Informé a Turedus Talanian de que las pociones de Curar Enfermedad Común y Curar Enfermedad de Plaga podrían ser mercancías comerciales valiosas para los Ashlanders Zainab. Me pagó 100 draques por mi servicio. Dijo que le contaría al Maestro Aryon cómo había manejado el asunto, y pensaba que él estaría complacido.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "DELETED",
+    "id": "30227109372672518025",
+    "prev_id": "227132006818161158",
+    "next_id": "2799792642727227220",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Misión de Intercambio a Zainab",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20481185152257319405",
+    "prev_id": "85820230985010438",
+    "next_id": "1855831068301765262",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 1,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En Tel Vos dicen que su nuevo lord-mago, el Maestro Aryon, ha hecho mucho por Tel Vos, y están muy felices con él. Pero todavía tiene problemas con la cercana tribu Ashlander Zainab, y el capitán de Aryon, Turedus Talanian, está buscando a alguien. ¿Quién puede ayudar a forjar un vínculo con los Zainab?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1855831068301765262",
+    "prev_id": "20481185152257319405",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Misión Comercial a los Zainab",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  }
+]

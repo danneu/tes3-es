@@ -1,0 +1,2033 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Casa de Drarayne Thelas",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 115559,
+        "id": "drarayne thelas",
+        "temporary": false,
+        "translation": [
+          245.9384,
+          -253.56392,
+          11.771225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115560,
+        "id": "rat_cave_fgrh",
+        "temporary": false,
+        "translation": [
+          754.7577,
+          3.0068636,
+          26.991333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115561,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -18287.656,
+            -14864.486,
+            325.27844
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115562,
+        "id": "active_de_pr_bed_07",
+        "temporary": true,
+        "translation": [
+          800.6144,
+          -235.41872,
+          50.46627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115563,
+        "id": "light_de_lamp_06",
+        "temporary": true,
+        "translation": [
+          700.733,
+          -312.30338,
+          141.22105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115564,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          862.68756,
+          21.370913,
+          128.01244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115565,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          863.9393,
+          -10.815844,
+          128.012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115566,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          862.14014,
+          11.31087,
+          145.0157
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115567,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          862.71985,
+          -0.744347,
+          145.0157
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115568,
+        "id": "light_de_candle_11",
+        "temporary": true,
+        "translation": [
+          865.72845,
+          -44.452675,
+          132.2462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115569,
+        "id": "chest_small_01_gold_ran",
+        "temporary": true,
+        "translation": [
+          523.8016,
+          -98.79501,
+          115.666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115570,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          158.05104,
+          -115.833435,
+          69.25229
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9660025
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115571,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          116.583405,
+          -66.733345,
+          69.39972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.666373
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115572,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          166.363,
+          -71.822,
+          77.088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8832839
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115573,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          114.309616,
+          -97.7018,
+          77.35941
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115574,
+        "id": "light_de_candle_04_64",
+        "temporary": true,
+        "translation": [
+          132.95018,
+          -100.07837,
+          80.79296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115575,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          106.07828,
+          -125.44769,
+          63.349506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115576,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          93.84027,
+          -115.87787,
+          62.904427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115577,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          122.47598,
+          -130.2636,
+          62.14799
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115578,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          124.40262,
+          -133.47649,
+          62.079453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115579,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          291.7704,
+          -287.96216,
+          24.439735
+        ],
+        "rotation": [
+          5.4831862,
+          0.0,
+          1.5707964
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115580,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          312.53915,
+          -230.14037,
+          30.438871
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9415934
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115581,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          329.1857,
+          -279.04443,
+          29.87268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115582,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          305.13177,
+          -323.9507,
+          25.606577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0415928
+        ],
+        "scale": 1.2,
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115583,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          304.65878,
+          -321.81525,
+          10.676786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "scale": 1.2,
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115584,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          329.82648,
+          -137.45386,
+          40.174393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.797788
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115585,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          239.49347,
+          -325.77243,
+          40.174286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.958185
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115586,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          -55.552616,
+          -27.398977,
+          47.52769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115587,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -50.005806,
+          44.86515,
+          137.04391
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115588,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -45.43589,
+          22.509172,
+          94.27183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115589,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -58.60148,
+          36.06358,
+          94.28663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115590,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -59.77349,
+          13.997905,
+          94.03373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115591,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -53.335815,
+          -40.98426,
+          92.52742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7663736
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115592,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -53.634598,
+          -13.831283,
+          150.54329
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0831888
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115593,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -48.881264,
+          -1.9629844,
+          142.85461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115594,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -51.949318,
+          9.992809,
+          143.37094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115595,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -60.21708,
+          -78.31646,
+          93.03209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115596,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -60.096443,
+          -92.10884,
+          47.99843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115597,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -62.403,
+          -44.894123,
+          47.24748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115598,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -62.045303,
+          -65.527115,
+          47.615368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115599,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -48.14982,
+          -64.00371,
+          47.6085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115600,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -54.614628,
+          12.360302,
+          57.813393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115601,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -60.051018,
+          32.03542,
+          143.37094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115602,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -64.032425,
+          8.976327,
+          143.37094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115603,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -53.18656,
+          21.754625,
+          143.37094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115604,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -65.65141,
+          19.65169,
+          143.37094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115605,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -46.3594,
+          -61.85983,
+          155.82234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115606,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -64.9245,
+          -41.553116,
+          155.25996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115607,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -46.584896,
+          -39.49089,
+          155.25996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115608,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -67.34237,
+          -60.11466,
+          155.82234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115609,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -60.512474,
+          -94.29337,
+          154.3914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115610,
+        "id": "com_basket_01_pillows",
+        "temporary": true,
+        "translation": [
+          321.35556,
+          -190.97289,
+          40.174362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2081847
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115611,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          799.22156,
+          -291.89285,
+          59.393993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115612,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          800.1596,
+          -192.86168,
+          13.149375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115613,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          797.1884,
+          -290.36066,
+          69.33258
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115614,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          793.33026,
+          -223.38275,
+          64.96512
+        ],
+        "rotation": [
+          0.2,
+          0.2,
+          1.9831885
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115615,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          757.753,
+          -286.51334,
+          13.149375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115616,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          809.9263,
+          -235.69887,
+          59.558693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831875
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115617,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -63.42357,
+          -78.39499,
+          11.44455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115618,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -63.42357,
+          2.079904,
+          11.44455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115619,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -63.42357,
+          2.079904,
+          22.071033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115620,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -58.014618,
+          2.3105237,
+          31.268898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115621,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -56.3081,
+          -81.53416,
+          20.429186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115622,
+        "id": "in_hlaalu_room_door1",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115623,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115624,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          384.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115625,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          515.7912,
+          -100.077576,
+          99.67447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115626,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          867.2146,
+          -5.0568175,
+          118.285904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115627,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          505.37805,
+          -4.1502466,
+          5.8428316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115628,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          133.9473,
+          -89.09514,
+          33.80311
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115629,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          174.67883,
+          -46.679314,
+          38.05254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.82699186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115630,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          176.91943,
+          -133.67087,
+          39.514854
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3269925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115631,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          88.54014,
+          -53.145782,
+          39.514763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4101768
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115632,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -65.52986,
+          -158.28903,
+          39.514824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.826991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115633,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          129.5436,
+          -230.17949,
+          4.5419073
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115634,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -59.48931,
+          -28.892965,
+          81.590385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115635,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          803.1696,
+          -140.23532,
+          13.149375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831882
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115636,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          809.05743,
+          -87.56872,
+          13.149375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831875
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115637,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -51.959904,
+          -76.51272,
+          28.660652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115638,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -320.0224,
+          -267.75464,
+          147.06519
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115639,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          180.62848,
+          -373.1015,
+          112.43173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1500006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115640,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115641,
+        "id": "in_hlaalu_door",
+        "temporary": true,
+        "translation": [
+          384.0,
+          64.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115642,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115643,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115644,
+        "id": "in_hlaalu_hall_center",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115645,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115646,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115647,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          768.0252,
+          -184.16725,
+          3.420824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115648,
+        "id": "light_de_lantern_08_177_01",
+        "temporary": true,
+        "translation": [
+          272.12442,
+          -278.501,
+          221.34
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115649,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          276.79526,
+          -278.18317,
+          241.10406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115650,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -60.170822,
+          -9.484654,
+          110.52672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115651,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          558.65955,
+          -99.427,
+          126.67734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831868
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115652,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          481.64166,
+          -94.32376,
+          109.401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115653,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          480.68256,
+          -93.42498,
+          146.72145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115654,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          873.9755,
+          -236.51079,
+          220.75203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115655,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          251.89252,
+          109.33178,
+          233.53793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115656,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          4.6543245,
+          109.33178,
+          233.53793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115657,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -109.89406,
+          -7.5076194,
+          233.53793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115658,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -109.89406,
+          -255.30345,
+          233.53793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115659,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          748.73065,
+          108.701584,
+          235.18587
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115660,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          511.0902,
+          105.056564,
+          220.75203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115661,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          662.4643,
+          -236.91798,
+          220.75203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115662,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          366.55142,
+          -249.61607,
+          233.53793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115663,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          769.81573,
+          -364.9829,
+          235.18587
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 115664,
+        "id": "bookskill_long blade4",
+        "temporary": true,
+        "translation": [
+          863.056,
+          5.2958117,
+          145.0157
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "drarayne thelas",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Casa de Drarayne Thelas",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          20,
+          -284,
+          8
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          232,
+          -194,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          296,
+          -5,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          479,
+          5,
+          6
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          732,
+          4,
+          6
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          27,
+          24,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          160,
+          33,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYLQEAqA4AAAABAAAABQACAwAAAAYEBQAAAAYANwlAAJAvyDozswF0AQ=="
+  }
+]

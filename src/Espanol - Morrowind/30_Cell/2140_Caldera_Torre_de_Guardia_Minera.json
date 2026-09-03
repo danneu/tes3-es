@@ -1,0 +1,718 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Caldera, Torre de Guardia Minera",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2893078,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        51,
+        81,
+        0
+      ],
+      "fog_color": [
+        22,
+        37,
+        44,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 110817,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -18.208248,
+          112.10381,
+          240.33028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.2600001,
+        "destination": {
+          "translation": [
+            -23691.871,
+            9289.567,
+            1174.216
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.8848819
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110818,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          73.82356,
+          -20.04493,
+          421.0701
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110819,
+        "id": "crate_01_armor_imp",
+        "temporary": true,
+        "translation": [
+          -220.0203,
+          -122.18572,
+          160.00926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110820,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          -212.3451,
+          -193.11903,
+          155.2
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 0.85,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110821,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -138.38615,
+          -282.5303,
+          152.40211
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110822,
+        "id": "in_common_tower_thatch",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110823,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          105.334,
+          -404.4227,
+          809.0175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.897789
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110824,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -166.2707,
+          39.044632,
+          809.0175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5977874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110825,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -254.76917,
+          -113.648674,
+          809.0175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.897788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110826,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -223.61705,
+          -309.56805,
+          809.0175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.097789
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110827,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -65.70637,
+          -420.065,
+          809.0175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.397789
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110828,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -191.92407,
+          -191.07185,
+          735.0858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110829,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -217.14644,
+          -120.42505,
+          743.76514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110830,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -31.51693,
+          329.19946,
+          1311.1062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110831,
+        "id": "bk_notetocalderaguard",
+        "temporary": true,
+        "translation": [
+          -198.84232,
+          -210.37053,
+          763.772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.36,
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110832,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -146.90112,
+          -321.8045,
+          163.25436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9331853
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110833,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -217.00412,
+          -250.32198,
+          163.25436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.908185
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110834,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -181.98993,
+          -283.91504,
+          163.25436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6581855
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110835,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -181.29344,
+          -244.19897,
+          152.40211
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110836,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -194.50642,
+          -261.82178,
+          743.76514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110837,
+        "id": "iron longsword",
+        "temporary": true,
+        "translation": [
+          -180.742,
+          -212.531,
+          763.415
+        ],
+        "rotation": [
+          0.0,
+          0.099483766,
+          6.208136
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110838,
+        "id": "Furn_De_Railing_06",
+        "temporary": true,
+        "translation": [
+          -119.650665,
+          62.21148,
+          733.9284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110839,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          -106.163826,
+          30.368881,
+          745.68646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3277035
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110840,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          -50.997673,
+          -87.17214,
+          745.686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.24115
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110841,
+        "id": "Furn_De_Railing_04",
+        "temporary": true,
+        "translation": [
+          9.040941,
+          -203.7239,
+          744.66376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.241225
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110842,
+        "id": "Light_Com_Candle_11_256",
+        "temporary": true,
+        "translation": [
+          -211.98157,
+          -180.06207,
+          783.76276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110843,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          13.536461,
+          -78.16216,
+          124.63639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110844,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -238.01373,
+          -106.11002,
+          226.6938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110845,
+        "id": "bk_CalderaRecordBook1",
+        "temporary": true,
+        "translation": [
+          -210.58458,
+          -119.91376,
+          195.57446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099483766
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110846,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -210.998,
+          -186.513,
+          205.759
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20071286
+        ],
+        "owner": "stlennius vibato",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110847,
+        "id": "in_c_djamb_plain_square",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 110848,
+        "id": "key_calderaslaves_01",
+        "temporary": true,
+        "translation": [
+          -173.15509,
+          -174.74281,
+          762.5751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Caldera, Torre de Guardia Minera",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 11
+    },
+    "points": [
+      {
+        "location": [
+          21,
+          -374,
+          707
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -138,
+          -101,
+          707
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          175,
+          -263,
+          666
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          196,
+          -108,
+          662
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          84,
+          -4,
+          563
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -182,
+          -146,
+          418
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -125,
+          -326,
+          361
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          34,
+          -403,
+          274
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          200,
+          -199,
+          144
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          33,
+          -67,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -58,
+          2,
+          512
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYpQEABAIUAAAAAQAAAAIAAwQKAAAABgUAAAAHCAkEAAAABQAAAAcAIMtLvjOzXsn6ktnMLDaABA=="
+  }
+]

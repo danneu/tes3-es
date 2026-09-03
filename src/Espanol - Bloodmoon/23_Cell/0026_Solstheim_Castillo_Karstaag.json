@@ -1,0 +1,76 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Solstheim, Castillo Karstaag",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        -24,
+        26
+      ]
+    },
+    "region": "Moesring Mountains Region",
+    "references": [
+      {
+        "mast_index": 2,
+        "refr_index": 14346,
+        "id": "BM_kartaag_Door",
+        "temporary": false,
+        "translation": [
+          -194317.23,
+          218245.4,
+          1533.6652
+        ],
+        "rotation": [
+          0.10000002,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -1.0791106,
+            44.082176,
+            -265.0618
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Solstheim, Castillo Karstaag, Salón del Trono"
+        }
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 20446,
+        "id": "BM_KA_door_dark",
+        "temporary": false,
+        "translation": [
+          -194431.1,
+          219438.38,
+          2580.7527
+        ],
+        "rotation": [
+          0.20000002,
+          0.3,
+          5.683186
+        ],
+        "scale": 0.6,
+        "destination": {
+          "translation": [
+            -16.39588,
+            -224.84396,
+            -94.68531
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.20000002
+          ],
+          "cell": "Solstheim, Castillo Karstaag, Torre"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,2962 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Ra'Virr: Mercader",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 118893,
+        "id": "ra'virr",
+        "temporary": false,
+        "translation": [
+          -305.89444,
+          -353.18573,
+          15.085475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118894,
+        "id": "in_hlaalu_door",
+        "temporary": false,
+        "translation": [
+          192.0,
+          -448.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -21711.143,
+            -15687.869,
+            895.2025
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.0831857
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118895,
+        "id": "in_hlaalu_door",
+        "temporary": false,
+        "translation": [
+          -384.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -22377.678,
+            -15203.207,
+            641.38824
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118896,
+        "id": "in_hlaalu_door",
+        "temporary": true,
+        "translation": [
+          192.0,
+          -448.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 40
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118897,
+        "id": "active_de_p_bed_10",
+        "temporary": true,
+        "translation": [
+          -288.815,
+          -92.65983,
+          292.72113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118898,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -186.92508,
+          -16.149513,
+          340.52307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118899,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -211.88083,
+          -31.525478,
+          330.5532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118900,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -190.81891,
+          -40.51858,
+          340.04535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5853982
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118901,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -287.721,
+          -22.554,
+          319.058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7472954
+        ],
+        "scale": 1.1400001,
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118902,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -303.53107,
+          -374.11737,
+          405.87933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118903,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -178.34254,
+          -383.45618,
+          392.2276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000006
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118904,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -225.81738,
+          -387.68292,
+          392.2276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783824
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118905,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -203.95273,
+          -370.55243,
+          392.22784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000006
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118906,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -266.13324,
+          -378.2119,
+          397.84412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118907,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -299.61353,
+          -374.34473,
+          349.55835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118908,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -175.20287,
+          -377.70374,
+          348.13477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118909,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -226.60693,
+          -375.2539,
+          347.26746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0500004
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118910,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -262.41238,
+          -370.35217,
+          347.98883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118911,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -250.07597,
+          -383.38715,
+          347.80063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118912,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -303.00266,
+          -365.2444,
+          301.54782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118913,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -289.8408,
+          -365.48145,
+          301.54782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118914,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -299.0832,
+          -382.92743,
+          301.54782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118915,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -314.50372,
+          -382.53876,
+          301.54782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118916,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -267.71085,
+          -368.74426,
+          302.16946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916467
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118917,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -255.30144,
+          -387.5996,
+          302.16907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118918,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -281.71503,
+          -386.8446,
+          302.16907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118919,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -200.72765,
+          -378.5802,
+          313.11813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118920,
+        "id": "misc_com_plate_06",
+        "temporary": true,
+        "translation": [
+          307.96017,
+          -205.73354,
+          323.49634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118921,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          291.1043,
+          -208.21486,
+          322.083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118922,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          324.18268,
+          -204.5884,
+          322.41776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118923,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          327.58484,
+          -174.83113,
+          336.4551
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999997
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118924,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          291.8889,
+          -187.89702,
+          326.81702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118925,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          34.168777,
+          -377.70908,
+          93.52841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118926,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -65.43685,
+          -369.7745,
+          46.84038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118927,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          -67.01007,
+          -367.30228,
+          93.84511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118928,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -36.689785,
+          -376.0148,
+          47.82987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000003
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118929,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -94.3664,
+          -380.79056,
+          47.82987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000003
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118930,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          -98.87406,
+          -385.52536,
+          93.91376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118931,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          -90.28286,
+          -367.37302,
+          93.85234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118932,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          -79.83768,
+          -382.0239,
+          94.78104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118933,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -26.141964,
+          -365.66745,
+          93.57515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118934,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -15.9182005,
+          -373.43185,
+          138.05168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118935,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -85.51592,
+          -369.99667,
+          137.44876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118936,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -102.06425,
+          -379.95523,
+          138.30511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118937,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          10.317249,
+          -371.04425,
+          138.63167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118938,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          43.805588,
+          -370.0655,
+          138.93594
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118939,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          26.289476,
+          -374.66394,
+          139.0291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118940,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -49.94345,
+          -363.29865,
+          137.58855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0005898
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118941,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -63.074646,
+          -368.9909,
+          137.58891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118942,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -42.072563,
+          -373.78302,
+          137.58891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999998
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118943,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -54.541084,
+          -378.6234,
+          137.58891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999998
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118944,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -3.5321083,
+          -378.43015,
+          55.206547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118945,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          35.614166,
+          -377.31412,
+          49.504612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118946,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          1.7563338,
+          -382.73227,
+          93.57515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118947,
+        "id": "steel tanto",
+        "temporary": true,
+        "translation": [
+          200.28535,
+          -3.838126,
+          132.19518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "ra'virr",
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118948,
+        "id": "silver throwing star",
+        "temporary": true,
+        "translation": [
+          277.91223,
+          -12.488208,
+          133.67366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "ra'virr",
+        "health_left": 40,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118949,
+        "id": "silver throwing star",
+        "temporary": true,
+        "translation": [
+          295.76932,
+          -11.26191,
+          134.24004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 40,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118950,
+        "id": "steel dart",
+        "temporary": true,
+        "translation": [
+          248.87059,
+          -3.8513796,
+          131.32774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "ra'virr",
+        "health_left": 30,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118951,
+        "id": "iron dagger",
+        "temporary": true,
+        "translation": [
+          305.53693,
+          -4.3197308,
+          88.64396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000007
+        ],
+        "owner": "ra'virr",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118952,
+        "id": "iron shortsword",
+        "temporary": true,
+        "translation": [
+          193.28355,
+          -6.588883,
+          90.43192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "owner": "ra'virr",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118953,
+        "id": "silver dagger",
+        "temporary": true,
+        "translation": [
+          253.29045,
+          -8.383842,
+          89.02977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "ra'virr",
+        "health_left": 80,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118954,
+        "id": "chitin guantlet - left",
+        "temporary": true,
+        "translation": [
+          183.28111,
+          -1.3683375,
+          44.711735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "ra'virr",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118955,
+        "id": "chitin guantlet - right",
+        "temporary": true,
+        "translation": [
+          198.89653,
+          -1.3955859,
+          44.30168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "ra'virr",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118956,
+        "id": "netch_leather_greaves",
+        "temporary": true,
+        "translation": [
+          231.69188,
+          -1.0412072,
+          44.84064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "ra'virr",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118957,
+        "id": "nordic_iron_helm",
+        "temporary": true,
+        "translation": [
+          274.01447,
+          -6.5875854,
+          53.08787
+        ],
+        "rotation": [
+          0.3853982,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 160,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118958,
+        "id": "fur_helm",
+        "temporary": true,
+        "translation": [
+          292.48938,
+          -12.584886,
+          53.873108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118959,
+        "id": "nordic_leather_shield",
+        "temporary": true,
+        "translation": [
+          325.17505,
+          2.082458,
+          44.57444
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          5.783186
+        ],
+        "owner": "ra'virr",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118960,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -288.08344,
+          30.01451,
+          123.92253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118961,
+        "id": "misc_de_cloth10",
+        "temporary": true,
+        "translation": [
+          -235.21425,
+          38.693844,
+          123.7059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118962,
+        "id": "misc_de_cloth10",
+        "temporary": true,
+        "translation": [
+          -257.51624,
+          36.70073,
+          123.7059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118963,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          28.491747,
+          -201.70882,
+          123.955635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118964,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          12.558543,
+          -197.24834,
+          123.955635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118965,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          18.96779,
+          -213.64053,
+          123.955635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118966,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          63.628838,
+          -214.52615,
+          124.07927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118967,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          47.79189,
+          -210.3259,
+          124.07927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118968,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          57.304672,
+          -195.28236,
+          124.07927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118969,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          72.893585,
+          -195.94818,
+          124.07927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118970,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          330.89682,
+          -635.51996,
+          38.370773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118971,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          227.10278,
+          -642.20483,
+          40.254364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118972,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          324.5832,
+          -572.12866,
+          33.15488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.766374
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118973,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          322.22882,
+          -571.1628,
+          11.958717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118974,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          320.36404,
+          -575.1644,
+          22.875345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.233186
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118975,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          186.10603,
+          -584.8275,
+          30.247688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8500001
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118976,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          187.89117,
+          -625.6064,
+          30.104969
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118977,
+        "id": "crate_01_de_fclothes",
+        "temporary": true,
+        "translation": [
+          104.95331,
+          -371.9851,
+          36.999924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118978,
+        "id": "crate_01_de_mclothes",
+        "temporary": true,
+        "translation": [
+          310.488,
+          -107.074,
+          36.99974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118979,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          228.39673,
+          -156.92247,
+          218.20192
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118980,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          293.7803,
+          -351.86346,
+          470.85532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118981,
+        "id": "light_de_lantern_04_157",
+        "temporary": true,
+        "translation": [
+          -254.36026,
+          -42.504723,
+          212.45622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118982,
+        "id": "Furn_De_Bar_05",
+        "temporary": true,
+        "translation": [
+          -236.42178,
+          -376.62262,
+          38.022987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118983,
+        "id": "light_de_candle_13_64",
+        "temporary": true,
+        "translation": [
+          -244.66507,
+          -389.05664,
+          75.338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ra'virr",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118984,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -320.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118985,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -320.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118986,
+        "id": "in_hlaalu_hall_stairsl",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -64.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118987,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -64.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118988,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -320.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118989,
+        "id": "in_hlaalu_hall_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -320.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118990,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -320.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118991,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -448.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118992,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -64.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118993,
+        "id": "in_hlaalu_hall_3way",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -320.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118994,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -576.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118995,
+        "id": "in_hlaalu_hall_rail",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -192.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118996,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -197.81601,
+          -24.222284,
+          292.06323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118997,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -2.691931,
+          -316.7905,
+          260.17
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118998,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -244.90887,
+          -380.64496,
+          336.39096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 118999,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          307.45047,
+          -188.84827,
+          292.02682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119000,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          312.37396,
+          -121.49696,
+          293.93372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119001,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          307.3217,
+          -260.07455,
+          293.93372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119002,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          255.49503,
+          -0.7739452,
+          77.66815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.96000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119003,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -26.870874,
+          -378.8389,
+          82.08145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119004,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          255.73517,
+          -247.44409,
+          3.0825124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119005,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          30.230846,
+          -202.54027,
+          113.93617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119006,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          -255.51028,
+          35.60455,
+          113.93617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119007,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          619.8982,
+          -104.351326,
+          340.9998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119008,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -202.04723,
+          -387.91446,
+          346.95142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000005
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119009,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -258.3851,
+          -135.7453,
+          2.9687934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119010,
+        "id": "com_chest_02_v_weapon02",
+        "temporary": true,
+        "translation": [
+          309.736,
+          -107.271,
+          90.912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2007865
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119011,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          278.091,
+          -642.616,
+          61.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.050614547
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119012,
+        "id": "com_chest_02_v_armor02",
+        "temporary": true,
+        "translation": [
+          -164.735,
+          -378.787,
+          26.913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1834805
+        ],
+        "owner": "ra'virr",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119013,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -448.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119014,
+        "id": "in_hlaalu_hall_end",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -64.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119015,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          -64.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119016,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -255.98676,
+          -46.168114,
+          233.46248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119017,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          292.47595,
+          -355.4789,
+          491.55618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119018,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          226.134,
+          -159.72021,
+          239.66136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119019,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -231.22426,
+          -365.44354,
+          71.58047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7707963
+        ],
+        "scale": 1.5200001,
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119020,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          -224.51038,
+          -366.22568,
+          71.60472
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119021,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -227.62611,
+          -359.55783,
+          71.602066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119022,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -228.91719,
+          -368.386,
+          71.602066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119023,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -238.89378,
+          -366.2073,
+          71.65738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119024,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -232.50534,
+          -361.31015,
+          71.65738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119025,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -221.78973,
+          -393.25906,
+          88.9214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "owner": "ra'virr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119026,
+        "id": "light_de_candle_13_64",
+        "temporary": true,
+        "translation": [
+          -13.815365,
+          -203.81247,
+          127.717636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ],
+        "owner": "ra'virr",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119027,
+        "id": "light_de_lantern_06_128",
+        "temporary": true,
+        "translation": [
+          325.0797,
+          -1.1621635,
+          160.90146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "ra'virr",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119028,
+        "id": "light_de_candle_13_64",
+        "temporary": true,
+        "translation": [
+          306.22684,
+          -175.02258,
+          325.76727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "hlaalu guard",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119029,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -115.179,
+          -384.928,
+          396.15
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119030,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -150.24915,
+          -84.62986,
+          475.8408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119031,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -109.84555,
+          -74.14095,
+          490.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119032,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -247.36197,
+          -428.20157,
+          490.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119033,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -257.29266,
+          45.104248,
+          490.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119034,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -362.26093,
+          -84.62986,
+          475.8408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119035,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -365.59784,
+          -311.4407,
+          490.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119036,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3.7110677,
+          -428.20157,
+          490.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119037,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          364.71207,
+          -317.98694,
+          490.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119038,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          364.71207,
+          -69.86108,
+          490.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119039,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          244.90549,
+          45.385056,
+          490.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119040,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          1.5798011,
+          45.385056,
+          490.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119041,
+        "id": "in_hlaalu_hallway_end",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -64.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119042,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -363.78265,
+          -315.5604,
+          235.4891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119043,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -248.48662,
+          -428.20157,
+          235.4891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119044,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          3.7110677,
+          -428.20157,
+          235.4891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119045,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          362.93042,
+          -315.61526,
+          235.4891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 119046,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          254.79999,
+          45.581455,
+          235.4891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.08
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Ra'Virr: Mercader",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 11
+    },
+    "points": [
+      {
+        "location": [
+          -249,
+          -276,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          15,
+          -318,
+          263
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          222,
+          -325,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          225,
+          -61,
+          261
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          13,
+          -71,
+          133
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -262,
+          -75,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -254,
+          -276,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -18,
+          -284,
+          6
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          251,
+          -288,
+          9
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          245,
+          -122,
+          9
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          247,
+          -527,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYXQEAsBQAAAABAAIDBAUGBwgJAAAACggAAAAJADOzgsxAFpAPZAaygHwvmQ0ADg=="
+  }
+]

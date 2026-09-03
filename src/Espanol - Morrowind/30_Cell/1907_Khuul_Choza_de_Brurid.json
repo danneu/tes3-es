@@ -1,0 +1,1401 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Khuul, Choza de Brurid",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 78683,
+        "id": "brurid",
+        "temporary": false,
+        "translation": [
+          4068.8533,
+          4121.1655,
+          14615.51
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.883185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78684,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          3963.756,
+          3849.826,
+          14672.571
+        ],
+        "rotation": [
+          0.0,
+          0.017453292,
+          0.02094395
+        ],
+        "destination": {
+          "translation": [
+            -68149.71,
+            141245.08,
+            367.65182
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.2831855
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78685,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          4420.453,
+          4228.735,
+          14671.22
+        ],
+        "rotation": [
+          0.0,
+          0.017453292,
+          4.7054076
+        ],
+        "destination": {
+          "translation": [
+            -67365.74,
+            140911.42,
+            374.0472
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.6831858
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78686,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          4304.1094,
+          3958.5093,
+          14719.811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.417502
+        ],
+        "owner": "brurid",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78687,
+        "id": "active_de_bed_29",
+        "temporary": true,
+        "translation": [
+          4297.2236,
+          3962.394,
+          14644.727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3835793
+        ],
+        "owner": "brurid",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78688,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          4357.5303,
+          3821.606,
+          14627.252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78689,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          4285.4995,
+          3808.236,
+          14628.381
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78690,
+        "id": "com_sack_02_msugar2",
+        "temporary": true,
+        "translation": [
+          4402.5913,
+          3853.922,
+          14614.915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78691,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          4166.142,
+          4053.921,
+          14620.87
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ],
+        "scale": 0.69000006,
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78692,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          4091.361,
+          3878.994,
+          14614.106
+        ],
+        "rotation": [
+          6.2308254,
+          6.253515,
+          3.1834805
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78693,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4162.148,
+          4024.9421,
+          14616.012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78694,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          4139.955,
+          4037.0828,
+          14614.027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78695,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          4136.912,
+          4049.64,
+          14616.289
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78696,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          4163.3984,
+          4038.852,
+          14648.947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78697,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          4380.194,
+          4341.162,
+          14630.508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78698,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          4292.767,
+          4323.027,
+          14658.162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78699,
+        "id": "ingred_moon_sugar_01",
+        "temporary": true,
+        "translation": [
+          4292.7163,
+          4323.24,
+          14657.322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78700,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          4193.9785,
+          4295.191,
+          14658.218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78701,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          4177.8813,
+          4305.4956,
+          14672.479
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78702,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          4193.839,
+          4295.2407,
+          14659.972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78703,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          4204.8975,
+          4309.316,
+          14661.533
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78704,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          4177.8706,
+          4291.031,
+          14657.91
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78705,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          4200.5283,
+          4297.726,
+          14661.927
+        ],
+        "rotation": [
+          0.0,
+          0.5,
+          2.9831865
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78706,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          4242.3555,
+          4329.6997,
+          14676.958
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.366372
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78707,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          4083.8655,
+          3880.8643,
+          14628.416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78708,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          4093.2783,
+          3868.181,
+          14645.607
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78709,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          3857.5015,
+          4205.1743,
+          14619.006
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          3.0663745
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78710,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          3874.0942,
+          4181.2036,
+          14615.282
+        ],
+        "rotation": [
+          0.20000008,
+          0.6000003,
+          3.6663747
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78711,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          3843.6194,
+          4194.3003,
+          14618.461
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          3.3663745
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78712,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          3866.5276,
+          4139.6567,
+          14629.561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78713,
+        "id": "crate_01_moonsugar",
+        "temporary": true,
+        "translation": [
+          3872.0403,
+          4261.609,
+          14622.985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78714,
+        "id": "crate_01_iron_weapons",
+        "temporary": true,
+        "translation": [
+          3878.437,
+          4330.473,
+          14627.067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78715,
+        "id": "crate_01_food_misc01",
+        "temporary": true,
+        "translation": [
+          3953.522,
+          4338.659,
+          14624.619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483751
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78716,
+        "id": "crate_01_food_misc01",
+        "temporary": true,
+        "translation": [
+          3921.202,
+          4331.93,
+          14690.308
+        ],
+        "rotation": [
+          0.0,
+          6.218608,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78717,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          3863.881,
+          4314.103,
+          14682.296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.784021
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78718,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          3935.6553,
+          4265.2583,
+          14655.995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78719,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          3910.2427,
+          4157.8965,
+          14765.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8832839
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78720,
+        "id": "barrel_01",
+        "temporary": true,
+        "translation": [
+          3859.3455,
+          3877.6887,
+          14631.16
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78721,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3858.0723,
+          3938.5825,
+          14603.786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78722,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3865.894,
+          3979.1577,
+          14611.5
+        ],
+        "rotation": [
+          0.0,
+          5.983186,
+          5.583186
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78723,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          4380.47,
+          3899.465,
+          14655.361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78724,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4325.5376,
+          3883.7522,
+          14600.407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78725,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          4377.9224,
+          3897.6877,
+          14688.283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78726,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          4351.0806,
+          3822.6294,
+          14659.1875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "brurid",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78727,
+        "id": "in_de_shack_01",
+        "temporary": true,
+        "translation": [
+          4116.8906,
+          4079.048,
+          14696.603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78728,
+        "id": "Furn_De_Firepit_F_200",
+        "temporary": true,
+        "translation": [
+          4075.1267,
+          4284.951,
+          14667.318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78729,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          4415.165,
+          4114.628,
+          14672.727
+        ],
+        "rotation": [
+          5.6833825,
+          0.199164,
+          1.9823261
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78730,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          4187.152,
+          3823.3843,
+          14693.66
+        ],
+        "rotation": [
+          0.44795913,
+          5.8835053,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78731,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          4239.5586,
+          4315.0005,
+          14623.67
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78732,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          4262.8457,
+          4254.43,
+          14620.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78733,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          4192.1714,
+          4246.0806,
+          14620.564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78734,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          4254.677,
+          3914.2297,
+          14836.01
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78735,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          3926.0425,
+          4030.197,
+          14788.831
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78736,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3913.604,
+          4158.394,
+          14786.325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78737,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          3869.166,
+          4085.6018,
+          14631.972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78738,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          3866.8147,
+          4037.9675,
+          14623.884
+        ],
+        "rotation": [
+          0.0,
+          4.883187,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78739,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4066.4058,
+          4654.9907,
+          14735.021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0977874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78740,
+        "id": "light_de_lantern_05_128_Carry",
+        "temporary": true,
+        "translation": [
+          4169.807,
+          4061.9316,
+          14677.916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831116
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78741,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          4090.5774,
+          4289.8057,
+          14610.0
+        ],
+        "rotation": [
+          0.4,
+          5.683184,
+          2.7000012
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78742,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          4078.1118,
+          4285.537,
+          14612.34
+        ],
+        "rotation": [
+          3.3000011,
+          3.6831858,
+          2.7000012
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78743,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          4073.9763,
+          4284.7715,
+          14617.578
+        ],
+        "rotation": [
+          2.9999995,
+          5.683184,
+          2.600001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78744,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3971.4631,
+          4235.454,
+          14607.784
+        ],
+        "rotation": [
+          3.1000018,
+          3.1831863,
+          0.016814709
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78745,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3963.4392,
+          4231.622,
+          14600.0205
+        ],
+        "rotation": [
+          0.016815186,
+          3.0831864,
+          3.100001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78746,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3979.69,
+          4236.2188,
+          14603.246
+        ],
+        "rotation": [
+          3.1000018,
+          3.1831863,
+          0.016814709
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78747,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3979.3247,
+          4233.8994,
+          14613.727
+        ],
+        "rotation": [
+          0.116815664,
+          3.483186,
+          6.2168145
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78748,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3989.3806,
+          4234.116,
+          14609.802
+        ],
+        "rotation": [
+          3.2000017,
+          3.1831863,
+          3.3168137
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78749,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          3996.9495,
+          4237.3374,
+          14602.92
+        ],
+        "rotation": [
+          3.2000017,
+          3.1831863,
+          0.11681328
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78750,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          4254.04,
+          3908.0635,
+          14643.362
+        ],
+        "rotation": [
+          0.4,
+          5.983186,
+          5.4831862
+        ],
+        "owner": "brurid",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78751,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          4262.402,
+          3914.085,
+          14699.731
+        ],
+        "rotation": [
+          0.3,
+          5.983186,
+          2.2000015
+        ],
+        "owner": "brurid",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78752,
+        "id": "chest_small_02_rndgold",
+        "temporary": true,
+        "translation": [
+          4380.42,
+          4340.828,
+          14663.524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ],
+        "scale": 0.74,
+        "lock_level": 25,
+        "trap": "shocking touch"
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Khuul, Choza de Brurid",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          4363,
+          4220,
+          14593
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4254,
+          4074,
+          14600
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4155,
+          4172,
+          14601
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4153,
+          3949,
+          14597
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3976,
+          3912,
+          14595
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3961,
+          4148,
+          14598
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4061,
+          4054,
+          14596
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4241,
+          4166,
+          14599
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY3QEAFAIaAAAAAQAAAAcAAgAAAAMBAAAABgAAAAUEAgIEAAIAAAAKAGPIAvKBZGDtZuafxI7KGOhyZn4D6AI="
+  }
+]

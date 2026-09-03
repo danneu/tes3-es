@@ -1,0 +1,151 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Hannat Zainsubani",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21859267502372626985",
+    "prev_id": "",
+    "next_id": "13740130131417216540",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hannat zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, Soy Hannat Zainsubani, hijo de Hassour Zainsubani.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13740130131417216540",
+    "prev_id": "21859267502372626985",
+    "next_id": "204882359639141175",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez por rescatar a mi hijo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Hannat",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ";Hassour Zainsubani; Journal MS_Hannat >=70;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "204882359639141175",
+    "prev_id": "13740130131417216540",
+    "next_id": "2665428651765232348",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has hablado con mi hijo? ¿Sí? ¿Florece 'de nuevo bajo el sol de mañana'? Ese es mi hijo, sí. Y le has rescatado de un terrible destino, si ese es su mensaje. Tiene una deuda de gratitud contigo, y me enorgullece pagar esa deuda. ¿Quién puede poner un precio a la vida? Pero por favor acepta estas finas piezas de ebano en bruto, raras y valiosas. Y de por mi parte, acepta ésto, mi propia espada personal, y ésto, el anillo de mi propio dedo. ¡Que estos presentes te bendigan como tú has bendecido a mi hijo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Hannat",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MS_Hannat",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Hassour Zainsubani; Journal MS_Hannat >=50; Journal MS_Hannat <= 60; \r\nplayer->additem \"ring of knuckle luck\" 1\r\nplayer->additem \"imperial netch blade\" 1\r\nplayer->additem ingred_raw_ebony_01 5\r\nJournal MS_Hannat 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2665428651765232348",
+    "prev_id": "204882359639141175",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me pregunto por mi hijo. Ha estado tanto tiempo fuera, sin una palabra para su padre. Seguro que desea que muera de preocupación, pues puede heredar este buen brandy. Ha propuesto hacer el mapa del raramente visitado antiguo complejo subterráneo de Mamaea, al oeste de la Montaña Roja; si tienes oportunidad de verle en tus viajes, repréndele, y dile que un anciano ansía noticias de su hijo-y-heredero.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 31
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_11_ZainsubaniInformant\", 35"
+  }
+]

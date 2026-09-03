@@ -1,0 +1,406 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "escultor",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "105762705172818140",
+    "prev_id": "",
+    "next_id": "1446457051840520784",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve cuando tengas el material que necesito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 2000
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1446457051840520784",
+    "prev_id": "105762705172818140",
+    "next_id": "2987732068325268228",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve cuando tengas el material que necesito.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "bk_Boethiah's Glory_unique",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2987732068325268228",
+    "prev_id": "1446457051840520784",
+    "next_id": "13922325701797817131",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Conseguistes el material? Bien, déjalo aquí. Vale, encontré un lugar. Bueno y lejos del material. No obstante, me lleva unas cuantas semanas. Ve a buscar algunos escultores asistentes que puedan ayudarme. No son fáciles de encontrar, ¿sabes? De cualquier modo, estará hecho en no mucho tiempo. Voy a construirlo arriba en la costa, en Punta Khartag. Arriba al norte. No puedes perderte. Es realmente grande.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 2000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_Boethiah's Glory_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "Journal \"DA_Boethiah\" 60\r\nPlayer->RemoveItem \"Gold_001\" 2000\r\nPlayer->RemoveItem \"bk_Boethiah's Glory_unique\" 1\r\nAddItem \"Gold_001\" 2000\r\nAddItem \"bk_Boethiah's Glory_unique\" 1\r\nStartScript ShrineBoethiah\r\nAddTopic \"Santuario de Boethiah\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13922325701797817131",
+    "prev_id": "2987732068325268228",
+    "next_id": "104931979206010663",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Yo hacer una gran estatua? Hmmm... podría ser bueno. ¡Ghorak no está tan lejos después de todo! Te diré que... hago tu estatua. Necesito dinero, para el material. Necesito 2000 septims para todo. Y necesito planos. ¿Cómo se supone que voy a hacer una gran estatua igual que la vieja si no sé qué aspecto tiene la vieja? ¡Tiene que haber un libro de estatuas en alguna parte que me diga cómo hacer el santuario! Encuéntrame planos y oro y hago tu estatua. Mientras, yo encuentro un buen lugar para construirlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "Journal \"DA_Boethiah\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "104931979206010663",
+    "prev_id": "13922325701797817131",
+    "next_id": "2882619774129331461",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Vale, no obstante, vuelve si quieres la \"Roca Sin Nombre\".",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"DA_Boethiah\" 45"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2882619774129331461",
+    "prev_id": "104931979206010663",
+    "next_id": "777471382982715200",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duma gro-lag",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Yo? Bien, he hecho algunas piezas. En su mayoría, Ghorak las lanzó realmente lejos. ¿Estás interesado en comprar una pieza? Estoy trabajando en una ahora... por ahora la llamo \"Roca Sin Nombre\".",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "Journal \"DA_Boethiah\" 40\r\nChoice \"Deseo que recrees el Santuario de Boethiah.\" 1 \"No, no me interesa tu trabajo.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "777471382982715200",
+    "prev_id": "2882619774129331461",
+    "next_id": "297061261653136735",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "verick gemain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Un escultor? No vas a encontrar muchos por aquí. El arte no es realmente un premio, ¿sabes? Hay un orco en la ciudad al que le gusta tallar algunas piedras, pero yo no compraría sus esculturas. Vive en el Feudo Ghorak con otro grupo de orcos. Son raros, sin duda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "297061261653136735",
+    "prev_id": "777471382982715200",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ciertamente no tengo noticias de ninguno por aquí. Podrías preguntar a Verick Gemaine, no obstante. Es un mercader aquí en la ciudad, y compra y vende muchas cosas diferentes. Si alguien sabe de un escultor local, tendría que ser él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "DA_Boethiah",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

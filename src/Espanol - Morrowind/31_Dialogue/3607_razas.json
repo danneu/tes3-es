@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "razas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199712385330822900",
+    "prev_id": "",
+    "next_id": "2313154562770330666",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las diez razas comunes de Morrowind son: Guardia Rojo, Breton, Nórdico, Altmer, Dunmer, Bosmer, Imperial, Khajiita, Argoniano y Orco. Los Dunmer son la mayoría nativa, pero en Vvardenfell, masivamente colonizado por extranjeros Imperiales, sólo uno de dos individuos es Dunmer. Las otras nueve razas están muy igualadas, con más esclavos Argonianos y Khajiitas. Como mercenarios, la Casa Hlaalu prefiere Imperiales y Guardias Rojos, los Redoran Nórdicos y Altmer, y los Telvanni Bosmer y Bretones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant;;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2313154562770330666",
+    "prev_id": "199712385330822900",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las diez razas comunes de Morrowind son: Guardia Rojo, Breton, Nórdico, Altmer, Dunmer, Bosmer, Imperial, Khajiita, Argoniano y Orco. Los Dunmer son la mayoría nativa, pero en Vvardenfell, masivamente colonizado por extranjeros Imperiales, sólo uno de dos individuos es Dunmer. Las otras nueve razas están muy igualadas, con más esclavos Argonianos y Khajiitas. Como mercenarios, la Casa Hlaalu prefiere Imperiales y Guardias Rojos, los Redoran Nórdicos y Altmer, y los Telvanni Bosmer y Bretones.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant;;"
+  }
+]

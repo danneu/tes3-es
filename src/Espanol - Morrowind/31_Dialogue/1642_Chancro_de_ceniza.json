@@ -1,0 +1,427 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Chancro de ceniza",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9259123351514917776",
+    "prev_id": "",
+    "next_id": "9431132941137424259",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Wise Woman Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El chancro de ceniza es una aguda enfermedad de plaga que afecta al comportamiento de su víctima. Puede contraerse de bestias corprus u otros monstruos de plaga.",
+    "filters": [],
+    "script_text": ";healers; apothecaries; pilgrims; wise woman;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9431132941137424259",
+    "prev_id": "9259123351514917776",
+    "next_id": "235732575419158408",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maela kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El chancro de ceniza es una aguda enfermedad de plaga que afecta al comportamiento de su víctima. Puede contraerse de bestias corprus u otros monstruos de plaga.",
+    "filters": [],
+    "script_text": ";healers; apothecaries; pilgrims; wise woman;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "235732575419158408",
+    "prev_id": "9431132941137424259",
+    "next_id": "1621213668145106183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El chancro de ceniza es una aguda enfermedad de plaga que afecta al comportamiento de su víctima. Puede contraerse de bestias corprus u otros monstruos de plaga.",
+    "filters": [],
+    "script_text": ";healers; apothecaries; pilgrims; wise woman;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1621213668145106183",
+    "prev_id": "235732575419158408",
+    "next_id": "27687361910010749",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El chancro de ceniza es una aguda enfermedad de plaga que afecta al comportamiento de su víctima. Puede contraerse de bestias corprus u otros monstruos de plaga.",
+    "filters": [],
+    "script_text": ";healers; apothecaries; pilgrims; wise woman;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27687361910010749",
+    "prev_id": "1621213668145106183",
+    "next_id": "3124307062711228436",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El chancro de ceniza es una aguda enfermedad de plaga que afecta al comportamiento de su víctima. Puede contraerse de bestias corprus u otros monstruos de plaga.",
+    "filters": [],
+    "script_text": ";healers; apothecaries; pilgrims; wise woman;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3124307062711228436",
+    "prev_id": "27687361910010749",
+    "next_id": "3205921239235029857",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bulfim_gra_shugarz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Búrlate de mi sufrimiento otra vez y pagarás por ello!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nModFight 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3205921239235029857",
+    "prev_id": "3124307062711228436",
+    "next_id": "310192794675484196",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bulfim_gra_shugarz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo... haz lo que quieras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice \"Usaré un hechizo.\", 3, \"Te ofrezco esta poción.\", 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "310192794675484196",
+    "prev_id": "3205921239235029857",
+    "next_id": "2451819727136431081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bulfim_gra_shugarz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Idiota! Soy una Orco. La magia tiene poco efecto sobre mí. Sheogorath ha visto mi tormento. Pero si tienes que intentarlo, adelante. Te lo permito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2451819727136431081",
+    "prev_id": "310192794675484196",
+    "next_id": "483620239156889304",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bulfim_gra_shugarz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cómo sé yo que ésto no es un veneno? La muerte sería una liberación... Y si me mata, mi espíritu hará pedazos tu alma después de que mis hermanos te saquen el corazón. <bebe>",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_cure_blight_s",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; script takes care of the journal entry mod\r\nPlayer->RemoveItem \"p_cure_blight_s\" 1\r\nRemoveSpell \"ash-chancre\"\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "483620239156889304",
+    "prev_id": "2451819727136431081",
+    "next_id": "1110029768257902469",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bulfim_gra_shugarz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Mentiroso! ¡Te burlas de mí con falsas esperanzas! Vete antes de que te raje de arriba a abajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nModFight 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1110029768257902469",
+    "prev_id": "483620239156889304",
+    "next_id": "308972218500817138",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bulfim_gra_shugarz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por curarme. ¿Por qué has vuelto?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_Compassion",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "308972218500817138",
+    "prev_id": "1110029768257902469",
+    "next_id": "25737304121260732493",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bulfim_gra_shugarz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ya me siento mejor. Será mejor que te vayas antes de que mis... amigos vean que estás aquí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_Compassion",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25737304121260732493",
+    "prev_id": "308972218500817138",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bulfim_gra_shugarz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dicen que es mi enfermedad la que me hace enfurecer. ¡Estúpidos! ¿Estás aquí para burlarte de mí también?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_Compassion",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Tu caso es triste.\" 1 \"Te curaré.\" 2"
+  }
+]

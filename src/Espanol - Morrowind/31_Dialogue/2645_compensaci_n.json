@@ -1,0 +1,138 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "compensación",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1637761982177931739",
+    "prev_id": "",
+    "next_id": "3113587232413124358",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "teris raledran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Naturalmente! Los dos estamos más que contentos de darte tus honorarios. Nos gustaría darte las gracias otra vez por tu compañerismo. Estamos un poco sólo por los caminos y a veces Rollie está terriblemente callado en los viajes largos. (Se está volviendo un poco caprichoso con la edad.) ¡Ve con cuidado, extraño!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_RichTrader",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "guar_rollie_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "RemoveItem \"Gold_001\" 200\r\nPlayer->AddItem \"Gold_001\" 200\r\nJournal \"MV_RichTrader\" 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3113587232413124358",
+    "prev_id": "1637761982177931739",
+    "next_id": "15577461303487",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "teris raledran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, me temo que no puedo pagarte todo lo que te prometí, con la pérdida de mi amado Rollie. Aquí, toma ésto. Usaré el resto para hacerle un enterramiento apropiado a mi único y verdadero amigo, quizás le construya un monumento conmemorativo. Al menos la mayor parte de las mercancías están aquí. Él lo habría querido así. Adiós.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_RichTrader",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "guar_rollie_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "RemoveItem \"Gold_001\" 100\r\nPlayer->AddItem \"Gold_001\" 100\r\nJournal \"MV_RichTrader\" 105\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15577461303487",
+    "prev_id": "3113587232413124358",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "teris raledran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, supongo que 200 septims sería justo. Parece correcto, ¿verdad? Sí, es un arreglo justo. De nuevo, gracias por las molestias. Te pagaré cuando lleguemos al almacén.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_RichTrader",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

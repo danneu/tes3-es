@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Tumba Ancestral Andrano",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31045242555523926",
+    "prev_id": "",
+    "next_id": "1091431135261045346",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sharn gra-muzgob",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. La Tumba Ancestral Andrano. Al Sur de Pelagiad. Justo a un margen del camino. Antes de la bifurcación donde el camino va al suroeste hacia Seyda Neen y al sureste hacia Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1091431135261045346",
+    "prev_id": "31045242555523926",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sharn gra-muzgob",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tumba está al sur de Pelagiad, justo a un lado del camino, justo antes de que llegues a la bifurcación donde el camino va al suroeste hacia Seyda Neen y al sureste hacia Vivec. Puede que necesites una espada encantada. Algunos espíritus son inmunes a las armas normales. Aquí. Toma esta vieja espada corta. Y quizás estos viejos pergaminos te sean útiles.",
+    "filters": [],
+    "script_text": "player->additem \"fireblade\" 1\r\nplayer->additem sc_taldamsscorcher 2\r\nplayer->additem sc_vitality 2\r\nJournal A1_4_MuzgobInformant 12"
+  }
+]

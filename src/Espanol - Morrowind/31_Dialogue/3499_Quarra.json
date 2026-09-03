@@ -1,0 +1,116 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Quarra",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "224072086945326856",
+    "prev_id": "",
+    "next_id": "24480637466627054",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Clan Aundae",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Brutos. Feos y bobos. Ofensivos a la vista. Viven y se alimentan gracias a su tremenda fuerza física. Y son fuertes caminantes oscuros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24480637466627054",
+    "prev_id": "224072086945326856",
+    "next_id": "21387263362837827343",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Clan Quarra",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Por encima de todos los clanes, estamos sólos! Tenemos pocas limitaciones de nuestro poder, así que grande es nuestro don. Nuestros poderes oscuros nos hacen perfectos depredadores, guerreros perfectos. Aquellos que viven bajo la luz del sol temen nuestro nombre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21387263362837827343",
+    "prev_id": "24480637466627054",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Clan Berne",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No temen a nada y con razón. De todos los clanes, son los más fuertes... al menos físicamente. No son sutiles y antes aniquilarían un pueblo entero que elegir unos cuantos con los que alimentarse.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

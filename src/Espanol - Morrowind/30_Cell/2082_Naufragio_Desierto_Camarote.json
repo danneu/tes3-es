@@ -1,0 +1,181 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Desierto, Camarote",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        3289630,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        30,
+        35,
+        35,
+        0
+      ],
+      "sunlight_color": [
+        44,
+        69,
+        65,
+        0
+      ],
+      "fog_color": [
+        30,
+        50,
+        50,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 103583,
+        "id": "in_de_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          4210.081,
+          4341.026,
+          -183.929
+        ],
+        "rotation": [
+          6.0824723,
+          0.3996804,
+          3.1834805
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            74576.64,
+            -86877.875,
+            -92.841
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.099483766
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103584,
+        "id": "barrel_02_floater_ing",
+        "temporary": true,
+        "translation": [
+          4058.4583,
+          4246.6167,
+          -177.50797
+        ],
+        "rotation": [
+          0.6,
+          0.4,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103585,
+        "id": "In_DE_shipcabin",
+        "temporary": true,
+        "translation": [
+          4033.141,
+          3993.656,
+          -203.80489
+        ],
+        "rotation": [
+          6.0824723,
+          0.3996804,
+          3.1764991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103586,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          4098.225,
+          3980.5576,
+          -211.54446
+        ],
+        "rotation": [
+          0.0,
+          5.883186,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103587,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          4017.965,
+          4134.828,
+          -219.19266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103588,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4513.872,
+          4507.808,
+          -101.31206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103589,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          4095.5708,
+          4158.7925,
+          -262.14676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103590,
+        "id": "chest_01_v_potion_ap_01",
+        "temporary": true,
+        "translation": [
+          4041.9385,
+          3969.3958,
+          -308.973
+        ],
+        "rotation": [
+          6.0737457,
+          0.38397244,
+          5.683186
+        ],
+        "lock_level": 15
+      }
+    ]
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "encantadores",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32254299151345213368",
+    "prev_id": "",
+    "next_id": "1648527180149517296",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El poder de una gema de alma limita el número de usos de un objeto, pero las gemas recuperan su poder gastado con el tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1648527180149517296",
+    "prev_id": "32254299151345213368",
+    "next_id": "257012674939953490",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El poder de una gema de alma limita el número de usos de un objeto, pero las gemas recuperan su poder gastado con el tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "257012674939953490",
+    "prev_id": "1648527180149517296",
+    "next_id": "20451266851938413804",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los encantadores ponen encantamientos permanentes en armas, armaduras, ropas y ornamentos. Estos objetos lanzan hechizos de un modo fiable, accionados por la energía de gemas de alma inherentes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20451266851938413804",
+    "prev_id": "257012674939953490",
+    "next_id": "3156624526167653381",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los encantadores ponen encantamientos permanentes en armas, armaduras, ropas y ornamentos. Estos objetos lanzan hechizos de un modo fiable, accionados por la energía de gemas de alma inherentes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3156624526167653381",
+    "prev_id": "20451266851938413804",
+    "next_id": "16125153271616511260",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un pergamino mágico es el objeto encantado más simple; cualquiera puede usarlo para lanzar un hechizo con total fiabilidad, pero el pergamino se destruye en el proceso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16125153271616511260",
+    "prev_id": "3156624526167653381",
+    "next_id": "8083135911004618256",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un pergamino mágico es el objeto encantado más simple; cualquiera puede usarlo para lanzar un hechizo con total fiabilidad, pero el pergamino se destruye en el proceso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8083135911004618256",
+    "prev_id": "16125153271616511260",
+    "next_id": "19091100991188018392",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los encantadores crean objetos encantados para ellos mismos y para lanzadores de hechizos inexpertos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19091100991188018392",
+    "prev_id": "8083135911004618256",
+    "next_id": "598030617314876994",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los encantadores crean objetos encantados para ellos mismos y para lanzadores de hechizos inexpertos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "598030617314876994",
+    "prev_id": "19091100991188018392",
+    "next_id": "205949271683115228",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los encantadores crean objetos encantados para ellos y para lanzadores de hechizos inexpertos. Un pergamino es el objeto encantado más simple; cualquiera puede usarlo y lanzar un hechizo con toda fiabilidad, pero el pergamino se destruye. Los encantadores también ponen encantamientos permanentes en armas, armadura, ropa y adornos. Estos objetos lanzan hechizos con el poder de gemas de alma inherentes. El poder de una gema limita los usos de un objeto, pero las gemas renuevan su poder gastado con el tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "205949271683115228",
+    "prev_id": "598030617314876994",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los encantadores crean objetos encantados para ellos y para lanzadores de hechizos inexpertos. Un pergamino es el objeto encantado más simple; cualquiera puede usarlo y lanzar un hechizo con toda fiabilidad, pero el pergamino se destruye. Los encantadores también ponen encantamientos permanentes en armas, armadura, ropa y adornos. Estos objetos lanzan hechizos con el poder de gemas de alma inherentes. El poder de una gema limita los usos de un objeto, pero las gemas renuevan su poder gastado con el tiempo.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  }
+]

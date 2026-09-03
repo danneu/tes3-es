@@ -1,0 +1,1466 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "quiero ser ashkhan",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17211253682115810161",
+    "prev_id": "",
+    "next_id": "26588194362381330374",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por la lección. Seré el Ashkhan de los Erabenimsun. Y no dudaré en nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26588194362381330374",
+    "prev_id": "17211253682115810161",
+    "next_id": "26867237781869126758",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu lección está clara. Es la túnica la que da sabiduría en forma de consejo, y es la idea de la misma la que da confianza a la tribu, pero es el ashkhan quien lleva la túnica, el ashkhan el que acepta la responsabilidad de la seguridad de la tribu, quien tiene el destino de la tribu en sus manos. Ahora, con Ulath-Pal muerto, yo tengo el destino de la tribu en mis manos y debo aceptar esa responsabilidad. Gracias por tu lección. Seré Ashkhan de los Erabinimsun. Y accederé a nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "robe_of_erur_dan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Robe_of_Erur_Dan\" >= 1; CHOICE 2; Speechcraft >= 50; \r\nJournal \"B4_KillWarLovers\" 35\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26867237781869126758",
+    "prev_id": "26588194362381330374",
+    "next_id": "1382616369111632043",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Es un gran símbolo de poder. Ranabi tenía muchos símbolos de poder de sus antepasados. Y quizás si yo tuviese muchos símbolos de poder como Ranabi, sentiría más confianza. Pero no soy Ranabi, no tengo sus símbolos de poder, y no tengo confianza alguna en mí mismo. Y de todas formas NO quiero ser ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "robe_of_erur_dan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Robe_of_Erur_Dan\" >= 1; CHOICE 2; Speechcraft >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1382616369111632043",
+    "prev_id": "26867237781869126758",
+    "next_id": "23655935878867293",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Es un gran símbolo de poder. Ranabi tenía muchos símbolos de poder de sus antepasados. Pero yo no soy Ranabi, y no he recibido tales tesoros de mis antepasados. Y de todas formas no quiero ser ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "robe_of_erur_dan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Robe_of_Erur_Dan\" >= 1; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23655935878867293",
+    "prev_id": "1382616369111632043",
+    "next_id": "31615131651299332176",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección está clara. Es el ashkhan quien lleva la túnica, el ashkhan quien acepta la responsabilidad de la seguridad de la tribu, quien tiene el destino de la tribu en sus manos. Ahora, con Ulath-Pal muerto, yo tengo el destino de la tribu en mis manos y debo aceptar esa responsabilidad. Gracias por la lección. Seré Ashkhan de los Erabenimsun. Y no necesito la túnica... puedes quedártela. Y si lo deseas, también puedo nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "robe_of_erur_dan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_HeartFire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_WarAxe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Robe_of_Erur_Dan\" >= 1; CHOICE 1; \r\nJournal \"B4_Robe\" 5\r\nJournal \"B4_KillWarLovers\" 41\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31615131651299332176",
+    "prev_id": "23655935878867293",
+    "next_id": "4632179002099111463",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección está clara. Es la túnica la que da sabiduría a modo de consejo y es la idea de la misma la que da confianza a la tribu, pero es el ashkhan quien lleva la túnica, el ashkhan quien acepta la responsabilidad de la seguridad de la tribu, quien tiene el destino de la tribu en sus manos. Ahora, con Ulath-Pal muerto, yo tengo el destino de la tribu en mis manos y debo aceptar esa responsabilidad. Gracias por tu lección. Seré Ashkhan de los Erabinimsun. Y accederé a nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "robe_of_erur_dan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_HeartFire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_WarAxe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Robe_of_Erur_Dan\" >= 1; CHOICE 1; \r\nplayer->removeitem \"Robe_of_Erur_Dan\" 1\r\nadditem \"Robe_of_Erur_Dan\" 1\r\nJournal \"B4_Robe\" 1\r\nJournal \"B4_KillWarLovers\" 40\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4632179002099111463",
+    "prev_id": "31615131651299332176",
+    "next_id": "1279427268303017224",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección está clara. Es la túnica la que da sabiduría a modo de consejo y es la idea de la misma la que da confianza a la tribu, pero es el ashkhan quien lleva la túnica, el ashkhan quien acepta la responsabilidad de la seguridad de la tribu, quien tiene el destino de la tribu en sus manos. Esta es una sobria lección, y debo pensar en ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "robe_of_erur_dan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Robe_of_Erur_Dan\" >= 1; CHOICE 1; \r\nplayer->removeitem \"Robe_of_Erur_Dan\" 1\r\nadditem \"Robe_of_Erur_Dan\" 1\r\nJournal \"B4_Robe\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1279427268303017224",
+    "prev_id": "4632179002099111463",
+    "next_id": "26615702321628523",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Lo reconozco. Ranabi llevaba la túnica, la Túnica de Erur-Dan el Sabio. Ranabi la recibió en herencia de su familia. ¿Pero qué tiene eso que ver con que yo quiera ser ashkhan?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "robe_of_erur_dan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Robe_of_Erur_Dan\" >= 1\r\nChoice \"Le das la Túnica de Erur-Dan el Sabio y haces un pequeño discurso.\" 1 \"Le enseñas la túnica y haces un pequeño discurso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26615702321628523",
+    "prev_id": "1279427268303017224",
+    "next_id": "10607171452595727159",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu lección está clara. Es el amuleto el que da coraje en combate, y es la idea del amuleto la que da confianza a la tribu, pero es el ashkhan quien lleva el amuleto, es el ashkhan quien acepta la responsabilidad de la seguridad de la tribu, quien tiene el destino de la tribu en sus manos. Ahora, con Ulath-Pal muerto, tengo el destino de la tribu en mis manos, y tengo que aceptar esa responsabilidad. Gracias por la lección. Seré el Ashkhan de los Erabenimsun. Y accederé a nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "heart_of_fire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Heart_of_Fire\" >= 1; CHOICE 2; Speechcraft >= 50; \r\nJournal \"B4_KillWarLovers\" 35\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10607171452595727159",
+    "prev_id": "26615702321628523",
+    "next_id": "24598294661751915195",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Es un gran símbolo de poder. Ahaz fue un gran brujo-guerrero. Y quizás si yo tuviese ese amuleto, me sentiría más como un gran brujo-guerrero. Pero no soy Ahaz, CIERTAMENTE no soy un gran brujo-guerrero, y todavía NO quiero ser ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "heart_of_fire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Heart_of_Fire\" >= 1; CHOICE 2; Speechcraft >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24598294661751915195",
+    "prev_id": "10607171452595727159",
+    "next_id": "1567916150831919455",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Es un gran símbolo de poder. Ahaz fue un gran brujo-guerrero. Pero yo no soy Ahaz. No soy un brujo-guerrero de ninguna manera. Y todavía no quiero ser ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "heart_of_fire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Heart_of_Fire\" >= 1; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1567916150831919455",
+    "prev_id": "24598294661751915195",
+    "next_id": "1212214332573233",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección está clara. Es el amuleto el que da coraje en combate, y es la idea del amuleto la que da confianza a la tribu, pero es el ashkhan quien lleva el amuleto, es el ashkhan quien acepta la responsabilidad de la seguridad de la tribu, quien tiene el destino de la tribu en sus manos. Ahora, con Ulath-Pal muerto, tengo el destino de la tribu en mis manos, y tengo que aceptar esa responsabilidad. Gracias por la lección. Seré el Ashkhan de los Erabenimsun. Y accederé a nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "heart_of_fire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_Robe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_WarAxe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Heart_of_Fire\" >= 1; CHOICE 1\r\nJournal \"B4_HeartFire\" 5\r\nJournal \"B4_KillWarLovers\" 42\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1212214332573233",
+    "prev_id": "1567916150831919455",
+    "next_id": "12813265351343023125",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección está clara. Es el amuleto que otorga coraje en la batalla, y es la idea del amuleto la que da confianza a la tribu, pero es el ashkhan quien lleva el amuleto, el ashkhan quien acepta la responsabilidad de la seguridad de la tribu, quien tiene el destino de la tribu en sus manos. Ésta es una sobria lección y debo reflexionar sobre ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "heart_of_fire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Heart_of_Fire\" >= 1; CHOICE 1\r\nJournal \"B4_HeartFire\" 1\r\nplayer->removeitem \"Heart_of_Fire\" 1\r\nadditem \"Heart_of_Fire\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12813265351343023125",
+    "prev_id": "1212214332573233",
+    "next_id": "2537823050999732108",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección está clara. Es el amuleto el que da coraje en combate, y es la idea del amuleto la que da confianza a la tribu, pero es el ashkhan quien lleva el amuleto, es el ashkhan quien acepta la responsabilidad de la seguridad de la tribu, quien tiene el destino de la tribu en sus manos. Ahora, con Ulath-Pal muerto, tengo el destino de la tribu en mis manos, y tengo que aceptar esa responsabilidad. Gracias por la lección. Seré el Ashkhan de los Erabenimsun. Y accederé a nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "heart_of_fire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_Robe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_WarAxe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Heart_of_Fire\" >= 1; CHOICE 1\r\nJournal \"B4_HeartFire\" 1\r\nJournal \"B4_KillWarLovers\" 40\r\nplayer->removeitem \"Heart_of_Fire\" 1\r\nadditem \"Heart_of_Fire\" 1\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2537823050999732108",
+    "prev_id": "12813265351343023125",
+    "next_id": "10187246142699128506",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Lo reconozco. Ahaz llevaba ese amuleto, el Corazón de Fuego de Sanit-Kil. Ahaz lo heredó de su padre, y al padre de Ahaz se lo dió Kinitu Nila, y a Kinitu Nila se lo dió Sanit-Kil, un gran brujo-guerrero. ¿Pero qué tiene eso que ver con que yo quiera ser ashkhan?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "heart_of_fire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"Heart_of_Fire\" >= 1; \r\nChoice \"Le das el Corazón de Fuego de Sanit-Kil y haces un pequeño discurso.\" 1 \"Le enseñas el amuleto y haces un pequeño discurso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10187246142699128506",
+    "prev_id": "2537823050999732108",
+    "next_id": "2141791021340814076",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección es clara. Es el hacha lo que da fuerza en la guerra y es la idea del hacha lo que da confianza a la tribu, pero es el ashkhan quien porta el hacha, el ashkhan que acepta la responsabilidad de la seguridad de la tribu, quien tiene en sus manos el destino de la tribu. Ahora, con Ulath-Pal muerto, yo tengo en mis manos el destino de la tribu y debo aceptar esa responsabilidad. Gracias por tu lección. Seré Ashkhan de los Erabinimsun. Y con gusto podré nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "war_axe_airan_ammu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"War_Axe_Airan_Ammu\" >= 1; CHOICE 2; Speechcraft >= 50\r\nJournal \"B4_KillWarLovers\" 35\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2141791021340814076",
+    "prev_id": "10187246142699128506",
+    "next_id": "21531155142205520278",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Es una gran hacha. Mi padre era un gran hombre. Y quizás si yo tuviese ese hacha, me sentiría más como mi padre. Pero no soy mi padre, no me siento como mi padre y no quiero ser ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "war_axe_airan_ammu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"War_Axe_Airan_Ammu\" >= 1; CHOICE 2; Speechcraft >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21531155142205520278",
+    "prev_id": "2141791021340814076",
+    "next_id": "285243702299527239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Es una gran hacha. Mi padre era un gran hombre. Pero yo no soy mi padre y no quiero ser ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "war_axe_airan_ammu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"War_Axe_Airan_Ammu\" >= 1; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "285243702299527239",
+    "prev_id": "21531155142205520278",
+    "next_id": "735415167141210007",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección es clara. Es el ashkhan quien porta el hacha, el ashkhan quien acepta la responsabilidad de la seguridad de la tribu, quien tiene en sus manos el destino de la tribu. Ahora, con Ulath-Pal muerto, yo tengo el destino de la tribu en mis manos y debo aceptar esa responsabilidad. Gracias por tu lección. Seré Ashkhan de los Erabinimsun. Y no tengo necesidad alguna del hacha... deberías quedártela. Y si lo deseas, también accederé a nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_Robe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "war_axe_airan_ammu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_HeartFire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; Journal \"B4_HeartFire\" >= 1; Journal \"B4_Robe\" >= 1; item \"War_Axe_Airan_Ammu\" >= 1; CHOICE 1; \r\nJournal \"B4_WarAxe\" 5\r\nJournal \"B4_KillWarLovers\" 43\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "735415167141210007",
+    "prev_id": "285243702299527239",
+    "next_id": "75289472292755882",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección es clara. Es el hacha lo que da fuerza en la guerra y es la idea del hacha lo que da confianza a la tribu, pero es el ashkhan quien porta el hacha, el ashkhan que acepta la responsabilidad de la seguridad de la tribu, quien tiene en sus manos el destino de la tribu. Ahora, con Ulath-Pal muerto, yo tengo en mis manos el destino de la tribu y debo aceptar esa responsabilidad. Gracias por tu lección. Seré Ashkhan de los Erabinimsun. Y con gusto podré nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_Robe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "war_axe_airan_ammu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_HeartFire",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; Journal \"B4_HeartFire\" >= 1; Journal \"B4_Robe\" >= 1; item \"War_Axe_Airan_Ammu\" >= 1; CHOICE 1; \r\nJournal \"B4_WarAxe\" 1\r\nplayer->removeitem \"War_Axe_Airan_Ammu\" 1\r\nadditem \"War_Axe_Airan_Ammu\" 1\r\nJournal \"B4_KillWarLovers\" 40\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "75289472292755882",
+    "prev_id": "735415167141210007",
+    "next_id": "150123392780630940",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Tu lección es clara. Es el hacha lo que da fuerza en la guerra y es la idea del hacha lo que da confianza a la tribu, pero es el ashkhan quien porta el hacha, el ashkhan que acepta la responsabilidad de la seguridad de la tribu, quien tiene en sus manos el destino de la tribu. Ésta es una lección que hace pensar y debo meditarla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "war_axe_airan_ammu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"War_Axe_Airan_Ammu\" 1\r\nadditem \"War_Axe_Airan_Ammu\" 1\r\nJournal \"B4_WarAxe\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "150123392780630940",
+    "prev_id": "75289472292755882",
+    "next_id": "2401922648280318191",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. La reconozco. Es el hacha de guerra de mi padre, el Hacha de Guerra de Airan-Ammu. Ulath-Pal se la arrebató a mi padre y la llevó como ashkhan. ¿Pero qué tiene eso que ver con que yo quiera ser ashkhan?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "war_axe_airan_ammu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5; item \"War_Axe_Airan_Ammu\" >= 1; \r\nChoice \"Le das el Hacha de Airan-Ammu y haces un pequeño discurso.\" 1 \"Le enseñas el hacha y haces un pequeño discurso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2401922648280318191",
+    "prev_id": "150123392780630940",
+    "next_id": "1961210357379711199",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Por favor! NO quiero ser ashkhan. ¿No lo entiendes? No sería bueno. Voy a ser un fracaso total y todo el mundo me odiará aún más de lo que lo hacen ahora. ¡POR FAVOR! ¡Sólo quiero estar sólo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 10;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1961210357379711199",
+    "prev_id": "2401922648280318191",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No quiero ser ashkhan. No soy bueno luchando. Y no le gusto a nadie, de todas formas. No soy capaz de hacer que alguien haga algo. ¿Por qué no me dejan todos en paz?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 10;"
+  }
+]

@@ -1,0 +1,281 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "al Consejo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21734131482292712905",
+    "prev_id": "",
+    "next_id": "822210120190949752",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me he unido al  Consejo como tu patrón, el joven Aryon, deseaba.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_BaladasAlly",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "822210120190949752",
+    "prev_id": "21734131482292712905",
+    "next_id": "16951298402629024787",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, me uniré al consejo. Dile a Aryon que espero tomar un papel más activo en la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_BaladasAlly",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16951298402629024787",
+    "prev_id": "822210120190949752",
+    "next_id": "142531754750432403",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has traído los libros que quería y por ello consideraré la oferta del joven Aryon. Me uniré al Consejo, al menos el siguiente siglo o dos, y apadrinaré a un Vocal para enviarlo a Sadrith Mora.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_BaladasAlly",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_FireAndFaith",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_DwemerLaw",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_ChroniclesNchuleft",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ";enable Baladas Mouth Here\r\nJournal HT_BaladasAlly 50\r\n\"Enar Releth\"->Enable\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "142531754750432403",
+    "prev_id": "16951298402629024787",
+    "next_id": "420630223258132456",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me interesan poco los asuntos de la Casa Telvanni... Pero no sería un inconveniente para mí. Accederé a unirme al Consejo con la condición de que hagas tres recados para mí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_BaladasAlly",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal HT_BaladasAlly 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "420630223258132456",
+    "prev_id": "142531754750432403",
+    "next_id": "28323314802647026673",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Ahora Baladas está en el Consejo. Aunque dudo que participe tan a menudo como me gustaría, espero que tengamos su voto en los asuntos cruciales.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_BaladasAlly",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28323314802647026673",
+    "prev_id": "420630223258132456",
+    "next_id": "31057176892534112880",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Baladas se unirá al  consejo, y, como acordamos, yo seré tu patrón. Por favor, acepta este Bastón de Plata de la Paz, el tradicional obsequio del patrón a su protegido. Ahora tú eres mi Vocal en la Casa Telvanni con todas las tareas y privilegios de tal rango.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_BaladasAlly",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal HT_BaladasAlly 100\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 20\r\nPlayer->AddItem \"Silver Staff of Peace\" 1\r\nPCRaiseRank\r\n;get rid of his old mouth...\r\n\"galos mathendis\"->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31057176892534112880",
+    "prev_id": "28323314802647026673",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, habla con Baladas Demnevanni y convéncele para que se una al Consejo. Con su apoyo podemos arrebatar a la fuerza el control de los viejos, cautos y poco imaginativos como Gothren y Neloth. Una vez le hayas convencido, vuelve a hablar conmigo y te apoyaré en la Casa Telvanni.",
+    "filters": [],
+    "script_text": "Journal HT_BaladasAlly 10"
+  }
+]

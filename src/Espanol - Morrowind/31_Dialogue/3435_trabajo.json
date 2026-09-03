@@ -1,0 +1,3296 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "trabajo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8891108291020417774",
+    "prev_id": "",
+    "next_id": "3148887633161254",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes tu gratificación. Te deseo un buen día.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3148887633161254",
+    "prev_id": "8891108291020417774",
+    "next_id": "261963968885613487",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Ladrón. Te deseo un buen día. Y muchas gracias por tu ayuda. Y cuando hable con mi colega Telvanni, le hablaré favorablemente de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 15;   \r\nplayer->additem \"Thief_Ring\" 1\r\nJournal \"town_Sadrith\" 110\r\nmodDisposition 30\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "261963968885613487",
+    "prev_id": "3148887633161254",
+    "next_id": "30502172241312930122",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Mago. Te deseo un buen día. Y muchas gracias por tu ayuda. Y cuando hable con mi colega Telvanni, le hablaré favorablemente de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 14; \r\nplayer->additem \"Mage_Ring\" 1\r\nJournal \"town_Sadrith\" 105\r\nmodDisposition 30\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30502172241312930122",
+    "prev_id": "261963968885613487",
+    "next_id": "2894357981232220231",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Luchador. Y muchas gracias por tu ayuda. Y cuando hable con mi colega Telvanni, le hablaré favorablemente de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 13; \r\nplayer->additem \"Fighter_Ring\" 1\r\nJournal \"town_Sadrith\" 100\r\nmodDisposition 30\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2894357981232220231",
+    "prev_id": "30502172241312930122",
+    "next_id": "188935824266231469",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos. Determinaste que Uleni Heleran era el origen de la aparición y te ocupaste de ello. ¡No, no! No necesito conocer más detalles. Te libraste del fantasma, así que tendrás tu gratificación. Tengo un Anillo de Luchador, un Anillo de Mago y un Anillo de Ladrón. Cada anillo fortalece los atributos más apreciados en cada una de estas disciplinas especializadas. ¿Qué anillo preferirías?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; dead = Uleni Heleran; \r\nChoice \"El Anillo de Luchador.\" 13 \"El Anillo de Mago.\" 14 \"El Anillo de Ladrón.\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188935824266231469",
+    "prev_id": "2894357981232220231",
+    "next_id": "3272132299150223291",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Ladrón. Te deseo un buen día. Y muchas gracias por tu ayuda. Y cuando hable con mi colega Telvanni, le hablaré favorablemente de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 12;   \r\nplayer->additem \"Thief_Ring\" 1\r\nJournal \"town_Sadrith\" 90\r\nmodDisposition 30\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3272132299150223291",
+    "prev_id": "188935824266231469",
+    "next_id": "6322286981906011552",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Mago. Te deseo un buen día. Y muchas gracias por tu ayuda. Y cuando hable con mi colega Telvanni, le hablaré favorablemente de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 11; \r\nplayer->additem \"Mage_Ring\" 1\r\nJournal \"town_Sadrith\" 85\r\nmodDisposition 30\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6322286981906011552",
+    "prev_id": "3272132299150223291",
+    "next_id": "135564551255911423",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Luchador. Y muchas gracias por tu ayuda. Y cuando hable con mi colega Telvanni, le hablaré favorablemente de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 10; \r\nplayer->additem \"Fighter_Ring\" 1\r\nJournal \"town_Sadrith\" 80\r\nmodDisposition 30\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135564551255911423",
+    "prev_id": "6322286981906011552",
+    "next_id": "217532409619682908",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Ladrón. Te deseo un buen día. Y muchas gracias por tu ayuda. Y cuando hable con mi colega Telvanni, le hablaré favorablemente de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 9;   \r\nplayer->additem \"Thief_Ring\" 1\r\nJournal \"town_Sadrith\" 75\r\nmodDisposition 30\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "217532409619682908",
+    "prev_id": "135564551255911423",
+    "next_id": "1107740211863528523",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Mago. Te deseo un buen día. Y muchas gracias por tu ayuda. Y cuando hable con mi colega Telvanni, le hablaré favorablemente de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 8; \r\nplayer->additem \"Mage_Ring\" 1\r\nJournal \"town_Sadrith\" 70\r\nmodDisposition 30\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1107740211863528523",
+    "prev_id": "217532409619682908",
+    "next_id": "61371558348924793",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Luchador. Y muchas gracias por tu ayuda. Y cuando hable con mi colega Telvanni, le hablaré favorablemente de tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 7; \r\nplayer->additem \"Fighter_Ring\" 1\r\nJournal \"town_Sadrith\" 65\r\nmodDisposition 30\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "61371558348924793",
+    "prev_id": "1107740211863528523",
+    "next_id": "10632251392598221435",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Ladrón. Te deseo un buen día.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 6;  \r\nplayer->additem \"Thief_Ring\" 1\r\nJournal \"town_Sadrith\" 60\r\nmodDisposition -20\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10632251392598221435",
+    "prev_id": "61371558348924793",
+    "next_id": "16061223121741414966",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Mago. Te deseo un buen día.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 5; \r\nplayer->additem \"Mage_Ring\" 1\r\nJournal \"town_Sadrith\" 55\r\nmodDisposition -20\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16061223121741414966",
+    "prev_id": "10632251392598221435",
+    "next_id": "9713105022672519536",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces toma tu Anillo de Luchador. Te deseo un buen día.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 4; \r\nplayer->additem \"Fighter_Ring\" 1\r\nJournal \"town_Sadrith\" 50\r\nmodDisposition -20\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9713105022672519536",
+    "prev_id": "16061223121741414966",
+    "next_id": "218956161499127703",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Escupitajo. Escupitajo.] ¡El NERVIO de esa extranjero! ¡Una desgracia para su raza! Me culpa a MÍ, cuando fue ella quien no obtuvo sus Papeles de Hospitalidad. Hmmph. ¡Me encargaré de ELLA! ¿Y tú? Te librastes del fantasma, así que tendrás tu gratificación. Tengo un Anillo de Luchador, un Anillo de Mago y un Anillo de Ladrón. Cada anillo fortalece los atributos más apreciados en cada una de estas disciplinas especializadas. ¿Qué anillo prefieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 3; \r\nChoice \"El Anillo de Luchador.\" 10 \"El Anillo de Mago.\" 11 \"El Anillo de Ladrón.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "218956161499127703",
+    "prev_id": "9713105022672519536",
+    "next_id": "657117141488523503",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Debí haberlo sabido. Era muy abusiva cuando fue liberada. Me culpó a MÍ de todo, cuando fue ella la que no obtuvo sus Papeles de Hospitalidad. Ya me ocuparé de ella más tarde. Y tú tienes mi gratitud. Has conseguido librarte del fantasma, así que tendrás tu gratificación. Tengo un Anillo de Luchador, un Anillo de Mago y un Anillo de Ladrón. Cada anillo fortalece los atributos más apreciados en cada una de estas disciplinas especializadas. ¿Qué anillo prefieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 2; \r\nChoice \"El Anillo de Luchador.\" 7 \"El Anillo de Mago.\" 8 \"El Anillo de Ladrón.\" 9"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "657117141488523503",
+    "prev_id": "218956161499127703",
+    "next_id": "2132219571122579920",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Estoy extremadamente disgustado porque no me dirás el nombre del hechicero responsable. Pero te has librado del fantasma, así que tendrás tu gratificación. Tengo un Anillo de Luchador, un Anillo de Mago y un Anillo de Ladrón. Cada anillo fortalece los atributos más apreciados en cada una de estas disciplinas especializadas. ¿Qué anillo preferirías?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; CHOICE 1; \r\nChoice \"Anillo de Luchador.\" 4 \"Anillo de Mago.\" 5 \"Anillo de Ladrón.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2132219571122579920",
+    "prev_id": "657117141488523503",
+    "next_id": "929918682840429247",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dices que las apariciones cesarán. ¿Cómo lo sabes? ¿Puedes probarlo? ¿Qué estaba provocando las apariciones? Si quieres tu gratificación tendrás que darme una explicación satisfactoria.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_uleni's_papers",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; Journal \"town_Sadrith\" >= 35; item = \"Uleni's Papers\" >= 1;\r\n Choice \"Le explicas lo que ocurrió, pero no mencionas el nombre de Uleni.\" 1 \"Le explicas lo que pasó y mencionas el nombre de Uleni.\" 2 \"Le explicas lo que ocurrió y le entregas los Papeles de Uleni.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "929918682840429247",
+    "prev_id": "2132219571122579920",
+    "next_id": "2517822201309914123",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dices que las apariciones cesarán. ¿Cómo lo sabes? ¿Puedes probarlo? ¿Qué estaba provocando las apariciones? Si quieres tu gratificación tendrás que darme una explicación satisfactoria.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "bk_uleni's_papers",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; Journal \"town_Sadrith\" >= 35; item = \"Uleni's Papers\" < 1; \r\nChoice \"Le explicas lo que ocurrió, pero no mencionas el nombre de Uleni.\" 1 \"Le explicas lo que pasó y mencionas el nombre de Uleni.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2517822201309914123",
+    "prev_id": "929918682840429247",
+    "next_id": "951829803251657388",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que mataste a la aparición? ¿No me escuchaste? No importa cuantas veces sea matada, pues reaparece. Ve. Mira. Mátala otra vez. Y otra vez. Y reaparece. Ve a hablar con la Maestra-Maga Arara Uvulas, Vocal del Maestro Neloth. Ella dice que no pudo ver cómo detener las apariciones, pero quizás pueda decirte por dónde empezar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "gateway_haunt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; NOT DEAD Uleni Heleran; \r\nJournal \"town_Sadrith\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "951829803251657388",
+    "prev_id": "2517822201309914123",
+    "next_id": "1315269581821724084",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un fantasma se está apareciendo en nuestro dormitorio de la Torre Sur. Tan pronto como nos libramos de él, reaparece. No podemos alquilar la habitación, y todos nuestros huéspedes están alterados. La Maestra-Maga Arara Uvulas, Vocal del Maestro Neloth, vino a echar una ojeada, pero dijo que no veía cómo acabar con las apariciones. Si puedes ocuparte de la aparición de Pasarela permanentemente, te dejaré que elijas entre varios objetos valiosos de un encantador local.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Angaredhel; NOT DEAD Uleni Heleran; \r\nJournal \"town_Sadrith\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1315269581821724084",
+    "prev_id": "951829803251657388",
+    "next_id": "232153034183510400",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daynes redothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se te ha pagado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Daynes",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Daynes Redothril;  Journal Town_Ald'ruhn >= 79;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "232153034183510400",
+    "prev_id": "1315269581821724084",
+    "next_id": "3128113061259445316",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daynes redothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes el anillo de ebano y el anillo de vidrio de Ienas Sarandas. Y he oído que Ienas Sarandas fue encontrado muerto en su hogar. ¿No supongo que TÚ tuvieses algo que ver con eso? Aquí tienes los 50 draques que te prometí. Y me llevaré las mercancías. Pero no esperes que te dé las gracias por ellas. Ninguna deuda vale la vida de un hombre. Por supuesto, no había testigos. Pero todo el mundo sabe que mataste a ese pobre idiota. No creas que alguien aquí te perdonará por eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_ring_1",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_ring_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "ienas sarandas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Daynes",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Daynes Redothril;   dead Ienas Sarandas; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_ring_1 1\r\nplayer->removeitem Sarandas_ring_2 1\r\nplayer->additem gold_001 50\r\nModDisposition -20\r\nJournal Town_Ald_Daynes 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3128113061259445316",
+    "prev_id": "232153034183510400",
+    "next_id": "24145139920453395",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daynes redothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Llevaste muy bien el asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Daynes",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Daynes Redothril;  Journal Town_Ald'ruhn >= 70;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24145139920453395",
+    "prev_id": "3128113061259445316",
+    "next_id": "3164516302967022377",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daynes redothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes el anillo de ebano y el anillo de vidrio de Ienas Sarandas. Aquí tienes los 50 draques por tus servicios. Y muchas gracias por manejar la situación tan bien. Realmente lo aprecio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_ring_1",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_ring_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Daynes",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Daynes Redothril; Journal Town_Ald'ruhn >= 45; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_ring_1 1\r\nplayer->removeitem Sarandas_ring_2 1\r\nplayer->additem gold_001 50\r\nModDisposition 40\r\nJournal Town_Ald_Daynes 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3164516302967022377",
+    "prev_id": "24145139920453395",
+    "next_id": "256832801748262237",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daynes redothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Daynes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Daynes Redothril; Journal Town_Ald'ruhn >= 72;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "256832801748262237",
+    "prev_id": "3164516302967022377",
+    "next_id": "16765227591265824402",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daynes redothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes el anillo de ebano y el anillo de vidrio de Ienas Sarandas. Aquí tienes los 50 draques por tus servicios. Muchas gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_ring_1",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_ring_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Daynes",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Daynes Redothril; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_ring_1 1\r\nplayer->removeitem Sarandas_ring_2 1\r\nplayer->additem gold_001 50\r\nModDisposition 20\r\nJournal Town_Ald_Daynes 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16765227591265824402",
+    "prev_id": "256832801748262237",
+    "next_id": "20071303212661316300",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daynes redothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy buscando a un tipo llamado Ienas Sarandas. Le vendí dos buenos anillos, uno con una piedra de ebano en bruto y el otro con una piedra de vidrio en bruto, pero no me ha pagado los restantes 150 draques que me debía. Si encuentras a Sarandas, y consigues el anillo de ebano y el anillo de vidrio y me los devuelves o consigues el pago atrasado de 150 draques que me debe, te pagaré 50 de oro.",
+    "filters": [],
+    "script_text": ";Daynes Redothril; \r\nJournal Town_Ald_Daynes 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20071303212661316300",
+    "prev_id": "16765227591265824402",
+    "next_id": "13512289772635318464",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se te ha pagado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Tiras",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Tiras Sadus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13512289772635318464",
+    "prev_id": "20071303212661316300",
+    "next_id": "6010266771373726057",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes el cinturón de cuero de guñazú de Ienas Sarandas. Y he oído que Ienas Sarandas fue encontrado muerto en su casa. ¿Supongo que TÚ no tuviste nada que ver con ello? Aquí tienes los 25 draques que te prometí. Y me quedaré las mercancías. Pero no esperes que te de las gracias por ellas. No hay deuda que valga la vida de un hombre. Por supuesto, no hubo testigos. Pero todos saben que mataste a ese pobre mentecato. No creas que alguien aquí te perdonará por éso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "ienas sarandas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Tiras",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Tiras Sadus;  dead Ienas Sarandas; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_belt 1\r\nplayer->additem gold_001 25\r\nModDisposition -20\r\nJournal Town_Ald_Tiras 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6010266771373726057",
+    "prev_id": "13512289772635318464",
+    "next_id": "1182372591914630546",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Llevaste muy bien el asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Tiras",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Tiras Sadus;  Journal Town_Ald'ruhn >= 65;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1182372591914630546",
+    "prev_id": "6010266771373726057",
+    "next_id": "175537234308921605",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes el cinturón de cuero de guñazú de Ienas Sarandas. Aquí tienes 25 draques por tus servicios. Y muchas gracias por manejar tan bien la situación. Realmente lo aprecio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Tiras",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Tiras Sadus; Journal Town_Ald'ruhn >= 45; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_belt 1\r\nplayer->additem gold_001 25\r\nModDisposition 40\r\nJournal Town_Ald_Tiras 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "175537234308921605",
+    "prev_id": "1182372591914630546",
+    "next_id": "10645123122388727805",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Tiras",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Tiras Sadus; Journal Town_Ald'ruhn >= 67;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10645123122388727805",
+    "prev_id": "175537234308921605",
+    "next_id": "5037184171251128858",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes el cinturón de cuero de guñazú de Ienas Sarandas. Aquí tienes 25 draques por tus servicios. Muchas gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Tiras",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Tiras Sadus; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_belt 1\r\nplayer->additem gold_001 25\r\nModDisposition 20\r\nJournal Town_Ald_Tiras 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5037184171251128858",
+    "prev_id": "10645123122388727805",
+    "next_id": "1347041952164610802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Le vendí un cinturón Ashlander de Cuero de Guñazú hecho a mano a un cliente, pero no me ha pagado a tiempo el último de los plazos. Si encontraras a Ienas Sarandas y recuperases mi cinturón o consiguieses el pago atrasado de 50 septims que me debe, te pagaré 25 de oro.",
+    "filters": [],
+    "script_text": ";Tiras Sadus; \r\nJournal Town_Ald_Tiras 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1347041952164610802",
+    "prev_id": "5037184171251128858",
+    "next_id": "32556192323116825901",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bevene releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se te ha pagado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bevene",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": " ;Bevene Releth;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32556192323116825901",
+    "prev_id": "1347041952164610802",
+    "next_id": "1442621092381129928",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bevene releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes el amuleto de jade de fuego de Ienas Sarandas. Y he oído que Ienas Sarandas fue encontrado muerto en su hogar. ¿Supongo que TÚ no tuviste nada que ver con éso? Aquí están los 25 draques que te prometí. Y me quedaré las mercancías. Pero no esperes que te de las gracias por ellas. No hay deuda que valga la vida de un hombre. Por supuesto, no hubo testigos. Pero todos saben que mataste a ese pobre mentecato. No creas que alguien aquí te perdonará por éso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_amulet",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "ienas sarandas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bevene",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": " ;Bevene Releth;   dead Ienas Sarandas; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_amulet 1\r\nplayer->additem gold_001 25\r\nModDisposition -20\r\nJournal Town_Ald_Bevene 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1442621092381129928",
+    "prev_id": "32556192323116825901",
+    "next_id": "649341947214187",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bevene releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Llevaste muy bien el asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bevene",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": " ;Bevene Releth;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "649341947214187",
+    "prev_id": "1442621092381129928",
+    "next_id": "29503193261818212269",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bevene releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes el amuleto de jade de fuego de Ienas Sarandas. Aquí están los 25 draques por tus servicios. Y muchas gracias por manejar la situación tan bien. Realmente lo aprecio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_amulet",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Aldruhn",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bevene",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": " ;Bevene Releth; Journal Town_Ald'ruhn >= 45; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_amulet 1\r\nplayer->additem gold_001 25\r\nModDisposition 40\r\nJournal Town_Ald_Bevene 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29503193261818212269",
+    "prev_id": "649341947214187",
+    "next_id": "4983233851187915700",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bevene releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bevene",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": " ;Bevene Releth;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4983233851187915700",
+    "prev_id": "29503193261818212269",
+    "next_id": "30278122061007110588",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bevene releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes el amuleto de jade de fuego de Ienas Sarandas. Aquí están los 25 draques por tus servicios. Muchas gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_amulet",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "Town_Ald_Bevene",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": " ;Bevene Releth; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_amulet 1\r\nplayer->additem gold_001 25\r\nModDisposition 20\r\nJournal Town_Ald_Bevene 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30278122061007110588",
+    "prev_id": "4983233851187915700",
+    "next_id": "1196731660155416593",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bevene releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hice un amuleto de jade de fuego para un cliente, Ienas Sarandas. Hice la entrega y recibí mi primer pago, pero Sera Ienas se ha retrasado en su último pago, y no puedo esperar más. Te pagaré 25 draques si encuentras a Sera Ienas Sarandas y, o recuperas mi amuleto o le sacas el pago atrasado de 50 draques para mí.",
+    "filters": [],
+    "script_text": ";Bevene Releth; Clothier;\r\nJournal Town_Ald_Bevene 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1196731660155416593",
+    "prev_id": "30278122061007110588",
+    "next_id": "2686059252347028537",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llether vari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se te ha pagado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Llethri",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": " ;Llether Vari: Enchanter;  Journal Town_Ald'ruhn >= 76;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2686059252347028537",
+    "prev_id": "1196731660155416593",
+    "next_id": "343226737311217534",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llether vari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes los zapatos de diseñador de Ienas Sarandas. Y he oído que Ienas Sarandas fue encontrado muerto en su casa. ¿Supongo que TÚ no tuviste nada que ver con éso? Aquí están los 25 draques que te prometí. Y me quedaré las mercancías. Pero no esperes que te de las gracias por ellas. No hay deuda que valga la vida de un hombre. Por supuesto, no hubo testigos. Pero todos saben que mataste a ese pobre mentecato. No creas que alguien aquí te perdonará por éso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_shoes_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "ienas sarandas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Llethri",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": " ;Llether Vari: Enchanter;   dead Ienas Sarandas; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_shoes_2 1\r\nplayer->additem gold_001 50\r\nModDisposition -20\r\nJournal Town_Ald_Llethri 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "343226737311217534",
+    "prev_id": "2686059252347028537",
+    "next_id": "26976122002561730362",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llether vari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Llevaste muy bien el asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Llethri",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": " ;Llether Vari: Enchanter;  Journal Town_Ald'ruhn >= 55;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26976122002561730362",
+    "prev_id": "343226737311217534",
+    "next_id": "12936255911491431053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llether vari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes los zapatos de diseñador de Ienas Sarandas. Aquí están los 50 draques por tus servicios. Y muchas gracias por manejar esta situación tan bien. Realmente lo aprecio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_shoes_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Llethri",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": " ;Llether Vari: Enchanter; ; Journal Town_Ald'ruhn >= 45; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_shoes_2 1\r\nplayer->additem gold_001 50\r\nModDisposition 40\r\nJournal Town_Ald_Llethri 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12936255911491431053",
+    "prev_id": "26976122002561730362",
+    "next_id": "3074829103260045997",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llether vari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Llethri",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": " ;Llether Vari: Enchanter;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3074829103260045997",
+    "prev_id": "12936255911491431053",
+    "next_id": "16230191812744024182",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llether vari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes los zapatos de diseñador de Ienas Sarandas. Aquí están los 50 draques por tus servicios. Muchas gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_shoes_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Llethri",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": " ;Llether Vari: Enchanter;  have items; transfer items; gold; \r\nplayer->removeitem Sarandas_shoes_2 1\r\nplayer->additem gold_001 50\r\nModDisposition 20\r\nJournal Town_Ald_Llethri 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16230191812744024182",
+    "prev_id": "3074829103260045997",
+    "next_id": "25420266202273216361",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llether vari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vendí un espléndido par de zapatos de diseñador con el encantamiento Luz. El resplandor radiante es práctico así como ornamental (bastante útil para reuniones vespertinas. El comprador, un tal Ienas Sarandus, me pagó 120 draques a cuenta cuando le di los zapatos, pero no me ha pagado los restantes 120 septims a tiempo. Si encontraras a este Ienas Sarandus, y recuperases los zapatos o el pago atrasado de 120 de oro que me debe, te pagaré 50 de oro por tu tiempo y esfuerzo.",
+    "filters": [],
+    "script_text": " ;Llether Vari: Enchanter; \r\nJournal Town_Ald_Llethri 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25420266202273216361",
+    "prev_id": "16230191812744024182",
+    "next_id": "1730915595141957029",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se te ha pagado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bivale",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes];"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1730915595141957029",
+    "prev_id": "25420266202273216361",
+    "next_id": "56414042407330415",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes la camisa bordada y los pantalones de seda de Ienas Sarandas. Y oí que Ienas Sarandas fue encontrado muerto en su casa. ¿Supongo que TÚ no tuviste nada que ver con éso? Aquí tienes los 50 draques que te prometí. Y cogeré las mercancías. Pero no esperes que te dé las gracias. Ninguna deuda vale la vida de un hombre. Por supuesto, no hubo testigos. Pero todos saben que mataste a ese pobre tonto. No creas que alguien aquí te olvidará por éso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_pants_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_shirt_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "ienas sarandas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bivale",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes]; dead Ienas Sarandas; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_shirt_2 1\r\nplayer->removeitem Sarandas_pants_2 1\r\nplayer->additem gold_001 50\r\nModDisposition -20\r\nJournal Town_Ald_Bivale 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "56414042407330415",
+    "prev_id": "1730915595141957029",
+    "next_id": "31656195732675914452",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez. Llevaste muy bien el asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bivale",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes];"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31656195732675914452",
+    "prev_id": "56414042407330415",
+    "next_id": "28682149311990932669",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes la camisa bordada y los pantalones de seda de Ienas Sarandas. Aquí tienes los 50 draques por tus servicios. Y muchísimas gracias por manejar tan bien esta situación. Realmente lo aprecio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_pants_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_shirt_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Aldruhn",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bivale",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes]; Journal Town_Ald'ruhn >= 45; have items; transfer items; gold; player->additem gold_001 50\r\nplayer->removeitem Sarandas_shirt_2 1\r\nplayer->removeitem Sarandas_pants_2 1\r\nModDisposition 40\r\nJournal Town_Ald_Bivale 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28682149311990932669",
+    "prev_id": "31656195732675914452",
+    "next_id": "23007154882636221386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bivale",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes];"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23007154882636221386",
+    "prev_id": "28682149311990932669",
+    "next_id": "1570919043091617989",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que tienes la camisa bordada y los pantalones de seda de Ienas Sarandas. Aquí tienes los 50 draques por tus servicios. Muchas gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_pants_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sarandas_shirt_2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Town_Ald_Bivale",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes]; have items; transfer items; gold; \r\nplayer->removeitem Sarandas_shirt_2 1\r\nplayer->removeitem Sarandas_pants_2 1\r\nplayer->additem gold_001 50\r\nModDisposition 20\r\nJournal Town_Ald_Bivale 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1570919043091617989",
+    "prev_id": "23007154882636221386",
+    "next_id": "222554022576615491",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hice una camisa bordada y unos pantalones de seda para Ienas Sarandas. Me dio la mitad del precio convenido a cuenta y dijo que me pagaría el resto más tarde, pero han pasado semanas y yo también tengo facturas que pagar. Encuentra a Ienas Sarandus, consigue el pago atrasado de 360 draques que me debe, o consigue la camisa y los pantalones y tráemelos de vuelta, y te daré 50 draques por tus servicios.",
+    "filters": [],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes]; \r\nJournal Town_Ald_Bivale 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "222554022576615491",
+    "prev_id": "1570919043091617989",
+    "next_id": "52532735564856410",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy agradecido por el trabajo que hiciste para nosotros. Pero me temo que no tengo más trabajo para tí. Gracias de todas formas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Elam Andas; Journal town_Vivec >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "52532735564856410",
+    "prev_id": "222554022576615491",
+    "next_id": "4735211653017530921",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Por favor, acepta el cinturón, con nuestras gracias. Y acepta, en representación de la Ciudad de Vivec, nuestras gracias por librarnos de esta peligrosa asesina.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ";Elam Andas: CHOICE 5; \r\nplayer->additem \"Belt of the Armor of God\" 1\r\nplayer->modReputation 1\r\nmodDisposition 20\r\nJournal town_Vivec 55"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4735211653017530921",
+    "prev_id": "52532735564856410",
+    "next_id": "53254245230021937",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Por favor, acepta el casco y la coraza, con nuestras gracias. Y acepta, en representación de la Ciudad de Vivec, nuestras gracias por librarnos de esta peligrosa asesina.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": ";Elam Andas: CHOICE 4; \r\nplayer->additem \"Indoril Cuirass\" 1\r\nplayer->additem \"Indoril Helmet\" 1\r\nplayer->modReputation 1\r\nmodDisposition 20\r\nJournal town_Vivec 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53254245230021937",
+    "prev_id": "4735211653017530921",
+    "next_id": "7236257792293914681",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El casco y la coraza son armadura pesada, útiles sólo para un luchador fuerte. Estos objetos pertenecían a uno de los Ordenanzas que fue asesinado, y es justo que deban dar una gratificación al que vengó su muerte. Te pedimos que no lleves esta armadura en la Ciudad de Vivec, pues pueden confundirte con un Ordenanza y guardia. Si no, el Cinturón de la Armadura de Dios da armadura mágica y mejora la resistencia a hechizos hostiles y sería útil para cualquier aventurero. ¿Qué te gustaría?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ";Elam Andas: CHOICE 3; \r\nChoice \"Me gustaría el casco y la coraza.\" 4 \"Me gustaría el cinturón.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7236257792293914681",
+    "prev_id": "53254245230021937",
+    "next_id": "10456327091641827268",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo con tu informe, la mujer Dunmer que mataste concuerda con la descripción que nos dieron. Enviaremos a los Ordenanzas para que den un repaso, pero creo que has identificado y ejecutado a la asesina. En nombre de la ciudad, y de la Oficina de los Vigías, gracias. Y ahora, para la gratificación que prometí. Te daré a elegir. Puede que quieras un casco y coraza Indoril o un Cinturón de la Armadura de Dios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Elam Andas; dead = Dreamer Prophet; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10456327091641827268",
+    "prev_id": "7236257792293914681",
+    "next_id": "949528503156242800",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, no puedo contratarte oficialmente para esta tarea. Pero si encuentras y ejecutas a este asesino, cuando vuelvas a informarme de tu éxito, te prometo una buena gratificación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Elam Andas; ; Journal town_Vivec >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "949528503156242800",
+    "prev_id": "10456327091641827268",
+    "next_id": "2224720903141020832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo contratarte. Sólo los Ordenanzas pueden servir a los Vigías. Pero si logras encontrar a este asesino y le ejecutas, te prometo personalmente una gratificación muy buena. No requiero un compromiso por tu parte. De hecho, no puedo aceptarlo oficialmente. Pero si estás interesado, puedo contarte lo que sabemos sobre las siete víctimas y los informes de los testigos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Elam Andas: CHOICE 1; \r\n\"Dreamer Prophet\"->enable \r\nJournal town_Vivec 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2224720903141020832",
+    "prev_id": "949528503156242800",
+    "next_id": "3014621102722632318",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos tenido siete asesinatos en Vivec recientemente. Todas las víctimas tenías la garganta rajada. La mayoría no parecían haber forcejeado. Cinco víctimas eran extranjeros. Dos eran Ordenanzas. Los dos Ordenanzas estaban armados y de servicio. Sus armas aún estaban en sus cintos. Nada fue sustraído de los cuerpos de las víctimas.",
+    "filters": [],
+    "script_text": ";Elam Andas;\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3014621102722632318",
+    "prev_id": "2224720903141020832",
+    "next_id": "22736241442127721775",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te preocupes por ese trabajo. Como dije, ya está todo resuelto. Y espero que te guste tu regalo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; Journal town_balmora >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22736241442127721775",
+    "prev_id": "3014621102722632318",
+    "next_id": "1246037692797226500",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por venir, pero ya no tengo ningún trabajo para tí. El trabajo que necesitaba que se hiciese involucraba a algunas personas que solían frecuentar el Club del Consejo en Balmora. Pero todos murieron violentamente. Y misteriosamente. Los guardias están muy preocupados y están siguiendo todas las pistas. Pero de alguna manera sé que es un misterio que nunca se resolverá.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "vadusa sathryon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "marasa aren",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "madrale thirith",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "sovor trandel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "thanelen velas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1246037692797226500",
+    "prev_id": "22736241442127721775",
+    "next_id": "234153887565011361",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que te has ocupado de todo. Y, muy bien, sin crear problemas de naturaleza legal. Eres mucho más discreto de lo que esperaba. Estoy muy contento de haber encontrado ese bonito regalo del Emperador. Aquí. Parece ser un anillo. Un anillo muy bonito. No había ninguna nota con él, me temo. Pero haré saber al Emperador que lo has recibido. Seguro que estará encantado. Y, también, de mí, por tu excepcional discrección, toma este volumen especial de mi propia biblioteca, con mis felicitaciones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "vadusa sathryon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "marasa aren",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "madrale thirith",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "sovor trandel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "thanelen velas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; Dead = Vadusa Sathryon, Marasa Aren, Madrale Thirith, Sovor Trandrel, Thanelen Velas\r\nJournal town_balmora 35\r\nplayer->additem \"Ring_Surrounding_UNIQUE\" 1\r\nplayer->additem BookSkill_Speechcraft1 1\r\nplayer->modReputation 1\r\nplayer->modDisposition 20\r\nSetPCCrimeLevel 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234153887565011361",
+    "prev_id": "1246037692797226500",
+    "next_id": "10034124262058012285",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que te has ocupado de todo. Y, por si acaso tuvieses algún problema de naturaleza legal, hablé con algunos de los que considero mi amigo, y me he ocupado de algunas cosas también. Y ENCONTRÉ ese bonito regalo del Emperador. Aquí. Parece ser un anillo. Un anillo muy bonito. No había ninguna nota con él, me temo. Pero haré saber al Emperador que lo has recibido. Estoy seguro de que estará encantado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "vadusa sathryon",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "marasa aren",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "madrale thirith",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "sovor trandel",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "thanelen velas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; Dead = Vadusa Sathryon, Marasa Aren, Madrale Thirith, Sovor Trandrel, Thanelen Velas\r\nJournal town_balmora 30\r\nplayer->additem \"Ring_Surrounding_UNIQUE\" 1\r\nplayer->modReputation 1\r\nplayer->modDisposition 20\r\nSetPCCrimeLevel 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10034124262058012285",
+    "prev_id": "234153887565011361",
+    "next_id": "1716729918917213958",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando hayas acabado de hacer algunas cosas, pásate por aquí y veremos si he encontrado ese bonito regalo del Emperador para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; ; Journal town_balmora >= 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1716729918917213958",
+    "prev_id": "10034124262058012285",
+    "next_id": "2422028623156785801",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por medio de varios canales, he conocido un poco tu situación. Me gustaría contarte una pequeña historia. Y cuando lo haya hecho podrás hacerme algunas preguntas. Y luego, quizás, podrías decidir irte y hacer algunas cosas. Podrías o no. Es cosa tuya. Y también quiero contarte algo sobre un bonito regalo que el Emperador quiere que tengas. No estoy seguro de qué es. Pero quizás querrás volver y ver si lo he encontrado. Más tarde. Después de que hayas hecho algunas cosas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2422028623156785801",
+    "prev_id": "1716729918917213958",
+    "next_id": "63898813151632051",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, estoy encantado, y creo que el Maestro Aryon estará encantado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ";Turedus Talanian; Journal town_Tel_Vos >= 35;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "63898813151632051",
+    "prev_id": "2422028623156785801",
+    "next_id": "255325752673924651",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por tu informe. Crees que las pociones de Curar Enfermedad Común y Curar Enfermedad de Plaga serían mercancías valiosas. Tiene sentido. El Maestro Aryon estará complacido. Él hace esas pociones fácilmente. Bien hecho, %PCName. Aquí están tus 100 draques, gracias. Le diré al Maestro Aryon cómo manejaste ésto. Si estás interesado, y el Maestro Aryon tiene trabajo para tí, tendrás mi recomendación. Y aquí. Este amuleto te será útil cuando visites a los magos Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos_wise",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HT_BaladasAlly",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Turedus Talanian; Journal town_Tel_Vos >= 25; Journal HT_BaladasAlly = 0; \r\nplayer->additem gold_001 100\r\nplayer->additem \"amulet of levitating\" 1\r\nmodDisposition 30\r\n\"Aryon\"->ModDisposition 30\r\n\"andil\"->modDisposition 20\r\n\"milar maryon\"->modDisposition 20\r\n\"mirvon andrethi\"->modDisposition 20\r\n\"alenus vendu\"->modDisposition 20\r\nJournal town_Tel_Vos 35\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "255325752673924651",
+    "prev_id": "63898813151632051",
+    "next_id": "8709201432335932469",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por tu informe. Crees que las pociones de Curar Enfermedad Común y Curar Enfermedad de Plaga serían mercancías valiosas. Tiene sentido. El Maestro Aryon estará complacido. Él hace esas pociones fácilmente. Bien hecho, %PCName. Aquí están tus 100 draques, gracias. Le diré al Maestro Aryon cómo manejaste ésto. Si estás interesado, y el Maestro Aryon tiene trabajo para tí, tendrás mi recomendación. Y aquí. Este amuleto te será útil cuando visites a los magos Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos_she",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HT_BaladasAlly",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Turedus Talanian; Journal town_Tel_Vos >= 25; Journal HT_BaladasAlly = 0; \r\nplayer->additem gold_001 100\r\nplayer->additem \"amulet of levitating\" 1\r\nmodDisposition 30\r\n\"Aryon\"->ModDisposition 30\r\n\"andil\"->modDisposition 20\r\n\"milar maryon\"->modDisposition 20\r\n\"mirvon andrethi\"->modDisposition 20\r\n\"alenus vendu\"->modDisposition 20\r\nJournal town_Tel_Vos 35\r\nplayer->modReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8709201432335932469",
+    "prev_id": "255325752673924651",
+    "next_id": "989024957264171670",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por tu informe. Crees que las pociones de Curar Enfermedad Común y Curar Enfermedad de Plaga serían mercancías valiosas. Tiene sentido. El Maestro Aryon estará complacido. Él hace esas pociones fácilmente. Bien hecho, %PCName. Aquí están tus 100 draques, gracias. Le diré al Maestro Aryon cómo manejaste ésto. Y aquí. Este amuleto te será útil cuando visites a los magos Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos_wise",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Turedus Talanian; Journal town_Tel_Vos >= 25; \r\nplayer->additem gold_001 100\r\nplayer->additem \"amulet of levitating\" 1\r\nmodDisposition 30\r\n\"Aryon\"->ModDisposition 30\r\n\"andil\"->modDisposition 20\r\n\"milar maryon\"->modDisposition 20\r\n\"mirvon andrethi\"->modDisposition 20\r\n\"alenus vendu\"->modDisposition 20\r\nplayer->modReputation 1\r\nJournal town_Tel_Vos 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "989024957264171670",
+    "prev_id": "8709201432335932469",
+    "next_id": "493104722789517505",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por tu informe. Crees que las pociones de Curar Enfermedad Común y Curar Enfermedad de Plaga serían mercancías valiosas. Tiene sentido. El Maestro Aryon estará complacido. Él hace esas pociones fácilmente. Bien hecho, %PCName. Aquí están tus 100 draques, gracias. Le diré al Maestro Aryon como manejaste ésto. Y aquí. Este amuleto te será útil cuando visites a los magos Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos_she",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Turedus Talanian; Journal town_Tel_Vos >= 25; \r\nplayer->additem gold_001 100\r\nplayer->additem \"amulet of levitating\" 1\r\nmodDisposition 30\r\n\"Aryon\"->ModDisposition 30\r\n\"andil\"->modDisposition 20\r\n\"milar maryon\"->modDisposition 20\r\n\"mirvon andrethi\"->modDisposition 20\r\n\"alenus vendu\"->modDisposition 20\r\nplayer->modReputation 1\r\nJournal town_Tel_Vos 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "493104722789517505",
+    "prev_id": "989024957264171670",
+    "next_id": "10188100071119119441",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Cuando hayas determinado cuáles son las mercancías comerciales queridas por los Zainab, vuelve para informarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Turedus Talanian; Journal town_Tel_Vos >= 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10188100071119119441",
+    "prev_id": "493104722789517505",
+    "next_id": "1626524535912927357",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Quizás lo reconsideres. La oferta sigue en pie.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Turedus Talanian; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1626524535912927357",
+    "prev_id": "10188100071119119441",
+    "next_id": "14565236722240224144",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Cuando hayas determinado cuáles son las mercancías comerciales queridas por los Zainab, vuelve para informarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Turedus Talanian; CHOICE 1; \r\naddtopic \"mercancías comerciales queridas\"\r\nJournal town_Tel_Vos 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14565236722240224144",
+    "prev_id": "1626524535912927357",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos estado tratando de establecer vínculos comerciales con los Zainab. El Maestro Aryon cree que intereses propios compartidos harán que los Zainab tengan más cuidado a la hora de ofender a Tel Vos. Pero tratar con los Zainab es truculento. Requiere conocimiento de los Ashlanders, una lengua de plata y un agudo ingenio. Te pagaré 100 draques por visitar el campamento Zainab y averiguar en qué mercancías estaría interesada la tribu para comerciar. ¿Harás el trabajo?",
+    "filters": [],
+    "script_text": ";Turedus Talanian; \r\nChoice \"Haré el trabajo.\" 1 \"No, gracias.\" 2"
+  }
+]

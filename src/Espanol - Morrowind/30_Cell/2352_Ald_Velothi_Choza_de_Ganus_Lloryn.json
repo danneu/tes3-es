@@ -1,0 +1,787 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald Velothi, Choza de Ganus Lloryn",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": -225.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        70,
+        70,
+        70,
+        0
+      ],
+      "sunlight_color": [
+        50,
+        30,
+        20,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 144121,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          4.753,
+          -123.566,
+          1.941
+        ],
+        "rotation": [
+          6.270968,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -88512.836,
+            126766.82,
+            255.574
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.0997047
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144122,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          144.09329,
+          56.319756,
+          5.5129375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144123,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          165.05888,
+          189.07849,
+          -44.155487
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144124,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          181.8605,
+          -80.22374,
+          -41.94191
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831863
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144125,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          186.02307,
+          201.41888,
+          21.215315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831863
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144126,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          95.921135,
+          -89.9115,
+          -42.833797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.72699
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144127,
+        "id": "barrel_01_empty",
+        "temporary": true,
+        "translation": [
+          144.28905,
+          -30.478882,
+          -50.26971
+        ],
+        "rotation": [
+          4.7,
+          4.4123893,
+          1.2000005
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144128,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          153.01053,
+          109.80831,
+          -58.511993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999997
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144129,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          153.01053,
+          109.80831,
+          -69.655655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144130,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          137.53539,
+          2.8562093,
+          -70.195946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999996
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144131,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          132.40776,
+          157.58965,
+          -47.99647
+        ],
+        "rotation": [
+          1.616776e-06,
+          6.283184,
+          5.683186
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144132,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          116.26011,
+          170.80057,
+          -47.99647
+        ],
+        "rotation": [
+          1.616776e-06,
+          6.283184,
+          5.983186
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144133,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          177.6379,
+          54.24716,
+          -60.086506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999996
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144134,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          177.52562,
+          57.200016,
+          -70.195946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999996
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144135,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -85.87532,
+          42.2781,
+          -40.85878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144136,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          -81.88869,
+          -39.949524,
+          -43.591686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3999999
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144137,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          -74.165,
+          -91.756905,
+          -43.591686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8999999
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144138,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          21.36385,
+          205.2532,
+          0.79846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144139,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          45.439857,
+          196.73851,
+          -0.51319695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144140,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          90.39451,
+          -38.497154,
+          -57.521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144141,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          23.83,
+          163.242,
+          -12.764
+        ],
+        "rotation": [
+          0.099483766,
+          0.0,
+          0.0
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144142,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          64.41599,
+          183.5207,
+          -13.398453
+        ],
+        "rotation": [
+          4.9831867,
+          0.90000004,
+          0.5
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144143,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          75.78171,
+          172.5985,
+          -11.002293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144144,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          68.63754,
+          168.40575,
+          -73.10221
+        ],
+        "rotation": [
+          4.712389,
+          1.0853982,
+          0.0
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144145,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          92.176216,
+          -94.939255,
+          14.346461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144146,
+        "id": "light_de_lantern_03",
+        "temporary": true,
+        "translation": [
+          146.85782,
+          89.40504,
+          111.21089
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.784021
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144147,
+        "id": "light_de_candle_03_64",
+        "temporary": true,
+        "translation": [
+          -13.798915,
+          200.43874,
+          -13.417757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144148,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          -93.969574,
+          3.459245,
+          -15.391077
+        ],
+        "rotation": [
+          0.10000097,
+          0.2999999,
+          3.2831879
+        ],
+        "owner": "ganus lloryn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144149,
+        "id": "in_de_shack_05",
+        "temporary": true,
+        "translation": [
+          64.0,
+          64.0,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144150,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          141.11197,
+          -109.61657,
+          -11.89524
+        ],
+        "rotation": [
+          0.5000005,
+          0.0,
+          2.6831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144151,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          146.45421,
+          222.07622,
+          -10.647246
+        ],
+        "rotation": [
+          5.783186,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144152,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          7.2770076,
+          181.36899,
+          -50.35948
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144153,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -15.870278,
+          186.89703,
+          -54.286694
+        ],
+        "rotation": [
+          4.8831863,
+          0.100000486,
+          0.5991639
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144154,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -76.76046,
+          98.54117,
+          -43.667652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144155,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -55.610203,
+          181.11497,
+          5.5204797
+        ],
+        "rotation": [
+          4.8831863,
+          5.4831862,
+          5.3823504
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144156,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          144.6834,
+          86.31975,
+          129.505
+        ],
+        "rotation": [
+          0.0,
+          0.40000048,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144157,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          23.130219,
+          134.23174,
+          -59.357796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144158,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          413.60806,
+          62.574326,
+          58.54669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 144159,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          149.6133,
+          170.85278,
+          -116.032234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald Velothi, Choza de Ganus Lloryn",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 2
+    },
+    "points": [
+      {
+        "location": [
+          -1,
+          -67,
+          -76
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          36,
+          61,
+          -75
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYYQAAAgAAAAEAAAAAAAAA"
+  }
+]

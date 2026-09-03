@@ -1,0 +1,4277 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Codus Callonus: Librero",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1715537,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        67,
+        60,
+        52,
+        0
+      ],
+      "sunlight_color": [
+        75,
+        41,
+        24,
+        0
+      ],
+      "fog_color": [
+        81,
+        45,
+        26,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 134010,
+        "id": "codus callonus",
+        "temporary": false,
+        "translation": [
+          -74.64676,
+          351.58542,
+          -218.48743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3415926
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134011,
+        "id": "redoran guard male",
+        "temporary": false,
+        "translation": [
+          199.02888,
+          1.8030266,
+          -249.50482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134012,
+        "id": "de_r_chest_01_codus1",
+        "temporary": false,
+        "translation": [
+          175.0,
+          481.0,
+          -234.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10471976
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 40,
+        "key": "key_chest_coduscallonus_01"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134013,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -13092.74,
+            56807.41,
+            2676.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.9773844
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134014,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          166.01605,
+          313.06454,
+          -191.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0972466
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134015,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          329.04388,
+          -121.3127,
+          -481.19382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134016,
+        "id": "de_r_closet_01_mcloth01",
+        "temporary": true,
+        "translation": [
+          -7.971,
+          -452.555,
+          -432.22412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1398473
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134017,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -384.52692,
+          -21.118011,
+          -425.59424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40142572
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134018,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          -356.14813,
+          -38.465103,
+          -426.73044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134019,
+        "id": "de_r_chest_01_drink01",
+        "temporary": true,
+        "translation": [
+          155.842,
+          -416.299,
+          -489.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8169613
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134020,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          62.038143,
+          371.85724,
+          -450.93994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134021,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          -219.0,
+          350.0,
+          -453.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134022,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          -397.25842,
+          10.581504,
+          -435.71964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0934119
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134023,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          86.06352,
+          371.61484,
+          -445.20087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2438551
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134024,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -223.0,
+          331.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.078908
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134025,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -382.90787,
+          -5.206217,
+          -429.98056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1816616
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134026,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -210.0,
+          334.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.480334
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134027,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          116.49188,
+          309.84506,
+          -451.66174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.874631
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134028,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -186.0,
+          435.0,
+          -454.446
+        ],
+        "rotation": [
+          6.265732,
+          0.0,
+          4.1887903
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134029,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -195.0,
+          435.0,
+          -454.00677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.276057
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134030,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -196.0,
+          428.0,
+          -454.40442
+        ],
+        "rotation": [
+          6.265732,
+          0.0,
+          4.1887903
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134031,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -190.0,
+          432.0,
+          -454.00677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.276057
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134032,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -206.3914,
+          268.77725,
+          -503.83264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.408186
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134033,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -358.7057,
+          35.18361,
+          -437.38947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.969026
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134034,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -138.21307,
+          446.06305,
+          -455.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.977041
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134035,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -212.36383,
+          370.32074,
+          -505.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8817596
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134036,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -186.74817,
+          432.37958,
+          -505.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8817596
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134037,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -163.05522,
+          456.74252,
+          -448.37048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134038,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -180.0,
+          444.0,
+          -448.37048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134039,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -167.48772,
+          443.4152,
+          -448.37048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1500001
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134040,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -365.31357,
+          10.439113,
+          -420.59418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20943952
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134041,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -258.0,
+          -116.0,
+          -111.60683
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134042,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -265.0,
+          -104.0,
+          -106.15111
+        ],
+        "rotation": [
+          1.4940019,
+          3.577925,
+          0.027925268
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134043,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -239.0,
+          -155.0,
+          -164.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134044,
+        "id": "bk_istunondescosmology",
+        "temporary": true,
+        "translation": [
+          -245.0,
+          -143.0,
+          -164.29759
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134045,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -244.0,
+          -129.0,
+          -164.29759
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134046,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          -229.0,
+          -170.0,
+          -161.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134047,
+        "id": "bk_fivesongsofkingwulfharth",
+        "temporary": true,
+        "translation": [
+          -255.0,
+          -122.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134048,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -234.0,
+          -165.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.5430183,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134049,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -230.0,
+          -170.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.5430183,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134050,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -238.0,
+          -154.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.5430183,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134051,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -237.0,
+          -160.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.5430183,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134052,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -245.0,
+          -144.0,
+          -106.359
+        ],
+        "rotation": [
+          1.5707964,
+          3.5430183,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134053,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -241.0,
+          -149.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.5430183,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134054,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -249.0,
+          -133.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.5430183,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134055,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -248.0,
+          -139.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.5430183,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134056,
+        "id": "bk_OriginOfTheMagesGuild",
+        "temporary": true,
+        "translation": [
+          -240.0,
+          -162.0,
+          -165.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134057,
+        "id": "bk_BrothersOfDarkness",
+        "temporary": true,
+        "translation": [
+          -252.0,
+          -128.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134058,
+        "id": "bk_truenatureoforcs",
+        "temporary": true,
+        "translation": [
+          -239.0,
+          -148.0,
+          -161.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134059,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          -233.0,
+          -165.0,
+          -161.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134060,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -262.0,
+          -111.0,
+          -106.35927
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134061,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -240.0,
+          -134.0,
+          -164.29759
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134062,
+        "id": "bk_vampiresofvvardenfell1",
+        "temporary": true,
+        "translation": [
+          -251.0,
+          -125.0,
+          -162.0
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134063,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          -310.62445,
+          229.68015,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.14999999
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134064,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          -299.26785,
+          300.12537,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15142575
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134065,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          180.6807,
+          342.34,
+          -197.65332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6958208
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134066,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          268.14795,
+          306.06848,
+          -197.13431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09527969
+        ],
+        "scale": 1.5200001,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134067,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          201.3797,
+          308.63748,
+          -197.14285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4967059
+        ],
+        "scale": 1.5200001,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134068,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          195.96442,
+          337.20114,
+          -197.65332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134069,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          190.07074,
+          333.29416,
+          -198.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6958208
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134070,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          190.4415,
+          325.0563,
+          -198.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6033921
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134071,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          195.55379,
+          330.14203,
+          -198.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7061455
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134072,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          189.50128,
+          340.55194,
+          -197.65332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7061455
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134073,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          184.78635,
+          337.4264,
+          -197.65332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6033921
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134074,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -366.69574,
+          -12.72114,
+          -425.59424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134075,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -376.78018,
+          28.648165,
+          -425.59424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134076,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          -218.0,
+          374.0,
+          -453.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134077,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          -370.1437,
+          -81.68975,
+          -435.71964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40142572
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134078,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -147.30261,
+          461.65005,
+          -455.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.77704
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134079,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -363.54614,
+          54.643913,
+          -437.3895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.77704
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134080,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -217.30878,
+          336.92642,
+          -501.80865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8817596
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134081,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -125.69673,
+          466.015,
+          -438.0778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3783431
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134082,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -395.47855,
+          32.724186,
+          -437.52344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19198622
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134083,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -354.90875,
+          -53.70147,
+          -425.59424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134084,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -342.7979,
+          -65.27317,
+          -429.9806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0821041
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134085,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -216.0,
+          303.0,
+          -438.16
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80285144
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134086,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -199.96696,
+          403.02185,
+          -504.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5850534
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134087,
+        "id": "common_robe_02",
+        "temporary": true,
+        "translation": [
+          435.29514,
+          162.77075,
+          -474.23846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4142325
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134088,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          417.44217,
+          185.1846,
+          -475.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.351966
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134089,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -194.14062,
+          373.50912,
+          -399.34042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8010807
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134090,
+        "id": "light_de_candle_17_64",
+        "temporary": true,
+        "translation": [
+          238.9133,
+          294.2002,
+          -189.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "codus callonus",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134091,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -172.69534,
+          445.85635,
+          -125.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.480334
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134092,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -265.59714,
+          40.73942,
+          -125.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134093,
+        "id": "bookskill_block2",
+        "temporary": true,
+        "translation": [
+          -253.0,
+          -119.0,
+          -164.398
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134094,
+        "id": "bk_Confessions",
+        "temporary": true,
+        "translation": [
+          -292.03006,
+          -58.152946,
+          -223.802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5850534
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134095,
+        "id": "in_redoran_hut_topfloor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134096,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134097,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -4.6603966,
+          -284.2065,
+          -513.6608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.037266463
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134098,
+        "id": "furn_redoran_hearth_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134099,
+        "id": "in_redoran_hut_bfloor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134100,
+        "id": "in_r_s_int_stairs_06",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134101,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          221.53857,
+          292.22375,
+          -226.826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134102,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -268.0,
+          -96.0,
+          -176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1170107
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134103,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          259.2692,
+          392.77267,
+          -212.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6981317
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134104,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          90.52083,
+          350.59317,
+          -481.39865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4510574
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134105,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          40.586807,
+          463.14578,
+          -468.4087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2614803
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134106,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -163.11143,
+          463.9075,
+          -463.67123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2396517
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134107,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -233.46526,
+          346.0192,
+          -464.16125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2081854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134108,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          184.18053,
+          321.40842,
+          -468.40875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9533677
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134109,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -8.8595295,
+          324.78836,
+          -514.06934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134110,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -66.0,
+          146.0,
+          -250.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7155844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134111,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          -77.11829,
+          154.38959,
+          -251.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7155844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134112,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          -82.73758,
+          167.44429,
+          -250.30002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7155844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134113,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          -74.375725,
+          149.44202,
+          -242.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7155844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134114,
+        "id": "furn_de_tray_01",
+        "temporary": true,
+        "translation": [
+          -207.0,
+          321.0,
+          -507.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.732202
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134115,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -367.0637,
+          8.009958,
+          -472.64636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5259831
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134116,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -209.19379,
+          377.30417,
+          -377.34042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22831737
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134117,
+        "id": "in_r_s_int_partition_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -128.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134118,
+        "id": "in_r_s_int_column_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134119,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          320.0,
+          206.0,
+          -493.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.694936
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134120,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          424.0,
+          173.0,
+          -493.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4105206
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134121,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -1.4973619,
+          311.6864,
+          -258.19067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.266715
+        ],
+        "scale": 1.47
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134122,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -198.0,
+          -332.0,
+          -493.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1784654
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134123,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          140.0,
+          -312.0,
+          -237.26433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8901179
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134124,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          298.0,
+          -72.0,
+          -58.660828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.543017
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134125,
+        "id": "furn_de_rope2_01",
+        "temporary": true,
+        "translation": [
+          240.32939,
+          -134.6426,
+          -65.660835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.044
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134126,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          204.29199,
+          -213.92886,
+          -62.660828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9444432
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134127,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -147.99484,
+          -309.4447,
+          -237.26433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.193412
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134128,
+        "id": "bk_Ashland_Hymns",
+        "temporary": true,
+        "translation": [
+          -303.3571,
+          -20.429462,
+          -105.819
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          6.2831855
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134129,
+        "id": "bk_five_far_stars",
+        "temporary": true,
+        "translation": [
+          -295.57886,
+          -25.49041,
+          -114.00674
+        ],
+        "rotation": [
+          4.712389,
+          2.7052603,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134130,
+        "id": "bk_words_of_the_wind",
+        "temporary": true,
+        "translation": [
+          -268.996,
+          -97.71656,
+          -107.325
+        ],
+        "rotation": [
+          4.5902157,
+          5.8643064,
+          3.1415927
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134131,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -375.90195,
+          -127.4769,
+          -464.52707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.386552
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134132,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -372.9591,
+          137.83102,
+          -464.52707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2365527
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134133,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -438.56042,
+          5.1147866,
+          -464.52707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.661552
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134134,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -357.5615,
+          1.3559613,
+          -513.9148
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500002
+        ],
+        "scale": 1.2600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134135,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -196.75467,
+          396.54095,
+          -511.7777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.250001
+        ],
+        "scale": 1.1600001,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134136,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -202.45149,
+          301.89694,
+          -509.26163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 1.0200001,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134137,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -206.03552,
+          404.8998,
+          -510.07144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50000006
+        ],
+        "scale": 1.2,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134138,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -196.78885,
+          403.93613,
+          -510.13205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134139,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -212.0,
+          322.0,
+          -448.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8817596
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134140,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -218.21559,
+          321.83374,
+          -501.80865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8817596
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134141,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -198.30269,
+          403.97733,
+          -506.41037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581854
+        ],
+        "scale": 1.25,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134142,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -215.60548,
+          305.79263,
+          -508.82465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "scale": 1.25,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134143,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          328.65396,
+          -188.87216,
+          -456.9851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.608185
+        ],
+        "scale": 1.1400001,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134144,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -175.0,
+          433.0,
+          -448.37048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134145,
+        "id": "com_basket_01_chpfood",
+        "temporary": true,
+        "translation": [
+          -72.15669,
+          473.03207,
+          -480.618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.049532913
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134146,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -17.850195,
+          468.95187,
+          -476.74545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081845
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134147,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -143.66058,
+          466.1631,
+          -488.8653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.858186
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134148,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -140.91035,
+          458.72125,
+          -506.1067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134149,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -142.89214,
+          460.73734,
+          -498.2356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134150,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -44.155453,
+          447.3148,
+          -494.6383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.508185
+        ],
+        "scale": 0.95000005,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134151,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -97.638565,
+          448.23563,
+          -495.2835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831853
+        ],
+        "scale": 0.83000004,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134152,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          125.90166,
+          319.8686,
+          -450.93994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134153,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          133.9382,
+          342.4565,
+          -445.20087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.77704
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134154,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -40.762253,
+          -63.290276,
+          -467.84872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1250002
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134155,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          6.77196,
+          -48.85186,
+          -455.34915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134156,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          33.529575,
+          -94.27362,
+          -476.74545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9581857
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134157,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -10.5363655,
+          -80.45768,
+          -493.59772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5000002
+        ],
+        "scale": 0.83000004,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134158,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -41.939297,
+          -101.1364,
+          -490.37106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.95
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134159,
+        "id": "common_shoes_02",
+        "temporary": true,
+        "translation": [
+          430.3467,
+          182.8682,
+          -512.13806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4434121
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134160,
+        "id": "de_r_chest_01_gold1",
+        "temporary": true,
+        "translation": [
+          472.388,
+          -81.146,
+          -489.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6493361
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134161,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          446.06335,
+          -146.34923,
+          -505.9861
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.54999995
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134162,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          453.51575,
+          -145.87476,
+          -504.40652
+        ],
+        "rotation": [
+          0.0,
+          0.7500003,
+          2.8250003
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134163,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          425.60107,
+          -145.11497,
+          -505.41553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95000005
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134164,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          469.12405,
+          -147.52142,
+          -496.33014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.57500005
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134165,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          476.23285,
+          -138.69643,
+          -496.0215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081864
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134166,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          473.2815,
+          28.395958,
+          -314.286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7331843
+        ],
+        "scale": 0.96000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134167,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          471.28815,
+          -95.08747,
+          -468.5395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134168,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          467.9,
+          -90.479,
+          -468.563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134169,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          473.3569,
+          -89.90115,
+          -468.56287
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134170,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          467.72684,
+          -98.89883,
+          -468.56287
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2750001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134171,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          365.43924,
+          17.96126,
+          -513.22595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.525
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134172,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -83.764046,
+          -462.60104,
+          -352.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.607448
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134173,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -57.07377,
+          -445.36496,
+          -352.22418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134174,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -78.29608,
+          -443.1326,
+          -352.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6492625
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134175,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -319.10223,
+          161.10728,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6749997
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134176,
+        "id": "bk_DoorsOfTheSpirit",
+        "temporary": true,
+        "translation": [
+          -244.24295,
+          404.33582,
+          -141.47781
+        ],
+        "rotation": [
+          6.0331845,
+          5.933184,
+          5.358186
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134177,
+        "id": "furn_de_lecturn",
+        "temporary": true,
+        "translation": [
+          -240.1316,
+          399.32806,
+          -193.72464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3581853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134178,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -320.07797,
+          158.99263,
+          -182.99072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7332354
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134179,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -316.36533,
+          199.39503,
+          -188.99193
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831854
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134180,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -306.49106,
+          265.66434,
+          -187.3637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3331852
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134181,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -313.70605,
+          201.257,
+          -182.98357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9081845
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134182,
+        "id": "bk_tamrielicreligions",
+        "temporary": true,
+        "translation": [
+          -310.202,
+          261.304,
+          -179.728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3073988
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134183,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          49.96477,
+          524.47064,
+          -200.73528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.725
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134184,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          37.151936,
+          534.1585,
+          -200.56822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134185,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          20.473444,
+          532.07794,
+          -200.1815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.325
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134186,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -36.498516,
+          529.4134,
+          -209.24324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500002
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134187,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -1.8376157,
+          526.34534,
+          -209.24324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134188,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -12.518963,
+          533.92316,
+          -209.24324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500002
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134189,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -23.649168,
+          532.68823,
+          -209.24324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500002
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134190,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -17.361525,
+          504.69016,
+          -215.24574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134191,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -27.440865,
+          502.73303,
+          -213.79097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.258186
+        ],
+        "scale": 0.95000005,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134192,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -7.543539,
+          502.10782,
+          -213.13481
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.225
+        ],
+        "scale": 0.87000006,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134193,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -20.225489,
+          503.22125,
+          -214.79668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.258186
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134194,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -12.828622,
+          505.78397,
+          -214.50873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331855
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134195,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          228.91322,
+          313.8787,
+          -198.10982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7500002
+        ],
+        "scale": 0.87000006,
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134196,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          221.04205,
+          318.2701,
+          -197.14297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7750002
+        ],
+        "owner": "codus callonus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134197,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          270.89423,
+          87.91529,
+          -256.0808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134198,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          311.21542,
+          -11.188455,
+          -256.0808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134199,
+        "id": "light_de_lamp_04_128",
+        "temporary": true,
+        "translation": [
+          -151.7449,
+          -409.4293,
+          -377.118
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.45
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134200,
+        "id": "light_de_candle_13_64",
+        "temporary": true,
+        "translation": [
+          -390.1295,
+          -45.888794,
+          -433.09814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000002
+        ],
+        "owner": "codus callonus",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134201,
+        "id": "light_de_candle_13_64",
+        "temporary": true,
+        "translation": [
+          -382.36554,
+          70.639984,
+          -433.098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134202,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          508.99634,
+          -451.33337,
+          -176.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134203,
+        "id": "light_de_lamp_04_128",
+        "temporary": true,
+        "translation": [
+          394.21005,
+          -128.34946,
+          -377.11774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17499876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134204,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          269.30347,
+          -258.01352,
+          -424.38376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134205,
+        "id": "light_de_candle_17_64",
+        "temporary": true,
+        "translation": [
+          94.54329,
+          350.29068,
+          -443.54187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134206,
+        "id": "Misc_Quill",
+        "temporary": true,
+        "translation": [
+          213.35545,
+          287.35962,
+          -197.48486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.026991
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134207,
+        "id": "Misc_Inkwell",
+        "temporary": true,
+        "translation": [
+          200.20477,
+          308.71875,
+          -191.52106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134208,
+        "id": "light_de_lantern_06_177",
+        "temporary": true,
+        "translation": [
+          -270.3916,
+          -78.49568,
+          -101.225174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134209,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -265.1221,
+          -105.340065,
+          -228.43793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134210,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -235.6091,
+          -143.44548,
+          -228.43793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134211,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -283.88245,
+          -49.01542,
+          -130.11003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134212,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -234.02296,
+          -143.0542,
+          -202.09407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134213,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -234.02296,
+          -143.0542,
+          -202.09407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134214,
+        "id": "flora_bc_fern_04",
+        "temporary": true,
+        "translation": [
+          -283.89575,
+          -49.484184,
+          -94.4436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134215,
+        "id": "flora_heather_01",
+        "temporary": true,
+        "translation": [
+          -263.54266,
+          -91.00261,
+          -204.39734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5,
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134216,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -269.4087,
+          -93.33605,
+          -179.25023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.69,
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134217,
+        "id": "Misc_Inkwell",
+        "temporary": true,
+        "translation": [
+          -266.4716,
+          -98.49093,
+          -173.56636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134218,
+        "id": "Misc_Quill",
+        "temporary": true,
+        "translation": [
+          -270.05032,
+          -87.818504,
+          -178.23624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134219,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -283.2212,
+          -62.408867,
+          -180.40086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "scale": 1.4900001,
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134220,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -298.12827,
+          -30.050745,
+          -166.4848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000001
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134221,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          -288.9787,
+          -40.590836,
+          -173.81653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134222,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          -300.75034,
+          -47.54066,
+          -173.81653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134223,
+        "id": "urn_01_scrolls_01",
+        "temporary": true,
+        "translation": [
+          278.26035,
+          -108.16244,
+          -206.79024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134224,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          248.27716,
+          -159.80203,
+          -206.79028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134225,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          220.85898,
+          -205.11557,
+          -211.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134226,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          199.10376,
+          -256.3105,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 1.19,
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134227,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          204.26277,
+          -256.43698,
+          -253.2061
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000001
+        ],
+        "owner": "codus callonus",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134228,
+        "id": "repair_prongs",
+        "temporary": true,
+        "translation": [
+          194.06844,
+          -263.41068,
+          -253.60019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "codus callonus",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134229,
+        "id": "bk_wordsclanmother",
+        "temporary": true,
+        "translation": [
+          -319.87338,
+          159.70718,
+          -188.9994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9631844
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 134230,
+        "id": "bookskill_mystery5",
+        "temporary": true,
+        "translation": [
+          -259.62766,
+          -115.36927,
+          -164.30403
+        ],
+        "rotation": [
+          1.5707964,
+          3.577925,
+          0.0
+        ],
+        "owner": "codus callonus",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Codus Callonus: Librero",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 21
+    },
+    "points": [
+      {
+        "location": [
+          -4,
+          -317,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1,
+          -184,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          154,
+          -179,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -155,
+          -179,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -189,
+          137,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -78,
+          353,
+          -251
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          152,
+          154,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2,
+          14,
+          -386
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -4,
+          266,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -135,
+          257,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          178,
+          125,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -185,
+          -173,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          164,
+          -231,
+          -508
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          354,
+          54,
+          -509
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -190,
+          33,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -59,
+          -311,
+          -510
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          170,
+          -50,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          214,
+          -37,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          68,
+          413,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          143,
+          245,
+          -510
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -198,
+          155,
+          -512
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY5QIAIkQKDzDR1sDAQEECz+5gBiVJAVfoXGroyzhy9bR+vCkvCJZcOAEbAr+bLwEUAGdkuSLfHJKBtZuZrWQxM2sr+d/MZybrgDObKouZWV8yeyrLi7mhJmLeeyHBAJQ="
+  }
+]

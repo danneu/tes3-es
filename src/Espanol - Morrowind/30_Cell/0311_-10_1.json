@@ -1,0 +1,76 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        -10,
+        1
+      ]
+    },
+    "region": "Bitter Coast Region",
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 225443,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          -75547.945,
+          14464.571,
+          -37.832733
+        ],
+        "rotation": [
+          6.09469,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            3547.7307,
+            3985.003,
+            -140.15976
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5655603
+          ],
+          "cell": "Naufragio Eludido, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 225447,
+        "id": "Ex_DE_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          -74572.22,
+          14576.519,
+          27.441925
+        ],
+        "rotation": [
+          6.09469,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.01,
+        "destination": {
+          "translation": [
+            4078.0435,
+            4262.997,
+            55.522663
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Naufragio Eludido, Camarote"
+        }
+      }
+    ]
+  }
+]

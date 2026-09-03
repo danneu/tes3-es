@@ -1,0 +1,1411 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Marena Gilnith",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30063191961296032684",
+    "prev_id": "",
+    "next_id": "300544370962617902",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, evidentemente hay algo anómalo con la mujer. Quiero decir, no me gusta especular, pero quizás ella sencillamente odie a los hombres. ¿Sabes lo que estoy diciendo? Ah, bueno. Sin problema. Hay una gran cantidad de otras mujeres aquí en Mournhold.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "300544370962617902",
+    "prev_id": "30063191961296032684",
+    "next_id": "28125257071779328787",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De ahora en adelante, sólo es una mujer para mí. Estoy pasando a una nueva página. De verdad, lo estoy haciendo. No, en serio",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28125257071779328787",
+    "prev_id": "300544370962617902",
+    "next_id": "174221198281187592",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, no empieces con eso otra vez. Simplemente olvídalo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "174221198281187592",
+    "prev_id": "28125257071779328787",
+    "next_id": "1135926666742522465",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, ey. Por lo menos lo intentamos, ¿no?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1135926666742522465",
+    "prev_id": "174221198281187592",
+    "next_id": "278793925100327360",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, olvídala. Hay muchísimas más de donde ella proviene.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "278793925100327360",
+    "prev_id": "1135926666742522465",
+    "next_id": "129806749442516873",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué, te sorprende? Sucedió justo como pensé que sucedería. No sé ni por qué me molesté en primer lugar. Y francamente, no deseo discutirlo nunca más. Más bien sólo olvida todas las cosas que han pasado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "129806749442516873",
+    "prev_id": "278793925100327360",
+    "next_id": "3088918965514319915",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es el momento para seguir adelante con el resto de mi vida, y Marena es la mujer perfecta con quien hacerlo. Gracias otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3088918965514319915",
+    "prev_id": "129806749442516873",
+    "next_id": "22575939236055035",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ella es extraordinaria. Nunca pensé que tendría tanta suerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22575939236055035",
+    "prev_id": "3088918965514319915",
+    "next_id": "535030876122628697",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%PCName, no sé qué decir. Marena es sencillamente lo que necesito en mi vida, pero sin tu ayuda, habría estado demasiado ciego para verlo. Muchas gracias. Yo... yo sé que no es correcto ofrecerte algo como pago, pero quiero que aceptes esto. Es bastante valiosoa, supongo, excepto que nadie la ha querido jamás, y, bueno, sólo cógela y piensa en mí. O algo. No lo sé. No soy muy bueno en estos temas sentimentales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "set MatchMakeSunel to 10\r\nmoddisposition 20\r\nplayer->additem \"BiPolar Blade\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "535030876122628697",
+    "prev_id": "22575939236055035",
+    "next_id": "10771224592847217406",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ella quiere conocer a otro que no sea yo? Bueno, es sencillamente magnífico. No podría ser más desconsiderada. Simplemente olvidemos todo esto, ¿vale?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "set matchmakesunel to 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10771224592847217406",
+    "prev_id": "535030876122628697",
+    "next_id": "2640432378321910860",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ella quiere conocer a otro que no sea yo? Bueno, es sencillamente magnífico. No podría ser más desconsiderada. Simplemente olvidemos todo esto, ¿vale?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "set matchmakesunel to 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2640432378321910860",
+    "prev_id": "10771224592847217406",
+    "next_id": "421131333299977097",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo... yo supongo que tienes razón. No puedo vivir en el pasado siempre, y ciertamente Marena no se merece ese tipo de actitud. Gracias, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Set MatchMakeSunel to 6\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "421131333299977097",
+    "prev_id": "2640432378321910860",
+    "next_id": "25032213412473545",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, ¡CLARO que voy a ser yo mismo! ¿Quién más podría ser? Sinceramente, %PCName. A veces sencillamente no piensas antes de abrir la Boca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "set MatchMakeSunel to 4\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25032213412473545",
+    "prev_id": "421131333299977097",
+    "next_id": "278882718690161",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás intentando dar gracia? ¿No? Hmm. Bueno, tengo muchas historias que podría contar. Pensaré sobre ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "set MatchMakeSunel to 5\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "278882718690161",
+    "prev_id": "25032213412473545",
+    "next_id": "25964180101920321526",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué pasa con ella,%PCName? ¿Piensas que tienes algunas palabras brillantes de sabiduría que impartirme?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice: \"No te comportes de manera tan deprimida. Intenta ser optimista. Podrias sorprenderte a ti mismo.\" 1 \"Sólo se tú mismo.\" 2 \"Las historias sobre tu última esposa pueden mostrarle lo compasivo que eres. Habla sobre ella largo y tendido.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25964180101920321526",
+    "prev_id": "278882718690161",
+    "next_id": "760253852450620505",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé por qué tengo siempre que discutir esto. No hay manera de que funcione este trabajo. Sólo acabará en un corazón roto. *suspiro* Muy bien, %PCName. Me veré con ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 100\r\nStartScript MatchMakerTimer\r\nSet MatchMakeSunel to 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "760253852450620505",
+    "prev_id": "25964180101920321526",
+    "next_id": "29918257211143329007",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ugh. ¿Qué pasa? Sólo vé y habla con ella y acaba de una vez. Tengo trabajo que atender, y esto me está llevando ya mucho tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29918257211143329007",
+    "prev_id": "760253852450620505",
+    "next_id": "5734106232436331714",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Supongo que no fue demasiado bien. Ella estuvo muy educada al respecto, pero dijo que no me quería ver de nuevo. Oh, bueno. Al menos lo intentamos, ¿verdad? Gracias, %PCName. Te lo agradezco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5734106232436331714",
+    "prev_id": "29918257211143329007",
+    "next_id": "317652784832912989",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No te lo puedo agradecer lo suficiente, %PCName! Ella cumple todo lo que he soñado, y más. De verdad me has echado una mano. Creo que mis nuevas ropas hicieron efecto. Toma, quiero que tengas esto. No es mucho, pero es lo menos que puedo hacer por alguien que ha hecho tanto por mí. Es una reliquia familiar, sabes.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": "removeitem \"belt_goval\" 1\r\nplayer->additem \"belt_goval\" 1\r\nset MatchMakeGoval to 10\r\nmoddisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "317652784832912989",
+    "prev_id": "5734106232436331714",
+    "next_id": "266415702152125082",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No te lo puedo agradecer lo suficiente, %PCName! Ella cumple todo lo que he soñado, y más. De verdad me has echado una mano. Creo que mis nuevas ropas hicieron efecto. Toma, quiero que tengas esto. No es mucho, pero es lo menos que puedo hacer por alguien que ha hecho tanto por mí. Es una reliquia familiar, sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "removeitem \"belt_goval\" 1\r\nplayer->additem \"belt_goval\" 1\r\nset MatchMakeGoval to 10\r\nmoddisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "266415702152125082",
+    "prev_id": "317652784832912989",
+    "next_id": "30996119223118719882",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿A ella no le interesa tener nada? Oh. Bueno, está bien, supongo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "set matchmakegoval to 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30996119223118719882",
+    "prev_id": "266415702152125082",
+    "next_id": "12653184221281331913",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿A ella no le interesa tener nada? Oh. Bueno, está bien, supongo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "set matchmakegoval to 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12653184221281331913",
+    "prev_id": "30996119223118719882",
+    "next_id": "30712269631348219233",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, vale entonces. Gracias, %PCName. Intentaré relajarme un poco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "set MatchMakeGoval to 4\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30712269631348219233",
+    "prev_id": "12653184221281331913",
+    "next_id": "8944326275776506",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tú... tú piensas así? Hmm. Vale, entonces. Gracias por el dinero. Haré un alto en mi camino para verla y comprar algunas nuevas ropas. Cielos, ¿no es excitante?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"gold_001\" 200\r\nset MatchMakeGoval to 6\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8944326275776506",
+    "prev_id": "30712269631348219233",
+    "next_id": "3182212250221444512",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es divertido. ¡Es justo lo que estaba pensado! De acuerdo, %PCName. Lo haré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Set MatchMakeGoval to 5\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3182212250221444512",
+    "prev_id": "8944326275776506",
+    "next_id": "25999215073151032325",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy un poco nervioso. ¿Qué crees que debería hacer, %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "PcGold",
+        "comparison": "GreaterEqual",
+        "id": "PCGold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": "Choice: \"Relajate. Sólo ve a conocerla.\" 1 \"Coge el dinero, compra algunas ropas nuevas, y deja de comportarte tan sentimentaloide.\" 2 \"Compórtate seguro, dile frecuentemente lo guapa que es, y como estás de impresionado.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25999215073151032325",
+    "prev_id": "3182212250221444512",
+    "next_id": "9531286492498716446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy un poco nervioso. ¿Qué crees que debería hacer, %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "Choice: \"Relajate. Sólo ve a conocerla.\" 1 \"Se directo, dile frecuentemente lo guapa que es, y como estás de imprsionado.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9531286492498716446",
+    "prev_id": "25999215073151032325",
+    "next_id": "3217224165169018804",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por lo que has dicho, %PCName, ella parece guapa de verdad. De acuerdo, iré a conocerla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 110\r\nStartScript MatchMakerTimer\r\nset MatchMakeGoval to 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3217224165169018804",
+    "prev_id": "9531286492498716446",
+    "next_id": "28244178672160210596",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Le has dicho algo a ella? Deberías mencionarme si hablas con ella otra vez. Sé que es difícil que resulte, ¿pero por qué no intentarlo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28244178672160210596",
+    "prev_id": "3217224165169018804",
+    "next_id": "1806247571249731733",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De verdad tengo que darte las gracias, %PCName. Ella es diferente. Yo... yo no sé muy bien que decir. No había sentido esto por nadie antes. ¿Puedes creer que realmente estoy pensando en echar raíces? Lo sé, lo sé. Será un duro golpe para las damas de Mournhold, pero quizás ellas sean capaces superarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "set MatchMakeFons to 10\r\nmoddisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1806247571249731733",
+    "prev_id": "28244178672160210596",
+    "next_id": "54189391680218143",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ella no está interesada? Oh, ya veo. Supongo que tal vez yo no sea el único al que le gustan las mujeres, ¿eh, %PCName? No es una gran pérdida, supongo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "set matchmakefons to 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "54189391680218143",
+    "prev_id": "1806247571249731733",
+    "next_id": "14256920148595301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ella no está interesada? Oh, ya veo lo que pasa. Supongo que tal vez yo no sea el único que le gustan las mujeres, ¿eh, %PCName? No es una gran perdida, supongo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "set matchmakefons to 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14256920148595301",
+    "prev_id": "54189391680218143",
+    "next_id": "371259921079524581",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Pues claro que querrá! ¿Cómo sería posible que no me amase? Será una cita corta, estoy seguro. ¡Y nos iremos a la habitación!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "set MatchMakeFons to 4\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "371259921079524581",
+    "prev_id": "14256920148595301",
+    "next_id": "282024324343912643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ja! Cómo podrías decirme algo sobre mujeres que yo no sepa ¡Ahora! No te preocupes. Sencillamente sé cómo impresionarla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Set MatchMakeFons to 5\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "282024324343912643",
+    "prev_id": "371259921079524581",
+    "next_id": "3911343221193165",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno... esa es una idea interesante. Y... ¿de qué trabajos, hablas? ¿A las mujeres les gusta este tipo de cosas? Hmm. Lo tengo que estudiar, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "set MatchMakeFons to 6\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3911343221193165",
+    "prev_id": "282024324343912643",
+    "next_id": "20167896212788832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, sí. No lo he olvidado. Me encontraré con ella en el Guar Alado. Puedo asegurarte que no sabe lo que le espera. . Así que, ¿qué debería esperar? Quiero decir, a demás de que se tire a mis pies, como todas las demás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Choice: \"Con seguridad le gustará tu forma de ser.\" 1 \"Asegúrate de darle una lista de todas tus conquistas anteriores. A ella le encantará.\" 2 \"Intenta de verdad escuchar lo que tiene que decir, en lugar de hablar de ti mismo.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20167896212788832",
+    "prev_id": "3911343221193165",
+    "next_id": "3236211165963911897",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Marena...  sí, definitivamente tengo que quedar con ella. Probablemente ella estará tan impresionada por mi carisma y mi atractivo, que se lanzará a mis pies...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "StartScript MatchMakerTimer\r\nJournal MS_MatchMaker 90\r\nset MatchMakeFons to 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3236211165963911897",
+    "prev_id": "20167896212788832",
+    "next_id": "926025994817011098",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has hablado con ella? Si lo haces, asegúrate de mencionarme. Quiero decir, no es que estés obligado. Tengo la seguridad de que ella ya ha oido hablar de mi, y se estará muriendo por tener la oportunidad de verme...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "926025994817011098",
+    "prev_id": "3236211165963911897",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy yo.",
+    "filters": [],
+    "script_text": ""
+  }
+]

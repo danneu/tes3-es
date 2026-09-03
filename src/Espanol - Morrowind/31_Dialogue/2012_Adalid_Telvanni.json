@@ -1,0 +1,3104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Adalid Telvanni",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7899193542304016090",
+    "prev_id": "",
+    "next_id": "378931003059914101",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres Adalid de la Casa Telvanni. Has completado esa parte de la profecía. Y eres Adalid de las tres Grandes Casas, Redoran, Hlaalu y Telvanni. Has completado la Cuarta Prueba de las Siete Visiones.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B8_All_Hortator\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "378931003059914101",
+    "prev_id": "7899193542304016090",
+    "next_id": "129062340266084658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres Adalid de la Casa Telvanni. Has completado esa parte de la profecía. Pero debes ser Adalid de las tres Grandes Casas, Redoran, Hlaalu y Telvanni, para poder completar la Cuarta Prueba.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "129062340266084658",
+    "prev_id": "378931003059914101",
+    "next_id": "62887053404229539",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Como único consejero superviviente de la Casa Telvanni, debes proclamarte Adalid de la Casa Telvanni. Y cuando hayas sido proclamado Adalid de las tres Casas, Redoran, Hlaalu y Telvanni, entonces habrás completado la Cuarta Prueba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "TelvanniDead",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal B7_TelvanniHort 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "62887053404229539",
+    "prev_id": "129062340266084658",
+    "next_id": "11402119741660918784",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No conozco las costumbres de los magos. He oído que honran las pruebas de la vida y la muerte, como hacemos nosotros. Aquellos que viven, viven mucho tiempo. Aquellos que mueren son olvidados. Son viejos, extraños y terribles. Sé poco. Pero tengo miedo. Y ese es mi consejo para tí. Ten miedo. No es tiempo de ser audaz e incauto. No es tiempo de acumular tus tesoros. Con los magos no hay segundas oportunidades.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11402119741660918784",
+    "prev_id": "62887053404229539",
+    "next_id": "28962177981208222539",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Habla con el Maestro Aryon, Maestro Supremo. Debe darte la Túnica del Adalid.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28962177981208222539",
+    "prev_id": "11402119741660918784",
+    "next_id": "14663104692488416958",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres Adalid de la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14663104692488416958",
+    "prev_id": "28962177981208222539",
+    "next_id": "301143734246367348",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si tienes los votos de todos los consejeros Telvanni supervivientes, entonces eres el Adalid de la Casa Telvanni. ¿Y conoces la Túnica del Adalid? Si no, deberías hablar con el Maestro Aryon. Es una reliquia del clan creada para el Adalid. Va con tu puesto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "301143734246367348",
+    "prev_id": "14663104692488416958",
+    "next_id": "1105133763022616003",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he elegido como Adalid de la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_BaladasHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1105133763022616003",
+    "prev_id": "301143734246367348",
+    "next_id": "3243621092015692",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos los consejeros Telvanni permanentes votan para elegir un Adalid. El voto debe ser unánime. El deber del Adalid es liderar a una Gran Casa en la guerra, de manera que el candidato debería ser o un líder inspirador o un mago o un héroe en combate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3243621092015692",
+    "prev_id": "1105133763022616003",
+    "next_id": "21981902582582239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, claro. Tu historia es bastante convincente. Y no hay dudas sobre la prueba que ofreces. Me pareces, en general, un agradable colega, y creo que eres un candidato muy adecuado a Adalid de la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_BaladasHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21981902582582239",
+    "prev_id": "3243621092015692",
+    "next_id": "1869485903228031883",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me temo que tendré que negarme. No, creo tu historia. Y no hay dudas sobre la prueba que ofreces. Pero siento que últimamente me has tratado irrespetuosamente, y lo encuentro ofensivo. Quizás necesitemos un Adalid. Pero quizás no necesitemos a alguien como tú para ser ese Adalid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_BaladasHort\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1869485903228031883",
+    "prev_id": "21981902582582239",
+    "next_id": "151169401498717775",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un término histórico, referido a un cargo especial de jefe de guerra otorgado a un general o héroe en tiempos de guerra. ¿Por qué?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un Adalid.\" 1 \"Cuentas tu historia y pides ser confirmado Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "151169401498717775",
+    "prev_id": "1869485903228031883",
+    "next_id": "217247473318009565",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "enar releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy seguro. Creo que recuerdo que todos los consejeros Telvanni deben votar para elegir un Adalid, y el voto debe ser unánime. ¿Por qué?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "217247473318009565",
+    "prev_id": "151169401498717775",
+    "next_id": "1941321473235020585",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "enar releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tendrás que hablar directamente con el Maestro Baladas sobre ésto. No puedo ayudarte. Ésto es demasiado importante para mí como para actuar sin su aprobación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_BaladasHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1941321473235020585",
+    "prev_id": "217247473318009565",
+    "next_id": "259563006370046043",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "enar releth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que un Adalid es un campeón especial y un jefe de guerra entre las Grandes Casas. La Casa Telvanni se une bajo el mando de un Adalid Telvanni en tiempos de guerra. O algo así. ¿Por qué?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un Adalid.\" 1 \"Cuentas tu historia y pides ser confirmado como Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259563006370046043",
+    "prev_id": "1941321473235020585",
+    "next_id": "1795163191477621951",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Muy bien. He oído tu historia. Y eres uno de los nuestros, así que supongo que te debo una respuesta directa. No tengo intención de nombrarte Adalid de la Casa Telvanni. Está claro que intentas usar el cargo de Adalid como medio de progresar en tus propios intereses en la casa. Rehuso discutir más sobre el tema. No cambiaré de opinión. Si sigues molestándome te mataré. Esta discusión ha terminado.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_GothrenHort",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_GothrenHort\" 60\r\nModDisposition -50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1795163191477621951",
+    "prev_id": "259563006370046043",
+    "next_id": "1828032094545019340",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. He oído tu historia. Y no eres uno de los nuestros, así que supongo que tendré que explicarme o seguirás molestándome. No tengo intención de nombrarte Adalid de la Casa Telvanni. No es del interés Telvanni poner a un desconocido y poco fiable extranjero e intruso en una posición tan importante. No cambiaré de opinión. Si sigues molestándome lo lamentarás. No discutiré esto contigo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_GothrenHort",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_GothrenHort\" 50\r\nModDisposition -50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1828032094545019340",
+    "prev_id": "1795163191477621951",
+    "next_id": "12932262922113427634",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como cualquier Dunmer educado sabe, todos los consejeros Telvanni necesitarían votar para elegir un Adalid, y el voto tendría que ser unánime. Es una tradición arcaica, no invocada desde que yo era un aprendiz. Ya que el deber del Adalid es liderar a una Gran Casa en la guerra, y no hemos tenido un guerra en mucho, mucho tiempo, no tenemos necesidad alguna de un Adalid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12932262922113427634",
+    "prev_id": "1828032094545019340",
+    "next_id": "266064420668311246",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dije, necesitaré algún tiempo para reflexionar y considerarlo, y para consultar a los demás consejeros Telvanni. Y te dije que me dejases sólo. No me hagas repetirme.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_GothrenHort",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_GothrenHort\" 30\r\nModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "266064420668311246",
+    "prev_id": "12932262922113427634",
+    "next_id": "95727808806623928",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Espera. Déjame pensar... Sí. Lo entiendo perfectamente. Tu historia tiene sentido. Tus pruebas son persuasivas... Pero una decisión en un asunto tan importante es una grave responsabilidad, y no ha de tomarse con prisa. Necesitaré algo de tiempo para reflexionar y considerarlo, y para consultar a los demás consejeros Telvanni. Déjame sólo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_GothrenHort\" 30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "95727808806623928",
+    "prev_id": "266064420668311246",
+    "next_id": "2789531770213873155",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, sí. Sé lo que es un Adalid.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un Adalid.\" 1 \"Cuentas tu historia y pides ser confirmado Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2789531770213873155",
+    "prev_id": "95727808806623928",
+    "next_id": "743926520324527445",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mallam ryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos los consejeros Telvanni deben votar para elegir un Adalid, y el voto debe ser unánime. Es una tradición antigua. Arcaica, ya que el deber del Adalid es liderar a una Gran Casa en la guerra, y no hemos tenido una guerra en mucho, mucho tiempo. No hemos tenido necesidad alguna de un Adalid en toda mi vida. ¿Por qué?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "743926520324527445",
+    "prev_id": "2789531770213873155",
+    "next_id": "1074817505277035869",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mallam ryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tendrás que hablar directamente con el Maestro Gothren sobre ésto. Y ahora mismo. Su torre, Tel Aruhn, está justo al noroeste de Sadrith Mora. Tendrás que caminar sobre el agua. O volar. Puedes hacerlo, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_GothrenHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1074817505277035869",
+    "prev_id": "743926520324527445",
+    "next_id": "524385222021717768",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mallam ryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un Adalid es un campeón especial y jefe de guerra entre las Grandes Casas. La Casa Telvanni se uniría bajo el mando de un Adalid Telvanni si se enfrentara a una guerra. Bueno, en teoría.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un Adalid.\" 1 \"Le cuentas tu historia y pides ser confirmado como Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "524385222021717768",
+    "prev_id": "1074817505277035869",
+    "next_id": "7095151171620528009",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien, querido. ¿Es el Adalid esa cosa tonta que me mostrastes? ¿Lo volverías a hacer? ¡Ooooo! ¡Gracias! ¡Oh! Querido. Ahora estoy cansad... *Zzzzzz.* [La Maestra  Therana aparentemente se ha quedado dormida a media frase.]",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7095151171620528009",
+    "prev_id": "524385222021717768",
+    "next_id": "3265056211926511389",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Diste a todos los consejeros un adonis? ¿No? ¿Eso que me enseñaste entonces? Me alegro, querido, de verdad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3265056211926511389",
+    "prev_id": "7095151171620528009",
+    "next_id": "178572816586007806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ver mi adonis? Oh, querido, ¿dónde lo puse? ¿En el sótano? ¿Qué dijiste? ¿Quieres SER un adonis? Bien, si eso es lo que quieres, adelante. Recuerdo mi primer adonis. Solía tener una cría de scrib y lo guardaba en mi adonis, pero una araña se lo comió. Con el cuerpo de un hombre. Abajo en el sótano. ¿Qué estabas diciendo? ¿Dónde fuiste?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TheranaHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178572816586007806",
+    "prev_id": "3265056211926511389",
+    "next_id": "2343410077202749237",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "...En adonises. Grandes. Se necesitan grandes, para las arañas. ¿Qué? ¿Arañas? ¿Escuchas? Arañas. Éso dije. Grandes. Así que necesitas un gran adalid. El nuestro era de acero, chapado en plata. Kier-jo solía pulirlo. Lindo gatito. Lo tuve desde que era un cachorrito. Se ha ido, claro. Falleció. Se hacen viejos y tienes que conseguir nuevos. Nunca tan buenos como los viejos, claro, pero qué puedes hacer. ¡Oh! ¡Aquí estás, %PCName! ¿Cómo me dijistes que te llamabas? ¿Me estás escuchando?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Sigues escuchando educadamente.\" 3 \"Cuentas tu historia y pides ser confirmado Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2343410077202749237",
+    "prev_id": "178572816586007806",
+    "next_id": "8267252821810227535",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? Oh. ¿Quieres ser un Adalid? Ciertamente. Sigue. Lo que quieras. No importa. ¿De qué estábamos hablando?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TheranaHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8267252821810227535",
+    "prev_id": "2343410077202749237",
+    "next_id": "15617228362348817837",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quién quiere hablar sobre adonises? Es aburrido. Estoy tan aburrida aquí, sin nadie con quien hablar. Excepto Tilami Heralo. Y Monosa Darys. Y Muldroni Rendas. Y... ¿cómo era?, Bals Tadrus. Y de lo único que hablan es de si mismos. Es tan monótono. Si sólo hiciesen algo inteligente. O sorprendente. O divertido. O algo con las arañas. Pero no. Sólo.... *Zzzzzz.* [La Maestra Therana aparentemente se ha dormido a mitad de frase.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TheranaHort\" 30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15617228362348817837",
+    "prev_id": "8267252821810227535",
+    "next_id": "206104803316983317",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmph. Ahora no tienes que ser descortés. La Maestra Therana te está hablando. Y cuando la Maestra Therana habla, todos ESCUCHAN. ¿No es así? Porque si no, entonces se ponen muy ateridos y acaban atrapados camino abajo en el Sótano Con Las Arañas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "; Therana; Journal \"A2-6_Incarnate\" >= 30; 2; \r\nJournal \"B7_TheranaHort\" 30\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "206104803316983317",
+    "prev_id": "15617228362348817837",
+    "next_id": "16328312262614318427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[La Maestra Therana sigue charlando cordialmente y no parece que vaya a parar. Parece que pudiese seguir hablando eternamente.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Choice \"Sigues escuchando educadamente.\" 4 \"Cuentas tu historia y pides ser confirmado Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16328312262614318427",
+    "prev_id": "206104803316983317",
+    "next_id": "13965171411902217588",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Sí, en efecto. Sustentada como está por las artes necrománticas, puede que pueda, de hecho, seguir eternamente. Charlando cordialmente. Sin detenerse. Siempre.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Choice \"Te empeñas en seguir escuchando educadamente.\" 3 \"Cuentas tu historia y pides ser confirmado como Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13965171411902217588",
+    "prev_id": "16328312262614318427",
+    "next_id": "28180842256275449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Dios! ¿Dónde aprendistes a hacer éso? ¿Puedes repetirlo? ¡Oooo! ¡Muy bonito! ¡Hazlo otra vez! Oh, ¿por favor? ¿Por favor? Oh, ciertamente. Tengo un adonis por algún lado, si sólo... Oh. ¿Quieres ser un Adalid? Ciertamente. Sigue. Justo después de que vuelvas a hacer esa cosa. ¡Es asombroso! Oh, muy bueno, muy bueno...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TheranaHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28180842256275449",
+    "prev_id": "13965171411902217588",
+    "next_id": "15347288203167413734",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "...es una caja de acero, claro. Guardas cosas como raíces de verdeamarga en ella, las mantiene frescas, con un poco de sangre de netch. ¿O éso es un adonis? Sí. O arañas. En la caja. Huevos de araña. Los mantiene frescos. Con sangre de netch. ¿No llevarás alguno, eh? ¿Huevos de araña? ¿De los frescos? Entonces, adelante. Muéstrame el amodis. ¿Adonis? ¿Lo tienes? Siempre feliz al conseguir algunos huevos frescos de araña. ¿O arañas? Cuando era MUY joven, criaba mis propias arañas...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Choice \"Escuchas educadamente.\" 1 \"Cuentas tu historia y pides ser confirmado como Adalid.\" 2 \"La haces reír y después rápidamente pides ser nombrado Adalid.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15347288203167413734",
+    "prev_id": "28180842256275449",
+    "next_id": "13564202921700714320",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una caja de acero, claro. Guardas cosas como raíces de verdeamarga en ella, las mantiene frescas, con un poco de sangre de netch. ¿O éso es un adonis? Sí. O arañas. En la caja. Huevos de araña. Los mantiene frescos. Con sangre de netch. ¿No llevarás alguno, eh? ¿Huevos de araña? ¿De los frescos? Entonces, adelante. Muéstrame el amodis. ¿Adonis? ¿Lo tienes? Siempre feliz al conseguir algunos huevos frescos de araña. ¿O arañas? Cuando era MUY joven, criaba mis propias arañas...",
+    "filters": [],
+    "script_text": "Choice \"Escuchas educadamente.\" 1 \"Cuentas tu historia y pides ser confirmado como Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13564202921700714320",
+    "prev_id": "15347288203167413734",
+    "next_id": "15053129331103027548",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "felisa ulessen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno. No lo recuerdo exactamente. Pero estoy bastante seguro de que todos los consejeros Telvanni deben votar para elegir un Adalid, y el voto ha de ser unánime. Ya que el deber del Adalid es liderar a una Gran Casa en la guerra, es razonable que el candidato tenga que saber algo acerca de la guerra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15053129331103027548",
+    "prev_id": "13564202921700714320",
+    "next_id": "28168268663275422540",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "felisa ulessen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tendrás que hablar directamente con la Maestra Therana sobre ésto. Su torre, Tel Branora, está al sur de Sadrith Mora, en la punta sureste de la Costa de Azura, en una alargada península. No hay una forma sencilla para llegar allí. También debo advertirte. La Maestra Therana es muy excéntrica. A menudo es difícil conseguir y mantener su atención. Te irá mejor si tratas de mantenerla feliz y no la distraigas con largos discursos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TheranaHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28168268663275422540",
+    "prev_id": "15053129331103027548",
+    "next_id": "27353296991931301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "felisa ulessen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No es un campeón especial y jefe de guerra entre las Grandes Casas?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un Adalid.\" 1 \"Cuentas tu historia y pides ser confirmado como Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27353296991931301",
+    "prev_id": "28168268663275422540",
+    "next_id": "14073104443261420180",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "¡Ja! Apuesto a que a Berel Sala y sus Ordenanzas les está saliendo espuma por la boca. Nerevar vuelve... ¡como una mujer! ¡Y como la Maestro Supremo de la Casa Telvanni! Desearía poder ver su cara ahora. Para hacer oficiales las cosas, tendrás que hablar con el Maestro Aryon.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14073104443261420180",
+    "prev_id": "27353296991931301",
+    "next_id": "66039919174633015",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Por supuesto, Maestro Supremo %PCName. Sigue adelante. Haz lo que quieras. Quizás deberías hablar con el Maestro Aryon.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "66039919174633015",
+    "prev_id": "14073104443261420180",
+    "next_id": "474769151409031731",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entonces? ¿Conseguistes los votos de todos los consejeros Telvanni supervivientes? Son muy buenas noticias. Ahora eres oficialmente el Adalid de la Casa Telvanni. Ve con la bendición de Azura. ¿Y conoces la Túnica del Adalid? Si no, deberías hablar con el Maestro Aryon. Es una reliquia del clan creada para el Adalid, y deberías tenerla pues corresponde a tu puesto.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "474769151409031731",
+    "prev_id": "66039919174633015",
+    "next_id": "20481468796965944",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entonces? ¿Conseguistes los votos de todos los consejeros Telvanni supervivientes? Son muy buenas noticias. Ahora eres oficialmente el Adalid de la Casa Telvanni. Ve con la bendición de Azura. ¿Y conoces la Túnica del Adalid? Si no, deberías hablar con el Maestro Aryon. Es una reliquia del clan creada para el Adalid, y deberías tenerla pues corresponde a tu puesto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20481468796965944",
+    "prev_id": "474769151409031731",
+    "next_id": "2620915482869530256",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi voto, %PCName. Sólo deseo poder ver la cara de Berel Sala cuando oiga que has sido nombrado Adalid por las tres Grandes Casas. Confío en que puedas ganar los votos de los demás consejeros... Bueno, excepto quizás Gothren. Alguien debería hacer que se retirase.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_DrathaHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2620915482869530256",
+    "prev_id": "20481468796965944",
+    "next_id": "30914210303075015464",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, oí tu historia. Te creo. Tienes mi voto. No es necesario que te quedes aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_DrathaHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30914210303075015464",
+    "prev_id": "2620915482869530256",
+    "next_id": "15647131411600330980",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. Así que después de todo esas viejas profecías valen para algo. Los Magos de Combate cabeza de cerdo no prestan atención a los presagios de Azura como deberían. ¿Y tú eres la vaticinada Nerevarine? ¿Menudo pasmo para esos cabeza de maza Padres de Casa, eh? ¿Nerevar vuelve... como una mujer? ¡Guau! Ciertamente. Estoy bastante contenta por nombrarte Adalid. Aquí. Lleva estos pergaminos contigo. Nunca se sabe cuándo pueden ser útiles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 50\r\nPlayer->AddItem \"sc_summongoldensaint\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15647131411600330980",
+    "prev_id": "30914210303075015464",
+    "next_id": "21772132016934966",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, eso es tan patético. Mira al pobre conejito. Oh, supongo que ahora debemos ser compasivos y al menos escuchar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 30\r\nChoice \"Sigues con tu historia.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21772132016934966",
+    "prev_id": "15647131411600330980",
+    "next_id": "28241284381389923877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. ¿No eres tú la cosa más linda? Y ese guiño es tan adorable... DEBO tenerlo. ¡Aquí! ¿Hola? ¿Quién está de servicio? Necesito que alguien sujete la cabeza de este tipo mientras le saco ese lindo ojito guiñado...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 30\r\nModDisposition -10\r\nModFight 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28241284381389923877",
+    "prev_id": "21772132016934966",
+    "next_id": "220831367616332370",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, no es un hombre. Ya se iba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "220831367616332370",
+    "prev_id": "28241284381389923877",
+    "next_id": "3612301291764127765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. Bueno. Me complace lo que escuchamos. Y tu persistencia. Así que después de todo esas viejas profecías sirven para algo. No debería extrañarme. Los Magos de Combate cabeza de cerdo no prestan atención a los presagios de Lady Azura como deberían. ¿Y eres el vaticinado Nerevarine? Bien, entonces. Serás nuestro Adalid. Tienes mi voto. Y mi bendición. Y este pergamino. Te será útil adonde vas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 60\r\nPlayer->AddItem \"sc_summongoldensaint\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3612301291764127765",
+    "prev_id": "220831367616332370",
+    "next_id": "2021531528475916507",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, por Vivec. Creo que es un hombre...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Te arrojas a sus pies y le ruegas que te escuche.\" 1 \"Adoptas una pose viril y guiñas un ojo seductoramente.\" 2 \"Te vas antes de que algo terrible ocurra.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2021531528475916507",
+    "prev_id": "3612301291764127765",
+    "next_id": "2479317830234164674",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, por Vivec. Creo que es un hombre. Lleva la piel de un hombre. Por ahora. Escucha. Con mucho cuidado. No hay nada malo en los machos. No hay nada malo en las ratas, de por sí. Simplemente no me gustan los machos. Ni las ratas. Así que creo que sería mejor que te fueses. Mientras puedas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2479317830234164674",
+    "prev_id": "2021531528475916507",
+    "next_id": "6919273822027586",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cómo ha entrado aquí este hombre? ¿Hola? ¿Quién se supone que está de servicio? ¿Alguién mostrará lo pobre fuera? Debe estar perdido. Total y completamente perdido. Cuerpo y alma. Perdido en la oscuridad que desborda la comprensión. ¿Está claro, hombre abadejo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6919273822027586",
+    "prev_id": "2479317830234164674",
+    "next_id": "570183792612631806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos los consejeros Telvanni deben votar para elegir un Adalid, y el voto ha de ser unánime. Es una vieja tradición, raras veces usada, nunca desde que yo nací. El deber del Adalid es liderar a una Gran Casa en la guerra, y no hemos tenido una guerra en mucho tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "570183792612631806",
+    "prev_id": "6919273822027586",
+    "next_id": "3077210814724120539",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una pena. Hemos oído hablar sobre un Nerevar renacido durante años, y aunque no era más que una superstición Ashlander. Tendrás que hablar directamente con la Maestra Dratha sobre ésto. Vive en Tel Mora, una torre al norte siguiendo la costa. Deberías poder encontrar un barco en los muelles que te lleve allí por una mísera cantidad. Y tengo que advertirte. A la Maestra Dratha no le gustan los hombres. De ninguna raza. Sugiero que hagas todo lo posible para mejorar su disposición antes de hablar con ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3077210814724120539",
+    "prev_id": "570183792612631806",
+    "next_id": "2150930643157923575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una pena. Hemos oído hablar sobre un Nerevar renacido durante años, y aunque no era más que una superstición Ashlander. Y parece que se avecina una crisis con Dagoth Ur y la Sexta Casa. Tendrás que hablar directamente con la Maestra Dratha sobre ésto. Ella vive en Tel Mora, una torre al norte siguiendo la costa. Deberías poder encontrar un barco en los muelles que te lleve allí por una mísera cantidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2150930643157923575",
+    "prev_id": "3077210814724120539",
+    "next_id": "239772707830879814",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un título dado a un campeón especial y jefe de guerra entre las Grandes Casas. ¿Por qué?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un Adalid.\" 1 \"Cuentas tu historia y pides ser confirmado como Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "239772707830879814",
+    "prev_id": "2150930643157923575",
+    "next_id": "1760470041938615006",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Muy bien. Lo que sea. No es mi intención ser brusco, Maestro Supremo, ¿pero no deberías estar hablando con el joven Aryon? Todo este asunto del Adalid suena a algo en lo que él está interesado. Yo no quiero ser parte de ello. Ahora, si me disculpas...",
+    "filters": [],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1760470041938615006",
+    "prev_id": "239772707830879814",
+    "next_id": "2596722682133732133",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entonces? ¿Ahora eres Adalid? Bien. ¿Pero que te hace pensar que me importa? ¡Cállate y márchate de aquí!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2596722682133732133",
+    "prev_id": "1760470041938615006",
+    "next_id": "418923825171972376",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí? ¿Conseguistes los votos de todos los consejeros Telvanni supervivientes? Sí, lo sé. Eso significa que eres Adalid de la Casa Telvanni. ¿Pero qué te hace pensar que me importa? Ve a molestar al Maestro Aryon si quieres alguien con quien hablar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal B7_TelvanniHort 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "418923825171972376",
+    "prev_id": "2596722682133732133",
+    "next_id": "99232018159223730",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Anda y vete. Sé el Adalid. Déjame en paz.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_NelothHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "99232018159223730",
+    "prev_id": "418923825171972376",
+    "next_id": "2910731691890924831",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Adalid? ¿Jefe de guerra de la Casa Telvanni? ¿Es necesario? ¿Por qué nadie me habla de estas cosas? Veamos. ¿Quieres el trabajo? ¿Estás cualificado? Bien. Entonces continúa. No me importa. Sé el Adalid. Ahora lárgate.",
+    "filters": [],
+    "script_text": "Journal \"B7_NelothHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2910731691890924831",
+    "prev_id": "99232018159223730",
+    "next_id": "309326522465923765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Con qué vas a seguir? ¿Profecías, visiones, palabrería supersticiosa? No me interrumpas con esas tonterías. Vete a molestar a algún shaman de esos con un hueso atravesándole la nariz o a una mujer sabia come-insectos.",
+    "filters": [],
+    "script_text": "Journal \"B7_NelothHort\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309326522465923765",
+    "prev_id": "2910731691890924831",
+    "next_id": "6863169311329315760",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. No. No. Ni una palabra más. ¿De qué demonios estás hablando? ¿Y quién te crees que eres? NO. ¡Cállate! ¡Tonterías! ¡Tonterías supersticiosas! No me interrumpas con tales idioteces. Cállate y vete de aquí.",
+    "filters": [],
+    "script_text": "Journal \"B7_NelothHort\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6863169311329315760",
+    "prev_id": "309326522465923765",
+    "next_id": "21394151721965716727",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "arara uvulas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos los consejeros Telvanni deben votar para elegir un Adalid, y el voto ha de ser unánime. Es una vieja tradición, raras veces usada, nunca desde que yo nací. El deber del Adalid es liderar a una Gran Casa en la guerra, y no hemos tenido una guerra en mucho tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21394151721965716727",
+    "prev_id": "6863169311329315760",
+    "next_id": "135263543293503920",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "arara uvulas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya veo. Bien. Parece importante. Tendrás que hablar directamente con el Maestro Neloth sobre ésto. Tel Naga, la torre del Maestro Neloth, está justo en el centro de Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_NelothHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135263543293503920",
+    "prev_id": "21394151721965716727",
+    "next_id": "1853812003275328193",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "arara uvulas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un título dado a un campeón especial y jefe de guerra entre las Grandes Casas. ¿Por qué?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un Adalid.\" 1 \"Cuentas tu historia y pides ser confirmado como Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1853812003275328193",
+    "prev_id": "135263543293503920",
+    "next_id": "1713686032761529928",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has derrotado a Dagoth Ur y la Sexta Casa ha caído una vez más. Puede que mantengas el título de Adalid por un tiempo, pues aún puede ser necesario un jefe de guerra.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1713686032761529928",
+    "prev_id": "1853812003275328193",
+    "next_id": "1322299981438926449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he dado el título de Adalid y la Túnica del Adalid. Te deseo suerte.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1322299981438926449",
+    "prev_id": "1713686032761529928",
+    "next_id": "97061008048819821",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Como Maestro Supremo de la Casa Telvanni, estás excepcionalmente cualificado para llevar el título de Adalid. No hay necesidad de hablar con los demás Consejeros. También tengo que darte la Túnica del Adalid. Es un ancestral artefacto, no usado en siglos. Espero que te complazca, Maestro Supremo %PCName.",
+    "filters": [],
+    "script_text": "Journal \"B7_TelvanniHort\" 70\r\nJournal \"B7_TelvanniHort\" 50\r\nPlayer->AddItem hortatorrobe 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "97061008048819821",
+    "prev_id": "1322299981438926449",
+    "next_id": "3143321756286653938",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que has reunido los votos de todos los consejeros Telvanni supervivientes. Yo, también, estoy dispuesto a votarte como Adalid. Eso significa que ahora eres el Adalid de la Casa Telvanni. Y tengo algo para tí. Se llama la \"Túnica del Adalid.\" Es un antiguo artefacto, y no ha sido usado en siglos. Pero creo que te complacerá. Te deseo suerte, Adalid. Incluso quizás rece por tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B7_AryonHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50\r\nJournal \"B7_TelvanniHort\" 70\r\nPlayer->ModReputation 4\r\nPlayer->AddItem hortatorrobe 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3143321756286653938",
+    "prev_id": "97061008048819821",
+    "next_id": "2247352503238118193",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que has reunido los votos de todos los consejeros Telvanni supervivientes. Yo, también, estoy dispuesto a votarte como Adalid. Eso significa que ahora eres el Adalid de la Casa Telvanni. Y tengo algo para tí. Se llama la \"Túnica del Adalid.\" Es un antiguo artefacto, y no ha sido usado en siglos. Pero creo que te complacerá. Te deseo suerte, Adalid. Incluso quizás rece por tí.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 70\r\nPlayer->AddItem hortatorrobe 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2247352503238118193",
+    "prev_id": "3143321756286653938",
+    "next_id": "289951909118602595",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que has reunido los votos de todos los consejeros Telvanni supervivientes. Yo, también, estoy dispuesto a votarte como Adalid. Eso significa que ahora eres el Adalid de la Casa Telvanni. Y tengo algo para tí. Se llama la \"Túnica del Adalid.\" Es un antiguo artefacto, y no ha sido usado en siglos. Pero creo que te complacerá. Te deseo suerte, Adalid. Incluso quizás rece por tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50\r\nJournal \"B7_TelvanniHort\" 70\r\nPlayer->ModReputation 4\r\nPlayer->AddItem hortatorrobe 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "289951909118602595",
+    "prev_id": "2247352503238118193",
+    "next_id": "396691791438218577",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he dado mi propio voto para Adalid de la Casa Telvanni. Pero tienes que conseguir los votos de todos los consejeros supervivientes.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_AryonHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "396691791438218577",
+    "prev_id": "289951909118602595",
+    "next_id": "2555103552142726969",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los consejeros Telvanni tendrían que votar, y el voto debería ser unánime.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_AryonHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2555103552142726969",
+    "prev_id": "396691791438218577",
+    "next_id": "20411115782606626116",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, entiendo. Estás dispuesto a asumir la responsabilidad y yo estoy dispuesto a votarte como Adalid. Creo que los demás consejeros Telvanni también cooperarán, aunque a algunos podrías necesitar persuadirles. El Maestro Neloth tiene mal carácter, a la Maestra Dratha no le gustan los hombres y la Maestra Therana está perdiendo la cabeza. El Maestro Supremo Gothren es otro problema. No te rechazará directamente, sino que lo retrasará indefinidamente. Te recomiendo que mates al Maestro Supremo Gothren.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_AryonHort\" 55"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20411115782606626116",
+    "prev_id": "2555103552142726969",
+    "next_id": "1912932156604710196",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, entiendo. Estás dispuesto a asumir la responsabilidad y yo estoy dispuesto a votarte como Adalid. Creo que los demás consejeros Telvanni también cooperarán, aunque a algunos podrías necesitar persuadirles. El Maestro Neloth tiene mal carácter y la Maestra Therana está perdiendo la cabeza. No eres macho, así que le gustarás a la Maestra Dratha. El Maestro Supremo Gothren es otro problema. No te rechazará directamente, pero lo retrasará indefinidamente. Te recomiendo que mates al Maestro Supremo Gothren.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_AryonHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1912932156604710196",
+    "prev_id": "20411115782606626116",
+    "next_id": "5638192752835019386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un Adalid es un campeón especial y jefe de guerra elegido para liderar una Gran Casa en guerra. ¿Por qué lo preguntas?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "StartScript CountTelvanniHortator\r\nChoice \"Preguntas cómo se elige un Adalid.\" 1 \"Cuentas tu historia y pides ser confirmado como Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5638192752835019386",
+    "prev_id": "1912932156604710196",
+    "next_id": "6379225232266816676",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galos mathendis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos los consejeros Telvanni deben votar para elegir un Adalid, y el voto ha de ser unánime. Es una vieja tradición, raras veces usada, nunca desde que yo nací. El deber del Adalid es liderar a una Gran Casa en la guerra, y no hemos tenido una guerra en mucho tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6379225232266816676",
+    "prev_id": "5638192752835019386",
+    "next_id": "2057256542839718471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galos mathendis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No es una historia agradable. Y significa que se avecinan problemas para todas las Grandes Casas. Me temo que tendrás que hablar directamente con el Maestro Aryon de un tema de tal importancia. Su torre, Tel Vos, está al norte a lo largo de la costa. Probablemente puedas coger un barco a Tel Mora, después caminar sobre el agua hacia el oeste hasta el pueblo de Vos y Tel Vos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_AryonHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2057256542839718471",
+    "prev_id": "6379225232266816676",
+    "next_id": "261563899130593240",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galos mathendis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es el tradicional título otorgado a un campeón especial y jefe de guerra entre las Grandes Casas. ¿Por qué estás interesado?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un Adalid.\" 1 \"Cuentas tu historia y pides ser confirmado como Adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "261563899130593240",
+    "prev_id": "2057256542839718471",
+    "next_id": "260007994266666478",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Telvanni te ha nombrado su Adalid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "260007994266666478",
+    "prev_id": "261563899130593240",
+    "next_id": "19695221401892523088",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Maestro Aryon en Tel Vos es una de los más abiertos a nuevas ideas. Puede darte algún consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19695221401892523088",
+    "prev_id": "260007994266666478",
+    "next_id": "1565842222465521052",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me sorprende que fueses capaz de conseguir que la Casa Telvanni te nombrase Adalid. Realmente debes ser el Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1565842222465521052",
+    "prev_id": "19695221401892523088",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ten cuidado cuando trates con los Telvanni. Son todos poderosos y el poder les lleva a algunos de ellos a la locura. De con los que he tratado, el Maestro Aryon de Tel Vos parece el más honesto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

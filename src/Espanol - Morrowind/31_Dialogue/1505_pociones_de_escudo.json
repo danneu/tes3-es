@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pociones de escudo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24457630966171660",
+    "prev_id": "",
+    "next_id": "294426718375716336",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nalion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de escudo protegen al sujeto de varias formas de ataque físico mientras hieren a atacantes en combate cerrado. Las pociones de escudo incluyen: escudo de fuego, escudo eléctrico y escudo de hielo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "294426718375716336",
+    "prev_id": "24457630966171660",
+    "next_id": "2034523406844724624",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de escudo protegen al sujeto de varias formas de ataque físico mientras hieren a atacantes en combate cerrado. Las pociones de escudo incluyen: escudo de fuego, escudo eléctrico y escudo de hielo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2034523406844724624",
+    "prev_id": "294426718375716336",
+    "next_id": "2585394781963817872",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de escudo protegen al sujeto de varias formas de ataque físico mientras hieren a atacantes en combate cerrado. Las pociones de escudo incluyen: escudo de fuego, escudo eléctrico y escudo de hielo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2585394781963817872",
+    "prev_id": "2034523406844724624",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones de escudo protegen al sujeto de varias formas de ataque físico mientras hieren a atacantes en combate cerrado. Las pociones de escudo incluyen: escudo de fuego, escudo eléctrico y escudo de hielo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "flor de kanet dorada",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "137249039912230197",
+    "prev_id": "",
+    "next_id": "252811350929112745",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aurane frernis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Justo lo que necesitaba! Muchas gracias. Aquí, toma ésto, con mi gratitud. Es agradable ver que las personas se ayudan unas a otras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Gold_kanet_flower",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_gold_kanet_unique",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_Gold_kanet_flower",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_gold_kanet_Flower\" 100\r\nplayer->removeitem \"Ingred_gold_kanet_unique\" 5\r\nplayer->additem \"P_Fortify_Luck_E\" 1 \r\nadditem \"Ingred_gold_kanet_unique\" 5\r\nremoveitem \"P_Fortify_Luck_E\" 1\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "252811350929112745",
+    "prev_id": "137249039912230197",
+    "next_id": "2443819301647512680",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aurane frernis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, tengo que encontrar pronto algo de Lágrima de Roland.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Gold_kanet_flower",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2443819301647512680",
+    "prev_id": "252811350929112745",
+    "next_id": "191357945195430247",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aurane frernis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Hmpf! ¡Eres bastante grosero! Bien. Tendré que ir a conseguirla yo mismo. ¡¡Pero si se me estropea este atuendo, tú tendrás la culpa!!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "191357945195430247",
+    "prev_id": "2443819301647512680",
+    "next_id": "932425122266223858",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aurane frernis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Maravilloso! Ahora, puedo estar equivocada, pero creo que las ruinas están al este de aquí. O era al oeste. No, no... al este. Y un poco al norte. Bien, no está muy lejos de todos modos. Cerca del agua. Lo marcaré en tu mapa. Mira en el borde este de las ruinas. Ahora date prisa, por favor. Oh, y ten cuidado, he oído que hay peligros cerca. Recuerda, no necesito kanet dorada normal, sólo la variedad Lágrima de Roland.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Gold_Kanet_flower\" 5\r\nModDisposition 10\r\nShowMap \"Ald Sotha\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "932425122266223858",
+    "prev_id": "191357945195430247",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aurane frernis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La flor que necesito se llama Lágrima de Roland, y tiene mayores poderes mágicos que la kanet dorada normal. Crece en las ruinas Daédricas cerca de Vivec. Estaría encantado si pudieras ir a buscar cinco de esas flores para mí. Ten en cuenta que es de una clase en particular. Las demás no servirán. Si pudieras hacerme este pequeño favor yo te haré algo raro y maravilloso con los ingredientes que me sobren.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_Gold_kanet_flower",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_Gold_kanet_flower 1\r\nchoice \"Tengo cosas mejores que hacer.\" 3 \"En tanto en cuanto lo que hagas valga la pena.\" 2"
+  }
+]

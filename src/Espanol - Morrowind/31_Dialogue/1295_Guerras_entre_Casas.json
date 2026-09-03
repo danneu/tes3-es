@@ -1,0 +1,430 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Guerras entre Casas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2364841511043924074",
+    "prev_id": "",
+    "next_id": "999310569495415789",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Dreamers",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Grandes Casas siempre han luchado entre ellas. Hace tiempo se unieron contra una casa, la Casa Dagoth, y declararon falsamente a la casa como traidora pensando destruir la Casa Dagoth para toda la eternidad. Pero fracasaron, pues la Casa Dagoth no estaba sino durmiendo y ahora ha despertado. Ahora todas las Grandes Casas deben unirse a la Casa Dagoth para expulsar a los forasteros y los falsos dioses de nuestro suelo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "999310569495415789",
+    "prev_id": "2364841511043924074",
+    "next_id": "2076119060120279127",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los códigos de conducta en las Guerras entre Casas de Honor son complejos y sutiles, y la Morag Tong se especializa en la honorable y legal prosecución de estas vendettas entre facciones. Las Guerras entre Casas son caras, peligrosas y perjudiciales para todas las Casas involucradas, pero sólo en la isla de Vvardenfell, una docena o más de Desafíos Destacados están siendo procesados en cualquier momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Dunmer; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2076119060120279127",
+    "prev_id": "999310569495415789",
+    "next_id": "142861203130612691",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo un retador noble de alto rango o un Morag Tong puede atacar al noble marcado; actualmente, las Casas rutinariamente emplean a  la Morag Tong. Esta costumbre permite a las Casas guerrear unas con otras a pequeña escala sin amenazar la paz pública ni el control de la ley. Tales disputas violentas entre las Grandes Casas se denominan 'Guerras entre Casas.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Dunmer; CHOICE 1; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "142861203130612691",
+    "prev_id": "2076119060120279127",
+    "next_id": "31517174752792427342",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por la costumbre inmemorial de la sociedad Dunmer, una Casa puede desafiar el honor de otra Casa en la persona de uno de los nobles de rango de la Casa. El noble de la Casa impugnada es 'marcado por la muerte', en tiempos antiguos, en realidad marcado con una enseña negra, pero ahora, vale con un anuncio formal por escrito y público. Si en un año el noble marcado todavía vive, la Casa desafiante debe públicamente renunciar a posteriores quejas o escándalos sobre el asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Dunmer; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31517174752792427342",
+    "prev_id": "142861203130612691",
+    "next_id": "2556827756858326485",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los códigos de conducta en las Guerras entre Casas de Honor son complejos y sutiles, y la Morag Tong se especializa en la honorable y legal prosecución de estas vendettas entre facciones. Las Guerras entre Casas son caras, peligrosas y perjudiciales para todas las Casas involucradas, pero sólo en la isla de Vvardenfell, una docena o más de Desafíos Destacados están siendo procesados en cualquier momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Dunmer; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2556827756858326485",
+    "prev_id": "31517174752792427342",
+    "next_id": "10187243111054817743",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo un retador noble de alto rango o un Morag Tong puede atacar al noble marcado; actualmente, las Casas rutinariamente emplean a  la Morag Tong. Esta costumbre permite a las Casas guerrear unas con otras a pequeña escala sin amenazar la paz pública ni el control de la ley. Tales disputas violentas entre las Grandes Casas se denominan 'Guerras entre Casas.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Dunmer; CHOICE 1; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10187243111054817743",
+    "prev_id": "2556827756858326485",
+    "next_id": "1373427292654914549",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por la costumbre inmemorial de la sociedad Dunmer, una Casa puede desafiar el honor de otra Casa en la persona de uno de los nobles de rango de la Casa. El noble de la Casa impugnada es 'marcado por la muerte', en tiempos antiguos, en realidad marcado con una enseña negra, pero ahora, vale con un anuncio formal por escrito y público. Si en un año el noble marcado todavía vive, la Casa desafiante debe públicamente renunciar a posteriores quejas o escándalos sobre el asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Dunmer; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1373427292654914549",
+    "prev_id": "10187243111054817743",
+    "next_id": "18140325582621814807",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Grandes Casas Dunmer hace tiempo que adoptaron ciertas costumbres y reglas para evitar la guerra abierta. Las Guerras entre Casas son supervisadas por el Templo, y contiendas confidenciales y escritos de asesinato son contratados a través de la Morag Tong.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18140325582621814807",
+    "prev_id": "1373427292654914549",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Grandes Casas siempre han luchado en guerras secretas entre ellas. A veces luchan por tierras, otras veces por riqueza, otras veces por política y otras veces por honor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

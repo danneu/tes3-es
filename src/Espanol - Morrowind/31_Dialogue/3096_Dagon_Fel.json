@@ -1,0 +1,320 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Dagon Fel",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "119818862849716705",
+    "prev_id": "",
+    "next_id": "972528279496722018",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sorkvild the raven",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los lugareños no han mostrado aprecio por mis talentos únicos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "972528279496722018",
+    "prev_id": "119818862849716705",
+    "next_id": "4162311551373010075",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La gente parece aliviada ahora que Sorkvild el Cuervo ha sido eliminado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sorkvild the raven",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4162311551373010075",
+    "prev_id": "972528279496722018",
+    "next_id": "2971328764764617224",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo Dagon Fel quiere ser un sencillo pueblo pesquero. Pero las últimas actividades de Sorkvild el Cuervo son causa de preocupación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2971328764764617224",
+    "prev_id": "4162311551373010075",
+    "next_id": "5533291161730252",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este fue un asentamiento Nórdico hace miles de años, hasta que los Dunmer expulsaron a los Nórdicos de Morrowind. Entonces los Dwemer construyeron una ciudad aquí; la villa construida sobre las ruinas de la ciudad Dwemer. Desde que Morrowind se convirtió en una provincia Imperial, Algún que otro pescador Nórdico ha vuelto aquí. Los eruditos Imperiales y aventureros también vienen aquí para explorar las diversas ruinas Dwemer y Daédricas de Sheogorad.",
+    "filters": [],
+    "script_text": "ShowMap \"Dagon Fel\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5533291161730252",
+    "prev_id": "2971328764764617224",
+    "next_id": "1924827424276758951",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "radd hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un pueblo en la región de la Costa de Azura. Aquí, lo marcaré en tu mapa.",
+    "filters": [],
+    "script_text": "ShowMap \"Dagon Fel\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1924827424276758951",
+    "prev_id": "5533291161730252",
+    "next_id": "2602632614288272177",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagon Fel es un pueblecito de pescadores en la costa septentrional de Vvardenfell en una gran isla llamada Sheogorad en la región de la Costa de Azura.",
+    "filters": [],
+    "script_text": "ShowMap \"Dagon Fel\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2602632614288272177",
+    "prev_id": "1924827424276758951",
+    "next_id": "322798112964812940",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagon Fel es un pueblecito de pescadores en la costa septentrional de Vvardenfell en una gran isla llamada Sheogorad en la región de la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Dagon Fel\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322798112964812940",
+    "prev_id": "2602632614288272177",
+    "next_id": "360313194273593668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ésto es Dagon Fel. Es un pequeño pueblo de pescadores aquí, en la costa septentrional de Vvardenfell. Nos encontramos en la gran isla llamada Sheogorad en la región de la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Dagon Fel\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "360313194273593668",
+    "prev_id": "322798112964812940",
+    "next_id": "276726921317229379",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagon Fel es un pueblecito de pescadores en la costa septentrional de Vvardenfell en una gran isla llamada Sheogorad en la región de la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Dagon Fel\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "276726921317229379",
+    "prev_id": "360313194273593668",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagon Fel es un pueblecito de pescadores en la costa septentrional de Vvardenfell en una gran isla llamada Sheogorad en la región de la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Dagon Fel\"\r\n;scout; savant;"
+  }
+]

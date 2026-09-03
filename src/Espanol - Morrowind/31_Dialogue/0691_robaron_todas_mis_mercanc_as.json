@@ -1,0 +1,430 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "robaron todas mis mercancías",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11953306463129123950",
+    "prev_id": "",
+    "next_id": "23830139732576429134",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinos drothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve cuando tengas todo mi vidrio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_AngryTrader",
+        "value": {
+          "type": "Integer",
+          "data": 23
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_AngryTrader",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_raw_glass_tinos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23830139732576429134",
+    "prev_id": "11953306463129123950",
+    "next_id": "124578435416012955",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinos drothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo mi vidrio y tú has ganado algo de conocimiento. No es un mal pacto. Ahora vete de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_AngryTrader",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "124578435416012955",
+    "prev_id": "23830139732576429134",
+    "next_id": "1016458152883123224",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinos drothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi vidrio, y esos entrometidos pudriéndose... ¡excelente! Ésto enseña a criminales así a meterse con un honesto mercader. Ahora, permite que te cuente unos cuantos trucos del comercio. Creo que te serán útiles...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_tinos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "dondir",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "alvur hleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"Ingred_Raw_Glass_Tinos\" 10\r\nAddItem \"Ingred_Raw_Glass_Tinos\" 10\r\nPlayer->ModMercantile 5\r\nMessageBox \"Tu habilidad Mercantil ha aumentado.\"\r\nJournal \"MV_AngryTrader\" 110\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1016458152883123224",
+    "prev_id": "124578435416012955",
+    "next_id": "12955751791531361",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinos drothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has recuperado mi vidrio. Excelente. Muy mal que no matases a ambos, aunque uno es mejor que nada. Bien, un trato es un trato, así que permite que te cuente algo sobre el comercio mercante...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_tinos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "dondir",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "alvur hleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"Ingred_Raw_Glass_Tinos\" 10\r\nAddItem \"Ingred_Raw_Glass_Tinos\" 10\r\nPlayer->ModMercantile 3\r\nMessageBox \"Tu habilidad Mercantil ha aumentado.\"\r\nJournal \"MV_AngryTrader\" 105\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12955751791531361",
+    "prev_id": "1016458152883123224",
+    "next_id": "2211828993356731823",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinos drothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has recuperado mi vidrio. Excelente. Muy mal que no matases a ambos, aunque uno es mejor que nada. Bien, un trato es un trato, así que permite que te cuente algo sobre el comercio mercante...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_tinos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dondir",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "alvur hleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"Ingred_Raw_Glass_Tinos\" 10\r\nAddItem \"Ingred_Raw_Glass_Tinos\" 10\r\nPlayer->ModMercantile 3\r\nMessageBox \"Tu habilidad Mercantil ha aumentado.\"\r\nJournal \"MV_AngryTrader\" 105\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2211828993356731823",
+    "prev_id": "12955751791531361",
+    "next_id": "32452274732759623696",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinos drothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has recuperado mi vidrio. Excelente. Es una condenada lástima que no matases a esos traidores hijos de puta, pero ya está hecho. Bueno, un trato es un trato, así que permite que te cuente algo acerca del comercio mercante...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_raw_glass_tinos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "alvur hleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dondir",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"Ingred_Raw_Glass_Tinos\" 10\r\nAddItem \"Ingred_Raw_Glass_Tinos\" 10\r\nPlayer->ModMercantile 2\r\nMessageBox \"Tu habilidad Mercantil ha aumentado.\"\r\nJournal \"MV_AngryTrader\" 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32452274732759623696",
+    "prev_id": "2211828993356731823",
+    "next_id": "245311060310745346",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinos drothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, muévete entonces. ¡Vamos! ¡Venga!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_AngryTrader\" 23"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "245311060310745346",
+    "prev_id": "32452274732759623696",
+    "next_id": "247051467517838384",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinos drothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Lord, Madre y Mago! ¿Qué haces aún aquí? ¡Vete!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_AngryTrader\" 25\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247051467517838384",
+    "prev_id": "245311060310745346",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinos drothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, un cargamento entero de vidrio en bruto. Si pudieses recuperar mis mercancías y matar a esos bastardos que las cogieron, estaría encantado de enseñarte un par de secretos de mercader que podrían hacerte nadar en la abundancia en el futuro. Mis \"guardas,\" Alvur Hleran y Dondir, probablemente no hayan ido muy lejos. Esos estúpidos maleantes están escondidos en algún lugar cerca de aquí, ¡contando el botín! Busca al sureste de aquí. Esa es la dirección que tomaron.",
+    "filters": [],
+    "script_text": "Journal \"MV_AngryTrader\" 20\r\nChoice \"Puedo ayudarte a recuperar tus mercancías.\" 1 \"Lo siento, ahora no tengo tiempo para ésto.\" 2"
+  }
+]

@@ -1,0 +1,1487 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Maar Gan, Cabaña de Assirari Zama-Rasour",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1842212,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        36,
+        28,
+        28,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 82308,
+        "id": "assirari zama-rasour",
+        "temporary": false,
+        "translation": [
+          34.323895,
+          328.16113,
+          -127.23465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82309,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -21541.234,
+            102817.92,
+            2051.9102
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82310,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -0.24414062,
+          526.93945,
+          -86.89453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82311,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          334.9448,
+          -26.51074,
+          -67.465866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82312,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          332.74454,
+          -27.9089,
+          -65.465866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82313,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          260.15903,
+          151.91672,
+          -67.37852
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831866
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82314,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -60.48847,
+          518.73895,
+          -81.76576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82315,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -134.66457,
+          -139.22076,
+          -58.136284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.224779
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82316,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          -111.34317,
+          448.91434,
+          -96.62853
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82317,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -37.54895,
+          41.631588,
+          -60.73664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831887
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82318,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          16.234499,
+          53.25315,
+          -50.662266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.608038
+        ],
+        "scale": 0.75000006,
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82319,
+        "id": "chest_small_02_gold_05",
+        "temporary": true,
+        "translation": [
+          42.92,
+          518.386,
+          -80.627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82320,
+        "id": "de_drawers_02_fclothes4",
+        "temporary": true,
+        "translation": [
+          237.55664,
+          408.9473,
+          -84.24135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9336528
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82321,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          48.325455,
+          13.131378,
+          -121.041214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831866
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82322,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -115.745,
+          -139.189,
+          -50.805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6424284
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82323,
+        "id": "misc_com_plate_05",
+        "temporary": true,
+        "translation": [
+          257.74002,
+          196.58342,
+          -71.50425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.007448
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82324,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          283.84256,
+          180.86737,
+          -69.94578
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.908184
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82325,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          252.99089,
+          198.98372,
+          -70.72532
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          0.525
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82326,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          244.34349,
+          188.52428,
+          -72.081764
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0250005
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82327,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          276.36896,
+          201.00917,
+          -71.66251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5250006
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82328,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          255.12779,
+          174.58679,
+          -72.88904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.208186
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82329,
+        "id": "de_p_closet_02_de_mclot",
+        "temporary": true,
+        "translation": [
+          -281.20584,
+          240.19104,
+          -54.82237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82330,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          -181.27492,
+          -274.11972,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82331,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -233.22505,
+          -137.0169,
+          -87.410194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831856
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82332,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          -290.26147,
+          4.156006,
+          5.889516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82333,
+        "id": "light_de_lantern_06_128",
+        "temporary": true,
+        "translation": [
+          -42.568256,
+          525.48376,
+          -59.211914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999943
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82334,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          232.73764,
+          160.9108,
+          -55.267994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82335,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          287.7923,
+          154.67426,
+          -72.70717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82336,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82337,
+        "id": "furn_de_cushion_square_06",
+        "temporary": true,
+        "translation": [
+          -153.4565,
+          387.37732,
+          -113.42287
+        ],
+        "rotation": [
+          5.9581847,
+          0.3,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82338,
+        "id": "furn_spinningwheel_01",
+        "temporary": true,
+        "translation": [
+          312.9913,
+          -24.235085,
+          -43.87777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999981
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82339,
+        "id": "furn_de_cushion_round_02",
+        "temporary": true,
+        "translation": [
+          -115.78334,
+          425.59003,
+          -130.19153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82340,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          160.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.041594505
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82341,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          290.28516,
+          -54.85132,
+          -99.94642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82342,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          269.56265,
+          154.81966,
+          -100.77813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82343,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          239.51411,
+          -144.42825,
+          -96.802864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82344,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          238.54987,
+          218.04904,
+          -96.802864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82345,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -119.492935,
+          -145.8526,
+          -95.78409
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82346,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          265.32388,
+          61.00228,
+          -96.802864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831861
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82347,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          27.072266,
+          -239.9314,
+          -133.48059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82348,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          3.579356,
+          159.51184,
+          -66.36633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.241593
+        ],
+        "scale": 0.81000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82349,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -7.7968564,
+          130.39601,
+          -48.667553
+        ],
+        "rotation": [
+          0.0,
+          0.3,
+          0.4582094
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82350,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82351,
+        "id": "misc_clothbolt_03",
+        "temporary": true,
+        "translation": [
+          267.13364,
+          -111.21744,
+          -60.046772
+        ],
+        "rotation": [
+          2.7999997,
+          0.1,
+          0.19999799
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82352,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          11.579486,
+          416.25925,
+          -127.217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0005159378
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82353,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -151.76363,
+          -618.02277,
+          -47.99994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82354,
+        "id": "light_de_lantern_07",
+        "temporary": true,
+        "translation": [
+          -280.701,
+          183.755,
+          58.026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82355,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -13.063727,
+          -149.3235,
+          -132.8524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82356,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          296.74127,
+          321.93777,
+          -74.45445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.525
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82357,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          330.79306,
+          220.356,
+          -90.33201
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 1.34,
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82358,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          277.23846,
+          286.8636,
+          -104.086876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.233186
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82359,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          268.29886,
+          315.23608,
+          -112.14911
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999994
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82360,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          242.89278,
+          132.29749,
+          -57.163757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.375
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82361,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          207.72885,
+          440.80597,
+          -31.938457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331864
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82362,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          235.54353,
+          420.60278,
+          -31.938457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581863
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82363,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          275.03275,
+          386.52597,
+          -20.29633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4749999
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82364,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          262.86575,
+          390.80487,
+          -19.515015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083185
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82365,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -272.418,
+          366.559,
+          -80.407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9494591
+        ],
+        "scale": 1.35,
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82366,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -298.43887,
+          128.7908,
+          -92.746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583112
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82367,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -122.63291,
+          -167.07056,
+          -47.193233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82368,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          275.6869,
+          376.06674,
+          -21.400356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1750001
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82369,
+        "id": "misc_shears_01",
+        "temporary": true,
+        "translation": [
+          274.73376,
+          -51.91075,
+          -67.01631
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82370,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          284.35257,
+          -32.862797,
+          -60.881264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.408185
+        ],
+        "scale": 1.2,
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82371,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          280.7008,
+          -64.36054,
+          -62.449524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82372,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          279.34885,
+          -39.15166,
+          -61.84556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82373,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          285.00665,
+          -43.539047,
+          -62.449524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82374,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          315.373,
+          271.05,
+          -86.364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6754424
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82375,
+        "id": "misc_clothbolt_03",
+        "temporary": true,
+        "translation": [
+          267.0906,
+          -92.04691,
+          -59.44424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083184
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82376,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          122.11175,
+          -283.38385,
+          -127.37222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.54
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82377,
+        "id": "flora_corkbulb",
+        "temporary": true,
+        "translation": [
+          123.364265,
+          -284.18677,
+          -101.6639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831882
+        ],
+        "scale": 0.55,
+        "owner": "assirari zama-rasour",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82378,
+        "id": "light_de_lamp_05",
+        "temporary": true,
+        "translation": [
+          204.1308,
+          -222.66125,
+          6.086158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82379,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -5.90828,
+          142.94093,
+          -58.138054
+        ],
+        "rotation": [
+          0.0,
+          0.3,
+          2.3413966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82380,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          14.311516,
+          145.00854,
+          -64.61267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3415928
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82381,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          2.1345296,
+          153.3426,
+          -58.138054
+        ],
+        "rotation": [
+          0.1,
+          0.3,
+          5.6413956
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82382,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -55.796413,
+          190.98012,
+          -110.20817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82383,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -200.47528,
+          -192.10504,
+          -84.765594
+        ],
+        "rotation": [
+          0.5,
+          0.3,
+          1.1000001
+        ],
+        "owner": "assirari zama-rasour",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Maar Gan, Cabaña de Assirari Zama-Rasour",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          8,
+          -317,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          0,
+          -118,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -191,
+          20,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          176,
+          -36,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          150,
+          345,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -159,
+          281,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYDQEAkAwAAAABAAIAAAADBQQFBAAAAAUAQ2W5mW8ls5n5DQAO"
+  }
+]

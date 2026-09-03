@@ -1,0 +1,3243 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Bivale Teneran: Ropera",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1315920,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        80,
+        20,
+        20,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 133507,
+        "id": "bivale teneran",
+        "temporary": false,
+        "translation": [
+          -141.86142,
+          695.83765,
+          -123.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0892327
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133508,
+        "id": "redoran guard male",
+        "temporary": false,
+        "translation": [
+          -292.4029,
+          391.8226,
+          -119.32882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133509,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -625.0,
+            -375.0,
+            -646.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.1713367
+          ],
+          "cell": "Ald-ruhn, Distrito Feudal"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133510,
+        "id": "extravagant_shirt_01",
+        "temporary": true,
+        "translation": [
+          -5.3989296,
+          700.3697,
+          -52.375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10341189
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133511,
+        "id": "extravagant_skirt_01",
+        "temporary": true,
+        "translation": [
+          142.69461,
+          700.7324,
+          -52.375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.031145483
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133512,
+        "id": "extravagant_robe_01",
+        "temporary": true,
+        "translation": [
+          97.67654,
+          703.39435,
+          -52.375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.274331
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133513,
+        "id": "extravagant_shoes_01",
+        "temporary": true,
+        "translation": [
+          110.86238,
+          699.00757,
+          -100.45077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0636922
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133514,
+        "id": "expensive_robe_02_a",
+        "temporary": true,
+        "translation": [
+          68.317924,
+          703.96747,
+          -2.1258223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.04341259
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133515,
+        "id": "exquisite_pants_01",
+        "temporary": true,
+        "translation": [
+          62.69496,
+          494.89835,
+          -69.79967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08726646
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133516,
+        "id": "expensive_shirt_02",
+        "temporary": true,
+        "translation": [
+          116.6777,
+          704.64404,
+          -3.2180257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.013692379
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133517,
+        "id": "expensive_shoes_02",
+        "temporary": true,
+        "translation": [
+          136.08713,
+          700.45166,
+          -100.45077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.168412
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133518,
+        "id": "common_shoes_03",
+        "temporary": true,
+        "translation": [
+          91.04284,
+          698.7107,
+          -100.36498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0811454
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133519,
+        "id": "common_pants_03",
+        "temporary": true,
+        "translation": [
+          -0.13399822,
+          703.1694,
+          -3.2180257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.31841195
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133520,
+        "id": "expensive_pants_02",
+        "temporary": true,
+        "translation": [
+          17.400364,
+          702.06055,
+          -2.1258223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.28114542
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133521,
+        "id": "common_ring_02",
+        "temporary": true,
+        "translation": [
+          68.021866,
+          529.5327,
+          -69.844574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133522,
+        "id": "extravagant_ring_01",
+        "temporary": true,
+        "translation": [
+          43.884308,
+          529.3313,
+          -70.07238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133523,
+        "id": "extravagant_glove_left_01",
+        "temporary": true,
+        "translation": [
+          -75.30508,
+          489.89844,
+          -69.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5306537
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133524,
+        "id": "extravagant_glove_right_01",
+        "temporary": true,
+        "translation": [
+          -50.30506,
+          491.89844,
+          -69.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5600002
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133525,
+        "id": "common_amulet_03",
+        "temporary": true,
+        "translation": [
+          -33.378647,
+          521.61505,
+          -69.790245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133526,
+        "id": "expensive_amulet_02",
+        "temporary": true,
+        "translation": [
+          -15.378635,
+          521.61505,
+          -69.77519
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133527,
+        "id": "extravagant_belt_01",
+        "temporary": true,
+        "translation": [
+          -17.305042,
+          494.89835,
+          -69.7133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133528,
+        "id": "expensive_belt_02",
+        "temporary": true,
+        "translation": [
+          6.6949563,
+          499.89835,
+          -69.70021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133529,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -554.325,
+          454.989,
+          -59.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30019662
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133530,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -536.8128,
+          464.22675,
+          -59.291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133531,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -551.6448,
+          477.18903,
+          -59.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133532,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -200.91731,
+          678.66327,
+          5.978735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49341196
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133533,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -520.944,
+          505.37512,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.476499
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133534,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -490.27655,
+          462.3925,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2741895
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133535,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -529.8913,
+          422.3091,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.865634
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133536,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -583.30084,
+          449.29816,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8707961
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133537,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -572.3461,
+          498.2471,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.568928
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133538,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -682.2869,
+          864.9291,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133539,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -393.1952,
+          1081.5955,
+          -39.535046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8271284
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133540,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -407.67914,
+          1028.5576,
+          -46.866768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.911199
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133541,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -411.79538,
+          1040.0054,
+          -46.866768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0119867325
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133542,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -421.63358,
+          1038.2152,
+          -46.866768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.727571
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133543,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -419.6642,
+          1027.3928,
+          -46.866768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.207906
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133544,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -506.92996,
+          486.38544,
+          -54.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133545,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          18.621002,
+          530.61523,
+          -52.316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133546,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          127.26533,
+          -162.2727,
+          6.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133547,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          -131.63466,
+          -161.8032,
+          6.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133548,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -387.26718,
+          1049.8948,
+          -35.941555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133549,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          -177.48607,
+          1152.1549,
+          5.715355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133550,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          706.8614,
+          900.345,
+          -24.957928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6981317
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133551,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          698.8614,
+          895.34503,
+          -24.957928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.689773
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133552,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          683.8614,
+          878.34503,
+          -24.957928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08726646
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133553,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          684.8614,
+          893.34503,
+          -24.957928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6981317
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133554,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          694.8614,
+          853.34503,
+          -17.957928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3887901
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133555,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          684.8614,
+          937.345,
+          -31.280926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.689773
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133556,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          698.8614,
+          919.345,
+          -31.280926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133557,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          702.8614,
+          946.345,
+          -31.280926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133558,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          706.8614,
+          881.34503,
+          -24.957928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9896753
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133559,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          705.8614,
+          868.34503,
+          -24.871927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133560,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          690.8614,
+          870.34503,
+          -24.957928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5934119
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133561,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          692.8614,
+          882.34503,
+          -24.957928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2915436
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133562,
+        "id": "active_de_r_bed_20",
+        "temporary": true,
+        "translation": [
+          -83.87146,
+          1029.2955,
+          -97.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1241393
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133563,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          673.6953,
+          998.6439,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999995
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133564,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          651.3946,
+          1049.5228,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9919861
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133565,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          628.33307,
+          1099.908,
+          -93.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84528
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133566,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -674.287,
+          924.929,
+          -53.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133567,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -677.287,
+          982.92883,
+          -53.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133568,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -676.287,
+          961.92896,
+          -53.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133569,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -678.2869,
+          942.929,
+          -53.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133570,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          -673.287,
+          967.92896,
+          -97.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.677482
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133571,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -664.2869,
+          864.9291,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133572,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -682.2869,
+          846.9291,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.677482
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133573,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -664.2869,
+          846.9291,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.677482
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133574,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -663.2869,
+          828.9291,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0892327
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133575,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -683.2869,
+          828.9291,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5009831
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133576,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -680.2869,
+          905.929,
+          -90.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133577,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          336.32245,
+          833.1199,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5850534
+        ],
+        "scale": 1.4000001,
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133578,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          638.5419,
+          1016.52014,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.836923
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133579,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -167.82013,
+          989.51263,
+          -71.55496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.218092
+        ],
+        "scale": 1.12,
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133580,
+        "id": "de_r_chest_01_drink02",
+        "temporary": true,
+        "translation": [
+          -448.30402,
+          1194.6868,
+          -105.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.265732
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133581,
+        "id": "de_r_chest_01_drink02",
+        "temporary": true,
+        "translation": [
+          419.665,
+          1196.737,
+          -105.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.04363323
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133582,
+        "id": "de_r_chest_01_drink02",
+        "temporary": true,
+        "translation": [
+          -313.139,
+          894.987,
+          -101.567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5882496
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133583,
+        "id": "de_r_closet_01_bivalet1",
+        "temporary": true,
+        "translation": [
+          -47.193638,
+          1185.4609,
+          -48.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2622414
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 90,
+        "key": "key_bivaleteneran_01"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133584,
+        "id": "de_r_chest_01_bivalete1",
+        "temporary": true,
+        "translation": [
+          156.11234,
+          1195.1383,
+          -105.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2796946
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 80,
+        "key": "key_bivaleteneran_01"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133585,
+        "id": "chest_small_02_gold_10",
+        "temporary": true,
+        "translation": [
+          -65.378494,
+          524.6155,
+          -63.526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1991885
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133586,
+        "id": "de_r_drawers_01_miscblu",
+        "temporary": true,
+        "translation": [
+          689.8614,
+          905.345,
+          -79.95793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133587,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -167.81677,
+          1058.0067,
+          -72.48781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.034906585
+        ],
+        "scale": 1.1,
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133588,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          -673.287,
+          842.9291,
+          -1.1645776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133589,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          -673.287,
+          982.92883,
+          -1.1645776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133590,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          -673.287,
+          871.9291,
+          -1.1645776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8131843
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133591,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          -672.287,
+          927.92896,
+          -1.1645776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.42000002
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133592,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          -671.2869,
+          955.92896,
+          -1.1645776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831834
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133593,
+        "id": "misc_com_plate_07",
+        "temporary": true,
+        "translation": [
+          -672.287,
+          899.929,
+          -1.1645776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1131845
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133594,
+        "id": "in_redoran_l_hall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133595,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133596,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133597,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133598,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133599,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133600,
+        "id": "in_redoran_l_4way_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133601,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133602,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          768.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133603,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -77.787506,
+          696.14734,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.017453292
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133604,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          164.0,
+          65.0,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6057029
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133605,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          162.0,
+          -21.0,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6057029
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133606,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          559.0,
+          474.0,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9916368
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133607,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -676.287,
+          909.929,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133608,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133609,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -399.7864,
+          1040.4264,
+          -88.707985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6057029
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133610,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -403.80804,
+          922.14453,
+          -80.15277
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1716166
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133611,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -334.7105,
+          1045.0852,
+          -80.58868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4682497
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133612,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -653.1239,
+          754.4211,
+          -84.40885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7444677
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133613,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          518.0,
+          397.0,
+          -101.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0995574
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133614,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -636.89734,
+          493.22543,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133615,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -568.33057,
+          570.1306,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0032949448
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133616,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -442.12363,
+          455.9424,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8061455
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133617,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -542.22687,
+          463.28342,
+          -100.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.895378
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133618,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -470.6549,
+          552.1506,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8061455
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133619,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -0.9147091,
+          509.71097,
+          -99.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133620,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -178.0,
+          71.0,
+          -106.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.677482
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133621,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -8.691947,
+          519.74066,
+          -130.23209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1170847
+        ],
+        "scale": 1.6600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133622,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          144.18005,
+          1020.03577,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.694936
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133623,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          636.3079,
+          604.1199,
+          -46.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.265731
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133624,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          624.7812,
+          631.32495,
+          -46.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08726284
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133625,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          642.3196,
+          662.02356,
+          -46.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.265731
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133626,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          163.0,
+          146.0,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6057029
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133627,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          619.0,
+          449.0,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.096361
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133628,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          655.1256,
+          510.54,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.41887605
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133629,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          597.6593,
+          539.15076,
+          -85.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.096357
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133630,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -423.23517,
+          981.9409,
+          -129.46243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.709072
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133631,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          -501.87277,
+          377.69922,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8061455
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133632,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          516.0,
+          399.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5061455
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133633,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -375.0,
+          340.0,
+          -109.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7822022
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133634,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          66.62024,
+          701.6889,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0061454773
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133635,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -2.181797,
+          751.3489,
+          186.32106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.48
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133636,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -685.0,
+          639.0,
+          -109.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133637,
+        "id": "expensive_shirt_02",
+        "temporary": true,
+        "translation": [
+          43.14801,
+          704.4921,
+          -3.2180257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.013692152
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133638,
+        "id": "common_shoes_03",
+        "temporary": true,
+        "translation": [
+          41.466106,
+          698.62396,
+          -100.36498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08114545
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133639,
+        "id": "expensive_shirt_02",
+        "temporary": true,
+        "translation": [
+          91.77527,
+          703.5519,
+          -3.2180257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2468777
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133640,
+        "id": "extravagant_robe_01",
+        "temporary": true,
+        "translation": [
+          49.681694,
+          701.93915,
+          -52.375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.224331
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133641,
+        "id": "extravagant_robe_01",
+        "temporary": true,
+        "translation": [
+          73.5284,
+          702.6564,
+          -52.375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.249331
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133642,
+        "id": "extravagant_skirt_01",
+        "temporary": true,
+        "translation": [
+          22.34467,
+          700.067,
+          -52.375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.031145483
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133643,
+        "id": "extravagant_skirt_01",
+        "temporary": true,
+        "translation": [
+          119.12708,
+          702.85986,
+          -52.375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.031145483
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133644,
+        "id": "common_shoes_03",
+        "temporary": true,
+        "translation": [
+          64.212166,
+          701.2255,
+          -100.36498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08114545
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133645,
+        "id": "extravagant_shoes_01",
+        "temporary": true,
+        "translation": [
+          -3.4080489,
+          699.3938,
+          -100.45077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0636922
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133646,
+        "id": "expensive_shoes_02",
+        "temporary": true,
+        "translation": [
+          18.072,
+          703.20807,
+          -100.45077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.168412
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133647,
+        "id": "furn_de_loom_01",
+        "temporary": true,
+        "translation": [
+          510.8218,
+          1085.3486,
+          -71.82015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1252701
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133648,
+        "id": "misc_clothbolt_01",
+        "temporary": true,
+        "translation": [
+          455.15668,
+          1097.9368,
+          -118.31382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133649,
+        "id": "misc_clothbolt_02",
+        "temporary": true,
+        "translation": [
+          425.36737,
+          1094.3436,
+          -118.31382
+        ],
+        "rotation": [
+          0.0,
+          2.7250004,
+          1.5999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133650,
+        "id": "misc_clothbolt_03",
+        "temporary": true,
+        "translation": [
+          449.06622,
+          1095.0939,
+          -108.30528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133651,
+        "id": "misc_clothbolt_02",
+        "temporary": true,
+        "translation": [
+          441.54523,
+          1096.2808,
+          -118.31382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133652,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -5.63976,
+          15.61919,
+          -129.61963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499998
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133653,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          504.52112,
+          990.05206,
+          -105.39101
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.575
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133654,
+        "id": "furn_spinningwheel_01",
+        "temporary": true,
+        "translation": [
+          309.52576,
+          1141.1632,
+          -50.302155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133655,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          306.82343,
+          1119.8851,
+          -99.21109
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133656,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          212.2487,
+          1133.6251,
+          -80.80434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133657,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          346.03015,
+          1111.7233,
+          -64.92633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2250001
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133658,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          320.53476,
+          1122.3005,
+          -64.92633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.025
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133659,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          329.67764,
+          1121.1854,
+          -63.937084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.574926
+        ],
+        "scale": 1.1800001,
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133660,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          341.01776,
+          1119.8771,
+          -63.387493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "scale": 1.2800001,
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133661,
+        "id": "misc_spool_01",
+        "temporary": true,
+        "translation": [
+          334.82962,
+          1112.6353,
+          -64.92633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133662,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -650.7889,
+          1049.9707,
+          -71.3493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2581835
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133663,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -631.6753,
+          1097.4457,
+          -83.84891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.425
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133664,
+        "id": "urn_02_ingred",
+        "temporary": true,
+        "translation": [
+          -593.0875,
+          1133.6417,
+          -69.70376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133665,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -545.27496,
+          1169.5576,
+          -78.790276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583185
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133666,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -599.9248,
+          1059.3099,
+          -92.74561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.125
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133667,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -620.24005,
+          1007.94257,
+          -92.74561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1081853
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133668,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -574.77734,
+          1093.219,
+          -102.80522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000001
+        ],
+        "owner": "bivale teneran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133669,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          485.28488,
+          998.73956,
+          -129.83719
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499998
+        ],
+        "scale": 1.23
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133670,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -553.5387,
+          31.216629,
+          -43.724854
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133671,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          273.02383,
+          743.5955,
+          8.4707155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133672,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          -218.74774,
+          778.72705,
+          17.103682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133673,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          204.88171,
+          667.1268,
+          8.597374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5434116
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133674,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          592.15234,
+          768.9644,
+          5.042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133675,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -238.4526,
+          1022.88336,
+          182.24992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.48
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133676,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          0.21525645,
+          784.2612,
+          182.24992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.48
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133677,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          -178.00102,
+          907.7763,
+          5.715355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5647726
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 133678,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          309.40875,
+          1099.2589,
+          -52.91265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Bivale Teneran: Ropera",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 12
+    },
+    "points": [
+      {
+        "location": [
+          2,
+          -82,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -3,
+          273,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -237,
+          415,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          354,
+          469,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          223,
+          569,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -243,
+          577,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -516,
+          746,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -537,
+          991,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          479,
+          630,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          461,
+          930,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          138,
+          1005,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4,
+          618,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYNQIAhAIcAAAAAQACAAAAAwUAAAAGBAAAAAgLAgsFAAAABwMJCgQAAAAFAAAACwAvWZ7Kd1VmN/N7yTJUvpfMfub3kt/M/AYABw=="
+  }
+]

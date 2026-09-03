@@ -1,0 +1,803 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Balmora",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "38488615252471229",
+    "prev_id": "",
+    "next_id": "2067855472544022067",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen captain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora está al norte de Seyda Neen. El camino pasa por Pelagiad y el Fuerte Pelagiad, cruza un profundo barranco, pasa por el Fuerte Moonmoth y gira al oeste siguiendo el Rio Odai hasta Balmora. El club del Muro Sur está en el sureste de Balmora, en el lado este del rio. Para más direcciones, habla con Elone la Exploradora en la Tienda de Arrille, aquí en Seyda Neen. Eres nuevo aquí. Coge el zancador de ciénagas hasta Balmora. Es rápido, barato y seguro. Cruza el puente y gira al oeste. No tiene pérdida.",
+    "filters": [],
+    "script_text": "ShowMap Balmora\r\nShowMap Pelagiad\r\nShowMap \"Fuerte de la Legión Moonmoth\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2067855472544022067",
+    "prev_id": "38488615252471229",
+    "next_id": "170572976442710089",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vale. Repetiré lo que dije. Pero presta atención. Balmora es la sede del distrito de la Casa Hlaalu, y el asentamiento más grande de Vvardenfell después de la Ciudad de Vivec. Buenos caminos llevan al norte desde aquí hasta Balmora, pasando por el Fuerte Pelagiad y el pueblo de Pelagiad. Desde Balmora, los caminos llevan al norte hasta Ald'ruhn a través de la ciudad de Caldera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "170572976442710089",
+    "prev_id": "2067855472544022067",
+    "next_id": "19337255762619732281",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es la sede del distrito de la Casa Hlaalu, y el más grande asentamiento de Vvardenfell después de la Ciudad de Vivec. Buenos caminos llevan al norte desde aquí hasta Balmora, pasando por el Fuerte Pelagiad y el pueblo de Pelagiad. Desde Balmora, los caminos llevan al norte hasta Ald'ruhn a través de la ciudad de Caldera. Quizás sería mejor escribírtelo en un papel. Es un largo camino el que te espera, y un poco confuso.",
+    "filters": [],
+    "script_text": "player->additem bk_a1_1_elone_to_Balmora 1\r\nShowMap Balmora\r\nJournal A1_1_FindSpymaster 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19337255762619732281",
+    "prev_id": "170572976442710089",
+    "next_id": "2614213997173067157",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Iulus Truptor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es la sede del distrito de la Casa Hlaalu y la población más grande de Vvardenfell después de la Ciudad de Vivec. Lo mejor es viajar con el guía del gremio. Ve al norte desde Ebonheart a pie, cruza el puente hacia el Complejo Hlaalu de Vivec, deja atrás el Complejo Redoran, busca el Gremio de los Magos en el nivel superior del Cuartel Extranjero. Paga al guía del gremio en el Gremio de los Magos para que te transporte a Balmora.",
+    "filters": [],
+    "script_text": "ShowMap Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2614213997173067157",
+    "prev_id": "19337255762619732281",
+    "next_id": "113821967852672072",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meril hlaano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi familia es bastante importante aquí en Balmora, ahora si me disculpas...",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "113821967852672072",
+    "prev_id": "2614213997173067157",
+    "next_id": "939423851316845892",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edd theman",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy esperando aquí en Balmora hasta que las cosas se tranquilicen un poco en la Casa Telvanni.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "939423851316845892",
+    "prev_id": "113821967852672072",
+    "next_id": "258242948269765056",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es la Sede del Consejo de la Gran Casa Hlaalu, y la ciudad más grande de Vvardenfell exceptuando la Ciudad de Vivec. Emplazada junto al Rio Odai, y asentada a horcajadas del camino de Ald'ruhn-Vivec, Balmora es un importante centro de comercio mercantil y de viaje. La Ciudad Alta es el centro administrativo, con el Templo y las casas feudales. Los comercios, gremios y tiendas del Distrito Comercial están al norte del rio; los modestos clubes y casas de la Ciudad Obrera están al sur del rio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "258242948269765056",
+    "prev_id": "939423851316845892",
+    "next_id": "10959198361053430143",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Iulus Truptor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es la sede del distrito de la Casa Hlaalu y la población más grande de Vvardenfell después de la Ciudad de Vivec. Lo mejor es viajar con el guía del gremio. Ve al norte desde Ebonheart a pie, cruza el puente hacia el Complejo Hlaalu de Vivec, deja atrás el Complejo Redoran, busca el Gremio de los Magos en el nivel superior del Cuartel Extranjero. Paga al guía del gremio en el Gremio de los Magos para que te transporte a Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC11_shirt_not",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10959198361053430143",
+    "prev_id": "258242948269765056",
+    "next_id": "12183290221590426520",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es la sede del distrito de la Casa Hlaalu y el asentamiento más grande de Vvardenfell después de la Ciudad de Vivec. Buenos caminos llevan al norte a Ald'ruhn y al sur a Caldera, Seyda Neen y la propia Ciudad de Vivec. La guarnición de la Legión Imperial del Fuerte Moonmoth se encuentra al sur de Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12183290221590426520",
+    "prev_id": "10959198361053430143",
+    "next_id": "812324074718727327",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La guarnición de la Legión Imperial del Fuerte Moonmoth se encuentra al sur de Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "812324074718727327",
+    "prev_id": "12183290221590426520",
+    "next_id": "433712142642531627",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La guarnición de la Legión Imperial del Fuerte Moonmoth se encuentra al sur de Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "433712142642531627",
+    "prev_id": "812324074718727327",
+    "next_id": "296717430262844568",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La guarnición de la Legión Imperial del Fuerte Moonmoth se encuentra al sur de Balmora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "296717430262844568",
+    "prev_id": "433712142642531627",
+    "next_id": "30686315042945932084",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buenos caminos llevan al norte a Ald'ruhn y al sur a Caldera, Seyda Neen y la Ciudad de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30686315042945932084",
+    "prev_id": "296717430262844568",
+    "next_id": "25863112601509613324",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buenos caminos llevan al norte a Ald'ruhn y al sur a Caldera, Seyda Neen y la Ciudad de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25863112601509613324",
+    "prev_id": "30686315042945932084",
+    "next_id": "2710116807983116694",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buenos caminos llevan al norte a Ald'ruhn y al sur a Caldera, Seyda Neen y la Ciudad de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2710116807983116694",
+    "prev_id": "25863112601509613324",
+    "next_id": "313497082196263",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es la sede del distrito de la Casa Hlaalu y el asentamiento más grande de Vvardenfell después de la Ciudad de Vivec",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "313497082196263",
+    "prev_id": "2710116807983116694",
+    "next_id": "2026032669307234119",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es la sede del distrito de la Casa Hlaalu y la población más grande de Vvardenfell después de la Ciudad de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2026032669307234119",
+    "prev_id": "313497082196263",
+    "next_id": "1452815292964110938",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es la sede del distrito de la Casa Hlaalu y la población más grande de Vvardenfell después de la Ciudad de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1452815292964110938",
+    "prev_id": "2026032669307234119",
+    "next_id": "3228126447826219713",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es una gran ciudad en el sur de la región de la Cuchilla del Oeste, lindando con la región de la Costa Amarga al oeste, la región de las Ashlands al norte y la región de las Islas Ascadian al sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3228126447826219713",
+    "prev_id": "1452815292964110938",
+    "next_id": "27623234772678429053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es una gran ciudad en el sur de la región de la Cuchilla del Oeste, lindando con la región de la Costa Amarga al oeste, la región de las Ashlands al norte y la región de las Islas Ascadian al sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27623234772678429053",
+    "prev_id": "3228126447826219713",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Balmora es una gran ciudad en el sur de la región de la Cuchilla del Oeste, lindando con la región de la Costa Amarga al oeste, la región de las Ashlands al norte y la región de las Islas Ascadian al sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Balmora\r\n;scout; savant;"
+  }
+]

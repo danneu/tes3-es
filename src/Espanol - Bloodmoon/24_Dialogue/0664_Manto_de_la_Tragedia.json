@@ -1,0 +1,318 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Manto de la Tragedia",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15401173243263531773",
+    "prev_id": "",
+    "next_id": "2581126821780519499",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tymvaul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Malvado dices? ¡Idiota! ¡Ahórrate tus lecciones de santurronería! No hay más bien en este mundo que el que nos hacemos nosotros mismos. Pero basta de palabrería. ¡Esto te enseñará el verdadero significado del poder!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2581126821780519499",
+    "prev_id": "15401173243263531773",
+    "next_id": "3089420565252124774",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tymvaul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Padre? ¿Mi... padre? ¿Podría ser que aún guardase en su corazón algo de cariño por mí? Yo... yo sólo quería estudiar magia, liberarme de la ley de los Skaal. La necromancia era un camino rápido y fácil. El poder que ofrece es tan abrumador. ¡Toma!.. ¡Coge el Manto de la Tragedia! ¡Destrúyelo! He avergonzado a mi padre. Abandonaré Solstheim y encontraré un lugar donde estudiar magia, verdadera magia. Dile a mi padre que su amor me ha salvado. Regresaré cuando pueda hacer que se sienta orgulloso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "\"tymvaul\"->removeitem \"mantle of woe\" 1 \r\nPlayer->AddItem \"mantle of woe\" 1\r\njournal bm_tymvaul 50\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3089420565252124774",
+    "prev_id": "2581126821780519499",
+    "next_id": "19798205173193132464",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tymvaul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Idiota! ¡Semejante poder no puede ser compartido! ¡Sólo yo llevo el Manto de la Tragedia! ¡Sólo yo soy el señor de los muertos! ¡Te mataré y tendré un cadáver más entre mis filas!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19798205173193132464",
+    "prev_id": "3089420565252124774",
+    "next_id": "3113430043103194363",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tymvaul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No lo creo! Que me hayas encontrado aquí ha sido cosa del destino. Busco alzar un ejército de muertos vivientes, ¡y necesito tantos cadáveres frescos como pueda conseguir!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3113430043103194363",
+    "prev_id": "19798205173193132464",
+    "next_id": "419122249871716843",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tymvaul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Así que quieres el poder del manto para tí? ¡Entonces un oscuro duelo nos espera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "419122249871716843",
+    "prev_id": "3113430043103194363",
+    "next_id": "240884320256202752",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tymvaul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Manto de la Tragedia es tuyo ahora, %PCName. Te urjo a que destruyas la prenda, de lo contrario su oscuro poder te controlará como hizo conmigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "240884320256202752",
+    "prev_id": "419122249871716843",
+    "next_id": "24713223292855624131",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tymvaul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Contempla los ropajes que ahora visto! Las antiguas historias que leí me hicieron conocer la verdad. ¿Podría ser que un objeto de tan magnífico poder estuviese tan cerca, en las cuevas bajo mi propio pueblo? No pude contener mis ansias por más tiempo, salté al pozo. Hice frente a los peligros de Rimhull, y al final, mis esfuerzos fueron recompensados. Pronto los muertos andarán, y Tymvaul el Oscuro los acaudillará!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal BM_Tymvaul 40\r\nChoice \"¡Estás loco y debes morir como todo lo malvado!\" 1 \"Tu padre me envía. Despójate de esos ropajes y pon fin a esta locura. Tu padre te quiere, Tymvaul, y sólo desea que seas feliz.\" 2 \"¡Permite que me una a tí, y juntos traeremos la muerte a esos gusanos de Solstheim!\" 3 \"Tus asuntos son tuyos y sólo tuyos, Tymvaul. Debo partir.\" 4 \"¡Semejante poder nunca debería ser propiedad de alguien tan débil! ¡El manto será mío!\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24713223292855624131",
+    "prev_id": "240884320256202752",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tymvaul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Contempla los ropajes que ahora visto! Las antiguas historias que leí me hicieron conocer la verdad. ¿Podría ser que un objeto de tan magnífico poder estuviese tan cerca, en las cuevas bajo mi propio pueblo? No pude contener mis ansias por más tiempo, salté al pozo. Hice frente a los peligros de Rimhull, y al final, mis esfuerzos fueron recompensados. Pronto los muertos andarán, y Tymvaul el Oscuro los acaudillará!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Tymvaul",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Choice \"¡Estás loco y debes morir como todo lo malvado!\" 1 \"Yo practico las artes oscuras al igual que tú. ¡Permite que me una a tí, y juntos traeremos el fuego y la muerte a esos gusanos de Solstheim!\" 3 \"Tus asuntos son tuyos y sólo tuyos, Tymvaul. No me importa la magia que has descubierto. Me marcho.\" 4 \"¡Semejante poder nunca debería ser propiedad de alguien tan débil! ¡El manto será mío!\" 5"
+  }
+]

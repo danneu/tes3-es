@@ -1,0 +1,224 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "asuntos delicados",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2029520333370719468",
+    "prev_id": "",
+    "next_id": "167835806235413657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "taros dral",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien hecho. Mephala desea hablar contigo directamente. Es un gran honor para tí. Acércate a su altar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "DA_Mephala",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "167835806235413657",
+    "prev_id": "2029520333370719468",
+    "next_id": "27538310523058411201",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "taros dral",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Desafortunadamente te vieron entrar en la casa de Balyn Omavel. Mephala no está contenta. No importa. Encontraré a alguien más competente para completar esta labor. Adiós.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "DA_Mephala",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27538310523058411201",
+    "prev_id": "167835806235413657",
+    "next_id": "640110986418626260",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "taros dral",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se te ha asignado tu labor, %PCName. Deberías completarla antes de que Mephala se enfade.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "DA_Mephala",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "640110986418626260",
+    "prev_id": "27538310523058411201",
+    "next_id": "1228230000377717685",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "taros dral",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Hay un miembro de nuestra hermandad viviendo en Balmora, Balyn Omavel. Ha estado... trabajando por libre, si lo quieres llamar así. Es inaceptable y debe ser detenido. Desafortunadamente, su hermano es un miembro bastante importante de nuestra hermandad, así que será difícil llamar la atención de los demás. Pon este veneno en su comida. Actúa rápidamente, como deberías hacer tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "RemoveItem \"ingred_treated_bittergreen_uniq\" 5\r\nPlayer->AddItem \"ingred_treated_bittergreen_uniq\" 5\r\nJournal \"DA_Mephala\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1228230000377717685",
+    "prev_id": "640110986418626260",
+    "next_id": "1053123401240582096",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "taros dral",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Comprendo. Confío en que no le hables a nadie de ésto. Mephala estaría muy descontenta y su alcance es grande.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"DA_Mephala\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1053123401240582096",
+    "prev_id": "1228230000377717685",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "taros dral",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El gran Daedra Mephala me ha dado información y se debe hacer algo al respecto. Si estás dispuesto a trabajar conmigo estoy seguro de que Mephala te estaría agradecida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "DA_Mephala",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal \"DA_Mephala\" 10\r\nChoice \"Me gustaría ayudar.\" 1 \"No deseo involucrarme en ésto.\" 2"
+  }
+]

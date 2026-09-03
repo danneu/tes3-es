@@ -1,0 +1,896 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Cinta Laberíntica de Barilzar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11959194181391925647",
+    "prev_id": "",
+    "next_id": "28219213341782518072",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es bueno y es lo correcto que la Cinta esté en mi poder. Seguramente será una bendición para toda mi gente. Tus esfuerzos son apreciados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28219213341782518072",
+    "prev_id": "11959194181391925647",
+    "next_id": "198562236865099935",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy Yo quien sirve a todo Morrowind. Tu ayuda es apreciada, %PCName. He visto algo en tí que no veía hace mucho timepo. Pongo la bendición de Mi Luz sobre tí. Volveremos a hablar en un futuro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem mazed_band 1\r\nplayer->addspell \"almalexia's light\" 1\r\nJournal TR_MazedBand 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "198562236865099935",
+    "prev_id": "28219213341782518072",
+    "next_id": "2687330619119982650",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te preocupes demasiado por estos asuntos, %PCName. Usaré el anillo como lo hago con todo... para servir al Templo y a todo Morrowind. Ha sido una muy grata sorpresa el conocerte. He visto algo en tí que no veía hace mucho timepo. Pongo la bendición de Mi Luz sobre tí. Que te sea de ayuda. Volveremos a hablar pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem mazed_band 1\r\nplayer->addspell \"almalexia's light\" 1\r\nJournal TR_MazedBand 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2687330619119982650",
+    "prev_id": "198562236865099935",
+    "next_id": "21100155581954422183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Un objeto interesante, verdad? Parece ordinario, pero es mucho más. El anillo está frío ahora, pero las brasas de su poder aún están calientes en su interior. Usaré mi magia para despertar este poder.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "mazed_band",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"¿Por qué querías este anillo?\" 1 \"Ha sido un honor el servirte.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21100155581954422183",
+    "prev_id": "2687330619119982650",
+    "next_id": "178145986319163415",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me han dicho que tenías la Cinta Laberíntica. ¿Dónde está? Tráemela. Rápido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "mazed_band",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178145986319163415",
+    "prev_id": "21100155581954422183",
+    "next_id": "146085280198217368",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entiendo que has encontrado este objeto de leyenda y se lo has entregado a la diosa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "146085280198217368",
+    "prev_id": "178145986319163415",
+    "next_id": "268495519321912514",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puede que la Cinta Laberíntica no sea más que una leyenda, aunque no se duda de la existencia de Barilzar o su poder. Se dice que la Cinta es capaz de crear rupturas en el tiempo y el espacio... que incluso puede abrir las Puertas de Oblivion. Se dice que se necesita a alguien de nacimiento divino para poder usar el anillo. Algunos especulan que así fue como Barilzar encontró su fin. Claro que todas son conjeturas. Nadie sabe que pasó con el hombre o la Cinta a ciencia cierta. Todo se perdió hace siglos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": "Journal TR_MazedBand 55"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "268495519321912514",
+    "prev_id": "146085280198217368",
+    "next_id": "13878525333612325",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado el anillo y se lo has dado a la diosa? Tontería, tontería, tontería. Espero que tu fe en ella sea merecida, %PCName. Tiemblo al pensar que podría pasarle a la ciudad si cayese en las Manos equivocadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13878525333612325",
+    "prev_id": "268495519321912514",
+    "next_id": "30815176132360120722",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No deberías hablar sobre ese objeto maldito! Lo siento, %PCName... no quería enfadarme. He escuchado muchas historias acerca del anillo, y del malvado Barilzar que lo creó. Sería un medio de teletransportarse para el mago, pero fue algo mucho peor. Dicen que ese anillo podía abrir las puertas de los planos diabólicos, liberando criaturas mejor dejadas en las pesadillas. He escuchado que el anillo ya no tiene poder, y que sólo un dios podría usarlo ahora sin ser destruído. Pensarlo me da tiritonas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal TR_MazedBand 53"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30815176132360120722",
+    "prev_id": "13878525333612325",
+    "next_id": "692462902315929464",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entiendo que has encontrado este objeto y se lo has entregado a la diosa. Ten cuidado, %PCName. Es sabio el no confiar en los dioses con fallos mortales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "692462902315929464",
+    "prev_id": "30815176132360120722",
+    "next_id": "9671309852271010657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He escuchado acerca de esto, %PCName, pero se muy poco. Escuché rumores, pero pocos detalles. Algunos dicen que está maldita...algunos dicen que no. No entiendo por qué la diosa la querría. Si quieres saber mas, te sugiero que hables con Torasa Aram en el Museo de los Artefactos. Ella sabe sobre estas cosas. Cuídate... algunas cosas es mejor dejarlas enterradas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal TR_MazedBand 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9671309852271010657",
+    "prev_id": "692462902315929464",
+    "next_id": "222715588206548412",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla directamente con la Señora, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "mazed_band",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "222715588206548412",
+    "prev_id": "9671309852271010657",
+    "next_id": "19077104853236019629",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has sido capaz de conseguir la Cinta Laberíntica? Asombroso... Almalexia querrá oir sobre esto inmediatamente. Tienes que hablar con ella directamente. Espero que te des cuenta del honor que estas recibiendo, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "mazed_band",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Journal TR_MazedBand 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19077104853236019629",
+    "prev_id": "222715588206548412",
+    "next_id": "296341824103862835",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes que regresar con la Cinta que se encuentra en las ruinas del Templo. Rápido. La diosa quiere poseerla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "296341824103862835",
+    "prev_id": "19077104853236019629",
+    "next_id": "213058069184629977",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí... La Cinta Laberíntica. Barilzar era un mago poderoso... bastante poderoso, de hecho. Él creó la Cinta en algún momento de la Segunda Era, y desapareció poco después. El propósito del artefacto es desconocido para mí, %PCName. Lo único que sé es que la Señora lo quiere. Sólo puedo asumir que la quiere para poder administrar mejor a su gente, aunque es algo raro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal TR_MazedBand 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "213058069184629977",
+    "prev_id": "296341824103862835",
+    "next_id": "306588172284026431",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo nada más que decir al respecto. Ya te han dicho que hacer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "306588172284026431",
+    "prev_id": "213058069184629977",
+    "next_id": "3154315731283595642",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes la Cinta Laberíntica? Interesante... No seré quien la tome. Habla con el sacerdote, Drin. Él sabe lo que hacer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "mazed_band",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_MazedBand 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3154315731283595642",
+    "prev_id": "306588172284026431",
+    "next_id": "3141072852791011339",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo único que sé es que tienes que recuperarla de las ruinas del Templo. Eso es todo lo que tú tienes que saber también.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "gavas drin",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3141072852791011339",
+    "prev_id": "3154315731283595642",
+    "next_id": "2253519133309463468",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo único que sé es que tienes que recuperarla de las ruinas del Templo. Eso es todo lo que tú tienes que saber también. Habla con Drin si necesitas saber más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal TR_MazedBand 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2253519133309463468",
+    "prev_id": "3141072852791011339",
+    "next_id": "832322506180381",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo único que sé es que la diosa la quiere. La encontrarás en las ruinas bajo el Templo. Busca al noroeste en las alcantarillas. Hay un pasaje en la Cripta Abandonada que tiene un bloqueo gracias a un derrumbe, pero Almalexia lo ha abierto. Y acerca del objeto, no veo por qué tienes que saber más. Gavas Drin podría decirte otras cosas... si no estuviera muerto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "gavas drin",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_MazedBand 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "832322506180381",
+    "prev_id": "2253519133309463468",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo único que sé es que la diosa la quiere. La encontrarás en las ruinas bajo el Templo. Busca al noroeste en las alcantarillas. Hay un pasaje en la Cripta Abandonada que tiene un bloqueo gracias a un derrumbe, pero Almalexia lo ha abierto. Y acerca del objeto, no veo por qué tienes que saber más. Si quieres hacer mas preguntas, tal vez Gavas Drin pueda decirte otras cosas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MazedBand",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TR_MazedBand 20"
+  }
+]

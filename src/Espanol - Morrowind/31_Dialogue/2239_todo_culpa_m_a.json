@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "todo culpa mía",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2819732201947920977",
+    "prev_id": "",
+    "next_id": "791920981619932389",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "listien bierles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quería ser un Hechicero de verdad, no sólo el aprendiz de Huleen para el resto de mi vida. Quería probar que podía invocar un bribon... Entonces Huleen me tomaría en serio. Estoy contento de que todo haya acabado. Gracias por matar al bribon, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "scamp_mg_apprentice",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_Apprentice 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "791920981619932389",
+    "prev_id": "2819732201947920977",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "listien bierles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Por favor, mata al bribon! ¡No sabía que no podía controlarlo!",
+    "filters": [],
+    "script_text": ""
+  }
+]

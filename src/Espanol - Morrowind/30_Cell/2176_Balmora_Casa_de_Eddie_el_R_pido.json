@@ -1,0 +1,1947 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Casa de Eddie el Rápido",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        45,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        55,
+        45,
+        45,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 116252,
+        "id": "edd theman",
+        "temporary": false,
+        "translation": [
+          249.90324,
+          252.5404,
+          12.797909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116253,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -20267.592,
+            -12087.327,
+            563.7383
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116254,
+        "id": "light_de_candle_02_off",
+        "temporary": true,
+        "translation": [
+          112.701,
+          97.557,
+          80.036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116255,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          95.17947,
+          90.72888,
+          77.263016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116256,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          156.22841,
+          107.60311,
+          62.54127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116257,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          147.223,
+          137.8316,
+          62.259655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116258,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          142.20644,
+          141.8045,
+          62.101818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999992
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116259,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          150.39,
+          122.802,
+          63.113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7262778
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116260,
+        "id": "misc_com_metal_plate_07",
+        "temporary": true,
+        "translation": [
+          71.822296,
+          81.63999,
+          63.112576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116261,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          63.65892,
+          95.727806,
+          62.54127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116262,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          77.3202,
+          67.29862,
+          62.259655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116263,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          82.900635,
+          64.16656,
+          62.101818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116264,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -48.231846,
+          313.12784,
+          91.8257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.253985
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116265,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -54.444027,
+          312.77188,
+          153.48302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.353984
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116266,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -17.56017,
+          308.8118,
+          55.4406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4539847
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116267,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -54.93658,
+          312.90298,
+          55.4406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.253985
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116268,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -41.712467,
+          318.7736,
+          55.4406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7539847
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116269,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -0.7767304,
+          318.10135,
+          61.861294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.253985
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116270,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          18.893162,
+          316.5684,
+          60.293224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.253985
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116271,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          14.592226,
+          313.2107,
+          91.09044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2289846
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116272,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          83.083176,
+          318.95358,
+          90.612465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.253985
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116273,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          60.640003,
+          313.52567,
+          46.856625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.253985
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116274,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          147.3754,
+          295.38358,
+          13.548439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7830868
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116275,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          162.03271,
+          283.12723,
+          13.548439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.36937
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116276,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          181.64468,
+          275.68256,
+          17.048454
+        ],
+        "rotation": [
+          0.2617994,
+          0.2617994,
+          5.6454263
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116277,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          177.57889,
+          295.89322,
+          14.548439
+        ],
+        "rotation": [
+          5.951573,
+          0.0,
+          0.3047188
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116278,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          163.47375,
+          301.81345,
+          13.548439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4812183
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116279,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          567.0795,
+          -42.772945,
+          36.866177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116280,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          562.8295,
+          -45.967857,
+          104.12056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116281,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          485.24127,
+          -60.81779,
+          11.878763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116282,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          477.966,
+          -59.338,
+          23.291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1837015
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116283,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          523.5935,
+          -24.12489,
+          33.204407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116284,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          407.80496,
+          -59.529644,
+          40.17433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116285,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -96.90503,
+          -23.939285,
+          112.6994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116286,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -98.11395,
+          -4.166121,
+          103.21537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8977866
+        ],
+        "scale": 1.2600001,
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116287,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -97.23584,
+          24.404022,
+          117.46902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831869
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116288,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -92.469696,
+          54.90337,
+          109.70884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116289,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          -103.11991,
+          11.111932,
+          109.70884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116290,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          552.90546,
+          104.272354,
+          84.76548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116291,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          554.3951,
+          127.71023,
+          83.47096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116292,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          530.0964,
+          119.64798,
+          65.65144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "scale": 1.22,
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116293,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -2.218166,
+          321.63104,
+          134.41689
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116294,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -29.561262,
+          316.0237,
+          134.41689
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.15
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116295,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          38.551437,
+          333.06467,
+          89.66203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116296,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          54.96494,
+          317.53207,
+          89.66203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116297,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          519.9354,
+          222.33456,
+          46.001343
+        ],
+        "rotation": [
+          0.2,
+          0.20000003,
+          0.39928645
+        ],
+        "scale": 1.1400001,
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116298,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          364.77438,
+          -58.947674,
+          40.254265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116299,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -91.54651,
+          41.40891,
+          119.531364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116300,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          536.397,
+          141.493,
+          67.412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116301,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          121.77171,
+          66.54403,
+          61.3722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116302,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          96.79276,
+          125.86847,
+          60.73307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116303,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          140.54846,
+          88.50522,
+          60.73307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116304,
+        "id": "in_hlaalu_room_door1",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116305,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116306,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116307,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116308,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116309,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116310,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116311,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          356.38705,
+          272.7347,
+          135.68268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116312,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          542.82465,
+          60.106617,
+          136.03088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116313,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          429.69815,
+          60.106617,
+          136.03088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116314,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          109.832535,
+          104.4266,
+          33.28397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116315,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -48.991703,
+          255.05005,
+          34.205067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.310178
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116316,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          150.03055,
+          149.85516,
+          37.93367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.62699145
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116317,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          155.93556,
+          56.10101,
+          34.205067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3269925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116318,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          81.833435,
+          50.986572,
+          34.205067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5269923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116319,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          14.200068,
+          315.17374,
+          79.18474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.253983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116320,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          163.24861,
+          290.6353,
+          12.548439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.169025
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116321,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          -99.63917,
+          13.433801,
+          93.82643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116322,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          540.076,
+          120.462585,
+          36.78179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116323,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          131.3066,
+          106.515755,
+          3.715149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.47
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116324,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          338.54153,
+          -282.5477,
+          141.12396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116325,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          506.85056,
+          -108.39123,
+          235.59517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116326,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          322.543,
+          319.903,
+          61.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30019662
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116327,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          266.42786,
+          317.1006,
+          46.635605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116328,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -15.072237,
+          319.7549,
+          91.09044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.253985
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116329,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          12.897368,
+          304.2959,
+          140.88788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3249997
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116330,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          19.172716,
+          319.14252,
+          140.88788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6500002
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116331,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          31.332949,
+          320.8861,
+          140.88788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116332,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          24.914814,
+          309.86142,
+          140.88788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116333,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          35.853043,
+          309.58777,
+          140.88788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749997
+        ],
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116334,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          188.79001,
+          -121.971664,
+          108.49867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1500006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116335,
+        "id": "light_de_lantern_02",
+        "temporary": true,
+        "translation": [
+          70.937546,
+          325.41153,
+          164.55693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "edd theman",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116336,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          264.03204,
+          -107.844955,
+          235.59517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116337,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -109.162575,
+          250.038,
+          235.59517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116338,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          254.3105,
+          365.10156,
+          235.59517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116339,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          4.481949,
+          365.10156,
+          235.59517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116340,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          501.11868,
+          365.10156,
+          235.59517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116341,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          621.83777,
+          255.94493,
+          235.59517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116342,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          621.83777,
+          1.8361437,
+          235.59517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116343,
+        "id": "chest_small_02_silverwa",
+        "temporary": true,
+        "translation": [
+          560.988,
+          292.698,
+          11.3
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ],
+        "scale": 0.82000005,
+        "owner": "edd theman",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 45
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116344,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          481.93683,
+          252.65977,
+          45.589775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "edd theman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116345,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          533.6902,
+          278.46484,
+          212.82455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116346,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          538.299,
+          279.58252,
+          232.87006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116347,
+        "id": "pick_journeyman_01",
+        "temporary": true,
+        "translation": [
+          538.009,
+          218.067,
+          39.997925
+        ],
+        "rotation": [
+          0.29496065,
+          0.3996804,
+          0.60039324
+        ],
+        "owner": "edd theman",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116348,
+        "id": "pick_apprentice_01",
+        "temporary": true,
+        "translation": [
+          534.6433,
+          223.35765,
+          37.405117
+        ],
+        "rotation": [
+          0.0,
+          0.20000003,
+          0.8
+        ],
+        "owner": "edd theman",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116349,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          554.126,
+          301.642,
+          30.226875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60039324
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116350,
+        "id": "furn_crate_lid_01",
+        "temporary": true,
+        "translation": [
+          562.72705,
+          304.99487,
+          59.779495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116351,
+        "id": "chest_small_02_gems",
+        "temporary": true,
+        "translation": [
+          547.388,
+          311.588,
+          11.3
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831116
+        ],
+        "scale": 0.8,
+        "owner": "edd theman",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50,
+        "trap": "drain blood"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116352,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          569.733,
+          13.988,
+          31.075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.307546
+        ],
+        "scale": 1.23,
+        "owner": "edd theman",
+        "health_left": 1,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Casa de Eddie el Rápido",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          -13,
+          -44,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          240,
+          -11,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          39,
+          229,
+          6
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          272,
+          221,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          401,
+          169,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -35,
+          133,
+          8
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYTQEA0A4AAAABAAAABQADAAAABAUCAQAAAAACAAAABQA7s9zM9zOzlfwG0AU="
+  }
+]

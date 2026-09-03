@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ayudarme",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1619018371671630615",
+    "prev_id": "",
+    "next_id": "1822523079911950",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bugrol gro-bagul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Eh, tienes mi nota, así que vete! No quiero quedarme aquí afuera todo el día. No es divertido dormir sobre las rocas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1822523079911950",
+    "prev_id": "1619018371671630615",
+    "next_id": "2631628153225366",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bugrol gro-bagul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, bien. Supongo que también sabes cómo pueden ser esos caciques de la ciudad. Mezquinos, mezquinos. Lo bueno es que soy más listo que ellos. Lleva la nota a Bashuk gra-Bat en Caldera. Es una buena amiga de Bugrol. Ella puede ayudarme. No te preocupes por mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "RemoveItem \"bk_NoteFromBugrol\" 1\r\nplayer->AddItem \"bk_NoteFromBugrol\" 1\r\nJournal \"MV_Bugrol\" 20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2631628153225366",
+    "prev_id": "1822523079911950",
+    "next_id": "206761854481713449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bugrol gro-bagul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡P'lah! Eres igual que los demás. No hay regalo para tí, hierbajo apestoso. Te vas ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -30\r\nJournal \"MV_Bugrol\" 25\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "206761854481713449",
+    "prev_id": "2631628153225366",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bugrol gro-bagul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ayudar? Seguro que lo haces, buen amigo. Mira, esos tios en Caldera creen que hice algo mal, así que me están buscando. Soy demasiado listo para ellos, no obstante. Puedo esconderme realmente bien. Mi amigo puede ayudarme. ¿Quizás quieres llevarle una nota por mí? Puedo darte un regalo. ¡De veras!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice \"Coges la nota de Bugrol.\" 1 \"No coges la nota de Bugrol.\" 2"
+  }
+]

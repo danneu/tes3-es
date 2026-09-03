@@ -1,0 +1,1781 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vos, Granja de Trilam Drolnor",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3354406,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        38,
+        47,
+        51,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 23928,
+        "id": "trilam drolnor",
+        "temporary": false,
+        "translation": [
+          145.9821,
+          -170.1095,
+          -127.10693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23929,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          64.0,
+          -480.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            94304.0,
+            116736.0,
+            1780.9327
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.8833575
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23930,
+        "id": "active_de_r_bed_01",
+        "temporary": true,
+        "translation": [
+          -255.76596,
+          -123.209404,
+          -97.193954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23931,
+        "id": "de_r_closet_01_mcloth02",
+        "temporary": true,
+        "translation": [
+          -231.4644,
+          -402.48544,
+          -48.22418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23932,
+        "id": "de_r_drawers_01_mcloth",
+        "temporary": true,
+        "translation": [
+          -120.12928,
+          -43.276386,
+          -79.330376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23933,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          303.20764,
+          -191.90067,
+          -44.402985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23934,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          313.275,
+          -101.75652,
+          -1.7418556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23935,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          305.0449,
+          -82.79638,
+          -1.7418556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23936,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          313.8437,
+          -127.501434,
+          -2.3370504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23937,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          307.086,
+          -142.09981,
+          -2.3370504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23938,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          304.03494,
+          -115.54612,
+          -2.3370504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23939,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          296.11594,
+          -70.71312,
+          -45.608727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23940,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          314.46634,
+          -70.34984,
+          -45.608727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23941,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          305.6039,
+          -59.272095,
+          -45.608727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23942,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          319.5057,
+          -115.77501,
+          -52.03268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23943,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          303.21497,
+          -110.48775,
+          -52.03268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23944,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          314.82227,
+          -99.706085,
+          -52.03268
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23945,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          232.06982,
+          -341.81824,
+          -56.506157
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23946,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          314.80548,
+          -90.83044,
+          -82.194534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23947,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          314.02396,
+          -58.567505,
+          -83.168686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23948,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          307.38382,
+          -80.293015,
+          -83.168686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23949,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          301.28085,
+          -66.02782,
+          -83.168686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23950,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          305.131,
+          -84.1041,
+          -45.608727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.982989
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23951,
+        "id": "crate_01_gavin",
+        "temporary": true,
+        "translation": [
+          69.223206,
+          -52.598343,
+          -93.3521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23952,
+        "id": "crate_01_gavin2",
+        "temporary": true,
+        "translation": [
+          135.22617,
+          -67.41139,
+          -93.35208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099483766
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23953,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          265.73004,
+          -82.25732,
+          -100.136925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3
+        ],
+        "scale": 1.1600001,
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23954,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          131.38707,
+          -109.561066,
+          -99.715576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23955,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -97.14021,
+          -36.746326,
+          -23.89074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1837015
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23956,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          117.815765,
+          -55.040714,
+          -54.58284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23957,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          271.60736,
+          -343.03442,
+          -64.40826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.061455
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23958,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          199.67502,
+          -294.15558,
+          -64.40826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.761456
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23959,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          203.14186,
+          -369.05328,
+          -64.40826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.661455
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23960,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          286.08487,
+          -330.85028,
+          -69.691956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23961,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          217.17441,
+          -281.37323,
+          -69.69194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23962,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          193.51054,
+          -355.82,
+          -69.69194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23963,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          266.47903,
+          -320.20148,
+          -71.01741
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23964,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          214.39297,
+          -314.7998,
+          -71.01741
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23965,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          237.88689,
+          -363.29846,
+          -71.017426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3999999
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23966,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          311.5374,
+          -207.42479,
+          -86.15369
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23967,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -480.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23968,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          309.2607,
+          -129.84634,
+          -47.63182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23969,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          231.01192,
+          -328.97925,
+          -99.211105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23970,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          173.36092,
+          -382.24567,
+          -93.9989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.885103
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23971,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          184.7617,
+          -264.44684,
+          -93.99889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5693455
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23972,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          306.3652,
+          -367.01056,
+          -93.99889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0856683
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23973,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          314.60815,
+          -191.05374,
+          -88.274506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23974,
+        "id": "iron shardmauler",
+        "temporary": true,
+        "translation": [
+          124.645485,
+          -84.31175,
+          -58.778862
+        ],
+        "rotation": [
+          0.0,
+          0.099999614,
+          1.6457963
+        ],
+        "owner": "trilam drolnor",
+        "charge_left": 1092616192,
+        "health_left": 2000,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23975,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          316.6538,
+          -537.0369,
+          -114.92453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3977866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23976,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -352.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23977,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          255.99985,
+          -352.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23978,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -0.0002708435,
+          -96.00006,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23979,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.00024,
+          -96.00006,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23980,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -255.99997,
+          -351.99994,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23981,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          255.99988,
+          -96.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23982,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          6.7866044,
+          -227.28732,
+          -132.08511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.83
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23983,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          230.29211,
+          -449.01724,
+          97.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23984,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -350.93668,
+          -329.32828,
+          97.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23985,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -3.4045298,
+          -0.67253554,
+          97.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23986,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -231.0288,
+          -0.67253554,
+          97.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23987,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -350.93668,
+          -131.74567,
+          97.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23988,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          227.82906,
+          -0.67253554,
+          97.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23989,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          350.91956,
+          -121.3844,
+          97.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23990,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          350.91956,
+          -321.04144,
+          97.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23991,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -254.3059,
+          -53.875713,
+          -74.365906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1500001,
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23992,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          65.121,
+          -56.557,
+          -41.939167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699877
+        ],
+        "scale": 0.88000005,
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23993,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          238.356,
+          -44.984,
+          -86.364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17453292
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23994,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          193.97972,
+          -50.39108,
+          -100.38194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.575
+        ],
+        "scale": 1.1600001,
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23995,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          315.7845,
+          -130.49425,
+          -84.21885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23996,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          313.08023,
+          -108.82173,
+          -84.21885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23997,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          321.30008,
+          -165.71695,
+          -83.168686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000004
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23998,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          321.27246,
+          -144.45213,
+          -83.168686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6581855
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23999,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          322.50366,
+          -155.51906,
+          -83.168686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.558186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24000,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          312.89127,
+          -152.32506,
+          -83.168686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24001,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          307.38995,
+          -58.01468,
+          5.887844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24002,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          308.01532,
+          -138.0678,
+          -44.402985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24003,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          308.3074,
+          -165.33228,
+          -44.402985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24004,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          243.01485,
+          -313.76428,
+          -58.626972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24005,
+        "id": "light_de_lantern_07",
+        "temporary": true,
+        "translation": [
+          194.45192,
+          -334.6876,
+          -35.18204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.15
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24006,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -299.72955,
+          -307.21503,
+          5.0279264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24007,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -312.14883,
+          -251.0482,
+          -89.36165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.358186
+        ],
+        "scale": 1.07,
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24008,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -165.47485,
+          -42.17851,
+          -30.638426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.375
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24009,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -161.5698,
+          -46.47591,
+          -30.638426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24010,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -160.66818,
+          -39.371807,
+          -30.638426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24011,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -170.49164,
+          -43.786064,
+          -30.662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0995574
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24012,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -166.48193,
+          -48.522842,
+          -30.661804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17500001
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24013,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -153.20267,
+          -45.065998,
+          -30.661804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3331854
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24014,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -157.44568,
+          -43.28788,
+          -30.661804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1081853
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24015,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -156.73724,
+          -48.28722,
+          -30.661804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7081857
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24016,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          119.94205,
+          -50.279964,
+          -44.917057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1837015
+        ],
+        "owner": "trilam drolnor",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 24017,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -141.34196,
+          -32.123356,
+          -14.329158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77079624
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vos, Granja de Trilam Drolnor",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          5,
+          -418,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -12,
+          -265,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -152,
+          -291,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          101,
+          -183,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -9,
+          -143,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          221,
+          -165,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -124,
+          -153,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          85,
+          -306,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY5QEA+B4AAAABAAAAAgAAAAMAAAAHAAQAAAAGAQUGBAMAAAALAFcZuSFw4XxfUYAAR2U3k8dNc3canUmCAYQB"
+  }
+]

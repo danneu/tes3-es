@@ -1,0 +1,2669 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Alquimista Telvanni",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 19504,
+        "id": "garas seloth",
+        "temporary": false,
+        "translation": [
+          3792.7656,
+          4007.3225,
+          15466.986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19505,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          4000.0,
+          3680.0,
+          15456.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -770.4418,
+            -518.87897,
+            -36.448124
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Planta Central Telvanni"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19506,
+        "id": "active_de_p_bed_11",
+        "temporary": true,
+        "translation": [
+          4205.8394,
+          4538.901,
+          15231.722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19507,
+        "id": "de_drawers_02_fclothes4",
+        "temporary": true,
+        "translation": [
+          4487.9,
+          4416.079,
+          15249.885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19508,
+        "id": "de_p_closet_02_de_fclot",
+        "temporary": true,
+        "translation": [
+          4249.6743,
+          4271.3994,
+          15279.304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19509,
+        "id": "de_p_desk_01_pos2",
+        "temporary": true,
+        "translation": [
+          3667.598,
+          4072.923,
+          15508.683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19510,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          3804.3982,
+          3801.032,
+          15550.557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "garas seloth",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19511,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          3618.6409,
+          4053.8552,
+          15580.587
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19512,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          4499.709,
+          4594.5723,
+          15280.208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19513,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          4502.74,
+          4294.7256,
+          15334.619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19514,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          4137.6343,
+          4300.108,
+          15334.619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19515,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          4140.4346,
+          4616.85,
+          15334.619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19516,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3784.755,
+          3751.798,
+          15521.978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7499999
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19517,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3761.4258,
+          3753.435,
+          15523.149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19518,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3757.3586,
+          3775.1218,
+          15523.123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19519,
+        "id": "ingred_void_salts_01",
+        "temporary": true,
+        "translation": [
+          3757.2466,
+          3774.7534,
+          15522.285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19520,
+        "id": "ingred_resin_01",
+        "temporary": true,
+        "translation": [
+          3784.3887,
+          3775.0518,
+          15521.997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19521,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          3760.1602,
+          3751.4453,
+          15524.851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5250006
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19522,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3769.487,
+          3794.034,
+          15522.101
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.600467
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19523,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3783.7505,
+          3774.264,
+          15522.399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2749989
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19524,
+        "id": "ingred_ash_salts_01",
+        "temporary": true,
+        "translation": [
+          3768.9517,
+          3794.1084,
+          15521.706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19525,
+        "id": "ingred_corkbulb_root_01",
+        "temporary": true,
+        "translation": [
+          3790.0977,
+          3794.4966,
+          15522.115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19526,
+        "id": "ingred_daedra_skin_01",
+        "temporary": true,
+        "translation": [
+          3783.8936,
+          3752.454,
+          15522.295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19527,
+        "id": "apparatus_m_mortar_01",
+        "temporary": true,
+        "translation": [
+          3794.305,
+          3861.579,
+          15523.13
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831863
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19528,
+        "id": "apparatus_m_alembic_01",
+        "temporary": true,
+        "translation": [
+          3761.5269,
+          3851.505,
+          15521.373
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19529,
+        "id": "apparatus_j_calcinator_01",
+        "temporary": true,
+        "translation": [
+          3621.201,
+          3800.2778,
+          15586.417
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6338234
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19530,
+        "id": "apparatus_m_retort_01",
+        "temporary": true,
+        "translation": [
+          3625.8262,
+          3765.3323,
+          15587.238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999997
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19531,
+        "id": "apparatus_j_mortar_01",
+        "temporary": true,
+        "translation": [
+          3623.671,
+          3834.6714,
+          15541.706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7331858
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19532,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          3633.383,
+          3741.9805,
+          15560.345
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19533,
+        "id": "bk_Mysticism",
+        "temporary": true,
+        "translation": [
+          3632.7773,
+          3768.9143,
+          15546.479
+        ],
+        "rotation": [
+          6.2831855,
+          0.0,
+          3.1415927
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19534,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          3653.757,
+          4052.4912,
+          15527.867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8380527
+        ],
+        "scale": 0.88000005,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19535,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3711.8435,
+          4094.603,
+          15527.016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19536,
+        "id": "ingred_willow_anther_01",
+        "temporary": true,
+        "translation": [
+          3711.28,
+          4092.4658,
+          15527.615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999994
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19537,
+        "id": "ingred_willow_anther_01",
+        "temporary": true,
+        "translation": [
+          3704.4338,
+          4102.523,
+          15527.741
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999997
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19538,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4206.207,
+          4613.3374,
+          15258.83
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1700001,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19539,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3680.0,
+          3808.0,
+          15584.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19540,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4192.0,
+          4576.0,
+          15328.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19541,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          3936.0,
+          3808.0,
+          15584.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19542,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4192.0,
+          4320.0,
+          15328.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19543,
+        "id": "in_velothismall_ramp_02",
+        "temporary": true,
+        "translation": [
+          4192.0,
+          4064.0,
+          15584.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19544,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          4448.0,
+          4064.0,
+          15328.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19545,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          4448.0,
+          4320.0,
+          15328.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19546,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3936.0,
+          3680.0,
+          15456.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19547,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          3680.0,
+          4064.0,
+          15584.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19548,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          3936.0,
+          4064.0,
+          15584.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19549,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          4448.0,
+          4576.0,
+          15328.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19550,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          4320.0,
+          4448.0,
+          15197.091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.48
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19551,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          4480.0,
+          4608.0,
+          15231.027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19552,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          4608.0,
+          15233.052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19553,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3959.9583,
+          3420.8403,
+          15609.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19554,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          3776.2012,
+          3814.9756,
+          15490.18
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081842
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19555,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          3760.137,
+          3754.3062,
+          15524.7295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19556,
+        "id": "apparatus_j_mortar_01",
+        "temporary": true,
+        "translation": [
+          3629.7656,
+          3811.8594,
+          15541.706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.583186
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19557,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          3628.106,
+          3823.4922,
+          15531.546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19558,
+        "id": "Furn_de_rug_big_08",
+        "temporary": true,
+        "translation": [
+          3759.1653,
+          3932.2222,
+          15451.567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8081856
+        ],
+        "scale": 1.3800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19559,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          3629.6157,
+          3800.0085,
+          15511.771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6749998
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19560,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          3629.2908,
+          3776.7434,
+          15472.919
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.525
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19561,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          3629.2253,
+          3771.7307,
+          15503.339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749999
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19562,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          3631.1802,
+          3844.8025,
+          15504.099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4749999
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19563,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          3633.0234,
+          3776.042,
+          15462.422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.475
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19564,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3913.8765,
+          4159.6396,
+          15679.839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19565,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4030.2622,
+          3816.9097,
+          15679.839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19566,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3709.3567,
+          4159.6396,
+          15679.839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19567,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3633.315,
+          3886.4192,
+          15542.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.28539813
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19568,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3625.2144,
+          3855.0447,
+          15542.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2353982
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19569,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3616.2546,
+          3872.4043,
+          15542.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6103982
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19570,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3617.5,
+          3892.6501,
+          15542.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6103982
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19571,
+        "id": "ingred_chokeweed_01",
+        "temporary": true,
+        "translation": [
+          3624.811,
+          3855.0027,
+          15543.009
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3581862
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19572,
+        "id": "ingred_black_lichen_01",
+        "temporary": true,
+        "translation": [
+          3617.3064,
+          3872.6338,
+          15542.585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19573,
+        "id": "ingred_ghoul_heart_01",
+        "temporary": true,
+        "translation": [
+          3618.8848,
+          3893.1116,
+          15541.003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19574,
+        "id": "ingred_racer_plumes_01",
+        "temporary": true,
+        "translation": [
+          3625.4377,
+          3882.7664,
+          15588.27
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1331854
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19575,
+        "id": "ingred_racer_plumes_01",
+        "temporary": true,
+        "translation": [
+          3628.5308,
+          3897.0767,
+          15588.411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.658185
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19576,
+        "id": "ingred_kwama_cuttle_01",
+        "temporary": true,
+        "translation": [
+          3633.052,
+          3886.7583,
+          15542.386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19577,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          3615.0066,
+          3841.6218,
+          15587.646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19578,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          3616.8809,
+          3827.3708,
+          15587.646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7581854
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19579,
+        "id": "misc_flask_02",
+        "temporary": true,
+        "translation": [
+          3612.6265,
+          3857.4697,
+          15587.42
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19580,
+        "id": "misc_flask_02",
+        "temporary": true,
+        "translation": [
+          3628.3494,
+          3833.7952,
+          15587.42
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19581,
+        "id": "misc_flask_01",
+        "temporary": true,
+        "translation": [
+          3626.0479,
+          3847.0388,
+          15587.346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19582,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          3718.4397,
+          4037.6511,
+          15490.023
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19583,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          3810.2292,
+          4112.4033,
+          15453.427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19584,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          3813.836,
+          4121.348,
+          15514.601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19585,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          3798.9434,
+          4122.1294,
+          15500.298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4000003
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19586,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          3820.538,
+          4094.647,
+          15508.238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.64000005,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19587,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          3801.4988,
+          4109.9644,
+          15509.187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.35
+        ],
+        "scale": 0.53000003,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19588,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          3815.6064,
+          4133.5522,
+          15502.001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4250002
+        ],
+        "scale": 0.71000004,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19589,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          3833.915,
+          4113.111,
+          15509.187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5497787
+        ],
+        "scale": 0.5,
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19590,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          3790.6367,
+          4099.014,
+          15503.497
+        ],
+        "rotation": [
+          6.0581865,
+          0.0,
+          0.15000007
+        ],
+        "scale": 0.83000004,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19591,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          3806.8064,
+          4126.2363,
+          15512.206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "scale": 0.71000004,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19592,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4422.287,
+          3968.6245,
+          15418.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19593,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4095.7031,
+          4337.2637,
+          15418.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19594,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4095.7031,
+          4553.248,
+          15418.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19595,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4215.0024,
+          4673.772,
+          15418.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19596,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4415.7295,
+          4673.772,
+          15418.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19597,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4544.994,
+          4232.809,
+          15418.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19598,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4138.0273,
+          4349.2397,
+          15235.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977873
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19599,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4147.155,
+          4399.69,
+          15235.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19600,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          4168.152,
+          4371.8228,
+          15222.226
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19601,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          4497.1143,
+          4522.0615,
+          15244.151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8081856
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19602,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4482.2993,
+          4564.9365,
+          15225.517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "scale": 1.22,
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19603,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          4500.052,
+          4470.0034,
+          15308.663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19604,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          4504.6055,
+          4451.7646,
+          15310.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19605,
+        "id": "p_water_breathing_s",
+        "temporary": true,
+        "translation": [
+          4502.565,
+          4432.875,
+          15312.72
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19606,
+        "id": "p_restore_speed_c",
+        "temporary": true,
+        "translation": [
+          4504.4,
+          4413.7227,
+          15312.932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331857
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19607,
+        "id": "p_restore_fatigue_b",
+        "temporary": true,
+        "translation": [
+          4502.7007,
+          4398.3403,
+          15312.975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19608,
+        "id": "p_levitation_c",
+        "temporary": true,
+        "translation": [
+          4489.2466,
+          4422.673,
+          15313.905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.425
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19609,
+        "id": "p_fortify_agility_s",
+        "temporary": true,
+        "translation": [
+          4490.2046,
+          4390.224,
+          15312.129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19610,
+        "id": "p_restore_health_c",
+        "temporary": true,
+        "translation": [
+          4502.1064,
+          4368.4053,
+          15313.56
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.075
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19611,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          4485.692,
+          4446.9956,
+          15297.381
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9749999
+        ],
+        "scale": 1.3000001,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19612,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          4482.0474,
+          4437.157,
+          15297.381
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.35
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19613,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          4471.949,
+          4468.26,
+          15300.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "scale": 1.2600001,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19614,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          4494.894,
+          4482.9194,
+          15299.866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831855
+        ],
+        "scale": 0.79,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19615,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          4485.866,
+          4466.84,
+          15300.19
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3581853
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19616,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          4500.326,
+          4613.3384,
+          15268.583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19617,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          4489.035,
+          4624.3154,
+          15277.482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19618,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          4476.2324,
+          4630.6187,
+          15259.425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19619,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          4469.876,
+          4604.973,
+          15260.553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19620,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          3812.8245,
+          4110.1816,
+          15550.824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19621,
+        "id": "chest_01_v_potion_al_03",
+        "temporary": true,
+        "translation": [
+          3901.2703,
+          4110.2656,
+          15480.821
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0839968
+        ],
+        "scale": 1.48,
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19622,
+        "id": "de_p_chest_02_potions",
+        "temporary": true,
+        "translation": [
+          4319.003,
+          4634.486,
+          15218.971
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "garas seloth",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19623,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3584.765,
+          4042.282,
+          15679.839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19624,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3584.765,
+          3819.5618,
+          15679.839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19625,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3705.1401,
+          3713.6035,
+          15679.839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19626,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4544.994,
+          4561.462,
+          15418.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19627,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4544.994,
+          4398.3423,
+          15418.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19628,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4544.994,
+          4068.3022,
+          15418.825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19629,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          4481.586,
+          4028.2334,
+          15200.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19630,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          4479.784,
+          4039.02,
+          15244.951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9663725
+        ],
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19631,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          4494.471,
+          4015.7366,
+          15247.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9663725
+        ],
+        "scale": 0.64000005,
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19632,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          4501.431,
+          4037.4495,
+          15248.448
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.23296595
+        ],
+        "scale": 0.5,
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19633,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          4471.583,
+          4041.4766,
+          15251.468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0831873
+        ],
+        "scale": 0.71000004,
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19634,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          4477.6646,
+          4051.1692,
+          15241.263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1081865
+        ],
+        "scale": 0.71000004,
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19635,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          4465.3887,
+          4035.1238,
+          15239.56
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831857
+        ],
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19636,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          4464.698,
+          4010.572,
+          15242.759
+        ],
+        "rotation": [
+          6.0581865,
+          0.0,
+          6.116373
+        ],
+        "scale": 0.83000004,
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19637,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          4457.429,
+          4024.644,
+          15248.448
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0331872
+        ],
+        "scale": 0.53000003,
+        "owner": "garas seloth",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19638,
+        "id": "Flora_BC_podplant_04",
+        "temporary": true,
+        "translation": [
+          4469.379,
+          4025.0952,
+          15272.334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19639,
+        "id": "Flora_BC_podplant_04",
+        "temporary": true,
+        "translation": [
+          4482.596,
+          4026.5034,
+          15284.918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19640,
+        "id": "flora_bc_podplant_02",
+        "temporary": true,
+        "translation": [
+          4491.848,
+          4030.2993,
+          15242.855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 19641,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          4482.433,
+          4027.9097,
+          15320.483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Alquimista Telvanni",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 11
+    },
+    "points": [
+      {
+        "location": [
+          4036,
+          4072,
+          15456
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4174,
+          4066,
+          15348
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4381,
+          4063,
+          15200
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4461,
+          4178,
+          15200
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4409,
+          4285,
+          15205
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4239,
+          4363,
+          15200
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4329,
+          4547,
+          15205
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3709,
+          3956,
+          15456
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3934,
+          3993,
+          15456
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3937,
+          3769,
+          15456
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4366,
+          4410,
+          15202
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYlQEA+BQAAAABAAAACAACAwQKBwAAAAkEAAAABQAAAAYAAAAHAF9lfYrEzhzI7CXLzHwHgAQ="
+  }
+]

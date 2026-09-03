@@ -1,0 +1,355 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "disponible para alquilar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "84112210100324434",
+    "prev_id": "",
+    "next_id": "26721276192981519820",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno... realmente no ahora. Porque estoy haciendo un trabajo para ti. ¿Recuerdas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "companion",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26721276192981519820",
+    "prev_id": "84112210100324434",
+    "next_id": "16307618160287798",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Nuestro contrato dura 30 dias. Aquí están los términos. Te sigo a donde vayas, y pelearé cuando pelees. Siempre estoy al servicio del deber. Te sigo o me quedo, según lo que me ordenes. Pero mantenme con vida y seguro si quieres hacer valer tu dinero. Si quieres hacer un cambio de planes, sólo dímelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "player->removeitem gold_001 250\r\nadditem gold_001 250\r\nSet Contract_Calvus to 1\r\nJournal Merc_Calvus 11\r\nStartScript Contract_Calvus\r\nSet Companion to 1\r\nAIFollow Player 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16307618160287798",
+    "prev_id": "26721276192981519820",
+    "next_id": "193613296261273975",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Nuestro contrato dura 30 dias. Aquí están los términos. Te sigo a donde vayas, y pelearé cuando pelees. Siempre estoy al servicio del deber. Te sigo o me quedo, según lo que me ordenes. Pero mantenme con vida y seguro si quieres hacer valer tu dinero. Si quieres hacer un cambio de planes, sólo dímelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "player->removeitem gold_001 250\r\nadditem gold_001 250\r\nSet Contract_Calvus to 1\r\nJournal Merc_Calvus 1\r\nStartScript Contract_Calvus\r\nSet Companion to 1\r\nAIFollow Player 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "193613296261273975",
+    "prev_id": "16307618160287798",
+    "next_id": "2942815975659329832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya sabes dónde encontrarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2942815975659329832",
+    "prev_id": "193613296261273975",
+    "next_id": "3544121172540319335",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como quieras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3544121172540319335",
+    "prev_id": "2942815975659329832",
+    "next_id": "164092025997218768",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He hecho trabajos para tí y obtenido experiencia. Mismos términos que antes; mantenme con vida, y no te arrepentirás. Pero no soportaré ningún abuso. Si mi beneficio baja a cero, me iré inmediatamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 250
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Merc_Calvus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Lo siento, no me interesa.\" 1 \"Tal vez en otro momento.\" 2 \"Suena bien. Aquí están tus 250 monedas de oro.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "164092025997218768",
+    "prev_id": "3544121172540319335",
+    "next_id": "31902185781997827624",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He hecho trabajos para tí y obtenido experiencia. Mismos términos que antes; mantenme con vida, y no te arrepentirás. Pero no soportaré ningún abuso. Si mi beneficio baja a cero, me iré inmediatamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 250
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Merc_Calvus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Lo siento, no me interesa.\" 1 \"Tal vez en otro momento.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31902185781997827624",
+    "prev_id": "164092025997218768",
+    "next_id": "3621256301073229499",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por 250 monedas de oro seré tu guardaespaldas y compañero durante 30 dias. Soy fuerte y no me importan las cargas pesadas. Soy saludable y me curo rápido. Sáname si puedes; manténme saludable, y harás valer tu dinero. Pero no soportaré ningún abuso. Yo trabajo por beneficio. Tengo mi propio equipo y oro. Si alguna vez me dejas con menos de mi propio equipo y dinero, renunciaré inmediatamente, y no volveré a trabajar para ti.",
+    "quest_state": "Restart",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 250
+        }
+      }
+    ],
+    "script_text": "Choice \"Lo siento, no me interesa.\" 1 \"Tal vez en otro momento.\" 2 \"Suena bien. Aquí están tus 250 monedas de oro.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3621256301073229499",
+    "prev_id": "31902185781997827624",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por 250 monedas de oro seré tu guardaespaldas y compañero durante 30 dias. Soy fuerte y no me importan las cargas pesadas. Soy saludable y me curo rápido. Sáname si puedes; manténme saludable, y harás valer tu dinero. Pero no soportaré ningún abuso. Yo trabajo por beneficio. Tengo mi propio equipo y oro. Si alguna vez me dejas con menos de mi propio equipo y dinero, renunciaré inmediatamente, y no volveré a trabajar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 250
+        }
+      }
+    ],
+    "script_text": "Choice \"Lo siento, no me interesa.\" 1 \"Tal vez en otro momento.\" 2"
+  }
+]

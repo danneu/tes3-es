@@ -1,0 +1,2433 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Pelagiad, Casa de Murberius Harmevus",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1122867,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        51,
+        34,
+        17,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 60677,
+        "id": "murberius harmevus",
+        "temporary": false,
+        "translation": [
+          -225.1154,
+          -70.25446,
+          -11.550687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.997787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60678,
+        "id": "in_com_traptop_01",
+        "temporary": false,
+        "translation": [
+          -555.844,
+          -126.467,
+          -16.436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -512.6704,
+            48.728226,
+            -174.77864
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Pelagiad, Casa de Murberius Harmevus"
+        },
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60679,
+        "id": "in_com_trapbottom_01",
+        "temporary": false,
+        "translation": [
+          -509.185,
+          -56.801,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -476.95792,
+            54.795105,
+            73.28813
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.7853982
+          ],
+          "cell": "Pelagiad, Casa de Murberius Harmevus"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60680,
+        "id": "ex_nord_door_01",
+        "temporary": false,
+        "translation": [
+          -391.912,
+          342.193,
+          98.851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            1944.4961,
+            -57109.008,
+            1577.1134
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60681,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          66.74834,
+          -47.357285,
+          -211.96158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1764991
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60682,
+        "id": "com_chest_02_pos",
+        "temporary": true,
+        "translation": [
+          -269.818,
+          -90.115,
+          -234.9131
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60683,
+        "id": "com_cupboard_01_pos",
+        "temporary": true,
+        "translation": [
+          121.57868,
+          -141.00388,
+          123.71372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60684,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          86.89342,
+          99.37174,
+          -4.026868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183186
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60685,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -285.18982,
+          -178.13272,
+          122.46758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60686,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -296.56064,
+          -183.72752,
+          122.46758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000002
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60687,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -278.06482,
+          -190.7608,
+          122.46758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60688,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -179.00671,
+          -187.36433,
+          115.374695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.2600001,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60689,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -205.22185,
+          -190.28224,
+          115.374695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60690,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -246.68123,
+          -187.05869,
+          132.27576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60691,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          -262.27652,
+          -184.33907,
+          129.3401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60692,
+        "id": "active_com_bed_03",
+        "temporary": true,
+        "translation": [
+          1.1401906,
+          -42.32741,
+          -227.22777
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60693,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          108.12563,
+          205.84734,
+          -117.50554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9977884
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60694,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          92.216354,
+          313.10684,
+          -122.36972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60695,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          105.9681,
+          314.08096,
+          -122.36972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60696,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          99.6607,
+          301.6257,
+          -122.36972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60697,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          99.05495,
+          252.58382,
+          -131.6898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60698,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          100.27021,
+          278.59763,
+          -131.6898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60699,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          100.28951,
+          229.90219,
+          -115.69527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60700,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          -252.73007,
+          331.789,
+          -115.96371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60701,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          -380.3736,
+          78.61316,
+          215.15947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60702,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          71.31827,
+          -59.78896,
+          70.09642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60703,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          57.40974,
+          -31.495708,
+          58.707657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60704,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          2.1308303,
+          -121.60025,
+          -6.953867
+        ],
+        "rotation": [
+          1.5707964,
+          4.0831876,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60705,
+        "id": "light_com_candle_05",
+        "temporary": true,
+        "translation": [
+          64.66606,
+          3.0811899,
+          59.955627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831864
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60706,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -38.252796,
+          -7.7387495,
+          -6.953867
+        ],
+        "rotation": [
+          1.5707964,
+          4.9831867,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60707,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          70.06312,
+          139.03706,
+          -6.4194546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831882
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60708,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          70.61207,
+          137.66273,
+          5.674508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831882
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60709,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          4.991,
+          152.813,
+          13.943
+        ],
+        "rotation": [
+          0.60039324,
+          0.0,
+          4.7315874
+        ],
+        "scale": 1.2600001,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60710,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -420.40054,
+          -160.4497,
+          22.236824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3853982
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60711,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -339.15488,
+          -83.47817,
+          -220.74559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60712,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          -590.32556,
+          340.2916,
+          -119.243286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60713,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -191.52504,
+          -169.73384,
+          115.89964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60714,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -191.75151,
+          -174.7447,
+          115.761856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60715,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -208.57312,
+          -172.80466,
+          116.104965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60716,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -244.2536,
+          -161.27243,
+          -4.8702717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60717,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -243.05302,
+          -163.24902,
+          9.242091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "scale": 1.22,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60718,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -172.76784,
+          -182.03885,
+          22.319052
+        ],
+        "rotation": [
+          5.9831853,
+          0.0,
+          1.6000001
+        ],
+        "scale": 1.4200001,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60719,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          40.656216,
+          -44.93617,
+          53.90657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831854
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60720,
+        "id": "chest_small_01_gold_10",
+        "temporary": true,
+        "translation": [
+          -257.998,
+          -98.871,
+          -142.907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60721,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -359.28397,
+          -169.92224,
+          28.22195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 1.1800001,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60722,
+        "id": "light_com_candle_09_64",
+        "temporary": true,
+        "translation": [
+          -57.314003,
+          270.02078,
+          -191.04622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831866
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60723,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -79.41318,
+          298.78918,
+          -184.77115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60724,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          -91.019196,
+          278.11707,
+          -194.1356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60725,
+        "id": "in_nord_house_02",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          240.4038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60726,
+        "id": "in_nord_doorf_01",
+        "temporary": true,
+        "translation": [
+          -379.7771,
+          355.59338,
+          90.93038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60727,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          24.715,
+          180.0,
+          140.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60728,
+        "id": "ex_nord_win_01",
+        "temporary": true,
+        "translation": [
+          -94.901,
+          180.0,
+          140.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60729,
+        "id": "in_c_stone_corner",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60730,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60731,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60732,
+        "id": "in_c_stone_room_corner",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60733,
+        "id": "in_c_stone_room_side",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60734,
+        "id": "in_c_pillar_stone",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          128.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60735,
+        "id": "furn_crate_lid_01",
+        "temporary": true,
+        "translation": [
+          -540.59735,
+          125.02603,
+          17.365192
+        ],
+        "rotation": [
+          0.0,
+          5.1831865,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60736,
+        "id": "furn_com_p_table_01",
+        "temporary": true,
+        "translation": [
+          58.331394,
+          -21.837957,
+          19.420805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60737,
+        "id": "furn_com_p_bench_01",
+        "temporary": true,
+        "translation": [
+          -21.84534,
+          -25.362394,
+          8.41388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60738,
+        "id": "furn_com_p_shelf_04",
+        "temporary": true,
+        "translation": [
+          -237.32785,
+          -184.55588,
+          99.839386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60739,
+        "id": "furn_com_p_shelf_04",
+        "temporary": true,
+        "translation": [
+          -260.64368,
+          -102.39522,
+          -164.74261
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60740,
+        "id": "furn_com_p_shelf_04",
+        "temporary": true,
+        "translation": [
+          103.286476,
+          258.41132,
+          -149.83612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60741,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          -591.4011,
+          125.71185,
+          72.98335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60742,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          -589.4459,
+          124.76193,
+          15.649403
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60743,
+        "id": "in_c_djamb_stone_square",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60744,
+        "id": "furn_com_rm_table_03",
+        "temporary": true,
+        "translation": [
+          -54.4771,
+          281.14737,
+          -228.25508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60745,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          12.715967,
+          279.03122,
+          -219.57576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60746,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -127.7748,
+          291.67517,
+          -219.89175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60747,
+        "id": "in_c_stone_endcap",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60748,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -0.98402905,
+          649.44214,
+          66.621735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60749,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -63.877224,
+          -21.548687,
+          -15.602895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60750,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -333.37915,
+          -132.70592,
+          8.247967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60751,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          73.79031,
+          -28.821503,
+          70.09642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831853
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60752,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          85.118,
+          -40.706493,
+          70.09642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581844
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60753,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          111.49292,
+          -3.5290048,
+          -56.43441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60754,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          65.929,
+          -42.057,
+          -201.244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10471976
+        ],
+        "scale": 1.2,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60755,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -55.668144,
+          303.65585,
+          -183.721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60756,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -40.049767,
+          304.39603,
+          -184.95227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60757,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -66.75255,
+          316.80167,
+          -184.95227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60758,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -11.613199,
+          149.67186,
+          -256.8628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60759,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          81.2166,
+          129.55226,
+          -220.74556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.15
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60760,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          88.93515,
+          181.77042,
+          -220.74556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9499999
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60761,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -203.93237,
+          -92.04681,
+          -233.19357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7499999
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60762,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          82.75655,
+          88.52095,
+          -228.41058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.633186
+        ],
+        "scale": 1.12,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60763,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          60.432594,
+          161.16472,
+          -233.19357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0081854
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60764,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          2.5858717,
+          367.83075,
+          -56.43441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60765,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -588.9359,
+          63.54364,
+          44.91799
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.608185
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60766,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -603.26917,
+          7.7574863,
+          28.257488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3331857
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60767,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -393.40668,
+          -124.60995,
+          12.855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7334065
+        ],
+        "scale": 1.1400001,
+        "owner": "murberius harmevus",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60768,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -307.11368,
+          -173.48335,
+          -4.7862515
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          3.1415927
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60769,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -513.525,
+          127.27312,
+          -256.8628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60770,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          -245.69078,
+          149.67186,
+          -256.8628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60771,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -391.45276,
+          106.83559,
+          -17.573462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.32
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60772,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          -562.4789,
+          274.17896,
+          225.19183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60773,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          -197.1012,
+          274.1605,
+          225.68224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60774,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          119.05754,
+          -16.773205,
+          222.97327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60775,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          -27.306,
+          -193.5333,
+          222.97327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60776,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          -458.43597,
+          -193.5333,
+          225.19183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60777,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          -627.6129,
+          -103.02108,
+          225.19183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60778,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          37.22283,
+          -29.524885,
+          53.114662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60779,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          40.50409,
+          -60.983067,
+          52.729767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60780,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          33.474464,
+          -63.92174,
+          52.887604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60781,
+        "id": "barrel_01_cheapfood20",
+        "temporary": true,
+        "translation": [
+          -77.54394,
+          134.14182,
+          21.08001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60782,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          -136.83049,
+          129.98923,
+          19.992535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60783,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -5.978594,
+          -113.69771,
+          -56.43441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60784,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -368.39566,
+          1.9966271,
+          -56.43441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60785,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -513.52515,
+          367.83075,
+          -56.43441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60786,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          125.67375,
+          74.29032,
+          166.452
+        ],
+        "rotation": [
+          0.0,
+          1.1707963,
+          2.6000001
+        ],
+        "scale": 1.1600001,
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60787,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          125.67375,
+          134.68831,
+          166.59084
+        ],
+        "rotation": [
+          0.0,
+          1.1707963,
+          2.4000003
+        ],
+        "scale": 1.1600001,
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60788,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          125.67375,
+          104.41249,
+          166.5323
+        ],
+        "rotation": [
+          0.0,
+          1.1707963,
+          5.5999994
+        ],
+        "scale": 1.1600001,
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60789,
+        "id": "com_cupboard_01_pos",
+        "temporary": true,
+        "translation": [
+          121.57868,
+          104.41893,
+          123.71372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1,
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60790,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          123.6441,
+          -169.83673,
+          164.54387
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          5.7663713
+        ],
+        "scale": 1.2,
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60791,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          123.6441,
+          -111.31007,
+          164.54387
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          5.883186
+        ],
+        "scale": 1.2,
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60792,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          123.6441,
+          -140.55061,
+          164.54387
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          2.683186
+        ],
+        "scale": 1.2,
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60793,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          -262.29462,
+          319.41992,
+          7.221695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60794,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -262.97253,
+          318.93387,
+          27.930475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60795,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -259.97357,
+          319.30725,
+          29.247654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60796,
+        "id": "Light_Com_Candle_01",
+        "temporary": true,
+        "translation": [
+          -228.51123,
+          -187.81145,
+          122.56925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "murberius harmevus",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60797,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          -516.89215,
+          321.61234,
+          123.37834
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60798,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          -468.87564,
+          -154.53539,
+          123.37834
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60799,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          -335.99384,
+          -2.9737046,
+          -115.96371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60800,
+        "id": "light_com_lamp_01",
+        "temporary": true,
+        "translation": [
+          79.440384,
+          39.450363,
+          -115.79306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60801,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -252.83913,
+          367.83075,
+          -56.43441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 60802,
+        "id": "In_Lava_Blacksquare",
+        "temporary": true,
+        "translation": [
+          57.93303,
+          421.3227,
+          -11.787498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Pelagiad, Casa de Murberius Harmevus",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 9
+    },
+    "points": [
+      {
+        "location": [
+          -389,
+          266,
+          -13
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -507,
+          -47,
+          -13
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -161,
+          -27,
+          -13
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -503,
+          3,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -499,
+          241,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -254,
+          242,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -223,
+          53,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -35,
+          126,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -345,
+          67,
+          -12
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYnQEA8BYAAAABAAAAAgAAAAgAAQQAAAADAAAABQYAAAAHBggAUywEod3KCzOdBu6Aey88GIAS"
+  }
+]

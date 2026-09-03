@@ -1,0 +1,1521 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Poblado Skaal, Casa de Bronrod el Rugiente",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2368282,
+        1061997773
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        26,
+        35,
+        36,
+        0
+      ],
+      "fog_density": 0.8
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 4314,
+        "id": "bronrod_the_roarer",
+        "temporary": false,
+        "translation": [
+          160.6848,
+          -24.662897,
+          -233.44781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4315,
+        "id": "In_S_door",
+        "temporary": false,
+        "translation": [
+          -264.80103,
+          -20.414112,
+          -141.6194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.585029
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -157459.28,
+            212280.1,
+            3053.0898
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.7831864
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4316,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -9.093099,
+          -331.95508,
+          47.677185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4317,
+        "id": "In_S_doorjam",
+        "temporary": true,
+        "translation": [
+          -267.43552,
+          1.1915567,
+          -121.03967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5561942
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4318,
+        "id": "light_logpile10",
+        "temporary": true,
+        "translation": [
+          1.4097968,
+          -308.07584,
+          -223.37537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1977863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4319,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -22.19326,
+          311.2359,
+          -98.32961
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.685398
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4320,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -554.1632,
+          -235.5428,
+          319.99158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4321,
+        "id": "furn_com_cauldron_02",
+        "temporary": true,
+        "translation": [
+          -52.416534,
+          -233.74538,
+          -210.9615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6022116
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4322,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          24.879227,
+          307.86218,
+          -177.17021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2685847
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4323,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -29.958517,
+          230.34596,
+          45.546265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4324,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          227.29695,
+          -87.16634,
+          44.98534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4325,
+        "id": "furn_de_rope_05",
+        "temporary": true,
+        "translation": [
+          -247.84517,
+          -145.4985,
+          41.99549
+        ],
+        "rotation": [
+          0.2,
+          0.2,
+          1.5853981
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4326,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -36.147358,
+          -237.46918,
+          10.218679
+        ],
+        "rotation": [
+          0.0,
+          5.4831862,
+          1.0853981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4327,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -50.57854,
+          211.0802,
+          -19.473267
+        ],
+        "rotation": [
+          0.0,
+          5.283186,
+          1.0853981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4328,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -109.309906,
+          -236.89883,
+          16.246954
+        ],
+        "rotation": [
+          1.1831868,
+          0.21681234,
+          2.885397
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4329,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -50.05636,
+          218.10329,
+          26.656616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.885398
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4330,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -67.37947,
+          -231.42136,
+          79.96269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.668584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4331,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -105.42226,
+          -233.87024,
+          60.785892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.18539771
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4332,
+        "id": "light_com_candle_04_64",
+        "temporary": true,
+        "translation": [
+          241.44006,
+          112.74957,
+          -160.4235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5685835
+        ],
+        "scale": 0.98
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4333,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          -285.00034,
+          -113.869156,
+          -127.82262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.98539805
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4334,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -31.671032,
+          -230.9361,
+          57.80156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.885398
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4335,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          152.76086,
+          275.2263,
+          -218.4295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4336,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          212.31044,
+          -106.07175,
+          -213.86327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.985397
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4337,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -230.32423,
+          -144.64166,
+          -165.88988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6853979
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4338,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -258.54926,
+          283.00302,
+          -218.25601
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6685834
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4339,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          -237.35097,
+          324.82483,
+          -185.43654
+        ],
+        "rotation": [
+          0.3,
+          0.10000002,
+          1.5685829
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4340,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -247.11906,
+          -150.73367,
+          13.320996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0685835
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4341,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -199.81764,
+          -149.38747,
+          -15.587269
+        ],
+        "rotation": [
+          1.1831868,
+          0.61681235,
+          0.8853973
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4342,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -202.17795,
+          -142.81595,
+          30.770609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1685824
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4343,
+        "id": "BM_cupboard_clothes",
+        "temporary": true,
+        "translation": [
+          244.67587,
+          107.97879,
+          -208.93816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5853982
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4344,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          -66.50183,
+          -3.7165208,
+          -20.161646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4345,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          -217.64412,
+          -170.15427,
+          -206.02217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7730074
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4346,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          -148.49892,
+          -180.99182,
+          -213.02371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7853966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4347,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -166.18097,
+          229.74771,
+          -217.3129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3022097
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4348,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -234.17648,
+          -233.54976,
+          -165.78471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.385397
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4349,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -223.11378,
+          -110.45728,
+          -169.24353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1853952
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4350,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -126.357376,
+          277.4938,
+          -217.3129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.10221
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4351,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          140.7882,
+          -199.45468,
+          -223.41519
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4853964
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4352,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -191.6222,
+          -306.73718,
+          -217.52222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.402209
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4353,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          -222.42497,
+          -202.01843,
+          -159.16818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6853979
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4354,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -208.00821,
+          -246.37395,
+          -171.51399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6853979
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4355,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -1.1353767,
+          -281.75467,
+          -226.36517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6853964
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4356,
+        "id": "ingred_rat_meat_01",
+        "temporary": true,
+        "translation": [
+          5.0644164,
+          -279.1213,
+          -225.22484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7853956
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4357,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -195.4877,
+          -162.70877,
+          -171.19179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6853979
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4358,
+        "id": "ingred_rat_meat_01",
+        "temporary": true,
+        "translation": [
+          -7.612668,
+          -278.33804,
+          -224.35736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6853964
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4359,
+        "id": "ingred_rat_meat_01",
+        "temporary": true,
+        "translation": [
+          -2.528192,
+          -287.1398,
+          -225.05785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20221157
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4360,
+        "id": "BM_Nordic01_Robe",
+        "temporary": true,
+        "translation": [
+          -10.270521,
+          309.39868,
+          -167.74222
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.68539786
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4361,
+        "id": "BM_Nordic01_shirt",
+        "temporary": true,
+        "translation": [
+          -8.466152,
+          313.26056,
+          -162.82964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.98539805
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4362,
+        "id": "BM_Nordic01_shoes",
+        "temporary": true,
+        "translation": [
+          52.820835,
+          298.98706,
+          -235.25185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08539819
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4363,
+        "id": "BM_Wool01_pants",
+        "temporary": true,
+        "translation": [
+          17.05968,
+          306.4607,
+          -204.12086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.168583
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4364,
+        "id": "BM_Wool02_shirt",
+        "temporary": true,
+        "translation": [
+          40.20052,
+          311.56104,
+          -168.6798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08539771
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4365,
+        "id": "BM huntsman axe",
+        "temporary": true,
+        "translation": [
+          24.580833,
+          305.1646,
+          -131.57243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2853982
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4366,
+        "id": "In_S_longhouse_small",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4367,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          158.94681,
+          159.047,
+          2.8717003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 0.64000005,
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4368,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          158.82211,
+          158.25858,
+          -21.944729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831877
+        ],
+        "scale": 1.1600001,
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4369,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          157.65187,
+          155.47723,
+          -21.516798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4370,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          143.96732,
+          160.7024,
+          -19.499645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831872
+        ],
+        "scale": 1.1600001,
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4371,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          141.6069,
+          158.8226,
+          -19.071712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4372,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          144.45474,
+          161.33453,
+          5.316784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.64000005,
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4373,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          123.32446,
+          157.54056,
+          -20.193794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831872
+        ],
+        "scale": 1.1600001,
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4374,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          120.96405,
+          155.66077,
+          -19.765863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4375,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          123.811905,
+          158.1727,
+          4.622636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.64000005,
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4376,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          76.73774,
+          309.66522,
+          -125.15319
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.98539805
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4377,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          12.973149,
+          167.04826,
+          -13.301171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853981
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4378,
+        "id": "Gold_100",
+        "temporary": true,
+        "translation": [
+          72.30818,
+          -181.90982,
+          35.69156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "scale": 0.94000006,
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 100
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4379,
+        "id": "ingred_emerald_01",
+        "temporary": true,
+        "translation": [
+          98.72781,
+          -176.56856,
+          36.419514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4380,
+        "id": "chest_small_02_gems",
+        "temporary": true,
+        "translation": [
+          120.46229,
+          -177.65285,
+          39.324127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.57000005,
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4381,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          -6.697258,
+          157.2702,
+          -230.4065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "scale": 1.9300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4382,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          167.28485,
+          102.6515,
+          -232.82234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4383,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          -7.618827,
+          -88.827995,
+          -230.4065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.95
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4384,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          139.99266,
+          -182.14847,
+          -218.7643
+        ],
+        "rotation": [
+          0.012217305,
+          0.0,
+          3.0831857
+        ],
+        "scale": 0.97
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4385,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          95.000656,
+          345.98178,
+          -55.79359
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4386,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          56.008472,
+          360.90677,
+          7.2264323
+        ],
+        "rotation": [
+          1.6000001,
+          0.0,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4387,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          144.42656,
+          360.90677,
+          7.2264323
+        ],
+        "rotation": [
+          1.6000001,
+          0.0,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4388,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -158.8259,
+          360.90677,
+          7.2264323
+        ],
+        "rotation": [
+          1.6000001,
+          0.0,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4389,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          -119.83369,
+          345.98178,
+          -55.79359
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4390,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -70.4078,
+          360.90677,
+          7.2264323
+        ],
+        "rotation": [
+          1.6000001,
+          0.0,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4391,
+        "id": "bm_chest_skaal_potions",
+        "temporary": true,
+        "translation": [
+          216.9741,
+          261.45142,
+          -220.98735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 70
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4392,
+        "id": "chest_01_v_potion_p_03",
+        "temporary": true,
+        "translation": [
+          220.86217,
+          271.04956,
+          -187.99352
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "bronrod_the_roarer",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Poblado Skaal, Casa de Bronrod el Rugiente",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          -187,
+          27,
+          -240
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -20,
+          162,
+          -236
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          164,
+          91,
+          -233
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -8,
+          1,
+          -232
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -8,
+          -177,
+          -232
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYXQEA6A4AAAADAAAAAQADAAAAAgMAAAAEAgIAAAADAAAABQAgCxiQ8+qZWQ8ACQ=="
+  }
+]

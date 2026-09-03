@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Tribu no Compungida",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "254186888219059809",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_peakstar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pobres Dagoth Ur y la Sexta Casa. Todo lo que hacen, todo lo que hacen es vil e inmundo, pero comenzaron con resplandor y honor, y la causa de su caída fue su leal servicio a tí, Lord Nerevar. Dijiste a Lord Dagoth que guardase las herramientas profanas bajo la Montaña Roja, y así fue tentado. Hizo tu voluntad cuando intentó alejar estas herramientas del Tribunal, y por eso te odia, a quien le traicionó, y al Tribunal, que se burló de su honor, le atacó y robó las herramientas profanas para su propio uso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  }
+]

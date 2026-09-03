@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "lección de poder",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1657086289949229",
+    "prev_id": "",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A esos imbéciles, se les debe recordar el verdadero poder de un dios. Desde que tuvo lugar el ataque a la ciudad, he tenido que invertir mucho poder en cuidar de la gente. La cifra de heridos ha sido astronómica, y cuidar de todos ellos ha sido una tarea muy exigente incluso para mí. Aún así, debo demostrar a esa gente lo que significa burlarse de la voluntad de un dios. Viajarás a las ruinas de Bamz-Amschend y activarás el Karstangz-Bcharn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_ShowPower",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal TR_ShowPower 70"
+  }
+]

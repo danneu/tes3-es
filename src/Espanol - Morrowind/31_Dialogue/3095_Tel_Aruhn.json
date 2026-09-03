@@ -1,0 +1,212 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Tel Aruhn",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2688322821775616653",
+    "prev_id": "",
+    "next_id": "14260144211131320124",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Aruhn es la torre de mago residencia del Maestro Supremo Gothren de los Telvanni. Lo marcaré en tu mapa. Viaja campo a través al sureste hasta que llegues al agua. Tel Aruhn está en una isla en la Bahía Zafirbel, un largo nado desde la costa. Desde la Fortaleza Dunmer Indoranyon, ve al sur. Desde Sadrith Mora Tel Aruhn está al oeste. Desde Tel Fyr está al norte. Otra señal. La Tumba Ancestral Thiralas está en el continente, junto a la bahía. Tel Aruhn es la segunda isla al sureste de esta tumba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Aruhn\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14260144211131320124",
+    "prev_id": "2688322821775616653",
+    "next_id": "31755116621499513073",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Aruhn es la torre Telvanni del Maestro Supremo Gothren, Lord-Hechicero Telvanni y líder del Consejo Telvanni. El asentamiento asociado es un pueblo de tamaño considerable y el emplazamiento de la Feria del Mercado de Esclavos, el mayor mercado de esclavos de Vvardenfell.",
+    "filters": [],
+    "script_text": "ShowMap \"Tel Aruhn\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31755116621499513073",
+    "prev_id": "14260144211131320124",
+    "next_id": "725619746377716436",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Aruhn es la torre Telvanni del Maestro Supremo Gothren, Lord-Hechicero Telvanni y líder del Consejo Telvanni. El asentamiento asociado es un pueblo de tamaño considerable y el emplazamiento de la Feria del Mercado de Esclavos, el mayor mercado de esclavos de Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Aruhn\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "725619746377716436",
+    "prev_id": "31755116621499513073",
+    "next_id": "18953231231825222247",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Aruhn es la torre Telvanni del Maestro Supremo Gothren, Lord-Hechicero Telvanni y líder del Consejo Telvanni. El asentamiento asociado es un pueblo de tamaño considerable y el emplazamiento de la Feria del Mercado de Esclavos, el mayor mercado de esclavos de Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Aruhn\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18953231231825222247",
+    "prev_id": "725619746377716436",
+    "next_id": "725821340115426925",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Aruhn es la torre Telvanni del Maestro Supremo Gothren, Lord-Hechicero Telvanni y líder del Consejo Telvanni. El asentamiento asociado es un pueblo de tamaño considerable y el emplazamiento de la Feria del Mercado de Esclavos, el mayor mercado de esclavos de Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Aruhn\"\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "725821340115426925",
+    "prev_id": "18953231231825222247",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Aruhn es la torre Telvanni del Maestro Supremo Gothren, Lord-Hechicero Telvanni y líder del Consejo Telvanni. El asentamiento asociado es un pueblo de tamaño considerable y el emplazamiento de la Feria del Mercado de Esclavos, el mayor mercado de esclavos de Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Aruhn\"\r\n;scout; savant;"
+  }
+]

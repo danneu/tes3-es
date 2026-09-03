@@ -1,0 +1,707 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Feudo Ules, Choza del Maestro Esclavista",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2105374,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        30,
+        32,
+        32,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 36609,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          335.104,
+          -61.74,
+          -3.379
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            42302.89,
+            -47053.402,
+            869.13153
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.583186
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36610,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          395.93094,
+          256.33112,
+          -26.825495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4500002
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36611,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          261.95935,
+          216.15945,
+          -27.180317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36612,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          254.09062,
+          224.7122,
+          -57.284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36613,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          280.32446,
+          277.24307,
+          -56.508163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.12500048
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36614,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          259.36267,
+          -27.52767,
+          -53.372643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6250005
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36615,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          241.20598,
+          19.51279,
+          -55.97547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6499993
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36616,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          274.00095,
+          284.06076,
+          -10.2781315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.874999
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36617,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          413.32788,
+          245.81253,
+          -31.942743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4500002
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36618,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          371.72137,
+          265.30307,
+          -19.464361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0500004
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36619,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          414.01514,
+          246.53413,
+          -29.13749
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7505409
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36620,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          395.6238,
+          243.0987,
+          -32.84666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9319296
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36621,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          430.72058,
+          246.45149,
+          -33.423946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.933185
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36622,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          401.25842,
+          -52.910767,
+          -27.257242
+        ],
+        "rotation": [
+          6.183186,
+          0.0,
+          0.21681261
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36623,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          328.345,
+          252.26512,
+          -33.619904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331846
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36624,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -84.1173,
+          3.205767,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36625,
+        "id": "in_de_shack_03",
+        "temporary": true,
+        "translation": [
+          384.0,
+          128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36626,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          398.23972,
+          259.75012,
+          -66.79637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.120795
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36627,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          415.47614,
+          124.54522,
+          122.99356
+        ],
+        "rotation": [
+          0.10000002,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36628,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          408.38144,
+          205.82426,
+          -73.32278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0500016
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36629,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          502.21524,
+          276.77628,
+          -74.40732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36630,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          495.93756,
+          74.444664,
+          -61.759335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831874
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36631,
+        "id": "light_de_lantern_03",
+        "temporary": true,
+        "translation": [
+          336.35883,
+          101.47261,
+          114.1065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7581873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36632,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          340.07413,
+          103.129814,
+          119.18658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.658186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36633,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          527.3144,
+          232.37152,
+          -70.224
+        ],
+        "rotation": [
+          5.3081865,
+          1.0,
+          1.45
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36634,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          285.9324,
+          286.5966,
+          -12.174954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36635,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          351.14478,
+          253.76216,
+          -15.655334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4499986
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36636,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          283.6022,
+          268.6272,
+          -12.302445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081857
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36637,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          298.53476,
+          233.83899,
+          -71.88229
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36638,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          243.86026,
+          180.4433,
+          -71.88229
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.125
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36639,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          423.8892,
+          -39.54633,
+          -67.534744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.058186
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36640,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          462.06754,
+          -36.262688,
+          -67.534744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6331854
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36641,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          373.91,
+          242.30629,
+          -33.430496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36642,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          489.97983,
+          3.4244645,
+          -55.434174
+        ],
+        "rotation": [
+          0.4,
+          0.0,
+          1.6000001
+        ],
+        "owner": "areas",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Feudo Ules, Choza del Maestro Esclavista",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          345,
+          10,
+          -91
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          316,
+          146,
+          -91
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          396,
+          127,
+          -92
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYtQAAcAYAAAABAAAAAgABAAAAAgArBAwACQ=="
+  }
+]

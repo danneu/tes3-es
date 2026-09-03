@@ -1,0 +1,871 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ebonheart",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "312018631938623353",
+    "prev_id": "",
+    "next_id": "63024203196178239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ebonheart está al sur de Pelagiad, entre Vivec y Seyda Neen. Toma el camino al sur de Pelagiad, después continúa por el camino hacia Vivec. Echa un vistazo a los postes indicadores y no tendrás ningún problema para llegar a Ebonheart.",
+    "filters": [],
+    "script_text": "ShowMap Ebonheart"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "63024203196178239",
+    "prev_id": "312018631938623353",
+    "next_id": "199783992971714668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ebonheart está al sur por el camino desde Pelagiad, construida en la ribera oeste de la ciudad sobre el agua de Vivec. Es la sede del gobierno Imperial para el distrito de Vvardenfell, y un importante centro de comercio marítimo. En el Castillo Ebonheart vive el Duque Vedam Dren, gobernador del distrito y representante del Emperador. Allí también están las cámaras del Consejo del Distrito de Vvardenfell y la guarnición de la Legión HawkMoth. La Compañía del Imperio del Este tiene su sede en Ebonheart.",
+    "filters": [],
+    "script_text": "ShowMap Ebonheart"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199783992971714668",
+    "prev_id": "63024203196178239",
+    "next_id": "293918267120432404",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart, Cámaras del Gran Consejo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debido a que la Compañía del Imperio del Este está autorizada directamente por el Emperador, sus oficinas, almacenes y muelles son adyacentes al castillo y de su seguridad se encargan las guarniciones Imperiales. Las provincias de Skyrim y el Pantano Negro mantienen misiones diplomáticas en el interior de los muros del Castillo Ebonheart para garantizar que sus intereses políticos sean respetados por las leyes y normas del Duque y del Gran Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Vedam Dren",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "293918267120432404",
+    "prev_id": "199783992971714668",
+    "next_id": "2513622029282238163",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart, Cámaras del Gran Consejo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Castillo Ebonheart es la sede de la autoridad Imperial en Vvardenfell. El Duque Vedam Dren, Duque de Ebonheart, y el Gran Consejo de Vvardenfell fijan la ley y política para el distrito administrativo de Vvardenfell. El santuario del culto Imperial sirve al Duque, sus partidarios y las guarniciones de castillo, y es un centro administrativo para el culto Imperial en Vvardenfell. Una unidad de la Guardia Imperial protege al Duque, y la Legión Hawkmoth está guarnicionada tras los muros del castillo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "Vedam Dren",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; \r\nShowMap Ebonheart\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2513622029282238163",
+    "prev_id": "293918267120432404",
+    "next_id": "8676249361466754",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debido a que la Compañía del Imperio del Este está autorizada directamente por el Emperador, sus oficinas, almacenes y muelles son adyacentes al castillo y de su seguridad se encargan las guarniciones Imperiales. Las provincias de Skyrim y el Pantano Negro mantienen misiones diplomáticas en el interior de los muros del Castillo Ebonheart para garantizar que sus intereses políticos sean respetados por las leyes y normas del Duque y del Gran Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8676249361466754",
+    "prev_id": "2513622029282238163",
+    "next_id": "111613018474212407",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Castillo Ebonheart es la sede de la autoridad Imperial en Vvardenfell. El Duque Vedam Dren, Duque de Ebonheart, y el Gran Consejo de Vvardenfell fijan la ley y política para el distrito administrativo de Vvardenfell. El santuario del culto Imperial sirve al Duque, sus partidarios y las guarniciones de castillo, y es un centro administrativo para el culto Imperial en Vvardenfell. Una unidad de la Guardia Imperial protege al Duque, y la Legión Hawkmoth está guarnicionada tras los muros del castillo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; \r\nShowMap Ebonheart\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "111613018474212407",
+    "prev_id": "8676249361466754",
+    "next_id": "1721215249501024828",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debido a que la Compañía del Imperio del Este está autorizada directamente por el Emperador, sus oficinas, almacenes y muelles son adyacentes al castillo y de su seguridad se encargan las guarniciones Imperiales. Las provincias de Skyrim y el Pantano Negro mantienen misiones diplomáticas en el interior de los muros del Castillo Ebonheart para garantizar que sus intereses políticos sean respetados por las leyes y normas del Duque y del Gran Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1721215249501024828",
+    "prev_id": "111613018474212407",
+    "next_id": "20550133582602320706",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Castillo Ebonheart es la sede de la autoridad Imperial en Vvardenfell. El Duque Vedam Dren, Duque de Ebonheart, y el Gran Consejo de Vvardenfell fijan la ley y política para el distrito administrativo de Vvardenfell. El santuario del culto Imperial sirve al Duque, sus partidarios y las guarniciones de castillo, y es un centro administrativo para el culto Imperial en Vvardenfell. Una unidad de la Guardia Imperial protege al Duque, y la Legión Hawkmoth está guarnicionada tras los muros del castillo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ebonheart; \r\nShowMap Ebonheart\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20550133582602320706",
+    "prev_id": "1721215249501024828",
+    "next_id": "284861393266941320",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ebonheart es el cuartel general Imperial para el distrito de Vvardenfell y un activo puerto marítimo. El Duque Vedam Dren es el gobernador del distrito y el representante del Emperador. El Duque vive en el Castillo Ebonheart. Las cámaras del Consejo del Distrito y la guarnición de la Legión Hawkmoth están también en el Castillo Ebonheart. Los edificios y muelles de la Compañía del Imperio del Este están fuera del castillo, dando al este hacia Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "284861393266941320",
+    "prev_id": "20550133582602320706",
+    "next_id": "231822555209024625",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ebonheart es la sede del gobierno Imperial para el distrito de Vvardenfell y un activo centro de comercio marítimo. El Castillo Ebonheart es el hogar del Duque Vedam Dren, gobernador del distrito y representante del Emperador. También ubicados en el Castillo Ebonheart están las cámaras del Consejo del Distrito de Vvardenfell y la guarnición de la Legión Hawkmoth. Los directivos, muelles y almacenes de la Compañía del Imperio del Este también se encuentran en Ebonheart.",
+    "filters": [],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "231822555209024625",
+    "prev_id": "284861393266941320",
+    "next_id": "2999148843129030657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ebonheart es la sede del gobierno Imperial para el distrito de Vvardenfell y un activo centro de comercio marítimo. El Castillo Ebonheart es el hogar del Duque Vedam Dren, gobernador del distrito y representante del Emperador. También ubicados en el Castillo Ebonheart están las cámaras del Consejo del Distrito de Vvardenfell y la guarnición de la Legión Hawkmoth. Los directivos, muelles y almacenes de la Compañía del Imperio del Este también se encuentran en Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2999148843129030657",
+    "prev_id": "231822555209024625",
+    "next_id": "10675159332282026450",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los directivos, muelles y almacenes de la Compañía del Imperio del Este se encuentran en Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10675159332282026450",
+    "prev_id": "2999148843129030657",
+    "next_id": "758714669585118468",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los directivos, muelles y almacenes de la Compañía del Imperio del Este se encuentran en Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "758714669585118468",
+    "prev_id": "10675159332282026450",
+    "next_id": "28553632348615027",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cámaras del Consejo del Distrito de Vvardenfell y la guarnición de la Legión Hawkmoth se encuentran en el Castillo Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28553632348615027",
+    "prev_id": "758714669585118468",
+    "next_id": "1631219721606310952",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las cámaras del Consejo del Distrito de Vvardenfell y la guarnición de la Legión Hawkmoth se encuentran en el Castillo Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1631219721606310952",
+    "prev_id": "28553632348615027",
+    "next_id": "270673094518609031",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Castillo Ebonheart es el hogar del Duque Vedam Dren, el gobernador del distrito y representante del Emperador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "270673094518609031",
+    "prev_id": "1631219721606310952",
+    "next_id": "2536814393812724121",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Castillo Ebonheart es el hogar del Duque Vedam Dren, el gobernador del distrito y representante del Emperador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2536814393812724121",
+    "prev_id": "270673094518609031",
+    "next_id": "2336513561906832027",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ebonheart es la sede del gobierno Imperial para el distrito de Vvardenfell, y un activo punto de comercio marítimo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2336513561906832027",
+    "prev_id": "2536814393812724121",
+    "next_id": "309541543867955480",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ebonheart es la sede del gobierno Imperial para el distrito de Vvardenfell, y un activo punto de comercio marítimo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309541543867955480",
+    "prev_id": "2336513561906832027",
+    "next_id": "448024121107939277",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ebonheart es una ciudad Imperial amurallada en la parte sur de la región de las Islas Ascadian, al oeste de la ciudad de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "448024121107939277",
+    "prev_id": "309541543867955480",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ebonheart es una ciudad Imperial amurallada en la parte sur de la región de las Islas Ascadian, al oeste de la ciudad de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Ebonheart\r\n;scout; savant;"
+  }
+]

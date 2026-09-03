@@ -1,0 +1,235 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "consejeros Telvanni",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "444923667335910796",
+    "prev_id": "",
+    "next_id": "23403290561736116141",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, los Telvanni son los peores consejeros. Yo no escucharía sus consejos si fuese tú.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23403290561736116141",
+    "prev_id": "444923667335910796",
+    "next_id": "165088352650819690",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me han dicho que los magos que hablan en nombre de los consejeros Telvanni pueden encontrarse en un extraño edificio en Sadrith Mora. Los propios consejeros son sempiternos hechiceros que viven en torres diseminadas por Vvardenfell. No sé nada de ellos, salvo que son viejos, terribles y malvados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "165088352650819690",
+    "prev_id": "23403290561736116141",
+    "next_id": "184791102221215053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Deberías consultar la edición reciente del Libro Marrón de la Gran Casa Telvanni. Enumera a los actuales consejeros Telvanni y sus residencias. Deja que marque las localizaciones de la torres de los consejeros en tu mapa: Tel Aruhn, Tel Vos, Tel Mora, Tel Branora. Y Tel Naga está justo en el centro de Sadrith Mora. Y no olvides a Baladas Demnevanni. Ahora es un consejero de la Casa Telvanni también.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniBook",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_BaladasAlly",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Aruhn\"\r\nShowMap \"Tel Vos\"\r\nShowMap \"Tel Mora\"\r\nShowMap \"Tel Branora\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "184791102221215053",
+    "prev_id": "165088352650819690",
+    "next_id": "2531875621888917458",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Deberías consultar la edición reciente del Libro Marrón de la Gran Casa Telvanni. Enumera a los actuales consejeros Telvanni y sus residencias. Deja que marque las localizaciones de la torres de los consejeros en tu mapa: Tel Aruhn, Tel Vos, Tel Mora, Tel Branora. Y Tel Naga está justo en el centro de Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniBook",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Aruhn\"\r\nShowMap \"Tel Vos\"\r\nShowMap \"Tel Mora\"\r\nShowMap \"Tel Branora\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2531875621888917458",
+    "prev_id": "184791102221215053",
+    "next_id": "2948222082267586416",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes una edición reciente del Libro Marrón de la Gran Casa Telvanni. Enumera a los actuales consejeros Telvanni y sus residencias. Deja que marque las localizaciones de las torres de los consejeros en tu mapa: Tel Aruhn, Tel Vos, Tel Mora, Tel Branora. Y Tel Naga está justo en el centro de Sadrith Mora.",
+    "filters": [],
+    "script_text": "Player->AddItem \"bk_BrownBook426\" 1\r\nJournal B7_TelvanniBook 1\r\nShowMap \"Tel Aruhn\"\r\nShowMap \"Tel Vos\"\r\nShowMap \"Tel Mora\"\r\nShowMap \"Tel Branora\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2948222082267586416",
+    "prev_id": "2531875621888917458",
+    "next_id": "2176429171229129378",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Deberías consultar la edición reciente del Libro Marrón de la Gran Casa Telvanni. Enumera a los actuales consejeros Telvanni y sus residencias. Deja que marque las localizaciones de las torres de los consejeros en tu mapa: Tel Aruhn, Tel Vos, Tel Mora, Tel Branora. Y Tel Naga está justo en el centro de Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniBook",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Tel Aruhn\"\r\nShowMap \"Tel Vos\"\r\nShowMap \"Tel Mora\"\r\nShowMap \"Tel Branora\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2176429171229129378",
+    "prev_id": "2948222082267586416",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes una edición reciente del Libro Marrón de la Gran Casa Telvanni. Enumera a los actuales consejeros Telvanni y sus residencias. Deja que marque las localizaciones de las torres de los consejeros en tu mapa: Tel Aruhn, Tel Vos, Tel Mora, Tel Branora. Y Tel Naga está justo en el centro de Sadrith Mora.",
+    "filters": [],
+    "script_text": "Player->AddItem \"bk_BrownBook426\" 1\r\nJournal B7_TelvanniBook 1\r\nShowMap \"Tel Aruhn\"\r\nShowMap \"Tel Vos\"\r\nShowMap \"Tel Mora\"\r\nShowMap \"Tel Branora\""
+  }
+]

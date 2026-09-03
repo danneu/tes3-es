@@ -1,0 +1,115 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "fantasma de Variner",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3101225563152820670",
+    "prev_id": "",
+    "next_id": "5101505823921945",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la primera vez desde su muerte que el fantasma de Variner no perturbó mi sueño. Quizá ahora su espíritu pueda descansar. Gracias, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BlackDart",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "daysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_BlackDart 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5101505823921945",
+    "prev_id": "3101225563152820670",
+    "next_id": "13846743166457231",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por traerme el mensaje. Tengo demasiado miedo de la Pandilla del Dardo Negro para perseguirlos en su propia guarida. Pero a lo mejor ahora que Variner ha entregado su mensaje, será libre para reunirse con sus ancestros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BlackDart",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": "Journal MS_BlackDart 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13846743166457231",
+    "prev_id": "5101505823921945",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si ves el fantasma de Variner, por favor, no le hagas daño. Si puedes escúchale, y mira a ver si tiene un mensaje para mí.",
+    "filters": [],
+    "script_text": "Journal MS_BlackDart 20"
+  }
+]

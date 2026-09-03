@@ -1,0 +1,561 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "boca de la cueva",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30622316241481532127",
+    "prev_id": "",
+    "next_id": "3069230007323901738",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si la puerta sólo se ve al amanecer y al anochecer, entonces puede ser que la boca de la cueva esté oculta o sea mágica, y no pueda verse excepto cuando es 'abierta' por la 'llave' -- la Estrella de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 28
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 28; \r\nJournal \"A2_6_Incarnate\" 29"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3069230007323901738",
+    "prev_id": "30622316241481532127",
+    "next_id": "1525730953857510032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si la puerta sólo se ve al amanecer y al anochecer, entonces puede ser que la boca de la cueva esté oculta o sea mágica, y no pueda verse excepto cuando es 'abierta' por la 'llave' -- la Estrella de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 28
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 28; \r\nJournal \"A2_6_Incarnate\" 29"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1525730953857510032",
+    "prev_id": "3069230007323901738",
+    "next_id": "13633267591541330139",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Cinturón de Malipu-Ataman... Conozco este símbolo, y deseo ayudarte. Pero lo siento. Conozco la Aguja, y sí, veo que la roca blancuzca en la punta de la espira podría recordarle a alguien a una perla. Pero no conozco ninguna cueva o boca de una cueva en ese valle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 20; \r\nJournal \"A2_6_Incarnate\" 24"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13633267591541330139",
+    "prev_id": "1525730953857510032",
+    "next_id": "3023816548478010792",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Cinturón de Malipu-Ataman... Conozco este símbolo, y deseo ayudarte. Pero lo siento. Conozco la Aguja, y sí, veo que la roca blancuzca en la punta de la espira podría recordarle a alguien a una perla. Pero no conozco ninguna cueva o boca de una cueva en ese valle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 20; \r\nJournal \"A2_6_Incarnate\" 24"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3023816548478010792",
+    "prev_id": "13633267591541330139",
+    "next_id": "1467149761740313526",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Cinturón de Malipu-Ataman... Conozco este símbolo, y deseo ayudarte. Pero lo siento. Conozco la Aguja, y sí, veo que la roca blancuzca en la punta de la espira podría recordarle a alguien a una perla. Pero no conozco ninguna cueva o boca de una cueva en ese valle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 20; \r\nJournal \"A2_6_Incarnate\" 24\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1467149761740313526",
+    "prev_id": "3023816548478010792",
+    "next_id": "3243116178135309366",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Cinturón de Malipu-Ataman... Conozco este símbolo, y deseo ayudarte. Pero lo siento. Conozco la Aguja, y sí, veo que la roca blancuzca en la punta de la espira podría recordarle a alguien a una perla. Pero no conozco ninguna cueva o boca de una cueva en ese valle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "malipu_ataman's_belt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 20; \r\nJournal \"A2_6_Incarnate\" 24\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3243116178135309366",
+    "prev_id": "1467149761740313526",
+    "next_id": "2533129642198429853",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Conozco la Aguja, y sí, veo que la roca blancuzca en la punta de la espira podría recordarle a alguien a una perla. Pero no conozco ninguna cueva o boca de una cueva en ese valle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 20; \r\nJournal \"A2_6_Incarnate\" 24"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2533129642198429853",
+    "prev_id": "3243116178135309366",
+    "next_id": "197743001331139964",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Conozco la Aguja, y sí, veo que la roca blancuzca en la punta de la espira podría recordarle a alguien a una perla. Pero no conozco ninguna cueva o boca de una cueva en ese valle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 20; \r\nJournal \"A2_6_Incarnate\" 24"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "197743001331139964",
+    "prev_id": "2533129642198429853",
+    "next_id": "159399894462931895",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Conozco la Aguja, y sí, veo que la roca blancuzca en la punta de la espira podría recordarle a alguien a una perla. Pero no conozco ninguna cueva o boca de una cueva en ese valle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 20; \r\nJournal \"A2_6_Incarnate\" 24"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "159399894462931895",
+    "prev_id": "197743001331139964",
+    "next_id": "9146103741906630900",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Conozco la Aguja, y sí, veo que la roca blancuzca en la punta de la espira podría recordarle a alguien a una perla. Pero no conozco ninguna cueva o boca de una cueva en ese valle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander; scout; hunter; Journal \"A2_6_Incarnate\" >= 15; Journal \"A2_6_Incarnate\" >= 20; \r\nJournal \"A2_6_Incarnate\" 24"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9146103741906630900",
+    "prev_id": "159399894462931895",
+    "next_id": "1085622395168929644",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Pero qué cueva? Hay muchas cuevas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1085622395168929644",
+    "prev_id": "9146103741906630900",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Pero qué cueva? Hay muchas cuevas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

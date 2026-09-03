@@ -1,0 +1,248 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ir contigo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20665165093132816166",
+    "prev_id": "",
+    "next_id": "247225501362024334",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, no hagas tonterías. Ya me has traído aquí; ¿dónde más podríamos ir? Creo que ya he visto suficiente bosque, gracias, y una no puede mirar la nieve, rocas y suciedad por mucho tiempo, sin antes empezar a pensar que ya ha visto suficiente para el resto de su vida. Desde luego, estoy tratando desesperadamente de decirte amablemente que yo no me voy a ninguna parte; lo entiendes, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_3b",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247225501362024334",
+    "prev_id": "20665165093132816166",
+    "next_id": "1284825388213711608",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, vamos pues. No puedo esperar a estar calentita y seca, y espero que me vayas a llevar a algún lugar donde pueda estar así. Imagino que debes de ser de la colonia o del fuerte, cualquiera de las dos opciones está bien. Quiero decir, ¿de qué otro lugar podrías venir? ¿De alguna cabaña extraña en el bosque? Ja, ja, ¡eso sí sería raro! ¿Qué clase de persona viviría sola en el bosque? Oh, lo siento. ¿Nos vamos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "AiFollow Player 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1284825388213711608",
+    "prev_id": "247225501362024334",
+    "next_id": "107161502018728505",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué espere aquí? ¿Quieres decir aquí mismo? Porque si tengo que esperar aquí mucho tiempo, me enfriaré todavía más. O, si tengo que esperar aquí durante muchísimo tiempo, podría tener que... bueno, ya sabes... una persona no puede aguantar tanto tiempo. No me gusta nada pensar que vayas a dejarme aquí por tanto tiempo, pero quizá tengas que hacerlo. No lo sé; el bosque no es lo mío. Así que simplemente esperaré aquí, supongo, ya me dirás cuando puedo volver a ir contigo, ¿de acuerdo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "AiWander 0 0 0 10 10 10 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "107161502018728505",
+    "prev_id": "1284825388213711608",
+    "next_id": "25221131175922911",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ocurre algo? ¿Tengo que esperar aquí o algo? Espero que no me dejes aquí sola, hace tanto frío, y estoy segura de que hay cosas peores que esos horribles monstruos del barco, y no sé que haría aquí sola. Realmente necesito alguien que me haga compañía y me hable. ¿Qué dices?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3b",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Olvídalo. Sígueme.\" 3 \"Espera aquí.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25221131175922911",
+    "prev_id": "107161502018728505",
+    "next_id": "5467115302196530180",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Oh, gracias! No queda nada de comida, las reservas se han esfumado... Bueno, supongo que deberías llevarme ante quien quiera que sea tu jefe. Quiero decir, espero que no haya ofendido por suponer que no eras tú el jefe; es sólo que la gente que suele ser jefes de algo, normalmente no vagan por el monte buscando gente a la que ayudar. Mandan a otras personas para hacer ese trabajo, ¿no es así? Ey, ¿cómo es que aún no nos hemos puesto en marcha?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "AiFollow Player 0 0 0 0 0\r\nJournal CO_3b 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5467115302196530180",
+    "prev_id": "25221131175922911",
+    "next_id": "23723824432246899",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? Tienes que estar bromeando. ¿En serio vas a dejarme aquí? ¡Seguro que moriré!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23723824432246899",
+    "prev_id": "5467115302196530180",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, no puedes abandonarme. No puede haber nadie tan despiadado. ¡Me congelaré hasta morir aquí fuera! No sé en lo que pensaba, consiguiendo un viaje en aquel carguero. ¿Quién podría asignar a un elfo del bosque el trabajo de capitán de barco? Debería habérmelo pensado mejor. Y aquel vendaval horrible... Y ahora todos están muertos, y las mercancías están todas destrozadas, y yo sólo quiero calentarme un poco. Oh, vamos, llévame contigo...",
+    "filters": [],
+    "script_text": "Choice: \"Sígueme.\" 1 \"Lo siento, no puedo llevarte a ninguna parte.\" 2"
+  }
+]

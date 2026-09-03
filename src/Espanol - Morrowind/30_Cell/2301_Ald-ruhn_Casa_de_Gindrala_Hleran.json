@@ -1,0 +1,1986 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Casa de Gindrala Hleran",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        45,
+        25,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        20,
+        20,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 135539,
+        "id": "Dreamer_Talker02",
+        "temporary": false,
+        "translation": [
+          13.798702,
+          265.09476,
+          -100.71509
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135540,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -11917.13,
+            53863.2,
+            2468.35
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.982989
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135541,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -245.62875,
+          343.43353,
+          19.261255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135542,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          259.83426,
+          364.91205,
+          17.190296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135543,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -207.24174,
+          424.8418,
+          15.934033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8691883
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135544,
+        "id": "misc_de_bellows10",
+        "temporary": true,
+        "translation": [
+          57.61244,
+          20.502998,
+          -59.17653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3999991
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135545,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -50.712154,
+          30.761719,
+          -67.53483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135546,
+        "id": "active_de_p_bed_11",
+        "temporary": true,
+        "translation": [
+          -227.7097,
+          326.96225,
+          -96.2786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135547,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          182.0,
+          389.0,
+          -65.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999995
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135548,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          291.0,
+          190.0,
+          2.7712693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0502205
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135549,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          185.0,
+          433.0,
+          -53.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999993
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135550,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          291.0,
+          246.0,
+          -86.33248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999992
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135551,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          172.37311,
+          -271.77072,
+          -94.629196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135552,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          207.20477,
+          -224.35278,
+          -94.629196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135553,
+        "id": "light_de_candle_14_64",
+        "temporary": true,
+        "translation": [
+          218.82323,
+          431.0467,
+          -66.951675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135554,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          295.0,
+          223.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30019662
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135555,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          298.537,
+          272.603,
+          4.195111
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          6.0831857
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135556,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          287.5481,
+          288.89627,
+          4.386989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135557,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          288.0,
+          254.0,
+          3.760666
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135558,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          287.0,
+          282.0,
+          -41.0
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          1.6000001
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135559,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          313.18204,
+          167.48526,
+          -39.98518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135560,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          301.44888,
+          183.13586,
+          -40.125534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135561,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          301.13147,
+          152.94223,
+          -40.328743
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135562,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          293.0,
+          285.0,
+          -82.221
+        ],
+        "rotation": [
+          0.017453292,
+          0.0,
+          4.583235
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135563,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          229.0,
+          -115.0,
+          21.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135564,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          222.0,
+          -139.0,
+          22.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135565,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          238.9156,
+          -85.218636,
+          10.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6231847
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135566,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          263.53522,
+          -56.71736,
+          20.662407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135567,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          259.0,
+          -50.0,
+          -42.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135568,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          223.11646,
+          -129.00682,
+          -87.54391
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135569,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          245.36494,
+          -111.77524,
+          -87.36775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135570,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          232.40598,
+          -143.23268,
+          -87.37051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135571,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          238.79767,
+          -130.08774,
+          -87.632126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135572,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          276.0,
+          -32.0,
+          -79.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831875
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135573,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          277.0,
+          -9.0,
+          -79.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831875
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135574,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          267.0,
+          -18.0,
+          -79.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183188
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135575,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -187.32033,
+          -243.45578,
+          -50.76918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7331853
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135576,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          -113.29068,
+          -302.02167,
+          5.4309125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135577,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -322.31763,
+          -1.954258,
+          -78.79027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135578,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -304.57632,
+          -67.19992,
+          -78.79027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135579,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -254.01855,
+          -180.33688,
+          -97.96143
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135580,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -254.01855,
+          -180.33688,
+          -121.2307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135581,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -254.01855,
+          -180.33688,
+          -109.68715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2999997
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135582,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          271.02072,
+          -19.072964,
+          11.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135583,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          260.0,
+          -38.0,
+          -79.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5931883
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135584,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          250.0,
+          -74.0,
+          -86.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.263186
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135585,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          303.0,
+          186.0,
+          -84.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583235
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135586,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          297.0,
+          274.0,
+          -67.88019
+        ],
+        "rotation": [
+          0.017453292,
+          0.0,
+          3.1799898
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135587,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          308.0,
+          188.0,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135588,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          296.0,
+          187.0,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135589,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          294.0,
+          198.0,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135590,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          307.0,
+          172.0,
+          -69.84231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.179999
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135591,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          307.0,
+          200.0,
+          -82.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135592,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          290.0,
+          290.0,
+          -79.954025
+        ],
+        "rotation": [
+          0.017453292,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135593,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          288.0,
+          301.0,
+          -80.146
+        ],
+        "rotation": [
+          0.017453292,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135594,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          307.0,
+          229.0,
+          -86.42005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999988
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135595,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          153.90594,
+          398.7327,
+          -72.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999995
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135596,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          314.0,
+          157.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.000221
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135597,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          298.0,
+          162.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5202212
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135598,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          312.0,
+          174.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1002207
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135599,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          294.0,
+          177.0,
+          2.8980165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6902212
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135600,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          309.0,
+          187.0,
+          2.8886895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.550222
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135601,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          298.52365,
+          229.30084,
+          -41.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000001
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135602,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -205.67055,
+          395.28763,
+          -69.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.993184
+        ],
+        "scale": 1.2,
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135603,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          -1.0,
+          510.0,
+          -79.69635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331873
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135604,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          55.0,
+          519.0,
+          -79.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.223187
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135605,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          33.0,
+          512.0,
+          -79.48158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7131867
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135606,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -9.0,
+          18.0,
+          -67.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1991885
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135607,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -41.0,
+          512.0,
+          -88.0
+        ],
+        "rotation": [
+          6.2308254,
+          0.0,
+          3.1991885
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135608,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -144.60344,
+          397.82788,
+          -128.5952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17999893
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135609,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -173.6517,
+          439.62866,
+          14.783531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135610,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -163.66714,
+          432.11008,
+          14.721708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8631845
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135611,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          273.2921,
+          369.64682,
+          42.74903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135612,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -261.23218,
+          347.73972,
+          45.030323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135613,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135614,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135615,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          9.98093,
+          142.32687,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.058405392
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135616,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          181.44498,
+          405.02585,
+          -99.15204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135617,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          128.46375,
+          446.74084,
+          -95.066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1830854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135618,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          227.22704,
+          351.52478,
+          -95.0662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135619,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          299.04074,
+          227.05287,
+          -52.454506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135620,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          252.11273,
+          -78.263626,
+          -52.454506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135621,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -263.43958,
+          182.62996,
+          4.030299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135622,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -180.72733,
+          231.58054,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2977877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135623,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -182.8494,
+          446.9994,
+          6.518742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7250013
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135624,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -12.4072075,
+          -118.413635,
+          -130.8609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1873891
+        ],
+        "scale": 1.45
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135625,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          314.13538,
+          75.813156,
+          -121.57802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.07155752
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135626,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          306.89868,
+          74.926445,
+          -121.57803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.07155752
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135627,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          299.79828,
+          75.92798,
+          -110.76758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.07155752
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135628,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          292.50253,
+          75.175964,
+          -121.57803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.07155752
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135629,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          280.19012,
+          71.753525,
+          -111.43604
+        ],
+        "rotation": [
+          5.683186,
+          3.7831876,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135630,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -184.45003,
+          -239.37033,
+          -97.94925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6477866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135631,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -266.8604,
+          -25.822744,
+          -86.36427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135632,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -278.64252,
+          -111.703514,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999999
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135633,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -294.21634,
+          38.808212,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135634,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -146.87425,
+          436.60822,
+          14.721708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17999893
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135635,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -152.0048,
+          386.64413,
+          -112.33021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135636,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -359.61853,
+          -471.14352,
+          112.62849
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135637,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          22.132076,
+          126.31585,
+          -55.912617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135638,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          -2.413979,
+          126.164925,
+          -56.083683
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135639,
+        "id": "misc_6th_ash_statue_01",
+        "temporary": true,
+        "translation": [
+          10.563176,
+          114.81952,
+          -55.912617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindrala hleran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 135640,
+        "id": "light_6th_candle_02",
+        "temporary": true,
+        "translation": [
+          -8.798,
+          176.991,
+          -42.79814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883505
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Casa de Gindrala Hleran",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          0,
+          -312,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          170,
+          -79,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -172,
+          -51,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          202,
+          206,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          11,
+          378,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -130,
+          178,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -183,
+          60,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYfQEA+BAAAAABAAAAAgACAAAAAwABAAAABgQFAgAAAAUAAAAGACDAS76dmQ2VHxhwAF0="
+  }
+]

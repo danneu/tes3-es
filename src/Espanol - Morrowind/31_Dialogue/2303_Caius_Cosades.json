@@ -1,0 +1,512 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Caius Cosades",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23291351271929511",
+    "prev_id": "",
+    "next_id": "1936324461266331072",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen captain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve a Informar a Caius Cosades en Balmora. No puedo decirte dónde encontrarle, pero tienes que ir al Club del Muro Sur y preguntar por él. Alguien allí puede dirigirte a él.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1936324461266331072",
+    "prev_id": "23291351271929511",
+    "next_id": "14360221701800729047",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Caius ha vuelto a la Ciudad Imperial? ¿Dice que ha sido reclamado? Me asombro. Nunca sé qué está pensando. Creo que está involucrado en algo secreto, algo peligroso. Estaba esperando que pudiese ayudarnos. Ahora se ha ido. No sé qué pensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14360221701800729047",
+    "prev_id": "1936324461266331072",
+    "next_id": "2335324915845819144",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy el Maestro Espía Imperial para Morrowind. Y, puesto que soy el agente de más alto rango de los Espadas en Morrowind, tú me informas. Sigues mis ordenes y nos llevaremos bien.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2335324915845819144",
+    "prev_id": "14360221701800729047",
+    "next_id": "322224292305216631",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo soy un viejo con un problema con el skooma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322224292305216631",
+    "prev_id": "2335324915845819144",
+    "next_id": "325672321573330",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tappius esdrecus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un viejo interesante. Lleva en Balmora mucho tiempo, desde antes de la reorganización por Distritos. Ha estado metido en algunos líos, pero por lo que parece conoce gente influyente. Se va una temporada y después vuelve. Es un veterano, creo; tiene amigos en el Fuerte Moonmoth. No sé dónde consigue dinero, pero no me sorprendería que no fuera legal.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "325672321573330",
+    "prev_id": "322224292305216631",
+    "next_id": "1608213686254611471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chirranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El viejo canoso engulle el azúcar como si fuese barrena. A Chirranirr le sorprende que todavía camine. Pero éso a mí no me afecta. Es la señal de un consumidor de mucho tiempo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1608213686254611471",
+    "prev_id": "325672321573330",
+    "next_id": "3186332121516221787",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "onlyhestandsthere",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé que negocios te traes con él, pero ten cuidado. Caius Cosades puede parecer ser un viejo patético, pero no juzgues por las apariencias. Algunos cometieron ese error hace tiempo, ahora ya no están con nosotros.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3186332121516221787",
+    "prev_id": "1608213686254611471",
+    "next_id": "104191852997159572",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bacola closcius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El viejo Caius alquila una pequeña cama-y-cesto justo sobre la colina en el extremo norte de la ciudad. Sal por la puerta principal, NO por la puerta superior de la terraza, sube las escaleras, después a la izquierda en lo alto de las escaleras y abajo hasta el final de la calle.",
+    "filters": [],
+    "script_text": "Journal, \"A1_1_FindSpymaster\", 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "104191852997159572",
+    "prev_id": "3186332121516221787",
+    "next_id": "44661372323081456",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bacola closcius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¿Parezco su madre? ¿Debería saber dónde está? Podría saberlo, sí. Podría contárselo a un colega, sí. Pero tú no eres mi colega.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "44661372323081456",
+    "prev_id": "104191852997159572",
+    "next_id": "24253233022525113172",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caius es un gran amigo. Como yo, admira las mejores tradiciones del Templo, caridad para el pobre, educación para el ignorante, protección para el débil. Es un Occidental, pero ha llegado a amar nuestra tierra y nuestro pueblo. Pero como yo, recela del arbitrario poder de los Ordenanzas, y como los sacerdotes Disidentes, sospecha que el Templo oculta algo. Sirve al Emperador pero también ama Morrowind y ve las endebles virtudes del Templo como una amenaza para la estabilidad política de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24253233022525113172",
+    "prev_id": "44661372323081456",
+    "next_id": "30098140921216025475",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Blades",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oímos que ha vuelto a la Ciudad. Pero volverá. Nuestros informes todavía pasan por el correo como siempre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Blades; SameFaction = 1; Journal A2_4_MiloGone >= 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30098140921216025475",
+    "prev_id": "24253233022525113172",
+    "next_id": "20372057273332064",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Blades",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien. Rancio. Un aprensivo. Pero sabe hacer su trabajo y nos deja hacer el nuestro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Blades; SameFaction = 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20372057273332064",
+    "prev_id": "30098140921216025475",
+    "next_id": "2496011946207808658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora, Club del Muro Sur",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ése viejo diente de azúcar? No estoy seguro de dónde vive ahora. Pero pregunta a Bacola Closcius, el dueño... él lo sabrá.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_1_FindSpymaster\", 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2496011946207808658",
+    "prev_id": "20372057273332064",
+    "next_id": "1574825682105704922",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora, Club del Muro Sur",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me complace hablar de Caius Cosades con mis amigos. Pero tú no eres mi amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1574825682105704922",
+    "prev_id": "2496011946207808658",
+    "next_id": "24967971290728688",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El viejo otra vez con problemas, ¿eh? Tiene varios malos hábitos, como olvidar pagar al Hombre puntualmente. No sé dónde está. Pero frecuenta el Club del Muro Sur. Pregunta por él allí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24967971290728688",
+    "prev_id": "1574825682105704922",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ni idea de dónde está. Con problemas. O con el skooma, lo más probable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

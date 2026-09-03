@@ -1,0 +1,379 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ley en Morrowind",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6783262172341916499",
+    "prev_id": "",
+    "next_id": "3214717717858924727",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen class",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Robo, Allanamiento, Asalto, Sucio Asesinato y Desacato son serios crímenes; los criminales pagan la compensación o cumplen sentencias de trabajos forzados. Si cometes un crimen, dirígete a cualquier guardia y paga tu multa. Aquí en Seyda Neen los guardias son todos soldados de la legión Imperial. En otras ciudades, puede que sean guardias locales de una Gran Casa.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3214717717858924727",
+    "prev_id": "6783262172341916499",
+    "next_id": "2361932395172234235",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen captain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Robo, Allanamiento, Asalto, Sucio Asesinato y Desacato son serios crímenes; los criminales pagan la compensación o cumplen sentencias de trabajos forzados. Si cometes un crimen, dirígete a cualquier guardia y paga tu multa. Si no tienes el oro, tendrás que hacer trabajos forzados. Confía en mí, no querrás hacer trabajos forzados.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2361932395172234235",
+    "prev_id": "3214717717858924727",
+    "next_id": "9212230833048628591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por la antigua costumbre de las Casas, los nobles de las Casas ofendidos que apelan a los consejos pueden rechazar aceptar la compensación y pueden demandar la muerte para muchos crímenes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9212230833048628591",
+    "prev_id": "2361932395172234235",
+    "next_id": "22044319832004811314",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La traición es un crimen muy serio, castigado con la muerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22044319832004811314",
+    "prev_id": "9212230833048628591",
+    "next_id": "15770164881764221545",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Robo, Allanamiento, Asalto, Sucio Asesinato y Desacato son serios crímenes; los criminales deben pagar multas o cumplir sentencias de trabajos forzados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15770164881764221545",
+    "prev_id": "22044319832004811314",
+    "next_id": "29974208083126821731",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Nobles de Casa Dunmer tienen el derecho de apelar a los Consejos de la Casa; los ciudadanos Imperiales tienen derecho a apelar al Rey de Morrowind y sus Duques.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29974208083126821731",
+    "prev_id": "15770164881764221545",
+    "next_id": "323682512967244696",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Magistrados locales juzgan casos y determinan sentencias; los guardias locales ejecutan las sentencias de los Magistrados y hacen cumplir las leyes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "323682512967244696",
+    "prev_id": "29974208083126821731",
+    "next_id": "465920360320798657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los conflictos entre la Ley de Gran Casa y la Imperial están controlados bajo el Tratado del Armisticio, que reserva la mayoría de funciones de gobierno locales a los consejos de Gran Casa Dunmer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "465920360320798657",
+    "prev_id": "323682512967244696",
+    "next_id": "1623823293944831094",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es gobernado bajo la ley Imperial, y bajo la ley y costumbres de las Grandes Casas Dunmer.",
+    "filters": [],
+    "script_text": ";Imperial Legion ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1623823293944831094",
+    "prev_id": "465920360320798657",
+    "next_id": "192634367966214018",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Robo, Allanamiento, Asalto, Sucio Asesinato y Desacato son serios crímenes; los criminales deben pagar multas o cumplen sentencias de trabajos forzados. La Traición es un crimen más serio, castigado con la muerte. El Noble de Casa Dunmer tiene derecho a apelar a los Consejos; los ciudadanos Imperiales a apelar al Rey de Morrowind y sus Duques. Por la antigua costumbre de las Casas, los nobles de las Casas ofendidos que apelan a los consejos pueden rechazar la compensación y pedir la muerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "192634367966214018",
+    "prev_id": "1623823293944831094",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es gobernado bajo la ley Imperial, y bajo la ley y costumbres de las Grandes Casas Dunmer. Los conflictos entre la ley de Gran Casa y la Imperial son regulados por el Tratado del Armisticio, que reserva la mayoría de las funciones de gobierno locales a los consejos de las Grandes Casas Dunmer. Los Magistrados locales juzgan casos y fijan sentencias; los guardias locales ejecutan los veredictos de los Magistrados y hacen cumplir las leyes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 1"
+  }
+]

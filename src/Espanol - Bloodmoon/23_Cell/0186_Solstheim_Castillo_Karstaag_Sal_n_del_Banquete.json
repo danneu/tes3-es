@@ -1,0 +1,4701 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Solstheim, Castillo Karstaag, Salón del Banquete",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        3421214,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        35,
+        40,
+        0
+      ],
+      "fog_color": [
+        30,
+        52,
+        52,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 5556,
+        "id": "BM_riekling",
+        "temporary": false,
+        "translation": [
+          -156.74474,
+          134.08989,
+          -657.8421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5557,
+        "id": "BM_riekling",
+        "temporary": false,
+        "translation": [
+          -395.44266,
+          138.24794,
+          -706.1543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5558,
+        "id": "BM_riekling",
+        "temporary": false,
+        "translation": [
+          567.3451,
+          17.092203,
+          -706.2299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5559,
+        "id": "BM_riekling",
+        "temporary": false,
+        "translation": [
+          152.38393,
+          -54.3284,
+          -657.84216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5560,
+        "id": "BM_riekling",
+        "temporary": false,
+        "translation": [
+          100.26008,
+          1733.5494,
+          -706.2299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5561,
+        "id": "BM_riekling",
+        "temporary": false,
+        "translation": [
+          409.43542,
+          813.8333,
+          -706.2299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5562,
+        "id": "BM_KA_door",
+        "temporary": false,
+        "translation": [
+          -23.684982,
+          -1870.9259,
+          -78.26975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            1781.0278,
+            1922.7225,
+            -729.4108
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.6415923
+          ],
+          "cell": "Solstheim, Castillo Karstaag, Salón del Trono"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5563,
+        "id": "BM_KA_door_dark",
+        "temporary": false,
+        "translation": [
+          -2084.3352,
+          384.8115,
+          -949.3622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583185
+        ],
+        "destination": {
+          "translation": [
+            296.99664,
+            -123.4608,
+            135.49876
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.7831855
+          ],
+          "cell": "Solstheim, Castillo Karstaag, Cavernas de Karstaag"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5564,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          245.07156,
+          1246.0222,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          4.483188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5565,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          288.02185,
+          1230.4236,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          4.1831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5566,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          262.65912,
+          1276.4232,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          2.4831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5567,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          313.44836,
+          1238.5065,
+          -582.3751
+        ],
+        "rotation": [
+          2.9831865,
+          2.9000008,
+          4.183187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5568,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          252.8049,
+          1237.2196,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          3.2831862,
+          3.7831883
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5569,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          257.65073,
+          1248.547,
+          -582.37604
+        ],
+        "rotation": [
+          0.90000045,
+          2.7831843,
+          3.866375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5570,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          301.4293,
+          1231.658,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          3.4831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5571,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          274.86807,
+          1282.7809,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          0.38318676
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5572,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          242.87738,
+          1261.0596,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          0.6831871
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5573,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          285.30447,
+          1270.4933,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          4.483188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5574,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          309.35446,
+          1264.1338,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          4.1831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5575,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          298.6525,
+          1274.2173,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          2.4831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5576,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          296.27032,
+          1260.3872,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          3.083188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5577,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          295.0329,
+          1216.5076,
+          -585.67804
+        ],
+        "rotation": [
+          2.8000014,
+          3.7831864,
+          4.6831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5578,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          277.30457,
+          1212.2192,
+          -582.37604
+        ],
+        "rotation": [
+          0.90000045,
+          2.7831843,
+          3.866375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5579,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          303.32568,
+          1246.5027,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          3.4831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5580,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          291.52533,
+          1247.1138,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          1.4831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5581,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          271.25992,
+          1257.6989,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          5.2663736
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5582,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          271.1544,
+          1269.6357,
+          -582.37604
+        ],
+        "rotation": [
+          0.90000045,
+          2.7831843,
+          3.866375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5583,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          280.2064,
+          1242.512,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          2.4831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5584,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          252.43027,
+          1226.9789,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          0.5000018
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5585,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          253.47195,
+          1271.9329,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          1.4831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5586,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          275.73178,
+          1227.7004,
+          -584.4721
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          3.083188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5587,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          286.4597,
+          1286.0405,
+          -582.3751
+        ],
+        "rotation": [
+          2.9831865,
+          2.9000008,
+          3.083188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5588,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          267.08694,
+          1240.8065,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          4.483188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5589,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          256.84888,
+          1259.8319,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          5.2663736
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5590,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          263.48038,
+          1228.6444,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          1.4831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5591,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          284.14102,
+          1255.6774,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          3.2831862,
+          3.7831883
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5592,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          266.156,
+          1215.9672,
+          -585.67804
+        ],
+        "rotation": [
+          1.4000006,
+          3.2831862,
+          3.7831883
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5593,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          311.3085,
+          1251.8718,
+          -582.37604
+        ],
+        "rotation": [
+          0.90000045,
+          2.7831843,
+          3.866375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5594,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          85.526276,
+          1168.347,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          0.30000123
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5595,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          50.37829,
+          1139.1466,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5596,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          102.889824,
+          1137.8174,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          4.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5597,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          44.519035,
+          1113.1177,
+          -582.3751
+        ],
+        "rotation": [
+          2.9831865,
+          2.9000008,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5598,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          74.023636,
+          1166.1155,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          3.2831862,
+          5.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5599,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          81.35503,
+          1156.214,
+          -582.37604
+        ],
+        "rotation": [
+          0.90000045,
+          2.7831843,
+          5.966373
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5600,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          44.675064,
+          1126.9502,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5601,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          102.21415,
+          1124.0688,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          2.483187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5602,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          99.614456,
+          1162.6494,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          2.7831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5603,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          86.33851,
+          1121.2634,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          0.30000123
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5604,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          68.70733,
+          1103.7137,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5605,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          82.81447,
+          1107.8615,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          4.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5606,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          72.078804,
+          1116.8997,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5607,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          34.82621,
+          1140.1201,
+          -585.67804
+        ],
+        "rotation": [
+          2.8000014,
+          3.7831864,
+          0.5000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5608,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          40.074448,
+          1157.5883,
+          -582.37604
+        ],
+        "rotation": [
+          0.90000045,
+          2.7831843,
+          5.966373
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5609,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          56.53179,
+          1117.8188,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5610,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          63.016586,
+          1127.6967,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          3.5831869
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5611,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          82.38449,
+          1139.8461,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          1.0831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5612,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          92.74175,
+          1133.911,
+          -582.37604
+        ],
+        "rotation": [
+          0.90000045,
+          2.7831843,
+          5.966373
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5613,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          64.75845,
+          1139.7903,
+          -582.37604
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          4.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5614,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          65.37289,
+          1171.6088,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          2.6000018
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5615,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          103.65163,
+          1148.015,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          3.5831869
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5616,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          54.231995,
+          1151.1305,
+          -584.4721
+        ],
+        "rotation": [
+          0.60000044,
+          0.7999999,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5617,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          99.17588,
+          1112.4172,
+          -582.3751
+        ],
+        "rotation": [
+          2.9831865,
+          2.9000008,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5618,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          69.90964,
+          1151.9762,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          0.30000123
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5619,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          91.50119,
+          1151.2089,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          1.0831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5620,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          61.23179,
+          1161.2294,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          0.7999999,
+          3.5831869
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5621,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          74.13661,
+          1129.7473,
+          -582.37604
+        ],
+        "rotation": [
+          1.4000006,
+          3.2831862,
+          5.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5622,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          48.93814,
+          1165.3198,
+          -585.67804
+        ],
+        "rotation": [
+          1.4000006,
+          3.2831862,
+          5.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5623,
+        "id": "BM_misc_skull_griss",
+        "temporary": false,
+        "translation": [
+          57.1362,
+          1108.2173,
+          -582.37604
+        ],
+        "rotation": [
+          0.90000045,
+          2.7831843,
+          5.966373
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5624,
+        "id": "BM_KA_hall",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5625,
+        "id": "BM_KA_lamp",
+        "temporary": true,
+        "translation": [
+          622.9324,
+          227.2676,
+          -698.1272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5626,
+        "id": "BM_KA_bluefire_small",
+        "temporary": true,
+        "translation": [
+          621.9192,
+          227.04213,
+          -412.73718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5627,
+        "id": "BM_KA_lamp",
+        "temporary": true,
+        "translation": [
+          640.77936,
+          1592.9404,
+          -698.1272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5628,
+        "id": "BM_KA_bluefire_small",
+        "temporary": true,
+        "translation": [
+          639.7662,
+          1592.7148,
+          -412.73718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5629,
+        "id": "BM_KA_lamp",
+        "temporary": true,
+        "translation": [
+          631.226,
+          944.9494,
+          -698.1272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5630,
+        "id": "BM_KA_bluefire_small",
+        "temporary": true,
+        "translation": [
+          630.2128,
+          944.72394,
+          -412.73718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5631,
+        "id": "BM_KA_lamp",
+        "temporary": true,
+        "translation": [
+          -627.74347,
+          151.04897,
+          -698.1272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5632,
+        "id": "BM_KA_bluefire_small",
+        "temporary": true,
+        "translation": [
+          -628.75665,
+          150.8235,
+          -412.73718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5633,
+        "id": "BM_KA_bluefire_small",
+        "temporary": true,
+        "translation": [
+          -1329.1799,
+          862.1262,
+          -663.7581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5634,
+        "id": "BM_KA_lamp",
+        "temporary": true,
+        "translation": [
+          -609.8965,
+          1516.7223,
+          -698.1272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5635,
+        "id": "BM_KA_bluefire_small",
+        "temporary": true,
+        "translation": [
+          -610.90967,
+          1516.4968,
+          -412.73718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5636,
+        "id": "BM_KA_glo1",
+        "temporary": true,
+        "translation": [
+          84.34869,
+          1158.0146,
+          -261.76425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5637,
+        "id": "BM_KA_bluefire",
+        "temporary": true,
+        "translation": [
+          589.31476,
+          -906.8682,
+          -241.76483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5638,
+        "id": "BM_KA_bluefire",
+        "temporary": true,
+        "translation": [
+          -583.1048,
+          -901.06616,
+          -241.76483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5639,
+        "id": "BM_KA_glo2",
+        "temporary": true,
+        "translation": [
+          -17.176077,
+          -1357.1503,
+          152.82463
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5640,
+        "id": "BM_KA_glo2",
+        "temporary": true,
+        "translation": [
+          60.723442,
+          422.45312,
+          -144.39467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5641,
+        "id": "barrel_02",
+        "temporary": true,
+        "translation": [
+          -1780.2705,
+          714.577,
+          -901.33813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5642,
+        "id": "barrel_02",
+        "temporary": true,
+        "translation": [
+          -1807.9266,
+          656.0538,
+          -901.33813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5643,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          -1781.9177,
+          687.59705,
+          -847.45905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5644,
+        "id": "chest_small_02_silverwa",
+        "temporary": true,
+        "translation": [
+          -1655.9867,
+          771.9331,
+          -895.19714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5645,
+        "id": "com_basket_01",
+        "temporary": true,
+        "translation": [
+          -1347.1245,
+          388.4683,
+          -866.1671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5646,
+        "id": "com_chest_02_empty",
+        "temporary": true,
+        "translation": [
+          -1703.6122,
+          869.5033,
+          -853.9877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5647,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -1688.8446,
+          875.3706,
+          -919.4204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999992
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5648,
+        "id": "BM_IC_small_green",
+        "temporary": true,
+        "translation": [
+          -1676.8398,
+          486.26276,
+          -768.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5649,
+        "id": "BM_KA_hall_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5650,
+        "id": "BM_KA_lamp",
+        "temporary": true,
+        "translation": [
+          -1328.1667,
+          862.3517,
+          -949.14813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5651,
+        "id": "BM_KA_bluefire_small",
+        "temporary": true,
+        "translation": [
+          -620.463,
+          868.50525,
+          -412.73718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5652,
+        "id": "BM_KA_lamp",
+        "temporary": true,
+        "translation": [
+          -619.4498,
+          868.7307,
+          -698.1272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5653,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          249.84589,
+          748.2993,
+          -665.6299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8741887
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5654,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          272.38333,
+          945.3685,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5655,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          274.96393,
+          971.8214,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5656,
+        "id": "BM_IC_stalag_08",
+        "temporary": true,
+        "translation": [
+          -1535.5425,
+          462.7474,
+          -514.46014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5657,
+        "id": "BM_IC_stalag_08",
+        "temporary": true,
+        "translation": [
+          -1436.5773,
+          1204.313,
+          -519.6779
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5658,
+        "id": "BM_IC_stalag_08",
+        "temporary": true,
+        "translation": [
+          -1461.3127,
+          785.1533,
+          -495.71704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5659,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          235.15598,
+          612.2527,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5660,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          291.946,
+          -41.665527,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5661,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          283.33472,
+          438.6814,
+          -665.6299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9741883
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5662,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          248.80003,
+          775.96497,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5663,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          257.0643,
+          732.1631,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5664,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          275.31226,
+          916.012,
+          -676.90393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5665,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          245.67535,
+          -113.05119,
+          -675.5875
+        ],
+        "rotation": [
+          0.0,
+          4.783187,
+          2.7415934
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5666,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          259.4127,
+          -138.1834,
+          -672.9496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5667,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          282.80634,
+          -61.993065,
+          -661.6719
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5668,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          253.3899,
+          -153.33018,
+          -676.90393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5669,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          67.13522,
+          -253.97986,
+          -678.06464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5670,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          83.232544,
+          -264.28455,
+          -663.5695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5671,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          67.27524,
+          -254.02966,
+          -676.21466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5672,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          56.216167,
+          -268.1048,
+          -673.5502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5673,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          83.24353,
+          -249.81969,
+          -678.59985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8415945
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5674,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          60.585796,
+          -256.51498,
+          -675.3421
+        ],
+        "rotation": [
+          0.0,
+          0.5,
+          6.1247787
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5675,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          128.34735,
+          -259.98642,
+          -678.0641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5676,
+        "id": "ingred_moon_sugar_01",
+        "temporary": true,
+        "translation": [
+          130.65985,
+          -261.9984,
+          -677.6374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5677,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          302.4984,
+          134.8621,
+          -663.6954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1247803
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5678,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          229.86765,
+          498.4141,
+          -677.76447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5679,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          310.03506,
+          338.19376,
+          -677.9497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5680,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          267.46292,
+          868.4756,
+          -679.5462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0663724
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5681,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          312.13992,
+          300.36703,
+          -665.6299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8741887
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5682,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          209.51224,
+          -232.31853,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5683,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          301.35406,
+          76.64277,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5684,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          281.985,
+          -18.164919,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5685,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          302.226,
+          16.603603,
+          -665.6299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9741883
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5686,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          323.10706,
+          237.36392,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5687,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          309.79037,
+          262.7165,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5688,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          321.49872,
+          153.44029,
+          -676.90393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5689,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          266.6367,
+          464.71048,
+          -677.76447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5690,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          325.72958,
+          209.58104,
+          -679.5462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0663724
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5691,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -240.18832,
+          710.0542,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5692,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -228.95265,
+          662.94916,
+          -665.6299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9741883
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5693,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -228.15685,
+          623.1508,
+          -678.06464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5694,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -212.05959,
+          612.8461,
+          -663.5695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5695,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -228.01683,
+          623.101,
+          -676.21466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5696,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -239.07591,
+          609.0258,
+          -673.5502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5697,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -212.0486,
+          627.311,
+          -678.59985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8415945
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5698,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -222.60884,
+          623.59534,
+          -675.3421
+        ],
+        "rotation": [
+          0.0,
+          0.5,
+          6.1247787
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5699,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -231.26944,
+          868.4957,
+          -665.6299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8741887
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5700,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -241.22086,
+          833.3318,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5701,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -197.33553,
+          841.6647,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5702,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -243.6095,
+          787.99725,
+          -678.0641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5703,
+        "id": "ingred_moon_sugar_01",
+        "temporary": true,
+        "translation": [
+          -241.297,
+          785.9853,
+          -677.6374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5704,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -234.28587,
+          1016.65784,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5705,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -238.63023,
+          998.6997,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5706,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -244.52313,
+          945.55444,
+          -676.90393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5707,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -226.73312,
+          911.08856,
+          -677.76447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5708,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -214.32692,
+          1038.828,
+          -679.5462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0663724
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5709,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -223.61366,
+          -198.83798,
+          -663.6954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.907965
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5710,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -95.21876,
+          -231.07986,
+          -665.6299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3741888
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5711,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -198.39699,
+          -219.56174,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.725663
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5712,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -173.57738,
+          -219.20688,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6467551
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5713,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -32.664845,
+          -254.26797,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.725663
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5714,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -57.82877,
+          -236.08679,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6467551
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5715,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          172.03368,
+          -208.55698,
+          -677.76447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883184
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5716,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -267.8833,
+          120.53238,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5717,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -277.84433,
+          144.03297,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5718,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -257.6033,
+          178.80148,
+          -665.6299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9741883
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5719,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -263.99838,
+          252.09966,
+          -676.90393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5720,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          -253.71727,
+          232.6321,
+          -679.5462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0663724
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5721,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -287.55917,
+          -52.046707,
+          -675.5875
+        ],
+        "rotation": [
+          0.0,
+          4.783187,
+          2.7415934
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5722,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -279.96576,
+          37.067062,
+          -672.9496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5723,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -250.42819,
+          -0.9885703,
+          -661.6719
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5724,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -285.98856,
+          21.920265,
+          -676.90393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5725,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          -271.31274,
+          -33.552814,
+          -677.9497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5726,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          261.8245,
+          900.8384,
+          -676.90393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5727,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          247.5039,
+          846.3053,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5728,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          243.15955,
+          828.34717,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5729,
+        "id": "misc_com_plate_04",
+        "temporary": true,
+        "translation": [
+          261.92178,
+          -94.55728,
+          -677.9497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5730,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -222.31435,
+          478.15616,
+          -663.6954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1247803
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5731,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -245.39322,
+          347.80228,
+          -665.6299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8741887
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5732,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -241.20245,
+          451.53677,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5733,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -239.09283,
+          426.8044,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5734,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -264.0984,
+          283.76483,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5735,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          -247.74278,
+          310.1518,
+          -673.39026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.146755
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5736,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -189.89041,
+          398.5789,
+          -677.76447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5737,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          -141.9421,
+          -172.1243,
+          -677.76447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783185
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5738,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          311.70947,
+          104.497185,
+          -673.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.94247776
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5739,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          284.13052,
+          398.88306,
+          -678.06464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5740,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          300.2278,
+          388.57837,
+          -663.5695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5741,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          284.27054,
+          398.83325,
+          -676.21466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5742,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          273.21146,
+          384.7581,
+          -673.5502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5743,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          300.2388,
+          403.0432,
+          -678.59985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8415945
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5744,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          277.5811,
+          396.3479,
+          -675.3421
+        ],
+        "rotation": [
+          0.0,
+          0.5,
+          6.1247787
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5745,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          248.35898,
+          651.4393,
+          -678.0641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5746,
+        "id": "ingred_moon_sugar_01",
+        "temporary": true,
+        "translation": [
+          250.67148,
+          649.4273,
+          -677.6374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5747,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -166.4326,
+          719.2887,
+          -679.5477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8838005
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5748,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          119.96685,
+          502.43866,
+          -667.8932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5749,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          108.350296,
+          380.17215,
+          -679.55084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5750,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          142.85577,
+          401.7253,
+          -671.91833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831882
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5751,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          89.38883,
+          -162.10832,
+          -667.8932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5752,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -183.57228,
+          281.85883,
+          -667.8932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5753,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -101.31635,
+          -187.69858,
+          -671.91833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831882
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5754,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -192.29773,
+          234.3487,
+          -671.91833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831882
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5755,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          65.44178,
+          -101.46001,
+          -679.55084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5756,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -209.15732,
+          -54.66923,
+          -679.5477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8838005
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5757,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          226.17557,
+          238.06613,
+          -679.5477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8838005
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5758,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          165.7266,
+          701.2863,
+          -671.53735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5690262
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5759,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          150.73679,
+          704.16815,
+          -669.15436
+        ],
+        "rotation": [
+          5.951573,
+          0.0,
+          3.9879053
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5760,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          157.67128,
+          723.5822,
+          -665.7388
+        ],
+        "rotation": [
+          0.2617994,
+          0.2617994,
+          3.0454278
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5761,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          159.7714,
+          691.82404,
+          -670.03204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8812192
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5762,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -112.19132,
+          -64.059425,
+          -671.53735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.969026
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5763,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -99.191284,
+          -56.059483,
+          -669.15436
+        ],
+        "rotation": [
+          5.951573,
+          0.0,
+          0.10471976
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5764,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -177.08353,
+          541.56506,
+          -665.7388
+        ],
+        "rotation": [
+          0.2617994,
+          0.2617994,
+          5.4454274
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5765,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -158.36499,
+          543.70685,
+          -671.53735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.569026
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5766,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -91.191284,
+          -75.05929,
+          -665.7388
+        ],
+        "rotation": [
+          0.2617994,
+          0.2617994,
+          5.4454274
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5767,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -111.89127,
+          -71.65946,
+          -670.14996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1693705
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5768,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -114.19135,
+          -53.059483,
+          -670.03204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.281219
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5769,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -128.69138,
+          -62.559483,
+          -668.80994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5830872
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5770,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -148.86423,
+          532.2764,
+          -665.7388
+        ],
+        "rotation": [
+          0.2617994,
+          0.2617994,
+          3.845429
+        ],
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5771,
+        "id": "BM_KA_chandelier",
+        "temporary": true,
+        "translation": [
+          24.26582,
+          869.8438,
+          98.31062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5772,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          279.37747,
+          1248.779,
+          -603.2411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831877
+        ],
+        "scale": 1.6200001,
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5773,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          70.586815,
+          1137.3419,
+          -603.2411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 1.6200001,
+        "owner": "used clutter salesman",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5774,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          804.3232,
+          -1565.1543,
+          -371.6526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5775,
+        "id": "bm_dungeonloot_barrel",
+        "temporary": true,
+        "translation": [
+          -1799.7126,
+          1297.03,
+          -923.56335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5776,
+        "id": "bm_dungeonloot_barrel",
+        "temporary": true,
+        "translation": [
+          -1821.579,
+          1227.8137,
+          -941.95825
+        ],
+        "rotation": [
+          1.6000001,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5777,
+        "id": "bm_corpseloot_01",
+        "temporary": true,
+        "translation": [
+          -787.2351,
+          -477.04172,
+          -711.11487
+        ],
+        "rotation": [
+          0.2,
+          6.0831857,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5778,
+        "id": "bm_corpseloot_01",
+        "temporary": true,
+        "translation": [
+          -842.1205,
+          -433.36652,
+          -700.0444
+        ],
+        "rotation": [
+          0.2,
+          6.0831857,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5779,
+        "id": "bm_corpseloot_01",
+        "temporary": true,
+        "translation": [
+          -775.98956,
+          -412.6609,
+          -712.0326
+        ],
+        "rotation": [
+          0.2,
+          6.0831857,
+          1.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5780,
+        "id": "bm_corpseloot_01",
+        "temporary": true,
+        "translation": [
+          789.8338,
+          -438.67532,
+          -713.69586
+        ],
+        "rotation": [
+          1.4901161e-08,
+          0.3,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5781,
+        "id": "bm_corpseloot_01",
+        "temporary": true,
+        "translation": [
+          740.1026,
+          -487.53482,
+          -718.2874
+        ],
+        "rotation": [
+          3.3999999,
+          6.0831857,
+          4.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5782,
+        "id": "bm_dungeonlloot_chest",
+        "temporary": true,
+        "translation": [
+          -693.2334,
+          2155.4475,
+          -716.1681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999998
+        ],
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5783,
+        "id": "bm_dungeonlloot_chest",
+        "temporary": true,
+        "translation": [
+          739.09485,
+          2157.9324,
+          -718.2813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5784,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1782.4342,
+          954.8758,
+          -932.12634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5785,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1794.5284,
+          1015.38324,
+          -932.12634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5786,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1848.1478,
+          962.61743,
+          -930.25964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5787,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1860.1624,
+          1022.62274,
+          -931.3793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5788,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1850.8397,
+          994.9231,
+          -863.649
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5789,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1790.4281,
+          883.9033,
+          -923.84546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5790,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1797.7761,
+          879.88556,
+          -852.16547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5791,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1648.3513,
+          779.4212,
+          -933.49713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5792,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1725.287,
+          743.1555,
+          -932.12634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5793,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1681.9022,
+          694.58325,
+          -932.12634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5794,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1734.6947,
+          660.07434,
+          -932.12634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5795,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1798.2185,
+          580.6527,
+          -932.1263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5796,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1802.6854,
+          586.7583,
+          -865.60364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5797,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1766.2576,
+          804.0076,
+          -932.04974
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5798,
+        "id": "bm_karstaag_barrel",
+        "temporary": true,
+        "translation": [
+          -1256.0533,
+          746.2324,
+          -927.30554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5799,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1298.4762,
+          658.163,
+          -918.9933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000004
+        ],
+        "scale": 1.44
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5800,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1332.9413,
+          544.5003,
+          -919.4171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3000003
+        ],
+        "scale": 1.44
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5801,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1320.2869,
+          601.43207,
+          -826.8333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3000003
+        ],
+        "scale": 1.44
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5802,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1517.7211,
+          341.90234,
+          -933.49713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5803,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1443.7054,
+          345.69095,
+          -933.49713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5804,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1405.9805,
+          357.1341,
+          -869.497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5805,
+        "id": "bm_karstaag_crate",
+        "temporary": true,
+        "translation": [
+          -1359.1636,
+          386.4512,
+          -933.49713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5806,
+        "id": "Terrain_BM_ice_07",
+        "temporary": true,
+        "translation": [
+          -2099.726,
+          366.995,
+          -407.76318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Solstheim, Castillo Karstaag, Salón del Banquete",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 28
+    },
+    "points": [
+      {
+        "location": [
+          -1758,
+          385,
+          -965
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -1510,
+          705,
+          -965
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1336,
+          1148,
+          -958
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -957,
+          1207,
+          -839
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -637,
+          1204,
+          -728
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -449,
+          -256,
+          -729
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -473,
+          0,
+          -729
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -430,
+          510,
+          -729
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -436,
+          963,
+          -729
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -411,
+          1230,
+          -729
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -251,
+          -403,
+          -730
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -368,
+          1582,
+          -720
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2,
+          -1762,
+          -405
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -4,
+          -1514,
+          -456
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          -1280,
+          -546
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          -1016,
+          -610
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          -764,
+          -726
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -12,
+          -445,
+          -727
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -26,
+          1745,
+          -708
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          285,
+          -462,
+          -730
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          249,
+          1747,
+          -718
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          468,
+          -274,
+          -733
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          540,
+          -12,
+          -729
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          435,
+          572,
+          -728
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          498,
+          1024,
+          -729
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          541,
+          1267,
+          -723
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          490,
+          1578,
+          -729
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1616,
+          1093,
+          -966
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYvQMAUsUNFECrnAPDMAx/pbZtK6m2bNmWpU0BP+65g6HwCG+DKyZYbAHOvHmAvSmUkh9fjjxdQT8G4mfxRBoAa8syhHwgM5DlJd/NzIZmMUXWT8j6ktnMLFfzfSEzkIVX/kfIulRmT6UAA2BhqXyDzGZmfclsZn4DgAM="
+  }
+]

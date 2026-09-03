@@ -1,0 +1,390 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "profecías perdidas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "113381081227819570",
+    "prev_id": "",
+    "next_id": "1756732638309928813",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has hablado de esas profecías perdidas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1756732638309928813",
+    "prev_id": "113381081227819570",
+    "next_id": "1522532721216974818",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes estas profecías perdidas? Me contarás estas cosas, una y otra vez, hasta que las sepa de memoria. Y después me contarás lo que dicen estos sacerdotes, lo que ven en estas palabras. Y después debes dejarme. Cazar. Dormir. Entrenar. Alimentarme. Aprenderme la región. Debo meter estas cosas dentro de mí y ponerlas ante mis antepasados, y escucharles, y a los cielos y estrellas de mis sueños. Y después, cuando las lunas hayan venido y se hayan ido, vuelve, y te daré mi decisión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;Journal \"A2_4_MiloGone\" >= 50; \r\nmodDisposition 10\r\nplayer->modReputation 1\r\nJournal \"A2_6_Incarnate\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1522532721216974818",
+    "prev_id": "1756732638309928813",
+    "next_id": "1989213207236428662",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te hemos dado copias de 'Herramientas de Kagrenac', 'La Profecía Perdida', y 'Las Siete Maldiciones'. Por lo que me cuentas, puede que ahora tengas las Profecías Perdidas que la Mujer Sabia Nibani Maesa te pidió que buscaras. Quizás deberías compartir tu nuevo conocimiento con ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; Journal \"A2_4_MiloGone\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1989213207236428662",
+    "prev_id": "1522532721216974818",
+    "next_id": "2503712409524725855",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "También hemos preparado un documento para tí llamado 'Herramientas de Kagrenac'. Te explicará a tí y a otros el terrible secreto que el Templo oculta acerca de la verdadera historia del Tribunal y la naturaleza corrupta de sus poderes divinos. Es por ocultar este secreto por lo que el Templo persigue al Nerevarine y a los Sacerdotes Disidentes. Esta persecución debe cesar. Debemos estar unidos contra el verdadero enemigo, Dagoth Ur. Y si tú eres el Nerevarine, tú debes liderarnos contra él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; Journal \"A2_4_MiloGone\" >= 20; 1; \r\nJournal \"A2_4_MiloGone\" 50\r\nJournal \"A2_4_MiloGone\" 49\r\nPlayer->AddItem \"bk_TheLostProphecy\" 1\r\nPlayer->AddItem \"bk_TheSevenCurses\" 1\r\nPlayer->AddItem \"bk_Kagrenac'sTools\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2503712409524725855",
+    "prev_id": "1989213207236428662",
+    "next_id": "1732342042317219446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gilvas barelo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos revisado el Apographa y encontramos dos pasajes de particular interés. Hemos hecho copias de estos pasajes para dártelas. Muchos conocen las dos profecías Nerevarine presentes entre los Ashlanders llamadas 'El Extraño' y 'Las Siete Visiones'. Tenemos otras dos profecías, 'La Profecía Perdida' y 'Las Siete Maldiciones', que pueden ofrecer conocimientos adicionales sobre los acertijos que rodean la llegada del Encarnado. Quizás éstas son las Profecías Perdidas de las que te habló tu amiga Nibani Maesa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Gilvas Barelo; Journal \"A2_4_MiloGone\" >= 20; ;Gilvas Barelo; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1732342042317219446",
+    "prev_id": "2503712409524725855",
+    "next_id": "28695142411120824609",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ministerio de la Verdad, Celdas",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No podemos hablar ahora, pero en el 'Apographa', las enseñanzas ocultas del Templo, hay varias y extensas referencias a las 'profecías perdidas', profecías que ya no están presentes entre los Ashlanders, pero fueron escritas por antiguos peregrinos y eruditos del Templo. Y creo que encontrarás lo que estás buscando en las bibliotecas de Holamayan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28695142411120824609",
+    "prev_id": "1732342042317219446",
+    "next_id": "107302854487736557",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No podemos hablar ahora, pero en el 'Apographa', las enseñanzas ocultas del Templo, hay varias y extensas referencias a las 'profecías perdidas', profecías que ya no están presentes entre los Ashlanders, pero fueron escritas por antiguos peregrinos y eruditos del Templo. Caius cree que encontrarás lo que estás buscando en el Apographa. Y yo estoy intentando que tengas acceso al Apographa a través de los sacerdotes Disidentes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "107302854487736557",
+    "prev_id": "28695142411120824609",
+    "next_id": "1389779942076114045",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mehra Milo dice que los Sacerdotes Disidentes tienen registros de las profecías Nerevarine de los Ashlander, y tiene una idea para conseguir que podamos echarles un ojo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1389779942076114045",
+    "prev_id": "107302854487736557",
+    "next_id": "2619330914230387314",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esto parece algo con lo que Mehra Milo puede ayudarme. Tendré que tener cuidado. No quiero correr el riesgo de meterla en problemas. Pero ella puede que sea capaz de averiguar si los Sacerdotes Disidentes tienen registros de las profecías Nerevarine de los Ashlander, y, si así es, cómo podríamos echarles una ojeada. Puede que lleve algo de tiempo. Pero te lo haré saber cuando lo averigüe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2619330914230387314",
+    "prev_id": "1389779942076114045",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay profecías Nerevarine que se han perdido. Las Siete Maldiciones. Y otras. Algunas olvidadas. Otras escondidas. Otras perdidas deliberadamente. Las mujeres sabias son la memoria del pueblo Velothiano. Pero es una memoria imperfecta; somos mortales y nuestro conocimiento muere con nosotras. Oímos que los Sacerdotes Disidentes del Templo estudian nuestras profecías Nerevarine y las registran en libros. Tales palabras escritas nunca mueren. Debes preguntarles por estos libros y traerme lo que encuentres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 56"
+  }
+]

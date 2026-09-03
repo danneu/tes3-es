@@ -1,0 +1,212 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "su sable",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2615300952453219102",
+    "prev_id": "",
+    "next_id": "8985144431559211178",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo creer que le hayas matado...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8985144431559211178",
+    "prev_id": "2615300952453219102",
+    "next_id": "180413263226233207",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cómo pudiste... pero dónde... así que es cierto? ¿Está muerto? No querrás decirme que tú... es decir, que tú no... tu NO LE HAS MATADO, ¿verdad? De acuerdo, escucha. Tal vez yo haya cometido un pequeño error, ¿vale? ¿Qué tal si cojo el barco y entrego el mineral, y nos olvidamos de esto? No... no me hagas daño. Mira, me marcho ya, ¿ves?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "saberout",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal CO_5 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "180413263226233207",
+    "prev_id": "8985144431559211178",
+    "next_id": "17510303581938126041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¿Intentas decirme que lo tienes? Seguro, hablar es fácil. Aunque un tipo como Elberoth NO DIRÍA simplemente que tiene su sable. Te DEMOSTRARÍA que lo tiene. ¿Y un tipo mirando a Elberoth cómo blande su sable? Debería entender las cosas muy bien, o se ARREPENTIRÍA de verdad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "steel saber_elberoth",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17510303581938126041",
+    "prev_id": "180413263226233207",
+    "next_id": "8607151252448829983",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Baro Egnatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, reconocería su sable si lo viera. ¿Y a ti qué?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8607151252448829983",
+    "prev_id": "17510303581938126041",
+    "next_id": "10810259842609916175",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te lo di, %PCName. Qué, ¿lo has perdido? No es que tuviera mucho valor. Al menos, para nadie excepto para Elberoth, y ciertamente que él no lo volverá a necesitar nunca más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10810259842609916175",
+    "prev_id": "8607151252448829983",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De verdad que me va a venir muy bien. Aunque ahora que lo pienso, en realidad no le puedo sacar mucho provecho. Toma, cógelo. No es que sea muy valioso, pero los de tu tipo lo utilizáis mucho más que yo.",
+    "filters": [],
+    "script_text": "removeitem \"steel saber_elberoth\" 1\r\nplayer->additem \"steel saber_elberoth\" 1\r\nJournal CO_5 50"
+  }
+]

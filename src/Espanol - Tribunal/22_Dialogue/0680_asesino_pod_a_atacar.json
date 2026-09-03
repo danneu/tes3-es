@@ -1,0 +1,550 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "asesino podía atacar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13979214721104531402",
+    "prev_id": "",
+    "next_id": "2820086183276126794",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré.  Veamos, en la obra has cometido NUEVE errores.  ¡NUEVE! ¡Te has equivocado en todas las líneas, Y has llegado tarde!  ¡No puedo creerlo!  Toma. Te pagaré por matar al asesino, pero eso es todo.  ¡Por favor, vete inmediatamente!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 9.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2820086183276126794",
+    "prev_id": "13979214721104531402",
+    "next_id": "23618236412307718290",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré. Veamos, en la obra has cometido ocho errores. ¡Te has equivocado en todas las líneas!  ¡No puedo creerlo! Toma. Te pagaré por matar al asesino, pero eso es todo. ¡Por favor, vete inmediatamente!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 8.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 400\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23618236412307718290",
+    "prev_id": "2820086183276126794",
+    "next_id": "93082658158043558",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré. Veamos, en la obra has cometido siete erroes. ¡Siete! Sólo tuviste ocho líneas antes de ser atacado. ¡Eso es horrible! Deberías darte vergüenza. Ojalá que los Actores de Mournhold no tengan que asociarse contigo otra vez. Toma, te pagaré por cubrir al actor principal, pero por favor, sal de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 7.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 600\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "93082658158043558",
+    "prev_id": "23618236412307718290",
+    "next_id": "187652267410366851",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré todo. Veamos, en la obra has cometido seis errores. Supongo que debería haber esperado a que apareciese un actor profesional, ¿eh? Bueno, toma estas monedas de oro como pago. Gracias otra vez, y espero que puedas perdonarnos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 6.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 800"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "187652267410366851",
+    "prev_id": "93082658158043558",
+    "next_id": "264338943235026085",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré todo. Veamos, en la obra has cometido cinco errores. Supongo que debería haber esperado a que apareciese un actor profesional, ¿eh? Bueno, toma estas monedas de oro como pago. Gracias otra vez, y espero que puedas perdonarnos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 5.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "264338943235026085",
+    "prev_id": "187652267410366851",
+    "next_id": "19784313673243213783",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré todo. Veamos, en la obra has cometido cuatro errores. No llegas a los estándares de una compañía de profesionales como los Actores de Mournhold, pero no ha estado mal. Toma estas monedas de oro como pago. Gracias otra vez, y espero que puedas perdonarnos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 4.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 1200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19784313673243213783",
+    "prev_id": "264338943235026085",
+    "next_id": "12837193532294517823",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré todo. Veamos, en la obra has cometido tres errores. No llegas a los estándares de una compañía de profesionales como los Actores de Mournhold, pero no ha estado mal. Toma estas monedas de oro como pago. Gracias otra vez, y espero que puedas perdonarnos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 3.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 1400"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12837193532294517823",
+    "prev_id": "19784313673243213783",
+    "next_id": "1119110295105571737",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré todo.  En la obra sólo has cometido dos errores.  Impresionante, %PCName, pero tu actuación puede mejorarse. Toma estas monedas de oro y este amuleto que mejorará tus actuaciones según lo necesites. Gracias otra vez, y espero que puedas perdonarnos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 2.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 1600\r\nplayer->AddItem \"amulet of verbosity\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1119110295105571737",
+    "prev_id": "12837193532294517823",
+    "next_id": "1475110129770527571",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré todo. En la obra sólo has cometido un error. Impresionante, %PCName, pero tu actuación puede mejorarse. Toma estas monedas de oro y este amuleto que mejorará tus actuaciones según lo necesites. Gracias otra vez, y espero que puedas perdonarnos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 1.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 1800\r\nplayer->AddItem \"amulet of verbosity\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1475110129770527571",
+    "prev_id": "1119110295105571737",
+    "next_id": "807895101323326138",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, bueno, sí que te pagaré todo. En la obra no has cometido ni un solo error. Muy impresionante, %PCName, pero tu actuación puede mejorarse. Toma estas monedas de oro y este amuleto que mejorará tus actuaciones según lo necesites. Gracias otra vez, y espero que puedas perdonarnos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "Global",
+        "comparison": "Equal",
+        "id": "missCounter",
+        "value": {
+          "type": "Float",
+          "data": 0.0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Performers\" 120\r\nplayer->AddItem \"Gold_001\" 2000\r\nplayer->AddItem \"amulet of verbosity\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "807895101323326138",
+    "prev_id": "1475110129770527571",
+    "next_id": "137591381010241508",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que, como has podido despachar al asesino, el diplomático no lo vuelva a intentar. Sé que los servicios del Morag Tong son caros. Lamento el haberte usado, %PCName, pero espero que entiendas por qué ha sido necesario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "137591381010241508",
+    "prev_id": "807895101323326138",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si, bueno, nuestro actor principal, Tarvus, recientemente ha tenido un incidente con la hija de un diplomático Telvanni. El diplomático lo pezcó en el acto, y juró venganza. Como Tarvus cambia frecuentemente de residencia, sabíamos que le atacarían en la obra, cuando el diplomático supiera donde estaba Tarvus.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Performers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Prosigue\" 1"
+  }
+]

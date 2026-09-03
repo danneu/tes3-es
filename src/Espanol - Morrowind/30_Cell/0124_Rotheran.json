@@ -1,0 +1,110 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Rotheran",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        6,
+        18
+      ]
+    },
+    "region": "Sheogorad",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 127475,
+        "id": "in_strong_vaultdoor00",
+        "temporary": false,
+        "translation": [
+          54621.336,
+          152996.19,
+          1846.4042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            427.04257,
+            637.2861,
+            -368.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Rotheran, Cámara del Propylon"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 127482,
+        "id": "in_strong_vaultdoor00",
+        "temporary": false,
+        "translation": [
+          53056.12,
+          153410.19,
+          1843.4382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2968533
+        ],
+        "destination": {
+          "translation": [
+            3.149,
+            916.356,
+            -424.798
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Rotheran, Cabaña Comunal"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 127484,
+        "id": "in_strong_vaultdoor00",
+        "temporary": false,
+        "translation": [
+          54365.344,
+          154166.17,
+          1844.4042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5117497
+        ],
+        "destination": {
+          "translation": [
+            2321.635,
+            762.632,
+            -41.767
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.6827183
+          ],
+          "cell": "Rotheran, Coliseo"
+        }
+      }
+    ]
+  }
+]

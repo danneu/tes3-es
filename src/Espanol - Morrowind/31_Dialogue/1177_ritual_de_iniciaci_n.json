@@ -1,0 +1,174 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ritual de iniciación",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17498218802788614295",
+    "prev_id": "",
+    "next_id": "326995002383219361",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya has completado el rito de iniciación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "326995002383219361",
+    "prev_id": "17498218802788614295",
+    "next_id": "9722245681613512088",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el Arco Roehuesos de mi padre. Has completado el ritual de iniciación. Te nombro, %PCName, Amigo de la Tribu de los Ashlanders. Quédate el arco de mi padre, y llévalo con honor. Eres un amigo de nuestro clan, y puedes descansar en cualquier cama Urshilaku, pero no hagas daño a los demás miembros de la tribu, ni cojas sus cosas. Y ahora cumpliré mi otra promesa. Ve al yurt de la mujer sabia, y Nibani Maesa te examinará y pondrá a prueba frente a las profecías Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bonebiter_bow_unique",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 45\r\nPCJoinFaction Ashlanders\r\nmoddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9722245681613512088",
+    "prev_id": "326995002383219361",
+    "next_id": "798277064645198",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hasta que no me traigas el Arco Roehuesos no puedes presentarte ante Nibani Maesa para ponerte a prueba frente a las profecías Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bonebiter_bow_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "798277064645198",
+    "prev_id": "9722245681613512088",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para ser adoptado en la tribu, debes experimentar una horripilación. En una horripilación eres juzgado por los espíritus y antepasados para ver si eres digno. Ve a las Cavernas Mortuorias Urshilaku y trae el Arco Roehuesos de Sul-Senipul. Sul-Senipul era mi padre, y su espíritu guarda su arco largo de hueso en las profundidades de las cavernas mortuorias. Vuelve con este arco y te adoptaré en las tribus Ashlander como un Amigo de la Tribu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 40"
+  }
+]

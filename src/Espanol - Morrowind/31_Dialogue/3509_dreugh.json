@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "dreugh",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29538323124553936",
+    "prev_id": "",
+    "next_id": "31301122721827921738",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los dreugh son ancestrales monstruos marinos, medio humanos, medio pulpos en apariencia. Los dreugh son cazados por sus pieles, que se usan para hacer armaduras, y por el cerumen de dreugh, una tosca y cerosa sustancia con modestas propiedades mágicas, raspada de los caparazones de dreugh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";hunter"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31301122721827921738",
+    "prev_id": "29538323124553936",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Barbarian",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los dreugh son ancestrales monstruos marinos, medio humanos, medio pulpos en apariencia. Los dreugh son cazados por sus pieles, que se usan para hacer armaduras, y por el cerumen de dreugh, una tosca y cerosa sustancia con modestas propiedades mágicas, raspada de los caparazones de dreugh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";barbarian"
+  }
+]

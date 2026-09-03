@@ -1,0 +1,936 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "experto en Conjuración",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29061190301859231392",
+    "prev_id": "",
+    "next_id": "104471798161766259",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Experto en Conjuración? POR SUPUESTO que soy un experto, idiota. Soy un lord-mago. ¿Pero crees que estoy mandando fantasmas para que se aparezcan en la Posada Pasarela? ¡LARGO de aquí, botarate!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; Neloth; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50; \r\nmodDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "104471798161766259",
+    "prev_id": "29061190301859231392",
+    "next_id": "102361280251481491",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "arara uvulas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un mago diestro en Conjuración está versado en invocar criaturas etéreas, incluidos fantasmas.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Arara Uvulas; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "102361280251481491",
+    "prev_id": "104471798161766259",
+    "next_id": "20348230183179522037",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA en Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; witchhunter; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20348230183179522037",
+    "prev_id": "102361280251481491",
+    "next_id": "2695021930686315533",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; witchhunter; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2695021930686315533",
+    "prev_id": "20348230183179522037",
+    "next_id": "54277401674713784",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Nightblade",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; witchhunter; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "54277401674713784",
+    "prev_id": "2695021930686315533",
+    "next_id": "2864822327292656286",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Spellsword",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; witchhunter; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2864822327292656286",
+    "prev_id": "54277401674713784",
+    "next_id": "290071065446865614",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; witchhunter; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "290071065446865614",
+    "prev_id": "2864822327292656286",
+    "next_id": "176618512742420396",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; witchhunter; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "176618512742420396",
+    "prev_id": "290071065446865614",
+    "next_id": "16075143992738214918",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Battlemage Service",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; witchhunter; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16075143992738214918",
+    "prev_id": "176618512742420396",
+    "next_id": "10390109872757529423",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Witchhunter",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; witchhunter; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10390109872757529423",
+    "prev_id": "16075143992738214918",
+    "next_id": "1170815449242192115",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage Service",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; battlemage; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1170815449242192115",
+    "prev_id": "10390109872757529423",
+    "next_id": "1037382761052926741",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; battlemage; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1037382761052926741",
+    "prev_id": "1170815449242192115",
+    "next_id": "1326936972311321645",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Battlemage",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; battlemage; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1326936972311321645",
+    "prev_id": "1037382761052926741",
+    "next_id": "2745312291144510551",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sorcerer Service",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; sorcerer; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2745312291144510551",
+    "prev_id": "1326936972311321645",
+    "next_id": "719013681137827099",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sorcerer",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? ¿Aquí? ¿En Sadrith Mora? Bien, mi primer pensamiento sería el Maestro Neloth, el lord-mago de Tel Naga. Él es un gran mago. Pero la Conjuración no es su especialidad. De hecho, no conozco a nadie en Sadrith Mora que INSTRUYA Conjuración. No. Espera. Uleni Heleran en el Gremio de Magos, en el Pabellón del Carcayú enseña Conjuración. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; sorcerer; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50;\r\nJournal town_sadrith_expert 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "719013681137827099",
+    "prev_id": "2745312291144510551",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora, Pabellón del Carcayú",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿experto en Conjuración? Bien, Uleni Heleran del Gremio de Magos en el Pabellón del Carcayú enseña Conjuración. ¿Es eso lo que buscas? ¿Entrenamiento?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Sadrith",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "uleni heleran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora, Wolverine Hall Towers; Journal \"town_Sadrith\" >= 10; Journal \"town_Sadrith\" < 50; \r\nJournal \"town_Sadrith\" 15"
+  }
+]

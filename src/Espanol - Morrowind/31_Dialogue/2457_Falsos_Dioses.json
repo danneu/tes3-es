@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Falsos Dioses",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "411894133082222078",
+    "prev_id": "",
+    "next_id": "7969245902766619425",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has conocido las mentiras del Tribunal y la falsa esperanza de protección que ofrecen frente a Dagoth Ur. Hemos oído de las propias palabras del sacerdote el Apographa, y sabemos que son verdad. Hemos oído las palabras de los Sacerdotes Disidentes y sabemos que son verdad. Los Falsos Dioses han roto sus promesas, y han tomado las herramientas del Enemigo. Éste es un gran mal y un gran peligro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul;\r\nJournal \"B1_UnifyUrshilaku\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7969245902766619425",
+    "prev_id": "411894133082222078",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_peakstar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Tribunal y Dagoth Ur tienen las habilidades antinaturales y la vida de los dioses. Pero se ganaron estas cosas por acciones que menosprecian a los dioses y abusan del poder divino. Fueron ambiciosos e insensatos, y las consecuencias de estos actos impíos amenazan a todo lo que vive en Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  }
+]

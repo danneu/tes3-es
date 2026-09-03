@@ -1,0 +1,116 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mazte",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3162316832173318411",
+    "prev_id": "",
+    "next_id": "780510103262903185",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El mazte es una cerveza local elaborada con arroz salado fermentado. Barata, abundante y vigorizante, esta bebida es muy popular, a pesar de su efecto aturdidor del ingenio y el juicio. Por su precio, los lugareños están dispuestos a sentirse estúpidos y con una voluntad debilitada, a condición de sentirse realmente fuertes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";publican; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "780510103262903185",
+    "prev_id": "3162316832173318411",
+    "next_id": "1371732694641921374",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El mazte es una cerveza local elaborada con arroz salado fermentado. Barata, abundante y vigorizante, esta bebida es muy popular, a pesar de su efecto aturdidor del ingenio y el juicio. Por su precio, los lugareños están dispuestos a sentirse estúpidos y con una voluntad debilitada, a condición de sentirse realmente fuertes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";publican; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1371732694641921374",
+    "prev_id": "780510103262903185",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El mazte es una cerveza local elaborada con arroz salado fermentado. Barata, abundante y vigorizante, esta bebida es muy popular, a pesar de su efecto aturdidor del ingenio y el juicio. Por su precio, los lugareños están dispuestos a sentirse estúpidos y con una voluntad debilitada, a condición de sentirse realmente fuertes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";publican; trader;"
+  }
+]

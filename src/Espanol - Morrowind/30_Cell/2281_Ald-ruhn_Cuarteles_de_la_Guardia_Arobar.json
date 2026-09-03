@@ -1,0 +1,3153 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald-ruhn, Cuarteles de la Guardia Arobar",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1321040,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        90,
+        80,
+        73,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 132591,
+        "id": "bolyn elval",
+        "temporary": false,
+        "translation": [
+          -2548.0278,
+          -110.56593,
+          -373.52924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8000007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132592,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          -2112.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            0.0,
+            -1136.0,
+            -288.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Ald-ruhn, Aposentos Privados Arobar"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132593,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          -2112.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            0.0,
+            1648.0,
+            -416.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Ald-ruhn, Entrada al Feudo Arobar"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132594,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -2496.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132595,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -3008.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132596,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -3520.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132597,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -3648.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132598,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -3136.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132599,
+        "id": "active_de_r_bed_17",
+        "temporary": true,
+        "translation": [
+          -3420.188,
+          600.03973,
+          -353.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6632495
+        ],
+        "owner": "bolyn elval",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132600,
+        "id": "active_de_r_bed_17",
+        "temporary": true,
+        "translation": [
+          -3419.2644,
+          -599.3379,
+          -353.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5542047
+        ],
+        "owner": "bolyn elval",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132601,
+        "id": "active_de_r_bed_17",
+        "temporary": true,
+        "translation": [
+          -3051.0,
+          -650.0,
+          -353.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bolyn elval",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132602,
+        "id": "active_de_r_bed_17",
+        "temporary": true,
+        "translation": [
+          -2436.0,
+          -405.0,
+          -353.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7298427
+        ],
+        "owner": "bolyn elval",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132603,
+        "id": "active_de_r_bed_17",
+        "temporary": true,
+        "translation": [
+          -2727.2668,
+          437.57916,
+          -353.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5731564
+        ],
+        "owner": "bolyn elval",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132604,
+        "id": "active_de_r_bed_17",
+        "temporary": true,
+        "translation": [
+          -3185.0,
+          652.0,
+          -353.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1241395
+        ],
+        "owner": "bolyn elval",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132605,
+        "id": "de_r_closet_01_red_grd3",
+        "temporary": true,
+        "translation": [
+          -2416.0,
+          455.0,
+          -304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3613569
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132606,
+        "id": "de_r_closet_01_red_grd3",
+        "temporary": true,
+        "translation": [
+          -3734.0,
+          -433.0,
+          -304.22418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5727625
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132607,
+        "id": "de_r_closet_01_red_grd3",
+        "temporary": true,
+        "translation": [
+          -2896.3167,
+          -459.0894,
+          -304.22418
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132608,
+        "id": "de_r_closet_01_red_grd3",
+        "temporary": true,
+        "translation": [
+          -2960.637,
+          658.2496,
+          -304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2657323
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132609,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -3424.8462,
+          669.8848,
+          -328.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4518436
+        ],
+        "scale": 1.1400001,
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132610,
+        "id": "extravagant_skirt_01",
+        "temporary": true,
+        "translation": [
+          -3536.6814,
+          -689.58167,
+          -316.47934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2114058
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132611,
+        "id": "extravagant_belt_01",
+        "temporary": true,
+        "translation": [
+          -3516.5977,
+          -693.6186,
+          -316.31934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2114055
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132612,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -3419.12,
+          -671.271,
+          -329.441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.553343
+        ],
+        "scale": 1.1600001,
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132613,
+        "id": "extravagant_shoes_01",
+        "temporary": true,
+        "translation": [
+          -3023.0,
+          -562.0,
+          -380.4382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1241395
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132614,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -3275.0,
+          423.0,
+          -303.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4208457
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132615,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -3285.0,
+          459.0,
+          -310.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.310963
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132616,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -2585.3867,
+          -637.3622,
+          -319.88965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5123897
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132617,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          -2762.0,
+          -459.0,
+          -304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132618,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -3272.0,
+          -564.0,
+          -317.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.106686
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132619,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -2760.0,
+          -421.0,
+          -317.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132620,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -2428.0042,
+          460.5888,
+          -218.21024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.395403
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132621,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          -3269.0,
+          473.0,
+          -303.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132622,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -3282.0,
+          445.0,
+          -310.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0194197
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132623,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -2767.9995,
+          -443.0,
+          -310.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132624,
+        "id": "extravagant_skirt_01",
+        "temporary": true,
+        "translation": [
+          -2765.0,
+          -606.0,
+          -316.62112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132625,
+        "id": "extravagant_shirt_01",
+        "temporary": true,
+        "translation": [
+          -2764.0,
+          -579.0,
+          -316.62112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132626,
+        "id": "extravagant_belt_01",
+        "temporary": true,
+        "translation": [
+          -2761.0,
+          -555.0,
+          -316.40744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2062445
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132627,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -2562.422,
+          -609.246,
+          -323.415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0071287
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132628,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -2977.0,
+          -651.0,
+          -329.77173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.06981355
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132629,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -2431.041,
+          -334.9469,
+          -327.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7627828
+        ],
+        "scale": 1.12,
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132630,
+        "id": "extravagant_skirt_01",
+        "temporary": true,
+        "translation": [
+          -2657.623,
+          684.7299,
+          -339.05286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4509104
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132631,
+        "id": "extravagant_shirt_01",
+        "temporary": true,
+        "translation": [
+          -2681.807,
+          688.154,
+          -339.194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.62831855
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132632,
+        "id": "extravagant_belt_01",
+        "temporary": true,
+        "translation": [
+          -2681.9604,
+          658.72217,
+          -383.99994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25420398
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132633,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -2867.0,
+          496.0,
+          -311.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.520403
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132634,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -2439.575,
+          505.64545,
+          -218.21024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.395403
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132635,
+        "id": "de_r_closet_01_red_grd3",
+        "temporary": true,
+        "translation": [
+          -3692.0,
+          534.0,
+          -304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.148721
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132636,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -3271.0,
+          -482.0,
+          -303.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2062435
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132637,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -3267.0,
+          -464.0,
+          -310.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132638,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -3281.0,
+          -459.0,
+          -310.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7052603
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132639,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          -3275.0,
+          -442.0,
+          -304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.118977
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132640,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -3271.0,
+          -414.0,
+          -311.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132641,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -3269.0,
+          453.0,
+          -310.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.118977
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132642,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -3269.0,
+          441.0,
+          -310.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.415683
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132643,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -2869.0,
+          529.0,
+          -311.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.113815
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132644,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -3077.0,
+          597.0,
+          -252.32672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.607669
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132645,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -2727.43,
+          365.478,
+          -327.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8014007
+        ],
+        "scale": 1.1600001,
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132646,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -3256.0,
+          655.0,
+          -329.78003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.161012
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132647,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          -2624.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132648,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -2865.0,
+          510.0,
+          -306.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132649,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -3328.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132650,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -1857.2811,
+          2.7804952,
+          -160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132651,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -3584.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132652,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -3584.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132653,
+        "id": "in_redoran_l_4way_01",
+        "temporary": true,
+        "translation": [
+          -3072.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132654,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -2560.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132655,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -3584.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132656,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -2048.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132657,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -3072.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132658,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -3584.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132659,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -3328.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132660,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -3584.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132661,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -3072.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.71239
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132662,
+        "id": "in_redoran_l_4way_01",
+        "temporary": true,
+        "translation": [
+          -2560.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132663,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -2816.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132664,
+        "id": "in_r_l_int_partition_01",
+        "temporary": true,
+        "translation": [
+          -2816.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132665,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -2560.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132666,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -3072.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132667,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -3520.7708,
+          -689.77344,
+          -306.0
+        ],
+        "rotation": [
+          0.0,
+          6.265732,
+          3.1939526
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132668,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -3279.0,
+          -582.0,
+          -306.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132669,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -2767.0,
+          -584.0,
+          -306.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132670,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -2767.0,
+          -439.0,
+          -306.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132671,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -3276.9658,
+          435.14978,
+          -306.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132672,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -3279.0,
+          -440.0,
+          -306.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132673,
+        "id": "furn_de_cushion_square_01",
+        "temporary": true,
+        "translation": [
+          -2717.2134,
+          -344.2147,
+          -380.5927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.218535
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132674,
+        "id": "furn_de_cushion_square_01",
+        "temporary": true,
+        "translation": [
+          -3261.0,
+          -583.0,
+          -384.16736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132675,
+        "id": "furn_de_rug_01",
+        "temporary": true,
+        "translation": [
+          -3051.0,
+          -520.0,
+          -396.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1066864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132676,
+        "id": "furn_de_cushion_square_01",
+        "temporary": true,
+        "translation": [
+          -3263.0056,
+          -470.25034,
+          -384.16736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132677,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -3072.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132678,
+        "id": "in_redoran_l_3way_01",
+        "temporary": true,
+        "translation": [
+          -2048.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132679,
+        "id": "in_redoran_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -2560.0,
+          -512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132680,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -2561.8064,
+          -624.6274,
+          -355.2119
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.426008
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132681,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -2560.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132682,
+        "id": "in_redoran_l_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          -2048.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9802322e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132683,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          -3563.9983,
+          495.08218,
+          -386.65323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3249993
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132684,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -3703.4229,
+          -557.45514,
+          -255.77322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.99999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132685,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -3682.586,
+          -609.846,
+          -326.5405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132686,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -3632.7654,
+          -638.7385,
+          -328.71423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132687,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -3633.7397,
+          -589.41754,
+          -346.77814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132688,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -3602.3523,
+          -665.4531,
+          -361.37393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6750001
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132689,
+        "id": "de_r_chest_01_mcloth1",
+        "temporary": true,
+        "translation": [
+          -2757.782,
+          -587.834,
+          -362.267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7001715
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132690,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -3499.2349,
+          -699.0209,
+          -299.2797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132691,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -3488.4585,
+          -690.2198,
+          -301.24765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132692,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          -3497.9705,
+          -685.2754,
+          -310.32486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132693,
+        "id": "de_r_chest_01_mcloth1",
+        "temporary": true,
+        "translation": [
+          -3526.581,
+          -678.068,
+          -362.267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.174754
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132694,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -2873.0276,
+          -678.9161,
+          -342.36426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132695,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -2866.0764,
+          -628.80475,
+          -339.84894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132696,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -2923.182,
+          -693.03064,
+          -348.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.908185
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132697,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -2895.0764,
+          -589.6018,
+          -348.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132698,
+        "id": "de_r_chest_01_gold1",
+        "temporary": true,
+        "translation": [
+          -3204.602,
+          -689.096,
+          -361.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1503193
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132699,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          -2748.5098,
+          -0.6043481,
+          -386.67996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.7300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132700,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -2487.8674,
+          -585.6622,
+          -252.59006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132701,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -2910.0337,
+          -639.5747,
+          -252.59006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132702,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          -3062.4944,
+          -465.55646,
+          -386.4408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132703,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -2659.417,
+          -609.22375,
+          -340.40884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132704,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -2448.8584,
+          -546.6681,
+          -340.40884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8749999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132705,
+        "id": "de_r_chest_01_mcloth1",
+        "temporary": true,
+        "translation": [
+          -3391.212,
+          -442.22513,
+          -362.267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5742869
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132706,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -2568.4739,
+          -656.3155,
+          -310.44464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132707,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -2547.3618,
+          -644.19037,
+          -308.54782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.175
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132708,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -2559.2822,
+          -647.7402,
+          -310.44464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999999
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132709,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -2759.4658,
+          -681.17914,
+          -339.84894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.875
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132710,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -2710.5044,
+          -695.2106,
+          -342.36432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132711,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -2648.1052,
+          -689.20544,
+          -325.70383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132712,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          -2610.313,
+          -476.10324,
+          -386.11438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132713,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -2755.004,
+          569.9407,
+          -327.3493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.325
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132714,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -2759.2944,
+          624.71747,
+          -342.36426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84999996
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132715,
+        "id": "de_r_chest_01_mcloth1",
+        "temporary": true,
+        "translation": [
+          -2670.806,
+          685.09,
+          -361.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.050614547
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132716,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -2750.9834,
+          683.4955,
+          -348.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081844
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132717,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -2712.199,
+          601.27386,
+          -348.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.033185
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132718,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -2449.2117,
+          588.29944,
+          -250.02127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132719,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          -2570.3315,
+          462.10098,
+          -386.26144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749998
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132720,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -3276.7952,
+          516.24524,
+          -336.699
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132721,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -3270.76,
+          565.7256,
+          -342.3643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132722,
+        "id": "de_r_chest_01_empty",
+        "temporary": true,
+        "translation": [
+          -3760.519,
+          365.594,
+          -361.387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.775221
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132723,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -2874.137,
+          474.2619,
+          -316.625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6498276
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132724,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -2873.5562,
+          468.12924,
+          -316.6254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132725,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -2879.8535,
+          471.68704,
+          -316.64877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132726,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -2873.0203,
+          461.6466,
+          -316.64877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132727,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -2879.5415,
+          466.73712,
+          -316.64877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132728,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -2867.947,
+          465.46936,
+          -316.64877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132729,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          -3067.3352,
+          443.99472,
+          -386.34393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1249993
+        ],
+        "scale": 1.45
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132730,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -1885.2535,
+          0.78129244,
+          -249.9808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132731,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -3608.717,
+          653.3239,
+          -249.71744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132732,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -3391.1265,
+          464.1025,
+          -334.79028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383185
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132733,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -3385.1345,
+          410.8002,
+          -327.34933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.108185
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132734,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -3383.2883,
+          354.4727,
+          -342.36426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132735,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -3432.742,
+          377.74,
+          -348.746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7334065
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132736,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -3399.9421,
+          316.94794,
+          -364.47882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.908185
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132737,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -3422.8523,
+          413.82703,
+          -362.03165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883185
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132738,
+        "id": "de_r_chest_01_empty",
+        "temporary": true,
+        "translation": [
+          -2867.0125,
+          509.93576,
+          -361.38693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500001
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132739,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          -3557.6157,
+          -467.70917,
+          -386.5927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5249999
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132740,
+        "id": "Furn_de_rug_big_09",
+        "temporary": true,
+        "translation": [
+          -3420.0928,
+          1.8276854,
+          -386.827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.7300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132741,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -1596.0288,
+          -29.108377,
+          -304.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132742,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -3271.0,
+          -543.0,
+          -317.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "bolyn elval",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132743,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -3760.0,
+          0.0,
+          -160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132744,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -2829.2197,
+          -512.021,
+          -72.343124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132745,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -2803.2166,
+          513.088,
+          -72.343124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132746,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -3341.5415,
+          513.088,
+          -72.343124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132747,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -3341.5415,
+          -512.021,
+          -72.343124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132748,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -3714.6406,
+          3.5941665,
+          -249.71744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132749,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -2822.3438,
+          513.2659,
+          -39.300323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132750,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -2807.2544,
+          -515.3424,
+          -39.300323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132751,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -3320.9668,
+          -517.2289,
+          -39.300323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132752,
+        "id": "furn_de_tapestry_09",
+        "temporary": true,
+        "translation": [
+          -3320.9668,
+          513.2659,
+          -39.300323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 132753,
+        "id": "bookskill_long blade4",
+        "temporary": true,
+        "translation": [
+          -3277.854,
+          -593.46027,
+          -313.63895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9031835
+        ],
+        "owner": "bolyn elval",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Ald-ruhn, Cuarteles de la Guardia Arobar",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 21
+    },
+    "points": [
+      {
+        "location": [
+          -3584,
+          0,
+          -379
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -3328,
+          0,
+          -379
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -3072,
+          -256,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -3072,
+          0,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -3072,
+          256,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -2816,
+          0,
+          -379
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -2560,
+          -256,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -2560,
+          0,
+          -379
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -2560,
+          256,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -2304,
+          0,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -2048,
+          0,
+          -384
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -2606,
+          -501,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -2585,
+          514,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -3054,
+          495,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -3086,
+          -470,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -3587,
+          -255,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -3563,
+          -508,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -3594,
+          244,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -3552,
+          513,
+          -380
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -2041,
+          180,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2043,
+          -181,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYZQMAYkQLEmBltQYwDMMAR3GSiMiJCdlaCuunRKblgC9CnQ0/4cEVKuwYN3OOniY/bh4IGQAro2eTGWQZWr6JZbZHli8QeCFgqDxgACz8zDczs6GM/Mx3Z9Yg31D5vsrYUF2eyveqrDcz22nkASgB"
+  }
+]

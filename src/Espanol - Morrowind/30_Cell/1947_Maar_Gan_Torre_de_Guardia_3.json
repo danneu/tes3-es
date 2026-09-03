@@ -1,0 +1,1517 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Maar Gan, Torre de Guardia 3",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        594999,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        55,
+        20,
+        9,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 82686,
+        "id": "redoran guard male",
+        "temporary": false,
+        "translation": [
+          3866.5347,
+          4152.2236,
+          14818.035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9957962
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82687,
+        "id": "in_r_trapdoor_01",
+        "temporary": false,
+        "translation": [
+          3760.0,
+          4064.0,
+          15328.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -16851.371,
+            102090.89,
+            3498.9648
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.8977876
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82688,
+        "id": "in_r_s_door_01",
+        "temporary": false,
+        "translation": [
+          4512.0,
+          4128.0,
+          14944.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -17356.916,
+            102298.61,
+            2474.9487
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.0831866
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82689,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          4051.9893,
+          3630.8406,
+          14598.817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0853982
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82690,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          4216.104,
+          3596.755,
+          14577.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9775317
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82691,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          3983.4592,
+          3638.418,
+          14603.988
+        ],
+        "rotation": [
+          6.2581854,
+          5.883185,
+          0.0603982
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82692,
+        "id": "light_de_paper_lantern_01_200",
+        "temporary": true,
+        "translation": [
+          3506.7039,
+          4052.5222,
+          15019.74
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82693,
+        "id": "light_de_candle_16_64",
+        "temporary": true,
+        "translation": [
+          4010.9946,
+          4456.6323,
+          14625.369
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82694,
+        "id": "crate_01_armorbonemold_",
+        "temporary": true,
+        "translation": [
+          4458.7915,
+          3877.866,
+          14600.64
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.133184
+        ],
+        "scale": 1.2700001,
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82695,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          4539.852,
+          3935.0303,
+          14593.6
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.533185
+        ],
+        "scale": 1.0500001,
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82696,
+        "id": "Misc_Com_Wood_Bowl_05",
+        "temporary": true,
+        "translation": [
+          4004.016,
+          4427.654,
+          14621.294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82697,
+        "id": "potion_skooma_01",
+        "temporary": true,
+        "translation": [
+          4048.9663,
+          4444.3667,
+          14626.219
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82698,
+        "id": "ingred_moon_sugar_01",
+        "temporary": true,
+        "translation": [
+          4005.3723,
+          4427.0996,
+          14618.004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82699,
+        "id": "apparatus_a_spipe_01",
+        "temporary": true,
+        "translation": [
+          4038.3743,
+          4424.475,
+          14615.612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82700,
+        "id": "com_sack_02_gold_100",
+        "temporary": true,
+        "translation": [
+          4207.2163,
+          4019.3877,
+          14582.605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.15
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82701,
+        "id": "in_redoran_tower_01",
+        "temporary": true,
+        "translation": [
+          3744.0,
+          4064.0,
+          15328.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82702,
+        "id": "in_redoran_hut_bfloor_01",
+        "temporary": true,
+        "translation": [
+          4128.0,
+          4064.0,
+          14688.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82703,
+        "id": "in_r_s_int_stairs_06",
+        "temporary": true,
+        "translation": [
+          4128.0,
+          4064.0,
+          14688.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82704,
+        "id": "in_r_s_int_rail_02",
+        "temporary": true,
+        "translation": [
+          4128.0,
+          4064.0,
+          14816.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82705,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          4024.0671,
+          4487.7544,
+          14592.3125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.182398
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82706,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          4060.0332,
+          4365.594,
+          14594.046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82707,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          4089.186,
+          4454.987,
+          14593.87
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82708,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          4507.9834,
+          4052.2004,
+          14545.839
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82709,
+        "id": "in_r_s_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          4512.0,
+          4064.0,
+          14944.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82710,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          3993.3347,
+          3741.292,
+          14688.795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82711,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          4027.4753,
+          4416.957,
+          14588.071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82712,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3507.2441,
+          4052.005,
+          15079.748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.46
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82713,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          4289.76,
+          4522.809,
+          14601.259
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2707953
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82714,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4580.774,
+          4604.073,
+          14896.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82715,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          4129.1514,
+          4402.869,
+          14555.721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1457963
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82716,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          4461.9995,
+          4073.9976,
+          14556.518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82717,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          4122.278,
+          3729.4856,
+          14556.518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1457963
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82718,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          3790.5947,
+          4044.4094,
+          14556.518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82719,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          4197.157,
+          3586.421,
+          14609.181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.982989
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82720,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          4213.349,
+          3583.8318,
+          14609.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82721,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          4188.8564,
+          3602.0022,
+          14611.205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3750001
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82722,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4186.877,
+          4052.0112,
+          14601.53
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1081843
+        ],
+        "scale": 1.19,
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82723,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          4188.571,
+          4106.509,
+          14595.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.858186
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82724,
+        "id": "Furn_Uni_Spearholder_01",
+        "temporary": true,
+        "translation": [
+          4392.2314,
+          4238.6553,
+          14857.823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82725,
+        "id": "iron spear",
+        "temporary": true,
+        "translation": [
+          4385.7144,
+          4245.0176,
+          14869.088
+        ],
+        "rotation": [
+          4.7581854,
+          0.0,
+          0.0
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82726,
+        "id": "iron spear",
+        "temporary": true,
+        "translation": [
+          4387.9165,
+          4238.962,
+          14869.088
+        ],
+        "rotation": [
+          4.7581854,
+          0.0,
+          6.083185
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82727,
+        "id": "iron spear",
+        "temporary": true,
+        "translation": [
+          4390.069,
+          4247.4546,
+          14869.088
+        ],
+        "rotation": [
+          4.7581854,
+          0.0,
+          0.0
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82728,
+        "id": "iron spear",
+        "temporary": true,
+        "translation": [
+          4397.3794,
+          4244.2793,
+          14869.088
+        ],
+        "rotation": [
+          4.7581854,
+          0.0,
+          0.050000004
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82729,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          4295.514,
+          4308.0913,
+          14845.964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82730,
+        "id": "iron longsword",
+        "temporary": true,
+        "translation": [
+          4292.9517,
+          4285.845,
+          14876.832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82731,
+        "id": "iron dagger",
+        "temporary": true,
+        "translation": [
+          4281.333,
+          4309.6436,
+          14875.476
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3745329
+        ],
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82732,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          4197.477,
+          4357.259,
+          14943.61
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82733,
+        "id": "iron halberd",
+        "temporary": true,
+        "translation": [
+          4332.766,
+          4305.0654,
+          14867.873
+        ],
+        "rotation": [
+          4.8834314,
+          0.0,
+          6.0824723
+        ],
+        "owner": "redoran guard male",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82734,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4321.569,
+          4490.4116,
+          14613.467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "scale": 1.48,
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82735,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4295.389,
+          4496.136,
+          14613.467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2900001,
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82736,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          3755.9329,
+          4205.8438,
+          14690.191
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.108186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82737,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          3753.6333,
+          3929.819,
+          14690.191
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6076694
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82738,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3724.1436,
+          4228.136,
+          14771.646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82739,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3651.5667,
+          4057.6165,
+          14771.646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82740,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3724.1436,
+          3896.201,
+          14771.646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82741,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          4307.677,
+          4333.9688,
+          14690.029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.18539819
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82742,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4127.916,
+          4537.625,
+          14775.007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1561942
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82743,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          3946.7615,
+          4444.0347,
+          14775.007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0561948
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82744,
+        "id": "light_de_candle_16_64",
+        "temporary": true,
+        "translation": [
+          4243.6455,
+          4531.6465,
+          14618.96
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82745,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          3971.013,
+          4331.1157,
+          14690.029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.168584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82746,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4605.2905,
+          4062.1716,
+          14771.111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82747,
+        "id": "light_de_lantern_06_128",
+        "temporary": true,
+        "translation": [
+          4524.551,
+          3935.7402,
+          14655.715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6977873
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82748,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          4268.86,
+          3680.3538,
+          14688.453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0249994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82749,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          4233.7104,
+          4097.04,
+          14578.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82750,
+        "id": "light_de_candle_05_64",
+        "temporary": true,
+        "translation": [
+          4237.2188,
+          4111.4043,
+          14605.97
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "owner": "redoran guard male",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82751,
+        "id": "barrel_01_drinks",
+        "temporary": true,
+        "translation": [
+          4486.1953,
+          4257.046,
+          14602.048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "scale": 1.2600001,
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82752,
+        "id": "barrel_01_de_pos1",
+        "temporary": true,
+        "translation": [
+          4551.9375,
+          4207.55,
+          14602.566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "scale": 1.2800001,
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82753,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          4305.008,
+          3663.0596,
+          14770.852
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.368584
+        ],
+        "scale": 1.01
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 82754,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          4268.538,
+          4515.141,
+          14613.467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000002
+        ],
+        "scale": 1.2900001,
+        "owner": "redoran guard male",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Maar Gan, Torre de Guardia 3",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 24
+    },
+    "points": [
+      {
+        "location": [
+          4438,
+          4050,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4263,
+          3845,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3907,
+          3865,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3909,
+          4231,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4244,
+          4066,
+          14813
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4108,
+          4067,
+          14684
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3970,
+          4058,
+          14560
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3719,
+          4055,
+          14560
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3882,
+          3904,
+          14560
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3891,
+          4220,
+          14560
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4304,
+          4223,
+          14560
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4534,
+          4067,
+          14560
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4293,
+          3857,
+          14560
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4198,
+          4407,
+          14560
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4089,
+          4279,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4117,
+          4237,
+          14560
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4152,
+          3738,
+          14562
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4363,
+          4064,
+          14562
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4369,
+          3938,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4093,
+          3802,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3870,
+          4058,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3636,
+          3955,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3437,
+          4047,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3631,
+          4154,
+          14816
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYPQMAUgQLD0DVOcMwDAAAqVqpNKutKXfPoQD4xY4r1FZTb+vJk8KMp4IYPuTOG2a58CcYADdZhi/fSmYgi13WrzLbKgvIeoTMjsoyVb6hMlsqv5UsZ2Z5yXdmVpDZS5ap8sUN/JIP5Hvmjg=="
+  }
+]

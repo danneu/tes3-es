@@ -1,0 +1,1864 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Poblado Skaal, Snedbrir el Herrero",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2434075,
+        1061997773
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        40,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        40,
+        0
+      ],
+      "fog_color": [
+        27,
+        36,
+        37,
+        0
+      ],
+      "fog_density": 0.8
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 4862,
+        "id": "snedbrir the smith",
+        "temporary": false,
+        "translation": [
+          -228.0734,
+          -181.51007,
+          -219.021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4863,
+        "id": "ex_S_door_rounded",
+        "temporary": false,
+        "translation": [
+          -73.04237,
+          -625.8457,
+          -130.28084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -158248.86,
+            208990.03,
+            2993.623
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.6831856
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4864,
+        "id": "In_S_longhouse_med",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4865,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          602.177,
+          -193.49316,
+          -14.427673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4866,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          251.78369,
+          -509.23456,
+          -206.66231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5876114
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4867,
+        "id": "light_logpile10",
+        "temporary": true,
+        "translation": [
+          -299.7742,
+          560.23914,
+          -224.44092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4868,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          340.73935,
+          4.1179523,
+          -70.35306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.599999
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4869,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          -38.776283,
+          593.7587,
+          -218.16235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999992
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4870,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          -367.43994,
+          -91.48695,
+          -218.16235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4871,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -299.12424,
+          325.1831,
+          29.037983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831882
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4872,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -275.33017,
+          406.39423,
+          -214.63846
+        ],
+        "rotation": [
+          3.8000002,
+          4.5000005,
+          3.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4873,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -302.9244,
+          346.9395,
+          11.594403
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4874,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          48.38678,
+          641.5729,
+          -128.77316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4875,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          76.76573,
+          569.0683,
+          -219.06964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4876,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          58.85553,
+          460.41895,
+          -217.95303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3000007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4877,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -326.24936,
+          523.9618,
+          -126.872375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831884
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4878,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          264.48285,
+          300.2036,
+          -214.18602
+        ],
+        "rotation": [
+          0.083185196,
+          3.3168128,
+          5.083186
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4879,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          -340.9472,
+          375.0948,
+          -218.16235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4880,
+        "id": "furn_rug_whitewolf",
+        "temporary": true,
+        "translation": [
+          302.40067,
+          478.37924,
+          -181.61061
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4881,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          244.69878,
+          -430.2704,
+          -170.4245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4882,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -317.03397,
+          583.39624,
+          36.558495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.82920194
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4883,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          -378.8914,
+          100.27723,
+          -78.358955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4884,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          337.799,
+          -187.72314,
+          -161.0625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4885,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          200.367,
+          586.702,
+          -215.89218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ],
+        "scale": 1.11
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4886,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          349.1,
+          83.040695,
+          -178.09851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4887,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          -362.1693,
+          -0.37957072,
+          -73.54579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "scale": 0.76000005,
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4888,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          -403.1963,
+          -51.11621,
+          43.33509
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4889,
+        "id": "Furn_S_tapestry02",
+        "temporary": true,
+        "translation": [
+          -393.78525,
+          -105.515335,
+          -70.34454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4890,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          341.57663,
+          0.51274467,
+          -59.36979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999992
+        ],
+        "scale": 0.75000006,
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4891,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -332.65594,
+          -494.88998,
+          -53.755066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4892,
+        "id": "potion_nord_mead",
+        "temporary": true,
+        "translation": [
+          326.26364,
+          -238.0524,
+          -105.33932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4893,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          276.27783,
+          -508.41644,
+          -225.01749
+        ],
+        "rotation": [
+          0.0,
+          1.4000002,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4894,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          272.55145,
+          -534.9195,
+          -172.05927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4895,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          236.75627,
+          -465.9565,
+          -171.86447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4896,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          241.27124,
+          -575.909,
+          -162.56718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4897,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          -334.03955,
+          -493.4086,
+          -44.550896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "scale": 0.5,
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4898,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          265.52155,
+          -559.03265,
+          -165.68018
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4899,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          348.78934,
+          137.31036,
+          -217.90459
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4900,
+        "id": "active_de_p_bed_14",
+        "temporary": true,
+        "translation": [
+          300.39404,
+          494.57544,
+          -204.96658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4901,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          235.66978,
+          429.62216,
+          -233.46246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5707963
+        ],
+        "scale": 1.32
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4902,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          231.62053,
+          -448.30026,
+          -172.36215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999998
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4903,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          266.7685,
+          -465.43228,
+          -170.72421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999994
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4904,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          249.51907,
+          -508.6927,
+          -170.23778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4905,
+        "id": "light_com_chandelier_02",
+        "temporary": true,
+        "translation": [
+          124.32886,
+          5.2355676,
+          -37.73341
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4906,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          331.73456,
+          -158.04785,
+          -104.171265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4907,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          332.00067,
+          -168.5664,
+          -104.57963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4908,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          328.1584,
+          -184.2583,
+          -98.32514
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4909,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          340.75848,
+          -199.88574,
+          -98.92845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4910,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          329.38873,
+          -207.97873,
+          -92.09257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4911,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          322.16913,
+          -117.48779,
+          -101.586075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4912,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          327.49994,
+          -138.88617,
+          -144.62207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4913,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          342.3239,
+          -105.782715,
+          -101.76608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4914,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          343.1081,
+          -132.97314,
+          -97.54005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4915,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          342.96356,
+          -119.518555,
+          -97.613716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4916,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          326.19598,
+          -129.51172,
+          -97.514244
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4917,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          334.25555,
+          -317.23682,
+          -201.35806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4918,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          250.11986,
+          -322.4083,
+          -201.35806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4919,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          260.9411,
+          -254.42882,
+          -192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4920,
+        "id": "light_de_candle_03_64",
+        "temporary": true,
+        "translation": [
+          200.1833,
+          577.4615,
+          -191.4306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4921,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          329.50995,
+          -254.4165,
+          -103.51989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4922,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          338.28534,
+          -224.4043,
+          -104.18125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4923,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          338.76923,
+          -527.0458,
+          -217.90457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4924,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          177.08989,
+          -512.9601,
+          -217.90459
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4925,
+        "id": "bk_PostingOfTheHunt",
+        "temporary": true,
+        "translation": [
+          -370.43936,
+          79.22289,
+          -65.62867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4926,
+        "id": "bk_WatersOfOblivion",
+        "temporary": true,
+        "translation": [
+          -373.54712,
+          76.17526,
+          -59.6186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4927,
+        "id": "bookskill_light armor3",
+        "temporary": true,
+        "translation": [
+          -169.42754,
+          230.94615,
+          -165.525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000005
+        ],
+        "scale": 0.85,
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4928,
+        "id": "repair_prongs",
+        "temporary": true,
+        "translation": [
+          -39.59451,
+          642.2337,
+          -136.88916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4929,
+        "id": "Misc_Com_Bucket_Metal",
+        "temporary": true,
+        "translation": [
+          -138.60881,
+          596.621,
+          -218.37456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4930,
+        "id": "misc_de_bellows10",
+        "temporary": true,
+        "translation": [
+          11.503314,
+          546.8204,
+          -224.70604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4931,
+        "id": "ingred_scrap_metal_01",
+        "temporary": true,
+        "translation": [
+          -149.85176,
+          371.92157,
+          -226.42479
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4932,
+        "id": "ingred_scrap_metal_01",
+        "temporary": true,
+        "translation": [
+          -65.98246,
+          581.90466,
+          -236.62
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4933,
+        "id": "ingred_scrap_metal_01",
+        "temporary": true,
+        "translation": [
+          -52.166107,
+          575.8913,
+          -236.62
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483186
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4934,
+        "id": "potion_nord_mead",
+        "temporary": true,
+        "translation": [
+          233.76941,
+          -548.87885,
+          -174.04332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4935,
+        "id": "In_S_doorjam_rounded",
+        "temporary": true,
+        "translation": [
+          -7.9838853,
+          -633.3639,
+          -123.885605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4936,
+        "id": "BM nordic silver claymore",
+        "temporary": true,
+        "translation": [
+          -29.180426,
+          590.7808,
+          -198.89278
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 2000,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4937,
+        "id": "BM_Wool01_shirt",
+        "temporary": true,
+        "translation": [
+          271.7785,
+          412.66974,
+          -187.46152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4938,
+        "id": "BM_Wool01_shoes",
+        "temporary": true,
+        "translation": [
+          349.39157,
+          166.57388,
+          -236.68799
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4939,
+        "id": "BM_Wool02_gloveL",
+        "temporary": true,
+        "translation": [
+          347.3443,
+          179.6791,
+          -198.61641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4940,
+        "id": "BM_Wool02_shoes",
+        "temporary": true,
+        "translation": [
+          335.16208,
+          140.05495,
+          -236.68799
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4941,
+        "id": "BM_Nordic02_pants",
+        "temporary": true,
+        "translation": [
+          348.95212,
+          199.4258,
+          -200.13164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4942,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          -216.52328,
+          229.53989,
+          -202.163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9876115
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4943,
+        "id": "ingred_scrap_metal_01",
+        "temporary": true,
+        "translation": [
+          -223.43146,
+          232.5466,
+          -168.74457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4944,
+        "id": "ingred_scrap_metal_01",
+        "temporary": true,
+        "translation": [
+          -228.12491,
+          222.10135,
+          -168.28937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483186
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4945,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          -285.57983,
+          229.26863,
+          -168.72307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000004
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4946,
+        "id": "BM bear boots",
+        "temporary": true,
+        "translation": [
+          -276.4354,
+          313.58792,
+          -235.61917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 105,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4947,
+        "id": "BM Wolf Helmet",
+        "temporary": true,
+        "translation": [
+          -337.52533,
+          342.3335,
+          -192.47305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4948,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          124.27508,
+          -171.3206,
+          -230.21936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4949,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          -154.51945,
+          432.55612,
+          -230.94559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "scale": 1.8600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4950,
+        "id": "BM_com_chest_clothes_01",
+        "temporary": true,
+        "translation": [
+          342.70612,
+          310.81903,
+          -220.01746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000004
+        ],
+        "owner": "snedbrir the smith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4951,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          -389.21158,
+          -365.68372,
+          -59.695236
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4952,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -402.4592,
+          -317.42868,
+          6.942882
+        ],
+        "rotation": [
+          1.6000001,
+          1.5707964,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4953,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -401.105,
+          -415.56076,
+          10.427844
+        ],
+        "rotation": [
+          1.6000001,
+          1.5707964,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4954,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -400.9843,
+          401.57663,
+          9.828512
+        ],
+        "rotation": [
+          1.6000001,
+          1.5707964,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4955,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -399.63013,
+          303.44452,
+          15.720317
+        ],
+        "rotation": [
+          1.6000001,
+          1.5707964,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4956,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          -387.7367,
+          353.3216,
+          -55.162987
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ],
+        "scale": 1.4100001
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Poblado Skaal, Snedbrir el Herrero",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 9
+    },
+    "points": [
+      {
+        "location": [
+          -220,
+          -363,
+          -240
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          166,
+          -280,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -19,
+          -179,
+          -231
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          203,
+          69,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -188,
+          100,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2,
+          -552,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -3,
+          247,
+          -232
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -138,
+          448,
+          -232
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          144,
+          389,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYDQIABAIeAAAABQAAAAEAAAACAAAABAAFAwEEBgcAAAAIBgAAAA0AU2W9SuIKBGYSAAWMGjcVCZAHbCyVD2Q2MwsDCAM="
+  }
+]

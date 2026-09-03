@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mensaje",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28287243123274328860",
+    "prev_id": "",
+    "next_id": "20977231672435519695",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ancestor_ghost_Variner",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He entregado mi mensaje. Ahora, al fin, quizá mi espíritu encuentre el descanso, y se una en calmado silencio con mis ancestros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BlackDart",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20977231672435519695",
+    "prev_id": "28287243123274328860",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ancestor_ghost_Variner",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi nombre es Variner. Fui asesinado por la Pandilla del Dardo Negro. Te lo imploro, venga mi muerte. Su escondite está en Viejo Mournhold, en el oeste de las alcantarillas del Templo. Muchos han muerto luchando contra ellos. Pero hay un mecanismo para inundar el cuarto, ahogando así a la banda. Encuentra una palanca que parece un soporte de antorcha, cerca, al este de la habitación. Pero hagas lo que hagas, no te acerques demasiado o te reunirás conmigo en la otra vida.",
+    "filters": [],
+    "script_text": "Journal MS_BlackDart 25"
+  }
+]

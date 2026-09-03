@@ -1,0 +1,1191 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Plantación Arano",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 125960,
+        "id": "direr arano",
+        "temporary": false,
+        "translation": [
+          -111.6465,
+          39.327305,
+          13.362846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.99999976
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125961,
+        "id": "in_hlaalu_door",
+        "temporary": false,
+        "translation": [
+          318.068,
+          -257.792,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            36982.99,
+            -50091.957,
+            1021.28156
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.283186
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125962,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          -231.272,
+          -149.012,
+          35.941
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1712632
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125963,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -299.0756,
+          -148.16992,
+          61.17063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.170796
+        ],
+        "scale": 1.19,
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125964,
+        "id": "de_r_chest_01_mcloth2",
+        "temporary": true,
+        "translation": [
+          -94.666374,
+          -151.94652,
+          27.533096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999984
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125965,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -296.09433,
+          -61.924744,
+          139.20258
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.399999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125966,
+        "id": "misc_com_plate_05",
+        "temporary": true,
+        "translation": [
+          162.44183,
+          122.36203,
+          64.8663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000048
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125967,
+        "id": "misc_com_plate_05",
+        "temporary": true,
+        "translation": [
+          258.6393,
+          120.619286,
+          64.8663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.08318605
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125968,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          231.80202,
+          120.36587,
+          63.26895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1977882
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125969,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          135.74718,
+          127.783775,
+          63.26895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9977866
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125970,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          279.84567,
+          177.69974,
+          63.26895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1977882
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125971,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          197.26263,
+          175.20941,
+          79.24734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125972,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          280.38318,
+          149.70615,
+          80.17001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0831861
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125973,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          132.7102,
+          153.04291,
+          81.144165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.883186
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125974,
+        "id": "misc_de_goblet_07",
+        "temporary": true,
+        "translation": [
+          246.0875,
+          157.88684,
+          69.42482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831861
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125975,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          148.30559,
+          160.40686,
+          69.85329
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125976,
+        "id": "light_de_candle_17_64",
+        "temporary": true,
+        "translation": [
+          253.42494,
+          149.54968,
+          72.47688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "direr arano",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125977,
+        "id": "light_de_candle_17_64",
+        "temporary": true,
+        "translation": [
+          167.96791,
+          151.35736,
+          72.47688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "direr arano",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125978,
+        "id": "de_r_drawers_01_mcloth",
+        "temporary": true,
+        "translation": [
+          -306.06525,
+          35.930725,
+          53.590332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.741592
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125979,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          272.07864,
+          139.89893,
+          69.67707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125980,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          179.15694,
+          138.83952,
+          69.67707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "direr arano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125981,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125982,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125983,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          256.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125984,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125985,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125986,
+        "id": "in_hlaalu_room_side",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125987,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          255.22987,
+          46.01545,
+          48.51111
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5555747
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125988,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          208.3713,
+          150.22394,
+          34.094482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125989,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          134.43567,
+          52.964424,
+          48.59105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.826991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125990,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          5.185816,
+          9.65019,
+          0.64630854
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.631017e-07
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125991,
+        "id": "in_hlaalu_doorjamb",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125992,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -460.88397,
+          -404.4484,
+          74.08186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125993,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -358.32898,
+          123.93496,
+          216.60468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125994,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -244.26393,
+          230.42621,
+          216.60468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125995,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -7.395352,
+          230.42621,
+          216.60468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125996,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          251.02187,
+          230.42621,
+          216.60468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125997,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          359.75116,
+          119.66834,
+          216.60468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125998,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          359.75116,
+          -131.17068,
+          216.60468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 125999,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          3.5580816,
+          -229.65009,
+          216.60468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126000,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -245.04707,
+          -229.65009,
+          216.60468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126001,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -358.32898,
+          -117.2729,
+          216.60468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126002,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -313.26617,
+          -3.4772704,
+          114.05592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126003,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -317.23718,
+          41.84955,
+          114.05592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126004,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -305.21463,
+          11.608912,
+          114.05592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126005,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -316.99258,
+          24.806927,
+          114.05592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126006,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          18.896112,
+          172.33336,
+          100.57553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2081857
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126007,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          52.963684,
+          167.77817,
+          36.575523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126008,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -94.818954,
+          173.15833,
+          36.575523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2331853
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126009,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -13.951652,
+          165.06618,
+          36.575523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126010,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -311.2588,
+          128.60028,
+          46.55572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.87500006
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126011,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          -299.65912,
+          177.9453,
+          49.071075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126012,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -248.93425,
+          177.33858,
+          44.44063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6081853
+        ],
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126013,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -266.33365,
+          141.5111,
+          31.787943
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9749999
+        ],
+        "scale": 1.12,
+        "owner": "direr arano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126014,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          -175.17122,
+          181.19875,
+          4.999916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126015,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          -176.21162,
+          179.61494,
+          67.07239
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126016,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -302.80316,
+          72.50214,
+          129.61942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000003
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126017,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -304.27667,
+          71.917274,
+          102.26068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126018,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -302.80316,
+          72.50214,
+          127.80672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 126019,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -91.31853,
+          183.44316,
+          97.15334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "direr arano",
+        "health_left": 1125515264,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Plantación Arano",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          259,
+          -151,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -136,
+          74,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -209,
+          -35,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          27,
+          66,
+          7
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          37,
+          -139,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          184,
+          -55,
+          7
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          63,
+          -36,
+          7
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBY5QEABAIcAAAAAQAAAAIAAAAEAAAABQACAAAAAwEGAQUEBQAAAAsAT+Dwku+mYSAFGAALpuo3MxlYezNrAwgD"
+  }
+]

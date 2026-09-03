@@ -1,0 +1,3585 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Almalexia",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27775206891496915092",
+    "prev_id": "",
+    "next_id": "141046160283854597",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Más Bendecida Dama Almalexia nos guía y protege a todos nosotros. Disfrutamos de su gloria y nos alegramos de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "141046160283854597",
+    "prev_id": "27775206891496915092",
+    "next_id": "2916031728188198724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Señora Almalexia reside aquí en el Templo Magno. Todos en Mournhold vivimos bajo su protección.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2916031728188198724",
+    "prev_id": "141046160283854597",
+    "next_id": "1953966751651218525",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia es miembro del Tribunal. Era la esposa de Nerevar, y uno de sus más fieles consejeros. Ella vive aquí en Mournhold, y es muy querida por la gente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1953966751651218525",
+    "prev_id": "2916031728188198724",
+    "next_id": "824813242109925283",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una historia asombrosa la que has contado sobre la diosa, %PCName. Alabo tus esfuerzos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "824813242109925283",
+    "prev_id": "1953966751651218525",
+    "next_id": "20077206841038113898",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, te envié ante ella para averiguar más sobre los ataques.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20077206841038113898",
+    "prev_id": "824813242109925283",
+    "next_id": "1685218202483410708",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La diosa vive en su templo aquí en Mournhold. Se rodea de su sacerdote y de sus guardias, y rara vez se aventura fuera de su capilla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1685218202483410708",
+    "prev_id": "20077206841038113898",
+    "next_id": "1392527738228815343",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entiendo que has hablado con mi hijo sobre la muerte de la diosa y el fallecimiento de Sotha Sil. Mantén en secreto esta información, %PCName. La gente de Morrowind necesitará tiempo para aceptar lo ocurrido. Hasta entonces, sigue cuidándolos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1392527738228815343",
+    "prev_id": "1685218202483410708",
+    "next_id": "31056404217018327",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es miembro del Tribunal, los reyes-dioses de Morrowind. Vive en el Templo Magno aquí en Mournhold.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31056404217018327",
+    "prev_id": "1392527738228815343",
+    "next_id": "1510511322304715435",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1510511322304715435",
+    "prev_id": "31056404217018327",
+    "next_id": "7665268241406314697",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, sí, claro. Te oí la p-p-primera vez.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7665268241406314697",
+    "prev_id": "1510511322304715435",
+    "next_id": "8549130601500917093",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "effe_tei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia es uno de los dioses a los que los Dunmer rinden culto en el Templo del Tribunal. Es la Madre Sanadora y Señora de la Misericordia, fuente de compasión y condolencia, protectora del pobre y el débil. Aunque no por eso es una plañidera compasiva. Es un importante símbolo de la independencia de los Dunmer para aquellos que se sienten agraviados por el Imperio, y las Manos de Almalexia, la guardia personal de la diosa, refuerzan la estricta adherencia a las doctrinas del Templo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8549130601500917093",
+    "prev_id": "7665268241406314697",
+    "next_id": "111582369517121903",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te estudia detenidamente.] Veo que sabes algo que has decidido no contar. Estás en tu derecho. Y quizá no haga falta ser profeta para averiguar lo que no dices, Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "111582369517121903",
+    "prev_id": "8549130601500917093",
+    "next_id": "51692265709314169",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es muy triste. Supongo que mató a a Sotha Sil. Pensé que quizá pudiera hacerme daño a mí. Y supongo que intentó matarte a ti, Nerevarine. Todo esto es muy triste. Pero la muerte llega a todos los mortales -- y todos somos mortales ahora. Con el tiempo, la muerte me llegará, Nerevarine -- quizá incluso de tus Manos. Es fútil negar el propio destino. Pero, a pesar de todo, encuentro muy muy triste que todo tuviera que terminar de esta forma, algo que comenzó con tal gloria y honorable promesa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "51692265709314169",
+    "prev_id": "111582369517121903",
+    "next_id": "159071345247509958",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nosotros no comunicamos. Sin el Corazón, nuestros poderes divinos deben debilitarse. Se toma su divinidad muy enserio, y la pérdida pesa intensamente sobre ella. A menudo la encuentro absorta en sus pensamientos, y me preocupa que se haga daño a ella misma y a los demás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice \"Encontré a Sotha Sil muerto, y maté a Almalexia.\" 1 \"Ya veo...\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "159071345247509958",
+    "prev_id": "51692265709314169",
+    "next_id": "18404305671714828172",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nosotros no comunicamos. Sin el Corazón, nuestros poderes divinos deben debilitarse. Se toma su divinidad muy enserio, y la pérdida pesa intensamente sobre ella. A menudo la encuentro en sus pensamientos, y me preocupa que se haga daño a ella misma y a los demás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18404305671714828172",
+    "prev_id": "159071345247509958",
+    "next_id": "1731922095858032322",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Adios.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1731922095858032322",
+    "prev_id": "18404305671714828172",
+    "next_id": "50202308817126547",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galsa Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu historia es increíble. Pero... los rumores de por aquí dicen que Almalexia ya no está en Mournhold, y tiene intención estar desaparecida indefinidamente. Dicen que extenuó su cuerpo y espíritu en la guerra contra Dagoth Ur, pero ahora planea viajar oculta entre la gente, viviendo la vida de un mortal, y recuperando su amor por el mundo. El templo tiene intención de mantener esto bajo secreto, por temor a que se extienda el pánico entre los fieles. Yo... no sé que pensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "50202308817126547",
+    "prev_id": "1731922095858032322",
+    "next_id": "998863342261929877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galsa Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu historia es increíble. Pero... los rumores de por aquí dicen que Almalexia ya no está en Mournhold, y tiene intención de estar desaparecida indefinidamente. Dicen que extenuó su cuerpo y espíritu en la guerra contra Dagoth Ur, pero ahora planea viajar oculta entre la gente, viviendo la vida de un mortal, y recuperando su amor por el mundo. El templo tiene intención de mantener esto bajo secreto, por temor a que se extienda el pánico entre los fieles. Yo... no sé que pensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "998863342261929877",
+    "prev_id": "50202308817126547",
+    "next_id": "3369274612467923446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galsa Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu historia es increíble. Pero... los rumores de por aquí dicen que Almalexia ya no está en Mournhold, y tiene intención de estar desaparecida indefinidamente. Dicen que extenuó su cuerpo y espíritu en la guerra contra Dagoth Ur, pero ahora planea viajar oculta entre la gente, viviendo la vida de un mortal, y recuperando su amor por el mundo. El templo tiene intención de mantener esto bajo secreto, por temor a que se extienda el pánico entre los fieles. Yo... no sé que pensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3369274612467923446",
+    "prev_id": "998863342261929877",
+    "next_id": "833030635152358590",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galsa Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu historia es increíble. Pero... los rumores de por aquí dicen que Almalexia ya no está en Mournhold, y tiene intención de estar desaparecida indefinidamente. Dicen que extenuó su cuerpo y espíritu en la guerra contra Dagoth Ur, pero ahora planea viajar oculta entre la gente, viviendo la vida de un mortal, y recuperando su amor por el mundo. El templo tiene intención de mantener esto bajo secreto, por temor a que se extienda el pánico entre los fieles. Yo... no sé que pensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "833030635152358590",
+    "prev_id": "3369274612467923446",
+    "next_id": "7315914236221443",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galsa Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu historia es increíble. Pero... circulan rumores por aquí de que Almalexia ya no está en Mournhold, y tiene intención de estar fuera hasta que Dagoth Ur sea derrotado. El templo tiene intención de mantener esto bajo secreto, por temor a que se extienda el pánico entre los fieles. Yo... no sé que pensar.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7315914236221443",
+    "prev_id": "833030635152358590",
+    "next_id": "30270294192087611037",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galsa Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu historia es increíble. Pero... circulan rumores por aquí de que Almalexia ya no está en Mournhold, y tiene intención de estar fuera hasta que Dagoth Ur sea derrotado. El templo tiene intención de mantener esto bajo secreto, por temor a que se extienda el pánico entre los fieles. Yo... no sé que pensar.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30270294192087611037",
+    "prev_id": "7315914236221443",
+    "next_id": "12225917230914684",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galsa Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu historia es increíble. Pero... circulan rumores por aquí de que Almalexia ya no está en Mournhold, y tiene intención de estar fuera hasta que Dagoth Ur sea derrotado. El templo tiene intención de mantener esto bajo secreto, por temor a que se extienda el pánico entre los fieles. Yo... no sé que pensar.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12225917230914684",
+    "prev_id": "30270294192087611037",
+    "next_id": "3253824403802415767",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Galsa Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu historia es increíble. Pero... circulan rumores por aquí de que Almalexia ya no está en Mournhold, y tiene intención de estar fuera hasta que Dagoth Ur sea derrotado. El templo tiene intención de mantener esto bajo secreto, por temor a que se extienda el pánico entre los fieles. Yo... no sé que pensar.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3253824403802415767",
+    "prev_id": "12225917230914684",
+    "next_id": "26528326041476628360",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Ansioso, aunque preparado y bajo control.] No estoy seguro de que lo entiendas. El Tribunal son Dioses Vivientes -- pero eso no quiere decir que puedas venir a verlos cuando a ti te apetezca. En tiempos mejores, el Tribunal aparecía ante la gente de la misma forma que nosotros, los sacerdotes. Pero los tiempos han cambiado, y nadie ve nunca ya al Tribunal. Así que... por supuesto... no pudiste haber encontrado 'muerto' a Vivec. Eso es sencillamente... imposible.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26528326041476628360",
+    "prev_id": "3253824403802415767",
+    "next_id": "1676287372038310389",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Ansioso, aunque preparado y bajo control.] No estoy seguro de que lo entiendas. El Tribunal son Dioses Vivientes -- pero eso no quiere decir que puedas venir a verlos cuando a ti te apetezca. En tiempos mejores, el Tribunal aparecía ante la gente de la misma forma que nosotros, los sacerdotes. Pero los tiempos han cambiado, y nadie ve nunca ya al Tribunal. Así que... por supuesto... no pudiste haber encontrado 'muertos' a Almalexia, Sotha Sil, y Vivec. Eso es sencillamente... imposible.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1676287372038310389",
+    "prev_id": "26528326041476628360",
+    "next_id": "25199207051395824688",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy seguro de que lo entiendas. El Tribunal son Dioses Vivientes -- pero eso no quiere decir que puedas venir a verlos cuando a ti te apetezca. En tiempos mejores, el Tribunal aparecía ante la gente de la misma forma que nosotros, los sacerdotes. Pero los tiempos han cambiado, y nadie ve nunca ya al Tribunal. Así que... por supuesto... no pudiste haber encontrado a Almalexia y Sotha Sil 'muertos'. Eso es sencillamente... imposible.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25199207051395824688",
+    "prev_id": "1676287372038310389",
+    "next_id": "3275720755108593218",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy seguro de que lo entiendas. El Tribunal son Dioses Vivientes -- pero eso no quiere decir que puedas venir a verlos cuando a ti te apetezca. En tiempos mejores, el Tribunal aparecía ante la gente de la misma forma que nosotros, los sacerdotes. Pero los tiempos han cambiado, y nadie ve nunca ya al Tribunal. Así que... por supuesto... no pudiste haber 'matado' a Vivec. Eso es sencillamente... imposible.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3275720755108593218",
+    "prev_id": "25199207051395824688",
+    "next_id": "2249167383152031300",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy seguro de que lo entiendas. El Tribunal son Dioses Vivientes -- pero eso no quiere decir que puedas venir a verlos cuando a ti te apetezca. En tiempos mejores, el Tribunal aparecía ante la gente de la misma forma que nosotros, los sacerdotes. Pero los tiempos han cambiado, y nadie ve nunca ya al Tribunal. Así que... por supuesto... no pudiste haber 'matado' a Almalexia. Eso es sencillamente... imposible.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2249167383152031300",
+    "prev_id": "3275720755108593218",
+    "next_id": "138824354247942595",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No estoy seguro de que lo entiendas. El Tribunal son Dioses Vivientes -- pero eso no quiere decir que puedas venir a verlos cuando a ti te apetezca. En tiempos mejores, el Tribunal aparecía ante la gente de la misma forma que nosotros, los sacerdotes. Pero los tiempos han cambiado, y nadie ve nunca ya al Tribunal. Así que... por supuesto... no pudiste haber 'matado' a Almalexia. Eso es sencillamente... imposible.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "138824354247942595",
+    "prev_id": "2249167383152031300",
+    "next_id": "3275253052964319925",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira atentamente.] Creo que lo dices en serio. No estoy seguro de creer que hayas matado a un dios viviente... aunque creo que TÚ así lo crees. Dudo que puedas demostrarlo. Y dudo que los sacerdotes te creyeran... o lo admitieran, incluso si fuera cierto. No hables de esto con nadie. O... supongo que puedes decírselo a quien quieras. ¿Quién te iba a creer? Fascinante. Simplemente fascinante. Tantas posibilidades...",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3275253052964319925",
+    "prev_id": "138824354247942595",
+    "next_id": "260420140237076255",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira dubitativo.] Viniendo de otra persona, una afirmación como esa sería un absurdo. ¿Y no tienes forma de probar esta aseveración? Escasamente sé lo que piensas. Si es cierto, no puedo ni imaginar las consecuencias sociales y políticas que acarrearía. Pero dudo de que fueras muy popular entre los Dunmer si esto se supiera. Mi consejo es que guardes silencio sobre ello. Yo lo haría. No he oído nada de tu boca acerca de esto. Y no hemos hablado. ¿Entendido?",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "260420140237076255",
+    "prev_id": "3275253052964319925",
+    "next_id": "21977287891209022767",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] No eres de aquí. Muchos extraños no pueden entender nuestros Dioses Vivientes. ¿Estás hablando figuradamente? ¿Con metáforas? ¿De... manera poética? ¿Sigues a algún culto occidental singular? Te pido disculpas... pero lo que dices no ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21977287891209022767",
+    "prev_id": "260420140237076255",
+    "next_id": "859022382304413877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira pensativa] Creo que lo dices en serio. No estoy segura de creer que hayas matado a un dios viviente... aunque creo que TÚ así lo crees. Dudo que puedas demostrarlo. Y dudo que los sacerdotes te creyeran... o lo admitieran, incluso si fuera cierto. No hables de esto con nadie. O... supongo que puedes decírselo a quien quieras. ¿Quién te iba a creer? Fascinante. Simplemente fascinante. Tantas posibilidades...",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "859022382304413877",
+    "prev_id": "21977287891209022767",
+    "next_id": "273302711157818806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira dubitativo.] Viniendo de otra persona, una afirmación como esa sería un absurdo. ¿Y no tienes forma de probar esta aseveración? Escasamente sé lo que piensas. Si es cierto, no puedo ni imaginar las consecuencias sociales y políticas que acarrearía. Pero dudo de que fueras muy popular entre los Dunmer si esto se supiera. Mi consejo es que guardes silencio sobre ello. Yo lo haría. No he oído nada de tu boca acerca de esto. Y no hemos hablado. ¿Entendido?",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "273302711157818806",
+    "prev_id": "859022382304413877",
+    "next_id": "18011325692587612722",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] No eres de aquí. Muchos extraños no pueden entender nuestros Dioses Vivientes. ¿Estás hablando figuradamente? ¿Con metáforas? ¿De... manera poética? ¿Sigues algún culto occidental singular? Te pido disculpas... pero lo que dices no ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18011325692587612722",
+    "prev_id": "273302711157818806",
+    "next_id": "15737167691727718177",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira pensativa] Creo que lo dices en serio. No estoy segura de creer que hayas matado a un dios viviente... aunque creo que TÚ así lo crees. Dudo que puedas demostrarlo. Y dudo que los sacerdotes te creyeran... o lo admitieran, incluso si fuera cierto. No hables de esto con nadie. O... supongo que puedes decírselo a quien quieras. ¿Quién te iba a creer? Fascinante. Simplemente fascinante. Tantas posibilidades...",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15737167691727718177",
+    "prev_id": "18011325692587612722",
+    "next_id": "171474340393822257",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira dubitativo.] Viniendo de otra persona, una afirmación como esa sería un absurdo. ¿Y no tienes forma de probar esta aseveración? Escasamente sé lo que piensas. Si es cierto, no puedo ni imaginar las consecuencias sociales y políticas que acarrearía. Pero dudo de que fueras muy popular entre los Dunmer si esto se supiera. Mi consejo es que guardes silencio sobre ello. Yo lo haría. No he oído nada de tu boca acerca de esto. Y no hemos hablado. ¿Entendido?",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "171474340393822257",
+    "prev_id": "15737167691727718177",
+    "next_id": "20893143212411811961",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] No eres de aquí. Muchos extraños no pueden entender nuestros Dioses Vivientes. ¿Estás hablando figuradamente? ¿Con metáforas? ¿De... manera poética? ¿Sigues algún culto occidental singular? Te pido disculpas... pero lo que dices no ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20893143212411811961",
+    "prev_id": "171474340393822257",
+    "next_id": "31026257472124920356",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira pensativa] Creo que lo dices en serio. No estoy segura de creer que hayas matado a un dios viviente... aunque creo que TÚ así lo crees. Dudo que puedas demostrarlo. Y dudo que los sacerdotes te creyeran... o lo admitieran, incluso si fuera cierto. No hables de esto con nadie. O... supongo que puedes decírselo a quien quieras. ¿Quién te iba a creer? Fascinante. Simplemente fascinante. Tantas posibilidades...",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31026257472124920356",
+    "prev_id": "20893143212411811961",
+    "next_id": "2578570632817810139",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira dubitativo.] Viniendo de otra persona, una afirmación como esa sería un absurdo. ¿Y no tienes forma de probar esta aseveración? Escasamente sé lo que piensas. Si es cierto, no puedo ni imaginar las consecuencias sociales y políticas que acarrearía. Pero dudo de que fueras muy popular entre los Dunmer si esto se supiera. Mi consejo es que guardes silencio sobre ello. Yo lo haría. No he oído nada de tu boca acerca de esto. Y no hemos hablado. ¿Entendido?",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2578570632817810139",
+    "prev_id": "31026257472124920356",
+    "next_id": "349877621101730320",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] No eres de aquí. Muchos extraños no pueden entender nuestros Dioses Vivientes. ¿Estás hablando figuradamente? ¿Con metáforas? ¿De... manera poética? ¿Sigues algún culto occidental singular? Te pido disculpas... pero lo que dices no ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "349877621101730320",
+    "prev_id": "2578570632817810139",
+    "next_id": "1990915359206984149",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira pensativa] Creo que lo dices en serio. No estoy segura de creer que hayas matado a un dios viviente... aunque creo que TÚ así lo crees. Dudo que puedas demostrarlo. Y dudo que los sacerdotes te creyeran... o lo admitieran, incluso si fuera cierto. No hables de esto con nadie. O... supongo que puedes decírselo a quien quieras. ¿Quién te iba a creer? Fascinante. Simplemente fascinante. Tantas posibilidades...",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1990915359206984149",
+    "prev_id": "349877621101730320",
+    "next_id": "2729525686204243135",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira dubitativo.] Viniendo de otra persona, una afirmación como esa sería un absurdo. ¿Y no tienes forma de probar esta aseveración? Escasamente sé lo que piensas. Si es cierto, no puedo ni imaginar las consecuencias sociales y políticas que acarrearía. Pero dudo de que fueras muy popular entre los Dunmer si esto se supiera. Mi consejo es que guardes silencio sobre ello. Yo lo haría. No he oído nada de tu boca acerca de esto. Y no hemos hablado. ¿Entendido?",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2729525686204243135",
+    "prev_id": "1990915359206984149",
+    "next_id": "261582437228651242",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] No eres de aquí. Muchos extraños no pueden entender nuestros Dioses Vivientes. ¿Estás hablando figuradamente? ¿Con metáforas? ¿De... manera poética? ¿Sigues algún culto occidental singular? Te pido disculpas... pero lo que dices no ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "261582437228651242",
+    "prev_id": "2729525686204243135",
+    "next_id": "7557270652705913761",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira pensativa] Creo que lo dices en serio. No estoy segura de creer que hayas matado a un dios viviente... aunque creo que TÚ así lo crees. Dudo que puedas demostrarlo. Y dudo que los sacerdotes te creyeran... o lo admitieran, incluso si fuera cierto. No hables de esto con nadie. O... supongo que puedes decírselo a quien quieras. ¿Quién te iba a creer? Fascinante. Simplemente fascinante. Tantas posibilidades...",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7557270652705913761",
+    "prev_id": "261582437228651242",
+    "next_id": "16776109131954426319",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira dubitativo.] Viniendo de otra persona, una afirmación como esa sería un absurdo. ¿Y no tienes forma de probar esta aseveración? Escasamente sé lo que piensas. Si es cierto, no puedo ni imaginar las consecuencias sociales y políticas que acarrearía. Pero dudo de que fueras muy popular entre los Dunmer si esto se supiera. Mi consejo es que guardes silencio sobre ello. Yo lo haría. No he oído nada de tu boca acerca de esto. Y no hemos hablado. ¿Entendido?",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16776109131954426319",
+    "prev_id": "7557270652705913761",
+    "next_id": "223464930179589062",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] No eres de aquí. Muchos extraños no pueden entender nuestros Dioses Vivientes. ¿Estás hablando figuradamente? ¿Con metáforas? ¿De... manera poética? ¿Sigues algún culto occidental singular? Te pido disculpas... pero lo que dices no ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "223464930179589062",
+    "prev_id": "16776109131954426319",
+    "next_id": "2731487016700143",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Templo de Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Suavemente.] No estás bien. No sabes lo que estás diciendo. Debes haberte confundido. Si has matado a alguien, me temo que es un asunto de los Recusadores. Pero por supuesto que nadie puede matar a un dios viviente. Quizá si rezases en el altar se despejaría tu mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2731487016700143",
+    "prev_id": "223464930179589062",
+    "next_id": "14498203941578711222",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Templo de Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Suavemente.] No estás bien. No sabes lo que estás diciendo. Debes haberte confundido. Si has matado a alguien, me temo que es un asunto de los Recusadores. Pero por supuesto que nadie puede matar a un dios viviente. Quizá si rezases en el altar se despejaría tu mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14498203941578711222",
+    "prev_id": "2731487016700143",
+    "next_id": "72117162207747823",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Templo de Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Suavemente.] No estás bien. No sabes lo que estás diciendo. Debes haberte confundido. Si has matado a alguien, me temo que es un asunto de los Recusadores. Pero por supuesto que nadie puede matar a un dios viviente. Quizá si rezases en el altar se despejaría tu mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72117162207747823",
+    "prev_id": "14498203941578711222",
+    "next_id": "11073114003170826341",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Templo de Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Suavemente.] No estás bien. No sabes lo que estás diciendo. Debes haberte confundido. Si has matado a alguien, me temo que es un asunto de los Recusadores. Pero por supuesto que nadie puede matar a un dios viviente. Quizá si rezases en el altar se despejaría tu mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11073114003170826341",
+    "prev_id": "72117162207747823",
+    "next_id": "854273532984418724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Templo de Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Suavemente.] No estás bien. No sabes lo que estás diciendo. Debes haberte confundido. Si has matado a alguien, me temo que es un asunto de los Recusadores. Pero por supuesto que nadie puede matar a un dios viviente. Quizá si rezases en el altar se despejaría tu mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "854273532984418724",
+    "prev_id": "11073114003170826341",
+    "next_id": "7221100682663725929",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Templo de Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Suavemente.] No estás bien. No sabes lo que estás diciendo. Debes haberte confundido. Si has matado a alguien, me temo que es un asunto de los Recusadores. Pero por supuesto que nadie puede matar a un dios viviente. Quizá si rezases en el altar se despejaría tu mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7221100682663725929",
+    "prev_id": "854273532984418724",
+    "next_id": "2404318862651819657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Enérgico, amenazador.] Te equivocas. Eres imbécil por decir esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2404318862651819657",
+    "prev_id": "7221100682663725929",
+    "next_id": "318711678474713472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Enérgico, amenazador.] Te equivocas. Eres imbécil por decir esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "318711678474713472",
+    "prev_id": "2404318862651819657",
+    "next_id": "1939543631877012189",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Enérgico, amenazador.] Te equivocas. Eres imbécil por decir esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1939543631877012189",
+    "prev_id": "318711678474713472",
+    "next_id": "1755810815117657402",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Enérgico, amenazador.] Te equivocas. Eres imbécil por decir esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1755810815117657402",
+    "prev_id": "1939543631877012189",
+    "next_id": "13828214294314048",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Enérgico, amenazador.] Te equivocas. Eres imbécil por decir esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13828214294314048",
+    "prev_id": "1755810815117657402",
+    "next_id": "26632134651278031867",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Enérgico, amenazador.] Te equivocas. Eres imbécil por decir esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26632134651278031867",
+    "prev_id": "13828214294314048",
+    "next_id": "22598285643165623885",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Patio del Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] Dioses... creo que lo dices en serio. O, al menos, te crees lo que estás diciendo. Deberías ir al Templo y decirles esto. ¿Seguramente no creerás que tú seas capaz de matar a un Dios Viviente? E incluso si viste tal cosa, ¿No creerás que se puede matar a un dios permanentemente? Dios mío. ¿Has leído alguna vez 'Las 36 lecciones de Vivec'? ¡Es de dioses inmortales de quienes estás hablando!",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22598285643165623885",
+    "prev_id": "26632134651278031867",
+    "next_id": "795214831250805240",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Patio del Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] Dioses... creo que lo dices en serio. O, al menos, te crees lo que estás diciendo. Deberías ir al Templo y decirles esto. ¿Seguramente no creerás que tú seas capaz de matar a un Dios Viviente? E incluso si viste tal cosa, ¿No creerás que se puede matar a un dios permanentemente? Dios mío. ¿Has leído alguna vez 'Las 36 lecciones de Vivec'? ¡Es de dioses inmortales de quienes estás hablando!",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "795214831250805240",
+    "prev_id": "22598285643165623885",
+    "next_id": "14734254301048429402",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Patio del Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] Dioses... creo que lo dices en serio. O, al menos, te crees lo que estás diciendo. Deberías ir al Templo y decirles esto. ¿Seguramente no creerás que tú seas capaz de matar a un Dios Viviente? E incluso si viste tal cosa, ¿No creerás que se puede matar a un dios permanentemente? Dios mío. ¿Has leído alguna vez 'Las 36 lecciones de Vivec'? ¡Es de dioses inmortales de quienes estás hablando!",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14734254301048429402",
+    "prev_id": "795214831250805240",
+    "next_id": "32668266841692217028",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Patio del Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] Dioses... creo que lo dices en serio. O, al menos, te crees lo que estás diciendo. Deberías ir al Templo y decirles esto. ¿Seguramente no te creerás que tú seas capaz de matar a un Dios Viviente? E incluso si viste tal cosa, ¿No creerás que se puede matar a un dios permanentemente? Dios mío. ¿Has leído alguna vez 'Las 36 lecciones de Vivec'? ¡Es de dioses inmortales de quienes estás hablando!",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32668266841692217028",
+    "prev_id": "14734254301048429402",
+    "next_id": "258595824150221860",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Patio del Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] Dioses... creo que lo dices en serio. O, al menos, te crees lo que estás diciendo. Deberías ir al Templo y decirles esto. ¿Seguramente no creerás que tú seas capaz de matar a un Dios Viviente? E incluso si viste tal cosa, ¿No creerás que se puede matar a un dios permanentemente? Dios mío. ¿Has leído alguna vez 'Las 36 lecciones de Vivec'? ¡Es de dioses inmortales de quienes estás hablando!",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "258595824150221860",
+    "prev_id": "32668266841692217028",
+    "next_id": "13305137951058416242",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Patio del Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] Dioses... creo que lo dices en serio. O, al menos, te crees lo que estás diciendo. Deberías ir al Templo y decirles esto. ¿Seguramente no creerás que tú eres capaz de matar a un Dios Viviente? E incluso si viste tal cosa, ¿No creerás que se puede matar a un dios permanentemente? Dios mío. ¿Has leído alguna vez 'Las 36 lecciones de Vivec'? ¡Es de dioses inmortales de quienes estás hablando!",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13305137951058416242",
+    "prev_id": "258595824150221860",
+    "next_id": "738915082588320734",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No eres de aquí, y uno debe hacer concesiones. Pero incluso un extranjero debe saber que esa clase de chistes no son de buen gusto.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "738915082588320734",
+    "prev_id": "13305137951058416242",
+    "next_id": "141252279978903769",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No eres de aquí, y uno debe hacer concesiones. Pero incluso un extranjero debe saber que esa clase de chistes no son de buen gusto.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "141252279978903769",
+    "prev_id": "738915082588320734",
+    "next_id": "204273057416847482",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No eres de aquí, y uno debe hacer concesiones. Pero incluso un extranjero debe saber que esa clase de chistes no son de buen gusto.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "204273057416847482",
+    "prev_id": "141252279978903769",
+    "next_id": "8304228291055025586",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No eres de aquí, y uno debe hacer concesiones. Pero incluso un extranjero debe saber que esa clase de chistes no son de buen gusto",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8304228291055025586",
+    "prev_id": "204273057416847482",
+    "next_id": "1956710042162329867",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No eres de aquí, y uno debe hacer concesiones. Pero incluso un extranjero debe saber que esa clase de chistes no son de buen gusto",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1956710042162329867",
+    "prev_id": "8304228291055025586",
+    "next_id": "1604412398282356237",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No eres de aquí, y uno debe hacer concesiones. Pero incluso un extranjero debe saber que esa clase de chistes no son de buen gusto",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1604412398282356237",
+    "prev_id": "1956710042162329867",
+    "next_id": "17630208721768127258",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con aversión.] Disculpa.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17630208721768127258",
+    "prev_id": "1604412398282356237",
+    "next_id": "102732072880912380",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con aversión.] Disculpa.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "102732072880912380",
+    "prev_id": "17630208721768127258",
+    "next_id": "8739175123227222611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con aversión.] Disculpa.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8739175123227222611",
+    "prev_id": "102732072880912380",
+    "next_id": "16711173961842928916",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con aversión.] Disculpa.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16711173961842928916",
+    "prev_id": "8739175123227222611",
+    "next_id": "10171320571785117567",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con aversión.] Disculpa.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10171320571785117567",
+    "prev_id": "16711173961842928916",
+    "next_id": "12163742206864465",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con aversión.] Disculpa.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12163742206864465",
+    "prev_id": "10171320571785117567",
+    "next_id": "17495182362042815686",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] ¿Qué es lo que te hace decir semejante cosa? ¿Te carcome la locura? Ve al templo y reza por tu alma en los altares. Si no es posible curarte, mejor que te encierren a buen recaudo, por tu propio bien, y el bien de la sociedad.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17495182362042815686",
+    "prev_id": "12163742206864465",
+    "next_id": "1299514151316653550",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] ¿Qué es lo que te hace decir semejante cosa? ¿Te carcome la locura? Ve al templo y reza por tu alma en los altares. Si no es posible curarte, mejor que te encierren a buen recaudo, por tu propio bien, y el bien de la sociedad.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1299514151316653550",
+    "prev_id": "17495182362042815686",
+    "next_id": "25177225892689824471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] ¿Qué es lo que te hace decir semejante cosa? ¿Te carcome la locura? Ve al templo y reza por tu alma en los altares. Si no es posible curarte, mejor que te encierren a buen recaudo, por tu propio bien, y el bien de la sociedad.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25177225892689824471",
+    "prev_id": "1299514151316653550",
+    "next_id": "24951293681699227271",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] ¿Qué es lo que te hace decir semejante cosa? ¿Te carcome la locura? Ve al templo y reza por tu alma en los altares. Si no es posible curarte, mejor que te encierren a buen recaudo, por tu propio bien, y el bien de la sociedad.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24951293681699227271",
+    "prev_id": "25177225892689824471",
+    "next_id": "2156110346261177621",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] ¿Qué es lo que te hace decir semejante cosa? ¿Te carcome la locura? Ve al templo y reza por tu alma en los altares. Si no es posible curarte, mejor que te encierren a buen recaudo, por tu propio bien, y el bien de la sociedad.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2156110346261177621",
+    "prev_id": "24951293681699227271",
+    "next_id": "1267416368161361361",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira con incredulidad.] ¿Qué es lo que te hace decir semejante cosa? ¿Te carcome la locura? Ve al templo y reza por tu alma en los altares. Si no es posible curarte, mejor que te encierren a buen recaudo, por tu propio bien, y el bien de la sociedad.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1267416368161361361",
+    "prev_id": "2156110346261177621",
+    "next_id": "26392129693012513483",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tonterías. No sabes lo que dices.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26392129693012513483",
+    "prev_id": "1267416368161361361",
+    "next_id": "2187017788937413376",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tonterías. No sabes lo que dices.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2187017788937413376",
+    "prev_id": "26392129693012513483",
+    "next_id": "801689359710789",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tonterías. No sabes lo que dices.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "801689359710789",
+    "prev_id": "2187017788937413376",
+    "next_id": "7931130866189653",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tonterías. No sabes lo que dices.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7931130866189653",
+    "prev_id": "801689359710789",
+    "next_id": "17326259142110912452",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tonterías. No sabes lo que dices.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17326259142110912452",
+    "prev_id": "7931130866189653",
+    "next_id": "27854294722000614405",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tonterías. No sabes lo que dices.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27854294722000614405",
+    "prev_id": "17326259142110912452",
+    "next_id": "30990172302627631518",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia es la Madre Sanadora, fuente de compasión y condolencia, protectora del pobre y el débil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Encontré muerta a Sotha Sil, y maté a Almalexia.\" 1 \"[Miente] Encontré muertos a Almalexia, Sotha Sil y Vivec.\" 5 \"Encontré muerto a Sotha Sil, y maté a Almalexia y Vivec.\" 6 \"Gracias, pero debo irme.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30990172302627631518",
+    "prev_id": "27854294722000614405",
+    "next_id": "2195033431462926284",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia es la Madre Sanadora, fuente de compasión y condolencia, protectora del pobre y el débil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice \"Encontré muerta a Sotha Sil, y maté a Almalexia.\" 1 \"[Miente] Encontré muertos a Almalexia y a Sotha Sil.\" 2 \"Gracias, pero debo irme.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2195033431462926284",
+    "prev_id": "30990172302627631518",
+    "next_id": "175649058167116682",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia es la Madre Sanadora, fuente de compasión y condolencia, protectora del pobre y el débil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "vivec_god",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Maté a Vivec.\" 7 \"[Miente] Encontré muerto a Vivec.\" 8 \"Gracias, pero debo irme.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "175649058167116682",
+    "prev_id": "2195033431462926284",
+    "next_id": "2066941002246624310",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia es uno de los dioses adorados por los Dunmer en el Templo del Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Encontré muerto a Sotha Sil, y maté a Almalexia.\" 1 \"[Miente] Encontré muertos a Almalexia, Sotha Sil, y Vivec.\" 5 \"Encontré muerto a Sotha Sil, y maté a Almalexia y Vivec.\" 6 \"Gracias, pero debo irme.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2066941002246624310",
+    "prev_id": "175649058167116682",
+    "next_id": "1629530673227419863",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia es uno de los dioses adorados por los Dunmer en el Templo del Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice \"Encontré muertos a Sotha Sil, y maté a Almalexia.\" 1 \"[Miente] Encontré muertos a Almalexia y Sotha Sil.\" 2 \"Gracias, pero debo irme.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1629530673227419863",
+    "prev_id": "2066941002246624310",
+    "next_id": "2340447542946020638",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Almalexia es uno de los dioses adorados por los Dunmer en el Templo del Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "vivec_god",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Maté a Vivec.\" 7 \"[Miente] Encontré muerto a Vivec.\" 8 \"Gracias, pero debo irme.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "253227646864125858",
+    "prev_id": "2340447542946020638",
+    "next_id": "1766720843232323511",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Diosa del Templo. Está rodeada de sus Manos. Fuertes guerreros, por lo que he oído.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

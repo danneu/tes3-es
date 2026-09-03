@@ -1,0 +1,78 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        -7,
+        18
+      ]
+    },
+    "region": "Sheogorad",
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 225429,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          -51488.215,
+          151400.72,
+          449.372
+        ],
+        "rotation": [
+          0.19896753,
+          0.19896753,
+          6.049311
+        ],
+        "destination": {
+          "translation": [
+            4349.724,
+            3727.9714,
+            255.572
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.883505
+          ],
+          "cell": "Naufragio Aislado, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 225430,
+        "id": "Ex_DE_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          -51821.78,
+          152308.64,
+          241.727
+        ],
+        "rotation": [
+          0.19896753,
+          0.19896753,
+          6.0667644
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            4079.7407,
+            3881.8313,
+            15647.87
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            6.0842175
+          ],
+          "cell": "Naufragio Aislado, Camarote"
+        },
+        "lock_level": 35,
+        "key": "key_cabin"
+      }
+    ]
+  }
+]

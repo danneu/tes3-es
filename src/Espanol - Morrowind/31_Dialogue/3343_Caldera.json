@@ -1,0 +1,404 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Caldera",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13950144952521118349",
+    "prev_id": "",
+    "next_id": "10330100562623826824",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad Imperial y una corporación minera recién establecida al norte de Balmora en el camino a Ald'ruhn. La Compañía Minera de Caldera ha garantizado un monopolio Imperial para extraer ebano en bruto de los ricos depósitos que allí se encuentran. Caldera es una ciudad nueva, recientemente construida al estilo Imperial del Oeste, y la mayoría de los ciudadanos son extranjeros y nuevos colonos.",
+    "filters": [],
+    "script_text": "ShowMap Caldera"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10330100562623826824",
+    "prev_id": "13950144952521118349",
+    "next_id": "2109116831571521025",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad, y una mina. Los esclavos trabajan en la mina. No sabemos nada sobre la ciudad.",
+    "filters": [],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2109116831571521025",
+    "prev_id": "10330100562623826824",
+    "next_id": "30726217001556620724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad Imperial, parte de la cédula de la Compañía Minera de Caldera, que garantiza los derechos de la compañía para extraer ebano de los depósitos que aquí se encuentran. Las minas de ébano de Caldera están al suroeste. La ciudad tiene una verdadera esencia Occidental; hace a los extranjeros sentirse como en casa. Caldera es rica, y vinculada a hacerse más rica, ya que los beneficios de las exportaciones de ebano siguen creciendo al mismo ritmo que las operaciones mineras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Caldera\r\n;Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30726217001556620724",
+    "prev_id": "2109116831571521025",
+    "next_id": "1670368481923929803",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Iulus Truptor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad Imperial y una corporación minera recientemente establecida. Paga a un guía del gremio del Gremio de los Magos en el Cuartel Extranjero de Vivec para que te transporte a Balmora. Después camina por el camino norte desde Balmora a Caldera. El Pabellón del Gobernador es un gran edificio en la esquina nordeste de Caldera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC12_dinner_not",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ShowMap Caldera"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1670368481923929803",
+    "prev_id": "30726217001556620724",
+    "next_id": "3731293239155459",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Iulus Truptor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad Imperial y una corporación minera recientemente establecida. Paga a un guía del gremio del Gremio de los Magos en el Cuartel Extranjero de Vivec para que te transporte a Balmora. Después camina por el camino norte desde Balmora a Caldera. El Pabellón del Gobernador es un gran edificio en la esquina nordeste de Caldera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC12_dinner",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "ShowMap Caldera"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3731293239155459",
+    "prev_id": "1670368481923929803",
+    "next_id": "3934194392259428185",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad minera al norte de Balmora. Lo mejor es que viajes con un guía del gremio. Ve al norte desde Ebonheart a pie, cruza el puente hasta el Complejo Hlaalu de Vivec, deja atrás el Complejo Redoran, busca el Gremio de los Magos en el nivel superior del Cuartel Extranjero. Paga a un guía del gremio en el Gremio de los Magos para que te transporte a Balmora. Después toma el camino al norte de Balmora hasta Caldera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC15_Missing_not",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3934194392259428185",
+    "prev_id": "3731293239155459",
+    "next_id": "2263369801576311776",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Kaye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad minera al norte de Balmora. Lo mejor es que viajes con un guía del gremio. Ve al norte desde Ebonheart a pie, cruza el puente hasta el Complejo Hlaalu de Vivec, deja atrás el Complejo Redoran, busca el Gremio de los Magos en el nivel superior del Cuartel Extranjero. Paga a un guía del gremio en el Gremio de los Magos para que te transporte a Balmora. Después toma el camino al norte de Balmora hasta Caldera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC15_Missing_Limeware",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2263369801576311776",
+    "prev_id": "3934194392259428185",
+    "next_id": "18763176202768423152",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad Imperial y una corporación minera recientemente establecida. La Compañía Minera de Caldera ha garantizado un monopolio Imperial para extraer ebano en bruto de los ricos depósitos que allí se encuentran. Caldera tiene el aspecto y esencia de una ciudad Imperial Occidental.",
+    "filters": [],
+    "script_text": "ShowMap Caldera\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18763176202768423152",
+    "prev_id": "2263369801576311776",
+    "next_id": "7858223741307220806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad Imperial y una corporación minera recientemente establecida. La Compañía Minera de Caldera ha garantizado un monopolio Imperial para extraer ebano en bruto de los ricos depósitos que allí se encuentran. Caldera tiene el aspecto y esencia de una ciudad Imperial Occidental.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Caldera\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7858223741307220806",
+    "prev_id": "18763176202768423152",
+    "next_id": "2231020393999327651",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad Imperial y una corporación minera recientemente establecida. La Compañía Minera de Caldera ha garantizado un monopolio Imperial para extraer ebano en bruto de los ricos depósitos que allí se encuentran. Caldera tiene el aspecto y esencia de una ciudad Imperial Occidental.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Caldera\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2231020393999327651",
+    "prev_id": "7858223741307220806",
+    "next_id": "20558176611908725600",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad Imperial y una corporación minera recientemente establecida. La Compañía Minera de Caldera ha garantizado un monopolio Imperial para extraer ebano en bruto de los ricos depósitos que allí se encuentran. Caldera tiene el aspecto y esencia de una ciudad Imperial Occidental.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Caldera\r\n;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20558176611908725600",
+    "prev_id": "2231020393999327651",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caldera es una ciudad Imperial y una corporación minera recientemente establecida. La Compañía Minera de Caldera ha garantizado un monopolio Imperial para extraer ebano en bruto de los ricos depósitos que allí se encuentran. Caldera tiene el aspecto y esencia de una ciudad Imperial Occidental.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Caldera\r\n;scout; savant;"
+  }
+]

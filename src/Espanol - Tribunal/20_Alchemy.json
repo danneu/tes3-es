@@ -1,0 +1,162 @@
+[
+  {
+    "type": "Alchemy",
+    "flags": "",
+    "id": "hulking_fabricant_elixir",
+    "name": "Elíxir Pesado Fabricante",
+    "script": "",
+    "mesh": "m\\Misc_Fabricant_Elixir.NIF",
+    "icon": "m\\Tx_fabricant_elixir.dds",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "weight": 5.0,
+      "value": 100,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Alchemy",
+    "flags": "",
+    "id": "p_Imperfect_Elixir",
+    "name": "Elíxir de lo Imperfecto",
+    "script": "",
+    "mesh": "m\\Misc_Fabricant_Elixir.NIF",
+    "icon": "m\\Tx_fabricant_elixir.dds",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 15,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 15,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "RestoreMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 15,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "weight": 1.0,
+      "value": 661,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Alchemy",
+    "flags": "",
+    "id": "p_dwemer_lubricant00",
+    "name": "Aceite Dwemer Estropeado",
+    "script": "",
+    "mesh": "n\\Potion_Cyro_whiskey_01.NIF",
+    "icon": "n\\Tx_cyro_whiskey_01.tga",
+    "effects": [
+      {
+        "magic_effect": "FortifySkill",
+        "skill": "Acrobatics",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "weight": 2.0,
+      "value": 200,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Alchemy",
+    "flags": "PERSISTENT",
+    "id": "pyroil_tar_unique",
+    "name": "Alquitrán Pyroil",
+    "script": "",
+    "mesh": "n\\Potion_Cyro_brandy_01.NIF",
+    "icon": "n\\Tx_cyro_brandy_01.tga",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "weight": 1.0,
+      "value": 100,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Alchemy",
+    "flags": "",
+    "id": "verminous_fabricant_elixir",
+    "name": "Elíxir Abichado Fabricante",
+    "script": "",
+    "mesh": "m\\Misc_Fabricant_Elixir.NIF",
+    "icon": "m\\Tx_fabricant_elixir.dds",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "weight": 5.0,
+      "value": 100,
+      "flags": ""
+    }
+  }
+]

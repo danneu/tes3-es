@@ -1,0 +1,942 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Hla Oad, Casa de Okur",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        60,
+        30,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 72409,
+        "id": "Okur",
+        "temporary": false,
+        "translation": [
+          4207.605,
+          4293.0503,
+          14774.909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831868
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72410,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          3958.666,
+          4017.863,
+          14849.046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            -46009.793,
+            -38524.344,
+            303.34644
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.3831854
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72411,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          4324.593,
+          4294.717,
+          14829.253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72412,
+        "id": "barrel_02_Ingred",
+        "temporary": true,
+        "translation": [
+          4119.157,
+          4076.735,
+          14832.065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9828413
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72413,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          4068.216,
+          4045.0842,
+          14829.787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72414,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          4156.2974,
+          4048.6018,
+          14794.294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72415,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4178.1436,
+          4026.849,
+          14800.442
+        ],
+        "rotation": [
+          4.5,
+          3.0831861,
+          1.5831856
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72416,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4177.4395,
+          4040.3416,
+          14800.657
+        ],
+        "rotation": [
+          4.5,
+          3.0831861,
+          1.5831856
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72417,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          4192.294,
+          4059.5212,
+          14793.581
+        ],
+        "rotation": [
+          5.983185,
+          0.10000002,
+          2.0000002
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72418,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          4315.186,
+          4234.142,
+          14825.838
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9003439
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72419,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          4351.3735,
+          4317.787,
+          14837.53
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72420,
+        "id": "light_de_candle_02_off",
+        "temporary": true,
+        "translation": [
+          4350.7915,
+          4244.4185,
+          14840.038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72421,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          4337.4873,
+          4299.1323,
+          14838.671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72422,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          4308.609,
+          4275.059,
+          14824.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6005406
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72423,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          4308.753,
+          4292.3584,
+          14823.946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72424,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          4306.569,
+          4259.9233,
+          14823.055
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72425,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          4332.1533,
+          4265.614,
+          14826.179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72426,
+        "id": "light_de_lantern_09",
+        "temporary": true,
+        "translation": [
+          3930.1108,
+          4118.1035,
+          14968.986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72427,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          3899.572,
+          4189.328,
+          14796.774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483751
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72428,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          3907.6577,
+          4184.2104,
+          14842.03
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72429,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          3893.628,
+          4191.675,
+          14831.126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72430,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3862.3184,
+          4255.19,
+          14776.972
+        ],
+        "rotation": [
+          0.0,
+          4.883187,
+          4.683185
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72431,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3875.156,
+          4267.225,
+          14778.435
+        ],
+        "rotation": [
+          0.0,
+          4.883187,
+          4.683185
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72432,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3899.7827,
+          4251.584,
+          14770.087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72433,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4113.201,
+          4319.7188,
+          14787.199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999997
+        ],
+        "owner": "Okur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72434,
+        "id": "in_de_shack_02",
+        "temporary": true,
+        "translation": [
+          4128.0,
+          4192.0,
+          14880.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72435,
+        "id": "Furn_De_Firepit_F",
+        "temporary": true,
+        "translation": [
+          4307.1045,
+          4114.259,
+          14834.259
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72436,
+        "id": "furn_log_01",
+        "temporary": true,
+        "translation": [
+          4380.1704,
+          4041.1494,
+          14789.417
+        ],
+        "rotation": [
+          0.0,
+          4.183186,
+          1.8000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72437,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          4341.4463,
+          4022.1294,
+          14772.581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72438,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          4314.0557,
+          4107.503,
+          14782.05
+        ],
+        "rotation": [
+          6.1831837,
+          6.1831856,
+          6.0999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72439,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          4365.698,
+          4057.9338,
+          14776.247
+        ],
+        "rotation": [
+          0.3,
+          0.0,
+          0.20000038
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72440,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          4330.407,
+          4272.226,
+          14791.337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72441,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          4285.409,
+          4275.9805,
+          14779.708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72442,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          3926.7773,
+          4119.995,
+          14975.554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72443,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          3909.6108,
+          4283.9414,
+          14957.532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72444,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4026.0735,
+          4068.376,
+          14992.562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72445,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4137.0815,
+          4084.8384,
+          14997.492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72446,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4252.69,
+          4052.7285,
+          15001.057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72447,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          4135.171,
+          4084.639,
+          14964.977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72448,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          4044.1965,
+          4077.7642,
+          14963.301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72449,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          4045.2139,
+          4079.7615,
+          14918.781
+        ],
+        "rotation": [
+          0.5663709,
+          0.48318568,
+          5.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72450,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          4137.993,
+          4092.1978,
+          14922.067
+        ],
+        "rotation": [
+          0.49999976,
+          6.0831857,
+          1.9000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72451,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3665.631,
+          4075.1238,
+          14868.579
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72452,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          4017.5593,
+          4307.9146,
+          14772.655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Okur",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72453,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          4352.074,
+          4023.5222,
+          14793.195
+        ],
+        "rotation": [
+          1.0999999,
+          6.1831856,
+          3.1831868
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72454,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          4299.5645,
+          4105.7856,
+          14784.834
+        ],
+        "rotation": [
+          5.783184,
+          6.1831856,
+          3.7000008
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72455,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          4299.2803,
+          4107.994,
+          14778.632
+        ],
+        "rotation": [
+          6.1831837,
+          6.1831856,
+          6.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 72456,
+        "id": "de_p_chest_02_pos4",
+        "temporary": true,
+        "translation": [
+          3900.437,
+          4326.463,
+          14777.06
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0824723
+        ],
+        "scale": 0.8,
+        "owner": "Okur",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 25
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Hla Oad, Casa de Okur",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          4216,
+          4283,
+          14763
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4019,
+          4210,
+          14765
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3920,
+          4078,
+          14765
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4173,
+          4144,
+          14765
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYvQAAeAgAAAADAAAAAQACAQAAAAIAM7sYABI="
+  }
+]

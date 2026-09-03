@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Corprusarium",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27540189862626032290",
+    "prev_id": "",
+    "next_id": "7830159254991932",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Recojo víctimas de la enfermedad divina en mi Corprusarium, en las cavernas bajo mi torre. Pobres diablos. Miserable existencia. Dolor constante. Feroces apetitos y pasiones. Carentes de razón. Locos como ratas de pantano. Pero maravillosos también, a su manera. Completamente inmunes a la enfermedad. Viviendo para siempre, exceptuando accidentes. Los magos antiguos necesitan proyectos para mantenerse ocupados, y el Corprusarium es mío.",
+    "filters": [],
+    "script_text": ";Vistha-Kai;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7830159254991932",
+    "prev_id": "27540189862626032290",
+    "next_id": "102681952453015771",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vistha_kai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Fyr cobija y mantiene a las víctimas de la enfermedad de corprus aquí en el Corprusarium. Les hace un gran servicio, porque ningún otro podría o querría ayudarles. También hace un gran servicio al mundo manteniéndoles aquí donde no pueden hacer daño a los demás. Los internos son tristes y deformados monstruos, enfadados y crueles, y sus sufrimientos son grandes, pero todavía viven y sienten, y enaltezco el cuidado y compasión de Lord Fyr para con ellos.",
+    "filters": [],
+    "script_text": ";Vistha-Kai;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "102681952453015771",
+    "prev_id": "7830159254991932",
+    "next_id": "578226051004523418",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uupse fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Corprusarium es sólo uno de los muchos proyectos de Divayth Fyr. Nuestra misión aquí es en parte humanitaria, en parte investigadora. Ha estado buscando la cura de la enfermedad de corprus durante mucho tiempo. Mucho, mucho tiempo. Pero mientras tanto, cuidamos de las víctimas de corprus lo mejor que podemos. El mundo ahí afuera es muy cruel con los pacientes de corprus. Están mucho mejor aquí con nosotros.",
+    "filters": [],
+    "script_text": ";Uupse Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "578226051004523418",
+    "prev_id": "102681952453015771",
+    "next_id": "15255233181191415913",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo envía a las víctimas de la enfermedad de corprus al Corprusarium. El Corprusarium está bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Pregunté a Eddie el Rápido cómo era: 'Es un lugar abotargado. Lleno de gente loca y condenada con los cuerpos hinchados. Te encantará.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Caius; Journal A2-2_6thHouse >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15255233181191415913",
+    "prev_id": "578226051004523418",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "delte fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esto no es el Corprusarium. El Corprusarium está en las cavernas debajo de la torre. Sólo tienes que bajar. Querrás hablar con Uupse Fyr o Vistha-Kai. Ellos atienden las necesidades de los internos del Corprusarium; víctimas de la enfermedad de corprus. Si bajas allí, ten cuidado. Muchas víctimas de corprus están completamente locas. Y son bastante violentas.",
+    "filters": [],
+    "script_text": ""
+  }
+]

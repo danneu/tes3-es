@@ -1,0 +1,291 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Vodunius Nuccius",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "167861857297358695",
+    "prev_id": "",
+    "next_id": "2293026742673046",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vodunius nuccius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias. Me has salvado la vida. Tomaré el primer barco que salga de aquí. Gracias de nuevo. Y espero que tu suerte aquí sea mejor que lo fue la mía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Nuccius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_Nuccius 100\r\nplayer->additem Nuccius_Ring 1\r\nplayer->removeitem gold_001 100\r\nremoveitem Nuccius_Ring 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2293026742673046",
+    "prev_id": "167861857297358695",
+    "next_id": "1953998041836738",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vodunius nuccius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entiendo. Yo también estoy sin blanca. Bien, si consigues algo de oro, piensa en mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Nuccius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1953998041836738",
+    "prev_id": "2293026742673046",
+    "next_id": "5211249121351425077",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vodunius nuccius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Comprendo. Si cambias de opinión, ven a verme de nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Nuccius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5211249121351425077",
+    "prev_id": "1953998041836738",
+    "next_id": "5054101151312129195",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vodunius nuccius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que si no soy feliz aquí? De hecho, no, no lo soy. Si tuviese 100 draques me embarcaría en el próximo barco a Narsis. Vine aquí para hacer fortuna y todo lo que tengo es este anillo maldito. Dí. ¿Me darías 100 draques por él? El anillo vale mucho más que eso, pero el encantamiento está maldito y nadie me lo comprará. Tiene un ingenioso y pequeño encantamiento que fortalece tu carrera. El problema es que te succiona la sangre cada vez que lo usas. ¿Por favor? Me estarás haciendo un gran favor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Nuccius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice \"No tengo 100 draques.\" 2 \"No me interesa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5054101151312129195",
+    "prev_id": "5211249121351425077",
+    "next_id": "98057901253811951",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vodunius nuccius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que si no soy feliz aquí? De hecho, no, no lo soy. Si tuviese 100 draques me embarcaría en el próximo barco a Narsis. Vine aquí para hacer fortuna y todo lo que tengo es este anillo maldito. Dí. ¿Me darías 100 draques por él? El anillo vale mucho más que eso, pero el encantamiento está maldito y nadie me lo comprará. Tiene un ingenioso y pequeño encantamiento que te ayuda a correr más rápido. El problema es que te succiona la sangre cada vez que lo usas. ¿Por favor? Me estarás haciendo un gran favor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Nuccius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Choice \"Aquí tienes 100 draques. Dame el anillo.\" 1 \"No me interesa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "98057901253811951",
+    "prev_id": "5054101151312129195",
+    "next_id": "3242524371711819461",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "darvame hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Sí. Él lleva los negocios a mi manera, y yo le hago un pequeño favor de cuando en cuando. Pobre tipo. No creo que sea feliz aquí en Morrowind.",
+    "filters": [],
+    "script_text": "Journal MS_Nuccius 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3242524371711819461",
+    "prev_id": "98057901253811951",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vodunius nuccius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Exacto. Soy yo. Si decides viajar en el zancador de ciénagas dile a Darvame Hleran que yo te envié.",
+    "filters": [],
+    "script_text": ""
+  }
+]

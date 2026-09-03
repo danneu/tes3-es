@@ -1,0 +1,80 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "darían mal uso",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2139813930826927922",
+    "prev_id": "",
+    "next_id": "61855196218052083",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "graring",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No creo que vayas a darle un mal uso a estas cosas, %PCName. Tú no eres como los demás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "61855196218052083",
+    "prev_id": "2139813930826927922",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "graring",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Descubrimos que el Stalhrim se puede forjar igual que el hierro o el acero. Fuimos declarados proscritos por ello; los Skaal son demasiado obtusos como para entender su valor práctico. Algunos, como esta mujer, han oído algo y vienen a aprenderlo, pero no lo conseguirá de nosotros. De todos modos, tú te has ganado mi respeto. Ahora veremos si realmente te mereces nuestra confianza. Coge este pico y utílizalo para obtener una astilla de Stalhrim. Tráeme esa pieza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "removeitem \"BM Nordic Pick\" 1\r\nplayer->additem \"BM Nordic Pick\" 1\r\nJournal CO_8 30"
+  }
+]

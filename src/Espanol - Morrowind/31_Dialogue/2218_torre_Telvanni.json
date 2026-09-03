@@ -1,0 +1,116 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "torre Telvanni",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29222711185855645",
+    "prev_id": "",
+    "next_id": "160397499166042510",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En los pueblos Telvanni, la población está dominada por la residencia del mago llamada 'torre Telvanni', una fantástica forma orgánica crecida y esculpida a partir de tallos, capuchas y especie de raíces de los hongos gigantes nativos. La torre a menudo está rodeada por un pueblo de vainas de hongo más pequeñas ahuecadas para artesanos y plebeyos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "160397499166042510",
+    "prev_id": "29222711185855645",
+    "next_id": "242018692596430656",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En los pueblos Telvanni, la población está dominada por la residencia del mago llamada 'torre Telvanni', una fantástica forma orgánica crecida y esculpida a partir de tallos, capuchas y especie de raíces de los hongos gigantes nativos. La torre a menudo está rodeada por un pueblo de vainas de hongo más pequeñas ahuecadas para artesanos y plebeyos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "242018692596430656",
+    "prev_id": "160397499166042510",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En los pueblos Telvanni, la población está dominada por la residencia del mago llamada 'torre Telvanni', una fantástica forma orgánica crecida y esculpida a partir de tallos, capuchas y especie de raíces de los hongos gigantes nativos. La torre a menudo está rodeada por un pueblo de vainas de hongo más pequeñas ahuecadas para artesanos y plebeyos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pociones comerciales",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21641274321632227496",
+    "prev_id": "",
+    "next_id": "18292274701185230256",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nalion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones comerciales son de eficacia garantizada. La mayoría vienen en cinco grados comerciales; asequible, barata, normal, de calidad y exclusiva; aumentando en efectividad y duración de acuerdo con su calidad y coste. Algunas pociones vienen en un sólo grado; producen un solo efecto, y tienen garantizada su eficacia. Los aventureros deficitarios de habilidades mágicas deben confiar en pociones, pergaminos o encantamientos cuando requieren los beneficios de efectos mágicos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18292274701185230256",
+    "prev_id": "21641274321632227496",
+    "next_id": "2234526775213223674",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tendris vedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones comerciales son de eficacia garantizada. La mayoría vienen en cinco grados comerciales; asequible, barata, normal, de calidad y exclusiva; aumentando en efectividad y duración de acuerdo con su calidad y coste. Algunas pociones vienen en un sólo grado; producen un solo efecto, y tienen garantizada su eficacia. Los aventureros deficitarios de habilidades mágicas deben confiar en pociones, pergaminos o encantamientos cuando requieren los beneficios de efectos mágicos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2234526775213223674",
+    "prev_id": "18292274701185230256",
+    "next_id": "173761351828411617",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones comerciales son de eficacia garantizada. La mayoría vienen en cinco grados comerciales; asequible, barata, normal, de calidad y exclusiva; aumentando en efectividad y duración de acuerdo con su calidad y coste. Algunas pociones vienen en un sólo grado; producen un solo efecto, y tienen garantizada su eficacia. Los aventureros deficitarios de habilidades mágicas deben confiar en pociones, pergaminos o encantamientos cuando requieren los beneficios de efectos mágicos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173761351828411617",
+    "prev_id": "2234526775213223674",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "anarenen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las pociones comerciales son de eficacia garantizada. La mayoría vienen en cinco grados comerciales; asequible, barata, normal, de calidad y exclusiva; aumentando en efectividad y duración de acuerdo con su calidad y coste. Algunas pociones vienen en un sólo grado; producen un solo efecto, y tienen garantizada su eficacia. Los aventureros deficitarios de habilidades mágicas deben confiar en pociones, pergaminos o encantamientos cuando requieren los beneficios de efectos mágicos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";alchemist; apothecary; healer; trader;"
+  }
+]

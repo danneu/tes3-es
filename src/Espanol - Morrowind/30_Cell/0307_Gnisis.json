@@ -1,0 +1,142 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Gnisis",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        -10,
+        11
+      ]
+    },
+    "region": "West Gash Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 5490,
+        "id": "ex_emp_tower_01_a",
+        "temporary": false,
+        "translation": [
+          -80115.51,
+          90616.89,
+          1126.04
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            9.270031,
+            14.894579,
+            -37.861008
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Gnisis, Fuerte Darius"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 5678,
+        "id": "door_cavern_doors10",
+        "temporary": false,
+        "translation": [
+          -80768.0,
+          93358.0,
+          2329.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            3306.962,
+            4476.441,
+            256.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Gnisis, Mina de Huevos"
+        },
+        "lock_level": 45,
+        "key": "key_gnisis_eggmine"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196954,
+        "id": "in_com_traptop_01",
+        "temporary": false,
+        "translation": [
+          -79861.36,
+          90983.9,
+          1835.367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -161.96527,
+            505.94095,
+            217.7777
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5500001
+          ],
+          "cell": "Gnisis, Fuerte Darius"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 281899,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          -74266.02,
+          91489.87,
+          -306.6382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483751
+        ],
+        "scale": 1.3900001,
+        "destination": {
+          "translation": [
+            5594.171,
+            2027.3739,
+            -283.10767
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            6.0831857
+          ],
+          "cell": "Gnisis, Arroyo Subterráneo"
+        }
+      }
+    ]
+  }
+]

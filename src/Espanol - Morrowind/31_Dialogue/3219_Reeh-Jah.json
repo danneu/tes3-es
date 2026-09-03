@@ -1,0 +1,386 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Reeh-Jah",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1938012754189574957",
+    "prev_id": "",
+    "next_id": "17721977623622912",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "reeh_jah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ese soy yo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17721977623622912",
+    "prev_id": "1938012754189574957",
+    "next_id": "120501284514593885",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Im_Kilaya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Reeh-Jah? Parece uno de los nuestros, pero yo no le conozco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 97
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "reeh_jah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "120501284514593885",
+    "prev_id": "17721977623622912",
+    "next_id": "2256027995154351460",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Im_Kilaya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Le llevaremos de vuelta con su gente. Pronto, por la Raíz, estará de nuevo con los suyos, con el dulce olor de su Arboleda avivando el fuego en sus venas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2256027995154351460",
+    "prev_id": "120501284514593885",
+    "next_id": "1311318669934126791",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Im_Kilaya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oímos que devolviste a ese pobre hombre a sus captores. ¿Sabes lo que le pasó después? ¿No? Le azotaron hasta que la piel se despegó de su espalda. No, no está muerto. Eso sería muy fácil, ya ves, y no se le sacaría provecho. Le curaron para poder volver a azotarle. Así tratan a un esclavo para que a los demás esclavos ni se les pase por la cabeza escapar. Espero que te sientas orgulloso de tu trabajo. Fuera de aquí, %PCRace. Márchate mientras puedas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 105
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "reeh_jah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModPCFacRep -5 \"Twin Lamps\"\r\nModDisposition -10\r\nModFight 20\r\nJournal \"MV_RunawaySlave\" 140\r\nReeh_Jah->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1311318669934126791",
+    "prev_id": "2256027995154351460",
+    "next_id": "55283621646222356",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Im_Kilaya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has hecho algo bueno aquí, %PCName. Has ayudado a uno de nuestro pueblo sin promesa de gratificación, y una gran pericia por tu parte. Te auguro cosas buenas si sigues por ese camino. Las lámparas arden brillantemente por tí, puedo verlo. Toma ésto como muestra de nuestra gratitud.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "reeh_jah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 97
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RunawaySlave\" 100\r\nModPCFacRep 10 \"Twin Lamps\"\r\nPlayer->AddItem \"Blood Belt\" 1\r\nReeh_jah->AiWander 0 0 0 40 30 20 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "55283621646222356",
+    "prev_id": "1311318669934126791",
+    "next_id": "22448540271926316",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Im_Kilaya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oímos de la muerte de este pobre esclavo. Al menos no murió en cautividad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "reeh_jah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 105
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22448540271926316",
+    "prev_id": "55283621646222356",
+    "next_id": "44032433680631332",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Uno de mis esclavos que se ha escapado. Tráelo de vuelta y te daré una gratificación. O... simplemente mátale. Es una buena lección para los demás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "reeh_jah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 97
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "44032433680631332",
+    "prev_id": "22448540271926316",
+    "next_id": "29149262761479023067",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me trajiste uno, ¿verdad? Buen trabajo caza-recompensas. Es bueno que los demás lo sepan, ya sabes. Hazles saber que este lugar no tiene escapatoria. Aquí tienes tu gratificación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_RunawaySlave",
+        "value": {
+          "type": "Integer",
+          "data": 103
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "reeh_jah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RunawaySlave\" 105\r\nModPCFacRep -10 \"Twin Lamps\"\r\nPlayer->AddItem \"Gold_001\" 150\r\nReeh_jah->AiWander 0 0 0 40 30 20 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29149262761479023067",
+    "prev_id": "44032433680631332",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te deshiciste de uno de los que se me escaparon, ¿verdad caza-recompensas? Bien, Preferiría recuperarlos con vida, pero esto sirve de lección para los demás. Aquí tienes tú gratificación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "reeh_jah",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RunawaySlave\" 105\r\nModPCFacRep -10 \"Twin Lamps\"\r\nPlayer->AddItem \"Gold_001\" 50"
+  }
+]

@@ -1,0 +1,298 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Templo",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        4,
+        -14
+      ]
+    },
+    "region": "Ascadian Isles Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 137153,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          32862.605,
+          -107009.16,
+          2051.632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            11.816,
+            -485.16,
+            -304.222
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Palacio de Vivec"
+        },
+        "lock_level": 100,
+        "key": "key_vivec_secret",
+        "trap": "trap_shock00"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196949,
+        "id": "Ex_V_palace_grate_02",
+        "temporary": false,
+        "translation": [
+          33496.492,
+          -106781.43,
+          1717.4307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            4191.999,
+            3650.9868,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Canal Puzle, Nivel 1"
+        }
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Templo",
+    "data": {
+      "grid": [
+        4,
+        -14
+      ],
+      "granularity": 1024,
+      "point_count": 22
+    },
+    "points": [
+      {
+        "location": [
+          2276,
+          5227,
+          463
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1600,
+          5227,
+          463
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          5232,
+          463
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          0,
+          5606,
+          846
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          0,
+          6001,
+          1230
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          0,
+          6372,
+          1615
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1028,
+          6372,
+          1615
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          928,
+          5979,
+          1231
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          940,
+          5597,
+          847
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1517,
+          6011,
+          1231
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1833,
+          5612,
+          847
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2580,
+          5310,
+          498
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2594,
+          6430,
+          498
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2144,
+          8162,
+          889
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2149,
+          6596,
+          883
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2133,
+          5459,
+          883
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2592,
+          8151,
+          498
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1751,
+          7947,
+          1255
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1737,
+          6796,
+          1255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1739,
+          5987,
+          1255
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          87,
+          7809,
+          1957
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          68,
+          8156,
+          1994
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYvQEAUoUJDICurQZQvIgtDshPAW/u/M58+SU/jlx5ceNGXH34OvDgwi1FfwIFACCAXvLoZ84vWQygCA=="
+  }
+]

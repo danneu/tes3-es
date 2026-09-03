@@ -1,0 +1,2816 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Solstheim, Guarida de Aesliip",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        3421214,
+        1056964608
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        35,
+        40,
+        0
+      ],
+      "fog_color": [
+        30,
+        52,
+        52,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 5134,
+        "id": "draugr_aesliip",
+        "temporary": false,
+        "translation": [
+          854.31964,
+          1625.2898,
+          -190.63518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5135,
+        "id": "BM_IC_door_pelt",
+        "temporary": false,
+        "translation": [
+          -2594.3892,
+          -4449.409,
+          18.068464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            1672.7561,
+            1819.2671,
+            -1053.469
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1831858
+          ],
+          "cell": "Solstheim, Cuevas de Fjalding"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5136,
+        "id": "BM_KA_door_dark",
+        "temporary": false,
+        "translation": [
+          2613.941,
+          2191.2144,
+          29.341309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "scale": 0.5,
+        "destination": {
+          "translation": [
+            -207.21344,
+            156.34668,
+            18.290726
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707963
+          ],
+          "cell": "Solstheim, Guarida de Aesliip, Cavernas"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5137,
+        "id": "bm_aesliipforcefield",
+        "temporary": false,
+        "translation": [
+          1361.0417,
+          2189.2874,
+          17.179003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5138,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          775.5404,
+          2706.5881,
+          46.841125
+        ],
+        "rotation": [
+          3.3415926,
+          5.983186,
+          3.1977878
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5139,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          1119.9604,
+          2537.719,
+          50.302143
+        ],
+        "rotation": [
+          0.1,
+          0.40000036,
+          1.4000002
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5140,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          1132.6011,
+          1461.3076,
+          118.60681
+        ],
+        "rotation": [
+          0.44159195,
+          0.2000004,
+          2.4977877
+        ],
+        "scale": 1.59
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5141,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          2624.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5142,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          334.96436,
+          2528.478,
+          128.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          5.4977875
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5143,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -189.40973,
+          2028.047,
+          128.2133
+        ],
+        "rotation": [
+          0.52477914,
+          0.0,
+          0.6146022
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5144,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -495.32944,
+          1160.1002,
+          128.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          5.4977875
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5145,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -442.02548,
+          1589.5312,
+          -53.043037
+        ],
+        "rotation": [
+          0.041592598,
+          0.0,
+          5.4977875
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5146,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -313.4613,
+          2194.9229,
+          -6.3193455
+        ],
+        "rotation": [
+          3.824779,
+          0.0,
+          5.4977875
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5147,
+        "id": "BM_IC_med_yellow",
+        "temporary": true,
+        "translation": [
+          2559.1997,
+          -1327.2981,
+          54.490322
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5148,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -410.17477,
+          602.91504,
+          121.195984
+        ],
+        "rotation": [
+          2.341593,
+          0.1999999,
+          5.0809727
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5149,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          792.33594,
+          1090.2855,
+          1.6952677
+        ],
+        "rotation": [
+          1.1999989,
+          0.10000048,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5150,
+        "id": "Furn_De_Firepit_F_01_400",
+        "temporary": true,
+        "translation": [
+          934.4411,
+          1317.7029,
+          -66.24501
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5151,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          935.25665,
+          1316.168,
+          -82.44387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5152,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          868.38214,
+          1089.1124,
+          -168.67033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5153,
+        "id": "light_sconce10_256",
+        "temporary": true,
+        "translation": [
+          -181.61922,
+          1220.473,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5154,
+        "id": "BM_IC_med_green_02",
+        "temporary": true,
+        "translation": [
+          2423.8665,
+          2038.276,
+          25.323185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5155,
+        "id": "BM_IC_med_green_02",
+        "temporary": true,
+        "translation": [
+          196.2468,
+          2077.3225,
+          86.51144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5156,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          347.7093,
+          1122.7474,
+          128.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          4.5977874
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5157,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          341.1899,
+          608.06494,
+          128.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          6.180973
+        ],
+        "scale": 1.9900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5158,
+        "id": "light_sconce10_128",
+        "temporary": true,
+        "translation": [
+          344.5912,
+          1271.059,
+          -107.995674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5159,
+        "id": "furn_com_pm_stool_02",
+        "temporary": true,
+        "translation": [
+          583.2046,
+          1462.6576,
+          -193.78958
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5160,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          274.69653,
+          1385.1464,
+          -174.84155
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5161,
+        "id": "furn_com_rm_table_03",
+        "temporary": true,
+        "translation": [
+          380.02966,
+          1433.5098,
+          -183.52087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5162,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          393.1173,
+          1676.8866,
+          -182.59886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5163,
+        "id": "furn_rug_whitewolf",
+        "temporary": true,
+        "translation": [
+          385.68152,
+          1435.6135,
+          -153.76674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5164,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          375.7755,
+          1434.9183,
+          -206.79431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5165,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          520.4197,
+          1650.3401,
+          -198.63315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5166,
+        "id": "BM_IC_room02_entrance",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          -2432.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5167,
+        "id": "BM_IC_room02_inner",
+        "temporary": true,
+        "translation": [
+          0.0,
+          2176.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5168,
+        "id": "BM_IC_room02_corner",
+        "temporary": true,
+        "translation": [
+          768.0,
+          1408.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5169,
+        "id": "BM_IC_room02_entrance",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          2176.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5170,
+        "id": "BM_IC_type02_exit_01",
+        "temporary": true,
+        "translation": [
+          2048.0,
+          2176.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5171,
+        "id": "light_sconce10_256",
+        "temporary": true,
+        "translation": [
+          419.6396,
+          1740.1804,
+          -124.29978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5172,
+        "id": "BM_KA_glo_dark",
+        "temporary": true,
+        "translation": [
+          551.2902,
+          1533.0204,
+          -652.7543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5173,
+        "id": "BM_KA_glo_dark",
+        "temporary": true,
+        "translation": [
+          680.6548,
+          1491.4374,
+          550.0197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5174,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          470.86194,
+          1559.5388,
+          233.5169
+        ],
+        "rotation": [
+          0.04159209,
+          0.0,
+          0.8977878
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5175,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          576.4964,
+          2201.4482,
+          331.08615
+        ],
+        "rotation": [
+          4.4247785,
+          2.9831867,
+          4.9809732
+        ],
+        "scale": 1.48
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5176,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          1392.957,
+          2435.0105,
+          54.309097
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          2.6977878
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5177,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          499.94324,
+          1681.0125,
+          298.73203
+        ],
+        "rotation": [
+          0.04159209,
+          0.0,
+          3.5977879
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5178,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          956.72394,
+          1191.2484,
+          128.0
+        ],
+        "rotation": [
+          0.44159243,
+          0.0,
+          0.79778767
+        ],
+        "scale": 1.59
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5179,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          598.99774,
+          1083.654,
+          128.0
+        ],
+        "rotation": [
+          0.44159243,
+          0.0,
+          2.7977872
+        ],
+        "scale": 1.59
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5180,
+        "id": "BM_IC_stalag_01",
+        "temporary": true,
+        "translation": [
+          -33.7732,
+          624.1302,
+          30.478704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.983186
+        ],
+        "scale": 1.0200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5181,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          300.50906,
+          1662.3793,
+          258.90933
+        ],
+        "rotation": [
+          0.44159243,
+          0.0,
+          6.080972
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5182,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          82.49586,
+          1723.1847,
+          303.38974
+        ],
+        "rotation": [
+          5.824777,
+          1.300001,
+          6.080972
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5183,
+        "id": "BM_IC_stalag_01",
+        "temporary": true,
+        "translation": [
+          1510.4127,
+          2175.316,
+          32.229435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5184,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          631.684,
+          1895.5647,
+          128.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          2.6977878
+        ],
+        "scale": 1.59
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5185,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          1308.1326,
+          1915.9122,
+          54.309097
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          2.6977878
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5186,
+        "id": "BM_IC_straight_long",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5187,
+        "id": "BM_IC_room02_entrance",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1152.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5188,
+        "id": "BM_IC_room02_entrance",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -1408.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5189,
+        "id": "BM_IC_room02_corner",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -3200.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5190,
+        "id": "BM_IC_room02_center_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -2176.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5191,
+        "id": "BM_IC_room02_corner",
+        "temporary": true,
+        "translation": [
+          -768.0,
+          -1664.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5192,
+        "id": "BM_IC_turn",
+        "temporary": true,
+        "translation": [
+          2560.0,
+          -1920.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5193,
+        "id": "BM_IC_room02_corner",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -1664.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5194,
+        "id": "BM_IC_room02_entrance",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          -2432.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5195,
+        "id": "BM_IC_room02_center_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -2176.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5196,
+        "id": "BM_IC_turn",
+        "temporary": true,
+        "translation": [
+          -2560.0,
+          -2944.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5197,
+        "id": "BM_IC_end",
+        "temporary": true,
+        "translation": [
+          2560.0,
+          -896.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5198,
+        "id": "BM_IC_stalag_01",
+        "temporary": true,
+        "translation": [
+          -11.438091,
+          -728.53485,
+          36.59236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2371674
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5199,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          -631.6483,
+          -2482.7043,
+          33.25979
+        ],
+        "rotation": [
+          5.4539824,
+          2.2000015,
+          2.1707966
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5200,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          557.0615,
+          -3365.4348,
+          110.91917
+        ],
+        "rotation": [
+          6.1539817,
+          4.583185,
+          3.470796
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5201,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          -1190.4366,
+          -2663.5332,
+          3.8103018
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.11
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5202,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          806.02527,
+          -3508.2185,
+          37.541763
+        ],
+        "rotation": [
+          3.0831852,
+          0.0,
+          1.0999998
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5203,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -464.73755,
+          -2091.0237,
+          -25.413567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5204,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          -1.608417,
+          -2103.0757,
+          85.72078
+        ],
+        "rotation": [
+          1.9707962,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5205,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          516.5712,
+          -2659.7988,
+          110.91917
+        ],
+        "rotation": [
+          1.1707959,
+          4.883185,
+          3.470796
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5206,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          911.7076,
+          -3213.977,
+          37.541763
+        ],
+        "rotation": [
+          5.9663715,
+          6.1831856,
+          4.9831867
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5207,
+        "id": "BM_IC_stalag_01",
+        "temporary": true,
+        "translation": [
+          -1557.5411,
+          -2442.7847,
+          26.4238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5208,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          551.89325,
+          -2169.3486,
+          37.541763
+        ],
+        "rotation": [
+          0.3,
+          0.0,
+          2.7999997
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5209,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          1364.41,
+          -2673.5916,
+          37.541763
+        ],
+        "rotation": [
+          1.4901161e-08,
+          0.0,
+          1.5999998
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5210,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          773.7738,
+          -1530.5642,
+          322.603
+        ],
+        "rotation": [
+          6.2663727,
+          6.0831857,
+          5.583185
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5211,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          1082.3505,
+          -2944.5684,
+          37.541763
+        ],
+        "rotation": [
+          2.9831862,
+          6.0831857,
+          5.883186
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5212,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          1180.2047,
+          -2021.8828,
+          172.46313
+        ],
+        "rotation": [
+          2.9831862,
+          6.0831857,
+          4.5831866
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5213,
+        "id": "BM_IC_stalag_01",
+        "temporary": true,
+        "translation": [
+          1518.2323,
+          -2414.107,
+          26.4238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6539817
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5214,
+        "id": "BM_IC_stalag_01",
+        "temporary": true,
+        "translation": [
+          -24.79916,
+          -863.86115,
+          26.4238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1539822
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5215,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          1041.0665,
+          -1695.1062,
+          172.46313
+        ],
+        "rotation": [
+          2.5831864,
+          6.0831857,
+          0.5000004
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5216,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -2941.4119,
+          -3182.887,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          0.6000003
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5217,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          489.43372,
+          -1226.2151,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          4.783186
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5218,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          331.3968,
+          -1037.9426,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          0.5000004
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5219,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          309.55035,
+          57.583015,
+          -159.05113
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          0.80000246
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5220,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -955.1512,
+          -1310.5146,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          4.9831867
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5221,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -1152.0663,
+          -1692.8469,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          1.1000007
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5222,
+        "id": "BM_IC_type02_exit_03",
+        "temporary": true,
+        "translation": [
+          -2560.0,
+          -3968.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5223,
+        "id": "BM_IC_stalag_01",
+        "temporary": true,
+        "translation": [
+          -2561.6057,
+          -3425.977,
+          23.448029
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5224,
+        "id": "BM_IC_rock_06",
+        "temporary": true,
+        "translation": [
+          -2473.728,
+          -3161.0884,
+          -148.59091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5225,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -1329.1385,
+          -1838.2344,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          3.3000004
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5226,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -2176.3328,
+          -3144.424,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          3.3000004
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5227,
+        "id": "BM_IC_med_yellow",
+        "temporary": true,
+        "translation": [
+          -2584.8892,
+          -4235.0396,
+          111.46044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5228,
+        "id": "BM_IC_med_yellow",
+        "temporary": true,
+        "translation": [
+          -2147.13,
+          -2642.2627,
+          16.158915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5229,
+        "id": "BM_IC_med_yellow",
+        "temporary": true,
+        "translation": [
+          -872.7252,
+          -2288.2153,
+          16.158915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5230,
+        "id": "BM_IC_med_yellow_dark",
+        "temporary": true,
+        "translation": [
+          -5.2474976,
+          -279.18933,
+          -45.690937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5231,
+        "id": "BM_IC_med_yellow",
+        "temporary": true,
+        "translation": [
+          907.9805,
+          -2349.7495,
+          16.158915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5232,
+        "id": "BM_IC_med_yellow",
+        "temporary": true,
+        "translation": [
+          2064.396,
+          -2345.4497,
+          45.482147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5233,
+        "id": "BM_IC_med_yellow",
+        "temporary": true,
+        "translation": [
+          -92.80237,
+          -1683.0126,
+          16.158915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5234,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -496.93765,
+          -1159.705,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          4.7683716e-07
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5235,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -441.9002,
+          -324.451,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          2.9831882
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5236,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          -456.77948,
+          65.07348,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          5.083187
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5237,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          391.83063,
+          -418.75638,
+          131.68576
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          2.7831879
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5238,
+        "id": "BM_IC_rock_04",
+        "temporary": true,
+        "translation": [
+          317.70392,
+          -169.72723,
+          -9.268285
+        ],
+        "rotation": [
+          3.3831873,
+          6.0831857,
+          5.083188
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5239,
+        "id": "BM_IC_stalag_01",
+        "temporary": true,
+        "translation": [
+          8.11055,
+          827.8396,
+          35.517147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5240,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          2536.5305,
+          -1973.4121,
+          -209.08328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7438056
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5241,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          1991.9072,
+          -2314.8184,
+          -261.14795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5242,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          -1240.33,
+          -2344.9773,
+          350.7551
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          3.5415926
+        ],
+        "scale": 1.9100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5243,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          2779.266,
+          -1491.473,
+          -175.36739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5244,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          2493.5972,
+          -824.4326,
+          -231.70383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5561943
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5245,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          -75.26183,
+          -126.89598,
+          235.99315
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          4.697788
+        ],
+        "scale": 1.9100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5246,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          -449.42636,
+          -1470.8164,
+          409.26602
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          5.4977875
+        ],
+        "scale": 1.9100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5247,
+        "id": "BM_IC_rock_08",
+        "temporary": true,
+        "translation": [
+          800.44684,
+          -1822.2892,
+          378.7705
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          2.4977887
+        ],
+        "scale": 1.9100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5248,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1152.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5249,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -1408.0,
+          320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5250,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          960.0,
+          -2688.0,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5251,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          -1152.0,
+          -2496.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5252,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -3086.2993,
+          -4192.831,
+          -20.546753
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5253,
+        "id": "bm_dungeonloot_barrel",
+        "temporary": true,
+        "translation": [
+          2660.2512,
+          -662.52246,
+          -128.03221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5254,
+        "id": "bm_corpseloot_02",
+        "temporary": true,
+        "translation": [
+          2589.5427,
+          -669.15955,
+          -129.21497
+        ],
+        "rotation": [
+          0.4,
+          0.0,
+          4.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5255,
+        "id": "bm_dungeonlloot_chest",
+        "temporary": true,
+        "translation": [
+          738.6446,
+          -3176.8389,
+          -195.26866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5256,
+        "id": "Terrain_BM_ice_07",
+        "temporary": true,
+        "translation": [
+          2614.3271,
+          2208.6514,
+          301.99298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "scale": 0.63000005
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Solstheim, Guarida de Aesliip",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 78
+    },
+    "points": [
+      {
+        "location": [
+          -2575,
+          -4349,
+          -88
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -2576,
+          -4083,
+          -115
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2551,
+          -3861,
+          -155
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2560,
+          -3584,
+          -186
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2525,
+          -3318,
+          -117
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2536,
+          -3072,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2333,
+          -2784,
+          -189
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2201,
+          -2622,
+          -242
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1961,
+          -2499,
+          -179
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1295,
+          -2430,
+          -219
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1008,
+          -2418,
+          -208
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -816,
+          -2312,
+          -204
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -803,
+          -2020,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -728,
+          -1752,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -598,
+          -2283,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -553,
+          -1937,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          -527,
+          -1672,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          -256,
+          -1992,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -226,
+          -1739,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          -226,
+          -1544,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1,
+          -2018,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          0,
+          -1752,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          0,
+          -1536,
+          -216
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          0,
+          -1280,
+          -226
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -5,
+          -997,
+          -178
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -16,
+          -733,
+          -147
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          30,
+          -30,
+          -98
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          18,
+          244,
+          -153
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          23,
+          424,
+          -123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          1024,
+          -226
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          1280,
+          -216
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          1536,
+          -211
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          0,
+          1792,
+          -211
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          72,
+          2048,
+          -198
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          79,
+          2270,
+          -163
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          253,
+          -2020,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          261,
+          -1762,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          256,
+          -1536,
+          -176
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          282,
+          1584,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          286,
+          1792,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          380,
+          2132,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          531,
+          -1965,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          531,
+          -1694,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          516,
+          1524,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          556,
+          2234,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          720,
+          -3064,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          768,
+          -2816,
+          -211
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          807,
+          -2602,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          768,
+          -2304,
+          -193
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          767,
+          -2070,
+          -193
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          806,
+          -1773,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          768,
+          1536,
+          -211
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          829,
+          2218,
+          -211
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1020,
+          -2506,
+          -226
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1024,
+          -2250,
+          -200
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          935,
+          1843,
+          -151
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1029,
+          2034,
+          -208
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1137,
+          2235,
+          -226
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1262,
+          -2430,
+          -219
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1442,
+          -2450,
+          -158
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1547,
+          2157,
+          -151
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1772,
+          -2419,
+          -131
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1807,
+          2154,
+          -174
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2022,
+          2103,
+          -173
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2290,
+          2011,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2570,
+          -1361,
+          -97
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2608,
+          -1063,
+          -91
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -1759,
+          -2476,
+          -184
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1532,
+          -2457,
+          -148
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2080,
+          -2296,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2202,
+          -2176,
+          -106
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2433,
+          -1893,
+          -73
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2533,
+          -1597,
+          -84
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4,
+          -364,
+          -155
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          762,
+          -183
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          982,
+          1565,
+          -137
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1344,
+          2151,
+          -189
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2461,
+          2080,
+          -76
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYfQoAhhAuMGCvNgMwDMMwDMMwDMMwDMPwEqjABLwRS9YvqKX6I2VlCbJLePkoSsmglJkVVlgRpSAAIQAfAJpnsDv80lwyv47BMFze8AWFI5zkCWcdGBQQDAgEBHhLWCfzDjrXWWzvPhWec76heMrEIySOAnHtgdM63C+OZVcWKvd4yPtKotI7/omecY2TOO4BbXz07x7GP1u3hTieFl9dtWm1TFgiP/nIWVYhV73kKZB/pFZuOpFMqBHqJdNPAV6o0bRhKlm6BmAioqrsEBgBQStdDiNe336SfAnx+HsIS9SXprgavrDnzwX7Qy4X/OmGt/W08UbUEZNYtqo+u+CX3Dp9uOw766AfqUEZbINGc/5gH31X/T4zT3/PEQw06vQrL59t7vgn5/R5Uff9+z6twB877bPXYxfBkUvsGvCWnr5/ToZGn5EPcffP0itq4OqEA1I="
+  }
+]

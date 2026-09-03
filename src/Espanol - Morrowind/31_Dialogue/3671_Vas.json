@@ -1,0 +1,308 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Vas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1151827460194137172",
+    "prev_id": "",
+    "next_id": "25529220342888925079",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulyne henim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Daris Adram está muerto. La amenaza aquí en Vas ha acabado.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "daris adram",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25529220342888925079",
+    "prev_id": "1151827460194137172",
+    "next_id": "22452166282146427138",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulyne henim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos que hacer justicia con el inmundo Nigromante Daris Adram, aquí en Vas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Vas",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22452166282146427138",
+    "prev_id": "25529220342888925079",
+    "next_id": "374284271555015373",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulyne henim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vamos a entrar y a luchar juntos contra estos inmundos Nigromantes.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "374284271555015373",
+    "prev_id": "22452166282146427138",
+    "next_id": "24316949269837966",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Desgraciadamente, rompiste las reglas del Gremio de Luchadores y has sido expulsado. Antes has de expiar tus culpas y después podré volver a hablar de ésto contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24316949269837966",
+    "prev_id": "374284271555015373",
+    "next_id": "1795532351938028999",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Ulyne Henim está muerta? ¡Bah! No sé si acusarte de asesinato o de negligencia.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ulyne henim",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nJournal FG_Vas 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1795532351938028999",
+    "prev_id": "24316949269837966",
+    "next_id": "39981564229741736",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Ulyne Henim te solicitó a tí específicamente en cualquier futuro contrato. Te lo haré saber si tenemos alguno.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_Vas",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "39981564229741736",
+    "prev_id": "1795532351938028999",
+    "next_id": "90823152810811864",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Ulyne Henim dió un informe muy positivo, %PCName. Ya que ésto ha aumentado nuestra reputación con los Boyantes Armiger, he decidido compartir el dinero de la gratificación contigo. Toma estos 500 septims.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Vas",
+        "value": {
+          "type": "Integer",
+          "data": 85
+        }
+      }
+    ],
+    "script_text": "Journal FG_Vas 100\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 15\r\nPlayer->AddItem Gold_001 500\r\n\"Ulyne Henim\"->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "90823152810811864",
+    "prev_id": "39981564229741736",
+    "next_id": "4945190022030522086",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Ulyne Henim estaba satisfecha con tu rendimiento. Aquí tienes tu pago de 250 septims basado en las tarifas del gremio.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Vas",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Journal FG_Vas 100\r\nModPCFacRep 5 \"Fighters Guild\"\r\nPlayer->AddItem Gold_001 250\r\nModDisposition 10\r\n\"Ulyne Henim\"->Disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4945190022030522086",
+    "prev_id": "90823152810811864",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Ve a Vas y encuéntrate con la Boyante Armiger Ulyne Henim. Ayúdale a sacar a los Nigromantes fuera de Vas. Vas está lejos al norte, en la Región de Sheogorad. Aquí, lo marcaré en tu mapa. El viaje es largo. Tu mejor opción puede ser coger un barco a Dagon Fel desde Tel Mora. Buena suerte.",
+    "filters": [],
+    "script_text": "Journal FG_Vas 10\r\n\"Ulyne Henim\"->Enable\r\nShowMap Vas"
+  }
+]

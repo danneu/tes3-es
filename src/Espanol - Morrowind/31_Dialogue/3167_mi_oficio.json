@@ -1,0 +1,4286 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mi oficio",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32281390961219948",
+    "prev_id": "",
+    "next_id": "3020161092515718270",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un noble, un líder y un diplomático.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3020161092515718270",
+    "prev_id": "32281390961219948",
+    "next_id": "1138821410253995635",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "arethan mandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un caballero de noche. No es la mejor noche para ser un caballero. Sin caballo, sin título, sin fortaleza.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1138821410253995635",
+    "prev_id": "3020161092515718270",
+    "next_id": "15878199043072027956",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ano vando",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un cazavampiros. Es el trabajo de mi vida como lo fue de mi padre y de su padre antes que él. Persigo a los oscuros dondequiera que puedan esconderse. Con la Luz del Día en mi mano y el Sol Oscuro en mi brazo, les mato, para que no puedan seguir atormentando a la gente inocente de Tamriel. Teme a estas criaturas, extranjero. Destrúyelos si puedes, corre si debes, pero nunca dejes que su enfermedad corra por tus venas, o te encontraré.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15878199043072027956",
+    "prev_id": "1138821410253995635",
+    "next_id": "19669133342977420636",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "movis darys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí soy un estudiante. En la escuela. Quiero aprender a leer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MT_DB_Darys",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19669133342977420636",
+    "prev_id": "15878199043072027956",
+    "next_id": "1453848881103620534",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viras guls",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Soy el Cacique de este nuevo asentamiento en el Feudo Indarys. Arreglo las disputas y hago cumplir la ley mientras estás fuera, %PCName.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1453848881103620534",
+    "prev_id": "19669133342977420636",
+    "next_id": "24515201742951119653",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gashnakh gra-mughol",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy el capataz aquí en Tel Uvirith. Mantengo a raya a los trabajadores y me aseguro de que se haga el trabajo, aunque estos hongos justamente ahora crecen solos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24515201742951119653",
+    "prev_id": "1453848881103620534",
+    "next_id": "8962292681592529570",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bugdul gro-kharbush",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy el capataz aquí en el Feudo Indarys. Mantengo a los trabajadores a raya y me aseguro de que el trabajo se hace.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8962292681592529570",
+    "prev_id": "24515201742951119653",
+    "next_id": "2378330001545615187",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "durbul gro-rush",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy el capataz aquí en el Feudo Rethan. Mantengo a los trabajadores a raya y me aseguro de que el trabajo se hace.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2378330001545615187",
+    "prev_id": "8962292681592529570",
+    "next_id": "4185166362181911073",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulath-pal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy el ashkhan de los Erabenimsun. Eres un tonto si no sabes éso.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4185166362181911073",
+    "prev_id": "2378330001545615187",
+    "next_id": "12955320612668331084",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me gusta alardear, pero mi gente me llama campeón, un noble guerrero de los Ashlanders. Tengo el deber de proteger el honor de la tribu en la paz y en la guerra.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12955320612668331084",
+    "prev_id": "4185166362181911073",
+    "next_id": "3230092652242013708",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me gusta alardear, pero mi gente me llama campeón, un noble guerrero de los Ashlanders. Tengo el deber de proteger el honor de la tribu en la paz y en la guerra.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3230092652242013708",
+    "prev_id": "12955320612668331084",
+    "next_id": "6145179452658613685",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_peakstar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un antepasado no tiene oficio, salvo guardar y dar consejo a sus parientes vivos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6145179452658613685",
+    "prev_id": "3230092652242013708",
+    "next_id": "214491282174127741",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_idrenie nerot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un antepasado no tiene oficio, salvo guardar y dar consejo a sus parientes vivos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "214491282174127741",
+    "prev_id": "6145179452658613685",
+    "next_id": "10223172371692027077",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_hort_ledd",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un antepasado no tiene oficio, salvo guardar y dar consejo a sus parientes vivos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10223172371692027077",
+    "prev_id": "214491282174127741",
+    "next_id": "7664381557911187",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_erur-dan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un antepasado no tiene oficio, salvo guardar y dar consejo a sus parientes vivos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7664381557911187",
+    "prev_id": "10223172371692027077",
+    "next_id": "365223922173330621",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_conoon chodal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un antepasado no tiene oficio, salvo guardar y dar consejo a sus parientes vivos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "365223922173330621",
+    "prev_id": "7664381557911187",
+    "next_id": "2187515789189713839",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_ane teria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un antepasado no tiene oficio, salvo guardar y dar consejo a sus parientes vivos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2187515789189713839",
+    "prev_id": "365223922173330621",
+    "next_id": "244911425291587446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Alchemist Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un alquimista. La alquimia es el proceso de refinar y preservar las propiedades mágicas ocultas en los ingredientes naturales y sobrenaturales. Vendo pociones. También vendo las diversas clases de aparejo alquimista del que hay necesidad para hacer pociones, y compro y vendo ingredientes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Alchemist; Alchemy, Ingredients, Potions"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "244911425291587446",
+    "prev_id": "2187515789189713839",
+    "next_id": "1569290501228623240",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un mercader. Conozco las Ashlands, su gente y sus costumbres. Sé lo que comprarán y venderán, y lo que traerá un buen dinero a los pueblos sedentarios.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1569290501228623240",
+    "prev_id": "244911425291587446",
+    "next_id": "13843287932668429105",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlormar wine-sot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un luchador a sueldo. Aprendí de chaval en el sótano de cada granado bar de Windhelm. Después de que la vida de mi padre fuese reclamada por los elfos de las nieves, tuve que ganarme la vida con ocasionales trabajos de mercenario. Soy bueno con mis puños y mejor con mi hacha. Vine a Vvardenfell una vez fue abierto en busca de algo más de fortuna entre estos condenados elfos oscuros. Ahora mira lo que me ocurrió.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13843287932668429105",
+    "prev_id": "1569290501228623240",
+    "next_id": "177149370184959643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "jobasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Jobasha lee libros, compra libros, vende libros. ¿Qué más puede decir Jobasha? Jobasha sabe un poco de todo. Así que pregunta y quizás Jobasha conteste.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "177149370184959643",
+    "prev_id": "13843287932668429105",
+    "next_id": "20297248862210920786",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "chargen captain",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un Caballero Errante de la Orden de Ebonheart y un emisario Imperial destinado en la Oficina del Censo e Impuestos aquí en Seyda Neen.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20297248862210920786",
+    "prev_id": "177149370184959643",
+    "next_id": "154611115987654903",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiram gadar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un Asesor Especial del Maestro del Gremio Trebonius en temas Dunmer.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "154611115987654903",
+    "prev_id": "20297248862210920786",
+    "next_id": "5848231932482624023",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drinar varyon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy estudiando la alfarería nativa Dunmer. Por favor no me hagas perder más mi tiempo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5848231932482624023",
+    "prev_id": "154611115987654903",
+    "next_id": "2815024382274277457",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ra'gruzgob",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás ciego? Ra'Gruzgob es un Khajiita.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2815024382274277457",
+    "prev_id": "5848231932482624023",
+    "next_id": "29299247321543331428",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "uleni heleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una maga y una miembro del Gremio de Magos. Además de mis demás tareas, enseño Conjuración, Misticismo y Destrucción. No tengo mucha experiencia, pero la sucursal de Sadrith Mora no es un sitio popular debido a la hostilidad de los Telvanni hacia el Gremio de Magos, y estuvieron contentos de tenerme. Ha sido particularmente desagradable para mí, ya que soy una Elfo Oscuro extranjero, criada y educada en el Oeste, y prefiero los modales Occidentales a la fría, agria y árida seriedad de los lugareños.",
+    "filters": [],
+    "script_text": ";Uleni Heleran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29299247321543331428",
+    "prev_id": "2815024382274277457",
+    "next_id": "874119261304511838",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angaredhel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy mago de profesión, un consumado maestro en destrucción y alteración. No obstante, ahora sirvo a mi casa y mi consejo como Prefecto de Hospitalidad de Sadrith Mora. La Casa Telvanni mantiene la Posada Pasarela para el confort y comodidad de los visitantes no miembros y extranjeros de Sadrith Mora. Por tu propia seguridad, a menos que seas simpatizante o pariente de la Casa Telvanni, te pedimos que no vagues por la ciudad sin Papeles de Hospitalidad y que no duermas más que en la Posada Pasarela.",
+    "filters": [],
+    "script_text": ";Angaredhel"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "874119261304511838",
+    "prev_id": "29299247321543331428",
+    "next_id": "1626620931573329528",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He decidido buscar mi vocación en el Templo. Estoy estudiando para ser sacerdote, pero por ahora, sirvo al Templo enseñando lo que sé.",
+    "filters": [],
+    "script_text": ";Ienas Sarandas;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1626620931573329528",
+    "prev_id": "874119261304511838",
+    "next_id": "19728118431907913014",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Oficio? Me temo que no tengo oficio. Tendré que pensar en qué hacer.",
+    "filters": [],
+    "script_text": ";Ienas Sarandas;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19728118431907913014",
+    "prev_id": "1626620931573329528",
+    "next_id": "9014315391309116475",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Oficio? No tengo oficio. Soy un hombre de recursos. No necesito trabajar como un plebeyo.",
+    "filters": [],
+    "script_text": ";Ienas Sarandas;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9014315391309116475",
+    "prev_id": "19728118431907913014",
+    "next_id": "5268450246311318",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy ropera. Hago ropas y las vendo. Por supuesto, hago ropas con estilo y distinción. Mis clientes son distinguidos nobles, mercaderes o plebeyos con un gusto excepcional... y recursos financieros.",
+    "filters": [],
+    "script_text": ";Bivale Teneran: Clothier [Expensive clothes];"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5268450246311318",
+    "prev_id": "9014315391309116475",
+    "next_id": "2188125431254631007",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy lo que el Templo llama cruzado. Los cruzados son guerreros que sirven al Tribunal, aunque ahora cualquier guerrero pesadamente protegido con una causa auto-proclamada se llama a sí mismo cruzado. Mi causa personal es perseguir y encontrar nigromantes y brujas, ladrones, asesinos, bandidos, herejes y demás maleantes. Soy el comandante de la Orden de los Vigías de los Ordenanzas aquí en Vivec.",
+    "filters": [],
+    "script_text": ";Elam Andas"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2188125431254631007",
+    "prev_id": "5268450246311318",
+    "next_id": "20065179953201310761",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un guerrero de profesión, y un oficial por entrenamiento. Serví a las Legiones, y sé cómo dirigir una guarnición. Sé cómo luchar, y sé como liderar hombres. El Maestro Aryon es un pensador muy original, y le ayudo a mantener los pies en el suelo.",
+    "filters": [],
+    "script_text": ";Turedus Talanian"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20065179953201310761",
+    "prev_id": "2188125431254631007",
+    "next_id": "31665155052973218297",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "j'dhannar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "J'Dhannar no tiene oficio. J'Dhannar tuvo una vez un oficio. Antes del azúcar. J'Dhannar lo recuerda. Todo era diferente antes del azúcar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31665155052973218297",
+    "prev_id": "20065179953201310761",
+    "next_id": "2231726666105944934",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "j'dhannar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Oficio? J'Dhannar no tiene oficio. J'Dhannar tiene azúcar. ¿Para qué quiere J'Dhannar un oficio? Vete y deja a J'Dhannar en paz.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2231726666105944934",
+    "prev_id": "31665155052973218297",
+    "next_id": "1275611663853815986",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, bien, sí, Ahnassi tiene que contártelo, Ahnassi es una monje, sí, pero quizás Ahnassi es más una gentil ladrona que una monje. Ahnassi coge cosas, sí, pero algunas no le gustan. Ahnassi no derrama sangre. No arma. No lucha. Ahnassi va y viene y no le ven. Pero %PCName es Khajiita, así que %PCName lo entiende. ¿Una cosa es preciosa, pero no está protegida? Éso es estúpido. Y si Ahnassi coge esta cosa, es culpa del estúpido, no de Ahnassi. ¿Verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 30; PC = Khajiit"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1275611663853815986",
+    "prev_id": "2231726666105944934",
+    "next_id": "415928789600514342",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, bien, sí, Ahnassi tiene que contarte, Ahnassi es una monje, sí, pero quizás Ahnassi es más una gentil ladrona que una monje. Ahnassi coge cosas, sí, pero no como los demás. Ahnassi no derrama sangre. No usa armas. No lucha. Ahnassi va y viene sin ser vista. No es fácil de explicar a los sin-garras. Si una cosa es valiosa y no está protegida, menuda tontería. Y si Ahnassi coge esa cosa, la culpa es del tonto, no de Ahnassi. Esa es la costumbre de mi pueblo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "415928789600514342",
+    "prev_id": "1275611663853815986",
+    "next_id": "773225812415418147",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi es una monje. En mente y espíritu, Ahnassi es una estudiante de los misterios ocultos, del mundo que no se ve. En cuerpo, Ahnassi es una estudiante de las ancestrales artes marciales, el estilo 'Lluvia-de-Arena' de mi hogar. Cuando Ahnassi tiene que defenderse, Ahnassi prefiere las garras y no lleva armadura, porque lo que Ahnassi no tiene, Ahnassi no puede perder.",
+    "filters": [],
+    "script_text": ";Ahnassi"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "773225812415418147",
+    "prev_id": "415928789600514342",
+    "next_id": "496627295199233926",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "beldrose dralor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy el tesorero de la Casa Redoran. Estoy muy ocupado. Así que, si me permites volver al trabajo...",
+    "filters": [],
+    "script_text": ";Beldrose Dralor;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "496627295199233926",
+    "prev_id": "773225812415418147",
+    "next_id": "25801247022820415156",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mabrigash",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos las brujas-guerreras Ashlander, mujeres que desafían las reglas de comportamiento del hombre para las mujeres, dominando las armas de guerra del hombre y las poderosas magias del hechicero. Los hombres cobardes lloriquean cuando robamos sus esencias vitales para alimentar nuestros oscuros propósitos. Pero los hombres son tontos y cobardes. Sólo las mujeres pueden comprender los secretos de la serpiente fantasma y sus misterios ocultos que hacen temblar como mozuelas a los hombres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25801247022820415156",
+    "prev_id": "496627295199233926",
+    "next_id": "1445032539291688358",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un Boyante Armiger, miembro de una pequeña orden militar del Templo del Tribunal, dedicada a y a satisfacer en exclusiva a Lord Vivec. Nos inspiramos en el heróico espíritu de exploración y aventura de Lord Vivec, y emulamos su maestría en las variadas artes del combate personal, caballeresca cortesía y sutil verso. Servimos al  Templo como campeones y caballeros errantes, y somos rivales amistosos de los más solemnes Ordenanzas en nuestro dedicado servicio a Lord Vivec y al  Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1445032539291688358",
+    "prev_id": "25801247022820415156",
+    "next_id": "2333116703245499433",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Witch",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una bruja. Me he comprometido por juramento y por escrito al servicio de un lord Daedra, y a cambio he recibido dones de conocimiento y poder. El Templo llama a mis patrónes los malos Daedra, y quizás no son muy agradables... pero supongo que yo tampoco soy muy agradable. Si eres curioso y no tienes miedo, puedo contarte un poco sobre los malos Daedra y las invocaciones Daédricas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Witch; Daedra, Necromancy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2333116703245499433",
+    "prev_id": "1445032539291688358",
+    "next_id": "71702502350715343",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Wise Woman Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una mujer sabia. Soy consejera de mi tribu Ashlander, guardiana del secreto conocimiento, guía espiritual y vidente del mundo no visto. Puedo hablarte de los antepasados y de las costumbres Ashlander.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Wise Woman; Ashlander customs, ancestors"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "71702502350715343",
+    "prev_id": "2333116703245499433",
+    "next_id": "2025920237158899747",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Wise Woman",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una mujer sabia. Soy consejera de mi tribu Ashlander, guardiana del secreto conocimiento, guía espiritual y vidente del mundo no visto. Puedo hablarte de los antepasados y de las costumbres Ashlander.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Wise Woman; Ashlander customs, ancestors"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2025920237158899747",
+    "prev_id": "71702502350715343",
+    "next_id": "311292777396029520",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Warlock",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un brujo. Me he comprometido por juramento y por escrito al servicio de un lord Daedra, y a cambio he recibido dones de conocimiento y poder. El Templo llama a mis patrónes los malos Daedra, y quizás no son muy agradables... pero supongo que yo tampoco soy muy agradable. Si eres curioso y no tienes miedo, puedo contarte un poco sobre los malos Daedra y las invocaciones Daédricas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Warlock; Daedra, Necromancy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "311292777396029520",
+    "prev_id": "2025920237158899747",
+    "next_id": "2886821057755215064",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un mercader, un comerciante en general. Compro y vendo un poco de todo; armas, armaduras, ropas, libros, objetos diversos de todo tipo. Echa un vistazo; hazme saber lo que quieres. O si tienes cosas que te gustaría vender, déjame que les eche una ojeada y te daré un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2886821057755215064",
+    "prev_id": "311292777396029520",
+    "next_id": "2994039581074732093",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un mercader, un comerciante en general. Viajo en busca de oportunidades para ganar un beneficio. No estoy haciendo ninguna transacción en este momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2994039581074732093",
+    "prev_id": "2886821057755215064",
+    "next_id": "16121119831397932765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Smith",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un herrero. Hago, vendo y reparo armas y armaduras. Puedo hablarte de los estilos de armadura y los tipos de armas básicos. También puedo hablarte de cómo cuidar las armas deterioradas y las armadura estropeadas, y venderte las herramientas de armero de las que tengas necesidad. También reparo armas y armaduras por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Smith; Repair Weapons and Armor; basic weapon and armor descriptions"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16121119831397932765",
+    "prev_id": "2994039581074732093",
+    "next_id": "20142100453154224194",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un esclavo, sera. Sirvo a mi dueño y señor como me ordena. Limpio, preparo la comida, me ocupo de encargos, hago la compra y otras labores demasiado pesadas o vanales para mi señor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Slave; prepared food, ingredients, garments, cash, fish"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20142100453154224194",
+    "prev_id": "16121119831397932765",
+    "next_id": "13304256102562717893",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sharpshooter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un tirador de primera. Me gano la vida como mercenario, trabajando con contratos de poco tiempo como guardia de caravanas o escolta de expediciones, o con contratos de más tiempo con nobles o comerciantes. Domino las diversas armas de tirador y puedo entrenarte en su uso, por un módico precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sharpshooter; like Archer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13304256102562717893",
+    "prev_id": "20142100453154224194",
+    "next_id": "15648313093151222157",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una sabia. Soy una mujer de amplios conocimientos y gustos cosmopolitas, una mujer viajada, educada, refinada en modales, capaz de conversar sobre varios temas con autoridad, y una mujer siempre preparada para defender su honor y el honor de mis compañeros. En resumen, ves ante tí a una señora. Puedo disertar sobre historia, dialogar, lenguaje y costumbres. Y, por un precio, ofrezco entrenamiento que te permitirá compartir unas cuantas de mis muchas virtudes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Savant; FEMALE; History, Speechcraft, Language and Usage in Modern Morrowind"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15648313093151222157",
+    "prev_id": "13304256102562717893",
+    "next_id": "4581257102921030376",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una sabia. Soy una mujer de amplios conocimientos y gustos cosmopolitas, una mujer viajada, educada, refinada en modales, capaz de conversar sobre varios temas con autoridad, y una mujer siempre preparada para defender su honor y el honor de mis compañeros. En resumen, ves ante tí a una señora. Puedo disertar sobre historia, dialogar, lenguaje y costumbres. Y, por un precio, ofrezco entrenamiento que te permitirá compartir unas cuantas de mis muchas virtudes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Savant; FEMALE; History, Speechcraft, Language and Usage in Modern Morrowind"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4581257102921030376",
+    "prev_id": "15648313093151222157",
+    "next_id": "1130113111152019012",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un sabio. Soy un hombre de amplios conocimientos y gustos cosmopolitas, un hombre viajado, educado, refinado en modales, capaz de conversar sobre varios temas con autoridad, y un hombre siempre preparado para defender su honor y el honor de mis compañeros. En resumen, ves ante tí a un señor. Puedo disertar sobre historia, dialogar, lenguaje y costumbres. Y, por un precio, ofrezco entrenamiento que te permitirá compartir unas cuantas de mis muchas virtudes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Savant; MALE; History, Speechcraft, Language and Usage in Modern Morrowind"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1130113111152019012",
+    "prev_id": "4581257102921030376",
+    "next_id": "20176256091647614653",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un sabio. Soy un hombre de amplios conocimientos y gustos cosmopolitas, un hombre viajado, educado, refinado en modales, capaz de conversar sobre varios temas con autoridad, y un hombre siempre preparado para defender su honor y el honor de mis compañeros. En resumen, ves ante tí a un señor. Puedo disertar sobre historia, dialogar, lenguaje y costumbres. Y, por un precio, ofrezco entrenamiento que te permitirá compartir unas cuantas de mis muchas virtudes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Savant; MALE; History, Speechcraft, Language and Usage in Modern Morrowind"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20176256091647614653",
+    "prev_id": "1130113111152019012",
+    "next_id": "1520227141216505511",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un cantinero. Tengo comida para vender y camas para huéspedes. También conozco a la vecindad y puedo compartir contigo el saber local, o, si lo prefieres, Puedo hablarte de las tradiciones de Morrowind. También suelo oír los ultimos rumores y estaré encantado de compartirlos contigo en el espíritu de la camaradería.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Publican; pub food, sleeping"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1520227141216505511",
+    "prev_id": "20176256091647614653",
+    "next_id": "1871324701711131657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un sacerdote del Templo del Tribunal, un intercesor entre Almsivi y sus adoradores. guardián del templo y los santuarios, y consejero y educador para los fieles y seglares. Puedo hablarte del Templo, los Daedra, los santos y los antepasados. Puedo darte explicaciones sobre las peregrinaciones y por qué odiamos la necromancia. También puedo contarte algo acerca de otros cultos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Priest; Cults, Shrines [Temple], Healing, Cure Disease shrines"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1871324701711131657",
+    "prev_id": "1520227141216505511",
+    "next_id": "11209101542039813788",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un sacerdote del Templo del Tribunal, un intercesor entre Almsivi y sus adoradores. guardián del templo y los santuarios, y consejero y educador para los fieles y seglares. Puedo hablarte del Templo, los Daedra, los santos y los antepasados. Puedo darte explicaciones sobre las peregrinaciones y por qué odiamos la necromancia. También puedo contarte algo acerca de otros cultos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Priest; Cults, Shrines [Temple], Healing, Cure Disease shrines"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11209101542039813788",
+    "prev_id": "1871324701711131657",
+    "next_id": "13359113832886519395",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un sacerdote del culto Imperial. Mi papel es interceder ante los dioses en nombre de los miembros de nuestro culto. El culto Imperial proporciona ciertos benecifios a sus miembros en nuestros santuarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Priest; Cults, Shrines [Imperial Cult], Healing, Cure Disease shrines"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13359113832886519395",
+    "prev_id": "11209101542039813788",
+    "next_id": "127951644317627001",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un sacerdote del culto Imperial. Mi papel es interceder ante los dioses en nombre de los miembros de nuestro culto. El culto Imperial proporciona ciertos benecifios a sus miembros en nuestros santuarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Priest; Cults, Shrines [Imperial Cult], Healing, Cure Disease shrines"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "127951644317627001",
+    "prev_id": "13359113832886519395",
+    "next_id": "2429314052843725690",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pawnbroker",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un prestamista. Compro tus mercancías, dándote dinero a cuenta, y si, en una fecha posterior, deseas recuperar tus mercancías, sólo tienes que pagarme lo que valen, con un pequeño recargo, por supuesto, por mi tiempo y las molestias. También vendo cosas, a veces usadas y desgastadas, otras veces casi nuevas, y todo por una fracción de lo que costarían si las comprases en cualquier otro lugar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pawnbroker;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2429314052843725690",
+    "prev_id": "127951644317627001",
+    "next_id": "2410579041563322466",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un mendigo, uno de los más humildes. Me gano la vida en el mundo lo mejor que puedo, trabajando en los campos, cocinas y fábricas de los lords de Gran Casa. Cuando los tiempos son buenos, vivo bastante bien con mi propio trabajo. Cuando los tiempos son difíciles, vivo gracias a la generosidad del clan, y la caridad y buenas obras del Templo. No soy un pedigüeño maleducado; todos somos educados en el Templo, gratis, y puede que te enseñe algo de las tradiciones de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pauper; Dunmer; MAKE SURE THIS TOPIC IS ABOVE THE GENERIC IMPERIAL PAUPER; Common Sense Morrowind, Local Info"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2410579041563322466",
+    "prev_id": "2429314052843725690",
+    "next_id": "576816868189709539",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un mendigo, uno de los más humildes. Me gano la vida en el mundo lo mejor que puedo, trabajando en los campos, cocinas y fábricas de lords y comerciantes. Cuando los tiempos son buenos, vivo lo suficientemente bien con mi propio trabajo. Cuando los tiempos son difíciles, estoy a espensas de la caridad de los nobles y los comerciantes acaudalados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pauper; Common Sense Morrowind, Local Info"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "576816868189709539",
+    "prev_id": "2410579041563322466",
+    "next_id": "28174217073020031061",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un noble de la Gran Casa Redoran. Es mi solemne deber y honor servir a mi casa y clan como líder y protector de sus antiguos derechos. En las antiguas tradiciones marciales de la Casa Redoran, soy un caballero y campeón del clan. Me ocupo del bienestar e influencia de nuestra casa, y pugno por lograr honor y gloria para mi mismo, mis simpatizantes y mis humildes parientes. Sirvo al deleite del Clan y el Templo, ofreciendo tales trabajos públicos y servicios como corresponde a mi posición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble; Redoran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28174217073020031061",
+    "prev_id": "576816868189709539",
+    "next_id": "2821514075163899792",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un noble de la Gran Casa Hlaalu. Es mi privilegio y placer servir a mi casa y clan como un líder y protector de sus antiguas prerrogativas. En las grandes tradiciones mercantiles de la Casa Hlaalu, soy un príncipe mercante. Me preocupo de la riqueza e influencia de nuestra casa y me afano por conseguir beneficio y riqueza para mí, mis simpatizantes y mis humildes clientes y parientes. Sirvo al placer del Clan y el Consejo, realizando tales trabajos y servicios públicos como corresponde a mi posición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble; Hlaalu"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2821514075163899792",
+    "prev_id": "28174217073020031061",
+    "next_id": "1917531930326768520",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un noble de la Gran Casa Telvanni. Regento mis tierras y a mis parientes por derecho superior de juicio, voluntad, riqueza y sabiduría. En las arcanas tradiciones de la Casa Telvanni, soy mago, experto en todas las artes de guerra y poder. Con mi propio arte y mando, traigo prosperidad y poder a mi torre, honor a mi casa y seguridad a mis parientes y simpatizantes. Mientras nadie se atreva a desafiar mi maestría hechicera, garantizaré la salud, riqueza y seguridad de mi casa y su gente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble; Telvanni"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1917531930326768520",
+    "prev_id": "2821514075163899792",
+    "next_id": "35477060943224856",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un noble, elevado por nacimiento y distinción a los rangos más altos de la sociedad Imperial. No tengo oficio, como tal, aunque puede que maneje varios asuntos, recoja raros tesoros de belleza y refinamiento. Y si tales cosas son valiosas, no hay nada malo en ello. Mi alto estatus conlleva responsabilidades, claro. Debo servir al mando del Emperador y los Consejos, dando consejo y apoyo, y, cuando el deber me llama, usando mis hechizos y mi espada para proteger al vulgo del Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble; generic [Imperial]; make sure more specific Great House noble topics are above this one"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "35477060943224856",
+    "prev_id": "1917531930326768520",
+    "next_id": "1286514468136024045",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Abaelun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un minero de diamantes. Es un trabajo duro. La roca es resistente y las horas largas. Pero se paga bien.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1286514468136024045",
+    "prev_id": "35477060943224856",
+    "next_id": "2964826611797616811",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Dissapla",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un minero de vidrio en bruto. Los depósitos de vidrio en bruto aquí en Vvardenfell son los más ricos del mundo. La matriz es una piedra muy dura, y separar el vidrio en bruto de la matriz es un trabajo duro. Duro, honesto trabajo que se paga bien.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2964826611797616811",
+    "prev_id": "1286514468136024045",
+    "next_id": "1355828498253169950",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Cavernas Dunirai",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un minero de vidrio en bruto. Los depósitos de vidrio en bruto aquí en Vvardenfell son los más ricos del mundo. La matriz es una piedra muy dura, y separar el vidrio en bruto de la matriz es un trabajo duro. Duro, honesto trabajo que se paga bien.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1355828498253169950",
+    "prev_id": "2964826611797616811",
+    "next_id": "62574413954430380",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina Halit",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un minero de vidrio en bruto. Los depósitos de vidrio en bruto aquí en Vvardenfell son los más ricos del mundo. La matriz es una piedra muy dura, y separar el vidrio en bruto de la matriz es un trabajo duro. Duro, honesto trabajo que se paga bien.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "62574413954430380",
+    "prev_id": "1355828498253169950",
+    "next_id": "916825278115188599",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Yassu",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un minero de vidrio en bruto. Los depósitos de vidrio en bruto aquí en Vvardenfell son los más ricos del mundo. La matriz es una piedra muy dura, y separar el vidrio en bruto de la matriz es un trabajo duro. Duro, honesto trabajo que se paga bien.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "916825278115188599",
+    "prev_id": "62574413954430380",
+    "next_id": "3007129147148118394",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Yanemus",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un minero de ebano. Éste es un trabajo peligroso. Y nosotros somos mineros peligrosos. No toques nuestro ebano.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3007129147148118394",
+    "prev_id": "916825278115188599",
+    "next_id": "7904141651723131517",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Elith-Pal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un minero de ebano. Los depósitos de ebano en bruto aquí en Vvardenfell son los más ricos del mundo. La matriz es una piedra muy dura, y separar el ebano de la matriz es un trabajo duro. Trabajo duro y honesto que se paga bien.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7904141651723131517",
+    "prev_id": "3007129147148118394",
+    "next_id": "3733319221431918956",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina Sudanit",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un minero de ebano. Los depósitos de ebano en bruto aquí en Vvardenfell son los más ricos del mundo. La matriz es una piedra muy dura, y separar el ebano de la matriz es un trabajo duro. Trabajo duro y honesto que se paga bien.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3733319221431918956",
+    "prev_id": "7904141651723131517",
+    "next_id": "2406622006460811801",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un minero de ebano. Los depósitos de ebano en bruto aquí en Vvardenfell son los más ricos del mundo. La matriz es una piedra muy dura, y separar el ebano de la matriz es un trabajo duro. Trabajo duro y honesto que se paga bien.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2406622006460811801",
+    "prev_id": "3733319221431918956",
+    "next_id": "159451672364091140",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy minero. Normalmente aquí en Vvardenfell, ser un minero significa que lo eres en una mina de huevos. La cecina de scrib y la jalea de scrib, el huevo de kwama y la saliva de kwama son la base de nuestra economía. Sí, hay recursos más valiosos en minas - ebano en bruto, vidrio en bruto, cerumen de dreugh, piel de daedra, corazón de daedra, diamante, sales de ceniza, y muchos más - y es un buen trabajo también. Pero son los mineros de huevos los que alimentan Morrowind y dan dinero en todo el Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Mina de Yanemus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Mina de Elith-Pal",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Mina Sudanit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Cavernas Mausur",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Mina de Caldera",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Mina de Abaelun",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Miner; egg mines ecology"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "159451672364091140",
+    "prev_id": "2406622006460811801",
+    "next_id": "11638305851015431769",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Master-at-Arms",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un maestro de armas. Soy un experto en todos los tipos de armas básicas de mano: espadas largas, espadas cortas, hachas, armas contundentes y lanzas. Te entrenaré con armas por un módico precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Master-at-Arms; Long Blade, Short Blade, Blunt Weapon, Axe, Spear, weapon types"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11638305851015431769",
+    "prev_id": "159451672364091140",
+    "next_id": "194561953254467711",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un cazador. Me muevo por las ashlands y páramos, cazando para obtener comida y pieles. Conozco las criaturas nativas de Vvardenfell, y sé cómo evitar a las criaturas enfermas y las criaturas infestadas, pues son nausebundas y carecen de valor, y son mortales para el cazador descuidado. Conozco las Ashlands y las Grazelands, la Costa de Azura y Molag Amur, y puedo contarte lo que quieras de estos lugares.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hunter; Ashlands geography"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "194561953254467711",
+    "prev_id": "11638305851015431769",
+    "next_id": "2250287161308813421",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuundir",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un pastor de netchs. Éso es, cuando estoy trabajando. En este momento no estoy trabajando. Y me va bien.",
+    "filters": [],
+    "script_text": ";Herder; ashlands ecology"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2250287161308813421",
+    "prev_id": "194561953254467711",
+    "next_id": "1428396422915429968",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Glonagoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un pastor de netchs. Éso es, cuando estoy trabajando. En este momento no estoy trabajando. Y me va bien.",
+    "filters": [],
+    "script_text": ";Herder; ashlands ecology"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1428396422915429968",
+    "prev_id": "2250287161308813421",
+    "next_id": "10079307951849920378",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frinnius Posuceius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un pastor de netchs. Son muchas horas, pero el trabajo es fácil. Sólo evitar que se pierdan.",
+    "filters": [],
+    "script_text": ";Herder; ashlands ecology"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10079307951849920378",
+    "prev_id": "1428396422915429968",
+    "next_id": "1805135322309725481",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fevasa saryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un pastor de netchs. Son muchas horas, pero el trabajo es fácil. Sólo evitar que se pierdan.",
+    "filters": [],
+    "script_text": ";Herder; ashlands ecology"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1805135322309725481",
+    "prev_id": "10079307951849920378",
+    "next_id": "2293815005305422806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "irvama othrelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un pastor de netchs. Son muchas horas, pero el trabajo es fácil. Sólo evitar que se pierdan.",
+    "filters": [],
+    "script_text": ";Herder; ashlands ecology"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2293815005305422806",
+    "prev_id": "1805135322309725481",
+    "next_id": "11700302876608592",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Herder",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un pastor. Vigilo los rebaños de guars y shalks de la tribu. Sacrifico a los guars y shalks y conservo su carne para alimentar a la tribu. Curto las pieles de guar,   and preserve their meats to feed the tribe. I tan the guar hides, transformo la resina de shalk y sazono los caparazones de shalk. Entonces los artesanos de la tribu toman estas cosas y hacen las cosas que necesitamos y las que vendemos a mercaderes y a otras tribus.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Herder; ashlands ecology"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11700302876608592",
+    "prev_id": "2293815005305422806",
+    "next_id": "63852583145327472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Farmer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un granjero. cultivo cosechas y crío animales para conseguir comida, y hago acopio de productos animales y productos vegetales de la tierra para uso propio o para venderlos en los mercados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Farmer; animal products and vegetable products;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "63852583145327472",
+    "prev_id": "11700302876608592",
+    "next_id": "3133119631255022877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enforcer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un forzador. Hay reglas. El jefe hace las reglas. Yo hago que se cumplan. Si rompes las reglas no consigues vivir una larga y productiva vida. Así que no rompas las reglas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Enforcer; the rules"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3133119631255022877",
+    "prev_id": "63852583145327472",
+    "next_id": "2093528508694331687",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un encantador. Encanto cosas y las vendo. Tengo pergaminos, que son baratos, pero sólo tienen un uso, y objetos encantados, que funcionan una y otra vez, pero que NO son baratos. También tengo mi laboratorio disponible para aquellos que quieren encantar objetos pero que no pueden pagar el construir y mantener un laboratorio. Cobro por el servicio, claro, pero tú debes poner los objetos, gemas de alma y efectos mágicos. También compro y vendo armaduras, ropas y armas encantadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Enchanter; Enchanted Weapons and Armor; enchanted clothing;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2093528508694331687",
+    "prev_id": "3133119631255022877",
+    "next_id": "1636423838181430047",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un encantador. Encanto cosas y las vendo. Tengo pergaminos, que son baratos, pero sólo tienen un uso, y objetos encantados, que funcionan una y otra vez, pero que NO son baratos. También tengo mi laboratorio disponible para aquellos que quieren encantar objetos pero que no pueden pagar el construir y mantener un laboratorio. Cobro por el servicio, claro, pero tú debes poner los objetos, gemas de alma y efectos mágicos. También compro y vendo armaduras, ropas y armas encantadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Enchanter; Enchanted Weapons and Armor; enchanted clothing;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1636423838181430047",
+    "prev_id": "2093528508694331687",
+    "next_id": "16885212043000523346",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Drillmaster Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un instructor. Entreno y pongo en forma a la milicia local. Enseño a los ciudadanos los fundamentos del bloqueo, lanza y espada de hoja larga, pero principalmente me concentro en el atletismo y las acrobacias, porque la forma física es la mayor de las debilidades del ciudadano-soldado. No tiene sentido enseñarles a luchar si se desmayan tras un corto trote equipados con todo lo necesario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Drillmaster; Improving Athletics, Acrobatics, blocking"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16885212043000523346",
+    "prev_id": "1636423838181430047",
+    "next_id": "15382100702495829733",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Drillmaster",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un instructor. Entreno y pongo en forma a la milicia local. Enseño a los ciudadanos los fundamentos del bloqueo, lanza y espada de hoja larga, pero principalmente me concentro en el atletismo y las acrobacias, porque la forma física es la mayor de las debilidades del ciudadano-soldado. No tiene sentido enseñarles a luchar si se desmayan tras un corto trote equipados con todo lo necesario.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Drillmaster; Improving Athletics, Acrobatics, blocking"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15382100702495829733",
+    "prev_id": "16885212043000523346",
+    "next_id": "5022877933912689",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un plebeyo. Hago lo que es necesario: cocinar, limpiar, construir, hornear, fabricar, romper. Y, por tu acento, puedo decir que TÚ eres un extranjero. Puesto que eres nuevo por estos lares, quizás te gustaría que comparta contigo algo del saber local.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Commoner; Morrowind lore, local lore"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5022877933912689",
+    "prev_id": "15382100702495829733",
+    "next_id": "2466828070211211740",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Clothier",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy ropero. Hago ropas y las vendo. También compro ropa en buen estado; con un poco de trabajo puedo dejarlas como nuevas y revenderlas. En su mayor parte hago y vendo prendas Dunmer, pero algunos también quieren ropas Imperial y Ashlander.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Clothier; Dunmer clothing; Imperial Clothing; Ashlander clothing"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2466828070211211740",
+    "prev_id": "5022877933912689",
+    "next_id": "2027717831420915150",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Champion",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me gusta alardear, pero mi gente me llama campeón, un noble guerrero de los Ashlanders. Tengo el deber de proteger el honor de la tribu en la paz y en la guerra. Doy consejo al ashkhan en los asuntos tribales y represento a la tribu ante los visitantes e intrusos. Hay cosas que deberías saber sobre la cortesía y los desafíos entre los Ashlanders si no deseas ofendernos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Champion; Ashlanders in war, ashkhan, courtesy; challenges"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2027717831420915150",
+    "prev_id": "2466828070211211740",
+    "next_id": "43631973834029895",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Guild Guide",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un guía del gremio. Puedo teletransportarte a diversos destinos por un módico precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Guild Guide; Destinations [like location infos], Mage Guild teleportal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "43631973834029895",
+    "prev_id": "2027717831420915150",
+    "next_id": "12016266192142513311",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Caravaner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un caravanero. Puedo llevarte en zancador de ciénagas a diversos destinos por un módico precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caravaner; Destinations [like location infos], Silt Strider,"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12016266192142513311",
+    "prev_id": "43631973834029895",
+    "next_id": "183681924259920584",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Shipmaster",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un capitán de barco. Puedo llevarte en barco a diversos destinos por un módico precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Shipmaster; Destinations [like location infos], Boat"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "183681924259920584",
+    "prev_id": "12016266192142513311",
+    "next_id": "145077227435929467",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Gondolier",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un gondolero. Puedo llevarte en góndola a diversos destinos cercanos por un módico precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Gondolier; Destinations [like location infos], Gondola"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "145077227435929467",
+    "prev_id": "183681924259920584",
+    "next_id": "289838901293911506",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Bookseller",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy vendedor de libros. Compro y vendo libros. También leo libros, y conozco el tipo de cosas que lees en los libros. No me importa compartir lo que sé sobre las tradiciones de Morrowind, y me encanta compartir un pequeño consejo, si te interesa. También puedo sugerirte con quién hablar si quieres saber más sobre un tema.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Bookseller; History, Who to talk to."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "289838901293911506",
+    "prev_id": "145077227435929467",
+    "next_id": "1337145291403132412",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un apotecario. Elaboro y vendo pociones para curar heridas, restaurar atributos mentales y corporales, y curar enfermedades. También compro y vendo ingredientes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Apothecary; Alchemy, Ingredients"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1337145291403132412",
+    "prev_id": "289838901293911506",
+    "next_id": "36813067158144453",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un apotecario. Elaboro y vendo pociones para curar heridas, restaurar atributos mentales y corporales, y curar enfermedades. También compro y vendo ingredientes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Apothecary; Alchemy, Ingredients"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "36813067158144453",
+    "prev_id": "1337145291403132412",
+    "next_id": "82478706235105200",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Alchemist Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un alquimista. La alquimia es el proceso de refinar y preservar las propiedades mágicas ocultas en los ingredientes naturales y sobrenaturales. Vendo pociones. También vendo las diversas clases de aparejo alquimista del que hay necesidad para hacer pociones, y compro y vendo ingredientes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Alchemist; Alchemy, Ingredients, Potions"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "82478706235105200",
+    "prev_id": "36813067158144453",
+    "next_id": "13097439299548614",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Alchemist",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un alquimista. La alquimia es el proceso de refinar y preservar las propiedades mágicas ocultas en los ingredientes naturales y sobrenaturales. Vendo pociones. También vendo las diversas clases de aparejo alquimista del que hay necesidad para hacer pociones, y compro y vendo ingredientes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Alchemist; Alchemy, Ingredients, Potions"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13097439299548614",
+    "prev_id": "82478706235105200",
+    "next_id": "28473128141111413050",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Nightblade Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un cuchilla oscura. Con las disciplinas del agente furtivo y el mago sutil, me muevo sin ser visto ni detectado, abro cerraduras y trampas y me teletransporto si me veo amenazado, o ataco como una víbora al acecho. La Escuela de Ilusión me oculta y confunde o apacigua a mis oponentes. La Escuela de Misticismo detecta mi objetivo, refleja y disipa hechizos enemigos y me sirve para escapar. Vendo hechizos y los creo según tus especificaciones. También puedo enseñarte mis habilidades, por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Nightblade; SERVICE; Illusion, Mysticism"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28473128141111413050",
+    "prev_id": "13097439299548614",
+    "next_id": "1945312791710414024",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Nightblade",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un cuchilla oscura. Con las disciplinas del agente furtivo y el mago sutil, me muevo sin ser visto ni detectado, abro cerraduras y trampas y me teletransporto si me veo amenazado, o ataco como una víbora al acecho. La Escuela de Ilusión me oculta y confunde o apacigua a mis oponentes. La Escuela de Misticismo detecta mi objetivo, refleja y disipa hechizos enemigos y me sirve para escapar. La clave del éxito es la evasión, por medio de hechizos o el sigilo; con estas habilidades todo es posible.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Nightblade; Illusion, Mysticism"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1945312791710414024",
+    "prev_id": "28473128141111413050",
+    "next_id": "27418283354703857",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Spellsword",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un espada de conjuro. Hago la guerra combinando las artes de las Escuelas de Restauración, Alteración y Destrucción con el entrenamiento en estilo de armadura media, defensa de bloqueo y las disciplinas ofensivas de hachas, armas contundentes y espadas largas. Confío en armaduras y armas encantadas para aumentar más mis habilidades ofensivas y defensivas. Este equilibrio entre acero y hechizo, ataque y defensa, movilidad y protección es el rasgo característico del Espada de Conjuro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Spellsword; Enchanted Weapons and Armor"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27418283354703857",
+    "prev_id": "1945312791710414024",
+    "next_id": "14603267491654215627",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Witchhunter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy cazador de brujos. Dedico cuerpo y alma a la destrucción de magias profanas. Los peores son nigromantes, que profanan los cuerpos y espíritus de la sagrada muerte. Abominables son los adoradores del culto Daedra. Los Lords Daedra disfrutan con el tormento y corrupción de los mortales y dan a sus seguidores terribles poderes usados con aviesos propósitos. Usando las herramientas del Enemigo, los hechizos de la Escuela de Conjuración, me arriesgo a contaminarme, pero el fuego debe combatirse con fuego.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Witchhunter; Daedra, Necromancy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14603267491654215627",
+    "prev_id": "27418283354703857",
+    "next_id": "11606108492451013071",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Battlemage Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un Mago de Combate. Aunque ataviado como un caballero del Oeste con armadura pesada, hachas y espadas largas, mi entrenamiento principal es en la Escuela de Alteración, la Escuela de Destrucción y la Escuela de Conjuración. Para complementar mi educación, domino los encantamientos y la alquimia. Vendo hechizos y creo hechizos de acuerdo con tus especificaciones. También puedo instruirte en mis habilidades por un precio razonable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Battlemage; SERVICE; Potions, Alchemy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11606108492451013071",
+    "prev_id": "14603267491654215627",
+    "next_id": "3272716985284196334",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Battlemage",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un Mago de Combate. Aunque ataviado como un caballero del Oeste con armadura pesada, hachas y espadas largas, mi entrenamiento principal es en la Escuela de Alteración, la de Destrucción y la de Conjuración. Además, domino los encantamientos y la alquimia. Las pociones hechas a través de la alquimia o compradas a alquimistas me conceden las magias de las Escuelas de Restauración, Misticismo e Ilusión. ¿Y puede haber un maestro más terrible de la ciencia de la guerra que un mago de combate? Creo que no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Battlemage; Potions, Alchemy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3272716985284196334",
+    "prev_id": "11606108492451013071",
+    "next_id": "2943812665134533444",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un sanador. He hecho solemnes juramentos en la Escuela de Restauración para sanar al aflijido y curar al enfermo. Pero también he estudiado tanto las artes marciales sin armas y desprotegido de los Khajiitas como los estilos de arma contundente y armadura ligera del Oeste Imperial, tanto para defensa propia como para reducir o matar a oponentes peligrosos. Vendo hechizos y soy un hechicero que crea hechizos de acuerdo a tus especificaciones. También puedo instruirte en mis habilidades, por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Healer; SERVICE; Restoration, Ingredients"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2943812665134533444",
+    "prev_id": "3272716985284196334",
+    "next_id": "3496231351901913552",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un sanador. He hecho solemnes juramentos en la Escuela de Restauración para sanar al aflijido y curar al enfermo. Pero también he aprendido que prevenir el daño de los demás a menudo requiere una oposición más activa a monstruos y malhechores, así que he estudiado tanto las artes marciales sin arma y desprotegido de los Khajiitas como los estilos de arma contundente y armadura ligera del Oeste Imperial, tanto para defensa propia como para reducir o matar a oponentes peligrosos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Healer; Restoration, Ingredients"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3496231351901913552",
+    "prev_id": "2943812665134533444",
+    "next_id": "154162341695366723",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sorcerer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy hechicero. Soy un maestro en la Escuela de Conjuración y he aprendido a invocar y dominar a los moradores de los Reinos Exteriores para hacer mi trabajo. También soy encantador, y me dedico a encantar objetos para mí o para los demás. Mi pericia con los encantamientos también me hace más eficiente usando objetos encantados que recojo en mis expediciones investigadoras. Vendo hechizos y creo hechizos de acuerdo a tus especificaciones. También te puedo enseñar mis habilidades, por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sorcerer; SERVICE; Conjuration, Enchant"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "154162341695366723",
+    "prev_id": "3496231351901913552",
+    "next_id": "2175575681381513561",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sorcerer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy hechicero. Por mi maestría en las especiales disciplinas de la Escuela de Conjuración y mis estudios privados de los Reinos Exteriores, sus Poderes y Principados, he aprendido a invocar y dominar a sus moradores para hacer mi trabajo. Hago estas cosas por dinero o por mi propio interés. También soy encantador. Me dedico a encantar objetos para mí o para los demás. Mi pericia con los encantamientos me hace más eficiente usando objetos encantados que recojo en mis expediciones investigadoras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sorcerer; Conjuration, Enchant"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2175575681381513561",
+    "prev_id": "154162341695366723",
+    "next_id": "15292671323227301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un mago. Mi estudio es la destrucción y alteración del mundo visible e invisible. Estudio magia por su puro desafío intelectual y gratificación, pero consigo oro de las aplicaciones prácticas de mi conocimiento. Además, cuando emprendo expediciones en busca de conocimiento, me defiendo con hechizos de la Escuela de Destrucción, y salto, nado y levito con los hechizos de la Escuela de Alteración. Vendo hechizos y los creo según tus especificaciones. También puedo enseñarte mis habilidades por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Mage; SERVICE; Destruction, Alteration"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15292671323227301",
+    "prev_id": "2175575681381513561",
+    "next_id": "8356247851439313808",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un mago. Mi estudio es la destrucción y alteración del mundo visible e invisible. Estudio magia por su puro desafío intelectual y gratificación, pero consigo oro de las aplicaciones prácticas de mi conocimiento. Además, cuando emprendo expediciones en busca de conocimiento, me defiendo con hechizos de la Escuela de Destrucción, y salto, nado y levito con los hechizos de la Escuela de Alteración.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Mage; Destruction, Alteration"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8356247851439313808",
+    "prev_id": "15292671323227301",
+    "next_id": "5719137812724826564",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Bard",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un bardo. Como animador, comparto canciones e historias con patrones y campesinos. Como erudito, viajo por el mundo, hablando con la gente y aprendiendo las lecciones de la historia y la naturaleza humana. Debido a que un buen bardo debe experimentar la aventura por sí mismo para representar su drama con eficacia, he aprendido a defenderme con las nobles herramientas de armadura media y espada de hoja larga y dominado los misterios menores de la alquimia, el encantamiento y la ilusión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Bard; History, Speechcraft, Teach Ballads"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5719137812724826564",
+    "prev_id": "8356247851439313808",
+    "next_id": "315631597714018244",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pilgrim",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un peregrino. Busco la iluminación espiritual y espero purificar mi alma afrontando y superando los desafíos de las peregrinaciones que rememoran las pruebas y acciones de dioses, santos y héroes. Visito los santuarios y hago devociones donde quiera que viajo; en los santuarios del Templo en pueblos y la Gran Catedral de Vivec, o en los lejanos santuarios dispersados por todo Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pilgrim; Shrines, Pilgrimages"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "315631597714018244",
+    "prev_id": "5719137812724826564",
+    "next_id": "29289241012626914735",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy monje. En mente y espíritu, estudio los misterios ocultos del mundo no visto que está tras los objetos e ideas de la vida. En cuerpo, estudio las antiguas artes marciales, modeladas en los estilos de lucha 'Lluvia-de-Arena' de Elsweyr. Uso el cuerpo a cuerpo y desprotegido como defensa, porque lo que no tienes no puedes perderlo. También entreno con armas contundentes llamadas bastones; incluso el campesino más pobre puede tener un bastón. Para ganarme el sustento entreno a otros en mis habilidades.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Monk; SERVICE; E2Blunt [staff], Hand-to-Hand, Unarmored"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29289241012626914735",
+    "prev_id": "315631597714018244",
+    "next_id": "26345902235092278",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un monje. En mente y espíritu, estudio los misterios ocultos del mundo no visto que está tras los objetos e ideas de la vida. En cuerpo, estudio las antiguas artes marciales, modeladas en los estilos de lucha 'Lluvia-de-Arena' de Elsweyr. Uso el cuerpo a cuerpo y desprotegido como defensa propia, porque lo que no tienes no puedes perderlo. También entreno con armas contundentes llamadas bastones, porque incluso el campesino más pobre puede tener un bastón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Monk; Blunt [staff], Hand-to-Hand, Unarmored"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26345902235092278",
+    "prev_id": "29289241012626914735",
+    "next_id": "223772975612938954",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy acróbata. Como un animador, mi trabajo es maravillar y divertir a mis patrónes. Pero en mi más discreta vocación como un hombre conocedor de historias, tesoros y secretos, mi trabajo es ir y venir sin llamar la atención, y desalentar con eficacia a mi perseguidor cuando soy visto. Corriendo, nadando o saltando, mi arte consiste en dejar atrás a mi menos ágil, menos rápido perseguidor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Acrobat; Athletics, Acrobatics"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "223772975612938954",
+    "prev_id": "26345902235092278",
+    "next_id": "2567811702119319067",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Assassin Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un asesino. Matar es mi profesión. Soy discreto, eficaz y de confianza. En Morrowind, el oficio de asesino es una vieja y honorable profesión, restringida por un rígido código de conducta y operando estrictamente dentro de la ley. Como soy discreto, prefiero espadas cortas para un trabajo rápido, íntimo y personal, mientras que las armas de tirador como el cuchillo y la estrella arrojadiza son mejores para el sigilo y la sorpresa. Cobro precios justos por entrenar a aprendices en mis habilidades.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Assassin; SERVICE; Short Blade, Misc. Missile"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2567811702119319067",
+    "prev_id": "223772975612938954",
+    "next_id": "2390217901252541",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Assassin",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un asesino. Matar es mi profesión. Soy discreto, eficaz y de confianza. En Morrowind, el oficio de asesino es una vieja y honorable profesión, restringida por un rígido código de conducta y operando estrictamente dentro de la ley. Como soy discreto, prefiero espadas cortas para un trabajo rápido, íntimo y personal, mientras que las armas de tirador como el cuchillo y la estrella arrojadiza son mejores para el sigilo y la sorpresa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Assassin; Short Blade, Misc. Missile"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2390217901252541",
+    "prev_id": "2567811702119319067",
+    "next_id": "1910030832865517132",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Agent",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un agente, trabajo para una Casa, una compañía o el estado, y hago cosas que son necesarias. La mayoría de las veces manejo asuntos de negocios o diplomáticos, cosas que requieren habilidades mercantiles o las artes de dialogar. Comercio con el conocimiento, hechos irrefutables y rumores. 'El conocimiento es poder,' como dicen. Y a veces hago otra clase de cosas. Cosas de las que no puedo hablar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Agent; SERVICE; Rumors, Mercantile"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1910030832865517132",
+    "prev_id": "2390217901252541",
+    "next_id": "113651937587262962",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Agent",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un agente, trabajo para una Casa, una compañía o el estado, y hago cosas que son necesarias. Toda clase de cosas. La mayoría de las veces manejo asuntos de negocios o diplomáticos, cosas que requieren habilidades mercantiles o las artes de dialogar. Comercio con el conocimiento, hechos irrefutables y rumores. 'El conocimiento es poder,' como dicen. Y a veces hago otra clase de cosas. Cosas de las que no puedo hablar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Agent; Rumors, Mercantile"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "113651937587262962",
+    "prev_id": "1910030832865517132",
+    "next_id": "28363313712193027607",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un ladrón. Nací para serlo. Me encanta usar la ocultación para meterme en las casas de los ricos y hacerme con sus cosas. Disfruto saltándome la seguridad de puertas y cofres, estimulado por el reto y el suspense de abrir cerraduras y desarmar trampas. Puedo venderte las herramientas del oficio: la ganzúa y la sonda. Puedo entrenarte para ser un mejor ladrón, pero tienes que hacer una generosa contribución a mi fondo de jubilación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Thief; SERVICE; Sneak, Security. Imperial law"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28363313712193027607",
+    "prev_id": "113651937587262962",
+    "next_id": "1950436122867025594",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un ladrón. Nací para serlo. Me encanta usar la ocultación para meterme en las casas de los ricos y hacerme con sus cosas. Disfruto saltándome la seguridad de puertas y cofres, estimulado por el reto y el suspense de abrir cerraduras y desarmar trampas. Y siempre me ha interesado la ley Imperial: derechos de propiedad, justicia criminal, sobornos y cohecho. Los guardias y yo somos viejos amigos. Y los trabajos forzados no están tan mal: comida y alojamiento gratis, aire fresco y buena compañía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Thief; Sneak, Security. Imperial law"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1950436122867025594",
+    "prev_id": "28363313712193027607",
+    "next_id": "69492144353530046",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un adorable pícaro, un demonio con lengua de plata y gusto por las mejores cosas de la vida. Aún siendo adorable como soy, algunas personas se alteran conmigo y entonces debo luchar, totalmente en defensa propia, tú me entiendes. Me gusta la armadura ligera y las espadas cortas para la defensa propia; la armadura pesada y las armas pesadas sólo te fatigan. Pero yo entreno con varios y distintos tipos de armas y tipos de armadura, de manera que puedo improvisar cuando la situación lo requiere.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Rogue; Light Armor, Short Blade"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "69492144353530046",
+    "prev_id": "1950436122867025594",
+    "next_id": "1728370261377018807",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Archer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un arquero. Soy el tipo de luchador que odia ser herido, así que acecho con mis armas de tirador a distancia, después corro como un loco cuando puedo y lucho con espadas largas o lanzas cuando debo. Prefiero las lanzas porque son más largas y me mantengo más alejado de las cosas que intentan herirme. Si eso te parece de cobardes sigue con tus trajes de hojalata y robustas hachas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Archer; Bows, Spear"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1728370261377018807",
+    "prev_id": "69492144353530046",
+    "next_id": "22218271942514215093",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un explorador. Conozco lugares, gente, plantas, senderos, el viento y el clima. Sirvo de guía para viajeros y mercaderes o trabajo como guardia avanzado, reconociendo el terreno para las expediciones. Conozco la geografía de Vvardenfell y las diversas regiones geográficas. Mi mejor defensa es el sigilo, pasando por las dificultades sin ser visto, aunque puedo luchar con arco y espada, con varios estilos de armadura, cuando el trabajo lo requiere.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Scout; Geography"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22218271942514215093",
+    "prev_id": "1728370261377018807",
+    "next_id": "197633482189119760",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un caballero. En el Oeste, para ser un caballero necesitas un caballo, pero aquí no tenemos caballos y todo lo que necesitas es una buena armadura, buenas armas y la habilidad para usarlas. Prefiero luchar con hachas y escudos. Puesto que me gano el pan con mis armas, tengo que prestar una atención especial a los sentimientos locales acerca del asesinato y el crimen; lo que está bien y lo que está mal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Knight; Axe, Shields, killing and murder"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "197633482189119760",
+    "prev_id": "22218271942514215093",
+    "next_id": "32043143222863424022",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Crusader",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un cruzado. Los cruzados solían ser guerreros al servicio de un culto, pero ahora cualquier guerrero fuertemente protegido con una buena causa se llama así. Mi buena causa es cazar nigromantes, brujos, bandidos y demás malhechores. No me va mal; las armas, armaduras y mercancías recuperadas de los malhechores me proporcionan una buena vida. Soy rudo y fuerte, llevo armadura pesada y uso armas contundentes. No lucharía con armas deterioradas o mi armadura estropeada, por eso soy mi propio armero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Crusader; Blunt, Heavy Armor, Armorer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32043143222863424022",
+    "prev_id": "197633482189119760",
+    "next_id": "154187432275597378",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Barbarian",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy bárbaro y estoy orgulloso de ello. Me gusta la tierra salvaje y sé cómo vivir cómodamente lejos de tierra. Conozco las diversas criaturas salvajes, cómo cazarlas, qué partes son buenas para comer y las partes por las que la gente de ciudad pagaría. Conozco armas y armaduras, y cómo mantenerme saludable, así que puedo hacer de soldado por una paga. Pero odio recibir ordenes así que vivo mejor de la caza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Barbarian; Wildlife"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "154187432275597378",
+    "prev_id": "32043143222863424022",
+    "next_id": "961610326284295759",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Warrior",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy guerrero de profesión. Sé cómo luchar cuando es necesario, pero prefiero ver como los más duros renuncian o huyen cuando me ven. Prefiero las espadas largas de todas las clases - se usan espadas largas de muchos estilos y artesanados aquí en Morrowind - y llevo armadura media, para equilibrar la protección y la movilidad. Aunque me entreno con varios tipos de armas y tipos de armadura. Y como cualquier buen guerrero soy mi propio armero; no quiero luchar con armas deterioradas y mi armadura estropeada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Warrior; Longblade, Medium Armor, Armorer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "961610326284295759",
+    "prev_id": "154187432275597378",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Merchant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un comerciante. Busco mercancías que estén bien hechas, que la gente quiera comprar, que yo pueda comprar y vender sacando un beneficio. Hay muchos tipos de materiales diferentes que puedo comprar y vender: productos animales, productos vegetales, productos minerales e incluso productos exóticos. Las mercancías con las que trato son armas, armaduras, ropa, libros, pociones, objetos encantados y enseres domésticos. Viajo, hablo con la gente, compro lo que me gusta y vendo lo que le gusta a la gente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Merchant; generic merchants do not have services, and do not buy and sell; they are just merchant quest and scenery characters"
+  }
+]

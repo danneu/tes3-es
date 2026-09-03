@@ -1,0 +1,392 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "campamento Erabenimsun",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "58130851160031404",
+    "prev_id": "",
+    "next_id": "2289603766919780",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éste es el campamento Erabenimsun.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2289603766919780",
+    "prev_id": "58130851160031404",
+    "next_id": "1772426375580628799",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "radd hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Erabenimsun está en los yermos de Molag Amur, la tierra de fuego y humos del sureste de Vvardenfell. Aquí. Deja que lo marque en tu mapa.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Erabenimsun\"\r\n;for Radd's quest of rescuing Jocien Ancois"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1772426375580628799",
+    "prev_id": "2289603766919780",
+    "next_id": "29257327092127715645",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Erabenimsun está en los yermos de Molag Amur, la tierra de fuego y humos del sureste de Vvardenfell. Aquí. Deja que lo marque en tu mapa.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Erabenimsun\"\r\n;Sul-Matuul;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29257327092127715645",
+    "prev_id": "1772426375580628799",
+    "next_id": "304213482752510432",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encuentra Tel Fyr, la torre de Divayth Fyr, en la costa sur de la Bahía Zafirbel. Tel Fyr está justo al sur de Tel Aruhn, al otro lado de la bahía. Entonces sigue el litoral continental hacia el sur hasta que dejes atrás un campamento proscrito de un yurt. Busca al suroeste un valle que se dirija al oeste, tierra adentro. Sigue el valle en dirección oeste, girando al sur con él, hasta que veas el campamento en un pequeña depresión del terreno rodeada de colinas.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "304213482752510432",
+    "prev_id": "29257327092127715645",
+    "next_id": "16346166811715129232",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encuentra Tel Fyr, la torre de Divayth Fyr, en la costa sur de la Bahía Zafirbel. Tel Fyr está justo al sur de Tel Aruhn, al otro lado de la bahía. Entonces sigue el litoral continental hacia el sur hasta que dejes atrás un campamento proscrito de un yurt. Busca al suroeste un valle que se dirija al oeste, tierra adentro. Sigue el valle en dirección oeste, girando al sur con él, hasta que veas el campamento en un pequeña depresión del terreno rodeada de colinas.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16346166811715129232",
+    "prev_id": "304213482752510432",
+    "next_id": "151028097240432189",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El propio campamento se encuentra al nor-noroeste del Monte Assarnibibi en los páramos de Molag Amur. No hay caminos, pocas señales y el viaje es difícil. Incluso nosotros los Ashlanders se pierden en Molag Amur. No puedes ir derecho; lagos de lava, cerros y desfiladeros bloquean todas las rutas. ¿Un extranjero como tú? Camina hacia el norte como un peregrino de Molag Mar, encuentra el santuario del Monte Assarnibibi, entonces desde allí busca al norte el campamento.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "151028097240432189",
+    "prev_id": "16346166811715129232",
+    "next_id": "101959143184119976",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El propio campamento se encuentra al nor-noroeste del Monte Assarnibibi en los páramos de Molag Amur. No hay caminos, pocas señales y el viaje es difícil. Incluso nosotros los Ashlanders se pierden en Molag Amur. No puedes ir derecho; lagos de lava, cerros y desfiladeros bloquean todas las rutas. ¿Un extranjero como tú? Camina hacia el norte como un peregrino de Molag Mar, encuentra el santuario del Monte Assarnibibi, entonces desde allí busca al norte el campamento.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "101959143184119976",
+    "prev_id": "151028097240432189",
+    "next_id": "18271123811149321082",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Erabenimsun está situado al norte, donde vuela el guñazú, entre el Monte Kand y el Monte Assarnibibi y más allá. El propio campamento se encuentra al nor-noroeste del Monte Assarnibibi. No hay caminos y el trayecto es difícil. Necesitarás darte la vuelta y volver atrás para evitar obstáculos como los lagos de lava. El campamento en sí es un grupo de cinco o seis yurts.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18271123811149321082",
+    "prev_id": "101959143184119976",
+    "next_id": "1261411244476611407",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Erabenimsun son los Ashlanders de Molag Amur, un árido yermo de roca, lava y humo al sureste de la Montaña Roja. El campamento Erabenimsun está a medio camino entre la costa y la Montaña Roja. Aquí. Deja que lo marque en tu mapa. La población más cercana es la fortaleza oasis de Molag Maar, en la costa sureste de Vvardenfell. Puedes coger un barco desde Vivec o un zancador de ciénagas desde Suran a Molag Maar. Desde Molag Maar, ve al norte campo a través hasta el campamento Erabenimsun.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1261411244476611407",
+    "prev_id": "18271123811149321082",
+    "next_id": "1971923390306591834",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Erabenimsun son los Ashlanders de Molag Amur, un árido yermo de roca, lava y humo al sureste de la Montaña Roja. El campamento Erabenimsun está a medio camino entre la costa y la Montaña Roja. Aquí. Deja que lo marque en tu mapa. La población más cercana es la fortaleza oasis de Molag Maar, en la costa sureste de Vvardenfell. Puedes coger un barco desde Vivec o un zancador de ciénagas desde Suran a Molag Maar. Desde Molag Maar, ve al norte campo a través hasta el campamento Erabenimsun.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1971923390306591834",
+    "prev_id": "1261411244476611407",
+    "next_id": "32348105661899616090",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Erabenimsun son los Ashlanders de Molag Amur, un árido yermo de roca, lava y humo al sureste de la Montaña Roja. El campamento Erabenimsun está a medio camino entre la costa y la Montaña Roja. Aquí. Deja que lo marque en tu mapa. La población más cercana es la fortaleza oasis de Molag Maar, en la costa sureste de Vvardenfell. Puedes coger un barco desde Vivec o un zancador de ciénagas desde Suran a Molag Maar. Desde Molag Maar, ve al norte campo a través hasta el campamento Erabenimsun.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32348105661899616090",
+    "prev_id": "1971923390306591834",
+    "next_id": "13131304041806616580",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Erabenimsun son los Ashlanders de Molag Amur, un árido yermo de roca, lava y humo al sureste de la Montaña Roja. El campamento Erabenimsun está a medio camino entre la costa y la Montaña Roja. Aquí. Deja que lo marque en tu mapa. La población más cercana es la fortaleza oasis de Molag Maar, en la costa sureste de Vvardenfell. Puedes coger un barco desde Vivec o un zancador de ciénagas desde Suran a Molag Maar. Desde Molag Maar, ve al norte campo a través hasta el campamento Erabenimsun.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13131304041806616580",
+    "prev_id": "32348105661899616090",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Erabenimsun posee un asentamiento permanente en el campamento Erabenimsun, una aislada población de cabañas en mitad de la desolada región de Molag Amur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Erabenimsun\""
+  }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ataque al Fuerte Imperial",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1225193552021310062",
+    "prev_id": "",
+    "next_id": "77262615722066143",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he dicho todo lo que he podido sobre el ataque. Los asuntos de los Imperiales son cosa suya.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "77262615722066143",
+    "prev_id": "1225193552021310062",
+    "next_id": "2831825668244541",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esos soldados... ¡bah! Ellos mismos cortan sus árboles y cavan sus hoyos, y les queda poco por demostrar tras una agotadora jornada de trabajo. No respetan esta tierra ni sus habitantes, por eso digo que me ofenden. Pero aunque no los queramos aquí, los Skaal nunca haríamos tal cosa. Preferimos dejar que los Imperiales se vayan matando entre ellos poco a poco. Pero esas criaturas que atacaron... no eran lobos de esta isla. Y ahora, ¿ya has terminado tus asuntos aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal BM_CariusGone 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2831825668244541",
+    "prev_id": "77262615722066143",
+    "next_id": "17204190161488814909",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esos soldados... ¡bah! Ellos mismos cortan sus árboles y cavan sus hoyos, y les queda poco por demostrar tras una agotadora jornada de trabajo. No respetan esta tierra ni sus habitantes, por eso digo que me ofenden. Pero aunque no los queramos aquí, los Skaal nunca haríamos tal cosa. Preferimos dejar que los Imperiales se vayan matando entre ellos poco a poco. Pero esas criaturas que atacaron... no eran lobos de esta isla. Y ahora, ¿ya has terminado tus asuntos aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal BM_CariusGone 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17204190161488814909",
+    "prev_id": "2831825668244541",
+    "next_id": "1194929011140521613",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo decirte nada más sobre esto. Si hay más información, Corazón-Colmillo la tendrá. Siento no poder hacer nada más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1194929011140521613",
+    "prev_id": "17204190161488814909",
+    "next_id": "1665031070359930695",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído rumores sobre ese ataque. Es algo terrible. Creemos que todo lo que tiene vida es sagrado, incluso los Imperiales. Pero deberías hablar con nuestro líder, Tharsten Corazón-Colmillo. Le encontrarás en el Gran Salón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1665031070359930695",
+    "prev_id": "1194929011140521613",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído rumores sobre ese ataque. Es algo terrible. Creemos que todo lo que tiene vida es sagrado, incluso los Imperiales. Pero deberías hablar con nuestro líder, Tharsten Corazón-Colmillo. Le encontrarás en el Gran Salón",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

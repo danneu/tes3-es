@@ -1,0 +1,265 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Mi decisión",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19182367210488910",
+    "prev_id": "",
+    "next_id": "23594156583276514905",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sul-Matuul te hablará de la tercera prueba y yo guiaré cada uno de tus pasos en la senda del Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23594156583276514905",
+    "prev_id": "19182367210488910",
+    "next_id": "2252210634255823777",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No escuchas. Dije: cuando las lunas hayan venido y se hayan ido, vuelve, y te comunicaré mi decisión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2252210634255823777",
+    "prev_id": "23594156583276514905",
+    "next_id": "2528812312292411884",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El que hayas superado la Maldición-de-Carne es bastante extraño, pero que deba protegerte de la plaga y la edad es una creencia del pasado. Las señales de mis sueños están claras. Has pasado la segunda prueba. Pero la tercera prueba está incompleta. El misterio de la tercera prueba no es mi secreto a compartir. Ve a Sul-Matuul, el guardián del culto y él te hablará de la tercera prueba. Cuando la hayas completado vuelve para que te guíe en tus siguientes pasos en el camino del Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;\r\nJournal \"A2_6_Incarnate\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2528812312292411884",
+    "prev_id": "2252210634255823777",
+    "next_id": "2300511018106117836",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Naciste cierto día de inciertos padres. Así que has pasado la primera prueba. Mis sueños me dicen que también satisfaces la segunda prueba, que 'ni la destrucción ni la edad pueden dañarle/La Maldición-de-Carne ante él huye'. Lo he leído, pero no logro entenderlo. ¿Puedes explicarme ésto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;\r\nChoice \"Le cuentas cómo cogistes la enfermedad de corprus y cómo te curastes.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2300511018106117836",
+    "prev_id": "2528812312292411884",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los antepasados y las estrellas me han dado claras señales. Las profecías perdidas no dejan duda; el Encarnado será un extranjero. Tú, bendecido por Azura, debes eliminar las siete maldiciones de Dagoth Ur. La profecía ha mostrado los siete pasos del sendero del Nerevarine y he sido elegida tu guía para cada paso de ese sendero. Leeré las señales y te mostraré el camino. Es hora de que andes el sendero de las Siete Visiones y pases las Siete Pruebas de las Siete Visiones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;\r\nChoice \"Continúa.\" 1"
+  }
+]

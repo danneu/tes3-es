@@ -1,0 +1,5738 @@
+[
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_bear_SPR_UNIQUE",
+    "name": "Espíritu Oso",
+    "script": "spiritBearScript",
+    "mesh": "r\\bear_blond_larger.NIF",
+    "inventory": [
+      [
+        1,
+        "BM_bearheart_UNIQUE"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_bear_black",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 25,
+      "strength": 80,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 20,
+      "endurance": 80,
+      "personality": 50,
+      "luck": 50,
+      "health": 750,
+      "magicka": 50,
+      "fatigue": 700,
+      "soul": 50,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        20,
+        50
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        20,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_bear_be_UNIQUE",
+    "name": "La Bestia Buena",
+    "script": "beastbearScript",
+    "mesh": "r\\bear_blond_larger.NIF",
+    "inventory": [
+      [
+        1,
+        "BM_arrow_riekling_uni"
+      ]
+    ],
+    "spells": [
+      "BM_bearregen_unique"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 30,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_bear_black",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 15,
+      "strength": 70,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 15,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 80,
+      "health": 900,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 50,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 100,
+      "attack1": [
+        10,
+        40
+      ],
+      "attack2": [
+        10,
+        40
+      ],
+      "attack3": [
+        10,
+        40
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_bear_black",
+    "name": "Oso Grizzly",
+    "script": "",
+    "mesh": "r\\bear_black_larger.NIF",
+    "inventory": [
+      [
+        1,
+        "random_bear_pelt"
+      ]
+    ],
+    "spells": [
+      "regenerate [ability]"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 85,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.5000001,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 15,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 150,
+      "magicka": 50,
+      "fatigue": 500,
+      "soul": 100,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        9,
+        18
+      ],
+      "attack2": [
+        9,
+        18
+      ],
+      "attack3": [
+        9,
+        18
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_bear_black_Claw_UNIQ",
+    "name": "Oso Grizzly",
+    "script": "",
+    "mesh": "r\\bear_black_larger.NIF",
+    "inventory": [],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_bear_black",
+    "scale": 1.5000001,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 1,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 15,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 50,
+      "magicka": 50,
+      "fatigue": 50,
+      "soul": 50,
+      "combat": 50,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_bear_black_fat",
+    "name": "Oso Grizzly",
+    "script": "",
+    "mesh": "r\\bear_black_larger.NIF",
+    "inventory": [
+      [
+        1,
+        "ring of wizard's fire"
+      ],
+      [
+        1,
+        "ingred_bear_pelt"
+      ],
+      [
+        2,
+        "ingred_human_meat_01"
+      ]
+    ],
+    "spells": [
+      "regenerate [ability]"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.5500001,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 15,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 500,
+      "soul": 100,
+      "combat": 100,
+      "magic": 0,
+      "stealth": 50,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_bear_black_summon",
+    "name": "Oso Grizzly",
+    "script": "",
+    "mesh": "r\\bear_black_larger.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_bear_pelt"
+      ]
+    ],
+    "spells": [
+      "regenerate [ability]"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.5000001,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 15,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 500,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_bear_brown",
+    "name": "Oso Plagado",
+    "script": "",
+    "mesh": "r\\bear_brown_larger.NIF",
+    "inventory": [
+      [
+        1,
+        "random_bear_pelt"
+      ]
+    ],
+    "spells": [
+      "ataxia",
+      "regenerate [ability]",
+      "resist magicka_50",
+      "resist paralysis"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 85,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_bear_black",
+    "scale": 1.5000001,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 15,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 180,
+      "magicka": 50,
+      "fatigue": 500,
+      "soul": 100,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        10,
+        22
+      ],
+      "attack2": [
+        10,
+        22
+      ],
+      "attack3": [
+        10,
+        22
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_bear_snow_unique",
+    "name": "Oso de las nieves",
+    "script": "",
+    "mesh": "r\\bear_blond_larger.NIF",
+    "inventory": [
+      [
+        2,
+        "ingred_snowbear_pelt_unique"
+      ]
+    ],
+    "spells": [
+      "snowshield",
+      "frostbite",
+      "weakness fire_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 10,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_bear_black",
+    "scale": 1.7,
+    "creature_flags": "RESPAWN | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 110,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 15,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 50,
+      "fatigue": 200,
+      "soul": 50,
+      "combat": 50,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        20,
+        50
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        20,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_draugr01",
+    "name": "Draugr",
+    "script": "",
+    "mesh": "r\\cr_draugr.NIF",
+    "inventory": [
+      [
+        1,
+        "random_gravetar"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to shock",
+      "immune to frost",
+      "regenerate [ability]",
+      "immune to paralysis",
+      "bm_draugr_curse"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 22,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 80,
+      "health": 300,
+      "magicka": 500,
+      "fatigue": 800,
+      "soul": 300,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        7,
+        25
+      ],
+      "attack2": [
+        7,
+        25
+      ],
+      "attack3": [
+        7,
+        25
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_draugr_bloodskal",
+    "name": "Draugr",
+    "script": "bm_bloodskal_creatures",
+    "mesh": "r\\cr_draugr.NIF",
+    "inventory": [
+      [
+        1,
+        "random_gravetar"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to shock",
+      "immune to frost",
+      "regenerate [ability]",
+      "immune to paralysis",
+      "bm_draugr_curse"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_draugr01",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 22,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 80,
+      "health": 300,
+      "magicka": 500,
+      "fatigue": 800,
+      "soul": 300,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        12,
+        33
+      ],
+      "attack2": [
+        12,
+        33
+      ],
+      "attack3": [
+        12,
+        33
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_frost_boar",
+    "name": "Bristleback colmilludo",
+    "script": "",
+    "mesh": "r\\Mount.NIF",
+    "inventory": [
+      [
+        1,
+        "random_boar_leather"
+      ]
+    ],
+    "spells": [
+      "immune to paralysis",
+      "immune to poison",
+      "immune to frost"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 15,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 70,
+      "speed": 25,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 150,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        9,
+        33
+      ],
+      "attack2": [
+        9,
+        33
+      ],
+      "attack3": [
+        9,
+        33
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_hircine",
+    "name": "Hircine",
+    "script": "hircine1Script",
+    "mesh": "r\\hircine.NIF",
+    "inventory": [],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 0,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 30,
+        "idle3": 30,
+        "idle4": 30,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.5000001,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 100,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 50,
+      "magicka": 50,
+      "fatigue": 50,
+      "soul": 50,
+      "combat": 50,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_hircine2",
+    "name": "Hircine",
+    "script": "hircine2Script",
+    "mesh": "r\\hircine.NIF",
+    "inventory": [],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 0,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 30,
+        "idle3": 30,
+        "idle4": 30,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.9000001,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 1,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 50,
+      "magicka": 50,
+      "fatigue": 50,
+      "soul": 50,
+      "combat": 50,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_hircine_huntaspect",
+    "name": "Aspecto del Engaño de Hircine",
+    "script": "aspect3Script",
+    "mesh": "r\\hircine.NIF",
+    "inventory": [
+      [
+        1,
+        "BM_hunterspear_unique"
+      ],
+      [
+        1,
+        "key_hircine3"
+      ]
+    ],
+    "spells": [
+      "BM_paralyze_hirc",
+      "bm_huntresist"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 100,
+      "strength": 95,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 115,
+      "speed": 40,
+      "endurance": 100,
+      "personality": 90,
+      "luck": 100,
+      "health": 1850,
+      "magicka": 350,
+      "fatigue": 1200,
+      "soul": 100,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 100,
+      "attack1": [
+        85,
+        120
+      ],
+      "attack2": [
+        85,
+        120
+      ],
+      "attack3": [
+        85,
+        120
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_hircine_spdaspect",
+    "name": "Aspecto: Velocidad de Hircine",
+    "script": "aspect2Script",
+    "mesh": "r\\HircineWolf.NIF",
+    "inventory": [
+      [
+        1,
+        "bm_amulspd1"
+      ],
+      [
+        1,
+        "key_hircine3"
+      ]
+    ],
+    "spells": [
+      "bm_spdresist"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.7,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 100,
+      "strength": 95,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 140,
+      "speed": 100,
+      "endurance": 100,
+      "personality": 90,
+      "luck": 140,
+      "health": 1850,
+      "magicka": 350,
+      "fatigue": 1200,
+      "soul": 100,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 100,
+      "attack1": [
+        80,
+        95
+      ],
+      "attack2": [
+        80,
+        95
+      ],
+      "attack3": [
+        80,
+        95
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_hircine_straspect",
+    "name": "Aspecto de la Fuerza de Hircine",
+    "script": "aspect1Script",
+    "mesh": "r\\Hircine_Bear_larger.NIF",
+    "inventory": [
+      [
+        1,
+        "bm_amulstr1"
+      ],
+      [
+        1,
+        "key_hircine3"
+      ]
+    ],
+    "spells": [
+      "bm_strresist"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 2.0,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 100,
+      "strength": 120,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 100,
+      "speed": 20,
+      "endurance": 100,
+      "personality": 90,
+      "luck": 100,
+      "health": 2000,
+      "magicka": 350,
+      "fatigue": 1200,
+      "soul": 100,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 100,
+      "attack1": [
+        100,
+        140
+      ],
+      "attack2": [
+        100,
+        140
+      ],
+      "attack3": [
+        100,
+        140
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_horker",
+    "name": "Horker",
+    "script": "",
+    "mesh": "r\\Horker.NIF",
+    "inventory": [
+      [
+        1,
+        "random_horker_tusk"
+      ]
+    ],
+    "spells": [
+      "immune to frost"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 81,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | SWIMS | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 5,
+      "strength": 90,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 70,
+      "speed": 16,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 50,
+      "fatigue": 500,
+      "soul": 80,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        12
+      ],
+      "attack2": [
+        1,
+        12
+      ],
+      "attack3": [
+        1,
+        12
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_horker_dead",
+    "name": "Horker",
+    "script": "deadhorkerScript",
+    "mesh": "r\\Horker.NIF",
+    "inventory": [
+      [
+        1,
+        "random_horker_tusk"
+      ]
+    ],
+    "spells": [
+      "immune to frost"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | SWIMS | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 16,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 0,
+      "magicka": 50,
+      "fatigue": 500,
+      "soul": 80,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        5,
+        20
+      ],
+      "attack2": [
+        5,
+        20
+      ],
+      "attack3": [
+        5,
+        20
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_horker_large",
+    "name": "Horker",
+    "script": "",
+    "mesh": "r\\Horker_larger.NIF",
+    "inventory": [
+      [
+        1,
+        "random_horker_tusk"
+      ]
+    ],
+    "spells": [
+      "immune to frost"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 30,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_horker",
+    "scale": 1.5000001,
+    "creature_flags": "IS_BASE | SWIMS | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 90,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 16,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 50,
+      "fatigue": 500,
+      "soul": 80,
+      "combat": 80,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        5,
+        12
+      ],
+      "attack2": [
+        5,
+        12
+      ],
+      "attack3": [
+        5,
+        12
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_horker_swim_UNIQUE",
+    "name": "El Nadador",
+    "script": "swimmerScript",
+    "mesh": "r\\swimmer.NIF",
+    "inventory": [
+      [
+        1,
+        "random_horker_tusk"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 20,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Escort",
+        "location": [
+          -237072.0,
+          189464.0,
+          -1432.0
+        ],
+        "duration": 0,
+        "target": "player",
+        "reset": 1,
+        "cell": ""
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_horker",
+    "scale": 1.5000001,
+    "creature_flags": "IS_BASE | SWIMS | WALKS | ESSENTIAL",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 500,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 50,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        10,
+        50
+      ],
+      "attack2": [
+        10,
+        50
+      ],
+      "attack3": [
+        10,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_ice_troll",
+    "name": "Grahl",
+    "script": "fireregenScript",
+    "mesh": "r\\ice troll.NIF",
+    "inventory": [],
+    "spells": [
+      "bm_fireregen"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 1,
+      "strength": 110,
+      "intelligence": 30,
+      "willpower": 70,
+      "agility": 90,
+      "speed": 40,
+      "endurance": 100,
+      "personality": 50,
+      "luck": 90,
+      "health": 500,
+      "magicka": 50,
+      "fatigue": 700,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 100,
+      "attack1": [
+        30,
+        75
+      ],
+      "attack2": [
+        30,
+        75
+      ],
+      "attack3": [
+        30,
+        75
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_ice_troll_sun",
+    "name": "Grahl Poseedor de Luz",
+    "script": "fireregenScript",
+    "mesh": "r\\ice troll.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_eyeball_unique"
+      ]
+    ],
+    "spells": [
+      "bm_fireregen"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 1,
+      "strength": 110,
+      "intelligence": 30,
+      "willpower": 70,
+      "agility": 90,
+      "speed": 40,
+      "endurance": 100,
+      "personality": 50,
+      "luck": 90,
+      "health": 700,
+      "magicka": 50,
+      "fatigue": 900,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 100,
+      "attack1": [
+        40,
+        95
+      ],
+      "attack2": [
+        40,
+        95
+      ],
+      "attack3": [
+        40,
+        95
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_ice_troll_tough",
+    "name": "Grahl Miedoso",
+    "script": "fireregenScript",
+    "mesh": "r\\ice troll.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_eyeball"
+      ],
+      [
+        1,
+        "random gold"
+      ]
+    ],
+    "spells": [
+      "bm_fireregen"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 30,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 50,
+      "magicka": 50,
+      "fatigue": 50,
+      "soul": 50,
+      "combat": 50,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        15,
+        30
+      ],
+      "attack2": [
+        15,
+        30
+      ],
+      "attack3": [
+        15,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_icetroll_FG_Uni",
+    "name": "Grahl Mortífero",
+    "script": "karstaagtrollScript",
+    "mesh": "r\\ice troll.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_eyeball"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to shock",
+      "immune to frost",
+      "regenerate [ability]",
+      "immune to paralysis"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 12,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 80,
+      "health": 600,
+      "magicka": 50,
+      "fatigue": 1500,
+      "soul": 300,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        20,
+        50
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        20,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling",
+    "name": "Riekling",
+    "script": "",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM riekling sword"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ],
+      [
+        1,
+        "random_riekling_loot"
+      ]
+    ],
+    "spells": [
+      "immune to frost"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 90,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 80,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_Dulk_UNIQUE",
+    "name": "Dulk",
+    "script": "dulkScript",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM riekling sword"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 30,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 15,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_Krish_UNIQU",
+    "name": "Krish",
+    "script": "krishScript",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM riekling sword"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 15,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 80,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_be_UNIQUE",
+    "name": "Riekling",
+    "script": "beastriekScript",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_riekling",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 15,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_be_UNIQUE1",
+    "name": "Riekling",
+    "script": "beastriekScript",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM riekling sword_rusted"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 70,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_riekling",
+    "creature_flags": "RESPAWN | WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 15,
+      "strength": 80,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_be_UNIQUE2",
+    "name": "Riekling",
+    "script": "beastriekScript",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM riekling sword_rusted"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 70,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_riekling",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 15,
+      "strength": 80,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_be_UNIQUE3",
+    "name": "Riekling",
+    "script": "beastriekScript",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM riekling sword_rusted"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 70,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_riekling",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 15,
+      "strength": 80,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_be_UNIQUE4",
+    "name": "Riekling",
+    "script": "beastriekScript",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM riekling sword_rusted"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 70,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_riekling",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 15,
+      "strength": 80,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_be_UNIQUE5",
+    "name": "Riekling",
+    "script": "beastriekScript",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM riekling sword_rusted"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 70,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_riekling",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 1,
+      "strength": 80,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_boarmaster",
+    "name": "Riekling Maestro",
+    "script": "",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM nordic silver axe"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ],
+      [
+        1,
+        "random_riekling_loot"
+      ]
+    ],
+    "spells": [
+      "immune to frost"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "WEAPON_AND_SHIELD | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 250,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_riekling_mounted",
+    "name": "Raider Riekling",
+    "script": "rieklingsword",
+    "mesh": "r\\IceMRaider.NIF",
+    "inventory": [
+      [
+        1,
+        "bm_random_riekling_loot"
+      ],
+      [
+        1,
+        "random_boar_leather"
+      ]
+    ],
+    "spells": [
+      "immune to frost",
+      "immune to paralysis",
+      "regenerate",
+      "reflect_60"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 85,
+      "speed": 25,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 85,
+      "health": 400,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 150,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        8,
+        35
+      ],
+      "attack2": [
+        8,
+        35
+      ],
+      "attack3": [
+        8,
+        35
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "PERSISTENT",
+    "id": "BM_riekling_st_UNIQUE",
+    "name": "Riekling",
+    "script": "treesriekScript",
+    "mesh": "r\\IceMinion.NIF",
+    "inventory": [
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ],
+      [
+        1,
+        "BM_Seeds_UNIQUE"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Follow",
+        "location": [
+          3.4028235e+38,
+          3.4028235e+38,
+          3.4028235e+38
+        ],
+        "duration": 0,
+        "target": "BM_spriggan_st_UNIQUE",
+        "reset": 1,
+        "cell": ""
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_riekling",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 50,
+      "fatigue": 900,
+      "soul": 50,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        5
+      ],
+      "attack2": [
+        1,
+        5
+      ],
+      "attack3": [
+        1,
+        5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_spriggan",
+    "name": "Spriggan",
+    "script": "Spriggan",
+    "mesh": "r\\Spriggan.NIF",
+    "inventory": [
+      [
+        1,
+        "random_belladonna_spriggan"
+      ]
+    ],
+    "spells": [
+      "weakness fire_50",
+      "regenerate [ability]"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 88,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 75,
+      "speed": 23,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 75,
+      "health": 200,
+      "magicka": 500,
+      "fatigue": 800,
+      "soul": 350,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        12,
+        44
+      ],
+      "attack2": [
+        12,
+        44
+      ],
+      "attack3": [
+        12,
+        44
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_spriggan_co1",
+    "name": "Spriggan",
+    "script": "ColonySpriggan1",
+    "mesh": "r\\Spriggan.NIF",
+    "inventory": [
+      [
+        1,
+        "random_belladonna_spriggan"
+      ]
+    ],
+    "spells": [
+      "weakness fire_50",
+      "regenerate [ability]"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 20,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 500,
+      "fatigue": 800,
+      "soul": 350,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        40,
+        70
+      ],
+      "attack2": [
+        40,
+        70
+      ],
+      "attack3": [
+        40,
+        70
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_spriggan_co2",
+    "name": "Spriggan",
+    "script": "ColonySpriggan2",
+    "mesh": "r\\Spriggan.NIF",
+    "inventory": [
+      [
+        1,
+        "random_belladonna_spriggan"
+      ]
+    ],
+    "spells": [
+      "weakness fire_50",
+      "regenerate [ability]"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 20,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 500,
+      "fatigue": 800,
+      "soul": 350,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        40,
+        70
+      ],
+      "attack2": [
+        40,
+        70
+      ],
+      "attack3": [
+        40,
+        70
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_spriggan_co3",
+    "name": "Spriggan",
+    "script": "ColonySpriggan3",
+    "mesh": "r\\Spriggan.NIF",
+    "inventory": [
+      [
+        1,
+        "random_belladonna_spriggan"
+      ]
+    ],
+    "spells": [
+      "weakness fire_50",
+      "regenerate [ability]"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 20,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 500,
+      "fatigue": 800,
+      "soul": 350,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        40,
+        70
+      ],
+      "attack2": [
+        40,
+        70
+      ],
+      "attack3": [
+        40,
+        70
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_spriggan_co4",
+    "name": "Spriggan",
+    "script": "ColonySpriggan4",
+    "mesh": "r\\Spriggan.NIF",
+    "inventory": [
+      [
+        1,
+        "random_belladonna_spriggan"
+      ]
+    ],
+    "spells": [
+      "weakness fire_50",
+      "regenerate [ability]"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 20,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 500,
+      "fatigue": 800,
+      "soul": 350,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        40,
+        70
+      ],
+      "attack2": [
+        40,
+        70
+      ],
+      "attack3": [
+        40,
+        70
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_spriggan_st_UNIQUE",
+    "name": "Spriggan",
+    "script": "treesprigScript",
+    "mesh": "r\\Spriggan.NIF",
+    "inventory": [],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Follow",
+        "location": [
+          3.4028235e+38,
+          3.4028235e+38,
+          3.4028235e+38
+        ],
+        "duration": 0,
+        "target": "BM_spriggan_st_UNIQUE",
+        "reset": 1,
+        "cell": ""
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_spriggan",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 75,
+      "speed": 23,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 75,
+      "health": 200,
+      "magicka": 500,
+      "fatigue": 800,
+      "soul": 350,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        12,
+        44
+      ],
+      "attack2": [
+        12,
+        44
+      ],
+      "attack3": [
+        12,
+        44
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "PERSISTENT",
+    "id": "BM_udyrfrykte",
+    "name": "El Udyrfrykte",
+    "script": "UdyrfrykteDead",
+    "mesh": "r\\udyrfrykte.NIF",
+    "inventory": [
+      [
+        1,
+        "BM nord leg"
+      ],
+      [
+        1,
+        "ingred_udyrfrykte_heart"
+      ]
+    ],
+    "spells": [
+      "immune to fire",
+      "immune to frost",
+      "immune to poison",
+      "immune to shock",
+      "immune to normal weapons"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 30,
+        "idle4": 30,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 11,
+      "strength": 150,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 60,
+      "speed": 65,
+      "endurance": 100,
+      "personality": 50,
+      "luck": 50,
+      "health": 1000,
+      "magicka": 250,
+      "fatigue": 1000,
+      "soul": 250,
+      "combat": 100,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        5,
+        50
+      ],
+      "attack2": [
+        5,
+        50
+      ],
+      "attack3": [
+        5,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_werewolf_default",
+    "name": "Hombre-Lobo",
+    "script": "",
+    "mesh": "wolf\\skinNPC.NIF",
+    "inventory": [],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 70,
+      "flee": 50,
+      "alarm": 0,
+      "services": "0x1c80000"
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 256,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 20,
+        "idle6": 10,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 255,
+      "intelligence": 50,
+      "willpower": 40,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 38,
+      "magicka": 5,
+      "fatigue": 400,
+      "soul": 20,
+      "combat": 30,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        1,
+        9
+      ],
+      "attack2": [
+        1,
+        9
+      ],
+      "attack3": [
+        1,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_werewolf_ritual",
+    "name": "Hombre-Lobo Inocente",
+    "script": "WolfInnocent",
+    "mesh": "r\\Wolf_Black.NIF",
+    "inventory": [
+      [
+        1,
+        "random_guar_hide"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 0,
+      "services": "0x1c80000"
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 256,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 20,
+        "idle6": 10,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_werewolf_default",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 50,
+      "strength": 255,
+      "intelligence": 50,
+      "willpower": 40,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 5,
+      "fatigue": 400,
+      "soul": 20,
+      "combat": 30,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        1,
+        9
+      ],
+      "attack2": [
+        1,
+        9
+      ],
+      "attack3": [
+        1,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_bone_summon",
+    "name": "Lobo de Hueso",
+    "script": "",
+    "mesh": "r\\UnDeadWolf_2.nif",
+    "inventory": [],
+    "spells": [
+      "regenerate [ability]",
+      "immune to paralysis"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 150,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 120,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 50,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        7,
+        25
+      ],
+      "attack2": [
+        7,
+        25
+      ],
+      "attack3": [
+        7,
+        25
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_caenlorn1",
+    "name": "Lobo Caenlorn",
+    "script": "caenScript",
+    "mesh": "r\\Wolf_Black.NIF",
+    "inventory": [],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 20,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 30,
+        "idle3": 70,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_wolf_grey",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 45,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 800,
+      "magicka": 50,
+      "fatigue": 1000,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        40,
+        60
+      ],
+      "attack2": [
+        40,
+        60
+      ],
+      "attack3": [
+        40,
+        60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_caenlorn2",
+    "name": "Lobo Caenlorn",
+    "script": "caenScript",
+    "mesh": "r\\Wolf_Black.NIF",
+    "inventory": [],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 20,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 30,
+        "idle3": 70,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_wolf_grey",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 45,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 800,
+      "magicka": 50,
+      "fatigue": 1000,
+      "soul": 100,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        40,
+        60
+      ],
+      "attack2": [
+        40,
+        60
+      ],
+      "attack3": [
+        40,
+        60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_caenlorn3",
+    "name": "Lobo Caenlorn",
+    "script": "caenScript",
+    "mesh": "r\\Wolf_Black.NIF",
+    "inventory": [],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 20,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 30,
+        "idle3": 70,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_wolf_grey",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 45,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 800,
+      "magicka": 50,
+      "fatigue": 1000,
+      "soul": 50,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        40,
+        60
+      ],
+      "attack2": [
+        40,
+        60
+      ],
+      "attack3": [
+        40,
+        60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_grey",
+    "name": "Lobo",
+    "script": "",
+    "mesh": "r\\Wolf_Black.NIF",
+    "inventory": [
+      [
+        1,
+        "random_wolf_pelt"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 87,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 10,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 30,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 5,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 40,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 60,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 50,
+      "combat": 80,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        15
+      ],
+      "attack2": [
+        1,
+        15
+      ],
+      "attack3": [
+        1,
+        15
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_grey_lvl_1",
+    "name": "Lobo",
+    "script": "",
+    "mesh": "r\\Wolf_Black.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_wolf_pelt"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 87,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 10,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 30,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 1,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 40,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 40,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 50,
+      "combat": 70,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        1,
+        8
+      ],
+      "attack2": [
+        1,
+        8
+      ],
+      "attack3": [
+        1,
+        8
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_grey_summon",
+    "name": "Lobo",
+    "script": "",
+    "mesh": "r\\Wolf_Black.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_wolf_pelt"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 10,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 30,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 5,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 40,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 60,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 50,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        5,
+        20
+      ],
+      "attack2": [
+        5,
+        20
+      ],
+      "attack3": [
+        5,
+        20
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_hroldar",
+    "name": "Lobo",
+    "script": "ColonyWolf_Hroldar",
+    "mesh": "r\\Wolf_Black.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_wolf_pelt"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 50,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_wolf_grey",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 5,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 40,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 60,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 50,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        5,
+        20
+      ],
+      "attack2": [
+        5,
+        20
+      ],
+      "attack3": [
+        5,
+        20
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_red",
+    "name": "Lobo Plagado",
+    "script": "",
+    "mesh": "r\\Wolf_red.NIF",
+    "inventory": [
+      [
+        1,
+        "random_wolf_pelt"
+      ]
+    ],
+    "spells": [
+      "yellow tick",
+      "resist magicka_50",
+      "resist paralysis"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 87,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 10,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 30,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_wolf_grey",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 5,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 80,
+      "speed": 40,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 120,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 50,
+      "combat": 80,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        7,
+        12
+      ],
+      "attack2": [
+        7,
+        12
+      ],
+      "attack3": [
+        7,
+        12
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_skeleton",
+    "name": "Lobo de Hueso",
+    "script": "",
+    "mesh": "r\\UnDeadWolf_2.nif",
+    "inventory": [
+      [
+        1,
+        "random_bonemeal"
+      ]
+    ],
+    "spells": [
+      "regenerate [ability]",
+      "immune to paralysis"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 87,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Undead",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 150,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 88,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 50,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        8,
+        12
+      ],
+      "attack2": [
+        8,
+        12
+      ],
+      "attack3": [
+        8,
+        12
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_wolf_snow_unique",
+    "name": "Lobo de las nieves",
+    "script": "",
+    "mesh": "r\\Wolf_white.NIF",
+    "inventory": [
+      [
+        2,
+        "ingred_snowwolf_pelt_unique"
+      ]
+    ],
+    "spells": [
+      "snowshield",
+      "frostbite",
+      "weakness fire_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 10,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 10,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 30,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_wolf_grey",
+    "scale": 1.4000001,
+    "creature_flags": "RESPAWN | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 110,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 60,
+      "speed": 60,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 200,
+      "soul": 50,
+      "combat": 50,
+      "magic": 50,
+      "stealth": 50,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_frost_BM",
+    "name": "Atronach Congelado",
+    "script": "BMFrostDaedraScript",
+    "mesh": "r\\Atronach_Frost.NIF",
+    "inventory": [
+      [
+        1,
+        "random_frost_salts"
+      ]
+    ],
+    "spells": [
+      "weakness fire_50",
+      "immune to frost",
+      "frostbloom",
+      "reflect_20",
+      "immune to normal weapons"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 24,
+      "strength": 90,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 90,
+      "speed": 25,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 250,
+      "magicka": 250,
+      "fatigue": 800,
+      "soul": 200,
+      "combat": 90,
+      "magic": 100,
+      "stealth": 40,
+      "attack1": [
+        15,
+        50
+      ],
+      "attack2": [
+        15,
+        50
+      ],
+      "attack3": [
+        15,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm skeleton champion gr",
+    "name": "Gran Campeón Esqueleto",
+    "script": "bm_bloodskal_creatures",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "iron_shield"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 100,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        20,
+        40
+      ],
+      "attack2": [
+        20,
+        40
+      ],
+      "attack3": [
+        20,
+        40
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm_frost_giant",
+    "name": "Karstaag",
+    "script": "giantScript",
+    "mesh": "r\\FrostGiant.NIF",
+    "inventory": [],
+    "spells": [
+      "bm_frstgnt",
+      "bm_fireregen"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 40,
+      "strength": 150,
+      "intelligence": 80,
+      "willpower": 90,
+      "agility": 110,
+      "speed": 50,
+      "endurance": 100,
+      "personality": 10,
+      "luck": 100,
+      "health": 1500,
+      "magicka": 50,
+      "fatigue": 1500,
+      "soul": 100,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 100,
+      "attack1": [
+        80,
+        125
+      ],
+      "attack2": [
+        80,
+        125
+      ],
+      "attack3": [
+        80,
+        125
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm_sk_champ_bloodskal01",
+    "name": "Gran Campeón Esqueleto",
+    "script": "bm_bloodskal_creatures",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "iron_shield"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 100,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        20,
+        40
+      ],
+      "attack2": [
+        20,
+        40
+      ],
+      "attack3": [
+        20,
+        40
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm_sk_champ_bloodskal02",
+    "name": "Gran Campeón Esqueleto",
+    "script": "bm_bloodskal_creatures",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "iron_shield"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 100,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        20,
+        40
+      ],
+      "attack2": [
+        20,
+        40
+      ],
+      "attack3": [
+        20,
+        40
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm_skeleton_pirate ",
+    "name": "Esqueleto Pirata",
+    "script": "",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "iron saber"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 25,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 80,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm_skeleton_pirate_capt",
+    "name": "Esqueleto Capitán Pirata",
+    "script": "",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "bm_saber_seasplitter"
+      ],
+      [
+        1,
+        "sc_piratetreasure"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ],
+      [
+        1,
+        "key_pirate"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "scale": 1.2,
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 35,
+      "strength": 80,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 80,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "draugr",
+    "name": "draugr",
+    "script": "",
+    "mesh": "r\\cr_draugr.NIF",
+    "inventory": [
+      [
+        1,
+        "random_gravetar"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_draugr01",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 75,
+      "intelligence": 50,
+      "willpower": 75,
+      "agility": 100,
+      "speed": 12,
+      "endurance": 75,
+      "personality": 50,
+      "luck": 100,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 200,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 90,
+      "attack1": [
+        3,
+        30
+      ],
+      "attack2": [
+        3,
+        35
+      ],
+      "attack3": [
+        2,
+        25
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "draugr_aesliip",
+    "name": "Draugr Lord Aesliip",
+    "script": "aeslipScript",
+    "mesh": "r\\draugrLord.NIF",
+    "inventory": [
+      [
+        1,
+        "BM_ring_Aesliip"
+      ]
+    ],
+    "spells": [
+      "firefist"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 20,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_draugr01",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 50,
+      "strength": 100,
+      "intelligence": 100,
+      "willpower": 75,
+      "agility": 100,
+      "speed": 30,
+      "endurance": 100,
+      "personality": 50,
+      "luck": 100,
+      "health": 800,
+      "magicka": 500,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 90,
+      "attack1": [
+        30,
+        50
+      ],
+      "attack2": [
+        30,
+        50
+      ],
+      "attack3": [
+        30,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "draugr_co_3",
+    "name": "Draugr",
+    "script": "ColonySWDraugr",
+    "mesh": "r\\cr_draugr.NIF",
+    "inventory": [
+      [
+        1,
+        "random_gravetar"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_draugr01",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 75,
+      "intelligence": 50,
+      "willpower": 75,
+      "agility": 100,
+      "speed": 12,
+      "endurance": 75,
+      "personality": 50,
+      "luck": 100,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 800,
+      "soul": 200,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 90,
+      "attack1": [
+        3,
+        30
+      ],
+      "attack2": [
+        5,
+        35
+      ],
+      "attack3": [
+        3,
+        25
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "draugr_co_3_dead",
+    "name": "Draugr",
+    "script": "ColonyShipwreckDoor",
+    "mesh": "r\\cr_draugr.NIF",
+    "inventory": [
+      [
+        1,
+        "random_gravetar"
+      ]
+    ],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 20,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_draugr01",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 75,
+      "intelligence": 50,
+      "willpower": 75,
+      "agility": 100,
+      "speed": 15,
+      "endurance": 75,
+      "personality": 50,
+      "luck": 100,
+      "health": 0,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 200,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 90,
+      "attack1": [
+        5,
+        30
+      ],
+      "attack2": [
+        8,
+        35
+      ],
+      "attack3": [
+        3,
+        25
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "draugr_valbrandr",
+    "name": "Valbrandr draugr",
+    "script": "ValbrandrDraugr",
+    "mesh": "r\\cr_draugr.NIF",
+    "inventory": [],
+    "spells": [],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "BM_draugr01",
+    "scale": 1.2,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 75,
+      "intelligence": 50,
+      "willpower": 75,
+      "agility": 100,
+      "speed": 12,
+      "endurance": 75,
+      "personality": 50,
+      "luck": 100,
+      "health": 200,
+      "magicka": 50,
+      "fatigue": 400,
+      "soul": 200,
+      "combat": 100,
+      "magic": 50,
+      "stealth": 90,
+      "attack1": [
+        3,
+        30
+      ],
+      "attack2": [
+        3,
+        35
+      ],
+      "attack3": [
+        2,
+        25
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "PERSISTENT",
+    "id": "glenmoril_raven",
+    "name": "Ettiene de Glenmoril Wyrd",
+    "script": "GlenmorilRaven",
+    "mesh": "r\\raven.NIF",
+    "inventory": [
+      [
+        2,
+        "random_rat_meat"
+      ]
+    ],
+    "spells": [
+      "black-heart blight"
+    ],
+    "ai_data": {
+      "hello": 100,
+      "fight": 0,
+      "flee": 30,
+      "alarm": 0,
+      "services": "0xa00000"
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 5,
+        "idle3": 5,
+        "idle4": 5,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "Rat",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 4,
+      "strength": 25,
+      "intelligence": 25,
+      "willpower": 0,
+      "agility": 30,
+      "speed": 8,
+      "endurance": 70,
+      "personality": 100,
+      "luck": 75,
+      "health": 10000,
+      "magicka": 10,
+      "fatigue": 400,
+      "soul": 10,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        4,
+        12
+      ],
+      "attack2": [
+        4,
+        12
+      ],
+      "attack3": [
+        4,
+        12
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "glenmoril_raven_cave",
+    "name": "Ettiene de Glenmoril Wyrd",
+    "script": "GlenmorilRavenCave",
+    "mesh": "r\\raven.NIF",
+    "inventory": [
+      [
+        2,
+        "random_rat_meat"
+      ]
+    ],
+    "spells": [
+      "black-heart blight"
+    ],
+    "ai_data": {
+      "hello": 100,
+      "fight": 0,
+      "flee": 30,
+      "alarm": 0,
+      "services": "0xa00000"
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 5,
+        "idle3": 5,
+        "idle4": 5,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "Rat",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 4,
+      "strength": 25,
+      "intelligence": 25,
+      "willpower": 0,
+      "agility": 30,
+      "speed": 8,
+      "endurance": 70,
+      "personality": 100,
+      "luck": 75,
+      "health": 10000,
+      "magicka": 10,
+      "fatigue": 400,
+      "soul": 10,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        4,
+        12
+      ],
+      "attack2": [
+        4,
+        12
+      ],
+      "attack3": [
+        4,
+        12
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "skeleton nord ",
+    "name": "Esqueleto Salvaje",
+    "script": "",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "BM nordic silver claymore"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "scale": 1.1,
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 150,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 80,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "skeleton nord_2",
+    "name": "Esqueleto Salvaje",
+    "script": "",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "BM huntsman axe"
+      ],
+      [
+        1,
+        "nordic_leather_shield"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "scale": 1.1,
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 80,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "skeleton_stahl_uni",
+    "name": "Esqueleto Salvaje",
+    "script": "",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "BM nordic silver claymore"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "scale": 1.1,
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 70,
+      "speed": 70,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 90,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        10,
+        40
+      ],
+      "attack2": [
+        10,
+        40
+      ],
+      "attack3": [
+        10,
+        40
+      ],
+      "gold": 0
+    }
+  }
+]

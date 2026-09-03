@@ -1,0 +1,284 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Goval Ralen",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "59809181197121642",
+    "prev_id": "",
+    "next_id": "457312740889628921",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puagh. Me gustan los cumplidos como a todo el mundo, %PCName, pero fue demasiado grosero. Incluso me molesté durante unos instantes. Si crees que este es el tipo de hombre que me interesan, entonces está claro que tanto tú como yo hemos estado perdiendo tiempo y energías. De hecho, creo que no deberíamos hablarnos nunca más. Lo último que necesito es recordar constantemente lo mal que ha funcionado esto. Adiós, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 150\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "457312740889628921",
+    "prev_id": "59809181197121642",
+    "next_id": "2469020826219858751",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sencillamente: le adoro. ¿Tú no?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2469020826219858751",
+    "prev_id": "457312740889628921",
+    "next_id": "195881337036087957",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No es maravilloso? Es tan idealista y tan lleno de vida. ¡Estoy muy feliz! De verdad que nunca podré agradecértelo lo suficiente. Has hecho tanto por mí... por nosotros, en realidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 120"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "195881337036087957",
+    "prev_id": "2469020826219858751",
+    "next_id": "2518512737405026330",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No es maravilloso? Es tan idealista y tan lleno de vida. ¡Estoy muy feliz! De verdad que nunca podré agradecértelo lo suficiente. Has hecho tanto por mí... por nosotros, en realidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 120"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2518512737405026330",
+    "prev_id": "195881337036087957",
+    "next_id": "732890978321670",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No es maravilloso? Es tan idealista y tan lleno de vida. ¡Estoy muy feliz! De verdad que nunca podré agradecértelo lo suficiente. Has hecho tanto por mí... por nosotros, en realidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeGoval",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 120"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "732890978321670",
+    "prev_id": "2518512737405026330",
+    "next_id": "12757309582461928062",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces, ¿está todo arreglado? Bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12757309582461928062",
+    "prev_id": "732890978321670",
+    "next_id": "779519597446321847",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No es alguien con quién esté familiarizada. Pero debería conocerle, %PCName, y me fío de ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "779519597446321847",
+    "prev_id": "12757309582461928062",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Goval Ralen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola.",
+    "filters": [],
+    "script_text": ""
+  }
+]

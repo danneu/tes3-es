@@ -1,0 +1,413 @@
+[
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Dark Brotherhood",
+    "name": "Hermandad Oscura",
+    "rank_names": [
+      "Apprentice",
+      "Journeyman",
+      "Operator",
+      "Wetboy",
+      "Executioner",
+      "Punisher",
+      "Terminator",
+      "Assassin",
+      "Dark Brother",
+      "Master Assassin"
+    ],
+    "reactions": [],
+    "data": {
+      "favored_attributes": [
+        "Agility",
+        "Speed"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        }
+      ],
+      "favored_skills": [
+        "Marksman",
+        "ShortBlade",
+        "LightArmor",
+        "Acrobatics",
+        "Alchemy",
+        "None",
+        "None"
+      ],
+      "flags": "HIDDEN_FROM_PC"
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Hands of Almalexia",
+    "name": "Manos de Almalexia",
+    "rank_names": [],
+    "reactions": [],
+    "data": {
+      "favored_attributes": [
+        "Strength",
+        "Endurance"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        }
+      ],
+      "favored_skills": [
+        "Security",
+        "Athletics",
+        "LongBlade",
+        "HeavyArmor",
+        "Block",
+        "None",
+        "None"
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Faction",
+    "flags": "",
+    "id": "Royal Guard",
+    "name": "Guardia Real",
+    "rank_names": [
+      "Guard",
+      "Captain"
+    ],
+    "reactions": [
+      {
+        "faction": "Ashlanders",
+        "reaction": -1
+      },
+      {
+        "faction": "Thieves Guild",
+        "reaction": -1
+      },
+      {
+        "faction": "Temple",
+        "reaction": -2
+      },
+      {
+        "faction": "Telvanni",
+        "reaction": -1
+      },
+      {
+        "faction": "Redoran",
+        "reaction": -1
+      },
+      {
+        "faction": "Mages Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Imperial Legion",
+        "reaction": 2
+      },
+      {
+        "faction": "Imperial Cult",
+        "reaction": 2
+      },
+      {
+        "faction": "Hlaalu",
+        "reaction": 2
+      },
+      {
+        "faction": "Royal Guard",
+        "reaction": 3
+      },
+      {
+        "faction": "Fighters Guild",
+        "reaction": 1
+      },
+      {
+        "faction": "Blades",
+        "reaction": 2
+      }
+    ],
+    "data": {
+      "favored_attributes": [
+        "Strength",
+        "Agility"
+      ],
+      "requirements": [
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        },
+        {
+          "attributes": [
+            0,
+            0
+          ],
+          "primary_skill": 0,
+          "favored_skill": 0,
+          "reputation": 0
+        }
+      ],
+      "favored_skills": [
+        "None",
+        "None",
+        "None",
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "flags": ""
+    }
+  }
+]

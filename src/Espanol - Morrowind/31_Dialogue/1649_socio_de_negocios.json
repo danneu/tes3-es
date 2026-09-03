@@ -1,0 +1,258 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "socio de negocios",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2954199812008424482",
+    "prev_id": "",
+    "next_id": "3133521781172368081",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "paur maston",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, Vanjirra. Ella siempre ha sido una buena socia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "vanjirra",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_TraderMissed",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3133521781172368081",
+    "prev_id": "2954199812008424482",
+    "next_id": "1299818210450917823",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "paur maston",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, Vanjirra. Ella está en Molag Mar esperándome.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_TraderMissed",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_TraderMissed",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1299818210450917823",
+    "prev_id": "3133521781172368081",
+    "next_id": "320805212119311183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "paur maston",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, mi socia Vanjirra y yo íbamos a hacer algunos negocios en Molag Mar. Sin embargo, yo fui arrestado, y parece ser que ella ha seguido adelante sin mí. Estoy algo sorprendido, porque es un viaje peligroso.",
+    "filters": [],
+    "script_text": "Journal \"MV_TraderMissed\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "320805212119311183",
+    "prev_id": "1299818210450917823",
+    "next_id": "18500209911864819544",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vanjirra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, tengo un socio de negocios llamado Paur Maston. Se suponía que me encontraría con él hace un rato y viajaría conmigo hasta aquí, pero supongo que fue detenido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_TraderMissed",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_TraderMissed\" 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18500209911864819544",
+    "prev_id": "320805212119311183",
+    "next_id": "276425104824718235",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vanjirra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¡Oh, no! ¡No puedo creer que se haya ido! No obstante, es bueno por tu parte que hicieses todo este camino para contarme lo de su defunción.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_TraderMissed",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "RemoveItem \"Gold_001\" 50\r\nPlayer->AddItem \"Gold_001\" 50\r\nJournal \"MV_TraderMissed\" 130"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "276425104824718235",
+    "prev_id": "18500209911864819544",
+    "next_id": "185051072051301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vanjirra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, le echaré mucho de menos. Era un buen socio y un buen amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_TraderMissed",
+        "value": {
+          "type": "Integer",
+          "data": 130
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185051072051301",
+    "prev_id": "276425104824718235",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vanjirra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Paur Maston es mi socio de negocios y lo ha sido durante años.",
+    "filters": [],
+    "script_text": ""
+  }
+]

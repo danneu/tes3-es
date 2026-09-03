@@ -1,0 +1,343 @@
+[
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "Ingred_golden_sedge_01",
+    "name": "Flores de Juncia Dorada",
+    "script": "",
+    "mesh": "n\\Ingred_golden_sedge_01.NIF",
+    "icon": "n\\Tx_golden_sedge_01.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "DrainMagicka",
+        "FortifyAttribute",
+        "FortifyAttackBonus",
+        "SwiftSwim"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Strength",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "Ingred_horn_lily_bulb_01",
+    "name": "Bulbo de Lila Espinosa",
+    "script": "",
+    "mesh": "n\\Ingred_horn_lily_bulb_01.NIF",
+    "icon": "n\\Tx_horn_lily_bulb_01.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "ResistParalysis",
+        "DrainHealth",
+        "RestoreAttribute",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "Strength",
+        "Endurance"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "Ingred_lloramor_spines_01",
+    "name": "Espinas de Lloramor",
+    "script": "",
+    "mesh": "n\\Ingred_lloramor_spines_01.NIF",
+    "icon": "n\\Tx_lloramor_spines_01.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "SpellAbsorption",
+        "Invisibility",
+        "Poison",
+        "DetectEnchantment"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "Ingred_meadow_rye_01",
+    "name": "Centeno de la Pradera",
+    "script": "",
+    "mesh": "n\\Ingred_meadow_rye_01.NIF",
+    "icon": "n\\Tx_meadow_rye_01.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "FortifyAttribute",
+        "DamageHealth",
+        "RestoreAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "None",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Speed",
+        "None",
+        "Speed",
+        "Speed"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "Ingred_nirthfly_stalks_01",
+    "name": "Tallos de Nirthfly",
+    "script": "",
+    "mesh": "n\\Ingred_nirthfly_stalks_01.NIF",
+    "icon": "n\\Tx_nirthfly_stalks_01.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "DamageHealth",
+        "FortifyAttribute",
+        "RestoreAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "Speed",
+        "Speed",
+        "Speed"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "Ingred_noble_sedge_01",
+    "name": "Flores de Juncia Noble",
+    "script": "",
+    "mesh": "n\\Ingred_noble_sedge_01.NIF",
+    "icon": "n\\Tx_noble_sedge_01.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "DamageHealth",
+        "RestoreAttribute",
+        "Poison",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "None",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "Agility",
+        "None",
+        "Agility"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "Ingred_scrib_cabbage_01",
+    "name": "Col Scrib",
+    "script": "",
+    "mesh": "n\\Ingred_scrib_cabbage_01.NIF",
+    "icon": "n\\Tx_scrib_cabbage_01.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "DrainAttribute",
+        "DamageHealth",
+        "RestoreAttribute",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "Block",
+        "None",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Intelligence",
+        "None",
+        "Agility",
+        "Agility"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "Ingred_sweetpulp_01",
+    "name": "Pulpa Dulce",
+    "script": "",
+    "mesh": "n\\Ingred_sweetpulp_01.NIF",
+    "icon": "n\\Tx_sweetpulp_01.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "Paralyze",
+        "Levitate",
+        "ResistParalysis",
+        "RestoreHealth"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "Ingred_timsa-come-by_01",
+    "name": "Flores Timsa-Viene",
+    "script": "",
+    "mesh": "n\\Ingred_timsa-come-by_01.NIF",
+    "icon": "n\\Tx_timsa-come-by_01.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "Dispel",
+        "ResistParalysis",
+        "DrainMagicka",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "Endurance"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_adamantium_ore_01",
+    "name": "Mineral de Adamantio",
+    "script": "",
+    "mesh": "n\\Ingred_raw_adam.NIF",
+    "icon": "n\\tx_adamantium.dds",
+    "data": {
+      "weight": 50.0,
+      "value": 300,
+      "effects": [
+        "Burden",
+        "RestoreMagicka",
+        "Poison",
+        "Reflect"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_durzog_meat_01",
+    "name": "Carne de Durzog",
+    "script": "",
+    "mesh": "n\\Ingred_durzog_meat_01.NIF",
+    "icon": "n\\Tx_durzog_meat_01.dds",
+    "data": {
+      "weight": 2.0,
+      "value": 7,
+      "effects": [
+        "FortifyAttribute",
+        "FortifyAttribute",
+        "Blind",
+        "DamageMagicka"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "Agility",
+        "Strength",
+        "None",
+        "None"
+      ]
+    }
+  }
+]

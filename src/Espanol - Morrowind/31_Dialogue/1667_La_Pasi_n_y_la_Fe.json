@@ -1,0 +1,411 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "La Pasión y la Fe",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "875533041115632079",
+    "prev_id": "",
+    "next_id": "260551696074030628",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Ya me trajistes una copia de \"La Pasión y la Fe de Nchunak.\"",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_FireAndFaith",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "260551696074030628",
+    "prev_id": "875533041115632079",
+    "next_id": "7498320632387820740",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, éste es el último de los tres libros que estaba buscando. Sé que tuve otra copia de \"La Pasión y la Fe\" una vez... Ah, bien. Por favor acepta estas baratijas. Ya no me resultan de utilidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_nchunaksfireandfaith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "givenReward",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_ChroniclesNchuleft",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_DwemerLaw",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HT_FireAndFaith 100\r\nAddItem \"bk_NchunaksFireAndFaith\" 1\r\nPlayer->RemoveItem \"bk_NchunaksFireAndFaith\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 10\r\nSet givenReward to 1\r\nPlayer->AddItem \"ondusi's key\" 1\r\nPlayer->AddItem \"amulet of admonition\" 1\r\nPlayer->AddItem \"second barrier belt\" 1\r\nPlayer->AddItem \"common_shoes_02_surefeet\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7498320632387820740",
+    "prev_id": "260551696074030628",
+    "next_id": "327912071309163532",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Este es uno de los tres libros que estaba buscando. Vuelve a hablar conmigo cuando hayas entregado los tres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_nchunaksfireandfaith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_FireAndFaith 100\r\nAddItem \"bk_NchunaksFireAndFaith\" 1\r\nPlayer->RemoveItem \"bk_NchunaksFireAndFaith\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "327912071309163532",
+    "prev_id": "7498320632387820740",
+    "next_id": "28556295591698132546",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "¿Oh? ¿Y dónde está? ¿Me has traido un libro invisible? Tráeme el libro, %PCName, y nada de trucos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28556295591698132546",
+    "prev_id": "327912071309163532",
+    "next_id": "156751750879794779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Encuentra el libro, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "156751750879794779",
+    "prev_id": "28556295591698132546",
+    "next_id": "56263164849614269",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "¿Has encontrado una copia de \"La Pasión y la Fe de Nchunak?\"",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_DwemerLaw",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, aquí lo tienes.\" 1 \"No, aún no.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "56263164849614269",
+    "prev_id": "156751750879794779",
+    "next_id": "12285723197411650",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sé que en la Sala de la Sabiduría en Vivec hay una copia de este libro, pero su biblioteca está bien guardada y custodiada. Es raro que los vendedores de libros puedan tener una copia. Ciertamente hay unas cuantas copias en manos de coleccionistas privados tales como yo.",
+    "filters": [],
+    "script_text": "Journal HT_DwemerLaw 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12285723197411650",
+    "prev_id": "56263164849614269",
+    "next_id": "952630821461914851",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dorisa darvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puede que tenga una copia de \"La Pasión y la Fe de Nchunak.\" Deja que lo compruebe...",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "952630821461914851",
+    "prev_id": "12285723197411650",
+    "next_id": "13797771141032114",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Bookseller",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%Name cree que la tienda de Dorisa en Balmora es el lugar donde buscar.",
+    "filters": [],
+    "script_text": "Journal HT_FireAndFaith 31"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13797771141032114",
+    "prev_id": "952630821461914851",
+    "next_id": "28485128182480123028",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Bookseller",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que Dorisa Darvel en Balmora tiene una copia de este libro.",
+    "filters": [],
+    "script_text": "Journal HT_FireAndFaith 31"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28485128182480123028",
+    "prev_id": "13797771141032114",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sala de la Sabiduría, aquí en Vivec alberga muchos libros raros como éste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_FireAndFaith 30"
+  }
+]

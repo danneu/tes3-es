@@ -1,0 +1,70 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Dubdilla",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        2368538,
+        1065353216
+      ]
+    },
+    "water_height": 4000.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        25,
+        0
+      ],
+      "sunlight_color": [
+        13,
+        21,
+        21,
+        0
+      ],
+      "fog_color": [
+        26,
+        36,
+        36,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 395022,
+        "id": "door_cavern_doors20",
+        "temporary": false,
+        "translation": [
+          3200.92,
+          6272.665,
+          5000.102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            2648.404,
+            -4225.623,
+            -161.33
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.06632251
+          ],
+          "cell": "Dubdilla, Cavernas Inexploradas"
+        },
+        "lock_level": 30,
+        "key": "key_Dubdilla",
+        "trap": "sp_glyphofweakness"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2852 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "profecías Nerevarine",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3147819605242949632",
+    "prev_id": "",
+    "next_id": "2396531908936926195",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Profecías Nerevarine se han cumplido. El Demonio está muerto, la Plaga ha desaparecido y los Falsos Dioses han sido desvelados. Has triunfado en la Montaña Roja, guiado por la mano de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2396531908936926195",
+    "prev_id": "3147819605242949632",
+    "next_id": "305152001295328041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éso es cosa tuya. Yo no sé nada. Realmente ni siquiera lo entiendo. Pero me has hecho un gran bien y estoy agradecido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305152001295328041",
+    "prev_id": "2396531908936926195",
+    "next_id": "7018211973305450",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has matado a Ulath-Pal y sus seguidores? Entonces los asesinaste, ¿sólo por estas profecías? Estás loco. Te lo digo, no soy el ashkhan, y no quiero ser ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ulath-pal",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ahaz",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ashu-ahhe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ranabi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7018211973305450",
+    "prev_id": "305152001295328041",
+    "next_id": "21398285731128014568",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Pero por qué yo? No soy ashkhan. No puedo hacer nada. Y Ulath-Pal y sus seguidores me aplastarían la cabeza y me machacarían hasta la muerte si no hago lo que ellos digan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21398285731128014568",
+    "prev_id": "7018211973305450",
+    "next_id": "13745379721786468",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulath-pal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Este problema tiene una fácil solución.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Ulath-Pal; Journal \"B4_KillWarLovers\" >= 1; \r\nSetFight 100\r\nSetDisposition 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13745379721786468",
+    "prev_id": "21398285731128014568",
+    "next_id": "294378223498310967",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulath-pal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres que yo te nombre Nerevarine Erabenimsun? Preferiría nombrarte '%PCName Cagada-de-Guar.' Eres un perro. Te desprecio por forastero imbécil, como hacen mis leales gulakhans. El único honor que mostraré ante tí es matarte con mis propias manos si alguna vez me vuelves a molestar. Fuera de mi vista, ahora, mientras puedes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Ulath-Pal; Journal \"A2_6_Incarnate\" >= 30; \r\nSetDisposition 0\r\nJournal \"B4_KillWarLovers\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "294378223498310967",
+    "prev_id": "13745379721786468",
+    "next_id": "2947213397226413113",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el Nerevarine Erabenimsun y eres el portador del Agarre de los Erabenimsun, y así serás conocido para todas las tribus.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 505
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2947213397226413113",
+    "prev_id": "294378223498310967",
+    "next_id": "2183088992902716713",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que Han-Ammu ha aceptado sus responsabilidades como ashkhan, y te ha nombrado Nerevarine Erabenimsun. ¡Enhorabuena! Y también debo darte el Agarre de los Erabenimsun, una reliquia tribal que debes poseer, nuestro campeón elegido, como un símbolo de que te hemos nombrado Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2183088992902716713",
+    "prev_id": "2947213397226413113",
+    "next_id": "7363218522289716027",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora, como Ulath-Pal y sus seguidores ya no son un problema, es sencillo ser nombrado Nerevarine de los Erabenimsun. Todo lo que necesitas es persuadir al Gulakhan Han-Ammu para que se convierta en el ashkhan de los Erabenimsun. Búscale en su gulakyurt. Aunque ve preparado. Han-Ammu no es la materia prima que uno elegiría a la hora de hacer un ashkhan. Puede resultarte difícil persuadirle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ulath-pal",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ashu-ahhe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ahaz",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ranabi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5; ALL DEAD;\r\nJournal \"B4_KillWarLovers\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7363218522289716027",
+    "prev_id": "2183088992902716713",
+    "next_id": "1995418581643631720",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pero antes de que pueda hacerse otra cosa, debes primero eliminar a Ulath-Pal y sus seguidores. Entonces deberías venir a hablar conmigo, y discutiremos más sobre cómo podrías ser nombrado Nerevarine Erabenimsun.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"A2_6_Incarnate\" >= 30; \r\nJournal \"B4_KillWarLovers\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1995418581643631720",
+    "prev_id": "7363218522289716027",
+    "next_id": "29777273602502511840",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Deseas ser nombrado Nerevarine Erabenimsun? Nunca. No mientras el Ashkhan Ulath-Pal y sus belicosos Erabenimsun vivan. Todos ellos odian a los Extranjeros y son orgullosos y arrogantes. Nunca aguantarán que un Extranjero les rija. Para ser Nerevarine de los Erabenimsun debes matar a Ulath-Pal y sus seguidores, los gulakhans Ahaz, Ranabi y Ashu-Ahhe. Después debes ayudarme a hacer al pacíficos Erabenimsun Gulakhan Han-Ammu nuestro ashkhan. El ashkhan Han-Ammu podría nombrarte Nerevarine de los Erabenimsun.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"A2_6_Incarnate\" >= 30; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29777273602502511840",
+    "prev_id": "1995418581643631720",
+    "next_id": "5974275582385427177",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salattanat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A nadie le importa eso. Nos cansas. Lárgate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30; ; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5974275582385427177",
+    "prev_id": "29777273602502511840",
+    "next_id": "1276031668348631360",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ainab",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A nadie le importa eso. Nos cansas. Vete.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30; ; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1276031668348631360",
+    "prev_id": "5974275582385427177",
+    "next_id": "3256812074291812967",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hirarend",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A nadie le importa eso. Nos cansas. Márchate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30; ; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3256812074291812967",
+    "prev_id": "1276031668348631360",
+    "next_id": "24844323101548930832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kushishi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A nadie le importa eso. Nos cansas. Lárgate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30; ; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24844323101548930832",
+    "prev_id": "3256812074291812967",
+    "next_id": "2749422093237918846",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranabi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A nadie le importa eso. Nos cansas. Vete.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30; ; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2749422093237918846",
+    "prev_id": "24844323101548930832",
+    "next_id": "825421654108266893",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ashu-ahhe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A nadie le importa eso. Nos cansas. Márchate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30; ; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "825421654108266893",
+    "prev_id": "2749422093237918846",
+    "next_id": "3252666872271614263",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahaz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A nadie le importa eso. Nos cansas. Lárgate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30; ; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3252666872271614263",
+    "prev_id": "825421654108266893",
+    "next_id": "8446153961906731679",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Conocemos las profecías. Sabemos que hay muchas profecías, todas ellas misteriosas y oscuras. Nuestra mujer sabia, Sonummu Zabamat, le ha contado a su jefe todo acerca de estas profecías y le ha dado sus interpretaciones. 'Un cierto día de inciertos padres'. 'La Maldición-de-Carne ante él huye'. 'En las cavernas el ojo oscuro de Azura ve, y hace brillar el luna y estrella'. Conversación profética común. Voces y versos. Muy interesante. Pero... ¿cierto? ¿Quién sabe?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8446153961906731679",
+    "prev_id": "3252666872271614263",
+    "next_id": "32756145961797316361",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estamos viviendo tiempos extraños, extranjero. Las voces que hablan en sueños dicen que el Durmiente despierta. Dagoth Ur se agita bajo la Montaña Roja, y todas sus huestes se esparcirán y corromperán la región. Así se ha dicho. Y entonces vienes tú, el profectizado. Tiempos extraños. ¿Cuándo irás a la Montaña Roja para enfrentarte al Demonio Dagoth Ur? Ve con nuestra bendición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32756145961797316361",
+    "prev_id": "8446153961906731679",
+    "next_id": "2419512526283228869",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. ¿Todo éso es cierto? Es un anillo muy interesante. Forma parte de la historia de Nerevar, el anillo Luna-y-Estrella, que nadie puede llevar salvo el propio Nerevar. Deberías hablar con el Ashkhan Kaushad. El ashkhan es muy curioso con respecto a este extranjero que afirma ser el Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Zainab Camp; Journal \"A2_6_Incarnate\" >= 30; CHOICE 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2419512526283228869",
+    "prev_id": "32756145961797316361",
+    "next_id": "1559829511966430110",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éso no importa. No es nada grande. Pero deberías hablar con el Ashkhan Kaushad, si sabes algo sobre este extranjero que afirma ser el Nerevarine. El ashkhan ha oído los rumores, y siente mucha curiosidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1559829511966430110",
+    "prev_id": "2419512526283228869",
+    "next_id": "5162249693130729718",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oímos rumores. Un extranjero dice que es el Nerevarine. ¿Entonces tú eres ese extranjero? ¿Qué dices a éso, eh?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Zainab Camp;\r\nChoice \"Educadamente declino opinar.\" 1 \"Cuento mi historia y muestro mis pruebas.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5162249693130729718",
+    "prev_id": "1559829511966430110",
+    "next_id": "2177298212334017847",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nos das esperanzas renovadas. Has salvado a los Ahemmusa, y quizás cumplas las profecías Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2177298212334017847",
+    "prev_id": "5162249693130729718",
+    "next_id": "1299920597158152687",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yenammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor. No me hables de profecías. Necesitamos ayuda ahora mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Yenammu; Journal \"A2-6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1299920597158152687",
+    "prev_id": "2177298212334017847",
+    "next_id": "183821252677021636",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dutadalk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes perdonarnos. Quizás estos son grandes días. Quizás las profecías se hayan cumplido. Pero para los Ahemmusa, todos sabemos que el hambre y la enfermedad nos acecha, y somos presa de los monstruos. Un héroe renacido puede ser algo maravilloso. Pero significa poco para nosotros, a menos que tengamos un lugar seguro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Dutadalk; Journal \"A2-6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "183821252677021636",
+    "prev_id": "1299920597158152687",
+    "next_id": "8994220761818216966",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kausi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos oído estas profecías. Hemos oído hablar de un extranjero que viene a reclamar el nombre de Nerevarine. ¿Qué tienen de bueno estas profecías? ¿Dónde está el héroe que viene a salvarnos? Nuestros rebaños, nuestro pueblo, nuestras tierras mueren, y nadie nos ayudará. ¿Quién es este Nerevarine?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Kausi; Journal \"A2-6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8994220761818216966",
+    "prev_id": "183821252677021636",
+    "next_id": "1474013666227904633",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conocemos estas profecías. También hemos oído que un extranjero viene a cumplir estas profecías. Quizás eres tú ese extranjero. Quizás no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1474013666227904633",
+    "prev_id": "8994220761818216966",
+    "next_id": "10287157971438214316",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora, con las profecías perdidas, mucho se ha revelado. Tú, el 'Extranjero Encarnado bajo la Montaña Roja', debes enfrentarte a Dagoth Ur para levantar las siete maldiciones de la Sexta Casa: Maldición-de-Fuego, Maldición-de-Ceniza, Maldición-de-Carne, Maldición-de-Fantasmas, Maldición-de-Semilla, Maldición-de-Desesperanza, Maldición-de-Sueños. Para suprimirlas, debes ir a la Montaña Roja y derrotar a Dagoth Ur y sus huestes. Es una tarea horrible. Pero quizás con la bendición de Azura tengamos esperanza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10287157971438214316",
+    "prev_id": "1474013666227904633",
+    "next_id": "75526499859125128",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te daré el consejo que pueda. Aunque sólo veo lo que puede ser, no lo que debe ser.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "75526499859125128",
+    "prev_id": "10287157971438214316",
+    "next_id": "308574348295993367",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pregúntame de estas cosas. Si eres paciente. Si fueses sabio. O, si te impacienta saber, simplemente pregunta: '¿Consigo pasar la prueba de las profecías Nerevarine?' Adelante, extranjero. Soy la mujer sabia. Haz tus preguntas. Y contestaré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "308574348295993367",
+    "prev_id": "75526499859125128",
+    "next_id": "17683137841717014352",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay muchas profecías Nerevarine, y sugieren muchas cosas. Aspecto y padres desconocidos. El luna-y-estrella. Durmientes. Siete maldiciones. El castigo de las maldiciones. La profecía de el Extraño. La profecía de las Siete Visiones. Las profecías perdidas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17683137841717014352",
+    "prev_id": "308574348295993367",
+    "next_id": "672721013212133451",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las profecías no son más que palabras. Yo te juzgaría por tus proezas, las proezas de un guerrero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "672721013212133451",
+    "prev_id": "17683137841717014352",
+    "next_id": "3214628176238462343",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estas son palabras serias, %PCName, palabras de vida y muerte. Veo honor y valía en tí, y estoy orgulloso de nombrarte Amigo de la Tribu. Pero ten cuidado con lo que dices y haces en el nombre del Nerevarine. Ahora ve a interrogar a Nibani Maesa, y aprende todo lo que pueda decirte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3214628176238462343",
+    "prev_id": "672721013212133451",
+    "next_id": "2240222414862428342",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que eres un Amigo de la Tribu, quiero hablar claro. Me resulta difícil creer que tú seas el Nerevarine. Eres un extranjero, y el Nerevarine viene para expulsar a todos los extranjeros de Morrowind. ¿Cómo podría un extranjero ser el Encarnado? Las Grandes Casas robaron nuestras tierras y nos menospreciaron con falsos dioses. Los ateos extranjeros roban nuestra tierra y dignidad. El Nerevarine es la última esperanza que tienen los Ashlander. No permitiré que un extranjero nos robe esta esperanza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2240222414862428342",
+    "prev_id": "3214628176238462343",
+    "next_id": "20967225143047710150",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Crees que satisfaces las profecías Nerevarine. Deseas ser puesto a prueba para ver si eres el Nerevarine. Ningún extranjero puede unirse al culto Nerevarine. Si fueses un Amigo de la Tribu, un miembro adoptado de las tribus Ashlander, entonces quizás tuviese un ritual de iniciación en mente. Si pasas el ritual, te adoptaré como Amigo de la Tribu de los Ashlander. Y verás a Nibani Maesa, nuestra mujer sabia, que es experta en oráculos y misterios, y que te pondrá a prueba frente a las profecías.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20967225143047710150",
+    "prev_id": "2240222414862428342",
+    "next_id": "134031411177545464",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía no puedo creerlo. Un extranjero... Pero ya no eres un extranjero, %PCName. Viniste a nosotros como un extranjero, de acuerdo con la profecía. Pero ahora eres uno de los nuestros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "134031411177545464",
+    "prev_id": "20967225143047710150",
+    "next_id": "16064487324622339",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es extraño oír a un extranjero reclamar los signos de la profecía. Aún más extraño es oír a un extranjero hablar de Nerevar Luna-y-Estrella, y pedir ser puesto a prueba. Muy extraño.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16064487324622339",
+    "prev_id": "134031411177545464",
+    "next_id": "51458268263518688",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ve al yurt de Sul-Matuul. Dile que Zabamund te envió a hablar con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "51458268263518688",
+    "prev_id": "16064487324622339",
+    "next_id": "50025363182811969",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te escucharé. Sólo oiré tu desafío.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      }
+    ],
+    "script_text": ";Zabamund;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "50025363182811969",
+    "prev_id": "51458268263518688",
+    "next_id": "7144368928378775",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te escucharé. Sólo oiré tu desafío.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": ";Zabamund;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7144368928378775",
+    "prev_id": "50025363182811969",
+    "next_id": "2691598611640011840",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, un obsequio de 200 monedas de oro. Esa es una prueba seria de tu respeto. Sí, creo que deberías hablar con nuestro ashkhan. Quizás él se enfade conmigo. Pero creo que puedo soportarlo. Ve al Yurt del Ashkhan y habla con Sul-Matuul. Hazle tus preguntas, y dile que yo te envié.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ";Zabamund\r\r\nplayer->removeitem gold_001 200\r\nJournal A2_1_MeetSulMatuul 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2691598611640011840",
+    "prev_id": "7144368928378775",
+    "next_id": "2031425861182651246",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah. Quizás si TUVIESES 200 monedas de oro, entonces quizás sería un tributo digno. Pero no los tienes. Por lo que no hablarás ni con Sul-Matuul ni con Nibani Maesa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      }
+    ],
+    "script_text": ";Zabamund"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2031425861182651246",
+    "prev_id": "2691598611640011840",
+    "next_id": "26053211572630328545",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Umm. No son algo sencillo. Reconoces un gran trato más de lo que habría pensado. Y algunas cosas que dices son noticias nuevas para mí. Creo que deberías hablar con Sul-Matuul. Quizás se enfade conmigo. Pero creo que puedo soportarlo. Ve al Yurt del Ashkhan y habla con Sul-Matuul. Hazle tus preguntas y dile que yo te he enviado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Zabamund\r\nJournal A2_1_MeetSulMatuul 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26053211572630328545",
+    "prev_id": "2031425861182651246",
+    "next_id": "2832611212443226088",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo eso podría ser verdad, y estoy seguro de que crees que es muy importante, pero no tiene nada que ver con nosotros, al menos no de la manera en que tú lo cuentas. Lo siento, pero no te dejaré molestar a Sul-Matuul ni a Nibani Maesa con todo ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Zabamund"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2832611212443226088",
+    "prev_id": "26053211572630328545",
+    "next_id": "2052175821158315226",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estas son en efecto proezas honorables. Percibo la verdad en tus palabras. Quizás Sul-Matuul se enfadará conmigo. Pero creo que podré soportarlo. Ve al Yurt del Ashkhan y habla con Sul-Matuul. Hazle tus preguntas y dile que yo te he enviado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Zabamund\r\nJournal A2_1_MeetSulMatuul 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2052175821158315226",
+    "prev_id": "2832611212443226088",
+    "next_id": "28662182822911720524",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No sé qué hacer con tus proezas. Tus palabras pueden ser más honorables que tus hazañas. Pero eres de buenas palabras y cuentas un bonito relato. Quizás Sul-Matuul se enfadará conmigo. Pero creo que podré soportarlo. Ve al Yurt del Ashkhan y habla con Sul-Matuul. Hazle tus preguntas y dile que yo te he enviado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Zabamund\r\nJournal A2_1_MeetSulMatuul 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28662182822911720524",
+    "prev_id": "2052175821158315226",
+    "next_id": "24991678436253794",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Piensas bien de tí mismo. Pero yo no comparto tu opinión. No hablarás con Sul-Matuul ni con Nibani Maesa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";Zabamund"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24991678436253794",
+    "prev_id": "28662182822911720524",
+    "next_id": "26294218232546212164",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No eres un adversario indigno. Percibo honor en tus palabras y coraje en tu corazón. Lamentaría tener que matarte. Pero lamento mucho más que debas matarme. Muy bien. Quizás Sul-Matuul estará enfadado conmigo. Pero creo que puedo soportarlo. Ve al Yurt del Ashkhan y habla con Sul-Matuul. Hazle tus preguntas y dile que yo te he enviado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ";Zabamund\r\r\nJournal A2_1_MeetSulMatuul 35"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26294218232546212164",
+    "prev_id": "24991678436253794",
+    "next_id": "12780160902047420777",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tendrías una sóla posibilidad contra mí. Pero percibo honor en tus palabras y coraje en tu corazón. Muy bien. Quizás Sul-Matuul se enfadará conmigo. Pero creo que podré sobrellevarlo. Ve al Yurt del Ashkhan y habla con Sul-Matuul. Hazle tus preguntas y dile que yo te envié.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ";Zabamund\r\r\nJournal A2_1_MeetSulMatuul 35\r\n\"sul-matuul\"->setdisposition 50\r\n\"sul-matuul\"->setfight 30\r\n\"sul-matuul\"->stopcombat"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12780160902047420777",
+    "prev_id": "26294218232546212164",
+    "next_id": "7361308292213827751",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres sólo un mozalbete. Podría ganar mucho más honor matando un perro. No hablarás ni con Sul-Matuul ni con Nibani Maesa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ";Zabamund"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7361308292213827751",
+    "prev_id": "12780160902047420777",
+    "next_id": "2473175292365830320",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las Profecías Nerevarine no son para extranjeros. ¿Por qué deberían Sul-Matuul y Nibani Maesa hablar contigo de estas cosas? ¿Quién eres tú, para que debamos confiar en tí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Zabamund\r\nChoice \"Me ofrezco a luchar en un duelo a muerte por el derecho a hablar con Sul-Matuul\" 1 \"¿No has oído hablar de mis honorables proezas? Reclamo el derecho a hablar con Sul-Matuul\" 2 \"Le cuento lo que he aprendido de la Sexta Casa y el Nerevarine y pido hablar con Sul-Matuul\" 3 \"Me ofrezco a pagarte un tributo de 200 de oro para hablar con Sul-Matuul\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2473175292365830320",
+    "prev_id": "7361308292213827751",
+    "next_id": "19414186992180510443",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los senderos del mundo son misteriosos. ¡Qué extraño! El Nerevarine, un extranjero. Aunque Nibani Maesa nos lo diga, ¿no era el mismo Nerevar un extranjero? Nunca hubiésemos pensado...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19414186992180510443",
+    "prev_id": "2473175292365830320",
+    "next_id": "47161614032566472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oigo rumores, invitado favorito. Oigo que el Extranjero se gana el honor y hospitalidad de la tribu. Oigo que el Extranjero reclama ser nombrado 'Nerevarine'. El Pueblo respeta a su ashkhan y a su mujer sabia. Pero éstas son extrañas nuevas, y difíciles de creer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "47161614032566472",
+    "prev_id": "19414186992180510443",
+    "next_id": "2489025698137138111",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo no hablo de esas cosas con asesinos de los míos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2489025698137138111",
+    "prev_id": "47161614032566472",
+    "next_id": "173883071789174229",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo no hablo de esas cosas con asesinos de los míos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173883071789174229",
+    "prev_id": "2489025698137138111",
+    "next_id": "3176791671205028378",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No creo lo que estoy oyendo. Crees que eres el Nerevarine y deseas hablar con Sul-Matuul y Nibani Maesa. No pareces el Nerevarine. Pero no hablas como un estúpido o un loco. Ésto es un enigma. Te cuento... ve a hablar con Zabamund en su yurt. Él es un gulakhan, campeón de Sul-Matuul, y decidirá qué es lo correcto. Si Zabamund te da su permiso, entonces puedes entrar en el Yurt del Ashkhan y hablar con Sul-Matuul.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;;1, high Disposition\r\nJournal A2_1_MeetSulMatuul 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3176791671205028378",
+    "prev_id": "173883071789174229",
+    "next_id": "1872496331345913947",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me sorprende que seas un ignorante, extranjero. Y no es mi trabajo enseñarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;;2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1872496331345913947",
+    "prev_id": "3176791671205028378",
+    "next_id": "204096968670832447",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué tiene que decir un extranjero a un Urshilaku sobre la profecía del Nerevarine?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;\r\nChoice \"Digo que satisfago las profecías Nerevarine y que deseo hablar con Sul-Matuul y Nibani Maesa.\" 1 \"Digo que sé poco y que tengo curiosidad.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "204096968670832447",
+    "prev_id": "1872496331345913947",
+    "next_id": "199017621209432182",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Éste no es un asunto para una charla insustancial con extraños. ¿Por qué debería confiar en tí, extranjero?",
+    "filters": [],
+    "script_text": ";Ashlander, Urshilaku Camp"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199017621209432182",
+    "prev_id": "204096968670832447",
+    "next_id": "31349121562668227936",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sharn gra-muzgob",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo y los cultos Occidentales a menudo han desechado las visiones y profecías por considerarlas supersticiones primitivas. Pero, de hecho, es un prejuicio estúpido contra los antiguos y secretos saberes que nos impiden descubrir los secretos del universo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31349121562668227936",
+    "prev_id": "199017621209432182",
+    "next_id": "19547298742003924255",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sharn gra-muzgob",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura Ashlander honra las visiones en sueños y profecías, no como el Templo y los cultos del Oeste que la consideran una superstición primitiva. Las mujeres sabias interpretan sueños y visiones que pasan de una generación a otra. La versión más común de la Profecía Nerevarine es \"El Extraño\". ¿Sabías que Nerevar era conocido por poseer un anillo mágico llamado \"Un-Clan-Bajo-Luna-y-Estrella?\" Nerevar juró honrar las antiguas tradiciones Ashlander y los derechos de las tierras sobre este anillo mágico.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19547298742003924255",
+    "prev_id": "31349121562668227936",
+    "next_id": "94984830546621456",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy interesante. Al menos parte de las Profecías Nerevarine es cierta. Tú, %PCName, y tus hazañas sois la prueba viviente de ello. Pero... ¿eres también el Nerevarine que expulsará a los forasteros de las tierras y redimirá las falsas promesas de los Dunmer de Gran Casa? Muy interesante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "94984830546621456",
+    "prev_id": "19547298742003924255",
+    "next_id": "2437133142247923208",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído decir que las profecías vaticinan la vuelta del reencarnado Nerevar, que expulsará a los forasteros de las Ashlands y que derrocará a los falsos dioses del Templo, y restablecerá las verdaderas veneraciones a los Antepasados. Es un sueño que atraería a cualquier Ashlander, pero no es más que una antigua y absurda leyenda, y poco más, para muchos Ashlanders, incluído yo mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 31
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2437133142247923208",
+    "prev_id": "94984830546621456",
+    "next_id": "16690324441046731256",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero ese no es un tema para una conversación casual con extraños.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16690324441046731256",
+    "prev_id": "2437133142247923208",
+    "next_id": "13499525251056137",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El paquete que me diste describía las condiciones de la profecía y tú pareces encajar con ellas. 'Un huérfano y proscrito'. 'Un joven nacido cierto día de inciertos padres'. Ambigüedades proféticas comunes. Puedo ver por qué sería bueno tener un Nerevarine en nuestro bolsillo. Sólo por si acaso. Pero el Emperador y sus asesores parecen creer que esta profecía es genuina, sea lo que sea una profecía 'genuina', y vamos a tomárnoslo en serio. ¿VERDAD, %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13499525251056137",
+    "prev_id": "16690324441046731256",
+    "next_id": "1192928566277959936",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los analfabetos Ashlanders pasan sus costumbres e historia de generación en generación en forma de versos poéticos. Entre las cosas que preservan en verso están los sueños y visiones proféticas de sus mujeres sabias, en particular los versos que vaticinan la venida del Nerevarine. Pero no sé mucho del tema. Por eso es por lo que te mando a indagar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1192928566277959936",
+    "prev_id": "13499525251056137",
+    "next_id": "652127555387519829",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los monjes en Holamayan se dedicarán al estudio de profecías. El Templo ha desechado durante mucho tiempo la profecía como un medio de revelación e iluminación espiritual. Pero tú y tus proezas en la Montaña Roja prueban que la sabiduría puede estar oculta en la profecía, con que sólo seamos lo bastante sabios y pacientes como para buscarla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "652127555387519829",
+    "prev_id": "1192928566277959936",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ashlanders poseen la tradición mística de interpretar los sueños y visiones como profecías. Estas profecías son escritas en verso y pueden haberse perdido o estropeado con el paso de generaciones. Pero los Sacerdotes Disidentes han recopilado muchas profecías antiguas del Nerevarine, muchas de las cuales ellos creen que son auténticas. Son llamadas en conjunto las Profecías Perdidas del Encarnado. Una de las misiones sagradas de los Sacerdotes Disidentes es la recopilación y estudio de estas profecías.",
+    "filters": [],
+    "script_text": ";Mehra Milo"
+  }
+]

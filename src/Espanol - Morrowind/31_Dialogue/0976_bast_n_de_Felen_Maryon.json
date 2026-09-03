@@ -1,0 +1,415 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "bastón de Felen Maryon",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1998818362302786915",
+    "prev_id": "",
+    "next_id": "3045211035247977776",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te preocupes por el bastón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_EbonyStaff",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3045211035247977776",
+    "prev_id": "1998818362302786915",
+    "next_id": "215353838119514689",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué bien que fueses capaz de poner tus manos en el bastón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_EbonyStaff",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215353838119514689",
+    "prev_id": "3045211035247977776",
+    "next_id": "8193242452988327024",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debería poder conseguir un buen precio por él. Aquí, toma ésto como tu parte de los beneficios. Has hecho un buen trabajo aquí, %PCRank. Este anillo podría ayudarte un poco, también. Ayuda a agarrar cosas desde lejos. Has hecho un buen trabajo para mí, %PCName. Si tienes cualquier dinero en la cabeza, tendré a alguien que se ocupe de ello. Buen trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": "Journal \"TG_EbonyStaff\" 100\r\nPlayer->RemoveItem \"ebony staff caper\" 1\r\nAddItem \"ebony staff caper\" 1\r\nPlayer->AddItem \"Gold_001\" 250\r\nPlayer->AddItem \"ring of telekinesis_UNIQUE\" 1\r\nModPCFacRep 5 \"Thieves Guild\"\r\nModDisposition 10\r\nSetPCCrimeLevel 0\r\nPayFineThief"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8193242452988327024",
+    "prev_id": "215353838119514689",
+    "next_id": "45324597261383473",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es justo. Es un buen bastón, después de todo. Buen trabajo al conseguirlo, %PCRank. Como gratificación por el trabajo que has hecho para mí toma este anillo. Puede ser una gran ayuda para coger cosas cuando no quieres ser visto. Has hecho un buen trabajo para mí, %PCName. Si tienes dinero en la cabeza, tendré a alguien que se ocupe de ello. Buen trabajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"ring of telekinesis_UNIQUE\" 1\r\nModPCFacRep 5 \"Thieves Guild\"\r\nModDisposition 10\r\nJournal \"TG_EbonyStaff\" 105\r\nSetPCCrimeLevel 0\r\nPayFineThief"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "45324597261383473",
+    "prev_id": "8193242452988327024",
+    "next_id": "1357302551321827376",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo culparte. Algún otro podrá ocuparse de esa eventualidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal \"TG_EbonyStaff\" 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1357302551321827376",
+    "prev_id": "45324597261383473",
+    "next_id": "4759314541147915239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por mí bien, %PCRank. Cuando lo tengas házmelo saber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4759314541147915239",
+    "prev_id": "1357302551321827376",
+    "next_id": "1047476964612360",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo culparte. Algún otro podrá ocuparse de esa eventualidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"TG_EbonyStaff\" 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1047476964612360",
+    "prev_id": "4759314541147915239",
+    "next_id": "18307162392313923926",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es tu piel. Felen Maryon está en Tel Branora. Es uno de los criados personales de la Maestra Therana. Probablemente le encontrarás en una torre Telvanni de allí. Aquí, toma ésto. Es difícil entrar en esas cosas. Buena suerte, %PCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"TG_EbonyStaff\" 20\r\nPlayer->AddItem \"p_levitation_q\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18307162392313923926",
+    "prev_id": "1047476964612360",
+    "next_id": "2485811621343320211",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes el bastón. Excelente. Te digo que... te daré opción a que elijas. Realmente no esperaba que fueses capaz de conseguirlo. No esperaba que nadie fuese capaz, honestamente. Es tuyo si lo quieres, pero también puedo venderlo y darte una parte de los beneficios. ¿Qué dices?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_EbonyStaff",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "ebony staff caper",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Me quedaré el bastón.\" 5 \"Vende esta cosa.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2485811621343320211",
+    "prev_id": "18307162392313923926",
+    "next_id": "13992215541127214764",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Aún no tienes ese bastón? Sé que es difícil, así que si quieres dejarlo, házmelo saber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_EbonyStaff",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Choice \"Podré hacerlo.\" 3 \"Dejaré que algún otro lo consiga.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13992215541127214764",
+    "prev_id": "2485811621343320211",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Felen Maryon tiene un bastón de ebano que me gustaría tener en nuestro poder. Es un poderoso mago, no obstante, así que hacerte con él no será fácil. Es probable que te mate. Este es el único trabajo que me queda para tí, así que si no lo quieres tendrás que ir a otro sitio a buscar tus trabajos. Ni siquiera te lo ofrecería, pero es todo lo que tengo. ¿Te interesa?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_EbonyStaff",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"TG_EbonyStaff\" 10\r\nChoice \"Estoy interesado.\" 1 \"Creo que paso.\" 2"
+  }
+]

@@ -1,0 +1,1030 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Zainab, Yurt de Patababi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 25888,
+        "id": "patababi",
+        "temporary": false,
+        "translation": [
+          -145.87926,
+          600.5362,
+          -249.27866
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25889,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          -24.396,
+          484.062,
+          -141.806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            77091.62,
+            83850.73,
+            858.042
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.8834314
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25890,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -53.356567,
+          648.1569,
+          -181.99509
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25891,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -226.63513,
+          518.90393,
+          -242.3986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831873
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25892,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          164.48294,
+          380.8892,
+          -213.47617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25893,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          143.24237,
+          330.292,
+          -213.09012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25894,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -141.28352,
+          288.76947,
+          -232.33302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999996
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25895,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          58.581635,
+          268.72455,
+          -242.07512
+        ],
+        "rotation": [
+          1.3000005,
+          5.083186,
+          5.1831856
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25896,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -141.92285,
+          291.11584,
+          -245.06161
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831869
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25897,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          23.890236,
+          255.75789,
+          -221.29788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25898,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -70.56946,
+          658.39636,
+          -185.83362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25899,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -74.15686,
+          664.11096,
+          -196.93033
+        ],
+        "rotation": [
+          0.0,
+          6.083185,
+          0.6
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25900,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          -204.28876,
+          401.60376,
+          -209.53847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25901,
+        "id": "urn_05",
+        "temporary": true,
+        "translation": [
+          -184.89587,
+          351.66663,
+          -194.32811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.399999
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25902,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          105.29682,
+          311.70593,
+          -225.07275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831864
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25903,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          187.902,
+          437.563,
+          -224.574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999507
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25904,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          187.66711,
+          439.23096,
+          -232.46979
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.000001
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25905,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          185.67154,
+          440.86328,
+          -245.13489
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7999988
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25906,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          195.65652,
+          521.20483,
+          -234.14287
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25907,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          195.77621,
+          518.15295,
+          -246.81819
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000007
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25908,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          -30.5055,
+          474.0381,
+          -217.89555
+        ],
+        "rotation": [
+          0.5,
+          0.7000003,
+          3.5831857
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25909,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -75.097244,
+          638.813,
+          -187.13547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25910,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -61.43794,
+          681.59607,
+          -184.49693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25911,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -142.46481,
+          290.69962,
+          -224.99063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483185
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25912,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -83.58824,
+          266.5224,
+          -233.23582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1999998
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25913,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          55.508835,
+          677.87524,
+          -216.4364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25914,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          167.93973,
+          599.8446,
+          -245.0893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25915,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          167.84155,
+          572.8353,
+          -252.72502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25916,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          198.8339,
+          574.05383,
+          -249.24608
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "patababi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25917,
+        "id": "light_ashl_lantern_02",
+        "temporary": true,
+        "translation": [
+          55.713593,
+          565.7688,
+          -82.39535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25918,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -46.2818,
+          670.31354,
+          -169.76196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25919,
+        "id": "light_ashl_lantern_01",
+        "temporary": true,
+        "translation": [
+          -114.6664,
+          402.2518,
+          -84.77901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25920,
+        "id": "in_ashl_tent_banner_02",
+        "temporary": true,
+        "translation": [
+          -140.7876,
+          289.26733,
+          -148.97998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25921,
+        "id": "Furn_De_Firepit_01",
+        "temporary": true,
+        "translation": [
+          -30.141035,
+          478.27805,
+          -259.41867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25922,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          55.51468,
+          678.5671,
+          -234.93254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25923,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -31.616669,
+          666.707,
+          -218.81636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25924,
+        "id": "in_ashl_tent_banner_12",
+        "temporary": true,
+        "translation": [
+          82.81518,
+          287.93115,
+          -148.27567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.017453292
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25925,
+        "id": "furn_ashl_bugbowl_01",
+        "temporary": true,
+        "translation": [
+          -3.2493515,
+          670.318,
+          -180.75911
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999977
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25926,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          -34.9571,
+          474.55014,
+          -209.49069
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25927,
+        "id": "furn_ashl_bugbowl_03",
+        "temporary": true,
+        "translation": [
+          130.41458,
+          646.7618,
+          -240.51302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25928,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -102.8512,
+          669.95404,
+          -232.26855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25929,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          -224.97913,
+          484.32214,
+          -162.97047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25930,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          174.65701,
+          488.50916,
+          -165.79059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25931,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          -28.661474,
+          677.6525,
+          -162.97047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25932,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          -24.39573,
+          484.0623,
+          -141.80551
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25933,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          229.22731,
+          149.90077,
+          -215.49818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25934,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -37.349903,
+          641.2524,
+          -187.29921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "patababi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25935,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -29.932024,
+          643.4971,
+          -187.53773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "patababi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25936,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -37.02767,
+          647.81683,
+          -188.39217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "patababi",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25937,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          -31.310642,
+          478.54007,
+          -244.00294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Zainab, Yurt de Patababi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          -29,
+          338,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          106,
+          476,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -38,
+          597,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -153,
+          478,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          62,
+          567,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          69,
+          376,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -128,
+          393,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -134,
+          568,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYnQEANAIQAAAABQAAAAYAAAAEBAAAAAcHAAAAAQAAAAIAAQADAwAAAAUAN7MAA+MGupm1Z+UL"
+  }
+]

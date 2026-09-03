@@ -1,0 +1,130 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "BM_FrostGiant2",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3042447299761073",
+    "prev_id": "",
+    "next_id": "24808274681191212965",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sitio al Castillo Karstaag",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24808274681191212965",
+    "prev_id": "3042447299761073",
+    "next_id": "375711667127031229",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": " Hircine, Señor Daedra, me ha enviado otro sueño. Me ha dicho que el Castillo Karstaag está siendo sitiado desde la parte norte de la isla por un grupo de sirvientes renegados. El dueño del castillo es importante para él, e Hircine desea que entre en el castillo y que elimine a las criaturas rebeldes.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "375711667127031229",
+    "prev_id": "24808274681191212965",
+    "next_id": "11705287801755628000",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He entrado al Castillo Karstaag y he hablado con un Riekling llamado Dulk. Me ha dicho que otro Riekling llamado Krish ha reclutado la ayuda de grahl para intentar hacerse con el control del castillo. Debo ir a las cavernas que hay debajo del castillo para matar a grahl y al Riekling llamado Krish.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11705287801755628000",
+    "prev_id": "375711667127031229",
+    "next_id": "1151616042133406128",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He matado a los grahls y a Krish, el Riekling. Hircine estará complacido.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1151616042133406128",
+    "prev_id": "11705287801755628000",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hircine se mostró muy agradecido con todos mis esfuerzos, y me ha dado como premio el Viento del Cazador, la habilidad de recuperar por completo mi salud una vez al día.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  }
+]

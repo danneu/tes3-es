@@ -1,0 +1,199 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ashlanders robando",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1322837921693332042",
+    "prev_id": "",
+    "next_id": "2159817485756023190",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "marsus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que no vas a ayudar. Ahora, por favor, déjame pensar cómo repondré el dinero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2159817485756023190",
+    "prev_id": "1322837921693332042",
+    "next_id": "1785912487227627851",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "marsus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quizás me vuelva a topar con ellos algún día. Entonces estaré preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1785912487227627851",
+    "prev_id": "2159817485756023190",
+    "next_id": "1957926327240137506",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "marsus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Excelente! Me hubiese llevado toda la vida buscar y encontrar esas pieles. Afortunadamente, encontré un rebaño de gran magnitud no muy lejos al sur de aquí. Realmente apreciaría que los trajeses de vuelta para que pueda hacer mi cargamento de piel de guar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_InnocentAshlanders\" 30\r\nAddTopic \"cargamento de piel de guar\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1957926327240137506",
+    "prev_id": "1785912487227627851",
+    "next_id": "76991909872623933",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "marsus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, no puedo decir que te culpo. Tiene que ser bastante difícil atrapar aquí a un par de Ashlanders. Esos bastardos son duros, Les daré eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_InnocentAshlanders\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "76991909872623933",
+    "prev_id": "1957926327240137506",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "marsus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, una pareja de ellos saltaron sobre mí y se llevaron mis pieles. Ni siquiera les ví llegar. Sigilosos son esos Ashlanders. Si puedes recuperarlas para mí, realmento lo apreciaría. Imagino que conoces este área un poco mejor que yo. Si las recuperas, mi padre en Tel Aruhn te pagará bien por las molestias, te lo juro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_InnocentAshlanders\" 20\r\nChoice \"Te ayudaré a recuperar tus pieles.\" 1 \"Lo siento. Tendrás que encontrarlas tú sólo.\" 2"
+  }
+]

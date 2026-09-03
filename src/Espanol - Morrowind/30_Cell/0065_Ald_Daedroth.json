@@ -1,0 +1,52 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Ald Daedroth",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        11,
+        20
+      ]
+    },
+    "region": "Azura's Coast Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 160479,
+        "id": "ex_dae_door_load_oval",
+        "temporary": false,
+        "translation": [
+          94552.516,
+          167771.11,
+          1163.7671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8325957
+        ],
+        "destination": {
+          "translation": [
+            -172.268,
+            378.99,
+            368.935
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1834805
+          ],
+          "cell": "Ald Daedroth, Santuario Exterior"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Durmientes",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2564767992577024776",
+    "prev_id": "",
+    "next_id": "1800316828321866805",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur está muerto. Pero muchos de sus sirvientes mayores todavía viven. Los Durmientes enloquecidos por los sueños que envió han despertado de sus pesadillas. Pero muchas de sus víctimas nunca despertarán de sus febriles sueños. ¿Quién sabe el daño que pueden hacer? Debes buscarles y redimirles a todos de su miseria.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 53"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1800316828321866805",
+    "prev_id": "2564767992577024776",
+    "next_id": "2043527440320024575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dicen los rumores que en las ciudades, cultistas dementes llamados \"durmientes\" están atacando a la gente, diciendo que Dagoth Ur ha despertado y que expulsará a los extranjeros de Morrowind. Y que estos durmientes te hayan atacado puede ser una mera coincidencia. Pero no lo creo. Creo que la profetizada hora del Nerevarine ha llegado. No creo que seas el Nerevarine. Pero creo que puedes tener un papel que jugar en su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_SleepersAwake",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 53"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2043527440320024575",
+    "prev_id": "1800316828321866805",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dicen los rumores que en las ciudades, cultistas dementes llamados \"durmientes\" están atacando a la gente, diciendo que Dagoth Ur ha despertado y que expulsará a los extranjeros de Morrowind. Quizás es sólo una coincidencia. Pero creo que es una señal del Nerevarine. No necesariamente una señal de que TÚ eres el Nerevarine. Quizás la hora del Nerevarine ha llegado. Y tu has llegado a la vez. Ésto no es pasar una prueba. Pero puede significar que tengas un papel que jugar en la llegada del Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 53"
+  }
+]

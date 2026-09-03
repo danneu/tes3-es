@@ -1,0 +1,406 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "reunirte con el canónigo",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "754015538380312340",
+    "prev_id": "",
+    "next_id": "185642253342474301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debido a que has asesinado a uno de los líderes de las tribus Ashlander, no hay posibilidad alguna de que puedas ser considerado el Nerevarine de la profecía. No te aceptarán. Y ahora no hay manera de que el Canónigo Supremo acepte hablar contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_Failed_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Danso Indules;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185642253342474301",
+    "prev_id": "754015538380312340",
+    "next_id": "109492082339932715",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Todos hemos oído las noticias! ¡Es maravilloso! ¡Vivec te ha proclamado su campeón y vas a enfrentarte a Dagoth Ur bajo la Montaña Roja! Y, la mayor de las alegrías, el Templo se ha reconciliado con los Sacerdotes Disidentes y una vez más estamos unidos en nuestra fe y propósitos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Danso Indules; Journal \"B8_MeetVivec\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "109492082339932715",
+    "prev_id": "185642253342474301",
+    "next_id": "10480127003029027954",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que tu reunión con el canónigo supremo fue bien. Espero que algo bueno salga de ésto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "; Danso Indules; Journal \"B8_MeetVivec\" >= 30;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10480127003029027954",
+    "prev_id": "109492082339932715",
+    "next_id": "2763538231500206",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El canónigo supremo está en sus aposentos privados y tiene muchos deseos de hablar contigo, pero tengo que advertirte... debes evitar confrontaciones con los Ordenanzas a toda costa. El canónigo supremo ha hablado con los Ordenanzas de la Gran Catedral, pero si eres un criminal buscado, puede que intenten arrestarte. Si la sangre de sirvientes leales del Templo es derramada, eso hará que una reconciliación sea mucho más difícil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Danso Indules; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50\r\nJournal \"B8_MeetVivec\"  5\r\n\"ordinator_high fane\"->setFight 30\r\n\"ordinator_high fane\"->setDisposition 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2763538231500206",
+    "prev_id": "10480127003029027954",
+    "next_id": "1954025441860514168",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "También has sido nombrado Nerevarine por las tribus Ashlander Urshilaku, Ahemmusa, Zainab y Erabenimsun. El canónigo supremo desea hablar contigo en sus aposentos privados, pero te lo advierto... debes evitar confrontaciones con los Ordenanzas a toda costa. Si la sangre de leales sirvientes del Templo es derramada, la reconciliación será mucho más difícil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Danso Indules; Journal \"B8_MeetVivec\" = 1;\r\nJournal B8_All_Hortator 50\r\nJournal B8_All_Nerevarine 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1954025441860514168",
+    "prev_id": "2763538231500206",
+    "next_id": "2055610805107028357",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pero no has sido nombrado Nerevarine por cada una de las tribus Ashlander; los Urshilaku, Ahemmusa, Zainab y Erabenimsun. Pensé que las condiciones de la oferta del canónigo supremo estaban claras. No hay razón para una reunión hasta que hayas completado las condiciones de Adalid y Nerevarine de las profecías. Estoy seguro que el canónigo supremo no tendría nada que decirte en este momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Danso Indules; Journal \"B8_MeetVivec\" = 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2055610805107028357",
+    "prev_id": "1954025441860514168",
+    "next_id": "26165774323091415",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido reconocido Adalid por la Casa Redoran, la Casa Hlaalu y la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Danso Indules; Journal \"B8_MeetVivec\" = 1;\r\r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26165774323091415",
+    "prev_id": "2055610805107028357",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pensé que las condiciones de la oferta del canónigo supremo estaban claras. No hay razón para una reunión hasta que hayas completado las condiciones de Adalid y Nerevarine de las profecías. Estoy seguro que el canónigo supremo no tendría nada que decirte en este momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Danso Indules; Journal \"B8_MeetVivec\" = 1;"
+  }
+]

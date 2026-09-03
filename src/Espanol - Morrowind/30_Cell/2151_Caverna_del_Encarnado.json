@@ -1,0 +1,1686 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Caverna del Encarnado",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        663080,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        40,
+        40,
+        40,
+        0
+      ],
+      "sunlight_color": [
+        60,
+        30,
+        10,
+        0
+      ],
+      "fog_color": [
+        40,
+        30,
+        10,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 112117,
+        "id": "ghost_npc_peakstar",
+        "temporary": false,
+        "translation": [
+          -194.46013,
+          174.59723,
+          -163.54741
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0471976
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112118,
+        "id": "ghost_npc_ane teria",
+        "temporary": false,
+        "translation": [
+          -348.03986,
+          266.54507,
+          -159.73424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0471976
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112119,
+        "id": "ghost_npc_erur-dan",
+        "temporary": false,
+        "translation": [
+          -271.24548,
+          746.7723,
+          -124.232635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6179938
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112120,
+        "id": "ghost_npc_idrenie nerot",
+        "temporary": false,
+        "translation": [
+          353.2812,
+          528.1582,
+          -147.98662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9741883
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112121,
+        "id": "ghost_npc_hort_ledd",
+        "temporary": false,
+        "translation": [
+          166.21776,
+          294.12375,
+          -148.32053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.759587
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112122,
+        "id": "ghost_npc_conoon chodal",
+        "temporary": false,
+        "translation": [
+          242.33084,
+          514.7336,
+          -145.71574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0943952
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112123,
+        "id": "azura talker",
+        "temporary": false,
+        "translation": [
+          1.7474794,
+          627.35223,
+          -213.36595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112124,
+        "id": "azura",
+        "temporary": false,
+        "translation": [
+          2.901,
+          498.454,
+          92.088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112125,
+        "id": "azura ring light",
+        "temporary": false,
+        "translation": [
+          -6.6076674,
+          380.01373,
+          -101.7451
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112126,
+        "id": "in_ci_door_01_indoor",
+        "temporary": false,
+        "translation": [
+          39.082,
+          -1503.323,
+          12.663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            52026.477,
+            109388.05,
+            6145.733
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.3248522
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112127,
+        "id": "in_ci_mummy_01",
+        "temporary": true,
+        "translation": [
+          192.0,
+          512.0,
+          -128.0
+        ],
+        "rotation": [
+          6.2325706,
+          0.02443461,
+          5.066691
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112128,
+        "id": "in_ci_mummy_02",
+        "temporary": true,
+        "translation": [
+          -308.7531,
+          777.6111,
+          -94.97275
+        ],
+        "rotation": [
+          6.208186,
+          6.2331862,
+          5.1081862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112129,
+        "id": "in_ci_mummy_03",
+        "temporary": true,
+        "translation": [
+          -377.33105,
+          222.60507,
+          -135.36551
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831844
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112130,
+        "id": "in_ci_mummy_04",
+        "temporary": true,
+        "translation": [
+          203.41382,
+          268.1703,
+          -117.36267
+        ],
+        "rotation": [
+          0.19999963,
+          0.2750001,
+          2.3999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112131,
+        "id": "in_ci_mummy_05",
+        "temporary": true,
+        "translation": [
+          411.38385,
+          520.34735,
+          -125.53317
+        ],
+        "rotation": [
+          0.0,
+          0.27500004,
+          1.6749996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112132,
+        "id": "in_ci_mummy_06",
+        "temporary": true,
+        "translation": [
+          -234.6997,
+          166.4686,
+          -148.97913
+        ],
+        "rotation": [
+          0.099999145,
+          6.258186,
+          4.337388
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112133,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -345.08032,
+          199.00024,
+          -166.92154
+        ],
+        "rotation": [
+          6.208185,
+          6.0081854,
+          1.3499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112134,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          -456.0061,
+          219.715,
+          -143.17255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112135,
+        "id": "flora_bc_mushroom_03",
+        "temporary": true,
+        "translation": [
+          -490.48914,
+          290.0274,
+          -140.09338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0081854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112136,
+        "id": "flora_bc_mushroom_04",
+        "temporary": true,
+        "translation": [
+          418.3905,
+          574.19904,
+          -147.91132
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.875
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112137,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          389.9002,
+          587.4724,
+          -152.45673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112138,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          416.77826,
+          606.8967,
+          -140.71558
+        ],
+        "rotation": [
+          6.1581855,
+          6.2331853,
+          2.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112139,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          438.0876,
+          590.831,
+          -148.70697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112140,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          394.5404,
+          458.815,
+          -145.48886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112141,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          184.04398,
+          480.9156,
+          -164.45972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112142,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          178.02832,
+          242.86975,
+          -158.32547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2331853
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112143,
+        "id": "flora_bc_mushroom_03",
+        "temporary": true,
+        "translation": [
+          137.53622,
+          645.5244,
+          -162.91388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.708186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112144,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          88.98699,
+          661.93243,
+          -171.17627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.358186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112145,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          -249.93011,
+          112.46814,
+          -200.98251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112146,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -246.52979,
+          94.530396,
+          -187.77353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.525
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112147,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -406.73352,
+          245.0159,
+          -173.0075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5254178
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112148,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -145.11247,
+          629.7484,
+          -166.3901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5000002
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112149,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          -369.62256,
+          176.36536,
+          -151.96487
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1575217
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112150,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -150.46463,
+          587.80695,
+          -160.56656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0335298
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112151,
+        "id": "blue_256_ci_01",
+        "temporary": true,
+        "translation": [
+          386.9496,
+          582.9728,
+          -21.933365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112152,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -257.43036,
+          527.25555,
+          -194.1286
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112153,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          -115.51306,
+          651.523,
+          -166.20673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7499998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112154,
+        "id": "blue_256_ci_01",
+        "temporary": true,
+        "translation": [
+          -184.78578,
+          766.23737,
+          -54.45401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112155,
+        "id": "blue_256_ci_01",
+        "temporary": true,
+        "translation": [
+          -231.7749,
+          71.5925,
+          -74.15134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112156,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -109.48761,
+          628.1773,
+          -168.2815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112157,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -122.2823,
+          359.6289,
+          -182.33304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2249999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112158,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          225.15353,
+          271.7691,
+          -159.35873
+        ],
+        "rotation": [
+          0.19999962,
+          0.0,
+          1.4250001
+        ],
+        "scale": 0.83000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112159,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          111.77854,
+          674.3977,
+          -165.23172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8999997
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112160,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          134.92273,
+          371.9167,
+          -169.64032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.825
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112161,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          227.45493,
+          473.2622,
+          -166.72049
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.825
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112162,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          119.89268,
+          394.50446,
+          -175.534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112163,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -207.71024,
+          447.16083,
+          -188.83252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.25
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112164,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -81.745316,
+          380.4422,
+          -181.21423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.925
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112165,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -152.4831,
+          396.61194,
+          -183.9349
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.425
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112166,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -433.12018,
+          247.85416,
+          -152.66968
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112167,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -236.19745,
+          547.983,
+          -191.12851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9
+        ],
+        "scale": 0.90000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112168,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -107.03761,
+          385.73804,
+          -187.57263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112169,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          -130.44102,
+          396.3452,
+          -179.28485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.158185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112170,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          248.5578,
+          293.53748,
+          -164.40076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8749999
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112171,
+        "id": "flora_bc_mushroom_03",
+        "temporary": true,
+        "translation": [
+          164.49101,
+          376.53918,
+          -169.53687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0081854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112172,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -213.44661,
+          118.05701,
+          -201.81763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0073495
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112173,
+        "id": "flora_bc_mushroom_05",
+        "temporary": true,
+        "translation": [
+          89.25049,
+          694.1978,
+          -170.18857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112174,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          46.265923,
+          676.4787,
+          -161.5321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112175,
+        "id": "flora_bc_mushroom_04",
+        "temporary": true,
+        "translation": [
+          -296.0608,
+          65.467834,
+          -175.24686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7250001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112176,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          -462.17303,
+          253.44101,
+          -151.2475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2750003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112177,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          365.61853,
+          469.63336,
+          -150.97687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1081853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112178,
+        "id": "flora_bc_mushroom_05",
+        "temporary": true,
+        "translation": [
+          389.53424,
+          570.8528,
+          -158.80394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.65000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112179,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          202.80312,
+          462.19653,
+          -175.9114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8749999
+        ],
+        "scale": 1.0400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112180,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          102.526634,
+          372.12195,
+          -192.16605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112181,
+        "id": "flora_bc_mushroom_03",
+        "temporary": true,
+        "translation": [
+          222.8165,
+          301.19543,
+          -153.31757
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112182,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -291.00403,
+          790.9192,
+          -133.81918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112183,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          -300.01917,
+          815.6316,
+          -123.85281
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112184,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -279.82178,
+          837.0222,
+          -131.1712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.125
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112185,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -334.75092,
+          740.3952,
+          -128.54611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112186,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          -330.53558,
+          716.1159,
+          -129.55142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.25
+        ],
+        "scale": 0.73
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112187,
+        "id": "flora_bc_mushroom_04",
+        "temporary": true,
+        "translation": [
+          -254.43286,
+          815.3364,
+          -122.431854
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.45
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112188,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          48.172768,
+          969.1128,
+          -152.47812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112189,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          95.14162,
+          945.2158,
+          -154.24734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112190,
+        "id": "flora_bc_mushroom_05",
+        "temporary": true,
+        "translation": [
+          178.12218,
+          974.1299,
+          -140.5188
+        ],
+        "rotation": [
+          0.0,
+          0.2,
+          0.05
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112191,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          201.83627,
+          952.7124,
+          -128.39291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4749999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112192,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          200.0086,
+          977.2615,
+          -130.13065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112193,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          77.27608,
+          984.5647,
+          -133.40625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.025
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112194,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          26.06672,
+          989.5808,
+          -160.32272
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112195,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          96.85698,
+          987.1587,
+          -152.94452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112196,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          186.3676,
+          39.219055,
+          -184.54526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0081854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112197,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          213.69687,
+          13.873962,
+          -169.87698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.025
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112198,
+        "id": "flora_bc_mushroom_04",
+        "temporary": true,
+        "translation": [
+          153.25607,
+          53.752045,
+          -175.20328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5500007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112199,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          233.89217,
+          -16.2715,
+          -160.83298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112200,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          218.61053,
+          -12.951004,
+          -170.08813
+        ],
+        "rotation": [
+          6.0831847,
+          0.125,
+          1.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112201,
+        "id": "blue_256_ci_01",
+        "temporary": true,
+        "translation": [
+          -392.7309,
+          291.46234,
+          -34.391495
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112202,
+        "id": "orange_256_ci_01",
+        "temporary": true,
+        "translation": [
+          12.477955,
+          328.4203,
+          257.89966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112203,
+        "id": "in_ci_01",
+        "temporary": true,
+        "translation": [
+          27.164383,
+          -242.71698,
+          152.96237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112204,
+        "id": "moon_and_star",
+        "temporary": true,
+        "translation": [
+          4.534,
+          402.297,
+          -95.541
+        ],
+        "rotation": [
+          1.5707964,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 112205,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          437.59903,
+          -1284.7968,
+          -102.52893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Caverna del Encarnado",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 20
+    },
+    "points": [
+      {
+        "location": [
+          15,
+          -1371,
+          -183
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          42,
+          -1192,
+          -184
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          38,
+          -975,
+          -183
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          24,
+          -786,
+          -182
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          35,
+          -605,
+          -183
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          37,
+          -395,
+          -182
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          70,
+          -117,
+          -195
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -171,
+          23,
+          -200
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          19,
+          131,
+          -197
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2,
+          271,
+          -185
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -141,
+          284,
+          -185
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -281,
+          361,
+          -189
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -345,
+          515,
+          -183
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -332,
+          629,
+          -159
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -177,
+          727,
+          -157
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -15,
+          807,
+          -167
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          145,
+          828,
+          -159
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          295,
+          726,
+          -137
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          303,
+          545,
+          -129
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          197,
+          381,
+          -164
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYdQIANAIqAAAAAQACAwQFBggAAAAHBgkKAAAAEwsMDQ4PEBESEgAAABQASyAA8oHMQBaQD2QGsrzkA5mB/ECWmXnAhplZQWYgC8gHMnvJYgBF"
+  }
+]

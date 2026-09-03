@@ -1,0 +1,221 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Argonian",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2520193102282412339",
+    "prev_id": "",
+    "next_id": "2411319669142210910",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Argonianos son los salvajes medio hombres de los pantanos del sur. Nuestras gentes solían retenerlos como esclavos, aunque son inútiles. Los pueblos sedentarios aún los conservan como esclavos para excavar en el lodo. Son sucios y aviesos, y deberíamos expulsarlos a todos a los pantanos de donde vinieron.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Ashlanders"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2411319669142210910",
+    "prev_id": "2520193102282412339",
+    "next_id": "2763530295302739941",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Somos el Pueblo de la Raíz, llamados 'Argonianos' por los de sangre caliente. Vamos donde queremos, mojado o seco, y la magia de la sangre corre veloz por nuestras venas. En nuestra tierra nativa, cazamos para vivir, señores de los pantanos. Cazados y esclavizados por enemigos de piel blanda, les acechamos y les matamos por medio del sigilo, el hechizo y el acero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Argonians ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2763530295302739941",
+    "prev_id": "2411319669142210910",
+    "next_id": "217474538320421199",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Argonianos del Pantano Negro se llaman así mismos 'Pueblo de la Raíz'. Están igualmente en su hogar sobre la tierra o en el agua y están dotados mágicamente. Perseguidos y esclavizados por otras razas, son cautelosos y reservados. Poco se conoce de su tierra natal o su cultura nativa y su extraña fisiología y costumbres no son bien entendidas por los escolásticos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "NotEqual",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "217474538320421199",
+    "prev_id": "2763530295302739941",
+    "next_id": "135231206120326170",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Argonianos del Pantano Negro se llaman así mismos 'Pueblo de la Raíz'. Están igualmente en su hogar sobre la tierra o en el agua y están dotados mágicamente. Perseguidos y esclavizados por otras razas, son cautelosos y reservados. Poco se conoce de su tierra natal o su cultura nativa y su extraña fisiología y costumbres no son bien entendidas por los escolásticos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135231206120326170",
+    "prev_id": "217474538320421199",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Argonianos son astutas bestias salvajes no aptos para el saber intelectual. Son blasfemas parodias de la naturaleza, con inenarrable inmundicia en sus impulsos privados y familiares. Cuando son guiados por una mano firme, pueden ser entrenados como aceptables sirvientes y esclavos. Según la ley Imperial, los Argonianos libres tienen los derechos de ciudadanos, pero ninguna ley puede nunca hacer a un Argoniano humano.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "NotEqual",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer;"
+  }
+]

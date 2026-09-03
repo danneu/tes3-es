@@ -1,0 +1,113 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "azúcar lunar de Vorar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11356187656004010",
+    "prev_id": "",
+    "next_id": "22476175271989529620",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vorar helas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Condenado tiempo. Aquí, toma tu pago. Ahora vete de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 109
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_moon_sugar_01",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "RemoveItem \"Gold_001\" 200\r\nPlayer->AddItem \"Gold_001\" 200\r\nJournal \"MV_SlaveMule\" 109\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22476175271989529620",
+    "prev_id": "11356187656004010",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vorar helas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No la tienes? Estás empezando a fastidiarme, %PCRace.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "ingred_moon_sugar_01",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 101
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 109
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nModFight 10\r\nGoodbye"
+  }
+]

@@ -1,0 +1,1191 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Gremio de Ladrones",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "306229682843426157",
+    "prev_id": "",
+    "next_id": "9174255052462011806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el Imperio, el Gremio de Ladrones es viejo y poderoso, pero aquí en Morrowind el Gremio de Ladrones es joven y débil. El gremio criminal viejo y poderoso de Morrowind es la Camonna Tong. A la Camonna Tong no le gusta el Gremio de Ladrones. En absoluto. Y el sentimiento es mutuo.",
+    "filters": [],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9174255052462011806",
+    "prev_id": "306229682843426157",
+    "next_id": "22801224281918912297",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Son como cualquier otro gremio, una organización de profesionales, solo que los profesionales son ladrones, rateros, carteristas, contrabandistas y otros operarios emprendedores. No tienen sucursales de gremio públicas, pero tienden a reunirse en un único lugar, normalmente un club o una tienda, en las ciudades más grandes. Busca operativos del gremio en Balmora, Ald'ruhn, Sadrith Mora y Vivec.",
+    "filters": [],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22801224281918912297",
+    "prev_id": "9174255052462011806",
+    "next_id": "24695132362243524788",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el resto del Imperio, el Gremio de Ladrones es un grupo más o menos organizado de sindicatos criminales locales que controlan el comercio ilegal en sus comunidades. Aquí en Morrowind, es el recién llegado. Los lord del crimen local establecidos son la Camonna Tong. El Gremio de Ladrones no es secreto, en parte para evitar la ley y en parte para evitar a la Camonna Tong, que ha jurado destruir el advenedizo Gremio de Ladrones. Habasi Labios-de-Azúcar en el Muro Sur es la Jefa local del Gremio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24695132362243524788",
+    "prev_id": "22801224281918912297",
+    "next_id": "1675916988539126311",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, %PCRank, %PCName. Ahnassi te saluda, con gran placer. Y Ahnassi espera que vuelvas para entrenamiento. Ahnassi cree que disfrutaría peleando contigo. ¿No crees?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcAgility",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Ahnassi; SameSex = 0, Agi 50; SameFaction = 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1675916988539126311",
+    "prev_id": "24695132362243524788",
+    "next_id": "1360325103014126085",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya has leído 'El Honor Entre Ladrones'. No lo olvides. Y, por favor, no olvides tampoco a Ahnassi.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcAgility",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Ahnassi; SameSex = 0, Agi 50; SameFaction = 0; Journal \"Romance_Ahnassi\" >= 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1360325103014126085",
+    "prev_id": "1675916988539126311",
+    "next_id": "214259704320221935",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? ¿No estás en el Gremio? Éso no está bien. Ahnassi te da un regalo, una copia de este libro, 'Honor Entre Ladrones.' Lee este libro, como un favor a Ahnassi. No, por favor, toma este obsequio. Ahnassi te da las gracias por alegrarle el día.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcAgility",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Ahnassi; SameSex = 0, Agi 50; SameFaction = 0; \r\nPlayer->AddItem \"bk_HonorThieves\" 1\r\nJournal \"Romance_Ahnassi\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "214259704320221935",
+    "prev_id": "1360325103014126085",
+    "next_id": "13731163488516640",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ladia flarugrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué, %PCRank %PCName? No tengo nada en marcha en este preciso momento. Si deseas algo de entrenamiento, podría mover algunos hilos. Y habla con Ahnassi. Es nueva, pero es del Gremio y tiene las mercancías.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Ladia Flarugrius; Same Faction = 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13731163488516640",
+    "prev_id": "214259704320221935",
+    "next_id": "155295806318489695",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ladia flarugrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos. Tienes una copia de 'El Honor Entre Ladrones'. Y quizás sabes leer. Y quizás estés interesado en el Gremio de Ladrones. Deja que te haga una sugerencia. Ve a hablar con Habasi Labios-de-Azúcar en el Muro Sur de Balmora. Sé educado. Y quizás aprendas algo que no puedes aprender de los libros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_honorthieves",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Ladia Flarugrius; Item \"bk_HonorThieves\"  >= 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "155295806318489695",
+    "prev_id": "13731163488516640",
+    "next_id": "1078430072942122995",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ladia flarugrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Probablemente estás buscando una ocasión para escurrir el bulto o escabullirte. Aquí. Puedes leer, o encontrar a alguien que pueda. Es un libro. 'Honor Entre Ladrones'. Te habla del Gremio, sus reglas, con quién hablar, dónde ir. Y ve a hablar con Habasi Labios-de-Azúcar en el Muro Sur, en Balmora. Dile que yo te envié. No es necesario que me des las gracias. Sólo ayuda al siguiente tipo, y estamos en paz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSneak",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Ladia Flarugrius ; PCSneak =>50; \r\nPlayer->AddItem \"bk_HonorThieves\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1078430072942122995",
+    "prev_id": "155295806318489695",
+    "next_id": "6024184862763024602",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ladia flarugrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, supongo que si hubieses nacido ayer, podrías no saber qué es el Gremio de Ladrones. ¿Sabes leer? Entonces busca una copia de 'El Honor entre Ladrones'.",
+    "filters": [],
+    "script_text": "; Ladia Flarugrius"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6024184862763024602",
+    "prev_id": "1078430072942122995",
+    "next_id": "4552588072723760",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drelasa ramothran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Bienvenido, %PCRank %PCName. No sé quién es miembro ahora, pero mira por ahí. Y yo no soy la mejor fuente si lo que buscas son los últimos chismes. Habla con la gente que ha estado ahí fuera, ellos conocen lo más nuevo.",
+    "filters": [],
+    "script_text": ";Drelasa Ramothran; samefaction"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4552588072723760",
+    "prev_id": "6024184862763024602",
+    "next_id": "233406698260232286",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drelasa ramothran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por supuesto. Conozco gente del Gremio de Ladrones. Y sí, vienen aquí de cuando en cuando. ¿Y por qué no? Pregunta por aquí. Controla tus modales, no obstante. No quiero problemas en mi tienda.",
+    "filters": [],
+    "script_text": ";Drelasa Ramothran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "233406698260232286",
+    "prev_id": "4552588072723760",
+    "next_id": "2335528840390724814",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drelasa ramothran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, sí, la gente dice que tienen un gremio, como los tejedores y los magos. Y podría ser que alguno de mis patrónes haya tenido problemas con la ley de cuando en cuando. Pero no es asunto mío, ahora, ¿verdad?",
+    "filters": [],
+    "script_text": ";Drelasa Ramothran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2335528840390724814",
+    "prev_id": "233406698260232286",
+    "next_id": "217962132715988124",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. Addhiranirr no hablará contigo de ésto porque Addhiranirr está muy enfadada contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 56
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "217962132715988124",
+    "prev_id": "2335528840390724814",
+    "next_id": "9219202321090226673",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un club social. Nos gustan las cosas buenas de la vida. Aquellos que se unen a este club, deben saber cómo conseguirlas. Somos como los demás gremios, hacemos tratos con entrenamiento, mercancías y servicios. ¿Los Sobrecargos del Gremio? Conocen las cosas buenas de la vida muy bien y saben dónde encontrarlas. Addhiranirr debe decírtelo, no obstante. Hay una guerra entre el Gremio de Ladrones y la Camonna Tong. Addhiranirr es leal al Gremio, pero cree que quizás el Gremio está perdiendo esta guerra.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9219202321090226673",
+    "prev_id": "217962132715988124",
+    "next_id": "2485711098170657805",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí, %PCRank? ¿Qué necesitas saber?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2485711098170657805",
+    "prev_id": "9219202321090226673",
+    "next_id": "266418700300739469",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Trabajos o indicaciones para mí, %PCRank?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "266418700300739469",
+    "prev_id": "2485711098170657805",
+    "next_id": "25674317033170217218",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Por qué me preguntas? ¿Quizás te gustaría unirte al Gremio de Ladrones?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25674317033170217218",
+    "prev_id": "266418700300739469",
+    "next_id": "829303663137329228",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Son prácticamente como un gremio profesional, supongo. ¿Por qué me lo preguntas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "829303663137329228",
+    "prev_id": "25674317033170217218",
+    "next_id": "65381583390817531",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como todos saben, el Gremio de Ladrones está en guerra con la Camonna Tong. El Gremio de Ladrones es la nueva banda en la ciudad, y la Camonna Tong, la vieja banda, quiere la muerte del Gremio de Ladrones. Es un enredo. No querrás verte involucrado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "65381583390817531",
+    "prev_id": "829303663137329228",
+    "next_id": "27106229271704998",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No es fácil averiguar dónde se encuentran los miembros del Gremio de Ladrones. Por razones obvias. Tienes que indagar un poco y hablar con las personas adecuadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27106229271704998",
+    "prev_id": "65381583390817531",
+    "next_id": "20542870625208619",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No es fácil averiguar dónde se encuentran los miembros del Gremio de Ladrones. Por razones obvias. Tienes que indagar un poco y hablar con las personas adecuadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20542870625208619",
+    "prev_id": "27106229271704998",
+    "next_id": "2673423143514013219",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No es fácil averiguar dónde se encuentran los miembros del Gremio de Ladrones. Por razones obvias. Tienes que indagar un poco y hablar con las personas adecuadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2673423143514013219",
+    "prev_id": "20542870625208619",
+    "next_id": "1066711799333026687",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Ladrones no tiene sedes públicas del gremio, pero tienden a reunirse en un sólo lugar, normalmente un club o tienda, en las ciudades grandes. Busca operarios del gremio en Balmora, Ald'ruhn, Sadrith Mora y el Cuartel Extranjero de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1066711799333026687",
+    "prev_id": "2673423143514013219",
+    "next_id": "1335306561475027531",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Ladrones no tiene sedes públicas del gremio, pero tienden a reunirse en un sólo lugar, normalmente un club o tienda, en las ciudades grandes. Busca operarios del gremio en Balmora, Ald'ruhn, Sadrith Mora y el Cuartel Extranjero de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1335306561475027531",
+    "prev_id": "1066711799333026687",
+    "next_id": "1035922249219314643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Ladrones no tiene sedes públicas del gremio, pero tienden a reunirse en un sólo lugar, normalmente un club o tienda, en las ciudades grandes. Busca operarios del gremio en Balmora, Ald'ruhn, Sadrith Mora y el Cuartel Extranjero de Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1035922249219314643",
+    "prev_id": "1335306561475027531",
+    "next_id": "284631791194386959",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Ladrones es justo como cualquier otro gremio comercial, una organización de artesanos y profesionales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "284631791194386959",
+    "prev_id": "1035922249219314643",
+    "next_id": "7746172133025732045",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Ladrones es justo como cualquier otro gremio comercial, una organización de artesanos y profesionales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7746172133025732045",
+    "prev_id": "284631791194386959",
+    "next_id": "26131155031272828831",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Ladrones es justo como cualquier otro gremio comercial, una organización de artesanos y profesionales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26131155031272828831",
+    "prev_id": "7746172133025732045",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el Imperio, el Gremio de Ladrones es viejo y poderoso, pero aquí en Morrowind el Gremio de Ladrones es joven y débil. El gremio criminal viejo y poderoso de Morrowind es la Camonna Tong. A la Camonna Tong no le gustan los recién llegados, y amenaza con destruir el Gremio de Ladrones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; rogue; thief; acrobat;"
+  }
+]

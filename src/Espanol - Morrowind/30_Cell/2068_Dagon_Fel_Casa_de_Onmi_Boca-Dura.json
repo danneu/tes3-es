@@ -1,0 +1,1552 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Dagon Fel, Casa de Onmi Boca-Dura",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1581612,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        44,
+        34,
+        24,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 101960,
+        "id": "onmi hard-mouth",
+        "temporary": false,
+        "translation": [
+          2.519919,
+          66.90977,
+          30.88388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101961,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          -155.577,
+          -228.919,
+          106.211
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            60236.72,
+            184138.05,
+            384.985
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.0002947
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101962,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          307.025,
+          152.146,
+          101.577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            60785.395,
+            183636.83,
+            318.665
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.12763
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101963,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          195.05713,
+          -115.87695,
+          153.15039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.417502
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101964,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          248.47803,
+          -252.78027,
+          60.59082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101965,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          176.44727,
+          -266.15015,
+          61.720703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6004671
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101966,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          298.1831,
+          -287.4568,
+          57.481445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2007864
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101967,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          290.8213,
+          -278.4265,
+          64.48828
+        ],
+        "rotation": [
+          4.499459,
+          2.4993114,
+          2.1834073
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101968,
+        "id": "com_sack_02",
+        "temporary": true,
+        "translation": [
+          293.53906,
+          -220.46411,
+          50.458008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101969,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          181.53906,
+          253.50293,
+          57.65713
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          4.483187
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101970,
+        "id": "de_p_chest_02_fclothes3",
+        "temporary": true,
+        "translation": [
+          23.355307,
+          -16.78848,
+          47.231346
+        ],
+        "rotation": [
+          0.0,
+          0.040142573,
+          0.60039324
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101971,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          188.5285,
+          259.53442,
+          124.35373
+        ],
+        "rotation": [
+          0.10000002,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101972,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          175.72217,
+          229.83203,
+          109.42215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101973,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          188.09033,
+          236.45508,
+          107.76203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101974,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          167.74951,
+          266.52832,
+          106.722984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331857
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101975,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          162.41357,
+          250.58789,
+          96.18094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101976,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          271.1416,
+          266.7754,
+          63.847656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6004671
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101977,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -215.70117,
+          89.14258,
+          91.50195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101978,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -219.00195,
+          6.6835938,
+          91.55762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483188
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101979,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -230.41943,
+          -8.644531,
+          105.81836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101980,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -219.38208,
+          39.323242,
+          93.31152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101981,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -232.31909,
+          18.574463,
+          94.87305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101982,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -215.9917,
+          -9.678711,
+          91.25
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831884
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101983,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -208.66675,
+          26.534424,
+          95.2666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999998
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101984,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -247.24507,
+          74.600235,
+          103.466965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4663732
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101985,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          166.7053,
+          -187.2916,
+          266.64978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101986,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          139.56055,
+          286.3369,
+          155.74707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000009
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101987,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          116.66943,
+          289.79883,
+          173.58105
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000009
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101988,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          260.4912,
+          -24.686523,
+          62.90039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101989,
+        "id": "crate_01_moonsugar",
+        "temporary": true,
+        "translation": [
+          -237.01172,
+          187.22266,
+          56.325195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101990,
+        "id": "crate_01",
+        "temporary": true,
+        "translation": [
+          -230.61475,
+          256.0869,
+          60.40625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101991,
+        "id": "crate_01",
+        "temporary": true,
+        "translation": [
+          -155.53003,
+          264.27246,
+          57.958008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101992,
+        "id": "crate_01",
+        "temporary": true,
+        "translation": [
+          -187.84937,
+          257.54395,
+          123.54326
+        ],
+        "rotation": [
+          0.0,
+          6.2308254,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101993,
+        "id": "com_sack_02",
+        "temporary": true,
+        "translation": [
+          -241.10336,
+          241.39624,
+          115.63574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831864
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101994,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          -173.39673,
+          190.87207,
+          89.33496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101995,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -217.73741,
+          -180.44662,
+          215.68977
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101996,
+        "id": "barrel_01",
+        "temporary": true,
+        "translation": [
+          -249.70654,
+          -196.69751,
+          64.5
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101997,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -250.97949,
+          -135.80371,
+          37.125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101998,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -243.15771,
+          -95.228516,
+          44.839844
+        ],
+        "rotation": [
+          0.0,
+          5.983186,
+          5.5831857
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101999,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          271.41846,
+          -174.92114,
+          88.70117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102000,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          216.48584,
+          -190.63403,
+          33.746094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102001,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          268.8706,
+          -176.69849,
+          121.62305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102002,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -249.81836,
+          199.62988,
+          103.99414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102003,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -244.77979,
+          168.88086,
+          106.200195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102004,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -229.73535,
+          181.95117,
+          106.200195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102005,
+        "id": "misc_de_drum_01",
+        "temporary": true,
+        "translation": [
+          57.73291,
+          -205.03589,
+          41.16504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102006,
+        "id": "misc_de_drum_02",
+        "temporary": true,
+        "translation": [
+          72.03223,
+          -225.01587,
+          37.02539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102007,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          8.922496,
+          -7.2439117,
+          62.391422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6000001
+        ],
+        "scale": 1.2900001,
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102008,
+        "id": "misc_de_lute_01",
+        "temporary": true,
+        "translation": [
+          298.425,
+          236.906,
+          59.333
+        ],
+        "rotation": [
+          5.497787,
+          0.7853982,
+          0.7853982
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102009,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          27.134277,
+          -193.77466,
+          72.10449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.69000006,
+        "owner": "onmi hard-mouth",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102010,
+        "id": "in_de_shack_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102011,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          -35.704346,
+          211.86328,
+          98.77232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102012,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          301.146,
+          29.582275,
+          120.703125
+        ],
+        "rotation": [
+          5.6833825,
+          0.199164,
+          1.982326
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102013,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          78.09961,
+          -251.00195,
+          127.0
+        ],
+        "rotation": [
+          0.44795913,
+          5.8835053,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102014,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          -235.5376,
+          53.55078,
+          57.00879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000013
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102015,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -173.47192,
+          72.49414,
+          47.892452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3831888
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102016,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          129.33789,
+          200.71973,
+          50.333332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102017,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          145.625,
+          -160.1565,
+          274.1266
+        ],
+        "rotation": [
+          0.0,
+          6.0081854,
+          5.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102018,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          118.50859,
+          294.5398,
+          146.29492
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.241592
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102019,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -190.4707,
+          -47.661865,
+          232.61133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102020,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -216.85542,
+          -176.58476,
+          236.36678
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102021,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -157.43901,
+          -87.124306,
+          183.95554
+        ],
+        "rotation": [
+          0.6,
+          5.883186,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102022,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          82.55664,
+          249.73633,
+          56.45215
+        ],
+        "rotation": [
+          0.0,
+          4.883187,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102023,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -167.3499,
+          -91.66923,
+          221.55515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102024,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -235.24585,
+          117.825195,
+          108.60254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102025,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -24.380085,
+          -232.91835,
+          247.79004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102026,
+        "id": "furn_de_cushion_square_02",
+        "temporary": true,
+        "translation": [
+          -28.985352,
+          -192.78589,
+          27.670898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102027,
+        "id": "furn_de_cushion_square_03",
+        "temporary": true,
+        "translation": [
+          -46.11621,
+          -167.7185,
+          35.243164
+        ],
+        "rotation": [
+          0.30000037,
+          0.1,
+          5.983186
+        ],
+        "scale": 0.64000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102028,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -29.795906,
+          556.282,
+          134.92627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102029,
+        "id": "light_de_lantern_05_128_S",
+        "temporary": true,
+        "translation": [
+          -227.66908,
+          89.681694,
+          202.05896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102030,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -224.09567,
+          91.39141,
+          222.73596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102031,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -50.1287,
+          197.176,
+          48.913357
+        ],
+        "rotation": [
+          6.0999985,
+          1.0,
+          2.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102032,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -44.911674,
+          199.96545,
+          41.4819
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102033,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          -37.698395,
+          205.46573,
+          47.979015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102034,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          -28.53367,
+          217.47174,
+          41.70039
+        ],
+        "rotation": [
+          0.10000001,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102035,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -23.768007,
+          205.26923,
+          51.579548
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          6.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102036,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -31.030851,
+          202.84802,
+          54.63303
+        ],
+        "rotation": [
+          3.0999997,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102037,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -13.121746,
+          199.55661,
+          42.332348
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.3831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102038,
+        "id": "Light_Fire_NoSmoke_128",
+        "temporary": true,
+        "translation": [
+          -37.5699,
+          205.3931,
+          19.886208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 102039,
+        "id": "bookskill_illusion5",
+        "temporary": true,
+        "translation": [
+          -103.647026,
+          -190.24715,
+          29.32737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.543187
+        ],
+        "owner": "onmi hard-mouth",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Dagon Fel, Casa de Onmi Boca-Dura",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          -91,
+          -67,
+          28
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          77,
+          -121,
+          30
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          220,
+          123,
+          30
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -90,
+          79,
+          30
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          73,
+          104,
+          32
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          145,
+          0,
+          32
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYJQEAwAwAAAADAAAAAQAFAAAABAQAAAACAgAAAAQAR5mCEFayHgAS"
+  }
+]

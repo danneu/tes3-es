@@ -1,0 +1,811 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Choza de Rayna Drolan",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1776411,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        27,
+        27,
+        27,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 62429,
+        "id": "rayna drolan",
+        "temporary": false,
+        "translation": [
+          6.2420597,
+          -16.757755,
+          36.69892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62430,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          186.482,
+          -50.244,
+          119.405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "destination": {
+          "translation": [
+            29846.166,
+            196905.58,
+            358.823
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.283038
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62431,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -3.0263193,
+          -110.77985,
+          107.4612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62432,
+        "id": "in_de_shack_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62433,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          -66.496086,
+          41.631184,
+          104.84596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.283359
+        ],
+        "owner": "rayna drolan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62434,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          -145.24792,
+          92.585815,
+          68.96317
+        ],
+        "rotation": [
+          0.0,
+          0.1,
+          4.2831874
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62435,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          -148.16437,
+          114.81484,
+          160.9983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62436,
+        "id": "barrel_01",
+        "temporary": true,
+        "translation": [
+          -95.654465,
+          125.44683,
+          71.008095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62437,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -95.906494,
+          122.902214,
+          120.2066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62438,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -145.55042,
+          74.37695,
+          117.63991
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62439,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          55.341103,
+          123.66361,
+          98.204384
+        ],
+        "rotation": [
+          0.10000049,
+          6.066373,
+          3.0663764
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62440,
+        "id": "light_de_lantern_09_128",
+        "temporary": true,
+        "translation": [
+          87.90644,
+          65.04891,
+          254.71074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62441,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -17.581766,
+          -98.81209,
+          103.4944
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62442,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -39.413315,
+          -99.09566,
+          100.64968
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.98318756
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62443,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -50.221733,
+          -121.28444,
+          116.83522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831865
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62444,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          146.19246,
+          -132.15105,
+          102.53932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62445,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          153.1868,
+          -132.43867,
+          141.49944
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62446,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          82.473,
+          -120.939,
+          42.065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4836771
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62447,
+        "id": "barrel_01",
+        "temporary": true,
+        "translation": [
+          139.07076,
+          125.22937,
+          71.3909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62448,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          133.09785,
+          64.48669,
+          70.85868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62449,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -10.503289,
+          110.65766,
+          42.11296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6663723
+        ],
+        "scale": 1.3000001,
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62450,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -33.41917,
+          71.27068,
+          42.268234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7663722
+        ],
+        "scale": 1.3000001,
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62451,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -12.556838,
+          97.129906,
+          57.000946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1663718
+        ],
+        "scale": 1.3000001,
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62452,
+        "id": "barrel_01",
+        "temporary": true,
+        "translation": [
+          82.56308,
+          119.86039,
+          70.96415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62453,
+        "id": "barrel_01",
+        "temporary": true,
+        "translation": [
+          107.58356,
+          129.09148,
+          137.46315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "rayna drolan",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62454,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          25.667282,
+          149.92784,
+          69.95927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62455,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -157.31905,
+          -67.06944,
+          69.55692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.983188
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62456,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -0.9621037,
+          -117.39769,
+          69.194626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62457,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          2.0978165,
+          -103.00057,
+          49.05119
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0663724
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62458,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          38.179977,
+          -128.73186,
+          118.97462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62459,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          63.35786,
+          62.8438,
+          256.12598
+        ],
+        "rotation": [
+          0.2,
+          0.1,
+          4.483187
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62460,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -110.879395,
+          -129.50916,
+          228.15855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831868
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62461,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -111.38078,
+          -129.1677,
+          195.42021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62462,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -113.15689,
+          -131.83005,
+          153.25612
+        ],
+        "rotation": [
+          0.6999999,
+          5.3831863,
+          2.9831886
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62463,
+        "id": "furn_crate_open_01",
+        "temporary": true,
+        "translation": [
+          131.78539,
+          59.668056,
+          70.48661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62464,
+        "id": "furn_crate_lid_01",
+        "temporary": true,
+        "translation": [
+          137.68582,
+          66.381676,
+          103.632095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62465,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          70.00475,
+          61.998447,
+          71.66894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62466,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          60.789722,
+          -424.11337,
+          149.28857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831852
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62467,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -35.89937,
+          -93.915184,
+          100.8508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rayna drolan",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62468,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -25.742186,
+          -134.21678,
+          117.60781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 62469,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -21.959848,
+          92.741135,
+          88.773094
+        ],
+        "rotation": [
+          5.783186,
+          0.4,
+          5.283186
+        ],
+        "owner": "rayna drolan",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Choza de Rayna Drolan",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 2
+    },
+    "points": [
+      {
+        "location": [
+          126,
+          -49,
+          38
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          51,
+          -16,
+          37
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYYQAAAgAAAAEAAAAAAAAA"
+  }
+]

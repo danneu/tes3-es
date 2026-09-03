@@ -1,0 +1,314 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tureynulal, Ojo de Thom Wye",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        663080,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        20,
+        10,
+        0
+      ],
+      "fog_color": [
+        40,
+        30,
+        10,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 35869,
+        "id": "dagoth galmis",
+        "temporary": false,
+        "translation": [
+          -167.0719,
+          -112.03144,
+          136.13318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35870,
+        "id": "door_dwrv_loaddown00",
+        "temporary": false,
+        "translation": [
+          204.0,
+          204.0,
+          144.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "destination": {
+          "translation": [
+            88.604,
+            -252.812,
+            81.668
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Tureynulal, Librería de Kagrenac"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35871,
+        "id": "dwrv_barrel00",
+        "temporary": true,
+        "translation": [
+          292.20117,
+          -214.85477,
+          192.15271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2495565
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35872,
+        "id": "dwrv_barrel00",
+        "temporary": true,
+        "translation": [
+          341.40265,
+          -101.84576,
+          276.81772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2663705
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35873,
+        "id": "dwrv_barrel00",
+        "temporary": true,
+        "translation": [
+          336.60422,
+          -136.93477,
+          192.15271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5663712
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35874,
+        "id": "dwrv_barrel00",
+        "temporary": true,
+        "translation": [
+          348.86478,
+          -71.873146,
+          192.15271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35875,
+        "id": "dwrv_barrel10",
+        "temporary": true,
+        "translation": [
+          242.33044,
+          -260.61472,
+          192.15273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1831851
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35876,
+        "id": "light_dwrv_neon01",
+        "temporary": true,
+        "translation": [
+          304.0,
+          304.0,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35877,
+        "id": "p_fortify_health_s",
+        "temporary": true,
+        "translation": [
+          249.46336,
+          -258.96143,
+          181.42368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35878,
+        "id": "in_dwr_tower_int00",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35879,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          710.14496,
+          87.13946,
+          208.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35880,
+        "id": "dwrv_closet_galmis",
+        "temporary": true,
+        "translation": [
+          -239.182,
+          -242.554,
+          207.776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8833575
+        ],
+        "lock_level": 75,
+        "key": "key_galmis",
+        "trap": "dread curse: health"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35881,
+        "id": "Sound_Dwemer_Ruin00",
+        "temporary": true,
+        "translation": [
+          202.50052,
+          206.3283,
+          137.19333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tureynulal, Ojo de Thom Wye",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          125,
+          125,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          188,
+          -174,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -165,
+          -194,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -213,
+          166,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY7QAAmAwAAAABAAAAAgAAAAMAAQIAAAADAKCTFw4MQAk="
+  }
+]

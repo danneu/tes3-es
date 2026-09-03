@@ -1,0 +1,982 @@
+[
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "Key_Gatekeeper",
+    "name": "Llave del Guardia",
+    "script": "",
+    "mesh": "m\\Key_Standard_01.nif",
+    "icon": "m\\Tx_key_standard_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "Misc_Com_Bottle_04",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_04.NIF",
+    "icon": "m\\Misc_Com_Bottle_04.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "Misc_Com_Bottle_08",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_08.NIF",
+    "icon": "m\\Misc_Com_Bottle_08.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "Misc_Com_Bottle_14",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_14.NIF",
+    "icon": "m\\Misc_Com_Bottle_14.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "Misc_Com_Redware_Cup",
+    "name": "Taza",
+    "script": "",
+    "mesh": "m\\Misc_Redware_Cup.NIF",
+    "icon": "m\\Misc_Redware_Cup.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "Misc_Potion_Cheap_01",
+    "name": "",
+    "script": "",
+    "mesh": "m\\Misc_Potion_Cheap_01.nif",
+    "icon": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "Misc_flask_grease",
+    "name": "Tarro de Grasa",
+    "script": "",
+    "mesh": "m\\Misc_Potion_Cheap_01.nif",
+    "icon": "m\\Tx_potion_cheap_01.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "ashes_Dwemer",
+    "name": "Pila de Ceniza",
+    "script": "",
+    "mesh": "n\\Ingred_Vampire_Dust_01.nif",
+    "icon": "n\\Tx_vampire_dust_01.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 0,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "bladepiece_02",
+    "name": "Parte Rota de Espada Dwemer",
+    "script": "",
+    "mesh": "w\\W_NerevarBladeLeft.NIF",
+    "icon": "w\\Tx_W_NerevarBladeLeft.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 250,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT | BLOCKED",
+    "id": "bladepiece_03",
+    "name": "Parte Rota de Espada Dwemer",
+    "script": "",
+    "mesh": "w\\W_NerevarBladeRight.NIF",
+    "icon": "w\\Tx_W_NerevarBladeRight.dds",
+    "data": {
+      "weight": 1.0,
+      "value": 250,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "dwemer_satchel00",
+    "name": "Mochila Dwemer",
+    "script": "",
+    "mesh": "m\\dwemer_satchel00.NIF",
+    "icon": "m\\misc_dwe_satchel00.dds",
+    "data": {
+      "weight": 10.0,
+      "value": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_Bols",
+    "name": "Llave Normal",
+    "script": "",
+    "mesh": "m\\Key_Standard_01.NIF",
+    "icon": "m\\Tx_key_standard_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 300,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_Indalen",
+    "name": "Llave de Indalen",
+    "script": "",
+    "mesh": "m\\Key_Standard_01.NIF",
+    "icon": "m\\Tx_key_standard_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_dulnea_ralaal",
+    "name": "Llave de la Despensa",
+    "script": "",
+    "mesh": "m\\Key_Standard_01.NIF",
+    "icon": "m\\Tx_key_standard_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 300,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_durgok",
+    "name": "Llave de Durgok",
+    "script": "",
+    "mesh": "m\\Key_Standard_01.NIF",
+    "icon": "m\\Tx_key_standard_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 300,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_dwe_satchel00",
+    "name": "Llave Herrumbrada Dwemer",
+    "script": "",
+    "mesh": "m\\Key_Standard_01.NIF",
+    "icon": "m\\Tx_key_standard_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_thendas",
+    "name": "Llave Thendas",
+    "script": "",
+    "mesh": "m\\Key_Standard_01.NIF",
+    "icon": "m\\Tx_key_standard_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 300,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_trib_dwe00",
+    "name": "Llave Dwemer",
+    "script": "",
+    "mesh": "m\\Key_Temple_01.nif",
+    "icon": "m\\Tx_key_temple_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_trib_dwe01",
+    "name": "Llave Dwemer",
+    "script": "",
+    "mesh": "m\\Key_Temple_01.nif",
+    "icon": "m\\Tx_key_temple_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_trib_dwe02",
+    "name": "Llave Dwemer",
+    "script": "",
+    "mesh": "m\\Key_Temple_01.nif",
+    "icon": "m\\Tx_key_temple_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "key_velas",
+    "name": "Una llave usada",
+    "script": "",
+    "mesh": "m\\Key_Standard_01.NIF",
+    "icon": "m\\Tx_key_standard_01.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 300,
+      "flags": "KEY"
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_clothbolt_02_uni",
+    "name": "Rollo de Tela",
+    "script": "",
+    "mesh": "f\\Furn_clothbolt_02.NIF",
+    "icon": "m\\Tx_clothbolt_02.tga",
+    "data": {
+      "weight": 25.0,
+      "value": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_01",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_01.NIF",
+    "icon": "m\\Misc_Com_Bottle_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_02",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_02.NIF",
+    "icon": "m\\Misc_Com_Bottle_02.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_03",
+    "name": "Bombona",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_03.NIF",
+    "icon": "m\\Misc_Com_Bottle_03.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_05",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_05.NIF",
+    "icon": "m\\Misc_Com_Bottle_05.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_06",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_06.NIF",
+    "icon": "m\\Misc_Com_Bottle_06.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_07",
+    "name": "Bombona",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_07.NIF",
+    "icon": "m\\Misc_Com_Bottle_07.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_09",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_09.NIF",
+    "icon": "m\\Misc_Com_Bottle_09.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_10",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_10.NIF",
+    "icon": "m\\Misc_Com_Bottle_10.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_11",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_11.NIF",
+    "icon": "m\\Misc_Com_Bottle_11.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_12",
+    "name": "Bombona",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_12.NIF",
+    "icon": "m\\Misc_Com_Bottle_12.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_13",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_13.NIF",
+    "icon": "m\\Misc_Com_Bottle_13.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bottle_15",
+    "name": "Botella",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bottle_15.NIF",
+    "icon": "m\\Misc_Com_Bottle_15.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_bucket_01",
+    "name": "Cubo",
+    "script": "",
+    "mesh": "m\\Misc_Com_Bucket_01.NIF",
+    "icon": "m\\Misc_Com_Bucket_01.tga",
+    "data": {
+      "weight": 5.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_com_metal_plate_03_uni",
+    "name": "Plato",
+    "script": "",
+    "mesh": "m\\Misc_Com_Metal_Plate_03.NIF",
+    "icon": "m\\Misc_Com_Metal_Plate_03.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_redware_bowl_01",
+    "name": "Cuenco",
+    "script": "",
+    "mesh": "m\\Misc_Redware_Bowl_01.NIF",
+    "icon": "m\\Misc_Redware_Bowl_01.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_com_redware_platter",
+    "name": "Bandeja",
+    "script": "",
+    "mesh": "m\\Misc_Redware_Platter.NIF",
+    "icon": "m\\Misc_Redware_Platter.tga",
+    "data": {
+      "weight": 4.0,
+      "value": 6,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_com_silverware_fork_uni",
+    "name": "Tenedor",
+    "script": "",
+    "mesh": "m\\Misc_Com_Silverware_Fork.NIF",
+    "icon": "m\\Misc_Com_Silverware_Fork.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 6,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_com_silverware_knife_uni",
+    "name": "Cuchillo",
+    "script": "",
+    "mesh": "m\\Misc_Com_Silverware_Knife.NIF",
+    "icon": "m\\Misc_Com_Silverware_Knife.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 6,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_com_silverware_spoon_uni",
+    "name": "Cuchara",
+    "script": "",
+    "mesh": "m\\Misc_Com_Silverware_Spoon.NIF",
+    "icon": "m\\Misc_Com_Silverware_Spoon.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 6,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_bowl_bugdesign_01",
+    "name": "Cuenco Decorativo",
+    "script": "",
+    "mesh": "m\\Misc_bowl_bugdesign_01.NIF",
+    "icon": "m\\Tx_bowl_bugdesign_01.tga",
+    "data": {
+      "weight": 5.0,
+      "value": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_bowl_glass_yellow_01",
+    "name": "Cuenco de Cristal Amarillo",
+    "script": "",
+    "mesh": "m\\Misc_bowl_glass_yellow_01.NIF",
+    "icon": "m\\Tx_bowl_glass_yellow_01.tga",
+    "data": {
+      "weight": 4.0,
+      "value": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_bowl_orange_green_01",
+    "name": "Cuenco de Cerámica",
+    "script": "",
+    "mesh": "m\\Misc_bowl_orange_green_01.NIF",
+    "icon": "m\\Tx_bowl_orange_green_01.tga",
+    "data": {
+      "weight": 3.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_bowl_redware_02",
+    "name": "Cuenco de Barro Rojo Grande",
+    "script": "",
+    "mesh": "m\\Misc_bowl_redware_02.NIF",
+    "icon": "m\\Tx_bowl_redware_02.tga",
+    "data": {
+      "weight": 3.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_bowl_redware_03",
+    "name": "Taza de Barro Rojo",
+    "script": "",
+    "mesh": "m\\Misc_bowl_redware_03.NIF",
+    "icon": "m\\Tx_bowl_redware_03.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 4,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_bowl_white_01",
+    "name": "Cuenco",
+    "script": "",
+    "mesh": "m\\Misc_bowl_white_01.NIF",
+    "icon": "m\\Misc_de_bowl_white_01.tga",
+    "data": {
+      "weight": 3.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_foldedcloth00",
+    "name": "Tela Doblada",
+    "script": "",
+    "mesh": "m\\misc_foldedcloth00.nif",
+    "icon": "m\\misc_cloth00.tga",
+    "data": {
+      "weight": 0.5,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_goblet_01",
+    "name": "Cáliz",
+    "script": "",
+    "mesh": "m\\Misc_De_Goblet_01.NIF",
+    "icon": "m\\Misc_De_Goblet_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 3,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_goblet_03",
+    "name": "Cáliz",
+    "script": "",
+    "mesh": "m\\Misc_De_Goblet_03.NIF",
+    "icon": "m\\Misc_De_Goblet_03.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 3,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_goblet_05",
+    "name": "Cáliz",
+    "script": "",
+    "mesh": "m\\Misc_De_Goblet_05.NIF",
+    "icon": "m\\Misc_De_Goblet_05.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 3,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_goblet_06",
+    "name": "Cáliz",
+    "script": "",
+    "mesh": "m\\Misc_De_Goblet_06.NIF",
+    "icon": "m\\Misc_De_Goblet_06.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 3,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_pitcher_01",
+    "name": "Jarra",
+    "script": "",
+    "mesh": "m\\Misc_De_Pitcher_01.NIF",
+    "icon": "m\\Misc_De_Pitcher_01.tga",
+    "data": {
+      "weight": 3.0,
+      "value": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_pot_blue_01",
+    "name": "Marmita de Cristal Azul",
+    "script": "",
+    "mesh": "m\\Misc_pot_blue_01.NIF",
+    "icon": "m\\Tx_pot_blue_01.tga",
+    "data": {
+      "weight": 2.5,
+      "value": 3,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_pot_blue_02",
+    "name": "Marmita de Arcilla Azul",
+    "script": "",
+    "mesh": "m\\Misc_pot_blue_02.NIF",
+    "icon": "m\\Tx_pot_blue_02.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_pot_glass_peach_01",
+    "name": "Tarro de Cristal Marrón",
+    "script": "",
+    "mesh": "m\\Misc_pot_glass_peach_01.NIF",
+    "icon": "m\\Tx_pot_glass_peach_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_pot_green_01",
+    "name": "Marmita Verde",
+    "script": "",
+    "mesh": "m\\Misc_pot_green_01.NIF",
+    "icon": "m\\Tx_pot_green_01.tga",
+    "data": {
+      "weight": 2.5,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_pot_mottled_01",
+    "name": "Vasija de Arcilla",
+    "script": "",
+    "mesh": "m\\Misc_pot_mottled_01.NIF",
+    "icon": "m\\Tx_pot_mottled_01.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_pot_redware_01",
+    "name": "Marmita de Barro Rojo",
+    "script": "",
+    "mesh": "m\\Misc_pot_redware_01.NIF",
+    "icon": "m\\Tx_pot_redware_01.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_de_pot_redware_04_uni",
+    "name": "Tiesto de Arcilla",
+    "script": "",
+    "mesh": "m\\Misc_pot_redware_04.NIF",
+    "icon": "m\\Tx_pot_redware_04.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_de_tankard_01",
+    "name": "Pichel",
+    "script": "",
+    "mesh": "m\\Misc_De_Tankard_01.NIF",
+    "icon": "m\\Misc_De_Tankard_01.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_dwrv_bowl00_uni",
+    "name": "Tazón Dwemer Adornado",
+    "script": "",
+    "mesh": "m\\misc_dwrv_bowl00.nif",
+    "icon": "m\\misc_dwrv_bowl00.tga",
+    "data": {
+      "weight": 3.0,
+      "value": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_dwrv_goblet00_uni",
+    "name": "Copa Dwemer Adornada",
+    "script": "",
+    "mesh": "m\\misc_dwrv_goblet00.nif",
+    "icon": "m\\misc_dwrv_goblet00.tga",
+    "data": {
+      "weight": 4.0,
+      "value": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_dwrv_goblet10_uni",
+    "name": "Copa Dwemer Adornada",
+    "script": "",
+    "mesh": "m\\misc_dwrv_goblet10.nif",
+    "icon": "m\\misc_dwrv_goblet10.tga",
+    "data": {
+      "weight": 3.0,
+      "value": 30,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_dwrv_mug00_uni",
+    "name": "Taza Dwemer",
+    "script": "",
+    "mesh": "m\\misc_dwrv_mug00.nif",
+    "icon": "m\\misc_dwrv_mug00.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_dwrv_pitcher00_uni",
+    "name": "Jarra Dwemer Adornada",
+    "script": "",
+    "mesh": "m\\misc_dwrv_pitcher00.nif",
+    "icon": "m\\misc_dwrv_pitcher00.tga",
+    "data": {
+      "weight": 8.0,
+      "value": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_dwrv_weather",
+    "name": "Cohesor Dwemer Alimentado",
+    "script": "",
+    "mesh": "m\\misc_dwrv_artifact50.nif",
+    "icon": "m\\misc_dwrv_artifact50.tga",
+    "data": {
+      "weight": 40.0,
+      "value": 60,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_dwrv_weather2",
+    "name": "Cohesor Dwemer Alimentado",
+    "script": "weatherpowerScript",
+    "mesh": "m\\misc_dwrv_artifact50.nif",
+    "icon": "m\\misc_dwrv_artifact50.tga",
+    "data": {
+      "weight": 40.0,
+      "value": 60,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "PERSISTENT",
+    "id": "misc_imp_silverware_pitcher_uni",
+    "name": "Jarra de Plata",
+    "script": "",
+    "mesh": "m\\Misc_Silverware_Pitcher.NIF",
+    "icon": "m\\Misc_Silverware_Pitcher.tga",
+    "data": {
+      "weight": 7.0,
+      "value": 30,
+      "flags": ""
+    }
+  },
+  {
+    "type": "MiscItem",
+    "flags": "",
+    "id": "misc_uni_pillow_01",
+    "name": "Almohada",
+    "script": "",
+    "mesh": "m\\Misc_Com_Pillow_01.NIF",
+    "icon": "m\\Misc_Com_Pillow_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "flags": ""
+    }
+  }
+]

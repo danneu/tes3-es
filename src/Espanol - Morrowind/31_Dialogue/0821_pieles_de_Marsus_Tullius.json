@@ -1,0 +1,127 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pieles de Marsus Tullius",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1582818284250414443",
+    "prev_id": "",
+    "next_id": "58122499337016927",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stentus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, mi hijo me contó cómo le ayudastes con ese asunto. Te lo agradezco. Sé que me ahorrastes un montón de dinero. Aquí, toma esto como una gratificación. Gracias de nuevo, amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": "RemoveItem \"Gold_001\" 200\r\nPlayer->AddItem \"Gold_001\" 200\r\nJournal MV_InnocentAshlanders 115"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "58122499337016927",
+    "prev_id": "1582818284250414443",
+    "next_id": "1706322781135798293",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stentus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, mi hijo me lo contó todo acerca de ese asunto. Me avergüenza lo que ocurrió, realmente. Le he advertido que se mantenga lejos de los rebaños de los Ashlanders, pero él es aún joven. Desearía poder recompensarte por salvarle el pellejo, pero todo mi dinero estaba invertido en ese cargamento. Gracias por tu ayuda, de todas formas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1706322781135798293",
+    "prev_id": "58122499337016927",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stentus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias otra vez por tu ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 115
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

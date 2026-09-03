@@ -1,0 +1,379 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "campamento Urshilaku",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3209821803948520",
+    "prev_id": "",
+    "next_id": "22287356978105102",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el campamento Urshilaku, extranjero.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22287356978105102",
+    "prev_id": "3209821803948520",
+    "next_id": "12810214851387231041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Urshilaku está tierra adentro a lo largo de la costa septentrional de Vvardenfell, a muchos pasos al este del pueblo de Khuul, al sur como el guñazú vuela desde Ald Redaynia.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Urshilaku\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12810214851387231041",
+    "prev_id": "22287356978105102",
+    "next_id": "215235905190055900",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Urshilaku está tierra adentro a lo largo de la costa septentrional de Vvardenfell, a muchos pasos al este del pueblo de Khuul, al sur donde el guñazú vuela desde Ald Redaynia.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Urshilaku\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215235905190055900",
+    "prev_id": "12810214851387231041",
+    "next_id": "22922316462144112429",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Urshilaku se mueve con los rebaños, pero normalmente está cerca del Mar de Fantasmas, al norte de la villa de Maar Gan, en la costa septentrional de Vvardenfell.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 31
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Urshilaku\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22922316462144112429",
+    "prev_id": "215235905190055900",
+    "next_id": "472922052261189196",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Zainsubani dice que el campamento Urshilaku está cerca del Mar de Fantasmas, al norte del pueblo de Maar Gan, en la costa norte de Vvardenfell. La manera más rápida e inteligente de llegar a Maar Gan es coger un zancador de ciénagas desde Balmora a Ald'ruhn, y desde Ald'ruhn a Maar Gan. En Maar Gan, busca a una exploradora llamada Nuleno Tedas en el Puesto Avanzado de Maar Gan. Ella podrá decirte cómo llegar al campamento Urshilaku.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Caius Cosades\r\nShowMap \"campamento Urshilaku\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "472922052261189196",
+    "prev_id": "22922316462144112429",
+    "next_id": "2685615237503112317",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Urshilaku está justo al norte de Maar Gan, pero hay grandes cerros en el camino. Desde Maar Gan ve hacia el este pasando el Zancador de Ciénagas, toma la senda al norte, al Foyada Bani-Dad. Sigue el Foyada al noroeste, hacia el mar. Un naufragio en la desembocadura del barranco es un hito. Nada al este alrededor del peñón. Deja atrás las ruinas del Santuario Assurnabitashpi. Evita a los Daedra aquí. Son poderosos y agresivos. El Campamento Urshilaku está al este, tierra adentro, en hondo.",
+    "filters": [],
+    "script_text": ";scout; Maar Gan\r\nJournal A2_1_MeetSulMatuul 5\r\nShowMap \"Campamento Urshilaku\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2685615237503112317",
+    "prev_id": "472922052261189196",
+    "next_id": "12530972149264235",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Urshilaku tiene un asentamiento permanente en el campamento Urshilaku en la costa septentrional de Vvardenfell, al norte del pueblo de Maar Gan. Ald Redaynia está al norte de allí. Aquí, deja que lo marque en tu mapa.",
+    "filters": [],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Urshilaku\"\r\nShowMap \"Ald Redaynia\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12530972149264235",
+    "prev_id": "2685615237503112317",
+    "next_id": "1346210594210038098",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Urshilaku tiene un asentamiento permanente en el campamento Urshilaku en la costa septentrional de Vvardenfell, al norte del pueblo de Maar Gan.",
+    "filters": [],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Urshilaku\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1346210594210038098",
+    "prev_id": "12530972149264235",
+    "next_id": "1641030822273405832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Urshilaku tiene un asentamiento permanente en el campamento Urshilaku en la costa septentrional de Vvardenfell, al norte del pueblo de Maar Gan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Urshilaku\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1641030822273405832",
+    "prev_id": "1346210594210038098",
+    "next_id": "672822233540630988",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Urshilaku tiene un asentamiento permanente en el campamento Urshilaku en la costa septentrional de Vvardenfell, al norte del pueblo de Maar Gan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Urshilaku\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "672822233540630988",
+    "prev_id": "1641030822273405832",
+    "next_id": "3519221299348500",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte de la Legión Buckmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Urshilaku tiene un asentamiento permanente en el campamento Urshilaku en la costa septentrional de Vvardenfell, al norte del pueblo de Maar Gan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Urshilaku\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3519221299348500",
+    "prev_id": "672822233540630988",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Urshilaku tiene un asentamiento permanente en el campamento Urshilaku en la costa septentrional de Vvardenfell, al norte del pueblo de Maar Gan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Urshilaku\""
+  }
+]

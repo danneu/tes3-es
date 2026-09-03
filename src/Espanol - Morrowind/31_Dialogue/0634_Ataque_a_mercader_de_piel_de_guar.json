@@ -1,0 +1,139 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ataque a mercader de piel de guar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "313303234871916712",
+    "prev_id": "",
+    "next_id": "1801177592343127685",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "emul-ran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás sugiriendo que nosotros hicimos eso? Está bien, %PCRace, es cierto. Kashtes y yo cogimos las pieles y en nuestro poder permanecerán. Prepárate para reunirte con tus dioses, pues nadie puede coger lo que ahora es nuestro.",
+    "filters": [],
+    "script_text": "AddTopic \"pieles de guar de Athanden Girith\"\r\nSetFight 100\r\nStartCombat Player\r\n\"Kashtes Ilabael\"->StartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1801177592343127685",
+    "prev_id": "313303234871916712",
+    "next_id": "295522156660626532",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kashtes ilabael",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tenemos las pieles, %PCRace, y las seguiremos conservando. Has cometido un error viniendo aquí, pues no podemos dejar que te vayas. Reza todo lo que puedas pues tu tiempo ha terminado.",
+    "filters": [],
+    "script_text": "AddTopic \"pieles de guar de Athanden Girith\"\r\nSetFight 100\r\nStartCombat Player\r\n\"Emul-ran\"->StartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "295522156660626532",
+    "prev_id": "1801177592343127685",
+    "next_id": "206742901524631549",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No. No hemos hecho eso. Los que estás buscando son Emul-Ran y Kashtes Ilabael. Son proscritos, no pertenecen a ninguna de nuestras tribus. Deberías poder encontrarles al sur de aquí, siguiendo el borde del agua. ¡Que la justicia sea rápida con ellos!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_OutcastAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_OutcastAshlanders\" 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "206742901524631549",
+    "prev_id": "295522156660626532",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nadie de nuestra tribu haría tal cosa, a menos que hubiésemos sido agraviados por este mercader. Quizás deberías probar con una de las otras tribus. Buena suerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_OutcastAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

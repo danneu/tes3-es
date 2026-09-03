@@ -1,0 +1,356 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "campamento Ahemmusa",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2280215770695014012",
+    "prev_id": "",
+    "next_id": "3130179621225323877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Ahemmusa está en el nordeste, en la punta más lejana de la isla de Vvardenfell, al norte de Tel Mora, cerca de las viejas ruinas Daédricas de Ald Daedroth.",
+    "filters": [],
+    "script_text": ";Sul-Matuul;\r\nShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3130179621225323877",
+    "prev_id": "2280215770695014012",
+    "next_id": "16591120921549028773",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el campamento Ahemmusa.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16591120921549028773",
+    "prev_id": "3130179621225323877",
+    "next_id": "18573263381066527563",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí. Déjame marcarlo en tu mapa. Desde Tel Mora, cruza la bahía al oeste hacia el continente, entonces sigue la costa hacia el norte tan lejos como puedas ir. El Campamento Ahemmusa está en el punto más al nordeste de la isla de Vvardenfell. Tendrás la necesidad de ser capaz de volar o caminar sobre el agua, a menos que seas un nadador muy bueno. El campamento no tiene pérdida. Verás de ocho a diez refugios circulares llamados 'yurts.'",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; Tel Mora\r\r\nShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18573263381066527563",
+    "prev_id": "16591120921549028773",
+    "next_id": "319866127136516403",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ahemmusa son los Ashlanders del nordeste de Vvardenfell. Aquí. Deja que lo marque en tu mapa. La población más cercana es Tel Mora. Puedes llegar hasta allí en barco desde Sadrith Mora a Tel Mora. En Tel Mora, pregunta a un lugareño para que te dé indicaciones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; Vivec, Ald'ruhn, Balmora,\r\nShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "319866127136516403",
+    "prev_id": "18573263381066527563",
+    "next_id": "1502739002815812826",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ahemmusa son los Ashlanders del nordeste de Vvardenfell. Aquí. Deja que lo marque en tu mapa. La población más cercana es Tel Mora. Puedes llegar hasta allí en barco desde Sadrith Mora a Tel Mora. En Tel Mora, pregunta a un lugareño para que te dé indicaciones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; Vivec, Ald'ruhn, Balmora,\r\nShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1502739002815812826",
+    "prev_id": "319866127136516403",
+    "next_id": "156402774624928802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Ahemmusa son los Ashlanders del nordeste de Vvardenfell. Aquí. Deja que lo marque en tu mapa. La población más cercana es Tel Mora. Puedes llegar hasta allí en barco desde Sadrith Mora a Tel Mora. En Tel Mora, pregunta a un lugareño para que te dé indicaciones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; Vivec, Ald'ruhn, Balmora,\r\nShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "156402774624928802",
+    "prev_id": "1502739002815812826",
+    "next_id": "26267311622785223046",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Ahemmusa tiene un asentamiento permanente en el campamento Ahemmusa en un promontorio rocoso en la punta más al nordeste de Vvardenfell en la región de la Costa de Azura. Aquí. Permíteme que lo marque en tu mapa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26267311622785223046",
+    "prev_id": "156402774624928802",
+    "next_id": "25974421211567978",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Ahemmusa tiene un asentamiento permanente en el campamento Ahemmusa en un promontorio rocoso en la punta más al nordeste de Vvardenfell en la región de la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25974421211567978",
+    "prev_id": "26267311622785223046",
+    "next_id": "113374027136076840",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La tribu Ashlander Ahemmusa tiene un asentamiento permanente en el campamento Ahemmusa en un promontorio rocoso en la punta más al nordeste de Vvardenfell en la región de la Costa de Azura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;\r\nShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "113374027136076840",
+    "prev_id": "25974421211567978",
+    "next_id": "1536227646233694832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Ahemmusa está al nordeste, la punta más alejada de la isla de Vvardenfell, hacia el norte desde Tel Mora, cerca de las viejas ruinas Daédricas de Ald Daedroth.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Ahemmusa\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1536227646233694832",
+    "prev_id": "113374027136076840",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento Ahemmusa está al nordeste, la punta más alejada de la isla de Vvardenfell, hacia el norte desde Tel Mora, cerca de las viejas ruinas Daédricas de Ald Daedroth.",
+    "filters": [],
+    "script_text": "ShowMap \"Campamento Ahemmusa\""
+  }
+]

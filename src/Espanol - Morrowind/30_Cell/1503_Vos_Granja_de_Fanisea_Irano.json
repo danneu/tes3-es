@@ -1,0 +1,1603 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vos, Granja de Fanisea Irano",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4212559,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        83,
+        70,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        79,
+        71,
+        64,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 23288,
+        "id": "fanisea irano",
+        "temporary": false,
+        "translation": [
+          206.02878,
+          111.566284,
+          5.9700685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23289,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -128.0,
+          64.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            94399.53,
+            115743.54,
+            1749.9486
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.4713125
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23290,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          275.96365,
+          -219.79472,
+          32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23291,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -22.385414,
+          269.0658,
+          63.61865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23292,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -39.253105,
+          269.29898,
+          62.80197
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8000007
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23293,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -8.175272,
+          276.51773,
+          62.644135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.299999
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23294,
+        "id": "misc_de_fishing_pole",
+        "temporary": true,
+        "translation": [
+          311.6309,
+          81.87262,
+          64.0
+        ],
+        "rotation": [
+          0.30019662,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23295,
+        "id": "sc_paper_plain_01_canodia",
+        "temporary": true,
+        "translation": [
+          195.41795,
+          294.86444,
+          70.66806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.31460124
+        ],
+        "scale": 1.58,
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23296,
+        "id": "light_de_candle_19_64",
+        "temporary": true,
+        "translation": [
+          195.854,
+          317.322,
+          115.358734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20039326
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23297,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          306.6106,
+          237.42952,
+          56.429905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.85,
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23298,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          300.8033,
+          245.16292,
+          58.852592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23299,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          304.50635,
+          220.03351,
+          59.210915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23300,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          314.62967,
+          229.24675,
+          59.104164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23301,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          304.1922,
+          113.65368,
+          94.22218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23302,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          317.7655,
+          150.66618,
+          93.61386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23303,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          303.87848,
+          138.05998,
+          93.95935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23304,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          311.13766,
+          125.029854,
+          94.316444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23305,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          306.28778,
+          104.51593,
+          42.737328
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23306,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          308.96716,
+          134.38748,
+          42.332085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23307,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          315.6189,
+          247.50497,
+          103.509285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23308,
+        "id": "misc_com_redware_platter",
+        "temporary": true,
+        "translation": [
+          313.50198,
+          189.07304,
+          91.0237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23309,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          319.2465,
+          119.1769,
+          100.32024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23310,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          319.352,
+          134.584,
+          100.02285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23311,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          310.7277,
+          223.68814,
+          131.81615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23312,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          311.24808,
+          251.5134,
+          131.88591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23313,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          310.56747,
+          237.98378,
+          132.03934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23314,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          302.20667,
+          193.13791,
+          138.87578
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23315,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          303.74597,
+          113.89947,
+          131.73978
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23316,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          322.37967,
+          210.5495,
+          132.74323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000001
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23317,
+        "id": "de_p_desk_01_pos5",
+        "temporary": true,
+        "translation": [
+          153.24039,
+          301.19138,
+          52.6827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23318,
+        "id": "bk_HouseOfTroubles_o",
+        "temporary": true,
+        "translation": [
+          134.75606,
+          294.32523,
+          73.96716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3168145
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23319,
+        "id": "crate__02_skooma2",
+        "temporary": true,
+        "translation": [
+          -38.821335,
+          -288.3352,
+          32.526333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23320,
+        "id": "crate_02_de_mclothes",
+        "temporary": true,
+        "translation": [
+          37.429733,
+          -280.29153,
+          32.000034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23321,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -5.587035,
+          -287.8709,
+          96.526344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23322,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -37.94395,
+          -225.36514,
+          19.869038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23323,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -37.94395,
+          -225.36514,
+          7.56641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23324,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -44.927303,
+          293.16998,
+          78.11396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23325,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          34.609684,
+          -272.6177,
+          92.284454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6999998
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23326,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -7.3910823,
+          -283.87982,
+          149.68082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23327,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -58.402016,
+          182.88475,
+          25.058926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.282868
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23328,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -55.523,
+          141.109,
+          23.057426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.799508
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23329,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          97.445694,
+          -302.02985,
+          35.254402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23330,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23331,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23332,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23333,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23334,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23335,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23336,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23337,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          310.9086,
+          178.28484,
+          75.69617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23338,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -26.906538,
+          287.12732,
+          31.072113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23339,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          0.15635651,
+          237.65549,
+          32.933823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.841593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23340,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          278.70294,
+          1.0171299,
+          27.654034
+        ],
+        "rotation": [
+          1.5000002,
+          0.5999994,
+          1.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23341,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          309.83463,
+          41.14409,
+          32.989677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23342,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          125.286736,
+          14.371388,
+          -2.9934976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.725368
+        ],
+        "scale": 1.9900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23343,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          223.62163,
+          -344.2368,
+          225.58876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23344,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -219.85622,
+          32.108936,
+          55.191277
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1584077
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23345,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          274.65344,
+          -290.55597,
+          56.40243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "scale": 1.13,
+        "owner": "fanisea irano",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23346,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          180.66728,
+          -259.80963,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23347,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          18.389732,
+          348.85123,
+          225.58876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23348,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          348.8285,
+          -210.24539,
+          225.58876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23349,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          348.8285,
+          7.8960466,
+          225.58876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23350,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          348.8285,
+          239.07181,
+          225.58876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23351,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          228.7704,
+          348.85123,
+          225.58876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23352,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -93.901,
+          233.72284,
+          225.58876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23353,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          23.118862,
+          -344.2368,
+          225.58876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23354,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -93.901,
+          -235.03387,
+          225.58876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23355,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          237.03084,
+          318.6177,
+          12.622888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4665928
+        ],
+        "scale": 0.96000004,
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23356,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          70.01594,
+          305.74908,
+          25.92314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.366593
+        ],
+        "scale": 1.2,
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23357,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          28.522526,
+          314.4784,
+          21.202208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8915927
+        ],
+        "scale": 0.96000004,
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23358,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          318.0666,
+          168.661,
+          131.234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23359,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          300.74872,
+          146.39484,
+          131.30145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23360,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          318.04257,
+          209.15382,
+          57.809914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.733185
+        ],
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23361,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          316.60468,
+          168.27792,
+          57.502132
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32499915
+        ],
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23362,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          319.17953,
+          188.93828,
+          57.502132
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.024999142
+        ],
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23363,
+        "id": "de_p_chest_02_fclothes3",
+        "temporary": true,
+        "translation": [
+          269.49866,
+          -82.402,
+          19.219057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.125
+        ],
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23364,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          52.64566,
+          -264.5333,
+          64.02164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23365,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          58.834213,
+          -257.97015,
+          63.998253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23366,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          57.262962,
+          -270.17526,
+          63.998253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "fanisea irano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23367,
+        "id": "light_de_paper_lantern_01_200",
+        "temporary": true,
+        "translation": [
+          10.237162,
+          142.16058,
+          190.19566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23368,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          8.6539755,
+          -141.96696,
+          190.19566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23369,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          10.175442,
+          141.01299,
+          241.4447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 23370,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          9.853314,
+          -143.38043,
+          241.4447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vos, Granja de Fanisea Irano",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          -57,
+          0,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          56,
+          162,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          189,
+          56,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          119,
+          -178,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          206,
+          198,
+          3
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYLQEAoBAAAAADAAAAAgAAAAEABAECAAAABgBTEQA4HJUPZJ5JrAEoAQ=="
+  }
+]

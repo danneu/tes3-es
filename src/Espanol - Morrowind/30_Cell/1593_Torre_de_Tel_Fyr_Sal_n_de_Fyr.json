@@ -1,0 +1,5719 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Torre de Tel Fyr, Salón de Fyr",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3350033,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        51,
+        34,
+        17,
+        0
+      ],
+      "fog_color": [
+        17,
+        30,
+        51,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 35210,
+        "id": "alfe fyr",
+        "temporary": false,
+        "translation": [
+          4395.0796,
+          3675.4707,
+          14873.039
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35211,
+        "id": "divayth fyr",
+        "temporary": false,
+        "translation": [
+          4133.921,
+          4895.6904,
+          14842.685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35212,
+        "id": "ex_t_door_02",
+        "temporary": false,
+        "translation": [
+          3846.0,
+          3920.0,
+          14392.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -264.0,
+            -872.0,
+            312.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Torre de Tel Fyr, Salón de Onyx"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35213,
+        "id": "active_de_r_bed_20",
+        "temporary": true,
+        "translation": [
+          4306.1997,
+          4562.657,
+          14350.94
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35214,
+        "id": "de_drawers_Divayth00",
+        "temporary": true,
+        "translation": [
+          4096.187,
+          4672.659,
+          14369.885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0074234
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35215,
+        "id": "de_p_table_01_pos1",
+        "temporary": true,
+        "translation": [
+          4232.706,
+          4690.424,
+          14350.623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35216,
+        "id": "light_de_candle_08",
+        "temporary": true,
+        "translation": [
+          4245.2114,
+          4677.9077,
+          14400.913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35217,
+        "id": "common_pants_02",
+        "temporary": true,
+        "translation": [
+          4231.697,
+          4520.752,
+          14371.955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1991885
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35218,
+        "id": "de_r_chest_01_pos",
+        "temporary": true,
+        "translation": [
+          4449.625,
+          4477.407,
+          14342.613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4992378
+        ],
+        "lock_level": 10,
+        "key": "key_divayth00",
+        "trap": "trap_health00"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35219,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          4096.958,
+          4668.426,
+          14417.303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.42586035
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35220,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          4142.476,
+          4698.404,
+          14417.39
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.42586035
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35221,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          4405.2075,
+          3436.2454,
+          14469.503
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35222,
+        "id": "bk_HomiliesOfBlessedAlmalexia",
+        "temporary": true,
+        "translation": [
+          3962.285,
+          3387.989,
+          14382.89
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4049901
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35223,
+        "id": "bk_BookDawnAndDusk",
+        "temporary": true,
+        "translation": [
+          3976.903,
+          3451.154,
+          14382.347
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269907
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35224,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          4399.1694,
+          3377.0984,
+          14480.624
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35225,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          4401.9033,
+          3367.6904,
+          14480.384
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35226,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          4394.5435,
+          3407.4045,
+          14455.122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35227,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          4400.6274,
+          3351.0464,
+          14422.851
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35228,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          4258.062,
+          3156.3687,
+          14469.385
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35229,
+        "id": "light_de_buglamp_01",
+        "temporary": true,
+        "translation": [
+          3918.8848,
+          3436.4563,
+          14393.341
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6853983
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35230,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          4136.759,
+          3149.0115,
+          14363.426
+        ],
+        "rotation": [
+          5.497787,
+          0.0,
+          3.1415927
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35231,
+        "id": "light_de_candle_04",
+        "temporary": true,
+        "translation": [
+          4400.7744,
+          3321.1375,
+          14470.938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35232,
+        "id": "light_logpile_177",
+        "temporary": true,
+        "translation": [
+          4963.8193,
+          3916.5447,
+          14360.169
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35233,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          4378.7007,
+          4209.285,
+          14454.806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35234,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          3938.1868,
+          4209.787,
+          14455.376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35235,
+        "id": "p_levitation_s",
+        "temporary": true,
+        "translation": [
+          3875.874,
+          4481.7974,
+          14466.632
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35236,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          3874.8105,
+          4367.056,
+          14421.333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35237,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          3862.5093,
+          4385.9067,
+          14418.454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35238,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          4251.27,
+          3150.2378,
+          14470.707
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35239,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          4245.1133,
+          3161.3538,
+          14468.148
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35240,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          4239.043,
+          3154.5627,
+          14468.671
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35241,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          4129.612,
+          3158.2156,
+          14427.727
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35242,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          4135.647,
+          3151.5896,
+          14426.562
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35243,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          4141.811,
+          3159.2366,
+          14423.89
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35244,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          4146.002,
+          3157.6206,
+          14377.748
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35245,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          4152.5137,
+          3154.4976,
+          14380.372
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35246,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          4158.777,
+          3152.1584,
+          14379.491
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35247,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          4165.1187,
+          3154.8296,
+          14378.112
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35248,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          4406.4844,
+          3356.9155,
+          14456.885
+        ],
+        "rotation": [
+          0.0,
+          5.883505,
+          1.5707964
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35249,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          4411.5254,
+          3444.6685,
+          14459.602
+        ],
+        "rotation": [
+          0.0,
+          5.883505,
+          1.5707964
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35250,
+        "id": "iron dagger",
+        "temporary": true,
+        "translation": [
+          4391.3726,
+          3407.2554,
+          14406.738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "divayth fyr",
+        "health_left": 400,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35251,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          4400.55,
+          3316.2378,
+          14373.779
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35252,
+        "id": "chest_small_02_gold_25",
+        "temporary": true,
+        "translation": [
+          4400.4385,
+          3326.3755,
+          14413.103
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "lock_level": 30,
+        "key": "key_divayth00",
+        "trap": "trap_shock00"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35253,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          4222.003,
+          3151.1729,
+          14368.665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.22,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35254,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          4406.7563,
+          3441.9155,
+          14413.855
+        ],
+        "rotation": [
+          0.0,
+          5.883505,
+          1.8709929
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35255,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          4405.473,
+          3359.6575,
+          14413.293
+        ],
+        "rotation": [
+          0.0,
+          5.883505,
+          1.5707964
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35256,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          4235.725,
+          3152.2368,
+          14458.543
+        ],
+        "rotation": [
+          0.0,
+          5.883505,
+          1.5707964
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35257,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          4149.842,
+          3152.0967,
+          14410.489
+        ],
+        "rotation": [
+          5.497787,
+          0.0,
+          3.1415927
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35258,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          3997.691,
+          4759.067,
+          14976.582
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35259,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          3993.052,
+          4765.404,
+          14971.437
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35260,
+        "id": "bk_BookOfLifeAndService",
+        "temporary": true,
+        "translation": [
+          4001.549,
+          4796.397,
+          14924.812
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35261,
+        "id": "bk_BookOfRestAndEndings",
+        "temporary": true,
+        "translation": [
+          3998.241,
+          4803.568,
+          14925.983
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35262,
+        "id": "bk_LegendaryScourge",
+        "temporary": true,
+        "translation": [
+          4311.8,
+          4839.842,
+          14968.212
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35263,
+        "id": "bk_PostingOfTheHunt",
+        "temporary": true,
+        "translation": [
+          4311.883,
+          4833.569,
+          14968.376
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35264,
+        "id": "bk_SamarStarloversJournal",
+        "temporary": true,
+        "translation": [
+          4301.237,
+          4827.176,
+          14967.71
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35265,
+        "id": "bk_SpiritOfTheDaedra",
+        "temporary": true,
+        "translation": [
+          4309.785,
+          4821.08,
+          14967.753
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35266,
+        "id": "bk_TalMarogKersResearches",
+        "temporary": true,
+        "translation": [
+          4116.436,
+          5029.584,
+          14893.209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6985
+        ],
+        "scale": 0.90000004,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35267,
+        "id": "bk_VagariesOfMagica",
+        "temporary": true,
+        "translation": [
+          4311.719,
+          4801.602,
+          14971.313
+        ],
+        "rotation": [
+          5.497787,
+          0.0,
+          6.2831855
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35268,
+        "id": "bk_WatersOfOblivion",
+        "temporary": true,
+        "translation": [
+          4309.219,
+          4789.517,
+          14909.767
+        ],
+        "rotation": [
+          6.2831855,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35269,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          4308.7383,
+          4887.745,
+          14955.313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35270,
+        "id": "bk_spiritofnirn",
+        "temporary": true,
+        "translation": [
+          4311.386,
+          4816.101,
+          14926.354
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35271,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          4306.593,
+          4835.893,
+          14881.29
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35272,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          4299.413,
+          4842.354,
+          14877.768
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35273,
+        "id": "bk_istunondescosmology",
+        "temporary": true,
+        "translation": [
+          4306.934,
+          4822.303,
+          14923.124
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35274,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          4001.255,
+          4780.28,
+          14878.638
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35275,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          4012.454,
+          4809.762,
+          14922.778
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35276,
+        "id": "bk_manyfacesmissinggod",
+        "temporary": true,
+        "translation": [
+          4008.065,
+          4863.726,
+          14877.361
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35277,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          4000.304,
+          4877.698,
+          14967.72
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35278,
+        "id": "bk_truenatureoforcs",
+        "temporary": true,
+        "translation": [
+          4000.77,
+          4871.642,
+          14970.982
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35279,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          3997.547,
+          4786.363,
+          14881.122
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35280,
+        "id": "bk_tamrielicreligions",
+        "temporary": true,
+        "translation": [
+          4001.793,
+          4857.389,
+          14877.382
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35281,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          4004.4495,
+          4891.7827,
+          14914.674
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.7853982
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35282,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          4319.764,
+          4847.3433,
+          14951.695
+        ],
+        "rotation": [
+          0.0,
+          5.4681163,
+          1.6126842
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35283,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          3993.372,
+          4776.214,
+          14952.945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35284,
+        "id": "misc_dwrv_goblet00",
+        "temporary": true,
+        "translation": [
+          3996.217,
+          4860.064,
+          14921.45
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35285,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          3989.641,
+          4885.362,
+          14956.509
+        ],
+        "rotation": [
+          0.0,
+          0.58468527,
+          4.612905
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35286,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          3995.203,
+          4819.45,
+          14911.661
+        ],
+        "rotation": [
+          0.0,
+          0.58468527,
+          4.612905
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35287,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          3989.113,
+          4786.43,
+          14911.027
+        ],
+        "rotation": [
+          0.0,
+          0.58468527,
+          4.612905
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35288,
+        "id": "misc_skull10",
+        "temporary": true,
+        "translation": [
+          4317.921,
+          4829.974,
+          14909.932
+        ],
+        "rotation": [
+          0.0,
+          5.4681163,
+          1.6126842
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35289,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          4305.076,
+          4858.508,
+          14914.615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1836276
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35290,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          4315.884,
+          4846.29,
+          14914.281
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35291,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          4301.567,
+          4806.8286,
+          14951.081
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35292,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          4310.082,
+          4888.408,
+          14909.462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35293,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          4309.818,
+          4814.928,
+          14863.912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35294,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          4312.392,
+          4775.614,
+          14861.886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4838243
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35295,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          4313.906,
+          4788.1,
+          14862.017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35296,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          4305.082,
+          4757.236,
+          14862.077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35297,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          4198.345,
+          5013.574,
+          14894.807
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35298,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          4218.363,
+          5036.555,
+          14902.953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8833575
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35299,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          4130.595,
+          5059.222,
+          14889.033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35300,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          4170.141,
+          5048.6787,
+          14888.37
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35301,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          4134.277,
+          5078.806,
+          14889.034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35302,
+        "id": "misc_dwrv_artifact00",
+        "temporary": true,
+        "translation": [
+          4180.966,
+          5079.88,
+          14895.126
+        ],
+        "rotation": [
+          5.497787,
+          1.5707964,
+          0.7853982
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35303,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          4159.754,
+          5031.525,
+          14888.6045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30019662
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35304,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          4149.35,
+          5051.353,
+          14888.843
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35305,
+        "id": "bk_HomiliesOfBlessedAlmalexia",
+        "temporary": true,
+        "translation": [
+          4162.4717,
+          4995.055,
+          14892.261
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3002703
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35306,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          3241.024,
+          3854.589,
+          15093.17
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35307,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          3246.268,
+          3904.003,
+          15092.528
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35308,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          3252.4248,
+          3949.2302,
+          15091.696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35309,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          3258.426,
+          3857.905,
+          15052.934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35310,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          3250.322,
+          3894.725,
+          15046.707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35311,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          3247.477,
+          3932.614,
+          15047.382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35312,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          3249.747,
+          3988.279,
+          15046.439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35313,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          3240.603,
+          3961.677,
+          15046.299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35314,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          3258.565,
+          3967.78,
+          15046.471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35315,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          3247.542,
+          3863.416,
+          15012.551
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35316,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          3241.691,
+          3920.497,
+          15000.385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35317,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          3240.29,
+          3904.574,
+          15000.688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35318,
+        "id": "misc_de_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          3258.618,
+          3906.396,
+          15000.653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35319,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          3245.827,
+          3948.612,
+          14999.365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35320,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          3256.089,
+          3937.997,
+          14999.567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35321,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3252.536,
+          3976.752,
+          15006.093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35322,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          3239.523,
+          3966.896,
+          15006.188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35323,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          4231.87,
+          3414.938,
+          14879.984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35324,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          4238.905,
+          3345.976,
+          14888.478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35325,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          4250.952,
+          3283.157,
+          14872.892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35326,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          4203.128,
+          3306.052,
+          14875.124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35327,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          4131.587,
+          3268.374,
+          14927.972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2007865
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35328,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          4159.739,
+          3250.997,
+          14863.972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35329,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          4088.099,
+          3283.094,
+          14863.972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099483766
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35330,
+        "id": "divayth_fyr_closet",
+        "temporary": true,
+        "translation": [
+          4844.509,
+          3917.871,
+          14910.501
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "lock_level": 100,
+        "key": "key_divayth_fyr",
+        "trap": "trap_health00"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35331,
+        "id": "key_divayth00",
+        "temporary": true,
+        "translation": [
+          4206.1196,
+          5002.188,
+          14888.563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.784021
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35332,
+        "id": "chest_small_divayth06",
+        "temporary": true,
+        "translation": [
+          3991.568,
+          4823.854,
+          14869.009
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "lock_level": 100,
+        "key": "key_divayth06",
+        "trap": "trap_fire00"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35333,
+        "id": "in_t_s_turret_03",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4688.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35334,
+        "id": "in_t_s_hallshaft_cap",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          3920.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35335,
+        "id": "in_t_s_hall_4way",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3920.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35336,
+        "id": "in_t_s_shaft_01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3920.0,
+          14576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35337,
+        "id": "in_t_s_shaft_vconnect",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3920.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35338,
+        "id": "in_t_s_hall_ramp_01",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          3920.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35339,
+        "id": "in_t_s_hall_small_corner",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          3664.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35340,
+        "id": "in_t_s_shaft_6way",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3920.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35341,
+        "id": "in_t_s_hall_small_corner",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          4176.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35342,
+        "id": "in_t_s_hall_small_corner",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          4176.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35343,
+        "id": "in_t_s_hall_small_corner",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          3664.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35344,
+        "id": "in_t_s_room_corner",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          4688.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35345,
+        "id": "in_t_s_room_side_01",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          4432.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35346,
+        "id": "in_t_s_room_side_01",
+        "temporary": true,
+        "translation": [
+          4415.9985,
+          4432.0005,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35347,
+        "id": "in_t_s_room_center",
+        "temporary": true,
+        "translation": [
+          4159.9985,
+          4432.002,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35348,
+        "id": "in_t_s_room_corner",
+        "temporary": true,
+        "translation": [
+          4415.9966,
+          4176.0015,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35349,
+        "id": "in_t_s_room_entry",
+        "temporary": true,
+        "translation": [
+          4159.9966,
+          4176.002,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35350,
+        "id": "in_t_s_room_corner",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          4688.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35351,
+        "id": "in_t_s_hall_4way",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          3920.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35352,
+        "id": "in_t_s_hall_4way",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3664.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35353,
+        "id": "in_t_s_hall_4way",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4176.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35354,
+        "id": "in_t_s_hall_4way",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          3920.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35355,
+        "id": "in_t_l_room_entry",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3920.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35356,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          3664.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35357,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          3152.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35358,
+        "id": "in_t_l_room_side",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          3408.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35359,
+        "id": "in_t_l_room_side",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          2896.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35360,
+        "id": "in_t_l_room_floor",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3408.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35361,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          3664.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35362,
+        "id": "in_t_l_room_corner",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          3152.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35363,
+        "id": "in_t_l_room_side",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3408.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35364,
+        "id": "in_t_l_room_ceiling",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3408.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35365,
+        "id": "in_t_s_hall_01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4432.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35366,
+        "id": "in_t_s_turret_02",
+        "temporary": true,
+        "translation": [
+          3392.0,
+          3920.0,
+          14960.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35367,
+        "id": "in_t_s_turret_02",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3920.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35368,
+        "id": "in_t_s_turret_02",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3408.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35369,
+        "id": "in_t_s_room_corner",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3664.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35370,
+        "id": "in_t_s_room_corner",
+        "temporary": true,
+        "translation": [
+          4927.9995,
+          3663.9995,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35371,
+        "id": "in_t_s_room_side_01",
+        "temporary": true,
+        "translation": [
+          4927.9995,
+          3919.9995,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35372,
+        "id": "in_t_s_room_entry",
+        "temporary": true,
+        "translation": [
+          4672.0005,
+          3920.0005,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35373,
+        "id": "in_t_s_room_corner",
+        "temporary": true,
+        "translation": [
+          4928.001,
+          4176.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707955
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35374,
+        "id": "in_t_s_room_corner",
+        "temporary": true,
+        "translation": [
+          4672.0015,
+          4176.001,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35375,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          3962.919,
+          3426.3518,
+          14350.926
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35376,
+        "id": "furn_de_ex_stool_01",
+        "temporary": true,
+        "translation": [
+          4034.5405,
+          3477.3066,
+          14341.951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35377,
+        "id": "furn_de_ex_stool_01",
+        "temporary": true,
+        "translation": [
+          3954.278,
+          3334.7932,
+          14342.086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35378,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          4183.9688,
+          3154.0247,
+          14395.545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35379,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          4400.99,
+          3379.6665,
+          14395.545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35380,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          4168.6665,
+          3352.3623,
+          14316.607
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05420475
+        ],
+        "scale": 1.7900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35381,
+        "id": "furn_de_cushion_round_02",
+        "temporary": true,
+        "translation": [
+          4724.9414,
+          3734.746,
+          14320.164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35382,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          4771.233,
+          3915.2874,
+          14319.271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35383,
+        "id": "furn_de_cushion_square_01",
+        "temporary": true,
+        "translation": [
+          4759.848,
+          3827.5327,
+          14323.357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35384,
+        "id": "furn_de_cushion_square_02",
+        "temporary": true,
+        "translation": [
+          4751.2197,
+          4113.155,
+          14321.535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35385,
+        "id": "furn_de_cushion_square_06",
+        "temporary": true,
+        "translation": [
+          4764.1226,
+          4036.9658,
+          14331.699
+        ],
+        "rotation": [
+          6.0831857,
+          0.1,
+          0.2999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35386,
+        "id": "furn_de_ex_stool_01",
+        "temporary": true,
+        "translation": [
+          4822.092,
+          3703.9355,
+          14338.375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35387,
+        "id": "furn_t_fireplace_01",
+        "temporary": true,
+        "translation": [
+          4965.8604,
+          3916.2756,
+          14333.564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35388,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          3876.3987,
+          4429.7905,
+          14395.545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35389,
+        "id": "furn_de_ex_stool_01",
+        "temporary": true,
+        "translation": [
+          4197.079,
+          4969.533,
+          14853.54
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35390,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          3249.3208,
+          3920.5862,
+          15034.551
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35391,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          4308.3896,
+          4828.5513,
+          14896.004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35392,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          4154.753,
+          4796.866,
+          14830.414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35393,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          3998.29,
+          4828.631,
+          14896.004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35394,
+        "id": "in_t_s_hallshaft_cap",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          3920.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35395,
+        "id": "in_t_s_hallshaft_cap",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3664.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35396,
+        "id": "in_t_s_hallshaft_cap",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4176.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35397,
+        "id": "in_t_s_hallshaft_cap",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3920.0,
+          14832.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35398,
+        "id": "furn_de_cushion_round_01",
+        "temporary": true,
+        "translation": [
+          4815.765,
+          3793.8179,
+          14323.746
+        ],
+        "rotation": [
+          6.1837015,
+          6.1837015,
+          3.1834805
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35399,
+        "id": "in_t_s_room_corner",
+        "temporary": true,
+        "translation": [
+          3903.997,
+          4176.0044,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35400,
+        "id": "in_t_s_room_side_01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4688.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35401,
+        "id": "in_t_s_hall_01",
+        "temporary": true,
+        "translation": [
+          4416.0,
+          3920.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35402,
+        "id": "in_t_s_hall_endcap_01",
+        "temporary": true,
+        "translation": [
+          3904.0,
+          3920.0,
+          14320.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35403,
+        "id": "in_t_housepod_djamb_exit",
+        "temporary": true,
+        "translation": [
+          3824.0,
+          3920.0,
+          14312.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35404,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3377.9688,
+          4711.5205,
+          15143.4795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35405,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          4080.1501,
+          3300.9597,
+          14924.651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.175
+        ],
+        "owner": "divayth fyr",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35406,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          3255.5786,
+          3988.3093,
+          15118.707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983185
+        ],
+        "owner": "divayth fyr",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35407,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          4775.2056,
+          3800.9268,
+          14969.11
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35408,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          4782.221,
+          4029.1084,
+          14968.03
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35409,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4051.5652,
+          4927.8315,
+          14867.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35410,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4282.3975,
+          4694.7026,
+          14867.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8833833
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35411,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          4169.862,
+          4426.7827,
+          14314.193
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.8900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35412,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4392.91,
+          4599.126,
+          14377.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483185
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35413,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          4349.485,
+          4646.5186,
+          14377.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.508185
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35414,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3948.395,
+          4613.921,
+          14355.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35415,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3992.209,
+          4638.71,
+          14355.254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35416,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          4161.882,
+          5036.1885,
+          14860.848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35417,
+        "id": "light_de_candle_01",
+        "temporary": true,
+        "translation": [
+          4187.7734,
+          5042.072,
+          14906.055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35418,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          4353.025,
+          3868.796,
+          14481.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35419,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          3957.7126,
+          3955.9353,
+          14483.814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35420,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          4002.152,
+          3235.2512,
+          14608.817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35421,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          4308.0273,
+          3418.1128,
+          14648.4795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35422,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          4099.6494,
+          3573.4211,
+          14648.4795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35423,
+        "id": "flora_bc_vine_01",
+        "temporary": true,
+        "translation": [
+          4882.3213,
+          4131.3896,
+          14550.668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35424,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          4718.5854,
+          3962.8613,
+          14478.841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35425,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          4084.6875,
+          4325.173,
+          14482.531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35426,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          4115.4873,
+          4602.8467,
+          14483.904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35427,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          4336.0825,
+          4358.1147,
+          14481.485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35428,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          4112.23,
+          4383.9795,
+          14990.046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35429,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          4403.114,
+          4018.18,
+          14985.481
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35430,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          3948.3354,
+          3741.9,
+          15006.687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35431,
+        "id": "de_r_chest_01_tel_fyr",
+        "temporary": true,
+        "translation": [
+          4025.467,
+          4678.168,
+          14854.613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269907
+        ],
+        "lock_level": 100,
+        "key": "key_divayth_fyr",
+        "trap": "trap_frost00"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35432,
+        "id": "in_t_crystal_02",
+        "temporary": true,
+        "translation": [
+          4233.7573,
+          5226.2925,
+          14934.913
+        ],
+        "rotation": [
+          0.0,
+          6.097787,
+          3.6561944
+        ],
+        "scale": 0.61
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35433,
+        "id": "in_t_crystal_02",
+        "temporary": true,
+        "translation": [
+          4137.4824,
+          5169.295,
+          14937.06
+        ],
+        "rotation": [
+          5.883186,
+          1.4901161e-08,
+          1.8831894
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35434,
+        "id": "in_t_crystal_02",
+        "temporary": true,
+        "translation": [
+          4098.714,
+          5225.2744,
+          14988.518
+        ],
+        "rotation": [
+          0.0,
+          0.3,
+          1.1000001
+        ],
+        "scale": 0.68
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35435,
+        "id": "blue_256_pulse",
+        "temporary": true,
+        "translation": [
+          4115.9,
+          5173.6963,
+          15099.976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35436,
+        "id": "Sound_Crystal_Chime",
+        "temporary": true,
+        "translation": [
+          4147.2646,
+          5200.4795,
+          14944.156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35437,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          4160.4355,
+          3922.247,
+          15147.885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35438,
+        "id": "light_com_candle_07_157",
+        "temporary": true,
+        "translation": [
+          3999.6838,
+          4831.7607,
+          14971.797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35439,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          3999.7288,
+          4759.781,
+          14912.934
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          0.1707963
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35440,
+        "id": "ingred_6th_corprusmeat_01",
+        "temporary": true,
+        "translation": [
+          4002.3264,
+          4753.25,
+          14915.992
+        ],
+        "rotation": [
+          5.983186,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35441,
+        "id": "ingred_6th_corprusmeat_03",
+        "temporary": true,
+        "translation": [
+          4001.0024,
+          4760.9995,
+          14915.135
+        ],
+        "rotation": [
+          0.30000085,
+          4.8831863,
+          0.0
+        ],
+        "scale": 1.2900001,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35442,
+        "id": "ingred_6th_corprusmeat_02",
+        "temporary": true,
+        "translation": [
+          3996.247,
+          4765.5015,
+          14915.139
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35443,
+        "id": "light_com_candle_07_157",
+        "temporary": true,
+        "translation": [
+          4308.9893,
+          4886.9204,
+          14881.675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35444,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          4890.28,
+          3947.4722,
+          15479.413
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35445,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          4269.5835,
+          3214.9104,
+          15520.144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35446,
+        "id": "Sound_Cave_Wind00",
+        "temporary": true,
+        "translation": [
+          3212.7454,
+          3936.3857,
+          15646.696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35447,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4806.964,
+          3720.9387,
+          14336.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35448,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          4796.4106,
+          3712.2026,
+          14335.67
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35449,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          4822.7817,
+          3700.4758,
+          14366.447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35450,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          4821.7773,
+          3704.7131,
+          14362.21
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3000001,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35451,
+        "id": "ingred_comberry_01",
+        "temporary": true,
+        "translation": [
+          4820.478,
+          3708.6616,
+          14362.435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35452,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          4795.3345,
+          3690.6853,
+          14329.4
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35453,
+        "id": "BookSkill_Alteration5",
+        "temporary": true,
+        "translation": [
+          4785.7866,
+          3675.714,
+          14321.669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "scale": 0.74,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35454,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          4056.3691,
+          4670.3027,
+          14437.219
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35455,
+        "id": "p_levitation_s",
+        "temporary": true,
+        "translation": [
+          3881.7695,
+          4500.1777,
+          14466.737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35456,
+        "id": "p_invisibility_s",
+        "temporary": true,
+        "translation": [
+          3876.8086,
+          4442.4287,
+          14465.792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3000005
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35457,
+        "id": "p_invisibility_s",
+        "temporary": true,
+        "translation": [
+          3875.2153,
+          4455.904,
+          14466.144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35458,
+        "id": "apparatus_j_alembic_01",
+        "temporary": true,
+        "translation": [
+          3873.595,
+          4390.3213,
+          14450.892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35459,
+        "id": "apparatus_j_mortar_01",
+        "temporary": true,
+        "translation": [
+          3871.6604,
+          4411.337,
+          14407.097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35460,
+        "id": "apparatus_a_spipe_01",
+        "temporary": true,
+        "translation": [
+          3873.0854,
+          4497.8364,
+          14406.521
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831862
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35461,
+        "id": "apparatus_j_calcinator_01",
+        "temporary": true,
+        "translation": [
+          3878.809,
+          4365.929,
+          14360.681
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383186
+        ],
+        "scale": 0.90000004,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35462,
+        "id": "apparatus_j_retort_01",
+        "temporary": true,
+        "translation": [
+          3874.704,
+          4406.4194,
+          14361.325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35463,
+        "id": "potion_skooma_01",
+        "temporary": true,
+        "translation": [
+          3865.0115,
+          4486.0986,
+          14416.002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35464,
+        "id": "potion_skooma_01",
+        "temporary": true,
+        "translation": [
+          3869.394,
+          4476.2446,
+          14415.898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35465,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          3874.2373,
+          4446.8364,
+          14427.266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35466,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3876.5793,
+          4486.832,
+          14362.619
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000004
+        ],
+        "scale": 1.6500001,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35467,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          3876.8162,
+          4447.8423,
+          14362.271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "scale": 1.6500001,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35468,
+        "id": "ingred_corprus_weepings_01",
+        "temporary": true,
+        "translation": [
+          3876.1824,
+          4487.251,
+          14362.643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35469,
+        "id": "ingred_corprus_weepings_01",
+        "temporary": true,
+        "translation": [
+          3877.6357,
+          4448.1274,
+          14362.751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35470,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          4837.2383,
+          4109.4204,
+          14328.939
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "owner": "divayth fyr",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35471,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          4811.8164,
+          4139.4873,
+          14328.939
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "owner": "divayth fyr",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35472,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4784.2993,
+          3720.4402,
+          14326.584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831857
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35473,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4828.6216,
+          4148.8003,
+          14326.584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583185
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35474,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          4830.701,
+          4136.4194,
+          14326.584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831857
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35475,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          4847.6426,
+          4138.6206,
+          14336.901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35476,
+        "id": "Light_Com_Candle_11",
+        "temporary": true,
+        "translation": [
+          4129.462,
+          3156.34,
+          14472.362
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35477,
+        "id": "probe_bent",
+        "temporary": true,
+        "translation": [
+          4402.11,
+          3399.957,
+          14406.098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "divayth fyr",
+        "health_left": 5,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35478,
+        "id": "probe_journeyman_01",
+        "temporary": true,
+        "translation": [
+          4395.7925,
+          3391.1436,
+          14406.3
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35479,
+        "id": "Misc_SoulGem_Grand",
+        "temporary": true,
+        "translation": [
+          4394.956,
+          3373.4854,
+          14407.493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35480,
+        "id": "Misc_SoulGem_Grand",
+        "temporary": true,
+        "translation": [
+          4385.996,
+          3380.8164,
+          14407.493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35481,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          4404.2744,
+          3377.7388,
+          14411.3545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35482,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          4388.5347,
+          3425.247,
+          14408.397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35483,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          4403.939,
+          3426.3044,
+          14407.827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35484,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          4397.9253,
+          3433.1367,
+          14407.827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35485,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          4396.6777,
+          3336.1453,
+          14373.779
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35486,
+        "id": "p_restore_fatigue_s",
+        "temporary": true,
+        "translation": [
+          4401.5884,
+          3359.3008,
+          14375.478
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35487,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          4397.193,
+          3419.0164,
+          14383.242
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999992
+        ],
+        "scale": 1.22,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35488,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          4397.193,
+          3419.0164,
+          14370.204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831844
+        ],
+        "scale": 1.22,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35489,
+        "id": "misc_lw_platter",
+        "temporary": true,
+        "translation": [
+          4218.2354,
+          3155.357,
+          14408.595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.82000005,
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35490,
+        "id": "misc_lw_cup",
+        "temporary": true,
+        "translation": [
+          4222.1235,
+          3152.6436,
+          14416.321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35491,
+        "id": "misc_lw_cup",
+        "temporary": true,
+        "translation": [
+          4238.5996,
+          3162.7356,
+          14416.321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35492,
+        "id": "misc_lw_flask",
+        "temporary": true,
+        "translation": [
+          4201.1836,
+          3157.7095,
+          14419.489
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "divayth fyr",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35493,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          4183.6963,
+          3155.5774,
+          14451.137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35494,
+        "id": "flora_bc_fern_04",
+        "temporary": true,
+        "translation": [
+          4183.6265,
+          3153.6677,
+          14485.273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35495,
+        "id": "light_de_paper_lantern_04_177",
+        "temporary": true,
+        "translation": [
+          4499.6284,
+          3067.3965,
+          14494.453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269917
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35496,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4499.5356,
+          3067.9517,
+          14538.025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269917
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35497,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3817.2915,
+          3065.987,
+          14538.025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35498,
+        "id": "light_de_paper_lantern_04_177",
+        "temporary": true,
+        "translation": [
+          3816.7363,
+          3065.894,
+          14494.453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35499,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          3934.2317,
+          3916.205,
+          14538.779
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415937
+        ],
+        "scale": 0.58000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35500,
+        "id": "light_de_paper_lantern_01_200",
+        "temporary": true,
+        "translation": [
+          3934.6897,
+          3915.878,
+          14495.207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415937
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35501,
+        "id": "light_de_paper_lantern_01",
+        "temporary": true,
+        "translation": [
+          4162.337,
+          3919.3823,
+          15068.274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415937
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35502,
+        "id": "in_t_root_wrap_01",
+        "temporary": true,
+        "translation": [
+          4181.6245,
+          5167.7896,
+          14791.36
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35503,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          4095.028,
+          4982.2876,
+          14808.334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35504,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          4045.321,
+          5096.73,
+          14796.557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.50000066
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35505,
+        "id": "Flora_tree_AC_04",
+        "temporary": true,
+        "translation": [
+          4009.001,
+          5045.1426,
+          14997.953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "scale": 0.66
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35506,
+        "id": "Flora_tree_AC_04",
+        "temporary": true,
+        "translation": [
+          4260.3213,
+          5075.5366,
+          14935.713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4999998
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35507,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          3324.2197,
+          3920.2368,
+          14960.582
+        ],
+        "rotation": [
+          6.2482786,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 35508,
+        "id": "index_indo",
+        "temporary": true,
+        "translation": [
+          4190.6816,
+          5028.4087,
+          14889.852
+        ],
+        "rotation": [
+          0.0,
+          4.783187,
+          1.4901161e-08
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Torre de Tel Fyr, Salón de Fyr",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 37
+    },
+    "points": [
+      {
+        "location": [
+          3571,
+          3917,
+          14950
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3888,
+          3660,
+          14850
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3882,
+          3910,
+          14842
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3888,
+          4166,
+          14850
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3972,
+          3924,
+          14330
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4004,
+          4256,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3988,
+          4460,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4146,
+          3368,
+          14832
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4081,
+          3293,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4096,
+          3584,
+          14320
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4157,
+          3652,
+          14842
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4162,
+          4232,
+          14324
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4092,
+          4570,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4266,
+          3282,
+          14324
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4258,
+          3549,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4162,
+          3688,
+          14330
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4164,
+          3922,
+          14330
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4156,
+          4098,
+          14338
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4160,
+          4188,
+          14842
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4176,
+          4680,
+          14844
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4076,
+          4795,
+          14836
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4304,
+          4296,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4418,
+          3655,
+          14850
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4422,
+          3926,
+          14842
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4428,
+          4180,
+          14850
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4618,
+          3928,
+          14330
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4751,
+          3926,
+          14832
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4827,
+          3926,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3351,
+          3916,
+          14960
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4223,
+          4850,
+          14833
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4133,
+          4906,
+          14832
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3942,
+          3636,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4388,
+          3175,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3944,
+          3203,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4392,
+          3623,
+          14320
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4171,
+          3434,
+          14322
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4125,
+          4374,
+          14322
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      }
+    ],
+    "connections": "KLUv/QBYBQUAwkgTGECTywHDMAzDMDBvcWiIs7dRUlwvLLZtp5fesNeiafEHUiCc441Hhie+3AR4kjsQ6YXDBVePO39vnzxywgdnmgdOObv7c2hdMWd8eSUhICBC5ZD2K7LsO99HhpcRm01ijMCEuY0nQnLvzXqY2T/Lp3zHGT6JPfMZlm/JN5XZSZbL8j2NbiJxKd+exJaAw6yH5JNzfr085uXDWs/KFw=="
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        4,
+        -15
+      ]
+    },
+    "region": "Ascadian Isles Region",
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 225397,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          35112.15,
+          -119703.93,
+          386.29
+        ],
+        "rotation": [
+          0.31066862,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            3835.192,
+            4079.498,
+            -1193.6096
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Naufragio Inexcrutado, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 225398,
+        "id": "Ex_DE_ship_cabindoor",
+        "temporary": false,
+        "translation": [
+          36090.832,
+          -119573.96,
+          393.10693
+        ],
+        "rotation": [
+          0.31066862,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            4077.9233,
+            4173.2563,
+            15423.949
+          ],
+          "rotation": [
+            0.5934119,
+            0.0,
+            1.7453293
+          ],
+          "cell": "Naufragio Inexcrutado, Camarote"
+        }
+      }
+    ]
+  }
+]

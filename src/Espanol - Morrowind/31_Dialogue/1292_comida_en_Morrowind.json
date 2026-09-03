@@ -1,0 +1,319 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "comida en Morrowind",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14890311583243729807",
+    "prev_id": "",
+    "next_id": "27160263883117422496",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las bebidas más populares son el mazte (una cerveza local elaborada a partir del arroz salado fermentado) y el sujamma (un potente y amargo licor).",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "; savant; bard; trader; publican; merchant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27160263883117422496",
+    "prev_id": "14890311583243729807",
+    "next_id": "13223185362452423784",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las fuentes más populares de proteínas son el huevo de kwama y la carne del guar domesticado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "; savant; bard; trader; publican; merchant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13223185362452423784",
+    "prev_id": "27160263883117422496",
+    "next_id": "4734257068643390",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La verdeamarga (un limo de crecimiento rápido activado por la lluvia) es segura y nutritiva cuando se cuece, aunque altamente tóxica cuando se come cruda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": "; savant; bard; trader; publican; merchant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4734257068643390",
+    "prev_id": "13223185362452423784",
+    "next_id": "185191974023944053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El palma-lo (una sabrosa y suculenta hoja comestible) es un vegetal disponible todo el año, comido cocinado o crudo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": "; savant; bard; trader; publican; merchant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185191974023944053",
+    "prev_id": "4734257068643390",
+    "next_id": "16275115253170826106",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La base es el grano de arroz salado, normalmente comido en forma de guisado mezclado con barrena (una comida similar al queso hecha a partir de escarabajos domesticados).",
+    "filters": [],
+    "script_text": "; savant; bard; trader; publican; merchant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16275115253170826106",
+    "prev_id": "185191974023944053",
+    "next_id": "270496282224228212",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las fuentes más populares de proteínas son el huevo de kwama y la carne del guar domesticado. Las bebidas más populares son el mazte (una cerveza local elaborada a partir del arroz salado fermentado) y el sujamma (un potente y amargo licor).",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; savant; bard; trader; publican; merchant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "270496282224228212",
+    "prev_id": "16275115253170826106",
+    "next_id": "382422720991225213",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La base es el grano de arroz salado, normalmente comido en forma de guisado mezclado con barrena (una comida similar al queso hecha a partir de escarabajos domesticados). El Palma-lo (una dura y suculenta hoja verde comestible) es un vegetal disponible todo el año, comido cocido o crudo, y la verdeamarga (un limo de rápido crecimiento accionado por la lluvia) es segura y nutritiva cuando se cuece, aunque altamente tóxica si se come cruda.",
+    "filters": [],
+    "script_text": "; savant; bard; trader; publican; merchant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "382422720991225213",
+    "prev_id": "270496282224228212",
+    "next_id": "923430903731927306",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las fuentes más populares de proteínas son el huevo de kwama y la carne del guar domesticado. Las bebidas más populares son el mazte (una cerveza local elaborada a partir del arroz salado fermentado) y el sujamma (un potente y amargo licor).",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; trader; publican; merchant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "923430903731927306",
+    "prev_id": "382422720991225213",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La base es el grano de arroz salado, normalmente comido en forma de guisado mezclado con barrena (una comida similar al queso hecha a partir de escarabajos domesticados). El Palma-lo (una dura y suculenta hoja verde comestible) es un vegetal disponible todo el año, comido cocido o crudo, y la verdeamarga (un limo de rápido crecimiento accionado por la lluvia) es segura y nutritiva cuando se cuece, aunque altamente tóxica si se come cruda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; savant; bard; trader; publican; merchant; \r\nChoice \"Continúa.\" 1"
+  }
+]

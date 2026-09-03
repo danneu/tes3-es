@@ -1,0 +1,1128 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Balmora, Casa de Hecerinde",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 116894,
+        "id": "hecerinde",
+        "temporary": false,
+        "translation": [
+          -195.49008,
+          302.93176,
+          11.919603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116895,
+        "id": "in_hlaalu_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          64.0,
+          -64.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -18040.855,
+            -13255.999,
+            299.5029
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116896,
+        "id": "light_de_lamp_03",
+        "temporary": true,
+        "translation": [
+          -256.8529,
+          384.3116,
+          141.81612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116897,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          80.15784,
+          338.00424,
+          75.38873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8749998
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116898,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          12.611636,
+          365.35858,
+          68.05109
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116899,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          69.6424,
+          315.46213,
+          68.13304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116900,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          34.361126,
+          363.57416,
+          77.16002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4500002
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116901,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          57.083,
+          301.954,
+          61.334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1836276
+        ],
+        "scale": 1.4000001,
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116902,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          7.276857,
+          340.2884,
+          61.575825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.825
+        ],
+        "scale": 1.44,
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116903,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          161.03773,
+          42.49523,
+          146.39085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116904,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          157.7246,
+          63.424873,
+          148.41519
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116905,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          150.79037,
+          96.90275,
+          147.44102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.60000014
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116906,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          166.3203,
+          84.79298,
+          147.44102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116907,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          150.76224,
+          81.33988,
+          147.44102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116908,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          167.06487,
+          97.28788,
+          147.44102
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116909,
+        "id": "light_de_candle_11_64",
+        "temporary": true,
+        "translation": [
+          62.900734,
+          380.269,
+          65.78285
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hecerinde",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116910,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -159.00278,
+          385.4397,
+          24.831633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116911,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -160.16025,
+          384.61,
+          12.480686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116912,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -216.61163,
+          385.94415,
+          32.702
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.525
+        ],
+        "scale": 1.1500001,
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116913,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -263.3445,
+          335.44678,
+          28.656502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7250013
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116914,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -143.44797,
+          352.165,
+          22.659613
+        ],
+        "rotation": [
+          0.8,
+          0.40000004,
+          4.3123894
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116915,
+        "id": "active_de_p_bed_11",
+        "temporary": true,
+        "translation": [
+          -220.15991,
+          88.28169,
+          36.641365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "hecerinde",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116916,
+        "id": "in_hlaalu_room_door2",
+        "temporary": true,
+        "translation": [
+          64.0,
+          64.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116917,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          320.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116918,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          64.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116919,
+        "id": "in_hlaalu_room_corner",
+        "temporary": true,
+        "translation": [
+          64.0,
+          320.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116920,
+        "id": "in_hlaalu_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -64.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116921,
+        "id": "furn_de_rug_01",
+        "temporary": true,
+        "translation": [
+          56.076942,
+          41.66322,
+          7.1921873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116922,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          47.727257,
+          340.6983,
+          33.638016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116923,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          106.28883,
+          310.20013,
+          37.972637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3977876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116924,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -7.1361337,
+          362.63474,
+          37.97269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0977874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116925,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          163.60686,
+          80.730415,
+          120.813354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116926,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -53.405666,
+          142.94948,
+          135.53366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116927,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          -53.405666,
+          37.763588,
+          135.53366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116928,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -222.25,
+          15.331,
+          62.968
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.2,
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116929,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -566.4073,
+          50.539104,
+          84.92001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116930,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          56.663734,
+          344.96442,
+          77.16002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116931,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          39.962757,
+          354.1833,
+          77.16002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1500001
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116932,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -93.75147,
+          304.23108,
+          3.1108518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116933,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          -217.873,
+          223.794,
+          22.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0997047
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116934,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -198.5285,
+          220.67368,
+          38.350628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4750001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116935,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -192.8119,
+          218.56114,
+          38.350628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.15
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116936,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -189.59248,
+          223.23254,
+          38.350628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.75
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116937,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -188.53484,
+          234.82748,
+          38.327248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9499996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116938,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -194.67188,
+          224.00415,
+          38.327248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.325
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116939,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -190.1001,
+          229.24965,
+          38.327248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.95
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116940,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -194.93237,
+          229.09738,
+          38.327248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.95
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116941,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -203.51683,
+          219.26959,
+          41.66873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.95
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116942,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -232.62752,
+          220.26447,
+          51.41628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116943,
+        "id": "ex_hlaalu_win_01",
+        "temporary": true,
+        "translation": [
+          -129.79395,
+          -53.950924,
+          105.22856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.15
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116944,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -214.448,
+          217.318,
+          51.41628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4241886
+        ],
+        "owner": "hecerinde",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116945,
+        "id": "light_de_candle_11",
+        "temporary": true,
+        "translation": [
+          165.55206,
+          121.72397,
+          134.6116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hecerinde",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116946,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -301.4843,
+          69.98019,
+          234.18326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116947,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          173.00298,
+          320.8846,
+          234.18326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116948,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          55.88625,
+          430.8046,
+          234.18326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116949,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -190.34242,
+          430.8046,
+          234.18326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116950,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -301.4843,
+          313.07202,
+          234.18326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116951,
+        "id": "light_de_paper_lantern_177",
+        "temporary": true,
+        "translation": [
+          -207.18573,
+          11.5633545,
+          177.0142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 116952,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -206.00623,
+          10.503224,
+          234.46411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831846
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Balmora, Casa de Hecerinde",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          58,
+          14,
+          8
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          48,
+          213,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -114,
+          272,
+          5
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYoQAABAAAAAEAAAAAAAAAAgAAAAEAAAA="
+  }
+]

@@ -1,0 +1,1017 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Ahemmusa, Yurt de Lanabi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 146224,
+        "id": "lanabi",
+        "temporary": false,
+        "translation": [
+          121.58635,
+          646.4499,
+          -252.89511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.616812
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146225,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          26.702,
+          504.809,
+          -141.126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            95482.125,
+            135259.73,
+            1037.536
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.883505
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146226,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -141.71552,
+          520.6428,
+          -193.42342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146227,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          21.315178,
+          707.97595,
+          -243.19989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146228,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          215.58075,
+          401.6367,
+          -217.65385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146229,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          194.34018,
+          351.03946,
+          -216.91502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146230,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -89.227036,
+          317.0697,
+          -236.72525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999996
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146231,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          109.67944,
+          289.47205,
+          -241.76942
+        ],
+        "rotation": [
+          1.3000005,
+          5.083186,
+          5.1831856
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146232,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -89.86636,
+          319.41614,
+          -245.61305
+        ],
+        "rotation": [
+          0.0,
+          6.1831856,
+          3.5831869
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146233,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          74.988045,
+          276.5054,
+          -227.25203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146234,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -154.7315,
+          505.42065,
+          -197.20174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831875
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146235,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -160.97272,
+          502.85678,
+          -196.25067
+        ],
+        "rotation": [
+          0.0,
+          6.083185,
+          5.4831862
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146236,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          -153.19095,
+          422.35126,
+          -210.04784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146237,
+        "id": "urn_05",
+        "temporary": true,
+        "translation": [
+          -133.79807,
+          372.4141,
+          -196.80972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.399999
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146238,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          156.39462,
+          332.4534,
+          -229.08788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831864
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146239,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          239.00015,
+          458.31094,
+          -224.55052
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000014
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146240,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          238.76492,
+          459.97845,
+          -234.93912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.000001
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146241,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          236.76935,
+          461.61078,
+          -246.02846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7999988
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146242,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          238.66277,
+          542.10284,
+          -234.12163
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5000005
+        ],
+        "scale": 1.1500001,
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146243,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          239.679,
+          539.2226,
+          -245.21388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000006
+        ],
+        "scale": 1.1500001,
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146244,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          26.19585,
+          503.39896,
+          -217.2159
+        ],
+        "rotation": [
+          5.983186,
+          1.0000001,
+          2.983186
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146245,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -136.20273,
+          497.63007,
+          -198.82202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146246,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -71.50104,
+          726.021,
+          -247.46074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146247,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -90.408325,
+          318.99988,
+          -225.51842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483185
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146248,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -32.490433,
+          287.2699,
+          -233.85043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1999998
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146249,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -150.85178,
+          634.0167,
+          -217.75735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831876
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146250,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -144.68433,
+          589.4601,
+          -193.08797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146251,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -141.44427,
+          559.80115,
+          -198.515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146252,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -175.7707,
+          572.55396,
+          -198.26778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146253,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -162.34718,
+          531.3804,
+          -181.35878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146254,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -77.045746,
+          702.458,
+          -233.58298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146255,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -181.21959,
+          512.9784,
+          -195.92114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146256,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          231.53714,
+          601.17004,
+          -229.10738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "lanabi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146257,
+        "id": "light_ashl_lantern_01",
+        "temporary": true,
+        "translation": [
+          21.920172,
+          391.33282,
+          -85.60049
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146258,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          26.701935,
+          504.80972,
+          -141.126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146259,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          30.33864,
+          510.85013,
+          -189.63763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146260,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -151.43088,
+          634.3956,
+          -236.27238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80000037
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146261,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -156.30052,
+          545.21936,
+          -230.24467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146262,
+        "id": "furn_ashl_bugbowl_01",
+        "temporary": true,
+        "translation": [
+          -120.59921,
+          676.8884,
+          -216.76067
+        ],
+        "rotation": [
+          2.0000002,
+          0.6000005,
+          4.8831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146263,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          19.125748,
+          503.51685,
+          -208.81104
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146264,
+        "id": "furn_ashl_bugbowl_03",
+        "temporary": true,
+        "translation": [
+          184.08986,
+          644.75793,
+          -243.22919
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146265,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -171.60802,
+          475.57303,
+          -234.25288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000036
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146266,
+        "id": "in_ashl_tent_banner_16",
+        "temporary": true,
+        "translation": [
+          132.72066,
+          305.96725,
+          -148.29546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146267,
+        "id": "in_ashl_tent_banner_07",
+        "temporary": true,
+        "translation": [
+          -89.02095,
+          309.51053,
+          -149.1031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146268,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          225.55453,
+          509.21652,
+          -163.19261
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146269,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -174.41647,
+          507.37177,
+          -163.19522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146270,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          22.947767,
+          701.09033,
+          -163.19261
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146271,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -376.20764,
+          237.1855,
+          -174.39093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146272,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -166.41493,
+          544.869,
+          -198.78722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831855
+        ],
+        "owner": "lanabi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146273,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -172.74947,
+          548.00964,
+          -198.55438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "lanabi",
+        "health_left": 0,
+        "object_count": 5
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Ahemmusa, Yurt de Lanabi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          58,
+          367,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          161,
+          543,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          84,
+          632,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -62,
+          612,
+          -250
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -83,
+          438,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          136,
+          440,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYNQEAwAwAAAAEAAAABQAAAAIBAAAAAwQAAQAAAAUAIAAEgBt4ZtaWlS8="
+  }
+]

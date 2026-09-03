@@ -1,0 +1,151 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "cultura Ashlander",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53223680486018352",
+    "prev_id": "",
+    "next_id": "6348107772987417634",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Velothianos son un pueblo de origen Ashlander que ha abandonado la vida nómada y se ha asentado entre los nativos Dunmer; los Velothianos sufren el desprecio de sus primos Ashlander al considerarles éstos últimos débiles y blandos, mientras que los Dunmer miran por encima del hombro a los Velothianos y los consideran una subclase social insignificante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6348107772987417634",
+    "prev_id": "53223680486018352",
+    "next_id": "19798224382802323596",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura Ashlander es una anacrónica superviviente de la cultura tribal de adoración a los antepasados que evolucionó a la teocrática cultura de Gran Casa de los nativos Dunmer. Los Ashlanders perversamente prefieren la depauperada cultura física y la economía de subsistencia del nómada pastor-cazador de las Ashland, y su adoración a los antepasados es chamanística y primitiva según los patrones Dunmer e Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; \r\nChoice \"Continúa\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19798224382802323596",
+    "prev_id": "6348107772987417634",
+    "next_id": "23983626138753395",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Velothianos son un pueblo de origen Ashlander que ha abandonado la vida nómada y se ha asentado entre los nativos Dunmer; los Velothianos sufren el desprecio de sus primos Ashlander al considerarles éstos últimos débiles y blandos, mientras que los Dunmer miran por encima del hombro a los Velothianos y los consideran una subclase social insignificante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23983626138753395",
+    "prev_id": "19798224382802323596",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura Ashlander es una anacrónica superviviente de la cultura tribal de adoración a los antepasados que evolucionó a la teocrática cultura de Gran Casa de los nativos Dunmer. Los Ashlanders perversamente prefieren la depauperada cultura física y la economía de subsistencia del nómada pastor-cazador de las Ashland, y su adoración a los antepasados es chamanística y primitiva según los patrones Dunmer e Imperial.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant; \r\nChoice \"Continúa\" 1"
+  }
+]

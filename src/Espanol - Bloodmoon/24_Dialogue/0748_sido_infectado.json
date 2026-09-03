@@ -1,0 +1,489 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "sido infectado",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18440223781340522507",
+    "prev_id": "",
+    "next_id": "18071325481132419998",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hablemos más de eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18071325481132419998",
+    "prev_id": "18440223781340522507",
+    "next_id": "147810004115789668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has eliminado la maldición! Ya no ensombrece tu alma. Debes de ser fuerte, mi amigo, para haber hecho una cosa así. No quiero ni imaginar los horrores que has visto durante tus días con la bestia. Eres una vez más parte de los Skaal. De hecho, los Skaal te llaman Blodskaal, camarada de sangre para nuestra gente. Se te proporcionará un hogar aquí, la antigua residencia de Rigmor Mediamano, en la que podrás descansar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_FrostGiant2",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "147810004115789668",
+    "prev_id": "18071325481132419998",
+    "next_id": "4063266311874511427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has eliminado la maldición! Ya no ensombrece tu alma. Debes de ser fuerte, mi amigo, para haber hecho una cosa así. No quiero ni imaginar los horrores que has visto durante tus días con la bestia. Eres una vez más parte de los Skaal. De hecho, los Skaal te llaman Blodskaal, camarada de sangre para nuestra gente. Se te proporcionará un hogar aquí, la antigua residencia de Rigmor Mediamano, en la que podrás descansar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt2",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4063266311874511427",
+    "prev_id": "147810004115789668",
+    "next_id": "21145196202606520375",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has eliminado la maldición! Ya no ensombrece tu alma. Debes de ser fuerte, mi amigo, para haber hecho una cosa así. No quiero ni imaginar los horrores que has visto durante tus días con la bestia. Eres una vez más parte de los Skaal. De hecho, los Skaal te llaman Blodskaal, camarada de sangre para nuestra gente. Se te proporcionará un hogar aquí, la antigua residencia de Rigmor Mediamano, en la que podrás descansar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Ceremony2",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21145196202606520375",
+    "prev_id": "4063266311874511427",
+    "next_id": "2943417785417314658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has eliminado la maldición! Ya no ensombrece tu alma. Debes de ser fuerte, mi amigo, para haber hecho una cosa así. No quiero ni imaginar los horrores que has visto durante tus días con la bestia. Eres una vez más parte de los Skaal. De hecho, los Skaal te llaman Blodskaal, camarada de sangre para nuestra gente. Se te proporcionará un hogar aquí, la antigua residencia de Rigmor Mediamano, en la que podrás descansar. Ahora debemos hablar del Ristaag, una importante ceremonia Skaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2943417785417314658",
+    "prev_id": "21145196202606520375",
+    "next_id": "267401351120089973",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has vivido demasiado tiempo con esta enfermedad, forastero. Pero ya no la siento en tí, siento algo más oscuro incluso. Hasta que no te deshagas de esta maldición no se te dará la bienvenida entre los Skaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 95\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "267401351120089973",
+    "prev_id": "2943417785417314658",
+    "next_id": "23353290681108016352",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahhhh... ya no siento la infección en tí. Me alegro por tí, y por los Skaal también. Has demostrado ser una persona de valor para esta comunidad. Has sido leal con nuestra gente, y los Skaal te llaman Blodskaal, camarada de sangre para nuestra gente. Se te proporcionará un hogar aquí, la antigua residencia de Rigmor Mediamano, en la que podrás descansar. También se ha decidido que tomes parte en el Ristaag, una importante ceremonia Skaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "hasdisease",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "NotEqual",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23353290681108016352",
+    "prev_id": "267401351120089973",
+    "next_id": "48049452924131351",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor, mi amigo. Cura la enfermedad. Los Skaal sólo deseamos lo mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "hasdisease",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "48049452924131351",
+    "prev_id": "23353290681108016352",
+    "next_id": "31293133642577323590",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En tres días, la víctima se convierte en hombre lobo. Pero durante esos tres días un simple conjuro de Curar Enfermedad detendrá la infección. Espera... te has deshecho de la infección. ¡Gracias al Creador! Has sido leal con nuestra gente, y los Skaal te llaman Blodskaal, camarada de sangre para nuestra gente. Se te proporcionará un hogar aquí, la antigua residencia de Rigmor Mediamano, en la que podrás descansar. También se ha decidido que tomes parte en el Ristaag, una importante ceremonia Skaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "hasdisease",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31293133642577323590",
+    "prev_id": "48049452924131351",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La infección parece leve. Cierta debilidad, quizá. En ocasiones sus síntomas son prácticamente invisibles. Sin embargo a los tres días la víctima se convierte en hombre lobo. Un destino que no se lo deseo ni a mi peor enemigo. Durante esos tres días de incubación, un simple conjuro de Curar Enfermedad detendrá la infección. Te ruego que lo hagas. Hasta entonces me temo que no puedo permitir que seas miembro de nuestra comunidad, podrías contagiar a otros. Cuando te cures, espero que vuelvas con nosotros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 50"
+  }
+]

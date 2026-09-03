@@ -1,0 +1,717 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Choza de Llirala",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1973790,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        30,
+        30,
+        30,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 81675,
+        "id": "llirala sendas",
+        "temporary": false,
+        "translation": [
+          -12.202511,
+          70.61636,
+          -83.51309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81676,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          185.022,
+          -48.456,
+          -2.507
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            11848.306,
+            173559.16,
+            2016.0635
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.283186
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81677,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -118.52275,
+          72.21654,
+          -85.47623
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5623894
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81678,
+        "id": "de_r_chest_01_sanctus",
+        "temporary": true,
+        "translation": [
+          -120.801476,
+          -137.15076,
+          -69.12033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.208186
+        ],
+        "owner": "llirala sendas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81679,
+        "id": "light_de_candle_03_64",
+        "temporary": true,
+        "translation": [
+          141.94327,
+          84.26941,
+          -20.503813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "llirala sendas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81680,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          129.91808,
+          122.90669,
+          -21.88063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "llirala sendas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81681,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          138.09149,
+          99.942604,
+          -18.33279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "llirala sendas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81682,
+        "id": "in_de_shack_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81683,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          138.06456,
+          87.085075,
+          -55.996918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81684,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -143.23337,
+          -350.32806,
+          -11.486511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81685,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -47.9369,
+          146.46796,
+          -69.25576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.208185
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81686,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          92.369934,
+          96.4189,
+          -72.25791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81687,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -10.831379,
+          139.86925,
+          -57.792526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5000005
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81688,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          97.26107,
+          -129.85509,
+          -70.00912
+        ],
+        "rotation": [
+          4.1581845,
+          4.033185,
+          5.733186
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81689,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          85.09604,
+          142.8889,
+          -67.77659
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831855
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81690,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          18.051327,
+          114.96698,
+          -69.25576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8581853
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81691,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          72.68086,
+          -82.64281,
+          131.9606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81692,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          69.83618,
+          -83.044174,
+          112.46665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.108185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81693,
+        "id": "barrel_01_cheapfood20",
+        "temporary": true,
+        "translation": [
+          -154.3335,
+          -83.72416,
+          -57.331684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.133185
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81694,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -161.14429,
+          -39.11933,
+          -70.877045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999998
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81695,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -112.254745,
+          -100.17974,
+          -70.877045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.05
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81696,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          155.16801,
+          66.10579,
+          -8.963337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9499999
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81697,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          158.3932,
+          106.371346,
+          -9.014778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025000013
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81698,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          158.16016,
+          86.328125,
+          -9.014778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81699,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          169.20538,
+          52.552288,
+          -72.46429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.15
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81700,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          118.74675,
+          77.98202,
+          -25.146614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.825
+        ],
+        "scale": 1.22,
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81701,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          123.35473,
+          97.879974,
+          -24.803715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.775
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81702,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          120.830185,
+          86.0623,
+          -25.146614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.15
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81703,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          39.132812,
+          144.34889,
+          -57.792526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.008186
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81704,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -51.531128,
+          -139.14314,
+          -58.448776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.62500024
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81705,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          44.95474,
+          -135.29016,
+          -58.448776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.62500024
+        ],
+        "owner": "llirala sendas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81706,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -93.00224,
+          77.40419,
+          114.297455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.69999945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81707,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -95.84692,
+          77.00283,
+          94.80351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.108185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 81708,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          -160.7477,
+          152.58286,
+          48.924397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Choza de Llirala",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          -36,
+          -65,
+          -74
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -79,
+          36,
+          -94
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          112,
+          -38,
+          -90
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          32,
+          29,
+          -91
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY9QAAoAwAAAACAAAAAQAAAAMAAgECAAAAAwCgy4u5BqAE"
+  }
+]

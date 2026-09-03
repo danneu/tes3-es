@@ -1,0 +1,2425 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Alquimista Hlaalu",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2961975,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 5817,
+        "id": "ganalyn saram",
+        "temporary": false,
+        "translation": [
+          55.03119,
+          -116.26639,
+          -231.64642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5818,
+        "id": "chest_small_02_gold_50",
+        "temporary": false,
+        "translation": [
+          -319.00955,
+          24.129013,
+          -110.994774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.758185
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5819,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          64.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -42.60473,
+            426.05426,
+            110.49509
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Plaza Hlaalu"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5820,
+        "id": "active_com_bed_04",
+        "temporary": true,
+        "translation": [
+          222.176,
+          -145.12352,
+          -225.81145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2727885
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5821,
+        "id": "com_drawers_01_pos",
+        "temporary": true,
+        "translation": [
+          308.40973,
+          89.260445,
+          -207.8606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5822,
+        "id": "apparatus_m_calcinator_01",
+        "temporary": true,
+        "translation": [
+          -43.182934,
+          10.297492,
+          -198.43428
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831855
+        ],
+        "scale": 0.95000005,
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5823,
+        "id": "apparatus_m_alembic_01",
+        "temporary": true,
+        "translation": [
+          -118.65857,
+          19.508387,
+          -199.15785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5824,
+        "id": "apparatus_m_mortar_01",
+        "temporary": true,
+        "translation": [
+          -128.62277,
+          56.36093,
+          -198.37543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5825,
+        "id": "apparatus_m_retort_01",
+        "temporary": true,
+        "translation": [
+          -96.17108,
+          10.938429,
+          -198.232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5826,
+        "id": "ingred_gravedust_01",
+        "temporary": true,
+        "translation": [
+          -153.315,
+          39.819336,
+          -197.9755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5827,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -152.72058,
+          40.11686,
+          -196.8277
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5828,
+        "id": "apparatus_a_alembic_01",
+        "temporary": true,
+        "translation": [
+          -162.196,
+          193.997,
+          -73.069
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20071286
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5829,
+        "id": "apparatus_a_calcinator_01",
+        "temporary": true,
+        "translation": [
+          -241.84674,
+          190.80943,
+          -73.18637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5830,
+        "id": "apparatus_a_mortar_01",
+        "temporary": true,
+        "translation": [
+          -176.80124,
+          190.11789,
+          -117.35002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5831,
+        "id": "com_chest_02_apparatus",
+        "temporary": true,
+        "translation": [
+          -121.995,
+          -186.985,
+          -234.913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.159046
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5832,
+        "id": "crate_01_fineapp",
+        "temporary": true,
+        "translation": [
+          -295.48325,
+          -157.5144,
+          -221.92531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5833,
+        "id": "crate_01_apparatus",
+        "temporary": true,
+        "translation": [
+          -221.53105,
+          -158.64107,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.29928654
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5834,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -307.3671,
+          -83.272385,
+          -249.04121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2707963
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5835,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -307.01724,
+          -32.364098,
+          -249.23071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.282669
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5836,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -300.43372,
+          -59.311207,
+          -236.89783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.812389
+        ],
+        "scale": 1.2900001,
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5837,
+        "id": "apparatus_a_retort_01",
+        "temporary": true,
+        "translation": [
+          -54.3156,
+          -186.64383,
+          -255.94376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5838,
+        "id": "chest_small_02_ingfine2",
+        "temporary": true,
+        "translation": [
+          -318.095,
+          31.797,
+          -195.727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483751
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5839,
+        "id": "chest_small_02_ingfine4",
+        "temporary": true,
+        "translation": [
+          -315.627,
+          88.419,
+          -195.727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5840,
+        "id": "chest_small_02_ingfine1",
+        "temporary": true,
+        "translation": [
+          -317.057,
+          101.197,
+          -235.788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5841,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -314.87317,
+          108.93747,
+          -88.46933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5842,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          -190.70752,
+          203.54753,
+          -150.27174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5843,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          -180.17046,
+          194.10873,
+          -150.27174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5844,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          -191.37054,
+          186.6987,
+          -150.27174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5845,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          -264.01376,
+          188.27771,
+          -147.06735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5846,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          -246.13144,
+          195.93318,
+          -147.06735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5847,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          -224.09099,
+          189.17888,
+          -147.06735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5848,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          -205.43375,
+          195.0083,
+          -147.06735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5849,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          -168.3969,
+          192.2196,
+          -152.10245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5850,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          -151.07027,
+          187.35411,
+          -152.10245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5851,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          -156.07692,
+          199.53865,
+          -152.10245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5852,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -316.47467,
+          35.79766,
+          -226.37523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5081857
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5853,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -173.38905,
+          192.56888,
+          -225.45663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5854,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          292.261,
+          -143.7,
+          -202.46
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.272713
+        ],
+        "scale": 1.2,
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5855,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5856,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5857,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5858,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5859,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5860,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5861,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5862,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -316.7353,
+          66.69469,
+          -164.40642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5863,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -204.6565,
+          192.43536,
+          -164.40642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5864,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          -94.723854,
+          28.285532,
+          -227.35934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5865,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -7.8289433,
+          5.9493675,
+          -259.0296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5866,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          675.8416,
+          109.62227,
+          -259.53693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5867,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          34.09029,
+          -178.12302,
+          -124.32669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5868,
+        "id": "light_de_lamp_02_77",
+        "temporary": true,
+        "translation": [
+          -104.44,
+          188.015,
+          -124.327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5869,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -346.61838,
+          -105.244095,
+          -33.014904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5870,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          349.82785,
+          92.87289,
+          -33.014904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5871,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          28.122545,
+          -223.04184,
+          -33.014904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5872,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          228.39148,
+          -223.04184,
+          -33.014904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5873,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          322.10516,
+          118.429924,
+          -147.1756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999999
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5874,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          316.8435,
+          138.06458,
+          -147.1756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5875,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          305.8677,
+          122.4728,
+          -147.1756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.24999996
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5876,
+        "id": "potion_cyro_brandy_01",
+        "temporary": true,
+        "translation": [
+          311.64896,
+          108.05732,
+          -148.31177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5877,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -255.8843,
+          -101.95462,
+          -230.54686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.62499994
+        ],
+        "scale": 1.09,
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5878,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -304.5356,
+          -163.18823,
+          -169.43924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0749999
+        ],
+        "scale": 1.09,
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5879,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -315.27457,
+          123.60692,
+          -160.13196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0750003
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5880,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -319.1383,
+          11.070455,
+          -160.13196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.225
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5881,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -320.4926,
+          29.34943,
+          -160.13196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499998
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5882,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -318.55463,
+          47.928204,
+          -160.13196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8000007
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5883,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -320.1737,
+          65.60061,
+          -160.13196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.675
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5884,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -316.69342,
+          85.20442,
+          -160.13196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.675
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5885,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -320.93585,
+          103.53418,
+          -160.13196
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.200001
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5886,
+        "id": "ingred_russula_01",
+        "temporary": true,
+        "translation": [
+          -319.7857,
+          9.532555,
+          -155.67874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.53000003,
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5887,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -320.36435,
+          29.091072,
+          -159.26537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999999
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5888,
+        "id": "ingred_red_lichen_01",
+        "temporary": true,
+        "translation": [
+          -322.2162,
+          46.93848,
+          -159.8686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ],
+        "scale": 0.90000004,
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5889,
+        "id": "ingred_red_lichen_01",
+        "temporary": true,
+        "translation": [
+          -318.76907,
+          47.507416,
+          -160.48228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5890,
+        "id": "ingred_scales_01",
+        "temporary": true,
+        "translation": [
+          -320.70566,
+          65.774796,
+          -160.2092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331856
+        ],
+        "scale": 0.6,
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5891,
+        "id": "ingred_shalk_resin_01",
+        "temporary": true,
+        "translation": [
+          -316.38403,
+          84.74932,
+          -160.13924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5892,
+        "id": "ingred_void_salts_01",
+        "temporary": true,
+        "translation": [
+          -320.06302,
+          103.29569,
+          -160.13277
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5893,
+        "id": "ingred_willow_anther_01",
+        "temporary": true,
+        "translation": [
+          -318.14548,
+          121.064285,
+          -159.75891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0081844
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5894,
+        "id": "ingred_willow_anther_01",
+        "temporary": true,
+        "translation": [
+          -319.31372,
+          126.8376,
+          -159.75891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6081853
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5895,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -238.47682,
+          194.09756,
+          -235.12895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5896,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -314.41437,
+          35.53326,
+          -235.31845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831855
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5897,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -206.80031,
+          196.59798,
+          -190.23181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708185
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5898,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -261.02487,
+          197.18658,
+          -190.23181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5899,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -241.3587,
+          195.13246,
+          -190.23181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708185
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5900,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -225.86516,
+          202.79646,
+          -190.23181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708185
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5901,
+        "id": "apparatus_a_mortar_01",
+        "temporary": true,
+        "translation": [
+          -153.87886,
+          191.3799,
+          -117.35002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.325
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5902,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          319.31268,
+          -6.690974,
+          -219.82399
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.808184
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5903,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          301.971,
+          -56.838554,
+          -220.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5904,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          287.98355,
+          -22.306177,
+          -232.64552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5905,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -175.27583,
+          191.60074,
+          -235.12895
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5906,
+        "id": "p_water_breathing_s",
+        "temporary": true,
+        "translation": [
+          -170.30144,
+          191.6152,
+          -185.8498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5907,
+        "id": "p_water_breathing_s",
+        "temporary": true,
+        "translation": [
+          -188.70901,
+          199.16786,
+          -185.8498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5908,
+        "id": "p_restore_fatigue_c",
+        "temporary": true,
+        "translation": [
+          -153.58296,
+          198.6244,
+          -185.8498
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5909,
+        "id": "apparatus_j_retort_01",
+        "temporary": true,
+        "translation": [
+          -209.969,
+          192.665,
+          -117.235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5910,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          -248.01584,
+          196.83482,
+          -116.65164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5911,
+        "id": "misc_flask_04",
+        "temporary": true,
+        "translation": [
+          -235.81607,
+          191.59477,
+          -116.65164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.52500004
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5912,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -252.26633,
+          184.62776,
+          -116.22483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22500001
+        ],
+        "scale": 0.89000005,
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5913,
+        "id": "misc_flask_03",
+        "temporary": true,
+        "translation": [
+          -263.5815,
+          195.10222,
+          -116.74129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5914,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -235.84448,
+          192.64151,
+          -227.3568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0249996
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5915,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -253.19534,
+          191.96277,
+          -227.17421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5916,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -249.62344,
+          191.63791,
+          -227.17421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5917,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -246.25166,
+          191.4314,
+          -227.17421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.475
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5918,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -243.7769,
+          190.50813,
+          -227.17421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.475
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5919,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -239.02858,
+          190.99289,
+          -227.17421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999998
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5920,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -230.93137,
+          192.70999,
+          -227.3568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7499998
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5921,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          315.1839,
+          53.628986,
+          -152.95688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5922,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          314.54013,
+          86.26043,
+          -152.95688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5923,
+        "id": "ingred_bonemeal_01",
+        "temporary": true,
+        "translation": [
+          314.6803,
+          86.205696,
+          -152.76094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.94,
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5924,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          299.9618,
+          63.98361,
+          -158.6565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999997
+        ],
+        "scale": 1.1600001,
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5925,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          315.89804,
+          53.65456,
+          -157.45241
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331855
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5926,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          301.87088,
+          44.5651,
+          -158.6565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.958185
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5927,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          188.80573,
+          215.95937,
+          -87.19936
+        ],
+        "rotation": [
+          5.783185,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5928,
+        "id": "chest_01_v_potion_al_03",
+        "temporary": true,
+        "translation": [
+          -224.279,
+          -156.103,
+          -176.003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30019662
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5929,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          349.82785,
+          -82.07003,
+          -33.014904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5930,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -175.96208,
+          -226.2136,
+          -33.014904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5931,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -64.062126,
+          44.586327,
+          -177.626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005899
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5932,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -316.87784,
+          30.741352,
+          -64.99607
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5933,
+        "id": "misc_beaker_01",
+        "temporary": true,
+        "translation": [
+          -317.73962,
+          89.4582,
+          -117.33337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5934,
+        "id": "misc_beaker_01",
+        "temporary": true,
+        "translation": [
+          -318.1341,
+          58.23432,
+          -117.33337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5935,
+        "id": "misc_beaker_01",
+        "temporary": true,
+        "translation": [
+          -313.103,
+          73.283,
+          -117.333
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183554
+        ],
+        "owner": "ganalyn saram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5936,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          215.12372,
+          173.2292,
+          -255.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5937,
+        "id": "flora_ash_grass_b_01",
+        "temporary": true,
+        "translation": [
+          202.75514,
+          172.5525,
+          -198.2477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5938,
+        "id": "flora_ash_grass_b_01",
+        "temporary": true,
+        "translation": [
+          206.9606,
+          178.39882,
+          -204.50273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5939,
+        "id": "flora_ash_grass_b_01",
+        "temporary": true,
+        "translation": [
+          211.13368,
+          181.45941,
+          -198.2477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999999
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 5940,
+        "id": "light_de_lamp_02_77",
+        "temporary": true,
+        "translation": [
+          120.83342,
+          185.57524,
+          -124.32669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9146013
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Alquimista Hlaalu",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          3,
+          137,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          211,
+          83,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -223,
+          -37,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          16,
+          -94,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -227,
+          112,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          153,
+          -19,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          51,
+          29,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -134,
+          -92,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYvQEAFAIUAAAABAAAAAEAAAAFAAAABgAFBwcAAAIDAgAAAAMAAAAIACsDLfeumpBy07MdiGynEzAQBg=="
+  }
+]

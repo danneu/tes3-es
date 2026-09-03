@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ahnassi",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12530218523188615949",
+    "prev_id": "",
+    "next_id": "28803227101115229726",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daren adryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes ser duro de oído. Y pronto te costará respirar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 42
+        }
+      }
+    ],
+    "script_text": ";Daren Adryn; Romance_Ahnassi >= 42; \r\nSetFight 100\r\nSetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28803227101115229726",
+    "prev_id": "12530218523188615949",
+    "next_id": "287092065736496363",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daren adryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nunca oí hablar de ella. Y no es asunto tuyo si lo hice. Así que esfúmate, como el humo o acabaré haciendo correr tu sangre como un manantial.",
+    "filters": [],
+    "script_text": ";Daren Adryn; \r\nJournal Romance_Ahnassi 42"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "287092065736496363",
+    "prev_id": "28803227101115229726",
+    "next_id": "779627327320975593",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "senyndie",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ciertamente te enseñaré algo, si lo deseas. Siempre es un placer para mí ayudar en los pequeños proyectos de Ahnassi. Y quien es amigo de Ahnassi es mi amigo, así que te ofreceré mis mejores precios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "romance_ahnassi_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Senyndie; Journal Romance_Ahnassi >= 84"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "779627327320975593",
+    "prev_id": "287092065736496363",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "senyndie",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que Ahnassi te ha enviado a mí, porque cree que podrías estar ansioso por aprender algunas de las cosas que yo sé. Es propio de Ahnassi, pensar en los demás. Y siempre elucubrando, siempre trapicheando, benditas sean sus pequeñas garras peludas. Pero, sí, creo que podría enseñarte algo, si lo deseas. Siempre es un placer para mí ayudar en las pequeñas artimañas de Ahnassi. Para empezar, quizás encuentres este libro interesante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ";Senyndie; Journal Romance_Ahnassi >= 80; \r\nModDisposition 50\r\nJournal Romance_Ahnassi_A 1\r\nplayer->additem BookSkill_Acrobatics4 1"
+  }
+]

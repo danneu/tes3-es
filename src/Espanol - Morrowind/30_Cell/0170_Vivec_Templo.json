@@ -1,0 +1,867 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Templo",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        3,
+        -13
+      ]
+    },
+    "region": "Ascadian Isles Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 117160,
+        "id": "ex_velothi_loaddoor_02",
+        "temporary": false,
+        "translation": [
+          31225.879,
+          -100186.016,
+          2592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3998277
+        ],
+        "scale": 1.01,
+        "destination": {
+          "translation": [
+            -580.0,
+            -1882.0,
+            -424.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Ministerio de la Verdad, Sala de Procesamiento"
+        },
+        "lock_level": 80,
+        "key": "key_ministry_ext"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 117167,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          32301.275,
+          -99789.445,
+          1149.218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            1156.2214,
+            -201.10406,
+            -534.02545
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Gran Catedral"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 117197,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          31756.188,
+          -102992.414,
+          671.429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -3.647727,
+            6.159606,
+            -24.371212
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Sala de la Justicia"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 117199,
+        "id": "ex_velothi_loaddoor_02",
+        "temporary": false,
+        "translation": [
+          31864.791,
+          -101082.88,
+          3423.334
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6250489
+        ],
+        "scale": 1.0200001,
+        "destination": {
+          "translation": [
+            3.7006102,
+            -28.56058,
+            89.49885
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Ministerio de la Verdad, Sala de Procesamiento"
+        },
+        "lock_level": 80,
+        "key": "key_ministry_ext"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 117273,
+        "id": "ex_velothi_loaddoor_02",
+        "temporary": false,
+        "translation": [
+          30510.613,
+          -99577.82,
+          3632.9
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3247049
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            4.474,
+            -3479.953,
+            89.028
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Ministerio de la Verdad, Sala de Procesamiento"
+        },
+        "lock_level": 80,
+        "key": "key_ministry_ext"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 186693,
+        "id": "ex_vivec_grate_01",
+        "temporary": false,
+        "translation": [
+          31479.123,
+          -104414.57,
+          -262.2934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5620697
+        ],
+        "destination": {
+          "translation": [
+            2048.0,
+            3577.8982,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Canal Puzle, Nivel 5"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196950,
+        "id": "ex_v_palace_grate_01",
+        "temporary": false,
+        "translation": [
+          31448.922,
+          -105247.35,
+          559.30365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            2048.0,
+            3568.5513,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Canal Puzle, Nivel 4"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196952,
+        "id": "Ex_V_palace_grate_02",
+        "temporary": false,
+        "translation": [
+          31960.13,
+          -106271.49,
+          1332.5896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            2048.0,
+            3605.827,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Canal Puzle, Nivel 2"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 196953,
+        "id": "Ex_V_palace_grate_02",
+        "temporary": false,
+        "translation": [
+          31703.922,
+          -105757.15,
+          947.59454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            2048.0,
+            3553.6587,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Canal Puzle, Nivel 3"
+        }
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Templo",
+    "data": {
+      "grid": [
+        3,
+        -13
+      ],
+      "granularity": 1024,
+      "point_count": 62
+    },
+    "points": [
+      {
+        "location": [
+          6169,
+          7557,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5574,
+          7807,
+          57
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5581,
+          8122,
+          16
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          6166,
+          5983,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6115,
+          3970,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7645,
+          3332,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8106,
+          3451,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          7620,
+          3936,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7523,
+          5160,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          6925,
+          3912,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6931,
+          5178,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          8192,
+          4948,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7172,
+          5512,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          6792,
+          6951,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          7803,
+          7153,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          6812,
+          7582,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          7550,
+          7600,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          8192,
+          7396,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          7596,
+          7928,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          6821,
+          7938,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          8192,
+          4381,
+          1069
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8192,
+          3108,
+          613
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6065,
+          6719,
+          683
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7226,
+          5209,
+          3313
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          7379,
+          5413,
+          3313
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7406,
+          5721,
+          3313
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7403,
+          5939,
+          3419
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7410,
+          6177,
+          3487
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7421,
+          6396,
+          3484
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7384,
+          6642,
+          3484
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7150,
+          6935,
+          3485
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6824,
+          7003,
+          3485
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6509,
+          7021,
+          3485
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6209,
+          7054,
+          3520
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5942,
+          7069,
+          3520
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5676,
+          6936,
+          3520
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          7285,
+          4878,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          6937,
+          4525,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          7578,
+          4566,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          6831,
+          5889,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          6790,
+          6447,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          7234,
+          6158,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          7359,
+          6921,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          7243,
+          7268,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          5581,
+          7475,
+          221
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5577,
+          7184,
+          376
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5574,
+          6917,
+          559
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5573,
+          6703,
+          664
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6242,
+          6713,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          6117,
+          8048,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          6142,
+          5245,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6108,
+          4665,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6067,
+          3513,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          6559,
+          3300,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          6104,
+          3193,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          7316,
+          3244,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          6928,
+          3255,
+          576
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8192,
+          2770,
+          751
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8192,
+          2393,
+          768
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8192,
+          2012,
+          721
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8192,
+          1653,
+          720
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          7218,
+          6668,
+          1054
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      }
+    ],
+    "connections": "KLUv/QBYBQgA0gwgIyBTNQcADAAMAAwADAAMQNX+O1eu1vPIMzMzU6fOc51rXW1TTyohGaFUukrIuzPMuYBP+Max8UWjpix60oOc68EsKigmJCIgHhwaGK7whe0ib5rKYDqQCl7d5BnXnp16hyyMY86xD1yPTnDoF3+OcOsCp7w5d5B/LNc4wDvu8ZM5ILAiwgm7Actk5Fu+ZnZmWaN8EzKzM1kWJN/bsAPKcl9+iDXrqaw3s2nLb5Pl5flGEiPZDXG+SWYDZHnYfH9lNkKWR74PMltxlgnmIGG+mZ1lPjIzy3xnNgvme8tnG/k2yndmNmdkT74zs7PobMYqv5HFOevVnLozPNliAg=="
+  }
+]

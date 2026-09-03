@@ -1,0 +1,2239 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Ralen Tilvur: Herrero",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 10584,
+        "id": "ralen tilvur",
+        "temporary": false,
+        "translation": [
+          -95.114044,
+          -86.23771,
+          -91.639084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10585,
+        "id": "drarel andus",
+        "temporary": false,
+        "translation": [
+          170.65068,
+          125.53056,
+          -95.55081
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9131854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10586,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          192.0,
+          384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            1063.8688,
+            -149.9934,
+            308.34952
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Cuartel Extranjero, Plaza"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10587,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          178.7481,
+          -33.58165,
+          -315.86795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1000004
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10588,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          261.1503,
+          -320.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 30
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10589,
+        "id": "active_de_p_bed_14",
+        "temporary": true,
+        "translation": [
+          93.18685,
+          32.144623,
+          -350.60165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6415926
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10590,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          695.7022,
+          -254.3051,
+          -127.509865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10591,
+        "id": "de_drawers_02_mclothes4",
+        "temporary": true,
+        "translation": [
+          139.08585,
+          302.81912,
+          -334.1149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.237389
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10592,
+        "id": "crate_01_armor_fur",
+        "temporary": true,
+        "translation": [
+          -103.69591,
+          -305.56622,
+          -95.999985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10593,
+        "id": "crate_01_v_ralentilvur",
+        "temporary": true,
+        "translation": [
+          -162.615,
+          -261.811,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.784021
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10594,
+        "id": "fur_greaves",
+        "temporary": true,
+        "translation": [
+          -189.88326,
+          -76.14024,
+          -40.867485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10595,
+        "id": "fur_boots",
+        "temporary": true,
+        "translation": [
+          -184.21553,
+          -160.89662,
+          -39.75976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10596,
+        "id": "fur_helm",
+        "temporary": true,
+        "translation": [
+          -183.30527,
+          -64.9879,
+          12.429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10597,
+        "id": "fur_bracer_left",
+        "temporary": true,
+        "translation": [
+          -175.32277,
+          -90.65059,
+          7.1945267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831853
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10598,
+        "id": "fur_bracer_right",
+        "temporary": true,
+        "translation": [
+          -175.59625,
+          -99.93996,
+          6.6578484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831845
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10599,
+        "id": "fur_gauntlet_left",
+        "temporary": true,
+        "translation": [
+          -186.23372,
+          -159.51949,
+          2.96801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831864
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10600,
+        "id": "fur_gauntlet_right",
+        "temporary": true,
+        "translation": [
+          -184.52612,
+          -141.48976,
+          2.9022827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831851
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10601,
+        "id": "fur_cuirass",
+        "temporary": true,
+        "translation": [
+          -191.47403,
+          -168.40788,
+          -86.26718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10602,
+        "id": "netch_leather_boots",
+        "temporary": true,
+        "translation": [
+          97.22671,
+          -311.34592,
+          -41.58827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831852
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10603,
+        "id": "netch_leather_greaves",
+        "temporary": true,
+        "translation": [
+          39.15125,
+          -314.2411,
+          -41.82937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1311948
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10604,
+        "id": "netch_leather_helm",
+        "temporary": true,
+        "translation": [
+          -15.85034,
+          -310.83203,
+          9.622465
+        ],
+        "rotation": [
+          5.783186,
+          0.1,
+          3.2831855
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10605,
+        "id": "netch_leather_gauntlet_left",
+        "temporary": true,
+        "translation": [
+          71.6616,
+          -311.3453,
+          3.4765053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10606,
+        "id": "netch_leather_gauntlet_right",
+        "temporary": true,
+        "translation": [
+          60.07305,
+          -309.38672,
+          3.6423416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10607,
+        "id": "netch_leather_pauldron_left",
+        "temporary": true,
+        "translation": [
+          25.069054,
+          -311.23026,
+          3.0352402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10608,
+        "id": "netch_leather_pauldron_right",
+        "temporary": true,
+        "translation": [
+          12.844255,
+          -308.36926,
+          3.0848494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10609,
+        "id": "netch_leather_cuirass",
+        "temporary": true,
+        "translation": [
+          80.11593,
+          -315.30002,
+          -85.98886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831863
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10610,
+        "id": "netch_leather_shield",
+        "temporary": true,
+        "translation": [
+          0.4571923,
+          -310.9947,
+          -84.31608
+        ],
+        "rotation": [
+          0.0,
+          6.1831856,
+          3.4831862
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10611,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          690.56915,
+          237.64273,
+          -255.51
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5581856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10612,
+        "id": "Light_De_Lantern_01",
+        "temporary": true,
+        "translation": [
+          187.09691,
+          300.788,
+          -249.97202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6561944
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10613,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          86.70699,
+          -38.886635,
+          -323.49298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831855
+        ],
+        "scale": 1.12,
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10614,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          104.28821,
+          117.35489,
+          -377.2307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10615,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          71.053215,
+          131.97174,
+          -374.60733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10616,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          126.997,
+          -33.53154,
+          -377.0412
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831875
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10617,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          192.12941,
+          -45.944378,
+          -305.91058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10618,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -127.999985,
+          -255.99998,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10619,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10620,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10621,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10622,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10623,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -127.999985,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10624,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10625,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10626,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10627,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          128.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10628,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10629,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          0.0,
+          -384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10630,
+        "id": "in_velothismall_stairs_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10631,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10632,
+        "id": "furn_de_forge_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          0.0,
+          -406.7378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10633,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -185.08327,
+          -121.3779,
+          -52.454483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10634,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          39.704803,
+          -310.9314,
+          -52.45449
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10635,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -87.64037,
+          40.853737,
+          -52.30384
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10636,
+        "id": "furn_de_rug_01",
+        "temporary": true,
+        "translation": [
+          337.5766,
+          279.8237,
+          -383.3548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8056245e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10637,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          180.01897,
+          -43.930634,
+          -352.97296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10638,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          974.4781,
+          -81.11712,
+          25.500826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10639,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -0.37652206,
+          -106.93748,
+          -127.99994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10640,
+        "id": "light_de_lantern_07_128",
+        "temporary": true,
+        "translation": [
+          -116.2343,
+          -278.9043,
+          35.968002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10641,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          189.38715,
+          -90.00471,
+          1.1316042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10642,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -136.32956,
+          -13.904413,
+          2.2683692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10643,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          736.4659,
+          244.5287,
+          -159.68976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10644,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          34.667866,
+          -351.19138,
+          93.25392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10645,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          735.3752,
+          -246.02321,
+          -31.305086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10646,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          167.53824,
+          -97.79826,
+          -163.1302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10647,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          30.479498,
+          225.42374,
+          -163.1302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10648,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          181.34863,
+          -53.633495,
+          -305.91058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.808186
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10649,
+        "id": "repair_prongs",
+        "temporary": true,
+        "translation": [
+          351.59174,
+          87.66736,
+          -351.6038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2331853
+        ],
+        "scale": 1.2800001,
+        "owner": "ralen tilvur",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10650,
+        "id": "repair_prongs",
+        "temporary": true,
+        "translation": [
+          367.46417,
+          93.10588,
+          -351.3205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10651,
+        "id": "repair_journeyman_01",
+        "temporary": true,
+        "translation": [
+          395.70523,
+          74.069496,
+          -351.9321
+        ],
+        "rotation": [
+          6.2081847,
+          0.025000095,
+          4.9581847
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10652,
+        "id": "iron shortsword",
+        "temporary": true,
+        "translation": [
+          300.44925,
+          11.136481,
+          -350.33737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10653,
+        "id": "furn_de_tapestry_02",
+        "temporary": true,
+        "translation": [
+          341.46954,
+          350.45178,
+          -160.26817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10654,
+        "id": "furn_velothi_prayer_stool_01",
+        "temporary": true,
+        "translation": [
+          337.07117,
+          300.20374,
+          -377.48227
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10655,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          69.40387,
+          191.80873,
+          -348.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1581864
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10656,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          72.06394,
+          241.73091,
+          -348.74564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.608186
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10657,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          240.45393,
+          327.60733,
+          -362.18298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3500001
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10658,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          80.17468,
+          316.65884,
+          -271.0161
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10659,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          95.60995,
+          323.60812,
+          -270.30133
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10660,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          87.30853,
+          310.18118,
+          -271.49304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2331862
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10661,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          114.602684,
+          322.65427,
+          -271.26837
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6081867
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10662,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          104.67421,
+          308.71542,
+          -281.21524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.333726
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10663,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          116.31148,
+          311.03107,
+          -281.22922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6081867
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10664,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          149.15648,
+          306.9948,
+          -286.67883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.525
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10665,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          144.45627,
+          304.7421,
+          -287.3214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.658186
+        ],
+        "scale": 0.88000005,
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10666,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          155.2327,
+          292.64853,
+          -287.3214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0500001
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10667,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          149.39476,
+          306.52988,
+          -287.3214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10668,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          99.63828,
+          215.12794,
+          -360.3888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999999
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10669,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          27.386158,
+          22.762217,
+          -163.1302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10670,
+        "id": "de_p_chest_02_gold_25",
+        "temporary": true,
+        "translation": [
+          8.508573,
+          -308.40353,
+          -110.512405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183188
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10671,
+        "id": "netch_leather_greaves",
+        "temporary": true,
+        "translation": [
+          -4.329882,
+          -312.4771,
+          -40.317852
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083187
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 50,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10672,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          -71.36289,
+          85.63927,
+          43.729156
+        ],
+        "rotation": [
+          5.783185,
+          0.0,
+          4.7042036
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10673,
+        "id": "iron dagger",
+        "temporary": true,
+        "translation": [
+          279.395,
+          26.994,
+          -350.6678
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75049156
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10674,
+        "id": "chitin club",
+        "temporary": true,
+        "translation": [
+          -19.456684,
+          43.99374,
+          -40.142387
+        ],
+        "rotation": [
+          0.5,
+          0.5,
+          3.783187
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 320,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10675,
+        "id": "chitin dagger",
+        "temporary": true,
+        "translation": [
+          -55.58865,
+          47.168755,
+          -40.84069
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.283186
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 380,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10676,
+        "id": "chitin short bow",
+        "temporary": true,
+        "translation": [
+          -35.139862,
+          34.74563,
+          -84.78892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 500,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10677,
+        "id": "chitin shortsword",
+        "temporary": true,
+        "translation": [
+          -108.76674,
+          54.675007,
+          -39.305855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 540,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10678,
+        "id": "chitin spear",
+        "temporary": true,
+        "translation": [
+          12.372721,
+          73.88436,
+          -81.52234
+        ],
+        "rotation": [
+          5.183186,
+          6.1831856,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10679,
+        "id": "chitin throwing star",
+        "temporary": true,
+        "translation": [
+          -127.92242,
+          39.726944,
+          -38.409912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10680,
+        "id": "chitin throwing star",
+        "temporary": true,
+        "translation": [
+          -131.66025,
+          38.764698,
+          -37.941082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10681,
+        "id": "chitin throwing star",
+        "temporary": true,
+        "translation": [
+          -133.17621,
+          51.369465,
+          -38.252476
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1168139
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10682,
+        "id": "chitin throwing star",
+        "temporary": true,
+        "translation": [
+          -125.06877,
+          26.560635,
+          -41.1472
+        ],
+        "rotation": [
+          0.0,
+          3.0831885,
+          4.783187
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10683,
+        "id": "chitin war axe",
+        "temporary": true,
+        "translation": [
+          -130.61725,
+          43.037216,
+          -84.84455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9999996
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 640,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10684,
+        "id": "crate_01_armor_fur",
+        "temporary": true,
+        "translation": [
+          -132.68,
+          -284.424,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3825955
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10685,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          225.74745,
+          -23.167868,
+          93.25392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10686,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          372.71118,
+          -4.0272727,
+          -304.7569
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          2.8999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10687,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          378.58618,
+          11.587415,
+          -297.88678
+        ],
+        "rotation": [
+          0.4,
+          0.4,
+          5.883186
+        ],
+        "scale": 0.82000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10688,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          396.77518,
+          15.646815,
+          -295.09824
+        ],
+        "rotation": [
+          0.40000027,
+          5.583186,
+          0.6
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10689,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          391.42603,
+          5.683638,
+          -299.53522
+        ],
+        "rotation": [
+          0.20000002,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10690,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          385.6272,
+          4.784209,
+          -304.7569
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.0999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10691,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          398.1848,
+          -0.9706315,
+          -304.22858
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10692,
+        "id": "Furn_De_Firepit_01",
+        "temporary": true,
+        "translation": [
+          387.74194,
+          0.8737899,
+          -315.80984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10693,
+        "id": "furn_anvil00",
+        "temporary": true,
+        "translation": [
+          437.77362,
+          122.99013,
+          -354.48584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10694,
+        "id": "Misc_Com_Bucket_Metal",
+        "temporary": true,
+        "translation": [
+          394.5969,
+          137.6068,
+          -365.68658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10695,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          161.00122,
+          -37.759636,
+          -306.4929
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3561938
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10696,
+        "id": "bk_contract_ralen",
+        "temporary": true,
+        "translation": [
+          116.66155,
+          292.78278,
+          -286.50507
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "ralen tilvur",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10697,
+        "id": "in_velothismall_hall_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 10698,
+        "id": "Flame Light",
+        "temporary": true,
+        "translation": [
+          466.36472,
+          -252.74954,
+          -125.21156
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Ralen Tilvur: Herrero",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 15
+    },
+    "points": [
+      {
+        "location": [
+          111,
+          32,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -76,
+          -53,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          94,
+          -114,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -58,
+          -212,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          213,
+          -255,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          387,
+          -259,
+          -192
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          553,
+          -263,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          649,
+          -143,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          646,
+          3,
+          -320
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          640,
+          156,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          516,
+          270,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          210,
+          84,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          193,
+          211,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          354,
+          222,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          127,
+          283,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYXQIAdAIiAAAAAgAAAA4DAAEAAAAEAQIFBgcICQoNDAAAAAsKDAAAAAAAAAAPACCLl6y7zEAWkA9kBrK85Bsqs5spwMLPfGdmjRt4WTkC"
+  }
+]

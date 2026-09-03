@@ -1,0 +1,81 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Branora",
+    "data": {
+      "flags": "HAS_WATER | 0x40",
+      "grid": [
+        14,
+        -13
+      ]
+    },
+    "region": "Azura's Coast Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 177201,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          118543.38,
+          -102708.125,
+          372.458
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9236474
+        ],
+        "destination": {
+          "translation": [
+            56.092,
+            -40.825,
+            100.687
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.998623
+          ],
+          "cell": "Tel Branora, Choza de Giron Manas"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177202,
+        "id": "Ex_De_Shack_Door",
+        "temporary": false,
+        "translation": [
+          119607.66,
+          -102674.11,
+          375.564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7593656
+        ],
+        "destination": {
+          "translation": [
+            100.094,
+            32.06,
+            105.903
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.8833575
+          ],
+          "cell": "Tel Branora, Choza de Ervyna Hlervu"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "TR06_Temple",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "607316902217681863",
+    "prev_id": "",
+    "next_id": "1549740701351017690",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un Informante del Templo",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1549740701351017690",
+    "prev_id": "607316902217681863",
+    "next_id": "2293431023313668779",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 1,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienius Delitian, El Capitán de la Guardia de Helseth, dice que hay rumores de descontento en el Templo. Quiere que vaya al templo de Almalexia, que busque a alguien descontento y que le escuche, que averigue si el templo acepta al Rey Helseth -- o si planea actuar en su contra.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2293431023313668779",
+    "prev_id": "1549740701351017690",
+    "next_id": "1306212122723049",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Galsa Andrano, un curandero es la clase de informante del Templo de Almalexia que busca Tienius Delitian. Ella dice que si Helseth en serio busca ser rey, Almalexia y el Templo han jurado matarlo.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1306212122723049",
+    "prev_id": "2293431023313668779",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Le he dicho a Tienius Delitian que hablé con Galsa Andrano, una curandero del Templo de Almalexia. De ella he averiguado que Almalexia y el Templo han jurado matar al rey Helseth si en serio busca ser rey. Tienius Delitian parecía muy satisfecho con mi trabajo.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  }
+]

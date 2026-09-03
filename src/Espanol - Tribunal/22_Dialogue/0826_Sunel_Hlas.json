@@ -1,0 +1,212 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Sunel Hlas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2041219568279462154",
+    "prev_id": "",
+    "next_id": "31860292522837429628",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ugh. Vaya un aguafiestas. ¿Podríamos haber hablado algo más sobre su esposa muerta? Seguro que él es un... tipo maravilloso, pero no podía soportarlo. Sinceramente, no debería pedirte que me buscaras citas con nadie más. De hecho, quizá no deberíamos hablarnos nunca más. No es nada personal. Es solo que todavía tengo un montón de cosas por hacer, y no puedo permitirme desperdiciar más mi tiempo. Adiós, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 150\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31860292522837429628",
+    "prev_id": "2041219568279462154",
+    "next_id": "3262019366895030474",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No es maravilloso?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3262019366895030474",
+    "prev_id": "31860292522837429628",
+    "next_id": "196611043141263561",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, es un hombre tan dulce. Al principio, su actitud me resultaba un poco incómoda. Me sentía fatal por lo de su esposa... además de un poco torpe. Pero a medida que hablábamos, necesitaba conocerle más, y es un hombre muy amable. Ha pasado por algunas malas experiencias, pero sé que con un poco de trabajo podremos superarlo. ¡No puedo agradecértelo lo suficiente, %PCName!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 120"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "196611043141263561",
+    "prev_id": "3262019366895030474",
+    "next_id": "6060301961079415082",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, es un hombre tan dulce. Al principio, su actitud me resultaba un poco incómoda. Me sentía fatal por lo de su esposa... además de un poco torpe. Pero a medida que hablábamos, necesitaba conocerle más, y es un hombre muy amable. Ha pasado por algunas malas experiencias, pero sé que con un poco de trabajo podremos superarlo. ¡No puedo agradecértelo lo suficiente, %PCName!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 120"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6060301961079415082",
+    "prev_id": "196611043141263561",
+    "next_id": "1970615110583028209",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No creo que yo le conozca. Es un buen hombre,¿verdad, %PCName? Debe serlo, de otro modo no estarías mencionándole.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "MatchMakeSunel",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1970615110583028209",
+    "prev_id": "6060301961079415082",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, soy yo. ¿Qué pasa?",
+    "filters": [],
+    "script_text": ""
+  }
+]

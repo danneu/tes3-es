@@ -1,0 +1,127 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "ciudadanos del Imperio",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "272469058115119097",
+    "prev_id": "",
+    "next_id": "5531764882358186",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Claro. Somos ciudadanos. No tenemos muchas opciones, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5531764882358186",
+    "prev_id": "272469058115119097",
+    "next_id": "20393240772285922730",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Dunmer de la Casa Hlaalu están generalmente orgullosos de ser ciudadanos del Imperio. Oh, nos quejamos de los impuestos y burócratas y de los codiciosos comerciantes como todos, pero ser parte del Imperio conlleva el libre comercio y la prosperidad, y eso nos gusta. Otros Dunmer, las Casas Redoran y Telvanni, los devotos fanáticos del Templo y los Ashlanders, son menos entusiastas con respecto a el Imperio y el control Imperial de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dunmer; Balmora"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20393240772285922730",
+    "prev_id": "5531764882358186",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos tenido paz y prosperidad en Morrowind con el Imperio durante siglos. Es un gobierno por ley, y las Legiones imponen la ley. El Imperio tiene libertad de comercio y libertad de religión, así que somos ricos en nuestras carteras y nuestro espíritu. Sí, hay corrupción. Sí, hay crímenes y criminales. Sí, el rico se hace más rico y el pobre más pobre. Pero en conjunto, las cosas están bastante bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Balmora"
+  }
+]

@@ -1,0 +1,372 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mala gente",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42482119487863166",
+    "prev_id": "",
+    "next_id": "710422438173878002",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Si la mala gente que estás buscando son la Camonna Tong y están en Balmora, les encontrarás en el Club del Consejo. Ese es el lugar de reunión local de la Camonna Tong. La Exploradora sería Vadusa Sathryon. Marasa Aren sería la Prestamista. La Ladrona sería Madrale Thirith. Sovor Trandrel es el Sabio. Thanelen Velas sería el Herrero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Thieves Guild; Journal town_balmora >= 20; \r\nJournal town_balmora 29"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "710422438173878002",
+    "prev_id": "42482119487863166",
+    "next_id": "197924310197626013",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si la mala gente que estás buscando son la Camonna Tong y están en Balmora, les encontrarás en el Club del Consejo. Ese es el lugar de reunión local de la Camonna Tong. La Exploradora sería Vadusa Sathryon. Marasa Aren sería la Prestamista. La Ladrona sería Madrale Thirith. Sovor Trandrel es el Sabio. Thanelen Velas sería el Herrero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Thieves Guild; Journal town_balmora >= 20; \r\nJournal town_balmora 29"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "197924310197626013",
+    "prev_id": "710422438173878002",
+    "next_id": "17200172303918114",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé de qué me hablas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Thieves Guild; Journal town_balmora >= 15; Journal town_balmora < 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17200172303918114",
+    "prev_id": "197924310197626013",
+    "next_id": "16701308042862011828",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mala gente? Si estás buscando nombres específicos de la Camonna Tong, deberías ir a hablar al Gremio de Ladrones. No puedo permitirme el lujo de involucrarme. Pero el Gremio de Ladrones tiene un interés, y quizás estarán deseando romperles el cuello. Podrías encontrar a alguien con quien hablar de ello en el Club del Muro Sur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16701308042862011828",
+    "prev_id": "17200172303918114",
+    "next_id": "2610420371271942427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mala gente? ¿Qué quieres decir? ¿La Camonna Tong? No sé nada de eso. ¿Entiendes? No quiero saber nada de eso. No es asunto mío. Me mantengo alejado del Club del Consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Balmora, Club del Consejo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "caius cosades",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2610420371271942427",
+    "prev_id": "16701308042862011828",
+    "next_id": "19009165791046620075",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿La mala gente de la que hablaba? Son todos buena gente ahora. Creo que puedes haber tenido algo que ver con ello. Tal vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_balmora",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro; journal town_balmora >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19009165791046620075",
+    "prev_id": "2610420371271942427",
+    "next_id": "2158232568158227783",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. La mala gente son la Camonna Tong. Pensaba que todos lo sabían. Son una organización criminal. Desafortunadamente, no sé quienes son la Camonna Tong. Nadie me lo diría porque soy un oficial. Y va contra el Código decir cosas a los oficiales. Pero la gente del Gremio de Ladrones odia la Camonna Tong. Apuesto a que si TÚ preguntases allí, te dirían con gusto quién es la mala gente y dónde encontrarles. Pero te lo advierto. Esta mala gente son muy duros. Me temo que más duros que tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": ";Larrius Varro"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2158232568158227783",
+    "prev_id": "19009165791046620075",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "larrius varro",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. La mala gente son la Camonna Tong. Pensaba que todos lo sabían. Son una organización criminal. Desafortunadamente, no sé quienes son la Camonna Tong. Nadie me lo diría porque soy un oficial. Y va contra el Código decir cosas a los oficiales. Pero la gente del Gremio de Ladrones odia la Camonna Tong. Apuesto a que si TÚ preguntases allí, te dirían con gusto quién es la mala gente y dónde encontrarles.",
+    "filters": [],
+    "script_text": ";Larrius Varro"
+  }
+]

@@ -1,0 +1,2098 @@
+[
+  {
+    "type": "Container",
+    "flags": "PERSISTENT",
+    "id": "BM_WindBag",
+    "name": "Bolsa de los Vientos",
+    "script": "windbagScript",
+    "mesh": "o\\Contain_Com_Sack_01.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "BM_chest_piratetreasure",
+    "name": "Cofre de Piratas",
+    "script": "",
+    "mesh": "o\\Contain_De_Chest_02.nif",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "exquisite_amulet_01"
+      ],
+      [
+        3,
+        "exquisite_ring_01"
+      ],
+      [
+        3,
+        "ingred_diamond_01"
+      ],
+      [
+        4,
+        "ingred_emerald_01"
+      ],
+      [
+        3,
+        "ingred_ruby_01"
+      ],
+      [
+        1,
+        "ingred_pearl_01"
+      ],
+      [
+        5000,
+        "Gold_001"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "BM_com_chest_clothes_01",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_01.NIF",
+    "encumbrance": 150.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "BM_Nordic01_gloveL"
+      ],
+      [
+        1,
+        "BM_Nordic01_gloveR"
+      ],
+      [
+        1,
+        "BM_Nordic01_Robe"
+      ],
+      [
+        1,
+        "BM_Wool01_shirt"
+      ],
+      [
+        1,
+        "BM_Nordic02_shirt"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "BM_contain_corpse_01",
+    "name": "Cadáver",
+    "script": "Sound_Flies",
+    "mesh": "o\\BM_contain_corpse_01.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        5,
+        "bm_corpse_loot_01"
+      ],
+      [
+        1,
+        "bm_randomboots_smugglers"
+      ],
+      [
+        1,
+        "bm_randomgreaves_smugglers"
+      ],
+      [
+        1,
+        "bm_randomhelmet_smugglers"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "BM_cupboard_clothes",
+    "name": "Alacena",
+    "script": "",
+    "mesh": "o\\Contain_Com_Cupboard_01.NIF",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "BM_Nordic02_gloveL"
+      ],
+      [
+        1,
+        "BM_Nordic02_shirt"
+      ],
+      [
+        1,
+        "BM_Wool02_shirt"
+      ],
+      [
+        1,
+        "BM_Nordic02_pants"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "BM_drawers_clothing",
+    "name": "Cofre de cajone",
+    "script": "",
+    "mesh": "o\\Contain_Com_Drawers_01.NIF",
+    "encumbrance": 300.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "BM_Nordic01_gloveL"
+      ],
+      [
+        1,
+        "BM_Nordic01_gloveR"
+      ],
+      [
+        1,
+        "BM_Nordic01_Robe"
+      ],
+      [
+        1,
+        "BM_Nordic02_shirt"
+      ],
+      [
+        1,
+        "BM_Wool01_shirt"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "BM_greedyman",
+    "name": "Bolsa de un Hombre Avaricioso",
+    "script": "windbagScript",
+    "mesh": "o\\Contain_Com_Sack_02.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Contain_BM_belladonna_0",
+    "name": "Belladonna Seca",
+    "script": "",
+    "mesh": "o\\Contain_BM_wolfbane_01.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Contain_BM_fakerock",
+    "name": "Hollowed-Out Ice Rock",
+    "script": "",
+    "mesh": "i\\BM_IC_rock_05.NIF",
+    "encumbrance": 30.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        5,
+        "ingred_diamond_01"
+      ],
+      [
+        6,
+        "ingred_emerald_01"
+      ],
+      [
+        6,
+        "ingred_ruby_01"
+      ],
+      [
+        6,
+        "ingred_pearl_01"
+      ],
+      [
+        1,
+        "sc_fjellnote"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Contain_BM_fakerock_2",
+    "name": "Témpano Hueco",
+    "script": "IcicleScript",
+    "mesh": "i\\BM_IC_icicle_02.NIF",
+    "encumbrance": 30.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "sc_lycanthropycure"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Contain_BM_hollowstump",
+    "name": "Tronco Hueco",
+    "script": "",
+    "mesh": "f\\Flora_BM_snowstump_02.nif",
+    "encumbrance": 30.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        5,
+        "bm_ebonyarrow_s"
+      ],
+      [
+        1,
+        "bm_ebonylongsword_s"
+      ],
+      [
+        1,
+        "bm_ring_marksman"
+      ],
+      [
+        1,
+        "bm_black_glove_l_s"
+      ],
+      [
+        1,
+        "bm_black_glove_r_s"
+      ],
+      [
+        1,
+        "sc_bloodynote_s"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Contain_BM_stalhrim_01",
+    "name": "Stalhrim",
+    "script": "ColonyStalhrim",
+    "mesh": "o\\Contain_BM_stalhrim_01.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "ingred_raw_Stalhrim_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Contain_BM_wolfbane_01",
+    "name": "Perdición de Lobos Seca",
+    "script": "",
+    "mesh": "o\\Contain_BM_wolfbane_01.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_BM_belladonna_01",
+    "name": "Capullo de Belladonna",
+    "script": "",
+    "mesh": "o\\Flora_BM_belladonna_01.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_unripened_belladonna"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_BM_belladonna_02",
+    "name": "Capullo de Belladonna",
+    "script": "",
+    "mesh": "o\\Flora_BM_belladonna_02.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_unripened_belladonna"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_BM_belladonna_03",
+    "name": "Belladonna Madura",
+    "script": "",
+    "mesh": "o\\Flora_BM_belladonna_01.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_ripened_belladonna"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_BM_holly_01",
+    "name": "Arbusto ",
+    "script": "",
+    "mesh": "o\\Flora_BM_holly_01.nif",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_holly"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_BM_holly_02",
+    "name": "Arbusto ",
+    "script": "",
+    "mesh": "o\\Flora_BM_holly_02.nif",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_holly"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_BM_holly_04",
+    "name": "Arbusto ",
+    "script": "",
+    "mesh": "o\\Flora_BM_holly_04.nif",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_holly"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_BM_holly_05",
+    "name": "Arbusto ",
+    "script": "",
+    "mesh": "o\\Flora_BM_holly_05.nif",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_holly"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_BM_holly_06",
+    "name": "Arbusto ",
+    "script": "",
+    "mesh": "o\\Flora_BM_holly_06.nif",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_holly"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "Flora_BM_wolfsbane_01",
+    "name": "Perdición de Lobos",
+    "script": "",
+    "mesh": "o\\Flora_BM_wolfbane_01.NIF",
+    "encumbrance": 0.0,
+    "container_flags": "ORGANIC | RESPAWNS | IS_BASE",
+    "inventory": [
+      [
+        1,
+        "ingred_wolfsbane_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "barrel_01_cheapfood_co",
+    "name": "Barril de Madera",
+    "script": "ColonyDock",
+    "mesh": "o\\Contain_barrel_01.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        5,
+        "random_de_cheapfood_01_nc"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "barrel_01_drinks_nord",
+    "name": "Barril",
+    "script": "",
+    "mesh": "o\\Contain_barrel_01.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        3,
+        "random_drinks_nord"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "barrel_01_empty_co1",
+    "name": "Barril",
+    "script": "Colony_first_boat",
+    "mesh": "o\\Contain_barrel_01.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "barrel_02_CheapFood_co",
+    "name": "Barril de Madera",
+    "script": "ColonyDock",
+    "mesh": "o\\contain_barrel10.nif",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        5,
+        "random_de_cheapfood_01_nc"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_chest_eddard_01",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "BM Bear Helmet eddard"
+      ],
+      [
+        1,
+        "random_gem"
+      ],
+      [
+        1,
+        "random gold_lev_20"
+      ],
+      [
+        1,
+        "l_m_potion_h"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_chest_eddard_02",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "BM_Nordic01_gloveL"
+      ],
+      [
+        1,
+        "BM_Wool01_shirt"
+      ],
+      [
+        1,
+        "BM_Nordic02_shoes"
+      ],
+      [
+        1,
+        "bk_ChildrenOfTheSky"
+      ],
+      [
+        1,
+        "bookskill_hand to hand2"
+      ],
+      [
+        1,
+        "BookSkill_Enchant2"
+      ],
+      [
+        1,
+        "bookskill_security2"
+      ],
+      [
+        1,
+        "random gold_lev_20"
+      ],
+      [
+        1,
+        "l_m_potion_h"
+      ],
+      [
+        1,
+        "random_unripened_belladonna"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_chest_eddard_03",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "BM huntsman crossbow"
+      ],
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ],
+      [
+        1,
+        "ingred_snowwolf_pelt_unique"
+      ],
+      [
+        1,
+        "BookSkill_Enchant2"
+      ],
+      [
+        1,
+        "bk_ABCs"
+      ],
+      [
+        1,
+        "random gold_lev_20"
+      ],
+      [
+        1,
+        "random_dwarven_all"
+      ],
+      [
+        1,
+        "random_daedric_weapon"
+      ],
+      [
+        1,
+        "random_diamond"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_chest_mirisa",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "p_cure_paralyzation_s"
+      ],
+      [
+        1,
+        "p_disease_resistance_e"
+      ],
+      [
+        4,
+        "p_cure_common_s"
+      ],
+      [
+        4,
+        "p_frost_resistance_s"
+      ],
+      [
+        1,
+        "p_jump_q"
+      ],
+      [
+        4,
+        "p_frost_shield_q"
+      ],
+      [
+        10,
+        "p_restore_health_c"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_chest_skaal_potions",
+    "name": "Cofre de Madera",
+    "script": "",
+    "mesh": "o\\contain_chest10.nif",
+    "encumbrance": 150.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "p_fortify_health_c"
+      ],
+      [
+        2,
+        "p_disease_resistance_c"
+      ],
+      [
+        2,
+        "p_restore_fatigue_c"
+      ],
+      [
+        -5,
+        "p_restore_health_c"
+      ],
+      [
+        1,
+        "p_restore_magicka_c"
+      ],
+      [
+        2,
+        "p_fortify_health_b"
+      ],
+      [
+        2,
+        "p_disease_resistance_b"
+      ],
+      [
+        3,
+        "p_restore_fatigue_b"
+      ],
+      [
+        -3,
+        "p_restore_health_b"
+      ],
+      [
+        3,
+        "p_restore_magicka_b"
+      ],
+      [
+        -10,
+        "p_cure_common_s"
+      ],
+      [
+        -1,
+        "p_cure_paralyzation_s"
+      ],
+      [
+        -1,
+        "p_cure_poison_s"
+      ],
+      [
+        -2,
+        "p_disease_resistance_s"
+      ],
+      [
+        -2,
+        "p_disease_resistance_q"
+      ],
+      [
+        -5,
+        "p_restore_health_s"
+      ],
+      [
+        -2,
+        "p_restore_health_q"
+      ],
+      [
+        -3,
+        "p_restore_agility_s"
+      ],
+      [
+        -3,
+        "p_restore_endurance_s"
+      ],
+      [
+        -3,
+        "p_restore_intelligence_s"
+      ],
+      [
+        -3,
+        "p_restore_luck_s"
+      ],
+      [
+        -3,
+        "p_restore_personality_s"
+      ],
+      [
+        -3,
+        "p_restore_speed_s"
+      ],
+      [
+        -3,
+        "p_restore_strength_s"
+      ],
+      [
+        -3,
+        "p_restore_willpower_s"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_corpseloot_01",
+    "name": "Cadáver",
+    "script": "Sound_Flies",
+    "mesh": "o\\contain_corpse20.NIF",
+    "encumbrance": 120.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        5,
+        "bm_corpse_loot_01"
+      ],
+      [
+        1,
+        "bm_randomcuirass_smugglers"
+      ],
+      [
+        1,
+        "bm_randomgreaves_smugglers"
+      ],
+      [
+        1,
+        "bm_randomhealth_smugglers"
+      ],
+      [
+        1,
+        "bm_randomwpn_smugglers"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_corpseloot_02",
+    "name": "Cadáver",
+    "script": "Sound_Flies",
+    "mesh": "o\\contain_corpse10.NIF",
+    "encumbrance": 120.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        3,
+        "ingred_bonemeal_01"
+      ],
+      [
+        5,
+        "bm_corpse_loot_01"
+      ],
+      [
+        45,
+        "random gold"
+      ],
+      [
+        1,
+        "bm_randomboots_smugglers"
+      ],
+      [
+        1,
+        "bm_randomleft_smugglers"
+      ],
+      [
+        1,
+        "bm_randomright_smugglers"
+      ],
+      [
+        1,
+        "bm_randomshield_smugglers"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_dungeonlloot_chest",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\contain_chest10.nif",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        10,
+        "bm_chest_loot_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_dungeonloot_barrel",
+    "name": "Barril",
+    "script": "",
+    "mesh": "o\\Contain_barrel_01.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        5,
+        "bm_chest_loot_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_karstaag_barrel",
+    "name": "Barril",
+    "script": "",
+    "mesh": "o\\Contain_barrel_01.nif",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        10,
+        "bm_karstaag_barrels"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_karstaag_crate",
+    "name": "Caja",
+    "script": "",
+    "mesh": "o\\Contain_crate_01.nif",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        10,
+        "bm_karstaag_crates"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_nordictomb_01",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\contain_chest10.nif",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        7,
+        "bm_random_nordictomb"
+      ],
+      [
+        1,
+        "random_ingredient"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_nordictomb_02",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\contain_chest10.nif",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_belladonna_spriggan"
+      ],
+      [
+        3,
+        "random_loot_special"
+      ],
+      [
+        2,
+        "bm_random_healthpotions"
+      ],
+      [
+        5,
+        "bm_chest_loot_01"
+      ],
+      [
+        5,
+        "bm_random_enchanted"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_scroll_chest",
+    "name": "Cofre sellado con cuero",
+    "script": "",
+    "mesh": "o\\contain_chest10.nif",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        10,
+        "sc_bodily_restoration"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_urn_01",
+    "name": "Urna",
+    "script": "",
+    "mesh": "o\\Contain_urn_01.NIF",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_nordictomb_rare"
+      ],
+      [
+        1,
+        "random_ingredient"
+      ],
+      [
+        1,
+        "random_belladonna_spriggan"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "bm_urn_ingred",
+    "name": "Urna",
+    "script": "",
+    "mesh": "o\\Contain_urn_02.NIF",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_belladonna_spriggan"
+      ],
+      [
+        1,
+        "random_ingredient"
+      ],
+      [
+        1,
+        "random_loot_special"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "PERSISTENT",
+    "id": "chest_ClawFang_UNIQUE",
+    "name": "Cofre",
+    "script": "totemchestScript",
+    "mesh": "o\\Contain_De_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "Misc_BM_ClawFang_UNIQUE"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_basket_01_bones",
+    "name": "Cesta",
+    "script": "",
+    "mesh": "o\\Contain_Com_Basket_01.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        5,
+        "misc_skull00"
+      ],
+      [
+        1,
+        "misc_shears_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_01_hircine",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_01.NIF",
+    "encumbrance": 150.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "key_hircine1"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_01_hircine2",
+    "name": "Cofre",
+    "script": "hircinechestScript",
+    "mesh": "o\\Contain_Com_Chest_01.NIF",
+    "encumbrance": 150.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "PERSISTENT",
+    "id": "com_chest_02_maryn",
+    "name": "Cofre",
+    "script": "ColonyChestMaryn",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_BM_armor_01",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "BM bear right gauntlet"
+      ],
+      [
+        1,
+        "BM bear boots"
+      ],
+      [
+        1,
+        "BM Bear left Pauldron"
+      ],
+      [
+        1,
+        "BM bear cuirass"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_BM_armor_02",
+    "name": "Cofre",
+    "script": "",
+    "mesh": "o\\Contain_Com_Chest_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "bm wolf left gauntlet"
+      ],
+      [
+        1,
+        "BM wolf boots"
+      ],
+      [
+        1,
+        "BM Wolf right pauldron"
+      ],
+      [
+        1,
+        "BM Wolf Helmet"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "com_chest_gustav",
+    "name": "Cofre de Gustav",
+    "script": "",
+    "mesh": "o\\contain_chest10.nif",
+    "encumbrance": 150.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        20,
+        "flame_bolt"
+      ],
+      [
+        1,
+        "steel crossbow"
+      ],
+      [
+        1,
+        "steel flameblade"
+      ],
+      [
+        1,
+        "nordic_leather_shield"
+      ],
+      [
+        1,
+        "fur_gauntlet_right"
+      ],
+      [
+        1,
+        "fur_gauntlet_left"
+      ],
+      [
+        1,
+        "fur_boots"
+      ],
+      [
+        1,
+        "fur_greaves"
+      ],
+      [
+        1,
+        "fur_pauldron_right"
+      ],
+      [
+        1,
+        "fur_pauldron_left"
+      ],
+      [
+        1,
+        "nordic_ringmail_cuirass"
+      ],
+      [
+        1,
+        "nordic_iron_helm"
+      ],
+      [
+        4,
+        "p_restore_health_q"
+      ],
+      [
+        4,
+        "p_restore_endurance_q"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "PERSISTENT",
+    "id": "com_sack_01_colony",
+    "name": "Saco de Ropas",
+    "script": "ColonyEquipBag",
+    "mesh": "o\\Contain_Com_Sack_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        5,
+        "BM bear greaves"
+      ],
+      [
+        1,
+        "BM wolf greaves"
+      ],
+      [
+        5,
+        "BM bear cuirass"
+      ],
+      [
+        1,
+        "BM wolf cuirass"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "PERSISTENT",
+    "id": "com_sack_02_colony",
+    "name": "Saco de Ropas",
+    "script": "ColonyEquipBag",
+    "mesh": "o\\Contain_Com_Sack_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        6,
+        "BM huntsman war axe"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "contain_corpse_angria",
+    "name": "Cadáver de Angria",
+    "script": "Sound_Flies",
+    "mesh": "o\\contain_corpse20.NIF",
+    "encumbrance": 120.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "steel_helm_ancient"
+      ],
+      [
+        1,
+        "ingred_bonemeal_01"
+      ],
+      [
+        1,
+        "l_m_amulets"
+      ],
+      [
+        1,
+        "random gold_lev_10"
+      ],
+      [
+        1,
+        "random_book_wizard_all"
+      ],
+      [
+        1,
+        "random_de_pos_01_nc"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "contain_corpse_fjalding",
+    "name": "Cadáver",
+    "script": "",
+    "mesh": "o\\contain_corpse10.NIF",
+    "encumbrance": 120.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "nordic broadsword"
+      ],
+      [
+        1,
+        "ingred_bonemeal_01"
+      ],
+      [
+        1,
+        "sc_fjaldingnote"
+      ],
+      [
+        150,
+        "Gold_001"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "contain_corpse_legge",
+    "name": "Cadáver de pionero",
+    "script": "",
+    "mesh": "o\\contain_corpse20.NIF",
+    "encumbrance": 120.0,
+    "container_flags": "IS_BASE",
+    "inventory": []
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "contain_corpse_thief1",
+    "name": "Cadáver",
+    "script": "Sound_Flies",
+    "mesh": "o\\contain_corpse20.NIF",
+    "encumbrance": 120.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "silver shortsword"
+      ],
+      [
+        1,
+        "ingred_bonemeal_01"
+      ],
+      [
+        1,
+        "pick_journeyman_01"
+      ],
+      [
+        1,
+        "probe_journeyman_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "contain_corpse_thief2",
+    "name": "Cadáver",
+    "script": "Sound_Flies",
+    "mesh": "o\\contain_corpse20.NIF",
+    "encumbrance": 120.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "silver shortsword"
+      ],
+      [
+        1,
+        "ingred_bonemeal_01"
+      ],
+      [
+        1,
+        "sc_frosselnote"
+      ],
+      [
+        1,
+        "pick_journeyman_01"
+      ],
+      [
+        1,
+        "probe_journeyman_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "crate_01_random_pos_co",
+    "name": "Caja",
+    "script": "ColonyDock",
+    "mesh": "o\\Contain_crate_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        6,
+        "random_pos"
+      ],
+      [
+        5,
+        "random gold"
+      ],
+      [
+        1,
+        "random_loot_special"
+      ],
+      [
+        1,
+        "random_potion_attribute_restore"
+      ],
+      [
+        20,
+        "random_loot_special_marksman"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "PERSISTENT",
+    "id": "crate_02_mead_berserker",
+    "name": "Caja de Aguamiel",
+    "script": "",
+    "mesh": "o\\Contain_crate_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        8,
+        "potion_nord_mead"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "PERSISTENT",
+    "id": "crate_02_mead_unique",
+    "name": "Cargamento de Aguamiel",
+    "script": "MeadScript",
+    "mesh": "o\\Contain_crate_02.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        20,
+        "potion_nord_mead"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_p_closet_02_nuncius",
+    "name": "Armario de Antonius Nuncius",
+    "script": "nunciusClosetScript",
+    "mesh": "o\\Contain_De_Closet_02.NIF",
+    "encumbrance": 300.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        10,
+        "potion_comberry_brandy_01"
+      ],
+      [
+        10,
+        "potion_comberry_wine_01"
+      ],
+      [
+        10,
+        "potion_cyro_brandy_01"
+      ],
+      [
+        10,
+        "Potion_Cyro_Whiskey_01"
+      ],
+      [
+        10,
+        "Potion_Local_Brew_01"
+      ],
+      [
+        10,
+        "potion_local_liquor_01"
+      ],
+      [
+        10,
+        "potion_skooma_01"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "de_p_desk_nuncius",
+    "name": "Escritorio de Antonius",
+    "script": "nunciusStashScript",
+    "mesh": "o\\Contain_De_Desk_01.NIF",
+    "encumbrance": 75.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        2,
+        "Potion_Local_Brew_01"
+      ],
+      [
+        2,
+        "Potion_Cyro_Whiskey_01"
+      ],
+      [
+        1,
+        "potion_comberry_brandy_01"
+      ],
+      [
+        1,
+        "potion_comberry_wine_01"
+      ],
+      [
+        1,
+        "potion_cyro_brandy_01"
+      ],
+      [
+        1,
+        "potion_local_liquor_01"
+      ],
+      [
+        1,
+        "potion_skooma_01"
+      ],
+      [
+        256,
+        "Gold_001"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_ebony_01_colony",
+    "name": "Ébano en bruto",
+    "script": "",
+    "mesh": "o\\Contain_rock_ebony_01.nif",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_ebony"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_ebony_02_colony",
+    "name": "Ébano en bruto",
+    "script": "",
+    "mesh": "o\\Contain_rock_ebony_02.nif",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "ingred_raw_ebony_01"
+      ],
+      [
+        1,
+        "random_ebony"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_ebony_05_colony",
+    "name": "Ébano en bruto",
+    "script": "",
+    "mesh": "o\\Contain_rock_ebony_05.nif",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "ingred_raw_ebony_01"
+      ],
+      [
+        1,
+        "random_ebony"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_ebony_06_colony",
+    "name": "Ébano en bruto",
+    "script": "",
+    "mesh": "o\\Contain_rock_ebony_06.nif",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "ingred_raw_ebony_01"
+      ],
+      [
+        1,
+        "random_ebony"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "rock_ebony_07_colony",
+    "name": "Ébano en bruto",
+    "script": "",
+    "mesh": "o\\Contain_rock_ebony_07.nif",
+    "encumbrance": 0.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "ingred_raw_ebony_01"
+      ],
+      [
+        1,
+        "random_ebony"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "test_crate_all_armor_bm",
+    "name": "Cofre Arm. Luna Sangrienta",
+    "script": "",
+    "mesh": "o\\Contain_chest_large_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "BM_Ice minion_Shield1"
+      ],
+      [
+        1,
+        "BM_Ice_Shield"
+      ],
+      [
+        1,
+        "BM_NordicMail_Shield"
+      ],
+      [
+        1,
+        "BM wolf shield"
+      ],
+      [
+        1,
+        "BM bear shield"
+      ],
+      [
+        1,
+        "BM bear right gauntlet"
+      ],
+      [
+        1,
+        "BM wolf right gauntlet"
+      ],
+      [
+        1,
+        "BM_bear_right_gauntlet_snow"
+      ],
+      [
+        1,
+        "BM_NordicMail_gauntletR"
+      ],
+      [
+        1,
+        "BM_wolf_right_gauntlet_snow"
+      ],
+      [
+        1,
+        "BM_Ice_gauntletR"
+      ],
+      [
+        1,
+        "bm bear left gauntlet"
+      ],
+      [
+        1,
+        "bm wolf left gauntlet"
+      ],
+      [
+        1,
+        "BM_bear_left_gauntlet_snow"
+      ],
+      [
+        1,
+        "BM_NordicMail_gauntletL"
+      ],
+      [
+        1,
+        "BM_wolf_left_gauntlet_snow"
+      ],
+      [
+        1,
+        "BM_Ice_gauntletL"
+      ],
+      [
+        1,
+        "BM bear boots"
+      ],
+      [
+        1,
+        "BM wolf boots"
+      ],
+      [
+        1,
+        "BM_bear_boots_snow"
+      ],
+      [
+        1,
+        "BM_NordicMail_Boots"
+      ],
+      [
+        1,
+        "BM_wolf_boots_snow"
+      ],
+      [
+        1,
+        "BM_Ice_Boots"
+      ],
+      [
+        1,
+        "BM bear greaves"
+      ],
+      [
+        1,
+        "BM wolf greaves"
+      ],
+      [
+        1,
+        "BM_bear_greaves_snow"
+      ],
+      [
+        1,
+        "BM_NordicMail_greaves"
+      ],
+      [
+        1,
+        "BM_wolf_greaves_snow"
+      ],
+      [
+        1,
+        "BM_Ice_greaves"
+      ],
+      [
+        1,
+        "BM bear right pauldron"
+      ],
+      [
+        1,
+        "BM Wolf right pauldron"
+      ],
+      [
+        1,
+        "BM_bear_right_pauldron_snow"
+      ],
+      [
+        1,
+        "BM_NordicMail_PauldronR"
+      ],
+      [
+        1,
+        "BM_wolf_right_pauldron_snow"
+      ],
+      [
+        1,
+        "BM_Ice_PauldronR"
+      ],
+      [
+        1,
+        "BM Bear left Pauldron"
+      ],
+      [
+        1,
+        "BM Wolf Left Pauldron"
+      ],
+      [
+        1,
+        "BM_Bear_left_Pauldron_snow"
+      ],
+      [
+        1,
+        "BM_NordicMail_PauldronL"
+      ],
+      [
+        1,
+        "BM_wolf_left_pauldron_snow"
+      ],
+      [
+        1,
+        "BM_Ice_PauldronL"
+      ],
+      [
+        1,
+        "BM bear cuirass"
+      ],
+      [
+        1,
+        "BM wolf cuirass"
+      ],
+      [
+        1,
+        "BM_bear_cuirass_snow"
+      ],
+      [
+        1,
+        "BM_NordicMail_cuirass"
+      ],
+      [
+        1,
+        "BM_wolf_cuirass_snow"
+      ],
+      [
+        1,
+        "BM_Ice_cuirass"
+      ],
+      [
+        1,
+        "BM Bear Helmet"
+      ],
+      [
+        1,
+        "BM Wolf Helmet"
+      ],
+      [
+        1,
+        "BM_bear_helmet_snow"
+      ],
+      [
+        1,
+        "BM_NordicMail_Helmet"
+      ],
+      [
+        1,
+        "BM_wolf_helmet_snow"
+      ],
+      [
+        1,
+        "BM_Ice_Helmet"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "test_crate_all_cloth_bm",
+    "name": "Cofre de Ropas Luna Sangrienta",
+    "script": "",
+    "mesh": "o\\Contain_chest_large_01.NIF",
+    "encumbrance": 100.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "BM_Nordic01_gloveL"
+      ],
+      [
+        1,
+        "BM_Nordic02_gloveL"
+      ],
+      [
+        1,
+        "BM_Wool01_gloveL"
+      ],
+      [
+        1,
+        "BM_Wool02_gloveL"
+      ],
+      [
+        1,
+        "BM_Nordic01_gloveR"
+      ],
+      [
+        1,
+        "BM_Nordic02_gloveR"
+      ],
+      [
+        1,
+        "BM_Wool01_gloveR"
+      ],
+      [
+        1,
+        "BM_Wool02_gloveR"
+      ],
+      [
+        1,
+        "BM_Nordic01_Robe"
+      ],
+      [
+        1,
+        "BM_Nordic01_shirt"
+      ],
+      [
+        1,
+        "BM_Nordic02_shirt"
+      ],
+      [
+        1,
+        "BM_Wool01_shirt"
+      ],
+      [
+        1,
+        "BM_Wool02_shirt"
+      ],
+      [
+        1,
+        "BM_Nordic01_shoes"
+      ],
+      [
+        1,
+        "BM_Nordic02_shoes"
+      ],
+      [
+        1,
+        "BM_Wool01_shoes"
+      ],
+      [
+        1,
+        "BM_Wool02_shoes"
+      ],
+      [
+        1,
+        "BM_Nordic01_pants"
+      ],
+      [
+        1,
+        "BM_Nordic02_pants"
+      ],
+      [
+        1,
+        "BM_Wool01_pants"
+      ],
+      [
+        1,
+        "BM_Wool02_pants"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "test_crate_all_wpn_bm",
+    "name": "Cofre de Armas Luna Sangrienta",
+    "script": "",
+    "mesh": "o\\Contain_chest_large_01.NIF",
+    "encumbrance": 200.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        50,
+        "BM Huntsmanbolt"
+      ],
+      [
+        1,
+        "BM huntsman crossbow"
+      ],
+      [
+        1,
+        "BM nordic silver battleaxe"
+      ],
+      [
+        1,
+        "BM ice war axe"
+      ],
+      [
+        1,
+        "BM huntsman axe"
+      ],
+      [
+        1,
+        "BM huntsman war axe"
+      ],
+      [
+        1,
+        "BM Nordic Pick"
+      ],
+      [
+        1,
+        "BM nordic silver axe"
+      ],
+      [
+        1,
+        "BM Huntsman Spear"
+      ],
+      [
+        1,
+        "BM ice mace"
+      ],
+      [
+        1,
+        "BM nordic silver mace"
+      ],
+      [
+        1,
+        "BM nordic silver claymore"
+      ],
+      [
+        1,
+        "BM huntsman longsword"
+      ],
+      [
+        1,
+        "BM ice longsword"
+      ],
+      [
+        1,
+        "BM nordic silver longsword"
+      ],
+      [
+        1,
+        "BM riekling sword"
+      ],
+      [
+        1,
+        "BM_ice_minion_lance"
+      ],
+      [
+        1,
+        "BM ice dagger"
+      ],
+      [
+        1,
+        "BM nordic silver dagger"
+      ],
+      [
+        1,
+        "BM nordic silver shortsword"
+      ]
+    ]
+  },
+  {
+    "type": "Container",
+    "flags": "",
+    "id": "zzzzzz",
+    "name": "Cesta",
+    "script": "",
+    "mesh": "o\\Contain_Com_Basket_01.NIF",
+    "encumbrance": 50.0,
+    "container_flags": "IS_BASE",
+    "inventory": [
+      [
+        1,
+        "random_pos"
+      ],
+      [
+        1,
+        "random_loot_special"
+      ],
+      [
+        30,
+        "random_loot_special_marksman"
+      ]
+    ]
+  }
+]

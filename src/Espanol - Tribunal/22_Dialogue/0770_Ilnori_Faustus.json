@@ -1,0 +1,149 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Ilnori Faustus",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22994285112239929504",
+    "prev_id": "",
+    "next_id": "600439262278919734",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ese maldito gallito, chupa-scribs, hijo de puta de Hammerfell. El idiota se mató a si mismo. No es una gran pérdida, dirás, y no voy a discutir contigo, pero me deja sin un aprendiz. Si encuentras a algún joven sano buscando trabajo, hazle saber que necesito un aprendiz nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ilnori_faustus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MS_JobHunt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_JobHunt\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "600439262278919734",
+    "prev_id": "22994285112239929504",
+    "next_id": "19612315831551812427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ese maldito gallito, chupa-scribs, hijo de puta de Hammerfell. Me dejó hace unas pocas horas sin siquiera un adiós con la mano. Sencillamente salió por la puerta. Bueno, que se pudra, supongo, pero sigo necesitando un aprendiz. Si encuentras a algún joven sano buscando trabajo, hazle saber que necesito un aprendiz nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "change",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MS_JobHunt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_JobHunt\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19612315831551812427",
+    "prev_id": "600439262278919734",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, él es mi aprendiz, y el último aprendiz Imperial que me fuerzan a coger, eso está claro. No hace ni pizca de trabajo, prefiere sentarse y limpiar sus malditas uñas y decirme que puñetero zoquete soy. Dudo que permanezca por aqui mucho más dandome la lata. El parece que le atrae la muerte como un imán.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "change",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Less",
+        "id": "ilnori_faustus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "suministros esenciales",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2574426244513322545",
+    "prev_id": "",
+    "next_id": "26545254192088211895",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crulius pontanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te dí los pergaminos. Pero, como dije, también podrías querer echar una ojeada a mi selección de pergaminos para conformar tu propio estilo personal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_Supplies2",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26545254192088211895",
+    "prev_id": "2574426244513322545",
+    "next_id": "2668431443105585643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crulius pontanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Eres %PCName? Caius dijo que vendrías. He elegido de entre mis mejores pergaminos. No conozco tus preferencias o situación, pero Bendiciónes y Barreras siempre vienen bien. Pureza del Cuerpo te ayuda increíblemente en una lucha. Y, por supuesto, Intervención Divina te lleva sano y salvo hasta un santuario del culto Imperial cuando todo lo demás falla. Aquí. Están pagados. Ahora, no sé cuanto tienes, pero también puedes echar un vistazo a mi selección de pergaminos para lograr tu estilo personal.",
+    "filters": [],
+    "script_text": "player->additem sc_divineintervention 1\r\nplayer->additem sc_secondbarrier 1\r\nplayer->additem sc_warriorsblessing 1\r\nplayer->additem sc_purityofbody 2\r\njournal A2_1_Supplies2 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2668431443105585643",
+    "prev_id": "26545254192088211895",
+    "next_id": "25281185372478627323",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "somutis vunnis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te dí las pociones. Pero tengo muchas otras pociones en venta, y todas las ganancias van destinados a apoyar las buenas obras y trabajos del culto Imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_Supplies",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25281185372478627323",
+    "prev_id": "2668431443105585643",
+    "next_id": "1714292802532715578",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "somutis vunnis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Caius dijo que un amigo se estaba adentrando en el campo, y puede que tuviese necesidad de algunas pociones. Te he dado curas y fortalezas. No te cobraré. Pero, si quieres mi consejo, y puedes permitírtelo, haz acopio de curas. No hay altares de curación del culto Imperial al norte de Ald'ruhn; el de Gnisis está lejos al oeste. Y hemos tenido muchos informes recientes de criaturas enfermas y criaturas infestadas en las tierras salvajes del norte.",
+    "filters": [],
+    "script_text": "player->additem p_cure_common_s 2\r\nplayer->additem p_cure_blight_s 2\r\nplayer->additem p_fortify_health_c 1\r\nplayer->additem p_fortify_strength_c 1\r\nplayer->additem p_fortify_speed_c 1\r\njournal A2_1_Supplies 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1714292802532715578",
+    "prev_id": "25281185372478627323",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Antes de que vayas al campamento Urshilaku, visita a Somutis Vunnis y Crulius Pontanian en el Fuerte Moonmoth. Les he pedido que guardasen algunas pociones y pergaminos para tí. Cortesía del Emperador. En particular, querrás las pociones curativas; He oído que la plaga es muy mala arriba en el norte. Y usa el pergamino de Intervención Divina si te encuentras en apuros. Te llevará sano y salvo a un santuario del culto Imperial, donde puedes sanarte, reequiparte y volver a intentarlo.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

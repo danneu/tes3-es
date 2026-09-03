@@ -1,0 +1,106 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "TR_DBHunt",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322522690173511055",
+    "prev_id": "",
+    "next_id": "21954226892068216209",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caza a la Hermandad Oscura",
+    "quest_state": "Name",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21954226892068216209",
+    "prev_id": "322522690173511055",
+    "next_id": "6154171682605531466",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 1,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He encontrado el escondite de la Hermandad Oscura en el Viejo Mournhold.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6154171682605531466",
+    "prev_id": "21954226892068216209",
+    "next_id": "12631170692358815522",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 100,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He matado a Dandras Vules, el líder de la Hermandad Oscura en Mournhold. Antes de morir, habló conmigo. \"Dile a mi señor que he fallado...\" De quién hablaba Vules, aún no lo sé. Tal vez encuentre alguna pista de quién es quien que quiere verme sin vida en sus aposentos.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12631170692358815522",
+    "prev_id": "6154171682605531466",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Journal",
+      "disposition": 110,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He encontrado un contrato de la Hermandad Oscura que me marca como objetivo de asesinato. El contrato fue creado a nombre de \"H.\" Esto debe darme alguna pista para saber quien me quiere sin vida. Debo reportar mi hallazgo a algún guardia inmediatamente.",
+    "quest_state": "Finished",
+    "filters": [],
+    "script_text": ""
+  }
+]

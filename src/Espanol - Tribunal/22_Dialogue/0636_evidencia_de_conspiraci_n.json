@@ -1,0 +1,2013 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "evidencia de conspiración",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1000532027194767464",
+    "prev_id": "",
+    "next_id": "1859616180159376257",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Hloggar the Bloody",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No lo entiendo. ¿No quieres pelear? ¡Oh! ¡Espera! Ya veo. ¡Eres un tío BUENO! Claro. Entiendo. Ahora tengo que perderme. Rápido, ¿verdad? Bien. Hora de usar ese viejo amuleto de Recall. Hasta luego, amigo... y gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Goodbye\r\nPLAYSOUND \"mysticism cast\"\r\nJournal TR08_Hlaalu_Hloggar 1\r\n\"Hloggar the Bloody\"->disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1859616180159376257",
+    "prev_id": "1000532027194767464",
+    "next_id": "2399676732390316704",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Hloggar the Bloody",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso me va bien. ¡Por Athyn! ¡Que el mundo se cubra con tu sangre aguada de perro!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nSetDisposition 0\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2399676732390316704",
+    "prev_id": "1859616180159376257",
+    "next_id": "271320323276695869",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Hloggar the Bloody",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí? Bueno, ¿qué vas a hacer al respecto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Choice \"Denuncia a Hloggar el Sangriento y ejecútalo.\" 1 \"Advierte a Hloggar el Sangriento y déjale ir.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "271320323276695869",
+    "prev_id": "2399676732390316704",
+    "next_id": "211661892298612859",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Forven Berano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, dioses, ¡GRACIAS! ¡Bendiciones de los Nueve y Almsivi, y cualquier otro que quieras! Gracias a los dioses que tengo una Marca. Me voy ahora -- y te aseguro que nunca traicionaré tu misericordia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Goodbye\r\nPLAYSOUND \"mysticism cast\"\r\nJournal TR08_Hlaalu_Berano 1\r\n\"Forven Berano\"->disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "211661892298612859",
+    "prev_id": "271320323276695869",
+    "next_id": "570628693213127746",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Forven Berano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres despreciable. Un lacayo del sangriento tirano Helseth. Te mostraré que un noble Hlaalu real sabe como vivir -- o morir -- por el honor y la justicia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nSetDisposition 0\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "570628693213127746",
+    "prev_id": "211661892298612859",
+    "next_id": "158078172662432349",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Forven Berano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé de qué estás hablando. Ésto es obviamente un error...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Choice \"Denuncia a Forven Berano, y ejecútalo.\" 1 \"Advierte a Forven Berano, y déjalo escapar.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "158078172662432349",
+    "prev_id": "570628693213127746",
+    "next_id": "16757252371870817526",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Bedal Alen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has demostrado ser una persona honorable %PCRace. Te lo agradezco. Me absentaré de Mournhold inmediatamente. Y moriría antes de traicionar tu generosidad. Ahora, si me disculpas, creo que una Intervención de Almsivi me salvará de morir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Goodbye\r\nPLAYSOUND \"mysticism cast\"\r\nJournal TR08_Hlaalu_Alen 1\r\n\"Bedal Alen\"->disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16757252371870817526",
+    "prev_id": "158078172662432349",
+    "next_id": "223912605192844626",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Bedal Alen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pero... Veo que estoy condenado. Entonces es mejor morir que pudrirme en la mazmorra de Helseth. ¡Da lo mejor de tí, villano!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nSetDisposition 0\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "223912605192844626",
+    "prev_id": "16757252371870817526",
+    "next_id": "199449792064116824",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Bedal Alen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, dios. SABÍA que esto pasaría. ¡Por favor, ten misericordia!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": "Choice \"Denuncia a Bedal Alen, y ejecútalo.\" 1 \"Advierte a Bedal Alen, y déjalo escapar.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199449792064116824",
+    "prev_id": "223912605192844626",
+    "next_id": "1955859873274528007",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú te has encargado de ésta materia. Y ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR09_Journalist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1955859873274528007",
+    "prev_id": "199449792064116824",
+    "next_id": "2008049301865031512",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú te has encargado de ésta materia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2008049301865031512",
+    "prev_id": "1955859873274528007",
+    "next_id": "23740127602888827024",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has ejecutado a Forven Berano, Hloggar el Sangriento, y Bedal Alen? Enhorabuena. Es costumbre el pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro, y las gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23740127602888827024",
+    "prev_id": "2008049301865031512",
+    "next_id": "305942168288662409",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Forven Berano se ha fugado? Debe haber algún informante en el Palacio. Bueno, al menos tienes a Bedal Alen y Hloggar el Sangriento. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 2000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 160\r\nplayer->additem gold_001 2000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305942168288662409",
+    "prev_id": "23740127602888827024",
+    "next_id": "34224778289443682",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Hloggar el Sangriento se ha fugado? Debe haber algún informante en el Palacio. Bueno, al menos tienes a Bedal Alen y Forven Berano. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 2000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 150\r\nplayer->additem gold_001 2000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "34224778289443682",
+    "prev_id": "305942168288662409",
+    "next_id": "1780421523146399445",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Bedal Alen se ha fugado? Debe haber algún informante en el Palacio. Bueno, al menos tienes a Hloggar el Sangriento y Forven Berano. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 2000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 140\r\nplayer->additem gold_001 2000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1780421523146399445",
+    "prev_id": "34224778289443682",
+    "next_id": "29539278151999930680",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Bedal Alen y Forven Berano se han fugado? Debe haber algún informante en el Palacio. Bueno, al menos tienes a Hloggar el Sangriento. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 1000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 130\r\nplayer->additem gold_001 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29539278151999930680",
+    "prev_id": "1780421523146399445",
+    "next_id": "3857110251543621159",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Bedal Alen y Hloggar el Sangriento se han fugado? Debe haber algún informante en el Palacio. Bueno, al menos tienes a Forven Berano. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 1000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 120\r\nplayer->additem gold_001 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3857110251543621159",
+    "prev_id": "29539278151999930680",
+    "next_id": "20375269761860419344",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Forven Berano y Hloggar el Sangriento se han fugado? Debe haber algún informante en el Palacio. Bueno, al menos tienes a Bedal Alen. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 1000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen_A",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 110\r\nplayer->additem gold_001 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20375269761860419344",
+    "prev_id": "3857110251543621159",
+    "next_id": "169031637313058752",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Forven Berano, Hloggar el Sangriento, y Bedal Alen se han fugado? ¿Los tres? Debe haber algún informante en el Palacio. Bueno, has hecho lo mejor que has podido. Tienes mi agradecimiento, y le diré al Rey Helseth que lo has intentado. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "169031637313058752",
+    "prev_id": "20375269761860419344",
+    "next_id": "3122723211100715949",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que YA te has encargado de Forven Berano, Hloggar el Sangriento, y Bedal Alen? Hmm. Bien, entonces... Debo darte la enhorabuena. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Hloggar the Bloody",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Forven Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3122723211100715949",
+    "prev_id": "169031637313058752",
+    "next_id": "1416731815996031460",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que YA te has encargado de Forven Berano, Hloggar el Sangriento, y Bedal Alen? Hmm. Bien, entonces... Debo darte la enhorabuena. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Bedal Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Forven Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1416731815996031460",
+    "prev_id": "3122723211100715949",
+    "next_id": "7489317781771710612",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que YA te has encargado de Forven Berano, Hloggar el Sangriento, y Bedal Alen? Hmm. Bien, entonces... Debo darte la enhorabuena. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Forven Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7489317781771710612",
+    "prev_id": "1416731815996031460",
+    "next_id": "2211118963943931116",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que YA te has encargado de Forven Berano, Hloggar el Sangriento, y Bedal Alen? Hmm. Bien, entonces... Debo darte la enhorabuena. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Bedal Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Hloggar the Bloody",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2211118963943931116",
+    "prev_id": "7489317781771710612",
+    "next_id": "169781756886312434",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que YA te has encargado de Forven Berano, Hloggar el Sangriento, y Bedal Alen? Hmm. Bien, entonces... Debo darte la enhorabuena. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Hloggar the Bloody",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Forven Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "169781756886312434",
+    "prev_id": "2211118963943931116",
+    "next_id": "2162280071061824020",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que YA te has encargado de Forven Berano, Hloggar el Sangriento, y Bedal Alen? Hmm. Bien, entonces... Debo darte la enhorabuena. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Hloggar the Bloody",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2162280071061824020",
+    "prev_id": "169781756886312434",
+    "next_id": "11210183761801730419",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que YA te has encargado de Forven Berano, Hloggar el Sangriento, y Bedal Alen? Hmm. Bien, entonces... Debo darte la enhorabuena. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Bedal Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Hloggar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11210183761801730419",
+    "prev_id": "2162280071061824020",
+    "next_id": "318282811935921996",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que YA te has encargado de Forven Berano, Hloggar el Sangriento, y Bedal Alen? Hmm. Bien, entonces... Debo darte la enhorabuena. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Bedal Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Hloggar the Bloody",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu_Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "318282811935921996",
+    "prev_id": "11210183761801730419",
+    "next_id": "376101122221425738",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices que YA has ejecutado a Forven Berano, Hloggar el Sangriento, y Bedal Alen? Hmm. Bueno. Es impresionante que te hayas anticipado a nuestra necesidad. Bien, entonces... Debo darte la enhorabuena. Es costumbre pagar al ejecutor por sus servicios. Aquí tienes 3000 monedas de oro y nuestras gracias. Ahora quiero que ayudes encontrando al escritor anónimo de 'La Lengua Común'.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Bedal Alen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Hloggar the Bloody",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Forven Berano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 170\r\nplayer->additem gold_001 3000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "376101122221425738",
+    "prev_id": "318282811935921996",
+    "next_id": "147854090128441386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando hayas ejecutado a Forven Berano, Hloggar el Sangriento, y Bedal Alen, regresa a mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "147854090128441386",
+    "prev_id": "376101122221425738",
+    "next_id": "1942454881565631917",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que debe interesarte. El servir al Rey Helseth es lo mejor para tí. Pero como quieras. Habla conmigo si cambias de parecer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1942454881565631917",
+    "prev_id": "147854090128441386",
+    "next_id": "125324300905212292",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Cuando hayas ejecutado a los traidores, regresa a mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 70\r\nplayer->additem writ_Berano 1\r\nplayer->additem writ_Hloggar 1\r\nplayer->additem writ_Alen 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "125324300905212292",
+    "prev_id": "1942454881565631917",
+    "next_id": "1631525733453816984",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta carta que encontraste es muy interesante. Forven Berano, Hloggar el Sangriento, y Bedal Alen están obviamente conspirando para matar al Rey Helseth. Es traición, y se castiga con la muerte. Crearé mandatos judiciales para su ejecución inmediatamente. Le harás un gran servicio al rey si ejecutas a estos traidores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_Alen_note",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Me encargaré de ello.\" 4 \"No me interesa.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1631525733453816984",
+    "prev_id": "125324300905212292",
+    "next_id": "457917868521923000",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado evidencia de conspiración contra el Rey Helseth por los nobles Hlaalu?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "457917868521923000",
+    "prev_id": "1631525733453816984",
+    "next_id": "2290010867710411847",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es algo que debes estudiar. Sólo la viuda del rey, Ravani Llethan, vive en la mansión Llethan ahora. Tal vez hayan guardias. Tal vez debas ir a ofrecer las condolencias a la viuda, y echar una ojeada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu_A 5\r\nChoice \"Me encargaré de ello.\" 1 \"No me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2290010867710411847",
+    "prev_id": "457917868521923000",
+    "next_id": "21291465394412950",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si debes depender de esa información, tal vez no seas tan útil para mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Choice \"Me encargaré de ello.\" 1 \"No me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21291465394412950",
+    "prev_id": "2290010867710411847",
+    "next_id": "18603289721666013407",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Ya veo. No te interesa ahora, tal vez. Pero confío en que cambies de opinión. Estaré aquí esperando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18603289721666013407",
+    "prev_id": "21291465394412950",
+    "next_id": "22200289043091920882",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Si encuentras evidencia de conspiración, tráemela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR08_Hlaalu 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22200289043091920882",
+    "prev_id": "18603289721666013407",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los partidarios del viejo rey Hlaalu no han aceptado de buen grado la ascensión al Trono del Rey Helseth. Tal vez crean que otro candidato -- un candidato Hlaalu, por ejemplo -- pueda ser mejor. Tal vez tengan algún plan para expresar esa preferencia. Si es así, dudo que sean francos al respecto. Pero tal vez debas buscar documentos en la mansión Llethan, diarios u otra evidencia tangible de esos planes.",
+    "filters": [],
+    "script_text": "Choice \"Me encargaré de ello.\" 1 \"No me interesa.\" 2 \"Pregunta acerca de las defensas de la mansión Llethan\" 3"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "lugar seguro",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1856323442151927010",
+    "prev_id": "",
+    "next_id": "2506946612893128418",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has hecho de Ald Daedroth un refugio seguro para los Ahemmusa. Gracias, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2506946612893128418",
+    "prev_id": "1856323442151927010",
+    "next_id": "292442930812206363",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En épocas pasadas, cuando eran amenazados, los Ahemmusa podían refugiarse en las ruinas de Ald Daedroth. Pero ahora la sacerdotisa Hlireni Indavel ha restaurado el santuario Daédrico y adoradores de Sheogorath moran allí, protegidos por terribles sortilegios e invocaciones. Primero, irás a Ald Daedroth y lograrás hacerlo seguro para los Ahemmusa. Entonces volverás y te acompañaré allí, y si Ald Daedroth es un lugar seguro para mi pueblo, entonces podré nombrarte Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"A2-6_Incarnate\" >= 50; \r\nJournal \"B2_AhemmusaSafe\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "292442930812206363",
+    "prev_id": "2506946612893128418",
+    "next_id": "10585218822349710444",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yenammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has hecho de Ald Daedroth un refugio seguro para los Ahemmusa. Gracias, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Yenammu; Journal \"B2_AhemmusaSafe\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10585218822349710444",
+    "prev_id": "292442930812206363",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yenammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesitamos ir a un lugar donde nuestros rebaños y nuestro pueblo puedan estar a salvo de la plaga y los monstruos de plaga. Para nosotros es un asunto de vida o muerte. Tenemos la esperanza de que algún día feliz el Nerevarine de la profecía consiga derrotar a Dagoth Ur, derrocar a los falsos dioses, que la plaga desaparezca, que no haya más animales enfermos ni monstruos y podamos vivir aquí en paz. Pero si no encontramos un lugar seguro ahora, no sobreviviremos para ver ese día feliz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Yenammu; Journal \"A2-6_Incarnate\" >= 50;"
+  }
+]

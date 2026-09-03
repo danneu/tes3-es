@@ -1,0 +1,2135 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Santuario de Azura",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        2828576,
+        1069547520
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        15,
+        15,
+        25,
+        0
+      ],
+      "sunlight_color": [
+        18,
+        22,
+        22,
+        0
+      ],
+      "fog_color": [
+        32,
+        41,
+        43,
+        0
+      ],
+      "fog_density": 1.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 51266,
+        "id": "active_dae_azura",
+        "temporary": false,
+        "translation": [
+          -635.165,
+          5148.609,
+          83.185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51267,
+        "id": "ex_dae_door_load_oval",
+        "temporary": false,
+        "translation": [
+          3360.0,
+          5120.0,
+          -4.923
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            161719.62,
+            -61789.844,
+            1664.959
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.7854718
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51268,
+        "id": "light_dae_brazier00",
+        "temporary": true,
+        "translation": [
+          -272.0,
+          5376.0,
+          88.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51269,
+        "id": "light_dae_brazier00",
+        "temporary": true,
+        "translation": [
+          -264.0,
+          4864.0,
+          88.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51270,
+        "id": "in_dae_room_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          6656.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51271,
+        "id": "in_dae_hall_l_entry_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          5632.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51272,
+        "id": "in_dae_hall_l_3way_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51273,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          5632.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51274,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51275,
+        "id": "in_dae_hall_l_entry_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          4096.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51276,
+        "id": "in_dae_room_l_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          3584.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51277,
+        "id": "in_dae_room_l_corner_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          3584.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51278,
+        "id": "in_dae_hall_l_entry_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51279,
+        "id": "in_dae_room_l_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          6656.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51280,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51281,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          4608.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51282,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          4096.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51283,
+        "id": "in_dae_room_l_side_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          3584.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51284,
+        "id": "in_dae_room_l_side_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          6656.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51285,
+        "id": "in_dae_room_l_side_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          4096.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51286,
+        "id": "in_dae_room_l_side_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          4608.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51287,
+        "id": "in_dae_room_l_side_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          5632.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51288,
+        "id": "in_dae_room_l_side_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51289,
+        "id": "in_dae_room_l_side_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          6656.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51290,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          5632.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51291,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51292,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4608.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51293,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4608.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51294,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4096.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51295,
+        "id": "in_dae_room_l_side_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          3584.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51296,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51297,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          5632.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51298,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4096.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51299,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          -0.00012207031,
+          4096.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51300,
+        "id": "in_dae_hall_l_entry_01",
+        "temporary": true,
+        "translation": [
+          1024.0002,
+          4608.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51301,
+        "id": "in_dae_room_l_corner_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          4608.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51302,
+        "id": "in_dae_room_l_corner_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          5632.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51303,
+        "id": "in_dae_platform_512_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4096.0,
+          7.6293945e-05
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51304,
+        "id": "in_dae_room_l_side_01",
+        "temporary": true,
+        "translation": [
+          -1024.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51305,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51306,
+        "id": "in_dae_hall_l_01",
+        "temporary": true,
+        "translation": [
+          2560.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51307,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51308,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51309,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          0.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51310,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51311,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          512.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51312,
+        "id": "in_dae_room_l_floor_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51313,
+        "id": "in_dae_room_l_roof_03",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51314,
+        "id": "in_dae_hall_l_3way_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          4096.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51315,
+        "id": "in_dae_hall_l_4way_01",
+        "temporary": true,
+        "translation": [
+          2048.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51316,
+        "id": "in_dae_hall_l_corner",
+        "temporary": true,
+        "translation": [
+          2048.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51317,
+        "id": "in_dae_hall_l_corner",
+        "temporary": true,
+        "translation": [
+          2048.0,
+          4096.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51318,
+        "id": "in_dae_hall_l_endcap_01",
+        "temporary": true,
+        "translation": [
+          3072.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51319,
+        "id": "in_dae_doorjamb_load",
+        "temporary": true,
+        "translation": [
+          3264.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51320,
+        "id": "in_dae_room_l_roof_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          4608.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51321,
+        "id": "in_dae_room_l_roof_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          5632.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51322,
+        "id": "in_dae_platform_stairs",
+        "temporary": true,
+        "translation": [
+          -416.0,
+          4096.0,
+          46.255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51323,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -248.0,
+          4848.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269907
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51324,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -248.0,
+          4880.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51325,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -280.0,
+          4880.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51326,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -280.0,
+          4848.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51327,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -864.0,
+          5344.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51328,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -864.0,
+          4896.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51329,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -416.0,
+          4896.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269907
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51330,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          4960.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51331,
+        "id": "in_dae_mezzanine_edge",
+        "temporary": true,
+        "translation": [
+          -832.0,
+          5120.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51332,
+        "id": "in_dae_mezzanine_edge",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          5312.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51333,
+        "id": "in_dae_mezzanine_edge",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          4928.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51334,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -416.0,
+          5344.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51335,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          5280.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51336,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -288.0,
+          5360.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51337,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          5360.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269907
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51338,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          5392.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3561945
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51339,
+        "id": "in_dae_platform_stairs",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          5120.0,
+          76.586876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51340,
+        "id": "in_dae_platform_stairs",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          4096.0,
+          46.255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51341,
+        "id": "in_dae_platform_stairs",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4000.0,
+          46.255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51342,
+        "id": "in_dae_platform_stairs",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4192.0,
+          46.255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51343,
+        "id": "in_dae_platform_512_01",
+        "temporary": true,
+        "translation": [
+          -640.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51344,
+        "id": "in_dae_rubble_pointy",
+        "temporary": true,
+        "translation": [
+          -288.0,
+          5392.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51345,
+        "id": "in_dae_platform_512_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.6
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51346,
+        "id": "in_dae_platform_stairs",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          6240.0,
+          46.255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51347,
+        "id": "in_dae_platform_stairs",
+        "temporary": true,
+        "translation": [
+          -416.0,
+          6144.0,
+          46.254555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51348,
+        "id": "in_dae_platform_stairs",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          6048.0,
+          46.254555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51349,
+        "id": "in_dae_platform_stairs",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          6144.0,
+          46.255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51350,
+        "id": "in_dae_pillar_tall.max",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          6144.0,
+          -928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51351,
+        "id": "in_dae_pillar_tall.max",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4096.0,
+          -928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51352,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          3182.3237,
+          5569.1074,
+          302.82422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5977874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51353,
+        "id": "in_dae_hall_l_entry_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          5120.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51354,
+        "id": "in_dae_room_l_corner_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          4608.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51355,
+        "id": "in_dae_room_l_corner_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          5632.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51356,
+        "id": "in_dae_hall_l_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          6144.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51357,
+        "id": "in_dae_hall_l_01",
+        "temporary": true,
+        "translation": [
+          1536.0,
+          4096.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51358,
+        "id": "in_dae_hall_l_01",
+        "temporary": true,
+        "translation": [
+          2048.0,
+          4608.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51359,
+        "id": "in_dae_hall_l_01",
+        "temporary": true,
+        "translation": [
+          2048.0,
+          5632.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51360,
+        "id": "light_dae_censer",
+        "temporary": true,
+        "translation": [
+          0.0,
+          5624.0,
+          344.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51361,
+        "id": "light_dae_censer",
+        "temporary": true,
+        "translation": [
+          0.0,
+          4608.0,
+          344.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51362,
+        "id": "light_dae_censer",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          6144.0,
+          504.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9123883
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51363,
+        "id": "light_dae_censer",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          4096.0,
+          504.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.212388
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51364,
+        "id": "light_dae_brazier00",
+        "temporary": true,
+        "translation": [
+          512.0,
+          5392.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51365,
+        "id": "light_dae_brazier00",
+        "temporary": true,
+        "translation": [
+          512.0,
+          4872.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51366,
+        "id": "light_dae_brazier00",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          4856.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51367,
+        "id": "light_dae_brazier00",
+        "temporary": true,
+        "translation": [
+          1280.0,
+          5376.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51368,
+        "id": "light_de_lamp_03_512",
+        "temporary": true,
+        "translation": [
+          1888.0,
+          4224.0,
+          136.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51369,
+        "id": "light_de_lamp_03_512",
+        "temporary": true,
+        "translation": [
+          1909.6416,
+          5978.364,
+          133.71535
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.133185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51370,
+        "id": "light_de_lamp_03_512",
+        "temporary": true,
+        "translation": [
+          2225.6384,
+          4952.276,
+          133.71544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 51371,
+        "id": "light_de_lamp_03_512",
+        "temporary": true,
+        "translation": [
+          2208.273,
+          5305.8223,
+          133.71544
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331846
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Santuario de Azura",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 512,
+      "point_count": 40
+    },
+    "points": [
+      {
+        "location": [
+          -1024,
+          3584,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1024,
+          4096,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1024,
+          4608,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1024,
+          5120,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1024,
+          5632,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -1024,
+          6144,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1024,
+          6656,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -512,
+          3584,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -512,
+          4608,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -512,
+          5632,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -512,
+          6656,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          3584,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          0,
+          4096,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          0,
+          4608,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          0,
+          5120,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          5632,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          0,
+          6144,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          0,
+          6656,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          512,
+          3584,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          512,
+          4096,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          512,
+          5120,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          512,
+          6144,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          512,
+          6656,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1024,
+          4096,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1024,
+          4608,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1024,
+          5120,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1024,
+          5632,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1024,
+          6144,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1536,
+          4096,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1536,
+          4608,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1536,
+          5120,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1536,
+          5632,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1536,
+          6144,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2048,
+          4096,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2048,
+          4608,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2048,
+          5120,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2048,
+          5632,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2048,
+          6144,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2560,
+          5120,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3072,
+          5120,
+          0
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBY/QUAMscUGVDN5jAzMzMzM1NZTbUHwm/2EbXw00AzA6XvDtm47tszLeNuaceuh+MVRl1TQ2J8iqxXnfrkSMwCLV4EKY/CSZrEEWfe0ywfCsoJg+SCQMMBjwQyILCisbsDB1m+8p0P+e6ZzeWXeUeMzPPdzPpZZgeyjPmWZjZm+cz3s1mHyWwYOU82jPmWznczu2NkhsCVfDPDFpvl5Tuzsjzle5mdpXyDmY1GPPJ9z3fObDSLd06mXcd2rxNwOjiGlS4="
+  }
+]

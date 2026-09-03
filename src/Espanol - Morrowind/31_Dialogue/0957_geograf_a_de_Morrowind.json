@@ -1,0 +1,485 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "geografía de Morrowind",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "566432123115921054",
+    "prev_id": "",
+    "next_id": "73075124305022471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El rocoso y escarpado archipiélago del nordeste está también escasamente poblado. La mayoría de la población se concentra en las tierras altas y los fértiles valles de rio del Morrowind central, especialmente alrededor del Mar Interior. La isla de Vvardenfel está dominada por un colosal volcán, la Montaña Roja, y está asociada con los eriales de ceniza; la mayor parte de la población de la isla se confina en la relativamente acogedora costa oeste y suroeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; ;scout; savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "73075124305022471",
+    "prev_id": "566432123115921054",
+    "next_id": "2365529848692116598",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El rocoso y escarpado archipiélago del nordeste está también escasamente poblado. La mayoría de la población se concentra en las tierras altas y los fértiles valles de rio del Morrowind central, especialmente alrededor del Mar Interior. La isla de Vvardenfel está dominada por un colosal volcán, la Montaña Roja, y está asociada con los eriales de ceniza; la mayor parte de la población de la isla se confina en la relativamente acogedora costa oeste y suroeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; ;scout; savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2365529848692116598",
+    "prev_id": "73075124305022471",
+    "next_id": "137691047816744248",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es la provincia más al nordeste del Imperio Tamriélico, limitada al norte y al este por el Mar de Fantasmas, al oeste por Skyrim, al suroeste por Cyrodiil (también conocida como la Provincia Imperial) y al sur por el Pantano Negro (también conocido como Argonia). El sureste es un cálido valle costero con extensas zonas cultivadas y pantanos y cenagales similares a los encontrados en el Pantano Negro. La región centro-sur es montañosa y apenas se encuentra poblada.",
+    "filters": [],
+    "script_text": ";;scout; savant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "137691047816744248",
+    "prev_id": "2365529848692116598",
+    "next_id": "3248109761802924673",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El rocoso y escarpado archipiélago del nordeste está también escasamente poblado. La mayoría de la población se concentra en las tierras altas y los fértiles valles de rio del Morrowind central, especialmente alrededor del Mar Interior. La isla de Vvardenfel está dominada por un colosal volcán, la Montaña Roja, y está asociada con los eriales de ceniza; la mayor parte de la población de la isla se confina en la relativamente acogedora costa oeste y suroeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; ;scout; savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3248109761802924673",
+    "prev_id": "137691047816744248",
+    "next_id": "920286171626610011",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es la provincia más al nordeste del Imperio Tamriélico, limitada al norte y el este por el Mar de Fantasmas, al oeste por Skyrim, al suroeste por Cyrodiil (también conocida como la Provincia Imperial) y al sur por el Pantano Negro (también conocido como Argonia). El sureste es un cálido valle costero con extensas zonas cultivadas y pantanos y cenagales similares a los encontrados en el Pantano Negro. La región centro-sur es montañosa y apenas se encuentra poblada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";;scout; savant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "920286171626610011",
+    "prev_id": "3248109761802924673",
+    "next_id": "2518461387288412",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El rocoso y escarpado archipiélago del nordeste está también escasamente poblado. La mayoría de la población se concentra en las tierras altas y los fértiles valles de rio del Morrowind central, especialmente alrededor del Mar Interior. La isla de Vvardenfel está dominada por un colosal volcán, la Montaña Roja, y está asociada con los eriales de ceniza; la mayor parte de la población de la isla se confina en la relativamente acogedora costa oeste y suroeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; ;scout; savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2518461387288412",
+    "prev_id": "920286171626610011",
+    "next_id": "15284121912814218564",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind es la provincia más al nordeste del Imperio Tamriélico, limitada al norte y el este por el Mar de Fantasmas, al oeste por Skyrim, al suroeste por Cyrodiil (también conocida como la Provincia Imperial) y al sur por el Pantano Negro (también conocido como Argonia). El sureste es un cálido valle costero con extensas zonas cultivadas y pantanos y cenagales similares a los encontrados en el Pantano Negro. La región centro-sur es montañosa y apenas se encuentra poblada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";;scout; savant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15284121912814218564",
+    "prev_id": "2518461387288412",
+    "next_id": "18692120642203825798",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La isla de Vvardenfell, en el centro-norte de Morrowind, es conocida por el volcán gigante de la Montaña Roja y sus páramos de ceniza. La mayoría de la población de Vvardenfell está concentrada en la verde costa sudoeste.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18692120642203825798",
+    "prev_id": "15284121912814218564",
+    "next_id": "2927516286188310171",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mayoría de la gente de Morrowind vive en las colinas altas y ricos valles de rio del Morrowind central, especialmente alrededor del Mar Interior.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2927516286188310171",
+    "prev_id": "18692120642203825798",
+    "next_id": "8986532667213391",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las rocosas costas e islas del nordeste de Morrowind tienen unos cuantos pequeños asentamientos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ";;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8986532667213391",
+    "prev_id": "2927516286188310171",
+    "next_id": "9028283612007611762",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El centro-sur y el oeste de Morrowind es montañoso, con pocos asentamientos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9028283612007611762",
+    "prev_id": "8986532667213391",
+    "next_id": "1920016060119824655",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El sureste de Morrowind es llano, húmedo y cálido como el Pantano Negro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";;scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1920016060119824655",
+    "prev_id": "9028283612007611762",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Morrowind se sitúa al norreste de Tamriel. Al norte y al este está el Mar de Fantasmas. Al oeste está Skyrim. Al suroeste está Cyrodiil. El Pantano Negro está al sur.",
+    "filters": [],
+    "script_text": ";;scout; savant;"
+  }
+]

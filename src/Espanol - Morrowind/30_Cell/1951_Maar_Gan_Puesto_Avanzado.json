@@ -1,0 +1,7299 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Maar Gan, Puesto Avanzado",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        859469,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        55,
+        55,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        77,
+        29,
+        13,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 83061,
+        "id": "alds baro",
+        "temporary": false,
+        "translation": [
+          -218.8696,
+          -1237.5719,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83062,
+        "id": "saryn sarothril",
+        "temporary": false,
+        "translation": [
+          -192.0,
+          1088.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83063,
+        "id": "nuleno tedas",
+        "temporary": false,
+        "translation": [
+          896.0,
+          752.0,
+          -253.26306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1123898
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83064,
+        "id": "sedris omalen",
+        "temporary": false,
+        "translation": [
+          1076.9172,
+          -484.43448,
+          -248.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.153982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83065,
+        "id": "arvso tharen",
+        "temporary": false,
+        "translation": [
+          -8.909708,
+          49.553593,
+          -228.6725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83066,
+        "id": "in_redoran_barrack_door",
+        "temporary": false,
+        "translation": [
+          -256.0,
+          0.0,
+          140.538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -22607.168,
+            102554.97,
+            2064.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.7000244
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83067,
+        "id": "active_de_p_bed_10",
+        "temporary": true,
+        "translation": [
+          9.50328,
+          -1706.0471,
+          -96.278595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83068,
+        "id": "silver war axe",
+        "temporary": true,
+        "translation": [
+          -132.77272,
+          -1313.2601,
+          -70.770226
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "alds baro",
+        "health_left": 640,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83069,
+        "id": "ingred_raw_glass_01",
+        "temporary": true,
+        "translation": [
+          188.5919,
+          -1072.6547,
+          -72.37975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1039815
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83070,
+        "id": "ingred_raw_ebony_01",
+        "temporary": true,
+        "translation": [
+          -194.50916,
+          -1319.4915,
+          -60.429585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83071,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          -149.40056,
+          -1145.6311,
+          -94.976776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83072,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          -149.40056,
+          -1337.6311,
+          -94.96353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83073,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -213.40054,
+          -1337.6311,
+          -94.97677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83074,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -149.40056,
+          -1273.6311,
+          -94.97677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83075,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -149.40056,
+          -1209.6311,
+          -94.97677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83076,
+        "id": "crate_01_armorchitin_me",
+        "temporary": true,
+        "translation": [
+          -284.53824,
+          -976.70337,
+          -31.403793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.960398
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83077,
+        "id": "crate_01_iron_weapons",
+        "temporary": true,
+        "translation": [
+          -283.443,
+          -980.63226,
+          -95.999985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7750006
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83078,
+        "id": "crate_01_steel_armor",
+        "temporary": true,
+        "translation": [
+          188.92143,
+          -1360.2928,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2331853
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83079,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          -240.90088,
+          -1003.3799,
+          -91.25706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999997
+        ],
+        "scale": 1.3800001,
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83080,
+        "id": "bonemold_shield",
+        "temporary": true,
+        "translation": [
+          -112.85117,
+          1044.4401,
+          -59.596413
+        ],
+        "rotation": [
+          0.1,
+          6.1831856,
+          5.097788
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83081,
+        "id": "bonemold_helm",
+        "temporary": true,
+        "translation": [
+          -112.48314,
+          998.08057,
+          -49.188824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2269907
+        ],
+        "scale": 1.44,
+        "owner": "saryn sarothril",
+        "health_left": 180,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83082,
+        "id": "bonemold_cuirass",
+        "temporary": true,
+        "translation": [
+          -113.18281,
+          960.26575,
+          -60.604507
+        ],
+        "rotation": [
+          3.1415927,
+          3.1415927,
+          1.3269911
+        ],
+        "scale": 1.46,
+        "owner": "saryn sarothril",
+        "health_left": 480,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83083,
+        "id": "imperial shield",
+        "temporary": true,
+        "translation": [
+          -257.06018,
+          1002.38763,
+          -100.08735
+        ],
+        "rotation": [
+          4.4123893,
+          3.9977877,
+          0.3
+        ],
+        "scale": 0.85,
+        "owner": "saryn sarothril",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83084,
+        "id": "imperial_chain_coif_helm",
+        "temporary": true,
+        "translation": [
+          -323.61197,
+          1031.6855,
+          -63.197803
+        ],
+        "rotation": [
+          0.10000002,
+          0.2,
+          5.4977875
+        ],
+        "scale": 1.19,
+        "owner": "saryn sarothril",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83085,
+        "id": "steel shortsword",
+        "temporary": true,
+        "translation": [
+          -146.15602,
+          1141.8469,
+          -61.320427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.300001
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83086,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          -111.59302,
+          1152.0,
+          -94.964005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83087,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -111.59302,
+          1088.0,
+          -94.97678
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83088,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -111.59302,
+          1024.0,
+          -94.976776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83089,
+        "id": "furn_de_bar_02",
+        "temporary": true,
+        "translation": [
+          -175.59302,
+          1152.0,
+          -94.976746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83090,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          -366.1532,
+          1015.12024,
+          -23.293816
+        ],
+        "rotation": [
+          3.926991,
+          5.983186,
+          4.712389
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83091,
+        "id": "active_de_p_bed_13",
+        "temporary": true,
+        "translation": [
+          -5.7442417,
+          1708.6062,
+          -96.27858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83092,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          68.98264,
+          1707.3413,
+          -72.14245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2,
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83093,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          100.43749,
+          1620.4417,
+          -50.194603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83094,
+        "id": "active_de_p_bed_12",
+        "temporary": true,
+        "translation": [
+          1136.9907,
+          753.94073,
+          -224.2786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83095,
+        "id": "de_drawers_02_fclothes9",
+        "temporary": true,
+        "translation": [
+          607.5003,
+          797.41064,
+          -206.11487
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83096,
+        "id": "bonemold_gah-julan_cuirass",
+        "temporary": true,
+        "translation": [
+          259.73157,
+          490.10263,
+          -232.57
+        ],
+        "rotation": [
+          5.1975904,
+          0.0,
+          0.0
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 510,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83097,
+        "id": "bonemold_gah-julan_helm",
+        "temporary": true,
+        "translation": [
+          277.10144,
+          479.51505,
+          -247.18066
+        ],
+        "rotation": [
+          0.28539824,
+          0.0,
+          0.0
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 160,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83098,
+        "id": "bonemold_shield",
+        "temporary": true,
+        "translation": [
+          264.341,
+          488.65,
+          -104.291
+        ],
+        "rotation": [
+          4.3825216,
+          0.0,
+          0.0
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83099,
+        "id": "silver war axe",
+        "temporary": true,
+        "translation": [
+          316.498,
+          492.555,
+          -117.36
+        ],
+        "rotation": [
+          4.483751,
+          3.0997047,
+          0.49916416
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 640,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83100,
+        "id": "silver war axe",
+        "temporary": true,
+        "translation": [
+          209.744,
+          491.703,
+          -116.074
+        ],
+        "rotation": [
+          4.4331365,
+          0.0,
+          0.49916416
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 640,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83101,
+        "id": "chitin shortsword",
+        "temporary": true,
+        "translation": [
+          279.3206,
+          501.3628,
+          -166.8518
+        ],
+        "rotation": [
+          4.5633225,
+          0.0,
+          5.497787
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83102,
+        "id": "chitin shortsword",
+        "temporary": true,
+        "translation": [
+          241.40085,
+          499.00085,
+          -166.56451
+        ],
+        "rotation": [
+          4.638324,
+          0.0,
+          0.7853982
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83103,
+        "id": "bk_ravilamemorial",
+        "temporary": true,
+        "translation": [
+          226.884,
+          112.26,
+          -112.859
+        ],
+        "rotation": [
+          4.712389,
+          3.1503193,
+          3.1415927
+        ],
+        "scale": 1.8100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83104,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          188.45027,
+          130.82028,
+          -134.76294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83105,
+        "id": "iron shortsword",
+        "temporary": true,
+        "translation": [
+          199.57738,
+          -1158.9795,
+          -63.488644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8977869
+        ],
+        "owner": "alds baro",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83106,
+        "id": "repair_prongs",
+        "temporary": true,
+        "translation": [
+          -157.55707,
+          -1244.8787,
+          -72.60513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.18539819
+        ],
+        "owner": "alds baro",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83107,
+        "id": "repair_journeyman_01",
+        "temporary": true,
+        "translation": [
+          176.07683,
+          -1089.5497,
+          -72.21525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.033187
+        ],
+        "owner": "alds baro",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83108,
+        "id": "bonemold_chuzei_helm",
+        "temporary": true,
+        "translation": [
+          315.9355,
+          -1216.5854,
+          11.448929
+        ],
+        "rotation": [
+          0.0,
+          1.4000001,
+          0.47500008
+        ],
+        "owner": "alds baro",
+        "health_left": 170,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83109,
+        "id": "bonemold_armun-an_pauldron_r",
+        "temporary": true,
+        "translation": [
+          332.42038,
+          -1214.7455,
+          -40.261116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5500005
+        ],
+        "owner": "alds baro",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83110,
+        "id": "iron_towershield",
+        "temporary": true,
+        "translation": [
+          318.69217,
+          -1244.2906,
+          -85.304634
+        ],
+        "rotation": [
+          0.0,
+          0.058186434,
+          0.47500008
+        ],
+        "owner": "alds baro",
+        "health_left": 240,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83111,
+        "id": "iron_cuirass",
+        "temporary": true,
+        "translation": [
+          315.58905,
+          -1250.9922,
+          -41.483635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22500001
+        ],
+        "owner": "alds baro",
+        "health_left": 2000,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83112,
+        "id": "chitin_towershield",
+        "temporary": true,
+        "translation": [
+          194.28401,
+          -1318.2646,
+          -113.73779
+        ],
+        "rotation": [
+          0.7000002,
+          0.0,
+          1.7499996
+        ],
+        "owner": "alds baro",
+        "health_left": 240,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83113,
+        "id": "steel_cuirass",
+        "temporary": true,
+        "translation": [
+          276.1649,
+          -1303.617,
+          -85.710846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500008
+        ],
+        "owner": "alds baro",
+        "health_left": 450,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83114,
+        "id": "bonemold_gah-julan_helm",
+        "temporary": true,
+        "translation": [
+          320.80295,
+          -1234.6747,
+          11.428894
+        ],
+        "rotation": [
+          0.4,
+          0.0,
+          1.5999999
+        ],
+        "owner": "alds baro",
+        "health_left": 160,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83115,
+        "id": "chitin_shield",
+        "temporary": true,
+        "translation": [
+          -153.542,
+          -1337.585,
+          -58.502
+        ],
+        "rotation": [
+          6.1837015,
+          0.20071286,
+          0.099483766
+        ],
+        "owner": "alds baro",
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83116,
+        "id": "bonemold_bracer_right",
+        "temporary": true,
+        "translation": [
+          290.52228,
+          -1292.424,
+          -41.270058
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1750004
+        ],
+        "owner": "alds baro",
+        "health_left": 75,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83117,
+        "id": "bonemold_bracer_left",
+        "temporary": true,
+        "translation": [
+          295.2822,
+          -1280.6143,
+          -41.541435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.958188
+        ],
+        "owner": "alds baro",
+        "health_left": 75,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83118,
+        "id": "steel_greaves",
+        "temporary": true,
+        "translation": [
+          -232.1254,
+          -1343.0332,
+          -61.940002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.857743
+        ],
+        "owner": "alds baro",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83119,
+        "id": "silver claymore",
+        "temporary": true,
+        "translation": [
+          164.7911,
+          -969.24634,
+          -71.75739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4331844
+        ],
+        "owner": "alds baro",
+        "health_left": 1120,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83120,
+        "id": "nordic broadsword",
+        "temporary": true,
+        "translation": [
+          -130.49075,
+          -1300.9045,
+          -61.432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.908948
+        ],
+        "owner": "alds baro",
+        "health_left": 800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83121,
+        "id": "silver longsword",
+        "temporary": true,
+        "translation": [
+          -193.67738,
+          -1354.6923,
+          -61.787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.726154
+        ],
+        "owner": "alds baro",
+        "health_left": 640,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83122,
+        "id": "steel longbow",
+        "temporary": true,
+        "translation": [
+          287.78342,
+          -1285.4688,
+          5.0725894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8081844
+        ],
+        "owner": "alds baro",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83123,
+        "id": "steel katana",
+        "temporary": true,
+        "translation": [
+          -129.199,
+          -1308.595,
+          -60.945988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "alds baro",
+        "health_left": 1200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83124,
+        "id": "steel dai-katana",
+        "temporary": true,
+        "translation": [
+          -172.13925,
+          -1182.3489,
+          -61.32731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831872
+        ],
+        "owner": "alds baro",
+        "health_left": 1800,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83125,
+        "id": "steel battle axe",
+        "temporary": true,
+        "translation": [
+          -139.78635,
+          -1132.7192,
+          -60.320656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.333186
+        ],
+        "owner": "alds baro",
+        "health_left": 1200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83126,
+        "id": "nordic claymore",
+        "temporary": true,
+        "translation": [
+          -162.75047,
+          -1254.4071,
+          -61.453537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 1600,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83127,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -130.03001,
+          -1253.5892,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83128,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -148.10413,
+          -1253.0653,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83129,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -145.17793,
+          -1255.9755,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83130,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -147.0061,
+          -1254.2935,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83131,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -143.25739,
+          -1253.5101,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83132,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -150.39674,
+          -1255.2793,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83133,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -152.4655,
+          -1254.592,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83134,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -141.32253,
+          -1256.1702,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83135,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -140.12743,
+          -1253.6038,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83136,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -155.28703,
+          -1254.2133,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83137,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -157.23178,
+          -1257.233,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83138,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -138.47621,
+          -1249.8193,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83139,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -136.8321,
+          -1256.741,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83140,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -135.37604,
+          -1250.178,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83141,
+        "id": "steel bolt",
+        "temporary": true,
+        "translation": [
+          -132.41734,
+          -1260.5547,
+          -61.604576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83142,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -125.192505,
+          -1165.5894,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83143,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -156.20764,
+          -1163.0662,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83144,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -153.36781,
+          -1160.208,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83145,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -150.2135,
+          -1162.9976,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83146,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -146.88312,
+          -1159.3228,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83147,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -144.34271,
+          -1163.4585,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83148,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -142.16687,
+          -1160.9653,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83149,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -138.6187,
+          -1158.7361,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83150,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -135.89296,
+          -1157.8921,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83151,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -133.41472,
+          -1161.6682,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83152,
+        "id": "silver arrow",
+        "temporary": true,
+        "translation": [
+          -129.44159,
+          -1155.1514,
+          -60.906593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 10,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83153,
+        "id": "steel longbow",
+        "temporary": true,
+        "translation": [
+          -102.5004,
+          1110.3325,
+          -61.057816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 100,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83154,
+        "id": "light_de_candle_10_64",
+        "temporary": true,
+        "translation": [
+          -105.36678,
+          -1512.8268,
+          -0.5903778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83155,
+        "id": "misc_com_redware_plate",
+        "temporary": true,
+        "translation": [
+          69.90196,
+          -1603.2261,
+          -64.19455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83156,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          100.30441,
+          -1622.8947,
+          -60.872902
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83157,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          104.674416,
+          -1607.0599,
+          -50.194588
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83158,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          73.67875,
+          -1589.8982,
+          -64.91635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83159,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          71.558235,
+          -1617.2968,
+          -65.35582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83160,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -104.65948,
+          -1562.5399,
+          12.081085
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83161,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -97.963554,
+          -1541.357,
+          0.2772827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83162,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -110.00681,
+          -1532.1755,
+          -0.1450553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0081854
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83163,
+        "id": "nordic_ringmail_cuirass",
+        "temporary": true,
+        "translation": [
+          959.0741,
+          838.9679,
+          -167.8144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.416593
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83164,
+        "id": "cephalopod_helm",
+        "temporary": true,
+        "translation": [
+          870.4,
+          829.78,
+          -162.048
+        ],
+        "rotation": [
+          0.42586035,
+          0.27576202,
+          5.8503437
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 80,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83165,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          1140.985,
+          827.595,
+          -197.17
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.22,
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83166,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          755.555,
+          575.716,
+          -197.633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22863813
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83167,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          690.71643,
+          642.879,
+          -197.49863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22920293
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83168,
+        "id": "light_de_candle_19_64",
+        "temporary": true,
+        "translation": [
+          726.225,
+          612.156,
+          -188.661
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1119957
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83169,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          698.05725,
+          657.34717,
+          -198.7326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.51238924
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83170,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          677.67456,
+          630.37024,
+          -198.6088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4123898
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83171,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          762.22217,
+          589.5016,
+          -198.6088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6123898
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83172,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          740.7195,
+          564.5368,
+          -198.7326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0123897
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83173,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          704.678,
+          567.821,
+          -193.15
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.811799
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83174,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          756.9725,
+          611.25555,
+          -182.43945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.012389
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83175,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          687.3131,
+          595.90015,
+          -182.43945
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.212389
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83176,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          566.6657,
+          789.8532,
+          -142.57959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32920292
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83177,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          564.0407,
+          780.6137,
+          -142.71414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4292029
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83178,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          572.7733,
+          782.6119,
+          -142.33276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6042038
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83179,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          611.5861,
+          799.78284,
+          -157.88786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.01239
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83180,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          638.6775,
+          818.569,
+          -157.75151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1123896
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83181,
+        "id": "light_de_candle_10_64",
+        "temporary": true,
+        "translation": [
+          559.652,
+          754.22485,
+          -153.97754
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2123902
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83182,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          832.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83183,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          832.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83184,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          64.00003,
+          1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83185,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          63.999985,
+          384.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83186,
+        "id": "furn_bannerd_wa_shop_d4_02",
+        "temporary": true,
+        "translation": [
+          94.95638,
+          -308.66113,
+          192.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83187,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -384.0,
+          128.16714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83188,
+        "id": "in_r_s_door_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83189,
+        "id": "crate_01_armorbonemold_",
+        "temporary": true,
+        "translation": [
+          -280.0,
+          976.0,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83190,
+        "id": "crate_01_guardtower",
+        "temporary": true,
+        "translation": [
+          -320.0,
+          1032.0,
+          -104.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0824723
+        ],
+        "scale": 0.86,
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83191,
+        "id": "in_redoran_barracks_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83192,
+        "id": "in_r_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83193,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          255.99994,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83194,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83195,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83196,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -255.99997,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83197,
+        "id": "in_r_s_room_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1536.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83198,
+        "id": "in_r_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83199,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83200,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83201,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83202,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83203,
+        "id": "in_r_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83204,
+        "id": "in_r_s_room_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -1536.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83205,
+        "id": "in_redoran_s_hall_01",
+        "temporary": true,
+        "translation": [
+          895.9999,
+          256.00006,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83206,
+        "id": "in_redoran_s_hall_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83207,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          639.9999,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83208,
+        "id": "in_r_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83209,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          1152.0,
+          -511.99988,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83210,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          640.0001,
+          -767.9999,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83211,
+        "id": "in_r_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -767.99976,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83212,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          1152.0,
+          -768.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.71239
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83213,
+        "id": "in_r_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83214,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83215,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          1152.0,
+          511.99988,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83216,
+        "id": "in_r_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          768.00024,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83217,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          1152.0,
+          768.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83218,
+        "id": "in_r_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          640.00024,
+          768.00024,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83219,
+        "id": "furn_de_bellows_01",
+        "temporary": true,
+        "translation": [
+          128.9379,
+          -1024.3762,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.147787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83220,
+        "id": "furn_de_forge_01",
+        "temporary": true,
+        "translation": [
+          253.06068,
+          -1027.6638,
+          -127.7731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7185836
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83221,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          298.90442,
+          -1272.4948,
+          -52.30385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.045796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83222,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          85.20267,
+          1613.7192,
+          -96.92786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83223,
+        "id": "furn_anvil00",
+        "temporary": true,
+        "translation": [
+          181.32932,
+          -1168.2854,
+          -96.0146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83224,
+        "id": "in_velothi_ashpit_01",
+        "temporary": true,
+        "translation": [
+          893.5536,
+          -701.79333,
+          -124.96808
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83225,
+        "id": "furn_velothi_prayer_stool_01",
+        "temporary": true,
+        "translation": [
+          736.0184,
+          -584.8905,
+          -250.07758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3707952
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83226,
+        "id": "furn_velothi_prayer_stool_01",
+        "temporary": true,
+        "translation": [
+          901.53864,
+          -505.7252,
+          -250.078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83227,
+        "id": "furn_velothi_prayer_stool_01",
+        "temporary": true,
+        "translation": [
+          1055.833,
+          -595.6464,
+          -250.07758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.070796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83228,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          721.9702,
+          606.35675,
+          -227.15204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83229,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          664.44006,
+          670.3113,
+          -222.94736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3247786
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83230,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          661.50195,
+          553.64294,
+          -222.94736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83231,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          787.4396,
+          543.82324,
+          -222.94736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7415934
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83232,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          899.6447,
+          836.35626,
+          -180.4545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1227872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83233,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          227.20927,
+          118.350105,
+          -160.63335
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83234,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          85.84749,
+          -1613.3285,
+          -96.92784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831859
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83235,
+        "id": "furn_redoran_shelf2_01",
+        "temporary": true,
+        "translation": [
+          -120.355606,
+          -1540.078,
+          -13.512367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83236,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          902.7846,
+          614.4299,
+          -260.1727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1123896
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83237,
+        "id": "in_r_s_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83238,
+        "id": "in_r_s_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          895.9999,
+          128.00006,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1920929e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83239,
+        "id": "in_r_s_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83240,
+        "id": "furn_de_signpost_04",
+        "temporary": true,
+        "translation": [
+          94.95638,
+          -372.6611,
+          256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83241,
+        "id": "in_r_s_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -1408.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83242,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -741.00476,
+          -130.15169,
+          83.1647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2561946
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83243,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          -277.40054,
+          -1337.6311,
+          -94.977005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83244,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          -111.59302,
+          960.0,
+          -94.977005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83245,
+        "id": "in_redoran_hut_bfloor_02",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83246,
+        "id": "in_r_s_int_stairs_06",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83247,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          265.233,
+          407.87122,
+          -255.35466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83248,
+        "id": "furn_velothi_prayer_stool_01",
+        "temporary": true,
+        "translation": [
+          184.79936,
+          338.4402,
+          -250.773
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15009831
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83249,
+        "id": "furn_velothi_prayer_stool_01",
+        "temporary": true,
+        "translation": [
+          268.36905,
+          332.7842,
+          -250.77252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83250,
+        "id": "furn_velothi_prayer_stool_01",
+        "temporary": true,
+        "translation": [
+          359.7629,
+          345.04385,
+          -250.77252
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.008185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83251,
+        "id": "in_redoran_s_hall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83252,
+        "id": "in_redoran_s_short_ramp_01",
+        "temporary": true,
+        "translation": [
+          1.5258789e-05,
+          -768.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83253,
+        "id": "in_r_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83254,
+        "id": "in_redoran_s_hall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83255,
+        "id": "in_redoran_s_short_ramp_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          768.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83256,
+        "id": "in_redoran_s_3way_01",
+        "temporary": true,
+        "translation": [
+          896.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83257,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -28.274033,
+          206.4666,
+          -3.4232516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83258,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -15.953502,
+          1.7200513,
+          -260.1365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83259,
+        "id": "furn_de_tapestry_02",
+        "temporary": true,
+        "translation": [
+          610.1236,
+          -804.07983,
+          -54.358025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8249978
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83260,
+        "id": "furn_de_tapestry_02",
+        "temporary": true,
+        "translation": [
+          904.32104,
+          -849.72705,
+          -24.751783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83261,
+        "id": "furn_de_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1190.8376,
+          -789.1425,
+          -54.358025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6081834
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83262,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          635.20123,
+          -764.03754,
+          -127.77338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83263,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          1160.2555,
+          -753.7962,
+          -127.50986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83264,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          780.0602,
+          -610.15784,
+          -222.907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "sedris omalen",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83265,
+        "id": "light_de_candle_ivory_01_64",
+        "temporary": true,
+        "translation": [
+          941.896,
+          -561.146,
+          -222.87294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.42586035
+        ],
+        "owner": "sedris omalen",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83266,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          900.92505,
+          -717.55994,
+          -240.08066
+        ],
+        "rotation": [
+          0.5750001,
+          1.0250006,
+          0.15000057
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83267,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          854.79834,
+          -699.42487,
+          -235.38475
+        ],
+        "rotation": [
+          0.0,
+          5.4831853,
+          1.8331859
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83268,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          883.8086,
+          -671.31305,
+          -239.20052
+        ],
+        "rotation": [
+          0.5750001,
+          1.0250006,
+          3.8831859
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83269,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          921.85425,
+          -667.9384,
+          -237.14674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1081853
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83270,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          966.5406,
+          -700.23175,
+          -235.38475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.533186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83271,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          870.9422,
+          -642.73346,
+          -239.08328
+        ],
+        "rotation": [
+          0.3250001,
+          3.6331851,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83272,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          899.8194,
+          -671.5377,
+          -236.95735
+        ],
+        "rotation": [
+          0.0,
+          4.933185,
+          0.325
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83273,
+        "id": "furn_bone_rib_01",
+        "temporary": true,
+        "translation": [
+          936.40784,
+          -696.88214,
+          -236.95735
+        ],
+        "rotation": [
+          0.0,
+          4.933185,
+          1.2000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83274,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          890.24554,
+          -699.2223,
+          -237.60811
+        ],
+        "rotation": [
+          1.8000003,
+          5.308185,
+          2.7749996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83275,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          927.97156,
+          -652.8162,
+          -238.592
+        ],
+        "rotation": [
+          0.0,
+          1.5999994,
+          0.25
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83276,
+        "id": "furn_bone_01",
+        "temporary": true,
+        "translation": [
+          852.5443,
+          -681.88544,
+          -236.2232
+        ],
+        "rotation": [
+          0.0,
+          1.5999994,
+          0.39999974
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83277,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -16.625116,
+          -212.8038,
+          -3.4232516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83278,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          580.28845,
+          794.0116,
+          -142.33363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83279,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          691.3517,
+          859.3702,
+          -211.84888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683185
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83280,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          547.41223,
+          705.72906,
+          -214.36423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83281,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          778.6996,
+          841.16266,
+          -233.47818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8500004
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83282,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          707.4673,
+          824.01184,
+          -233.47818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1750002
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83283,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          739.38635,
+          843.42615,
+          -214.36423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83284,
+        "id": "de_p_chest_02_fclothes3",
+        "temporary": true,
+        "translation": [
+          1134.304,
+          615.224,
+          -237.72758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83285,
+        "id": "furn_de_cushion_round_04",
+        "temporary": true,
+        "translation": [
+          1080.381,
+          445.97733,
+          -255.8357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.375
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83286,
+        "id": "furn_de_cushion_round_04",
+        "temporary": true,
+        "translation": [
+          1160.0258,
+          494.52463,
+          -255.8357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.675
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83287,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          675.5245,
+          435.5412,
+          -56.613953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.27500057
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83288,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          1048.6885,
+          802.9949,
+          -122.064064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83289,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          188.88382,
+          1331.884,
+          5.514856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83290,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          1222.9656,
+          738.4575,
+          -56.613953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3331847
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83291,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          1231.6233,
+          546.10455,
+          -56.613953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.008186
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83292,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          138.11728,
+          1544.7764,
+          94.968765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83293,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          576.69855,
+          -2.1920295,
+          -258.4419
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499998
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83294,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          256.21497,
+          -336.9987,
+          -259.60925
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05000019
+        ],
+        "scale": 1.36
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83295,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -299.70386,
+          -1185.668,
+          -108.27613
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83296,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -334.99283,
+          -1061.5085,
+          72.83422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8249999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83297,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          136.05717,
+          -1653.8506,
+          94.28229
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081842
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83298,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -284.26544,
+          -1235.1537,
+          0.24837005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2331862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83299,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          268.8692,
+          -1198.1885,
+          0.24837005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.758186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83300,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -294.7892,
+          -1064.4341,
+          0.24837005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.758186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83301,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          -95.897,
+          -1607.213,
+          -110.512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708898
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83302,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -99.505424,
+          -1525.6099,
+          -0.1450553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0081854
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83303,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -110.36089,
+          -1544.4995,
+          0.2772827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83304,
+        "id": "furn_de_rug_01",
+        "temporary": true,
+        "translation": [
+          -2.5445807,
+          -1487.66,
+          -127.35484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83305,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -10.871946,
+          -1143.5016,
+          -130.08318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7081857
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83306,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -324.07837,
+          -1244.004,
+          72.83422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2249999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83307,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          -137.83069,
+          -1662.3673,
+          94.28229
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83308,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          79.77351,
+          -1708.4241,
+          -69.54055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.19,
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83309,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -113.70187,
+          -1510.0359,
+          -104.45042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1499999
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83310,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          73.05371,
+          -1576.0897,
+          -104.45042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.175
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83311,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          104.1165,
+          -1508.7457,
+          -92.76369
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1581845
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83312,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          103.501236,
+          -1559.8339,
+          -92.76369
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8331857
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83313,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -111.341,
+          -1548.904,
+          -104.45
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.97563905
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83314,
+        "id": "crate_01_de_weapons",
+        "temporary": true,
+        "translation": [
+          -196.16173,
+          52.545963,
+          -223.99983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83315,
+        "id": "crate_01_de_weapons",
+        "temporary": true,
+        "translation": [
+          -198.745,
+          -13.696,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075049154
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83316,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -206.01389,
+          -58.224365,
+          -159.99982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.024999231
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83317,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -170.28282,
+          165.06895,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999995
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83318,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -199.38104,
+          -92.367874,
+          -224.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83319,
+        "id": "crate_01_armor_chitin",
+        "temporary": true,
+        "translation": [
+          -167.20532,
+          -170.18338,
+          -224.00003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708186
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83320,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -124.26,
+          201.783,
+          -199.349
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.532694
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83321,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -73.092834,
+          218.5977,
+          -214.36415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483185
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83322,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -172.36638,
+          171.49097,
+          -170.73996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8500001
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83323,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -108.46755,
+          149.70152,
+          -228.47191
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1499999
+        ],
+        "scale": 1.2800001,
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83324,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -85.45823,
+          182.5242,
+          -234.54617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83325,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          193.718,
+          -11.95,
+          -220.745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2758356
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83326,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          194.2067,
+          38.96702,
+          -220.74547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83327,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          173.63948,
+          -43.7257,
+          -232.20316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83328,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          160.299,
+          15.153,
+          -229.832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.082399
+        ],
+        "scale": 1.2600001,
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83329,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          567.2595,
+          542.77203,
+          -56.613953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2250006
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83330,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -137.22841,
+          1543.6659,
+          94.968765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5750004
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83331,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          138.11728,
+          1668.0469,
+          94.968765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83332,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -137.22841,
+          1668.0349,
+          94.968765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5750004
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83333,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          103.89204,
+          1606.9661,
+          -47.98918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999997
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83334,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          87.89397,
+          1611.7153,
+          -50.194603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.024999991
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83335,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          85.20787,
+          1630.2421,
+          -58.455505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3081856
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83336,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          66.19596,
+          1616.797,
+          -64.46857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83337,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          94.943375,
+          1538.3973,
+          5.610582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.733185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83338,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          104.081856,
+          1581.6863,
+          -104.579025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.075
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83339,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          59.561184,
+          1642.0814,
+          -105.29301
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3750005
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83340,
+        "id": "de_p_chest_02_mclothes3",
+        "temporary": true,
+        "translation": [
+          -98.878,
+          1609.825,
+          -110.512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708898
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83341,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          194.65031,
+          972.00055,
+          5.8886433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83342,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          154.275,
+          -330.2593,
+          130.55217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83343,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -86.47045,
+          451.31204,
+          133.80817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83344,
+        "id": "furn_de_cushion_round_02",
+        "temporary": true,
+        "translation": [
+          234.19336,
+          -415.40866,
+          -253.60063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.525
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83345,
+        "id": "furn_de_cushion_round_02",
+        "temporary": true,
+        "translation": [
+          108.90686,
+          -278.75653,
+          -255.83565
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83346,
+        "id": "furn_de_cushion_round_02",
+        "temporary": true,
+        "translation": [
+          139.28952,
+          -382.86353,
+          -253.60063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83347,
+        "id": "furn_de_cushion_round_06",
+        "temporary": true,
+        "translation": [
+          424.35052,
+          -275.77875,
+          -254.57274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.87500006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83348,
+        "id": "furn_de_cushion_round_05",
+        "temporary": true,
+        "translation": [
+          347.276,
+          -399.87747,
+          -254.00229
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.05
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83349,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          411.2301,
+          -422.8575,
+          -54.87903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5581846
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83350,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          105.83451,
+          -424.8532,
+          -54.87903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7750001
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83351,
+        "id": "furn_de_tapestry_13",
+        "temporary": true,
+        "translation": [
+          271.03912,
+          -472.11697,
+          -54.87903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83352,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          27.271263,
+          -349.34256,
+          -240.14897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83353,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          177.01549,
+          -346.54562,
+          -237.32935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831856
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83354,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          15.473368,
+          -325.33282,
+          -240.02147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331846
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83355,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          15.636,
+          -314.061,
+          -239.099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6755898
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83356,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          32.565,
+          -368.421,
+          -240.149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.982989
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83357,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          22.9184,
+          -299.294,
+          -240.14894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9500001
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83358,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          171.1227,
+          -333.36743,
+          -245.59024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83359,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          46.235214,
+          -341.07623,
+          -248.59099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83360,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          37.692707,
+          -328.73724,
+          -248.59099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83361,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          38.23486,
+          -313.8606,
+          -248.59099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83362,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          48.7957,
+          -321.2238,
+          -248.59099
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081854
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83363,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          20.8468,
+          -335.3208,
+          -240.33008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1499987
+        ],
+        "owner": "alds baro",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83364,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          88.246376,
+          -342.31372,
+          -121.32584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.858185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83365,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          403.04675,
+          -344.3084,
+          -121.32584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83366,
+        "id": "Furn_de_practice_mat",
+        "temporary": true,
+        "translation": [
+          196.54472,
+          1156.2273,
+          -128.46548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5499996
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83367,
+        "id": "chest_01_v_potion_p_02",
+        "temporary": true,
+        "translation": [
+          1227.787,
+          -512.5,
+          -234.884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.326671
+        ],
+        "scale": 1.32,
+        "owner": "sedris omalen",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83368,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          242.45898,
+          -1144.8655,
+          -110.20812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1831865
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83369,
+        "id": "repair_prongs",
+        "temporary": true,
+        "translation": [
+          176.72607,
+          -1167.5803,
+          -64.30859
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "alds baro",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83370,
+        "id": "Furn_De_Firepit_01",
+        "temporary": true,
+        "translation": [
+          250.17348,
+          -1027.1156,
+          -38.228214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83371,
+        "id": "light_de_candle_10_64",
+        "temporary": true,
+        "translation": [
+          82.28645,
+          -1633.1724,
+          -62.11537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83372,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          262.92838,
+          -1016.9888,
+          -16.285543
+        ],
+        "rotation": [
+          0.40000027,
+          5.583186,
+          0.6
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83373,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          263.8212,
+          -1033.7155,
+          -26.162193
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83374,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          257.06183,
+          -1027.0612,
+          -21.469257
+        ],
+        "rotation": [
+          0.20000002,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83375,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          251.26297,
+          -1027.9607,
+          -26.69033
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.0999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83376,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          244.22186,
+          -1021.1572,
+          -19.821003
+        ],
+        "rotation": [
+          0.4,
+          0.4,
+          5.883186
+        ],
+        "scale": 0.82000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83377,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          238.3472,
+          -1036.7719,
+          -26.69033
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          2.8999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83378,
+        "id": "Light_Fire_NoSmoke_128",
+        "temporary": true,
+        "translation": [
+          251.27911,
+          -1025.1124,
+          -52.960667
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83379,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          203.20345,
+          -1025.7952,
+          -9.47491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83380,
+        "id": "crate_02_empty",
+        "temporary": true,
+        "translation": [
+          261.857,
+          985.092,
+          -89.92
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49916416
+        ],
+        "scale": 1.19,
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83381,
+        "id": "crate_02_empty",
+        "temporary": true,
+        "translation": [
+          296.58566,
+          1002.4364,
+          -15.999971
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "scale": 1.12,
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83382,
+        "id": "crate_02_empty",
+        "temporary": true,
+        "translation": [
+          316.378,
+          1055.489,
+          -89.91998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.19,
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83383,
+        "id": "com_sack_03_wickwheat",
+        "temporary": true,
+        "translation": [
+          281.314,
+          1065.664,
+          -3.618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.399754
+        ],
+        "scale": 1.5300001,
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83384,
+        "id": "com_sack_03_wickwheat",
+        "temporary": true,
+        "translation": [
+          218.87897,
+          1022.306,
+          -82.22891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999997
+        ],
+        "scale": 1.5300001,
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83385,
+        "id": "com_sack_03_wickwheat",
+        "temporary": true,
+        "translation": [
+          261.2612,
+          1064.6787,
+          -82.22891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5300001,
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83386,
+        "id": "com_sack_03_wickwheat",
+        "temporary": true,
+        "translation": [
+          234.9907,
+          1066.4867,
+          -82.22891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "scale": 1.5300001,
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83387,
+        "id": "com_sack_03_wickwheat",
+        "temporary": true,
+        "translation": [
+          259.1812,
+          1104.6782,
+          -82.22891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ],
+        "scale": 1.5300001,
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83388,
+        "id": "com_sack_03_wickwheat",
+        "temporary": true,
+        "translation": [
+          251.603,
+          1033.299,
+          -3.618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7993608
+        ],
+        "scale": 1.5300001,
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83389,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          251.74355,
+          1040.4756,
+          -23.5669
+        ],
+        "rotation": [
+          3.826992,
+          0.70000035,
+          1.3292035
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83390,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          219.47586,
+          1023.6775,
+          -87.21624
+        ],
+        "rotation": [
+          3.626992,
+          0.70000035,
+          1.3292035
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83391,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          244.093,
+          1069.292,
+          -64.241
+        ],
+        "rotation": [
+          3.9269907,
+          0.7993608,
+          1.3299409
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83392,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          276.74753,
+          1061.8702,
+          -10.610838
+        ],
+        "rotation": [
+          3.9269917,
+          1.0000004,
+          1.3292035
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83393,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          244.09282,
+          1069.2925,
+          -96.14117
+        ],
+        "rotation": [
+          4.1269917,
+          0.8000003,
+          1.3292035
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83394,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          239.58594,
+          1059.0162,
+          -64.24149
+        ],
+        "rotation": [
+          3.9269917,
+          0.70000035,
+          1.3292035
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83395,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          268.5027,
+          132.38911,
+          -134.763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.682571
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83396,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          227.25467,
+          108.009125,
+          -73.20251
+        ],
+        "rotation": [
+          5.6831846,
+          0.0,
+          3.2999988
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83397,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          227.754,
+          136.715,
+          -150.752
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83398,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          278.24176,
+          495.59213,
+          -88.31049
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83399,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          225.30893,
+          495.87424,
+          -92.17969
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83400,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          260.33234,
+          511.6831,
+          -130.01694
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83401,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          245.71132,
+          497.64078,
+          -88.31049
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83402,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          217.32004,
+          494.13998,
+          -85.36408
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83403,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          309.53162,
+          496.52866,
+          -85.91169
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83404,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          301.0453,
+          497.4993,
+          -93.10165
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83405,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          278.06445,
+          514.3149,
+          -146.9329
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83406,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          243.16022,
+          512.5318,
+          -146.9329
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83407,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          951.8916,
+          0.74295783,
+          -121.71744
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83408,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          987.07684,
+          0.8708079,
+          -57.94845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83409,
+        "id": "chitin cuirass",
+        "temporary": true,
+        "translation": [
+          846.392,
+          836.81,
+          -213.112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3825216
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 300,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83410,
+        "id": "cloth bracer left",
+        "temporary": true,
+        "translation": [
+          883.2451,
+          835.9327,
+          -211.17772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83411,
+        "id": "cloth bracer right",
+        "temporary": true,
+        "translation": [
+          900.8737,
+          833.71295,
+          -211.48537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831863
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83412,
+        "id": "chitin_shield",
+        "temporary": true,
+        "translation": [
+          935.9339,
+          842.05084,
+          -216.71494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 200,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83413,
+        "id": "bonemold_boots",
+        "temporary": true,
+        "translation": [
+          844.2591,
+          837.1349,
+          -123.26008
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 150,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83414,
+        "id": "chest_small_02_misc01",
+        "temporary": true,
+        "translation": [
+          930.954,
+          835.763,
+          -119.701
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "nuleno tedas",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83415,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          223.04636,
+          -223.32512,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.81000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83416,
+        "id": "flora_rm_scathecraw_01",
+        "temporary": true,
+        "translation": [
+          250.21147,
+          221.926,
+          128.52005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83417,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          223.04636,
+          222.09328,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.81000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83418,
+        "id": "flora_rm_scathecraw_02",
+        "temporary": true,
+        "translation": [
+          215.5194,
+          -232.61566,
+          128.19293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683186
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83419,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          -273.21713,
+          -213.09563,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.81000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83420,
+        "id": "flora_rm_scathecraw_01",
+        "temporary": true,
+        "translation": [
+          -244.34138,
+          -231.36845,
+          136.88171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999998
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83421,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          -230.62451,
+          184.39713,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.81000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83422,
+        "id": "flora_rm_scathecraw_02",
+        "temporary": true,
+        "translation": [
+          -240.68109,
+          184.97023,
+          136.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "scale": 0.92
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83423,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          980.96466,
+          208.52538,
+          -121.717445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83424,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          980.96466,
+          -198.95883,
+          -121.717445
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.75000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83425,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -187.57713,
+          2.5709517,
+          225.53635
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83426,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          107.66923,
+          334.2013,
+          133.80817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83427,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -111.7884,
+          -335.99884,
+          133.70123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83428,
+        "id": "Furn_Practice_Dummy",
+        "temporary": true,
+        "translation": [
+          -300.06583,
+          1313.7642,
+          -55.109413
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83429,
+        "id": "Furn_Practice_Dummy",
+        "temporary": true,
+        "translation": [
+          289.95987,
+          1304.4432,
+          -55.109413
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83430,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -198.93118,
+          1334.2809,
+          5.514856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83431,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -210.23097,
+          980.9058,
+          5.145731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83432,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          271.81598,
+          1296.7552,
+          10.725717
+        ],
+        "rotation": [
+          6.22699,
+          6.0825477,
+          0.92994094
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83433,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          277.6313,
+          1288.5283,
+          -15.480112
+        ],
+        "rotation": [
+          0.14380467,
+          6.0825477,
+          0.8299409
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83434,
+        "id": "iron arrow",
+        "temporary": true,
+        "translation": [
+          271.23367,
+          1292.4604,
+          -24.707449
+        ],
+        "rotation": [
+          0.44380462,
+          6.0825477,
+          0.92994094
+        ],
+        "owner": "saryn sarothril",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83435,
+        "id": "com_chest_02_v_armor08",
+        "temporary": true,
+        "translation": [
+          189.24947,
+          -1356.0847,
+          -42.087265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831858
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83436,
+        "id": "BookSkill_Armorer5",
+        "temporary": true,
+        "translation": [
+          -97.27213,
+          -1620.4896,
+          -90.02795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ],
+        "owner": "alds baro",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83437,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          32.200077,
+          1792.9745,
+          0.0
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83438,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -31.799925,
+          1792.9745,
+          0.0
+        ],
+        "rotation": [
+          0.7853982,
+          0.0,
+          0.0
+        ],
+        "scale": 1.6100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83439,
+        "id": "silver viperslayer",
+        "temporary": true,
+        "translation": [
+          31.02006,
+          1780.7135,
+          -18.388878
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83440,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -0.67563146,
+          -1484.7706,
+          122.13298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83441,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -0.67563146,
+          -1324.651,
+          122.13298
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83442,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -1.9351443,
+          -510.09937,
+          249.72144
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 83443,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -0.3367467,
+          1323.7534,
+          121.64622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Maar Gan, Puesto Avanzado",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 48
+    },
+    "points": [
+      {
+        "location": [
+          0,
+          -8,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          119,
+          212,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -133,
+          198,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4,
+          332,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          123,
+          -228,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -4,
+          -305,
+          3
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -166,
+          -210,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2,
+          -479,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          8,
+          460,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          334,
+          -3,
+          -202
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -10,
+          756,
+          -54
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -5,
+          1031,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          218,
+          1206,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -4,
+          1313,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -258,
+          1255,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -258,
+          1055,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -3,
+          1545,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -10,
+          -766,
+          -56
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1,
+          -1038,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -166,
+          -1046,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -252,
+          -1129,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -2,
+          -1287,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          181,
+          -1253,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -2,
+          -1566,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          632,
+          -9,
+          -253
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          457,
+          -177,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          447,
+          176,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          880,
+          -9,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          407,
+          344,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          91,
+          340,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          38,
+          143,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          251,
+          201,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          257,
+          418,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          55,
+          -168,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          252,
+          -191,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          251,
+          -341,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -60,
+          5,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          899,
+          -273,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          897,
+          -474,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1114,
+          -512,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          649,
+          -518,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          622,
+          -691,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1157,
+          -678,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          889,
+          273,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          898,
+          515,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1040,
+          566,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          781,
+          738,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          980,
+          723,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY1QYA4gkaITCpbA7AwMDAwMDAwIDdupPuJP6MoocRFCDGqGlNdlpLAee+dRrHfXunvUJIMPhBwauHZdS7noV94AVcCicAuCXwrHLq1ST55FJkOkT6E73heAQxDi0oFY87T4NYmIkf7rw5c8OXLwQ1IICiUdcDsmzyyeyS5e78FoyMfAdZT8y6y2ySLJvybSXD2o1hZrmaW2Y25/+IDQ07s2zzXWQ9WR9ZH5bve75PvvOdZ72V9bIep5aNzXfKesjsMDf/EFOzbpFYvsNkWttsxO1uzlz2+NiCsbtixQk="
+  }
+]

@@ -1,0 +1,188 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "proteger a Barenziah",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18639286102511825700",
+    "prev_id": "",
+    "next_id": "467425028862731765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es estupendo que hayas podido realizar tu tarea.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "467425028862731765",
+    "prev_id": "18639286102511825700",
+    "next_id": "32152301212691826536",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Fuiste capaz de mantener a raya a los asesinos. Interesante. Quizás la amenaza no era tan grave como parecía. Lo tenemos en cuenta. Toma esto como muestra de nuestro aprecio. Estamos impresionados por los esfuerzos que has hecho hasta ahora. Cuando estés listo, habla conmigo para saber más sobre estar al servicio de tu rey.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"Helseth's Collar\" 1\r\nJournal TR_Assassins 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32152301212691826536",
+    "prev_id": "467425028862731765",
+    "next_id": "1653215253471010588",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espera en la antecámara exterior de la habitación de Barenziah al anochecer, y protégela de los asesinos. Tienes que esconderte detrás de las mamparas de la antecámara, y asegúrate de cerrar la puerta que lleva a la habitación a tus espaldas. No queremos que los asesinos sepan que se les espera. Mientras tanto, intenta averiguar todo lo que puedas sobre el atentado. Infórmanos cuando hayas terminado tu tarea.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1653215253471010588",
+    "prev_id": "32152301212691826536",
+    "next_id": "295103558260197260",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sería tonto apostar más guardias a sus puertas; alertaría a los asesinos. Es mejor cogerles con las manos en la masa. Uno de nuestros guardias reales podría estar implicado en este atentado, así que ellos estarán ocupados en otro lugar. Permanecerás en la antesala de las habitaciones de nuestra madre mañana por la noche, y te encargarás de estos asesinos en cuanto lleguen. Cierra la puerta tras de ti y escóndete en las mamparas, para no alertarles de tu presencia. Mientras, averigua todo lo que puedas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": "Journal TR_Assassins 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "295103558260197260",
+    "prev_id": "1653215253471010588",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Protegerla? ¡Ja! Yo simpatizo con los asesinos, amigo. La Dama no está precisamente indefensa, como ya muchos han comprobado por las malas. Aún así, es extraño que alguien quisiera intentarlo. ¿Por qué matarla? Su hijo vive tan sólo al fondo de la sala, y es quien reina. No hay quien entienda las maquinaciones de lunáticos o políticos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

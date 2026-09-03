@@ -1,0 +1,541 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Sjoring Corazón-de-Piedra",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10598195842914226196",
+    "prev_id": "",
+    "next_id": "1368823450872210624",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lamentablemente, quebrantastes las reglas del Gremio de Luchadores y has sido expulsado. Consigue expiar tus culpas y entonces podré volver a hablar de ésto contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1368823450872210624",
+    "prev_id": "10598195842914226196",
+    "next_id": "239495628700830035",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Aunque Sjoring Corazón-de-Piedra está muerto, no debemos descansar tranquilamente. Me temo que se nos avecinan tiempos inquietantes, no sólo para el Gremio de Luchadores, sino para todo Tamriel. Estate alerta y siempre preparado para las amenazas que están por venir. Usa tu posición como Maestro del Gremio para intentar proteger al  Gremio de Luchadores, no aliándonos con tipos como la Camonna Tong, sino con trabajo duro y altas aspiraciones.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "239495628700830035",
+    "prev_id": "1368823450872210624",
+    "next_id": "2601311142807014922",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Sjoring ya está muerto? Me complace oír eso, %PCName. Has salvado al  Gremio de Luchadores de la corrupción de la Camonna Tong. Como prometí, te nombro nuevo Maestro del Gremio. Enhorabuena, Maestro %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sjoring hard-heart",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_KillHardHeart 100\r\nPCRaiseRank\r\nPCRaiseRank\r\nModDisposition 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2601311142807014922",
+    "prev_id": "239495628700830035",
+    "next_id": "2571320421097520523",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Has salvado al  Gremio de Luchadores de Sjoring Corazón-de-Piedra y sus aliados en la Camonna Tong. Prometí que serías el nuevo Maestro del Gremio. Enhorabuena, Maestro %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sjoring hard-heart",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_KillHardHeart 100\r\nPCRaiseRank\r\nPCRaiseRank\r\nModDisposition 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2571320421097520523",
+    "prev_id": "2601311142807014922",
+    "next_id": "830160843218527715",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Debes matar al Maestro del Gremio Sjoring Corazón-de-Piedra. Probablemente se encontrará en el Gremio de Luchadores de Vivec, y te estará esperando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "830160843218527715",
+    "prev_id": "2571320421097520523",
+    "next_id": "13713468844885334",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Hay un paso más para liberar de la corrupción al  Gremio de Luchadores. Debes matar al Maestro del Gremio Sjoring Corazón-de-Piedra. Toma esta llave, %PCName. Te permitirá entrar en las habitaciones privadas. En los cofres encontrarás dos armaduras completas. Fueron mías hace años. Puede que te ayuden a luchar contra Sjoring Corazón-de-Piedra. A pesar de sus fallos, es uno de los mejores guerreros de Vvardenfell. Ten cuidado. Probablemente esté en el Gremio de Luchadores de Vivec, y estará esperándote.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_KillCronies",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"Key_Persius Mercius\" 1\r\nJournal FG_KillHardHeart 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13713468844885334",
+    "prev_id": "830160843218527715",
+    "next_id": "31547305661085429731",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te han expulsado, %PCName. Consigue expiar tus culpas y vuelve a hablar conmigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31547305661085429731",
+    "prev_id": "13713468844885334",
+    "next_id": "157232741256349268",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Sjoring Corazón-de-Piedra está muerto. Su venganza ha acabado.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "157232741256349268",
+    "prev_id": "31547305661085429731",
+    "next_id": "240612790302534091",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Así que Sjoring Corazón-de-Piedra está muerto. Sea cual fuere su venganza personal, no volverá a perturbar nuestro Gremio. Los restantes líderes del Gremio de Luchadores son más compasivos con nosotros. Puesto que has salvado el Gremio de Ladrones aquí en Vvardenfell, creo que te mereces ésto. Es la Llave de Esqueleto, la más perfecta herramienta jamás creada para abrir cerraduras. La encontré cuando vivía en Hammerfell. Úsala sabiamente. Ahora, tengo nuevos trabajos para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sjoring hard-heart",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal TG_KillHardHeart 100\r\nPlayer->AddItem Skeleton_key 1\r\nModPCFacRep 15 \"Thieves Guild\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "240612790302534091",
+    "prev_id": "157232741256349268",
+    "next_id": "30204235622024525152",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Ya has matado a Sjoring, %PCName? ¿Qué? Eres el nuevo Maestro del Gremio de Luchadores, ¿también? Oh, ¡qué suerte! Contigo al mando, estoy seguro de que ambos gremios prosperarán. Puesto que has salvado al Gremio de Ladrones aquí en Vvardenfell, creo que te mereces ésto. Es la Llave de Esqueleto, la herramienta más perfecta jamás creada para abrir cerraduras. La encontré cuando vivía en Hammerfell. Úsala sabiamente. Ahora, tengo nuevos trabajos para tí",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sjoring hard-heart",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TG_KillHardHeart 100\r\nPlayer->AddItem Skeleton_key 1\r\nModPCFacRep 15 \"Thieves Guild\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30204235622024525152",
+    "prev_id": "240612790302534091",
+    "next_id": "140814791369423678",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "¿Ya has matado a Sjoring, %PCName? Bien, entonces. Suponque que es lo convenido. Sjoring Corazón-de-Piedra no volverá a molestar a nuestro Gremio. Ya que has salvado al Gremio de Ladrones aquí en Vvardenfell, creo que te mereces ésto. Es la Llave de Esqueleto, la herramienta más perfecta jamás creada para abrir cerraduras. La encontré cuando vivía en Hammerfell. Úsala sabiamente. Ahora, tengo nuevos trabajos para tí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sjoring hard-heart",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TG_KillHardHeart 100\r\nPlayer->AddItem Skeleton_key 1\r\nModPCFacRep 15 \"Thieves Guild\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "140814791369423678",
+    "prev_id": "30204235622024525152",
+    "next_id": "1289228943189657075",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Es el mandamás del Gremio de Luchadores aquí en Vvardenfell. Hemos probado con sobornos, chantaje e incluso diplomacia. Sjoring se lo toma como algo personal. No sé lo que es, pero incluso sin el respaldo de la Camonna Tong, ya está planeando un ataque contra todas nuestras sucursales del Gremio. Ve al  Gremio de Luchadores, aquí en Vivec. Mata a Sjoring Corazón-de-Piedra y vuelve para informarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_KillIenith",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal TG_KillHardHeart 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1289228943189657075",
+    "prev_id": "140814791369423678",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "En otra ocasión volveremos a él. Por ahora, concéntrate en las cosas que tienes a mano.",
+    "filters": [],
+    "script_text": ""
+  }
+]

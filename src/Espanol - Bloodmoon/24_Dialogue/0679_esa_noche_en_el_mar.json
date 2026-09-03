@@ -1,0 +1,91 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "esa noche en el mar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31268104452642012994",
+    "prev_id": "",
+    "next_id": "1397818698383126190",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thormoor gray-wave",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hace unos meses yo llevaba algunos colonos de Skyrim a Solstheim. Estaba cansado, muy cansado. Me dormí al timón. El barco se metió en una tempestad y para cuando me desperté ya era demasiado tarde. No pude recuperar el control y el barco zozobró. Sólo quedaron dos supervivientes: yo y un anciano que perdió a toda su familia en el naufragio. Le conté al anciano mi terrible error, y él utilizó todo su poder como vidente y mago para castigarme. Ya ves %PCName, he sido maldito con el eterno despertar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CursedCaptain",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_CursedCaptain",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal BM_CursedCaptain 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1397818698383126190",
+    "prev_id": "31268104452642012994",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "thormoor gray-wave",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que Geilir ha retirado mi maldición, siento que por fin podré dejar la tragedia tras de mí. Sé lo que hice y tendré que vivir con ello. Pero la vida sigue, y siento que ahora seré capaz de encontrar algo de paz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CursedCaptain",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

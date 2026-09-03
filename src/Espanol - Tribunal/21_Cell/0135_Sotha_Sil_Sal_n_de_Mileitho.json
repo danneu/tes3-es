@@ -1,0 +1,3907 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sotha Sil, Salón de Mileitho",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        0,
+        0
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        30,
+        20,
+        20,
+        0
+      ],
+      "sunlight_color": [
+        30,
+        20,
+        20,
+        0
+      ],
+      "fog_color": [
+        40,
+        20,
+        20,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 13877,
+        "id": "fabricant_verminous",
+        "temporary": false,
+        "translation": [
+          3899.3,
+          5162.9277,
+          12517.617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13878,
+        "id": "fabricant_verminous",
+        "temporary": false,
+        "translation": [
+          2113.5789,
+          6271.9814,
+          12980.15
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13879,
+        "id": "fabricant_verminous",
+        "temporary": false,
+        "translation": [
+          2636.2222,
+          6363.3677,
+          12980.15
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13880,
+        "id": "fabricant_hulking",
+        "temporary": false,
+        "translation": [
+          4224.631,
+          2672.6624,
+          12186.421
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13881,
+        "id": "fabricant_hulking",
+        "temporary": false,
+        "translation": [
+          1110.3574,
+          6723.7314,
+          12955.82
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13882,
+        "id": "door_sotha_load",
+        "temporary": false,
+        "translation": [
+          2880.0002,
+          3136.0002,
+          12256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            3968.0,
+            4800.0,
+            12384.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Sotha Sil, Domo de Udok"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13883,
+        "id": "door_sotha_load",
+        "temporary": false,
+        "translation": [
+          832.0,
+          6720.0,
+          13024.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            3904.0,
+            3328.0,
+            12384.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Sotha Sil, Domo de lo Imperfecto"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13884,
+        "id": "act_sotha_door3",
+        "temporary": false,
+        "translation": [
+          2880.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13885,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3648.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13886,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          3136.0002,
+          3136.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13887,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          2624.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13888,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          2624.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13889,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          3648.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13890,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3136.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13891,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          3648.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13892,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          3648.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13893,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          2624.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13894,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          2624.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13895,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          2624.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13896,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3136.0002,
+          3136.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13897,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3136.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13898,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3648.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13899,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          2624.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13900,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          2624.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13901,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3136.0002,
+          3136.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13902,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          5184.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13903,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          4672.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13904,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          4672.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13905,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          5184.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13906,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          5184.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13907,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          5184.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13908,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          4672.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13909,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          4672.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13910,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          4672.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13911,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          5184.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13912,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4672.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13913,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          4672.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13914,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          5184.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13915,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          5184.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13916,
+        "id": "in_sotha_corr_dj00",
+        "temporary": true,
+        "translation": [
+          2880.0002,
+          3136.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13917,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          3264.0002,
+          3136.0002,
+          12672.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13918,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          3136.0002,
+          12672.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13919,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3136.0002,
+          12672.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13920,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          4928.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13921,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          4928.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13922,
+        "id": "act_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          3760.0002,
+          2384.0002,
+          12576.0
+        ],
+        "rotation": [
+          1.5707964,
+          6.2831855,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13923,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          3368.0002,
+          3592.0002,
+          12560.0
+        ],
+        "rotation": [
+          6.2831855,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.87000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13924,
+        "id": "act_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          4912.0,
+          2680.0002,
+          12560.0
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.83000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13925,
+        "id": "in_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          3408.0002,
+          2664.0002,
+          12560.0
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13926,
+        "id": "in_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          3680.0002,
+          2624.0002,
+          12696.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13927,
+        "id": "in_sotha_gear00",
+        "temporary": true,
+        "translation": [
+          3728.0002,
+          3880.0002,
+          12544.0
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13928,
+        "id": "in_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          4560.0,
+          3888.0002,
+          12560.0
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13929,
+        "id": "in_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          4912.0,
+          3512.0002,
+          12536.0
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13930,
+        "id": "in_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          4648.0,
+          3640.0002,
+          12696.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13931,
+        "id": "in_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          4912.0,
+          4624.0,
+          12816.0
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13932,
+        "id": "in_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          4544.0,
+          5424.0,
+          12808.0
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13933,
+        "id": "in_sotha_gear00",
+        "temporary": true,
+        "translation": [
+          3416.0002,
+          4560.0,
+          12816.0
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13934,
+        "id": "in_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          3776.0002,
+          5152.0,
+          12912.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13935,
+        "id": "in_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          3744.0002,
+          4616.0,
+          12912.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13936,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          3712.0002,
+          4392.0,
+          12816.0
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13937,
+        "id": "act_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          4912.0,
+          5256.0,
+          12824.0
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13938,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          4664.0,
+          4400.0,
+          12816.0
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "scale": 0.85
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13939,
+        "id": "act_sotha_gear00",
+        "temporary": true,
+        "translation": [
+          3424.0002,
+          5200.0,
+          12824.0
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13940,
+        "id": "act_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          4064.0,
+          4960.0,
+          12912.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13941,
+        "id": "act_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          4616.0,
+          5192.0,
+          12912.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13942,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          4296.0,
+          2624.0002,
+          12696.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13943,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3648.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13944,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3136.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13945,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          3648.0002,
+          3136.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13946,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          2624.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13947,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3648.0002,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13948,
+        "id": "in_sotha_corr2_stairs",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4160.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13949,
+        "id": "in_sotha_corr2_stairs",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13950,
+        "id": "in_sotha_corr2_00",
+        "temporary": true,
+        "translation": [
+          3136.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13951,
+        "id": "in_sotha_corr2_stairs",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          5696.0,
+          12672.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13952,
+        "id": "in_sotha_corr2_00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          6208.0,
+          12672.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13953,
+        "id": "in_sotha_corr2_00",
+        "temporary": true,
+        "translation": [
+          3136.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13954,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          1088.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13955,
+        "id": "in_sotha_corr1",
+        "temporary": true,
+        "translation": [
+          1600.0,
+          7232.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13956,
+        "id": "in_sotha_corr1",
+        "temporary": true,
+        "translation": [
+          1600.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13957,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          2624.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13958,
+        "id": "in_sotha_corr1",
+        "temporary": true,
+        "translation": [
+          2624.0,
+          7232.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13959,
+        "id": "in_sotha_corr1",
+        "temporary": true,
+        "translation": [
+          2624.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13960,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          2112.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13961,
+        "id": "in_sotha_corr1",
+        "temporary": true,
+        "translation": [
+          2112.0,
+          7232.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13962,
+        "id": "in_sotha_corr1",
+        "temporary": true,
+        "translation": [
+          2112.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13963,
+        "id": "in_sotha_corr4_00",
+        "temporary": true,
+        "translation": [
+          1600.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13964,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          1088.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13965,
+        "id": "in_sotha_corr_wall00",
+        "temporary": true,
+        "translation": [
+          1088.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13966,
+        "id": "in_sotha_corr_dj00",
+        "temporary": true,
+        "translation": [
+          832.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13967,
+        "id": "in_sotha_corr_dj00",
+        "temporary": true,
+        "translation": [
+          2880.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13968,
+        "id": "in_sotha_corr_dj00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4416.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13969,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          2514.322,
+          3101.3472,
+          12314.167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13970,
+        "id": "act_sotha_lever11b",
+        "temporary": true,
+        "translation": [
+          2816.0,
+          6400.0,
+          12992.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13971,
+        "id": "act_sotha_lever11a",
+        "temporary": true,
+        "translation": [
+          2944.0,
+          6400.0,
+          12992.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13972,
+        "id": "act_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          3952.0,
+          5592.0,
+          12888.0
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13973,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          4400.0,
+          5840.0,
+          13016.0
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13974,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          4144.0,
+          6072.0,
+          13184.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13975,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          1088.0,
+          6720.0,
+          13440.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13976,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          3272.0,
+          6344.0,
+          13440.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13977,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          2624.0,
+          6720.0,
+          13440.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13978,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          2112.0,
+          6712.0,
+          13440.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13979,
+        "id": "light_sotha_sparks",
+        "temporary": true,
+        "translation": [
+          1600.0,
+          6720.0,
+          13440.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13980,
+        "id": "act_sotha_gear00",
+        "temporary": true,
+        "translation": [
+          3912.0,
+          6400.0,
+          13088.0
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13981,
+        "id": "act_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          3536.0,
+          6416.0,
+          13264.0
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13982,
+        "id": "act_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          2928.0,
+          6360.0,
+          13328.0
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "scale": 0.87000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13983,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          3344.0,
+          5960.0,
+          13320.0
+        ],
+        "rotation": [
+          1.5707964,
+          6.2831855,
+          0.7853982
+        ],
+        "scale": 0.82000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13984,
+        "id": "act_sotha_gear00",
+        "temporary": true,
+        "translation": [
+          3920.0,
+          3072.0,
+          12640.0
+        ],
+        "rotation": [
+          3.1415927,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13985,
+        "id": "act_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          3720.0,
+          12656.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13986,
+        "id": "act_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4680.0,
+          12912.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13987,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          3992.0,
+          6144.0,
+          13216.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13988,
+        "id": "act_sotha_gear00",
+        "temporary": true,
+        "translation": [
+          3088.0,
+          6456.0,
+          13408.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13989,
+        "id": "act_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          2832.0,
+          7096.0,
+          13328.0
+        ],
+        "rotation": [
+          6.2831855,
+          4.712389,
+          0.0
+        ],
+        "scale": 0.83000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13990,
+        "id": "act_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          2528.0,
+          7000.0,
+          13424.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13991,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          2056.0,
+          7032.0,
+          13456.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13992,
+        "id": "act_sotha_gear00",
+        "temporary": true,
+        "translation": [
+          1792.0,
+          7048.0,
+          13344.0
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13993,
+        "id": "act_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          1392.0,
+          7088.0,
+          13328.0
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "scale": 0.87000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13994,
+        "id": "act_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          1048.0,
+          6960.0,
+          13328.0
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13995,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          816.0,
+          6656.0,
+          13304.0
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13996,
+        "id": "act_sotha_gear00",
+        "temporary": true,
+        "translation": [
+          1648.0,
+          6568.0,
+          13408.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13997,
+        "id": "act_sotha_gear01",
+        "temporary": true,
+        "translation": [
+          1904.0,
+          6360.0,
+          13328.0
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "scale": 0.81000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13998,
+        "id": "act_sotha_gear02",
+        "temporary": true,
+        "translation": [
+          2016.0,
+          6520.0,
+          13424.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 13999,
+        "id": "act_sotha_gear03",
+        "temporary": true,
+        "translation": [
+          2864.0,
+          6360.0,
+          13336.0
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          0.0
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14000,
+        "id": "act_sotha_gear00",
+        "temporary": true,
+        "translation": [
+          2208.0,
+          6528.0,
+          13408.0
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14001,
+        "id": "act_sotha_long_gear00",
+        "temporary": true,
+        "translation": [
+          1203.3,
+          6926.164,
+          13346.685
+        ],
+        "rotation": [
+          4.283187,
+          0.5,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14002,
+        "id": "act_sotha_long_gear01",
+        "temporary": true,
+        "translation": [
+          1479.6122,
+          6361.6587,
+          13319.806
+        ],
+        "rotation": [
+          0.4,
+          1.3000003,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14003,
+        "id": "act_sotha_long_gear02",
+        "temporary": true,
+        "translation": [
+          3728.82,
+          6022.7075,
+          13159.185
+        ],
+        "rotation": [
+          1.4000001,
+          5.983186,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14004,
+        "id": "act_sotha_long_gear02",
+        "temporary": true,
+        "translation": [
+          3709.1372,
+          6384.159,
+          13195.224
+        ],
+        "rotation": [
+          4.383187,
+          0.5,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14005,
+        "id": "act_sotha_long_gear03",
+        "temporary": true,
+        "translation": [
+          4374.5503,
+          5662.116,
+          12877.434
+        ],
+        "rotation": [
+          1.3000001,
+          1.8000015,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14006,
+        "id": "act_sotha_long_gear02",
+        "temporary": true,
+        "translation": [
+          4898.6235,
+          4812.722,
+          12813.262
+        ],
+        "rotation": [
+          1.3000002,
+          1.3831865,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14007,
+        "id": "act_sotha_long_gear03",
+        "temporary": true,
+        "translation": [
+          3748.7185,
+          5422.219,
+          12793.816
+        ],
+        "rotation": [
+          1.7000003,
+          2.7831883,
+          0.0
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14008,
+        "id": "act_sotha_long_gear03",
+        "temporary": true,
+        "translation": [
+          4356.796,
+          4181.1064,
+          12696.525
+        ],
+        "rotation": [
+          0.70000005,
+          2.1000001,
+          0.0
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14009,
+        "id": "act_sotha_long_gear00",
+        "temporary": true,
+        "translation": [
+          3973.169,
+          3993.1392,
+          12592.2705
+        ],
+        "rotation": [
+          1.4000002,
+          4.5831847,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14010,
+        "id": "act_sotha_long_gear01",
+        "temporary": true,
+        "translation": [
+          3183.186,
+          2956.1333,
+          12552.64
+        ],
+        "rotation": [
+          5.1831865,
+          6.1831846,
+          0.0
+        ],
+        "scale": 0.83000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14011,
+        "id": "act_sotha_long_gear02",
+        "temporary": true,
+        "translation": [
+          4581.3857,
+          2415.8547,
+          12565.38
+        ],
+        "rotation": [
+          1.5000001,
+          5.783186,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14012,
+        "id": "act_sotha_long_gear03",
+        "temporary": true,
+        "translation": [
+          4919.6147,
+          3754.329,
+          12558.982
+        ],
+        "rotation": [
+          1.3000002,
+          1.7831866,
+          0.1
+        ],
+        "scale": 0.69000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14013,
+        "id": "act_sotha_long_gear00",
+        "temporary": true,
+        "translation": [
+          4413.1743,
+          3145.4321,
+          12626.828
+        ],
+        "rotation": [
+          0.3,
+          2.8,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14014,
+        "id": "act_sotha_long_gear01",
+        "temporary": true,
+        "translation": [
+          3804.9004,
+          3625.7017,
+          12641.352
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14015,
+        "id": "act_sotha_long_gear02",
+        "temporary": true,
+        "translation": [
+          4195.369,
+          5276.5713,
+          12897.446
+        ],
+        "rotation": [
+          0.2,
+          3.200002,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14016,
+        "id": "act_sotha_long_gear03",
+        "temporary": true,
+        "translation": [
+          2752.7305,
+          6736.0654,
+          13438.078
+        ],
+        "rotation": [
+          5.983186,
+          3.1000001,
+          0.0
+        ],
+        "scale": 0.76000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14017,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3448.0,
+          3648.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14018,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3136.0,
+          3336.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14019,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3136.0,
+          2936.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14020,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3448.0,
+          2624.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14021,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          2424.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14022,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          2424.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14023,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          2424.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14024,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4872.0,
+          2624.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14025,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4872.0,
+          3136.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14026,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4872.0,
+          3648.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14027,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          4472.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14028,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          3848.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14029,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          3848.0,
+          12160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14030,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          4472.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14031,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4872.0,
+          4672.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14032,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4872.0,
+          5184.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14033,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4672.0,
+          5384.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14034,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2792.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14035,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3448.0,
+          5184.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14036,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3448.0,
+          4672.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14037,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3648.0,
+          5384.0,
+          12416.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14038,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4328.0,
+          6208.0,
+          12672.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14039,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          6376.0,
+          12672.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14040,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3136.0,
+          6040.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14041,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2968.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14042,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3304.0,
+          6720.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14043,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          3136.0,
+          6888.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14044,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2792.0,
+          7232.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14045,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2624.0,
+          7400.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14046,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2456.0,
+          7232.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14047,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2280.0,
+          7232.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14048,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2112.0,
+          7400.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14049,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1944.0,
+          7232.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14050,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1768.0,
+          7232.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14051,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1600.0,
+          7400.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14052,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1432.0,
+          7232.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14053,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1088.0,
+          6920.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14054,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1088.0,
+          6520.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14055,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1432.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14056,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1600.0,
+          6040.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14057,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1768.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14058,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          1944.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14059,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2112.0,
+          6040.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14060,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2280.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14061,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2456.0,
+          6208.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14062,
+        "id": "in_sotha_altar00",
+        "temporary": true,
+        "translation": [
+          2624.0,
+          6040.0,
+          12928.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14063,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          4690.245,
+          3635.8665,
+          12362.185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14064,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          1563.1282,
+          6711.661,
+          13293.465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14065,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          2525.89,
+          6711.661,
+          13293.465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14066,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          3353.9485,
+          6201.798,
+          13293.465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14067,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          4211.5225,
+          6055.202,
+          13103.727
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14068,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          3794.2944,
+          4878.5,
+          12855.344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14069,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          4694.719,
+          5012.7197,
+          12855.344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14070,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          3655.5793,
+          3601.5012,
+          12362.185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14071,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          3833.0078,
+          2690.231,
+          12362.185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14072,
+        "id": "Sound_Sotha_Gears",
+        "temporary": true,
+        "translation": [
+          4653.395,
+          2735.0742,
+          12362.185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14073,
+        "id": "Sound_Sotha_Amb",
+        "temporary": true,
+        "translation": [
+          4173.5728,
+          4174.8296,
+          12658.541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14074,
+        "id": "Sound_Sotha_Amb",
+        "temporary": true,
+        "translation": [
+          4174.6924,
+          5714.3506,
+          12866.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 14075,
+        "id": "Sound_Sotha_Amb",
+        "temporary": true,
+        "translation": [
+          2108.6697,
+          6714.301,
+          13245.568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sotha Sil, Salón de Mileitho",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 69
+    },
+    "points": [
+      {
+        "location": [
+          1024,
+          6656,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1280,
+          6656,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1536,
+          6144,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1536,
+          6400,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1536,
+          6656,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1536,
+          6912,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1536,
+          7168,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1792,
+          6656,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2048,
+          6144,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2048,
+          6400,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2048,
+          6656,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2048,
+          6912,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2048,
+          7168,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2304,
+          6656,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2560,
+          6144,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2560,
+          6400,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2560,
+          6656,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2560,
+          6912,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2560,
+          7168,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          2816,
+          6656,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3072,
+          3072,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3084,
+          6192,
+          12928
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3072,
+          6400,
+          12928
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3108,
+          6704,
+          12928
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3328,
+          3072,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3340,
+          6198,
+          12928
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3584,
+          2560,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          2816,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3584,
+          3072,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3584,
+          3328,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3584,
+          3584,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          4608,
+          12416
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3584,
+          4864,
+          12416
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3608,
+          5216,
+          12416
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3578,
+          6214,
+          12848
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3840,
+          2560,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3840,
+          3072,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3840,
+          3584,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3840,
+          4608,
+          12416
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3856,
+          5189,
+          12416
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3854,
+          6216,
+          12720
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4096,
+          2560,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4096,
+          2816,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4096,
+          3072,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4096,
+          3328,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4096,
+          3584,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4150,
+          3840,
+          12160
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4144,
+          4104,
+          12272
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4142,
+          4352,
+          12400
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4096,
+          4608,
+          12416
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4151,
+          4912,
+          12416
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4111,
+          5199,
+          12416
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4157,
+          5368,
+          12416
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4168,
+          5632,
+          12528
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4152,
+          5881,
+          12656
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4096,
+          6144,
+          12672
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4352,
+          2560,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4352,
+          3072,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4352,
+          3584,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4352,
+          4608,
+          12416
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4391,
+          5167,
+          12416
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4608,
+          2560,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4608,
+          2816,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4608,
+          3072,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4608,
+          3328,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4608,
+          3584,
+          12160
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4728,
+          4640,
+          12416
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4704,
+          4928,
+          12416
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4687,
+          5183,
+          12416
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYRQkAwg8oLGCNawYwDMMwDMMwDMMwDCiv2igCupj1FKCVLmyqYaJjAbOEeLUE9imy2IgpN508ryT6SB99J9NBSh8nfR+BOP7ZuKfz4Lx3nMY7GedsOjQZ0UOYEOhzzynduU8651yyuSZzzDeMy4Vyil98cotF8shm8YrEK99ecW3ikTdce7jDI64dIlvAGBKOPbvCdWAhFNz6dYNqgCIIOPXqAgEeEleoIXmhKjG2BrAiObIeECABkV0DO2zqYYc5jk3Yx27+IHYlvs88kbASv2r5jPRJFqwoCzbrVQMH9gmusRYuNmiHZ0/WgPEzv7oLp5HPH/UafEVerI147gOWim9P3ZPN8ehyrJ6i7w3mw3dM+fHsZmz4Gg/N/PO3D9WAMEqEib/DfGZpAX0="
+  }
+]

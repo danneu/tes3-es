@@ -1,0 +1,112 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vos",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        12,
+        13
+      ]
+    },
+    "region": "Azura's Coast Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 177281,
+        "id": "ex_t_door_01",
+        "temporary": false,
+        "translation": [
+          99226.2,
+          113195.984,
+          1031.215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6374135
+        ],
+        "destination": {
+          "translation": [
+            196.62213,
+            132.7407,
+            414.3832
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.7839475
+          ],
+          "cell": "Vos, Entrada de la Tienda de Varo"
+        },
+        "lock_level": 6,
+        "key": "key_varoprivate"
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 177282,
+        "id": "ex_t_door_01",
+        "temporary": false,
+        "translation": [
+          98982.03,
+          114036.04,
+          909.586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.167846
+        ],
+        "destination": {
+          "translation": [
+            -65.21,
+            41.122,
+            209.807
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.399754
+          ],
+          "cell": "Vos, Tienda de Varo"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 299461,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          101459.99,
+          114208.81,
+          204.321
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.265732
+        ],
+        "destination": {
+          "translation": [
+            59.252,
+            -289.025,
+            -95.09421
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Conato de Falvillo, Nivel Superior"
+        }
+      }
+    ]
+  }
+]

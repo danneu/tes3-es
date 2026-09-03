@@ -1,0 +1,1759 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Sadrith Mora, Llaalam Madalas: Mago",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1122867,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        60,
+        60,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        20,
+        0
+      ],
+      "fog_color": [
+        51,
+        34,
+        17,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 43372,
+        "id": "llaalam madalas",
+        "temporary": false,
+        "translation": [
+          -8.992229,
+          165.50127,
+          132.97284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43373,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          352.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            149797.06,
+            33503.11,
+            1247.3232
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.2000003
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43374,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          -186.28648,
+          -75.03899,
+          431.72598
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999995
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43375,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          -235.36078,
+          -27.094084,
+          436.16748
+        ],
+        "rotation": [
+          5.9831853,
+          5.983186,
+          0.7999999
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43376,
+        "id": "de_p_table_01_pos3",
+        "temporary": true,
+        "translation": [
+          -15.766659,
+          -236.80603,
+          423.461
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1997046
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43377,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          -16.97476,
+          -213.95094,
+          460.1162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43378,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          4.689005,
+          -218.90009,
+          454.06824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43379,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          0.08754611,
+          -250.28342,
+          469.013
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43380,
+        "id": "de_drawers_02_empty",
+        "temporary": true,
+        "translation": [
+          184.40277,
+          -155.53108,
+          442.72217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2999997
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43381,
+        "id": "chest_small_01_gold_ran",
+        "temporary": true,
+        "translation": [
+          185.48572,
+          -154.03104,
+          497.39682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.300344
+        ],
+        "scale": 1.34,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43382,
+        "id": "light_de_candle_16_64",
+        "temporary": true,
+        "translation": [
+          163.89265,
+          -193.56538,
+          499.16568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43383,
+        "id": "com_sack_02_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -188.30554,
+          52.461998,
+          159.36676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 1.35,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43384,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -181.55682,
+          -22.160456,
+          137.04639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "scale": 1.3000001,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43385,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -184.40791,
+          -23.795006,
+          150.22327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000002
+        ],
+        "scale": 1.3000001,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43386,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -68.232,
+          171.069,
+          167.132
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.982915
+        ],
+        "scale": 1.11,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43387,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          143.41084,
+          -122.734856,
+          217.02464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6831883
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43388,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          105.7797,
+          -135.4966,
+          179.41583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8831886
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43389,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          141.46849,
+          -123.66282,
+          179.41583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6831883
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43390,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          131.8867,
+          -134.50415,
+          179.41583
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1831885
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43391,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          94.38417,
+          -150.92801,
+          185.83656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831884
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43392,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          93.6702,
+          -146.78764,
+          259.72833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6831883
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43393,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          21.797668,
+          -185.44583,
+          215.06566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6831883
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43394,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          36.633793,
+          -172.3258,
+          170.8319
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6831883
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43395,
+        "id": "misc_de_bowl_glass_yellow_01",
+        "temporary": true,
+        "translation": [
+          28.87268,
+          -179.76714,
+          260.47095
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.766374
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43396,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          110.62592,
+          -139.32512,
+          215.06566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6831883
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43397,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          75.86041,
+          -157.71965,
+          184.26851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2663736
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43398,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          54.84213,
+          -156.56895,
+          213.47447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43399,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          47.831707,
+          -177.93654,
+          213.66423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831864
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43400,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          68.459076,
+          -173.69167,
+          213.66423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43401,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          75.32288,
+          -149.13853,
+          213.74394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43402,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          88.787,
+          -160.26859,
+          213.93985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43403,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          87.67786,
+          -144.02469,
+          214.21739
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283186
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43404,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          77.3862,
+          -165.00264,
+          275.86612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831846
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43405,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          63.367992,
+          -175.64833,
+          275.86612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.083186
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43406,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          137.57835,
+          -120.492516,
+          277.4582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831875
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43407,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          120.19457,
+          -135.93985,
+          277.1825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7831875
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43408,
+        "id": "in_t_housepod_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43409,
+        "id": "in_t_housepod_2flr_stair",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          384.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43410,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -187.54611,
+          31.043192,
+          407.51917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43411,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          81.46243,
+          44.2717,
+          407.51917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43412,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -4.156143,
+          -9.956955,
+          407.51917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43413,
+        "id": "in_t_railing_pole_rails",
+        "temporary": true,
+        "translation": [
+          -102.15946,
+          -1.4360933,
+          407.51917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43414,
+        "id": "in_t_railing_pole",
+        "temporary": true,
+        "translation": [
+          -272.89484,
+          63.554146,
+          405.92383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43415,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          52.926983,
+          -249.44215,
+          430.15985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43416,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          251.52567,
+          -65.02746,
+          430.15985
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43417,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -136.58855,
+          67.1312,
+          62.23306
+        ],
+        "rotation": [
+          5.9831853,
+          4.5831866,
+          3.7999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43418,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          79.54748,
+          -154.4985,
+          203.15997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6831875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43419,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          154.21895,
+          194.97183,
+          337.53802
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43420,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          440.7251,
+          185.98378,
+          472.83713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43421,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -1.1385012,
+          -147.48555,
+          389.47183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43422,
+        "id": "light_de_lantern_09",
+        "temporary": true,
+        "translation": [
+          146.58531,
+          190.15747,
+          322.35434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43423,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          55.20071,
+          -77.62801,
+          125.2941
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43424,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -131.93079,
+          163.23436,
+          163.25433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831876
+        ],
+        "scale": 1.3800001,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43425,
+        "id": "light_de_candle_blue_01_64",
+        "temporary": true,
+        "translation": [
+          -80.42611,
+          89.16578,
+          221.36899
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43426,
+        "id": "bookskill_restoration1",
+        "temporary": true,
+        "translation": [
+          -101.498924,
+          95.76225,
+          217.8339
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6000004
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43427,
+        "id": "flora_fire_fern_01",
+        "temporary": true,
+        "translation": [
+          33.009056,
+          49.679512,
+          193.83017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "scale": 0.67,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43428,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          -1.2523155,
+          -33.645237,
+          628.6539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43429,
+        "id": "dark_128",
+        "temporary": true,
+        "translation": [
+          -169.72673,
+          44.933323,
+          140.11467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43430,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          32.591076,
+          42.21119,
+          127.99998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43431,
+        "id": "light_de_lantern_02_128",
+        "temporary": true,
+        "translation": [
+          -26.968098,
+          -247.80676,
+          481.441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43432,
+        "id": "light_de_candle_16_64",
+        "temporary": true,
+        "translation": [
+          220.26288,
+          -123.79307,
+          499.16568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43433,
+        "id": "Furn_De_Rope_07",
+        "temporary": true,
+        "translation": [
+          -49.424473,
+          79.491615,
+          593.04456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43434,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          54.797855,
+          -161.21825,
+          267.63293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "llaalam madalas",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43435,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -222.14096,
+          171.69127,
+          571.887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1
+        ],
+        "scale": 1.2900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43436,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          217.60509,
+          -134.55501,
+          368.2317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43437,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          115.04234,
+          -216.20001,
+          368.8894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43438,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          256.6231,
+          0.804034,
+          392.67825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 0.95000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43439,
+        "id": "flora_bc_fern_04",
+        "temporary": true,
+        "translation": [
+          251.78427,
+          -0.17426386,
+          456.46686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 0.96000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43440,
+        "id": "Flora_BC_podplant_04",
+        "temporary": true,
+        "translation": [
+          251.40346,
+          7.675193,
+          440.4073
+        ],
+        "rotation": [
+          0.099999905,
+          0.1,
+          4.5831866
+        ],
+        "scale": 1.33,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43441,
+        "id": "Flora_BC_podplant_04",
+        "temporary": true,
+        "translation": [
+          258.72806,
+          8.019174,
+          452.97742
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ],
+        "scale": 1.45,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43442,
+        "id": "Flora_BC_podplant_04",
+        "temporary": true,
+        "translation": [
+          252.49493,
+          -3.3330274,
+          444.91888
+        ],
+        "rotation": [
+          6.0831857,
+          0.1,
+          3.983187
+        ],
+        "scale": 1.33,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43443,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -114.69813,
+          -215.92561,
+          388.21545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 0.95000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43444,
+        "id": "flora_bc_fern_04",
+        "temporary": true,
+        "translation": [
+          -119.53697,
+          -216.90392,
+          452.00388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 0.96000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43445,
+        "id": "Flora_BC_podplant_04",
+        "temporary": true,
+        "translation": [
+          -106.775505,
+          -206.99017,
+          436.47772
+        ],
+        "rotation": [
+          0.099999905,
+          0.1,
+          6.183185
+        ],
+        "scale": 1.33,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43446,
+        "id": "Flora_BC_podplant_04",
+        "temporary": true,
+        "translation": [
+          -121.49906,
+          -212.71698,
+          448.51443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ],
+        "scale": 1.45,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43447,
+        "id": "Flora_BC_podplant_04",
+        "temporary": true,
+        "translation": [
+          -106.18537,
+          -218.71693,
+          450.1372
+        ],
+        "rotation": [
+          0.099999905,
+          6.0831857,
+          1.683187
+        ],
+        "scale": 1.33,
+        "owner": "llaalam madalas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43448,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          36.137238,
+          -50.084904,
+          127.817505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43449,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -180.44023,
+          -1.0177863,
+          177.67824
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43450,
+        "id": "light_de_paper_lantern_03",
+        "temporary": true,
+        "translation": [
+          -51.208,
+          80.04,
+          446.269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43451,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          2.610059,
+          -232.91396,
+          405.32938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43452,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -279.2642,
+          -151.40349,
+          390.2627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.68318754
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43453,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -15.782549,
+          -237.64517,
+          368.8894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999943
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43454,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          48.320328,
+          113.40556,
+          655.45746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43455,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -161.2321,
+          -24.43281,
+          661.55347
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000005
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43456,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          101.63275,
+          -26.219057,
+          671.5609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000011
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43457,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -73.77017,
+          -9.061626,
+          662.872
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43458,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          -18.720901,
+          -33.964035,
+          618.8368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7999983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43459,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          9.513964,
+          -142.99326,
+          657.3909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.59953
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43460,
+        "id": "flora_bc_vine_03",
+        "temporary": true,
+        "translation": [
+          58.966972,
+          0.32059413,
+          646.2032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43461,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          -51.078045,
+          -96.9086,
+          684.4586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7999983
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 43462,
+        "id": "flora_bc_vine_07",
+        "temporary": true,
+        "translation": [
+          85.93648,
+          -127.72966,
+          662.18274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Sadrith Mora, Llaalam Madalas: Mago",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          152,
+          9,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -92,
+          -125,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -211,
+          -13,
+          199
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -160,
+          167,
+          279
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          36,
+          218,
+          343
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          195,
+          87,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -8,
+          -123,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          110,
+          -67,
+          393
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYFQEAmA4AAAABAAIDBAUHBQAAAAYAAAAGALssIB/IDGR5yXcARQ=="
+  }
+]

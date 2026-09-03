@@ -1,0 +1,320 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Machaca-Cráneos",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6018301701420027463",
+    "prev_id": "",
+    "next_id": "1438120599186623259",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nunca oí hablar de un arma así. Quizás debas consultar a un sabio Dunmer acerca de tales cosas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1438120599186623259",
+    "prev_id": "6018301701420027463",
+    "next_id": "31546307791646227693",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un legendario artefacto con ese nombre fue forjado en la Primera Era por el maestro herrero Hilbongard de Skyrim y encantado por su compañero, el mago Dorach Gusal. Aunque admirablemente ligera en la mano, se dice que daña los poderosos golpes de un príncipe Daedra. Se perdió en la Primera Era, y no se sabe nada de él desde entonces. Se decía que portaba una maldición que traicionaría a cualquiera que la robase a sus creadores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31546307791646227693",
+    "prev_id": "1438120599186623259",
+    "next_id": "315062358092548175",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un legendario artefacto con ese nombre fue forjado en la Primera Era por el maestro herrero Hilbongard de Skyrim y encantado por su compañero, el mago Dorach Gusal. Aunque admirablemente ligera en la mano, se dice que daña los poderosos golpes de un príncipe Daedra. Se perdió en la Primera Era, y no se sabe nada de él desde entonces. Se decía que portaba una maldición que traicionaría a cualquiera que la robase a sus creadores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "315062358092548175",
+    "prev_id": "31546307791646227693",
+    "next_id": "31921254491008929761",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Espero que, a través del poder de Stendarr, este arma te sirva fielmente como tú has servido a los Nueve.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC29_Crusher",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31921254491008929761",
+    "prev_id": "315062358092548175",
+    "next_id": "221243748513011976",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que este artefacto me ha sido mostrado porque está destinado a estar en tus manos. Pero tráemelo, para que pueda bendecirlo y quitarle cualquier maldición que pusiesen en él sus creadores y que le capacite para traicionarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC29_Crusher",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "221243748513011976",
+    "prev_id": "31921254491008929761",
+    "next_id": "1930678221600320481",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pregunta a un sabio Dunmer y a un explorador Dunmer sobre la ruina Daédrica sellada que podría ocultar la fragua de Hilbongard. Y pregunta por las Salas de los Muertos, otra ruina o sepulcro guardado por espíritus no-muertos cerca de este sitio. Por este portal podría el héroe buscar el Machaca-Cráneos, el sin par martillo de guerra desaparecido desde la Primera Era. Creo que la legendaria arma te está destinada. Si la encuentras, tráela, para que pueda bendecirla y quitarle la maldición de sus creadores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal IC29_Crusher 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1930678221600320481",
+    "prev_id": "221243748513011976",
+    "next_id": "2280321719426622601",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aún hay otra forma de entrar en la fragua de Hilbongard. Está a través de las Salas de los Muertos. No sé dónde están estas Salas de los Muertos. Pero sé que el camino es oscuro, y está guardado por espíritus sin descanso. Y la misma fragua está guardada por el poderoso Daedra que sirvió a Dorach Gusal en sus rituales de encantamiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2280321719426622601",
+    "prev_id": "1930678221600320481",
+    "next_id": "20440153162230210429",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todos los relatos indican que Dorach Gusal y Hilbongard forjaron Machaca-Cráneos en un lugar Daédrico de Vvardenfell, pero nunca nadie ha identificado el lugar. Aunque Stendarr me ha dado una señal. Me ha mostrado una visión de la fragua de Hilbongard; una ruina Daédrica con una fragua de piedra fundida en sus entrañas. Pero el destino ha sellado esta ruina Daédrica aislándola para siempre del mundo exterior con un colosal desprendimiento de rocas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20440153162230210429",
+    "prev_id": "2280321719426622601",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Durante la Cautividad de Skyrim, el maestro herrero Hilbongard de Skyrim y el encantador Dorach Gusal crearon un martillo de guerra encantado, ligero como una pluma pero brutal como el puño de un atronach. Este artefacto, bautizado como 'Machaca-Cráneos' por sus artífices, se perdió cuando unos ladrones lo robaron en un festival de muestras. La leyenda dice que sus creadores dieron a Machaca-Cráneos el poder de traicionar a poseedores ilícitos, volviendo por su propia voluntad a sus hacedores.",
+    "filters": [],
+    "script_text": "Choice \"Continúa.\" 1"
+  }
+]

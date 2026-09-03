@@ -1,0 +1,649 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Fuerte de la Legión Moonmoth",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        -1,
+        -3
+      ]
+    },
+    "region": "West Gash Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 86189,
+        "id": "ex_imp_loaddoor_03",
+        "temporary": false,
+        "translation": [
+          -5062.0435,
+          -18124.459,
+          1096.8354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -116.14,
+            18.225,
+            -46.862
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Fuerte de la Legión Moonmoth, Interior"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 270731,
+        "id": "PrisonMarker",
+        "temporary": false,
+        "translation": [
+          -5069.2383,
+          -18467.53,
+          1065.3094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -2.6021156,
+            449.76587,
+            -48.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Fuerte de la Legión Moonmoth, Torres Prisión"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398344,
+        "id": "in_com_traptop_01",
+        "temporary": false,
+        "translation": [
+          -4688.0,
+          -17408.0,
+          2064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            525.3979,
+            -254.23413,
+            1232.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Fuerte de la Legión Moonmoth, Torres Prisión"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398345,
+        "id": "in_com_traptop_01",
+        "temporary": false,
+        "translation": [
+          -5568.0,
+          -17312.0,
+          2064.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -1538.6022,
+            -286.23413,
+            1248.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Fuerte de la Legión Moonmoth, Torres Prisión"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398346,
+        "id": "in_com_traptop_01",
+        "temporary": false,
+        "translation": [
+          -4330.638,
+          -17424.0,
+          1871.148
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            717.3979,
+            1.7658728,
+            720.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.712389
+          ],
+          "cell": "Fuerte de la Legión Moonmoth, Torres Prisión"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398347,
+        "id": "in_com_traptop_01",
+        "temporary": false,
+        "translation": [
+          -5824.0,
+          -17424.0,
+          1616.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -1746.6022,
+            1.7658728,
+            464.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Fuerte de la Legión Moonmoth, Torres Prisión"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398349,
+        "id": "ex_imp_loaddoor_03",
+        "temporary": false,
+        "translation": [
+          -3801.603,
+          -18675.725,
+          1229.318
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            749.3979,
+            -1758.2341,
+            464.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Fuerte de la Legión Moonmoth, Torres Prisión"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 398352,
+        "id": "in_com_traptop_01",
+        "temporary": false,
+        "translation": [
+          -3712.0,
+          -18496.0,
+          2103.584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            749.3979,
+            -1806.2341,
+            1232.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Fuerte de la Legión Moonmoth, Torres Prisión"
+        }
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Fuerte de la Legión Moonmoth",
+    "data": {
+      "grid": [
+        -1,
+        -3
+      ],
+      "granularity": 1024,
+      "point_count": 42
+    },
+    "points": [
+      {
+        "location": [
+          3477,
+          5556,
+          1616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3807,
+          5551,
+          1614
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3463,
+          5055,
+          1618
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2943,
+          5049,
+          1616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2412,
+          5060,
+          1622
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2413,
+          5554,
+          1628
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1896,
+          5551,
+          1616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1923,
+          6120,
+          1626
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1925,
+          6633,
+          1621
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1891,
+          7143,
+          1617
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2331,
+          7137,
+          1616
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3848,
+          7144,
+          1887
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4373,
+          7142,
+          1872
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5022,
+          7131,
+          1880
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5028,
+          6600,
+          1776
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5032,
+          6284,
+          1615
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5033,
+          6783,
+          1876
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5005,
+          5955,
+          1616
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5000,
+          5553,
+          1628
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4472,
+          5555,
+          1618
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4797,
+          6304,
+          1281
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4753,
+          6876,
+          1338
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4208,
+          6338,
+          1091
+        ],
+        "auto_generated": 1,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          4226,
+          6900,
+          1280
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3658,
+          6892,
+          1302
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4154,
+          5879,
+          1058
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3603,
+          6072,
+          988
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3632,
+          5771,
+          1011
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3158,
+          5840,
+          965
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3143,
+          6348,
+          998
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3124,
+          5264,
+          1081
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2634,
+          5257,
+          1083
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2603,
+          5743,
+          1006
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2717,
+          6119,
+          976
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2111,
+          5763,
+          1053
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2402,
+          6228,
+          1023
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2103,
+          6090,
+          1036
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2077,
+          6610,
+          1112
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1559,
+          6562,
+          1032
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1573,
+          6057,
+          1010
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          868,
+          5869,
+          771
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3798,
+          6503,
+          1058
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY5QUAQkgVG2Cv5jAMwzAMwyCA96Rc+BOa2osNaCCBBKpJChgG+7tctyzverdeUc656tQrp3xq013LpOyTS94uRY9HDnn0B3ocxx3GG4snrkAcDAXCQBAIBbx5JjEgwCJKqwMn4fDkYUNzb0ZPZlN+30xW9Ftjgn03d5DAVHMXmR2M3DH3QWZ3BBYC82zDslkHMu/EppJY5JvEI98PCV95k92nfSfmOzJbsnjIerMmn3xkJgv5ZMZZfr6b2aMNpQs="
+  }
+]

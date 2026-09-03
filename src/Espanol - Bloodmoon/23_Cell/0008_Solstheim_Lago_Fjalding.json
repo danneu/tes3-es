@@ -1,0 +1,3540 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Solstheim, Lago Fjalding",
+    "data": {
+      "flags": "HAS_WATER",
+      "grid": [
+        -20,
+        23
+      ]
+    },
+    "region": "Felsaad Coast Region",
+    "references": [
+      {
+        "mast_index": 2,
+        "refr_index": 20438,
+        "id": "BM_KA_door_dark_udyr",
+        "temporary": false,
+        "translation": [
+          -158864.19,
+          189515.39,
+          43.3078
+        ],
+        "rotation": [
+          0.1,
+          5.9831853,
+          4.485496
+        ],
+        "scale": 0.5,
+        "destination": {
+          "translation": [
+            -102.98591,
+            -354.81094,
+            12.255455
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Solstheim, Guarida del Udyrfrykte"
+        }
+      },
+      {
+        "mast_index": 2,
+        "refr_index": 20439,
+        "id": "BM_KA_door_dark",
+        "temporary": false,
+        "translation": [
+          -163212.34,
+          193267.64,
+          -1117.4662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "scale": 0.5,
+        "destination": {
+          "translation": [
+            -127.657364,
+            -336.9405,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.983186
+          ],
+          "cell": "Solstheim, Cuevas de Fjalding"
+        }
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Solstheim, Lago Fjalding",
+    "data": {
+      "grid": [
+        -20,
+        23
+      ],
+      "granularity": 256,
+      "point_count": 383
+    },
+    "points": [
+      {
+        "location": [
+          0,
+          2578,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          2888,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          0,
+          3200,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          0,
+          4864,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          5120,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          5376,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          5632,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          5888,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          0,
+          6656,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          7058,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          42,
+          7445,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          0,
+          7680,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          17,
+          8020,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          376,
+          1704,
+          120
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          361,
+          2093,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          312,
+          2532,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          256,
+          2816,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          256,
+          3072,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          187,
+          3379,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          197,
+          4825,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          256,
+          5662,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          256,
+          6263,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          256,
+          6656,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          336,
+          7148,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          256,
+          7424,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          374,
+          7696,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          396,
+          7958,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          512,
+          1536,
+          136
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          580,
+          2011,
+          32
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          446,
+          2370,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          512,
+          2560,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          512,
+          2816,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          512,
+          3072,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          512,
+          3328,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          415,
+          3535,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          431,
+          3763,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          532,
+          4845,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          531,
+          6322,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          512,
+          6656,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          512,
+          6912,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          512,
+          7168,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          529,
+          7489,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          768,
+          1280,
+          122
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          768,
+          1536,
+          107
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          768,
+          1792,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          786,
+          2288,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          826,
+          2612,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          768,
+          2816,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          768,
+          3072,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          768,
+          3328,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          754,
+          3546,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          727,
+          3792,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          975,
+          4184,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          767,
+          6282,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          768,
+          6656,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          768,
+          6912,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          768,
+          7168,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          796,
+          7438,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1024,
+          1024,
+          134
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1024,
+          1280,
+          118
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1024,
+          1536,
+          78
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1040,
+          1760,
+          52
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1028,
+          2360,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1024,
+          2816,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          988,
+          3068,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          940,
+          3370,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1108,
+          3874,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1147,
+          4300,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1024,
+          5120,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1075,
+          5379,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1043,
+          5945,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1040,
+          6255,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1024,
+          6656,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          1024,
+          6912,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1024,
+          7168,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1016,
+          7534,
+          56
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1290,
+          1596,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1236,
+          1815,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1194,
+          2058,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1280,
+          2304,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1193,
+          2523,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1246,
+          2706,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1170,
+          3289,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1149,
+          3608,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1459,
+          3846,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1339,
+          4240,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1280,
+          5376,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1204,
+          5632,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1268,
+          5792,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1238,
+          6398,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1515,
+          6638,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1347,
+          6900,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1280,
+          7900,
+          136
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1536,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1536,
+          1792,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1594,
+          2098,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1536,
+          2304,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1536,
+          2560,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          1484,
+          2769,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1499,
+          3079,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1473,
+          3308,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1536,
+          3584,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1676,
+          3751,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1526,
+          4270,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1564,
+          5128,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1485,
+          5376,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1507,
+          5774,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1543,
+          6404,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1432,
+          7530,
+          56
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1573,
+          7803,
+          135
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1734,
+          983,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1792,
+          1280,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1792,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1758,
+          1870,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1816,
+          2333,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1792,
+          2560,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          1696,
+          2731,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1772,
+          3328,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1840,
+          3565,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          1855,
+          3955,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1808,
+          4386,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          1809,
+          5410,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1724,
+          6161,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1792,
+          6400,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1722,
+          7389,
+          64
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1792,
+          7680,
+          130
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2149,
+          537,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2110,
+          863,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2066,
+          1215,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2048,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          2048,
+          1792,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2048,
+          2048,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2048,
+          2304,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2048,
+          2716,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2048,
+          3328,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2048,
+          3584,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          2080,
+          3922,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2048,
+          5207,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2048,
+          5888,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2048,
+          6144,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2048,
+          6400,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2048,
+          6656,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1934,
+          7191,
+          31
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2070,
+          7512,
+          146
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2384,
+          0,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2240,
+          256,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2459,
+          480,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2367,
+          708,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2304,
+          1024,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2304,
+          1280,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2304,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2304,
+          1783,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2321,
+          2104,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2324,
+          2314,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2304,
+          2560,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2224,
+          2816,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2184,
+          3154,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2304,
+          3328,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2304,
+          3584,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          2304,
+          3920,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2304,
+          5120,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2270,
+          5512,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2248,
+          6482,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2283,
+          6923,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2383,
+          7160,
+          107
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2304,
+          7424,
+          170
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2560,
+          0,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2560,
+          723,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2560,
+          1024,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2560,
+          2816,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2560,
+          3072,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2674,
+          3285,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2658,
+          3604,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2659,
+          3870,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2560,
+          5255,
+          9
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2610,
+          5531,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2589,
+          6194,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2553,
+          6519,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2909,
+          0,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2835,
+          698,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2832,
+          2336,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2816,
+          2560,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2738,
+          2790,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          2816,
+          3072,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2833,
+          4147,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2748,
+          4380,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          2821,
+          5436,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2736,
+          5687,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2700,
+          5944,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2896,
+          6162,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2943,
+          6424,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2850,
+          6626,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3023,
+          242,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3006,
+          554,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3072,
+          768,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3072,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3002,
+          1848,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3072,
+          2560,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3150,
+          2790,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3074,
+          3052,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3049,
+          4338,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          2964,
+          4583,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3074,
+          5198,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3113,
+          5783,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3070,
+          6011,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3254,
+          0,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3255,
+          295,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3328,
+          512,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          3328,
+          768,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3223,
+          982,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3240,
+          1284,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3328,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3328,
+          1792,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3296,
+          2981,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3336,
+          4223,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3328,
+          4608,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3283,
+          4953,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3328,
+          5888,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3248,
+          6144,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3216,
+          6368,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3328,
+          6608,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3459,
+          0,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3468,
+          278,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3587,
+          453,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3584,
+          768,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          3584,
+          1024,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          3584,
+          1280,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          3584,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          3584,
+          1792,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3588,
+          3032,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3538,
+          4068,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3584,
+          4352,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3584,
+          4608,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          3584,
+          4864,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3584,
+          5120,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3476,
+          5322,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3403,
+          5614,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3659,
+          5904,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3584,
+          6144,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3633,
+          6384,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3683,
+          6707,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3823,
+          805,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3876,
+          1024,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3948,
+          1232,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3840,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          3838,
+          1870,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3840,
+          2816,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3840,
+          3072,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3731,
+          3310,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3727,
+          3575,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3676,
+          3819,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          3840,
+          4096,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3840,
+          4352,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          3840,
+          4608,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3966,
+          4864,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3840,
+          5120,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3840,
+          5376,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          3855,
+          5805,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3840,
+          6068,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          3826,
+          6321,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          3832,
+          6887,
+          73
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          3840,
+          7150,
+          174
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4098,
+          482,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4167,
+          626,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4143,
+          1083,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4084,
+          1232,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4096,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          4096,
+          1792,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4165,
+          2084,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4200,
+          2588,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4152,
+          2914,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4096,
+          3328,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4096,
+          3610,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4175,
+          3798,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4096,
+          4096,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4096,
+          4352,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4167,
+          4660,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4035,
+          5102,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4064,
+          5383,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4096,
+          5632,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          4048,
+          5904,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4096,
+          6112,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          4096,
+          6912,
+          60
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4096,
+          7156,
+          156
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4396,
+          1302,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4352,
+          1536,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4352,
+          1792,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4367,
+          2063,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4295,
+          2970,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4388,
+          3243,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4339,
+          3799,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4328,
+          4100,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4356,
+          4434,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4399,
+          5464,
+          19
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4376,
+          5668,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          4388,
+          5902,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4476,
+          6114,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4238,
+          6401,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4235,
+          6692,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4352,
+          6912,
+          44
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4352,
+          7150,
+          140
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4608,
+          0,
+          104
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4649,
+          219,
+          121
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4598,
+          754,
+          121
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4548,
+          954,
+          106
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4608,
+          1792,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4627,
+          2048,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4608,
+          3072,
+          24
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4608,
+          3328,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4523,
+          3581,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4652,
+          5076,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4608,
+          5430,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4598,
+          5798,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4608,
+          6900,
+          88
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4615,
+          7168,
+          135
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4864,
+          0,
+          136
+        ],
+        "auto_generated": 0,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4864,
+          256,
+          146
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4843,
+          504,
+          152
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4795,
+          742,
+          171
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4864,
+          2048,
+          104
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4864,
+          2304,
+          108
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4864,
+          2560,
+          88
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4855,
+          2817,
+          90
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4855,
+          3073,
+          73
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4864,
+          3328,
+          74
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4860,
+          3540,
+          78
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4846,
+          4570,
+          122
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4864,
+          4864,
+          105
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4864,
+          5120,
+          59
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4864,
+          5376,
+          20
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          4864,
+          5632,
+          4
+        ],
+        "auto_generated": 0,
+        "connection_count": 8
+      },
+      {
+        "location": [
+          4896,
+          5898,
+          35
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4864,
+          6912,
+          112
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          4864,
+          7168,
+          143
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          1930,
+          185
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5120,
+          2304,
+          199
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          2560,
+          185
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          2816,
+          161
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          3072,
+          145
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          3328,
+          138
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5103,
+          4518,
+          192
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5120,
+          4864,
+          168
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5120,
+          5120,
+          137
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5123,
+          5372,
+          99
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          5632,
+          83
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          5888,
+          76
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          6144,
+          55
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          6400,
+          40
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5120,
+          6656,
+          42
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          5120,
+          6912,
+          96
+        ],
+        "auto_generated": 0,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          5120,
+          7168,
+          136
+        ],
+        "auto_generated": 0,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          5376,
+          6656,
+          90
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          5376,
+          6912,
+          118
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          1411,
+          5967,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3969,
+          6465,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4462,
+          6395,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4475,
+          6683,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          4596,
+          4532,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4560,
+          3970,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3207,
+          5342,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2896,
+          935,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          2479,
+          1462,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2746,
+          1580,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2689,
+          1944,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3231,
+          2038,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3589,
+          1977,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3955,
+          2536,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4035,
+          2300,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2733,
+          176,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          2107,
+          0,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4380,
+          212,
+          49
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4258,
+          900,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4286,
+          410,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5361,
+          6233,
+          91
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          0,
+          3836,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          212,
+          3801,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3835,
+          491,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          1615,
+          6848,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1293,
+          5129,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1511,
+          4938,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          805,
+          4933,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          808,
+          4700,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          951,
+          4828,
+          4
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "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"
+  }
+]

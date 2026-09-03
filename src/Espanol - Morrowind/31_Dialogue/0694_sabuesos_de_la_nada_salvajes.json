@@ -1,0 +1,318 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "sabuesos de la nada salvajes",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2777819940300101513",
+    "prev_id": "",
+    "next_id": "81527746255832217",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falanu indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo puedo rezar para que esos sabuesos no vuelvan antes que mi esposo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_MissingCompanion",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_MissingCompanion",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "81527746255832217",
+    "prev_id": "2777819940300101513",
+    "next_id": "30613310891028119849",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falanu indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás dispuesto a hacerlo? ¡Muchísimas gracias! Estoy segura de que no fue muy lejos, porque me pareció que los sabuesos le han herido. Si no recuerdo mal, huyó hacia el oeste, pero con la confusión, no puedo estar segura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MissingCompanion\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30613310891028119849",
+    "prev_id": "81527746255832217",
+    "next_id": "275542387028617392",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falanu indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, esperemos que encuentre el camino de vuelta y que los sabuesos de la nada no vuelvan a por mí. Ten cuidado, extraño.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MissingCompanion\" 31"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "275542387028617392",
+    "prev_id": "30613310891028119849",
+    "next_id": "22671212642489019125",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falanu indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eran por lo menos tres; parecieron salir de ninguna parte. Mi esposo, Drerel Indaren, intentó luchar con ellos, pero eran demasiados para él, y se vió obligado a huir. Intenté hacerme la muerta, con la esperanza de que los sabuesos no me viesen como una presa. Sólo espero poder encontrar a Drerel antes de que los sabuesos vuelvan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_MissingCompanion",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MissingCompanion\" 20\r\nChoice \"Buscaré a tu esposo.\" 1 \"Lo siento. No hay nada que pueda hacer por tí.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22671212642489019125",
+    "prev_id": "275542387028617392",
+    "next_id": "2015026164306208821",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drerel indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debo volver con mi esposa antes de que vuelvan. ¡Vamos!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_MissingCompanion",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_MissingCompanion",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2015026164306208821",
+    "prev_id": "22671212642489019125",
+    "next_id": "2819427968237309956",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drerel indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Vamos, deprisa. No quiero que esos sabuesos vuelvan antes que nosotros. Creo que venían del este, pero con la confusión, es difícil precisarlo. Aunque estoy herido, estoy seguro de poder llegar allí contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MissingCompanion\" 35\r\n\"Drerel Indaren\"->AiFollow Player 0 -20286 57404 1584 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2819427968237309956",
+    "prev_id": "2015026164306208821",
+    "next_id": "3073219652969714991",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drerel indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sigue tu camino, entonces. Puedo encontrarla solo, si he de hacerlo. Podrías haber ayudado, extraño. ¡Ruega a tus dioses para que si alguna vez necesitas ayuda, encuentres a alguien más caritativo que tú!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MissingCompanion\" 36"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3073219652969714991",
+    "prev_id": "2819427968237309956",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drerel indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, al menos han sido tres. Es difícil decirlo con la confusión. Quizás los hayas visto por aquí. En cualquier caso, Falanu intentó salvarse mientras yo intentaba rechazarles. Eran demasiados para mí, no obstante, y me persiguieron. Corrí lejos de donde estaba mi esposa, para que no se acercasen a ella. Me temo, sin embargo, que podrían haber vuelto a por ella. ¿Puedes ayudarme? Los dos juntos ciertamente podemos encontrarla y matar a las bestias inmundas que seguro que vuelven a aparecer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_MissingCompanion",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MissingCompanion\" 15\r\nChoice \"Sí, vayamos a intentar encontrar a tu esposa.\" 3 \"Lo siento. Tendrás que buscarla por tu cuenta.\" 4"
+  }
+]

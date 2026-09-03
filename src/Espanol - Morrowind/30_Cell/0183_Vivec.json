@@ -1,0 +1,110 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec",
+    "data": {
+      "flags": "HAS_WATER | RESTING_IS_ILLEGAL | 0x40",
+      "grid": [
+        2,
+        -10
+      ]
+    },
+    "region": "Ascadian Isles Region",
+    "map_color": [
+      202,
+      165,
+      96,
+      0
+    ],
+    "references": [
+      {
+        "mast_index": 1,
+        "refr_index": 148664,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          22866.959,
+          -81860.41,
+          1886.4177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -1784.173,
+            1274.8395,
+            -31.920494
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Vivec, Planta Central Hlaalu"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 148666,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          21545.29,
+          -81860.41,
+          1886.0779
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            -1794.1392,
+            -252.12964,
+            -39.348057
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Vivec, Planta Central Hlaalu"
+        }
+      },
+      {
+        "mast_index": 1,
+        "refr_index": 186723,
+        "id": "ex_vivec_grate_01",
+        "temporary": false,
+        "translation": [
+          20242.79,
+          -80930.234,
+          -251.73059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5620697
+        ],
+        "destination": {
+          "translation": [
+            6147.0093,
+            638.97656,
+            -140.56194
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Planta Subterránea Hlaalu"
+        }
+      }
+    ]
+  }
+]

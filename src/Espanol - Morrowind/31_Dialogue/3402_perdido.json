@@ -1,0 +1,210 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "perdido",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1679304871480331162",
+    "prev_id": "",
+    "next_id": "7235141071192919873",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "moroni uvelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado el anillo de mi esposo? Oh, tiene que haber... Oh, no. Entonces ha pasado lo peor. No puedo decir que esté sorprendida, aunque se hace difícil oírlo. Él había estado dirigiéndose hacia ese final durante años. Gracias por tu ayuda, %PCName. Por favor, toma ésto por las molestias. Quizás puedas conseguir algo de oro si los vendes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "EB_DeadMen",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "common_ring_danar",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_DeadMen\" 60\r\nPlayer->AddItem \"p_cure_common_s\" 3\r\nPlayer->RemoveItem \"common_ring_danar\" 1\r\nAddItem \"common_ring_danar\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7235141071192919873",
+    "prev_id": "1679304871480331162",
+    "next_id": "13007699095403788",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "moroni uvelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sólo quiero encontrar a mi esposo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "EB_DeadMen",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "EB_DeadMen",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13007699095403788",
+    "prev_id": "7235141071192919873",
+    "next_id": "34521107320161656",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "moroni uvelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Bien, no puedo culparte. Mis problemas son míos y no tengo razón para esperar que alguien quiera ayudarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_DeadMen\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "34521107320161656",
+    "prev_id": "13007699095403788",
+    "next_id": "2442624470239911961",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "moroni uvelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo harás? No puedo decirte lo que me aliviaría eso. Danar y sus no tan buenos amigos a veces van a la Planta Subterránea cerca de aquí cuando tienen algo de skooma. Podrías encontrarle allí abajo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_DeadMen\" 30\r\n\"corprus_stalker_danar\"->Enable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2442624470239911961",
+    "prev_id": "34521107320161656",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "moroni uvelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí... mi esposo, Danar Uvelas, ha vuelto a desaparecer. Le ocurre a veces. Mira, tiene un problema con el skooma, aunque jura que está intentando dejarlo. La última vez que desapareció fue durante varios días y cuando volvió no tenía muy buen aspecto. Me preocupa que pueda haberse infectado con corprus, o algo igual de horrible. ¿Crees que serías capaz de encontrarle para mí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "EB_DeadMen",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_DeadMen\" 20\r\n\"corprus_stalker_danar\"->Enable\r\nChoice \"Encontraré a tu esposo.\" 1 \"No puedo ayudarte.\" 2"
+  }
+]

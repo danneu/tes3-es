@@ -1,0 +1,1115 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Mora, Casa de Kirsty",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2763304,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        15,
+        15,
+        25,
+        0
+      ],
+      "fog_color": [
+        40,
+        42,
+        42,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 30098,
+        "id": "kirsty",
+        "temporary": false,
+        "translation": [
+          -30.442245,
+          8.097824,
+          125.476364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30099,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          370.83,
+          -0.701,
+          132.393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            109496.48,
+            116915.086,
+            474.547
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.9828413
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30100,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          182.6657,
+          148.30658,
+          159.82149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.10000002
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30101,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          217.34734,
+          103.40474,
+          161.57832
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30102,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          178.56425,
+          156.3763,
+          205.68576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30103,
+        "id": "active_de_p_bed_04",
+        "temporary": true,
+        "translation": [
+          32.881325,
+          -165.63052,
+          154.16956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 0.91,
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30104,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -114.402176,
+          152.0208,
+          194.76497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30105,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -99.32642,
+          134.70375,
+          191.04782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7999995
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30106,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -126.433395,
+          105.42771,
+          189.61507
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9999995
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30107,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -96.57713,
+          139.85008,
+          190.642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.900811
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30108,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          79.32437,
+          269.44772,
+          213.70424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30109,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          -86.208244,
+          162.98883,
+          192.53485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.3100001,
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30110,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          -137.03857,
+          89.73687,
+          188.9778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30111,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          -136.58936,
+          126.51878,
+          196.68861
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30112,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          -130.57059,
+          153.38701,
+          206.447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30113,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          -139.35678,
+          144.85497,
+          204.41995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30114,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -69.91979,
+          267.0072,
+          228.07756
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0999994
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30115,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -53.042526,
+          278.62997,
+          229.12772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30116,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -37.407883,
+          269.80984,
+          227.89644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30117,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          -21.459114,
+          266.63806,
+          230.10187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831855
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30118,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -9.750141,
+          275.4007,
+          228.20505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30119,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          16.070208,
+          273.1705,
+          230.10187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0999993
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30120,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -110.27716,
+          118.80322,
+          191.2054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ],
+        "scale": 1.11,
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30121,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          53.507473,
+          262.6962,
+          213.70424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30122,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          128.50043,
+          249.00801,
+          212.22665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30123,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          106.83962,
+          257.28488,
+          212.22665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30124,
+        "id": "de_p_desk_01_pos",
+        "temporary": true,
+        "translation": [
+          -158.49803,
+          -109.973564,
+          175.50067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.108186
+        ],
+        "owner": "kirsty",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30125,
+        "id": "in_t_housepod_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30126,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          54.987408,
+          -511.4459,
+          95.29418
+        ],
+        "rotation": [
+          1.3831878,
+          0.0,
+          2.4831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30127,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          -316.8561,
+          -481.71683,
+          3.3302917
+        ],
+        "rotation": [
+          1.3831878,
+          4.999999,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30128,
+        "id": "in_t_housepod_pole_01",
+        "temporary": true,
+        "translation": [
+          -16.67405,
+          436.1824,
+          235.42009
+        ],
+        "rotation": [
+          2.5,
+          1.3000005,
+          3.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30129,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          92.83742,
+          263.77274,
+          222.87366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30130,
+        "id": "furn_de_r_shelf_01",
+        "temporary": true,
+        "translation": [
+          -31.856773,
+          273.6186,
+          222.87366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30131,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          -111.330215,
+          127.82548,
+          156.99794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3081856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30132,
+        "id": "furn_de_p_bench_04",
+        "temporary": true,
+        "translation": [
+          -80.39371,
+          103.52188,
+          141.71036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30133,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          54.248577,
+          -87.94923,
+          253.6693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30134,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          162.54007,
+          -95.506325,
+          253.6693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30135,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          475.72943,
+          198.44778,
+          232.6842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9269907
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30136,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          -12.703021,
+          11.982765,
+          118.02696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8581853
+        ],
+        "scale": 1.5100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30137,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -201.4222,
+          129.28726,
+          349.69324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0249996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30138,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -92.639694,
+          -238.07335,
+          348.42627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30139,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -198.35521,
+          -144.86407,
+          348.42627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30140,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          -236.56627,
+          -8.498204,
+          348.42627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30141,
+        "id": "Light_De_Lamp_07_Blue",
+        "temporary": true,
+        "translation": [
+          -208.43367,
+          -5.758419,
+          255.22736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6581855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30142,
+        "id": "Light_De_Lamp_07_Blue",
+        "temporary": true,
+        "translation": [
+          -82.46693,
+          -200.05144,
+          255.22736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30143,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          -129.76086,
+          -97.01911,
+          161.39279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.099999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30144,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -131.62906,
+          -89.32088,
+          158.6076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kirsty",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30145,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -33.623005,
+          213.32028,
+          164.45374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.908185
+        ],
+        "owner": "kirsty",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30146,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          17.51203,
+          220.19366,
+          166.96909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9581857
+        ],
+        "owner": "kirsty",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30147,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          57.205307,
+          213.86101,
+          145.02501
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8
+        ],
+        "owner": "kirsty",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30148,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          -1.8336447,
+          189.97913,
+          142.19745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.275
+        ],
+        "owner": "kirsty",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30149,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          95.31698,
+          -154.91177,
+          175.566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0074234
+        ],
+        "owner": "kirsty",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30150,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -126.671776,
+          -94.01207,
+          158.63098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "kirsty",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30151,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -148.28308,
+          112.80392,
+          206.55101
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30152,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          2.970347,
+          263.70776,
+          229.4203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30153,
+        "id": "BookSkill_Acrobatics4",
+        "temporary": true,
+        "translation": [
+          -138.33195,
+          -132.63696,
+          195.24484
+        ],
+        "rotation": [
+          0.02443461,
+          6.2587504,
+          4.1887903
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 30154,
+        "id": "bookskill_marksman5",
+        "temporary": true,
+        "translation": [
+          -175.46385,
+          -76.12543,
+          195.86795
+        ],
+        "rotation": [
+          6.253185,
+          0.017453292,
+          4.153183
+        ],
+        "owner": "kirsty",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Mora, Casa de Kirsty",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          134,
+          -13,
+          124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          93,
+          128,
+          124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1,
+          89,
+          124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -70,
+          -30,
+          124
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYBQEAoAwAAAADAAAAAQAAAAIAAwECAAAABACAwFD5Xgw7ACU="
+  }
+]

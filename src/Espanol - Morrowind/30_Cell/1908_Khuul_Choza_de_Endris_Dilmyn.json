@@ -1,0 +1,701 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Khuul, Choza de Endris Dilmyn",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        2372452,
+        1061158912
+      ]
+    },
+    "water_height": 15150.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sunlight_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "fog_color": [
+        100,
+        51,
+        36,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 78753,
+        "id": "Endris Dilmyn",
+        "temporary": false,
+        "translation": [
+          4038.353,
+          4127.4883,
+          15292.439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78754,
+        "id": "in_de_shack_door",
+        "temporary": false,
+        "translation": [
+          4100.961,
+          3943.492,
+          15352.184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "destination": {
+          "translation": [
+            -69823.05,
+            140879.28,
+            315.2798
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5831856
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78755,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          4078.279,
+          4279.7163,
+          15341.797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78756,
+        "id": "active_de_bed_30",
+        "temporary": true,
+        "translation": [
+          4248.649,
+          4096.035,
+          15355.248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0125856
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78757,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          4034.2478,
+          4261.558,
+          15353.736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000002
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78758,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          4048.2832,
+          4279.477,
+          15351.703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78759,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          4075.863,
+          4248.894,
+          15336.776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583235
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78760,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          4066.353,
+          4245.136,
+          15337.946
+        ],
+        "rotation": [
+          6.1831856,
+          6.0831857,
+          6.1831856
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78761,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          4087.371,
+          4265.1357,
+          15336.354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383187
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78762,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          4099.0317,
+          4287.308,
+          15356.181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78763,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          4041.7676,
+          4243.8276,
+          15337.84
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78764,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          4171.2144,
+          4258.516,
+          15305.856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831878
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78765,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          4239.5156,
+          4264.527,
+          15305.199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78766,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4248.2734,
+          4265.324,
+          15359.169
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78767,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          4220.2075,
+          4220.566,
+          15299.735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78768,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4164.3984,
+          4210.873,
+          15278.181
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          0.0
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78769,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4229.5947,
+          4173.3516,
+          15278.323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4663715
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78770,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4258.3726,
+          4041.3477,
+          15279.988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78771,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4261.288,
+          4018.5967,
+          15283.261
+        ],
+        "rotation": [
+          5.783186,
+          0.0,
+          0.1
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78772,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          4266.9688,
+          4056.7788,
+          15290.742
+        ],
+        "rotation": [
+          0.4,
+          0.1,
+          4.483187
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78773,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          4245.8223,
+          3966.7522,
+          15290.882
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78774,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          4294.1147,
+          3954.8599,
+          15324.939
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          0.0
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78775,
+        "id": "barrel_01_cheapfood5",
+        "temporary": true,
+        "translation": [
+          4020.626,
+          4025.919,
+          15305.933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6824974
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78776,
+        "id": "in_de_shack_05",
+        "temporary": true,
+        "translation": [
+          4161.2266,
+          4132.0806,
+          15380.767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78777,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          4289.84,
+          4244.6157,
+          15323.981
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78778,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          4201.525,
+          3948.0051,
+          15321.886
+        ],
+        "rotation": [
+          0.20000048,
+          6.1831856,
+          4.7831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78779,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          4060.974,
+          4265.739,
+          15304.183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78780,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          4065.952,
+          4207.606,
+          15289.716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78781,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          4225.803,
+          4033.6445,
+          15509.424
+        ],
+        "rotation": [
+          0.2,
+          0.10000002,
+          5.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78782,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          4011.9385,
+          3965.6067,
+          15293.596
+        ],
+        "rotation": [
+          0.9000006,
+          5.1831865,
+          4.083187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78783,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4306.656,
+          3794.5776,
+          15404.051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78784,
+        "id": "light_de_lantern_05_S",
+        "temporary": true,
+        "translation": [
+          4219.3896,
+          4047.9458,
+          15488.553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682792
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78785,
+        "id": "Com_Chest_11_empty",
+        "temporary": true,
+        "translation": [
+          4267.057,
+          4184.431,
+          15287.857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3825216
+        ],
+        "owner": "Endris Dilmyn",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78786,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          4123.877,
+          3980.0835,
+          15215.719
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Khuul, Choza de Endris Dilmyn",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 3
+    },
+    "points": [
+      {
+        "location": [
+          4108,
+          4000,
+          15271
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4154,
+          4136,
+          15272
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4046,
+          4131,
+          15272
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYxQAAgAYAAAACAAAAAQACAAEAAAACAGDgASAB"
+  }
+]

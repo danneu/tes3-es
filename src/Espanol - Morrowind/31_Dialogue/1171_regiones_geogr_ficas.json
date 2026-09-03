@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "regiones geográficas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "145319683404723683",
+    "prev_id": "",
+    "next_id": "16373244562767311263",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vvardenfell tiene nueve regiones geográficas básicas, cada una con su propia flora y paisaje característico. Los escolásticos han basado sus clasificaciones en los diferentes tipos de tierras descritas por los nativos Ashlanders, así que las designaciones son reconocidas por la mayor parte de los mercaderes locales, viajeros y aventureros. Estas regiones geográficas son las Islas Ascadian, las Ashlands, Costa de Azura, Costa Amarga, las Grazelands, Molag Amur, Montaña Roja, Cuchilla del Oeste y Sheogorad.",
+    "filters": [],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16373244562767311263",
+    "prev_id": "145319683404723683",
+    "next_id": "1100916928466613920",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vvardenfell tiene nueve regiones geográficas básicas, cada una con su propia flora y paisaje característico. Los eruditos han basado sus clasificaciones en los diferentes tipos de tierras descritas por los nativos Ashlanders, así que las designaciones son reconocidas por la mayor parte de los mercaderes locales, viajeros y aventureros. Estas regiones geográficas son las Islas Ascadian, las Ashlands, Costa de Azura, Costa Amarga, las Grazelands, Molag Amur, Montaña Roja, Cuchilla del Oeste y Sheogorad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1100916928466613920",
+    "prev_id": "16373244562767311263",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vvardenfell tiene nueve regiones, cada una con su propia flora y terreno. Se denominan: las Islas Ascadian, las Ashlands, Costa de Azura, la Costa Amarga, las Grazelands, Molag Amur, la Montaña Roja, la Cuchilla del Oeste y Sheogorad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";scout; savant;"
+  }
+]

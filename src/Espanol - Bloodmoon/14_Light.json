@@ -1,0 +1,1428 @@
+[
+  {
+    "type": "Light",
+    "flags": "PERSISTENT",
+    "id": "Act_BM_firelake00",
+    "name": "",
+    "script": "lakefireScript",
+    "mesh": "f\\Act_BM_firelake00.NIF",
+    "icon": "",
+    "sound": "BM big fire",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 1000,
+      "color": [
+        250,
+        196,
+        10,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_big",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        40,
+        78,
+        108,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_big_2",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        39,
+        83,
+        99,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_big_3",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        54,
+        84,
+        83,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_brownish",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        75,
+        74,
+        52,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_green",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 256,
+      "color": [
+        155,
+        232,
+        236,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_med_green_02",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        27,
+        63,
+        67,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_med_yellow",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        51,
+        120,
+        125,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_med_yellow_dark",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        40,
+        94,
+        98,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_med_yellow_dark2",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        24,
+        77,
+        101,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_small_bright",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        55,
+        112,
+        121,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_small_dark",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        49,
+        88,
+        96,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_IC_small_green",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        66,
+        111,
+        102,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_bluefire",
+    "name": "",
+    "script": "",
+    "mesh": "i\\BM_KA_bluefire.NIF",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        2,
+        155,
+        172,
+        0
+      ],
+      "flags": "PULSE_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_bluefire_small",
+    "name": "",
+    "script": "",
+    "mesh": "i\\BM_KA_bluefire.NIF",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 128,
+      "color": [
+        2,
+        148,
+        164,
+        0
+      ],
+      "flags": "FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_glo1",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        123,
+        198,
+        210,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_glo1_bright",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 1024,
+      "color": [
+        192,
+        224,
+        239,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_glo2",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 256,
+      "color": [
+        64,
+        170,
+        189,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_glo2_5",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        64,
+        170,
+        189,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_glo2_5_green",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        68,
+        157,
+        149,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_glo3",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 256,
+      "color": [
+        32,
+        84,
+        94,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_glo4",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 384,
+      "color": [
+        64,
+        170,
+        189,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_glo_dark",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        28,
+        73,
+        81,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_green_big",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 700,
+      "color": [
+        101,
+        197,
+        194,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_KA_green_big_dark",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 600,
+      "color": [
+        30,
+        79,
+        78,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_firepit_uni",
+    "name": "",
+    "script": "fireenableScript",
+    "mesh": "l\\Furn_De_Firepit_F_01.NIF",
+    "icon": "",
+    "sound": "Fire 50",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 400,
+      "color": [
+        255,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "BM_water glo",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 383,
+      "color": [
+        73,
+        202,
+        216,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "PERSISTENT",
+    "id": "Colony_torch_1",
+    "name": "",
+    "script": "Colony_E_Torch",
+    "mesh": "l\\light_tikitorch00.NIF",
+    "icon": "",
+    "sound": "Fire 40",
+    "data": {
+      "weight": 0.0,
+      "value": 1,
+      "time": -1,
+      "radius": 420,
+      "color": [
+        245,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "PERSISTENT",
+    "id": "Colony_torch_2",
+    "name": "",
+    "script": "Colony_E_Torch",
+    "mesh": "l\\light_tikitorch00.NIF",
+    "icon": "",
+    "sound": "Fire 40",
+    "data": {
+      "weight": 0.0,
+      "value": 1,
+      "time": -1,
+      "radius": 420,
+      "color": [
+        245,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "PERSISTENT",
+    "id": "Colony_torch_3",
+    "name": "",
+    "script": "Colony_E_Torch",
+    "mesh": "l\\light_tikitorch00.NIF",
+    "icon": "",
+    "sound": "Fire 40",
+    "data": {
+      "weight": 0.0,
+      "value": 1,
+      "time": -1,
+      "radius": 420,
+      "color": [
+        245,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "Furn_De_Firepit_F_128",
+    "name": "",
+    "script": "",
+    "mesh": "l\\Furn_De_Firepit_F.NIF",
+    "icon": "",
+    "sound": "Fire 50",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 128,
+      "color": [
+        245,
+        140,
+        50,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "Light_BM_tomb",
+    "name": "",
+    "script": "",
+    "mesh": "l\\Light_Fire.NIF",
+    "icon": "",
+    "sound": "Fire 50",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 128,
+      "color": [
+        255,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "PERSISTENT",
+    "id": "Light_BM_tomb_wind",
+    "name": "",
+    "script": "windlightScript",
+    "mesh": "l\\Light_Fire.NIF",
+    "icon": "",
+    "sound": "Fire 50",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        255,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "Light_De_Lantern_01white",
+    "name": "Linterna de Papel",
+    "script": "",
+    "mesh": "l\\Light_De_Lantern_01.NIF",
+    "icon": "l\\Light_De_Lantern_01.tga",
+    "sound": "",
+    "data": {
+      "weight": 3.0,
+      "value": 10,
+      "time": 150,
+      "radius": 256,
+      "color": [
+        199,
+        155,
+        122,
+        0
+      ],
+      "flags": "DYNAMIC | CAN_CARRY"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "Light_Fire_NoSmoke_256",
+    "name": "",
+    "script": "",
+    "mesh": "l\\Light_Fire_NoSmoke.NIF",
+    "icon": "",
+    "sound": "Fire 50",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 256,
+      "color": [
+        255,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "Solstheim red SM2",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 150,
+      "color": [
+        221,
+        160,
+        34,
+        0
+      ],
+      "flags": "DYNAMIC"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "Z",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 600,
+      "color": [
+        30,
+        79,
+        78,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "blue ice ref 512",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        131,
+        222,
+        226,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "blue_256_deed pulse",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        188,
+        147,
+        225,
+        0
+      ],
+      "flags": "DYNAMIC | PULSE"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "PERSISTENT",
+    "id": "bm_light_penumbra1",
+    "name": "",
+    "script": "pentorch1Script",
+    "mesh": "l\\light_sconce10.NIF",
+    "icon": "",
+    "sound": "Fire 40",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        245,
+        140,
+        50,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "colony blue",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 310,
+      "color": [
+        221,
+        160,
+        34,
+        0
+      ],
+      "flags": "DYNAMIC"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "colony blue3",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 450,
+      "color": [
+        221,
+        160,
+        34,
+        0
+      ],
+      "flags": "DYNAMIC"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "colony cave bue1024",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 1024,
+      "color": [
+        35,
+        47,
+        95,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "colony orange",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 310,
+      "color": [
+        221,
+        160,
+        34,
+        0
+      ],
+      "flags": "DYNAMIC"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "colony red LG",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 500,
+      "color": [
+        221,
+        160,
+        34,
+        0
+      ],
+      "flags": "DYNAMIC"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "colony red MED",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 300,
+      "color": [
+        221,
+        160,
+        34,
+        0
+      ],
+      "flags": "DYNAMIC"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "colony red SM",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 300,
+      "color": [
+        221,
+        160,
+        34,
+        0
+      ],
+      "flags": "DYNAMIC"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "colony red SM2",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 150,
+      "color": [
+        221,
+        160,
+        34,
+        0
+      ],
+      "flags": "DYNAMIC"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "glacier light",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 256,
+      "color": [
+        0,
+        0,
+        157,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "glacier light 1024",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 1024,
+      "color": [
+        128,
+        0,
+        0,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "glacier light 512",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 512,
+      "color": [
+        0,
+        0,
+        157,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "glacier_red_300",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 300,
+      "color": [
+        175,
+        39,
+        39,
+        0
+      ],
+      "flags": ""
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "light_com_lamp_01_175",
+    "name": "",
+    "script": "",
+    "mesh": "l\\Light_Com_Lamp_01.NIF",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 175,
+      "color": [
+        247,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "light_com_lantern_01_256",
+    "name": "Linterna de Viaje",
+    "script": "",
+    "mesh": "l\\Light_Com_Lantern_01.NIF",
+    "icon": "l\\Light_Com_Lantern_01.tga",
+    "sound": "",
+    "data": {
+      "weight": 5.0,
+      "value": 10,
+      "time": 120,
+      "radius": 256,
+      "color": [
+        245,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | CAN_CARRY | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "light_com_lantern_02_256",
+    "name": "Linterna de Viaje",
+    "script": "",
+    "mesh": "l\\Light_Com_Lantern_02.NIF",
+    "icon": "l\\Light_Com_Lantern_02.tga",
+    "sound": "",
+    "data": {
+      "weight": 3.0,
+      "value": 10,
+      "time": 220,
+      "radius": 256,
+      "color": [
+        245,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | CAN_CARRY | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "light_com_lantern_bm_unique",
+    "name": "El Ojo del Vigilante",
+    "script": "",
+    "mesh": "l\\Light_Com_Lantern_01.NIF",
+    "icon": "l\\Light_Com_Lantern_01.tga",
+    "sound": "",
+    "data": {
+      "weight": 5.0,
+      "value": 500,
+      "time": 500,
+      "radius": 512,
+      "color": [
+        245,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | CAN_CARRY | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "light_com_lantern_sweetie1",
+    "name": "",
+    "script": "",
+    "mesh": "l\\Light_Com_Lantern_02.NIF",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 10,
+      "time": -1,
+      "radius": 128,
+      "color": [
+        255,
+        0,
+        0,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "light_com_lantern_sweetie2",
+    "name": "",
+    "script": "",
+    "mesh": "l\\Light_Com_Lantern_02.NIF",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 10,
+      "time": -1,
+      "radius": 128,
+      "color": [
+        0,
+        185,
+        0,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "light_com_lantern_sweetie3",
+    "name": "",
+    "script": "",
+    "mesh": "l\\Light_Com_Lantern_02.NIF",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 10,
+      "time": -1,
+      "radius": 128,
+      "color": [
+        255,
+        255,
+        0,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "light_com_rm_chandelier_05_256",
+    "name": "",
+    "script": "",
+    "mesh": "l\\Light_Com_Chandelier_05.NIF",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 256,
+      "color": [
+        245,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "light_com_wall_01",
+    "name": "",
+    "script": "",
+    "mesh": "l\\LIght_Com_Sconce_01.NIF",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "time": -1,
+      "radius": 100,
+      "color": [
+        245,
+        140,
+        40,
+        0
+      ],
+      "flags": "DYNAMIC | FIRE | FLICKER_SLOW"
+    }
+  },
+  {
+    "type": "Light",
+    "flags": "",
+    "id": "raf_blue",
+    "name": "",
+    "script": "",
+    "mesh": "",
+    "icon": "",
+    "sound": "",
+    "data": {
+      "weight": 0.0,
+      "value": 1,
+      "time": -1,
+      "radius": 400,
+      "color": [
+        35,
+        140,
+        158,
+        0
+      ],
+      "flags": ""
+    }
+  }
+]

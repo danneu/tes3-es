@@ -1,0 +1,352 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Abandonado, Nivel Superior",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        2500882,
+        1061997773
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        12,
+        33,
+        31,
+        0
+      ],
+      "sunlight_color": [
+        35,
+        67,
+        65,
+        0
+      ],
+      "fog_color": [
+        18,
+        41,
+        38,
+        0
+      ],
+      "fog_density": 0.8
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 145056,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          4302.042,
+          3290.97,
+          336.791
+        ],
+        "rotation": [
+          0.20245819,
+          3.3335788,
+          0.21642083
+        ],
+        "destination": {
+          "translation": [
+            9169.706,
+            188107.64,
+            328.207
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.982989
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145057,
+        "id": "in_de_shipdoor_toplevel",
+        "temporary": false,
+        "translation": [
+          4008.553,
+          4367.011,
+          -188.817
+        ],
+        "rotation": [
+          0.19198622,
+          0.19198622,
+          6.0562925
+        ],
+        "destination": {
+          "translation": [
+            4220.225,
+            3798.8057,
+            -183.59172
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.9321532
+          ],
+          "cell": "Naufragio Abandonado, Nivel Inferior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145058,
+        "id": "barrel_01_float_food20",
+        "temporary": true,
+        "translation": [
+          3849.2485,
+          4196.489,
+          -105.585686
+        ],
+        "rotation": [
+          0.0,
+          5.183186,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145059,
+        "id": "misc_com_bottle_14_float",
+        "temporary": true,
+        "translation": [
+          3977.4912,
+          4022.2346,
+          1.2975726
+        ],
+        "rotation": [
+          0.0,
+          5.583308,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145060,
+        "id": "barrel_02_floater",
+        "temporary": true,
+        "translation": [
+          3894.368,
+          3938.705,
+          5.8485546
+        ],
+        "rotation": [
+          4.7683716e-07,
+          4.9831867,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145061,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          3869.3452,
+          4020.4941,
+          -57.553608
+        ],
+        "rotation": [
+          1.7000004,
+          5.1831875,
+          2.5831876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145062,
+        "id": "misc_com_bottle_07_float",
+        "temporary": true,
+        "translation": [
+          4110.716,
+          3913.626,
+          -0.20724726
+        ],
+        "rotation": [
+          1.3002703,
+          0.60039324,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145063,
+        "id": "chest_small_01_empty",
+        "temporary": true,
+        "translation": [
+          4118.464,
+          4405.9775,
+          -171.58844
+        ],
+        "rotation": [
+          0.3,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145064,
+        "id": "barrel_01_drinks",
+        "temporary": true,
+        "translation": [
+          4154.0957,
+          4362.9355,
+          -132.76529
+        ],
+        "rotation": [
+          0.0,
+          4.883187,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145065,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          4328.5244,
+          3266.3496,
+          129.9926
+        ],
+        "rotation": [
+          1.4901161e-08,
+          1.9000007,
+          3.0831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145066,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          4261.703,
+          2899.799,
+          175.02776
+        ],
+        "rotation": [
+          0.20000002,
+          0.20000002,
+          0.29999956
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145067,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          4405.9785,
+          2857.7239,
+          218.33737
+        ],
+        "rotation": [
+          0.20000002,
+          0.20000002,
+          5.783185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145068,
+        "id": "in_de_shipwreck_top",
+        "temporary": true,
+        "translation": [
+          4167.799,
+          3630.1768,
+          122.353745
+        ],
+        "rotation": [
+          0.20420352,
+          0.20420352,
+          6.0510564
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145069,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          3988.115,
+          3247.209,
+          38.58931
+        ],
+        "rotation": [
+          0.0,
+          4.9831867,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145070,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          4018.6665,
+          3314.3438,
+          220.8198
+        ],
+        "rotation": [
+          0.099999905,
+          0.0,
+          4.2999988
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145071,
+        "id": "barrel_01_float_food20",
+        "temporary": true,
+        "translation": [
+          3845.744,
+          4327.37,
+          -57.883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145072,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          3859.836,
+          4320.643,
+          -119.46061
+        ],
+        "rotation": [
+          1.6000005,
+          2.7831883,
+          1.1831871
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 145073,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4621.0166,
+          3534.415,
+          331.21884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      }
+    ]
+  }
+]

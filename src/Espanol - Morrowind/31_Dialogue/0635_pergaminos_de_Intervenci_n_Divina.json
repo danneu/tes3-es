@@ -1,0 +1,198 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "pergaminos de Intervención Divina",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3162020397223455243",
+    "prev_id": "",
+    "next_id": "29046164932916014389",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Monasterio Holamayan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por supuesto, normalmente sólo uso pergaminos de Intervención de Almsivi. Pero para escaparme del Ministerio de la Verdad, un pergamino de Intervención Divina era justo lo que necesitaba.",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29046164932916014389",
+    "prev_id": "3162020397223455243",
+    "next_id": "133612291843529903",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo el pergamino. Nos encontraremos en Holamayan. Adiós y buena suerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "133612291843529903",
+    "prev_id": "29046164932916014389",
+    "next_id": "1345913876324724030",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando salgas de aquí, busca a una mujer llamada Blatta Hateria en los Muelles Este de Ebonheart. Dile que yo te envié y que quieres 'ir de pesca.' Ella te llevará a Holamayan en barco. Me encontraré allí contigo y le pediremos las profecías perdidas a Gilvas Barelo, el líder de los sacerdotes Disidentes. La magia oculta la entrada de Holamayan. Pregunta a Vevrana Aryon, una monje en el muelle de Holamayan, acerca de la entrada oculta.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo; 1;\r\nJournal \"A2_4_MiloGone\" 20\r\nmoddisposition 40\r\nPlayer->RemoveItem \"sc_divineintervention\" 1\r\nShowMap Holamayan\r\nStartScript MoveMehra"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1345913876324724030",
+    "prev_id": "133612291843529903",
+    "next_id": "15942158561727328187",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesitaré un pergamino de Intervención Divina para mi plan de escapada. Salir será mucho más rápido y seguro para tí si tienes uno, pero si no tienes uno para tí, quizás puedas encontrar alguna otra manera de salir. Ahora, escucha. Este es mi plan. Dame un pergamino de Intervención Divina. Me encontraré contigo en el monasterio secreto de los sacerdotes Disidentes, en Holamayan. Para mayor seguridad, viajaremos por separado...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo; item \"sc_divineintervention\" >= 1; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15942158561727328187",
+    "prev_id": "1345913876324724030",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra milo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dejé una nota para tí que decía que necesitaba pergaminos de Intervención Divina. Necesito al menos uno para mi plan de escapada. Si no tienes ninguno, tendrás que ir a buscarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";Mehra Milo; item \"Divine Intervention scroll\" < 1;"
+  }
+]

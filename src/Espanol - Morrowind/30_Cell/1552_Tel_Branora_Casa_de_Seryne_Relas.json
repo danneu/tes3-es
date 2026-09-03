@@ -1,0 +1,977 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Tel Branora, Casa de Seryne Relas",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        70,
+        30,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 28783,
+        "id": "seryne relas",
+        "temporary": false,
+        "translation": [
+          22.841696,
+          137.39948,
+          129.70135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28784,
+        "id": "in_t_housepod_door_exit",
+        "temporary": false,
+        "translation": [
+          331.885,
+          0.234,
+          129.674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            129343.05,
+            -101074.65,
+            360.431
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.099631
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28785,
+        "id": "active_de_p_bed_14",
+        "temporary": true,
+        "translation": [
+          -163.73267,
+          -47.793465,
+          165.51819
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          1.5831854
+        ],
+        "owner": "seryne relas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28786,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          105.40254,
+          195.53406,
+          130.2269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.266004
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28787,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          62.05482,
+          148.08592,
+          130.2269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9663742
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28788,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          65.69607,
+          192.9369,
+          138.66891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9831892
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28789,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          91.55018,
+          154.39465,
+          138.4878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.383187
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28790,
+        "id": "light_de_candle_04",
+        "temporary": true,
+        "translation": [
+          88.542854,
+          172.84398,
+          142.44324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831874
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28791,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          121.63324,
+          145.233,
+          124.29559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0831876
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28792,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          113.72,
+          131.8642,
+          123.76604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483188
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28793,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          124.29621,
+          162.11487,
+          123.484406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831879
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28794,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          127.234375,
+          164.4391,
+          123.32657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831875
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28795,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          112.19508,
+          -77.65117,
+          131.0376
+        ],
+        "rotation": [
+          6.1663723,
+          3.0,
+          1.1000001
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28796,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -3.4853027,
+          -192.67612,
+          127.30996
+        ],
+        "rotation": [
+          4.683187,
+          6.1831856,
+          0.0
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28797,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -89.72728,
+          -98.52143,
+          129.34253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383186
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28798,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          -55.830772,
+          -206.5234,
+          158.07237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28799,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          28.657953,
+          -199.55229,
+          126.441
+        ],
+        "rotation": [
+          4.712389,
+          0.6,
+          0.0
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28800,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          15.180864,
+          -222.62892,
+          127.30996
+        ],
+        "rotation": [
+          4.683187,
+          4.383187,
+          6.1831856
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28801,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          55.92938,
+          -186.7919,
+          122.81799
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28802,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          106.4065,
+          -185.27628,
+          128.08661
+        ],
+        "rotation": [
+          4.712389,
+          2.7999997,
+          0.3853982
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28803,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -28.417454,
+          -136.70975,
+          127.62872
+        ],
+        "rotation": [
+          4.683186,
+          5.583186,
+          0.8000001
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28804,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          16.459475,
+          -78.67489,
+          129.95624
+        ],
+        "rotation": [
+          4.5831866,
+          0.4,
+          3.4831862
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28805,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          65.1148,
+          -79.796974,
+          130.22949
+        ],
+        "rotation": [
+          1.9,
+          0.8,
+          0.8000001
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28806,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          33.81313,
+          -117.26371,
+          130.30988
+        ],
+        "rotation": [
+          4.712389,
+          0.20000038,
+          1.600467
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28807,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          115.807816,
+          -107.49577,
+          122.818
+        ],
+        "rotation": [
+          4.712389,
+          6.082743,
+          0.0
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28808,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          82.96977,
+          -174.75133,
+          128.08661
+        ],
+        "rotation": [
+          4.712389,
+          5.783186,
+          0.3853982
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28809,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          123.5011,
+          -186.28494,
+          128.08661
+        ],
+        "rotation": [
+          4.712389,
+          0.9,
+          0.3853982
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28810,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          55.992096,
+          -111.39828,
+          122.818
+        ],
+        "rotation": [
+          4.712389,
+          5.983186,
+          0.0
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28811,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          106.01048,
+          -127.18659,
+          122.818
+        ],
+        "rotation": [
+          4.712389,
+          1.1000001,
+          0.0
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28812,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          3.677838,
+          -114.26178,
+          136.516
+        ],
+        "rotation": [
+          4.712389,
+          5.883186,
+          1.600467
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28813,
+        "id": "misc_de_goblet_03",
+        "temporary": true,
+        "translation": [
+          -15.639261,
+          -127.68936,
+          127.62872
+        ],
+        "rotation": [
+          4.683186,
+          0.70000005,
+          0.8000001
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28814,
+        "id": "bk_DoorsOfTheSpirit",
+        "temporary": true,
+        "translation": [
+          -83.63396,
+          2.5060105,
+          126.108154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383187
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28815,
+        "id": "bk_NGastaKvataKvakis_o",
+        "temporary": true,
+        "translation": [
+          -85.86369,
+          99.38269,
+          126.769485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28816,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -17.174414,
+          -15.637495,
+          126.29523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000045
+        ],
+        "scale": 0.75000006,
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28817,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -36.366,
+          20.427,
+          125.826
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4993114
+        ],
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28818,
+        "id": "BookSkill_Alteration2",
+        "temporary": true,
+        "translation": [
+          -36.09309,
+          87.48306,
+          125.1836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "scale": 0.8,
+        "owner": "seryne relas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28819,
+        "id": "light_de_lantern_02",
+        "temporary": true,
+        "translation": [
+          -134.36455,
+          93.56863,
+          150.73453
+        ],
+        "rotation": [
+          6.2831855,
+          0.0,
+          5.4977875
+        ],
+        "owner": "seryne relas",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28820,
+        "id": "in_t_housepod_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28821,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -144.4003,
+          -136.63173,
+          146.2076
+        ],
+        "rotation": [
+          4.5831857,
+          4.3831873,
+          1.9269933
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28822,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          46.383,
+          -107.338,
+          154.436
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.03141593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28823,
+        "id": "in_t_housepod_pole_04",
+        "temporary": true,
+        "translation": [
+          -215.31,
+          205.3127,
+          85.70096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28824,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          -277.78903,
+          -101.166756,
+          254.45114
+        ],
+        "rotation": [
+          5.883186,
+          5.199999,
+          3.3000007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28825,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -216.72923,
+          -88.162315,
+          -155.51874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28826,
+        "id": "in_t_housepod_pole_03",
+        "temporary": true,
+        "translation": [
+          -514.2274,
+          320.69742,
+          58.706146
+        ],
+        "rotation": [
+          0.1,
+          4.899999,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28827,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          -80.13412,
+          207.258,
+          157.29395
+        ],
+        "rotation": [
+          2.1831853,
+          3.6,
+          0.10000086
+        ],
+        "scale": 0.67
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28828,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -7.37173,
+          212.38683,
+          143.08133
+        ],
+        "rotation": [
+          1.666373,
+          2.883187,
+          6.1831856
+        ],
+        "scale": 0.66
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28829,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          406.73712,
+          340.44897,
+          312.81805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 28830,
+        "id": "in_t_housepod_pole_02",
+        "temporary": true,
+        "translation": [
+          -67.981544,
+          -4.8057566,
+          -79.466705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831857
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Tel Branora, Casa de Seryne Relas",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          206,
+          5,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -5,
+          121,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          119,
+          92,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          54,
+          16,
+          123
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY9QAAkAoAAAACAAAAAwEBAAAAAgAAAAQAIMDNPGDDjHIE"
+  }
+]

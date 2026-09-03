@@ -1,0 +1,245 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "hacerme un favor",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "486931633131216969",
+    "prev_id": "",
+    "next_id": "2780525891654228653",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lucan ostorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por entregar ese cargamento, amigo. No olvidaré tu ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_ThiefTrader",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2780525891654228653",
+    "prev_id": "486931633131216969",
+    "next_id": "4946198561330522126",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lucan ostorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que mataste a mi contacto. No puedo permitir que esto quede así.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_ThiefTrader",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_ThiefTrader",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "yak gro-skandar",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4946198561330522126",
+    "prev_id": "2780525891654228653",
+    "next_id": "1059528040223128969",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lucan ostorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como te he dicho, necesito llevar ese material a Yak gro-Skandar en Ald-ruhn.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_ThiefTrader",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "MV_ThiefTrader",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1059528040223128969",
+    "prev_id": "4946198561330522126",
+    "next_id": "18539173202809929520",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lucan ostorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo harás? Excelente. Y puede que, uh, la luz provincial divina de Zenithar brille en todas tus... um... actividades mercantiles. ¡Buena suerte! Sólo dile a gro-Skandar que tienes el Cargamento de Lucan. Él sabrá qué hacer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_ThiefTrader\" 20\r\nRemoveItem \"Steel Shortsword\" 1\r\nRemoveItem \"Silver Flameblade\" 1\r\nRemoveItem \"Steel Staff\" 1\r\nRemoveItem \"Silver War Axe\" 1\r\nPlayer->AddItem \"Steel Shortsword\" 1\r\nPlayer->AddItem \"Silver Flameblade\" 1\r\nPlayer->AddItem \"Steel Staff\" 1\r\nPlayer->AddItem \"Silver War Axe\" 1\r\nAddTopic \"Cargamento de Lucan\"\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18539173202809929520",
+    "prev_id": "1059528040223128969",
+    "next_id": "3025081672668520201",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lucan ostorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Maldita sea. Realmente podrías haberme servido de ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_ThiefTrader\" 30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3025081672668520201",
+    "prev_id": "18539173202809929520",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lucan ostorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el trato: tengo que hacer llegar estas armas a Yak gro-Skandar en Ald'ruhn tan rápido como sea posible. Se suponía que iba a encontrarse aquí conmigo, pero aún no ha aparecido. Supongo debo haberme equivocado. Si estás dispuesto a entregárselas a él en la Rata en el Puchero, te estaría agradecido, e imagino que podría darte 100 septims. Por supuesto, te pediría que hagas un juramento a Zenithar... que Él nos agracie con mucho botín, que entregues mis mercancías, o, um, conozcas su furia divina.",
+    "filters": [],
+    "script_text": "Journal \"MV_ThiefTrader\" 10\r\nChoice \"Juro por Zenithar que entregaré tus mercancías.\" 1 \"No haré juramento alguno.\" 2"
+  }
+]

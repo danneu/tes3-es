@@ -1,0 +1,2947 @@
+[
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "food_kwama_egg_01",
+    "name": "Huevo de Kwama pequeño",
+    "script": "",
+    "mesh": "f\\Food_kwama_egg_01.NIF",
+    "icon": "m\\Tx_food_kwama_egg_01.tga",
+    "data": {
+      "weight": 0.5,
+      "value": 1,
+      "effects": [
+        "RestoreFatigue",
+        "None",
+        "None",
+        "None"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "food_kwama_egg_02",
+    "name": "Huevo de Kwama grande",
+    "script": "",
+    "mesh": "f\\Food_kwama_egg_02.NIF",
+    "icon": "m\\Tx_food_kwama_egg_01.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 2,
+      "effects": [
+        "RestoreFatigue",
+        "Paralyze",
+        "FrostShield",
+        "FortifyHealth"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_6th_corprusmeat_01",
+    "name": "Carne Atada de Corprus Grande",
+    "script": "",
+    "mesh": "n\\Ingred_6th_Corpusmeat_01.NIF",
+    "icon": "n\\Ingred_6th_Corpusmeat_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 0,
+      "effects": [
+        "DrainFatigue",
+        "DrainHealth",
+        "DrainMagicka",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_6th_corprusmeat_02",
+    "name": "Carne Atada de Corprus Pequeña",
+    "script": "",
+    "mesh": "n\\Ingred_6th_Corpusmeat_02.NIF",
+    "icon": "n\\Ingred_6th_Corpusmeat_02.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 0,
+      "effects": [
+        "DrainFatigue",
+        "DrainHealth",
+        "DrainMagicka",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_6th_corprusmeat_03",
+    "name": "Carne Atada de Corprus Mediana",
+    "script": "",
+    "mesh": "n\\Ingred_6th_Corpusmeat_03.NIF",
+    "icon": "n\\Ingred_6th_Corpusmeat_03.tga",
+    "data": {
+      "weight": 0.5,
+      "value": 0,
+      "effects": [
+        "DrainFatigue",
+        "DrainHealth",
+        "DrainMagicka",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_6th_corprusmeat_04",
+    "name": "Trozo de Carne Atada de Corprus",
+    "script": "",
+    "mesh": "n\\Ingred_6th_Corpusmeat_04.NIF",
+    "icon": "n\\Ingred_6th_Corpusmeat_04.tga",
+    "data": {
+      "weight": 0.0,
+      "value": 0,
+      "effects": [
+        "DrainFatigue",
+        "DrainHealth",
+        "DrainMagicka",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_6th_corprusmeat_05",
+    "name": "Trozo Carne de Corprus Grande",
+    "script": "",
+    "mesh": "n\\Ingred_6th_Corpusmeat_05.NIF",
+    "icon": "n\\Ingred_6th_Corpusmeat_05.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 0,
+      "effects": [
+        "DrainFatigue",
+        "DrainHealth",
+        "DrainMagicka",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_6th_corprusmeat_06",
+    "name": "Trozo Carne de Corprus Mediano",
+    "script": "",
+    "mesh": "n\\Ingred_6th_Corpusmeat_06.NIF",
+    "icon": "n\\Ingred_6th_Corpusmeat_06.tga",
+    "data": {
+      "weight": 0.5,
+      "value": 0,
+      "effects": [
+        "DrainFatigue",
+        "DrainHealth",
+        "DrainMagicka",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_6th_corprusmeat_07",
+    "name": "Trozo Carne de Corprus Pequeño",
+    "script": "",
+    "mesh": "n\\Ingred_6th_Corpusmeat_07.NIF",
+    "icon": "n\\Ingred_6th_Corpusmeat_07.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 0,
+      "effects": [
+        "DrainFatigue",
+        "DrainHealth",
+        "DrainMagicka",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_Dae_cursed_diamond_01",
+    "name": "Diamante",
+    "script": "BILL_MarksDaedraSummon",
+    "mesh": "n\\Ingred_diamond_01.NIF",
+    "icon": "n\\Tx_diamond.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 250,
+      "effects": [
+        "DrainAttribute",
+        "Invisibility",
+        "Reflect",
+        "DetectKey"
+      ],
+      "skills": [
+        "Block",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "Agility",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_Dae_cursed_emerald_01",
+    "name": "Esmeralda",
+    "script": "BILL_MarksDaedraSummon",
+    "mesh": "n\\Ingred_emerald_01.NIF",
+    "icon": "n\\Tx_emerald.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "effects": [
+        "FortifyMagicka",
+        "RestoreHealth",
+        "DrainAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "Agility",
+        "Endurance"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_Dae_cursed_pearl_01",
+    "name": "Perla",
+    "script": "BILL_MarksDaedraSummon",
+    "mesh": "n\\Ingred_pearl_01.NIF",
+    "icon": "n\\Tx_pearl.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "effects": [
+        "DrainAttribute",
+        "Dispel",
+        "WaterBreathing",
+        "ResistCommonDisease"
+      ],
+      "skills": [
+        "Block",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "Agility",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_Dae_cursed_raw_ebony_01",
+    "name": "Ébano en Bruto",
+    "script": "BILL_MarksDaedraSummon",
+    "mesh": "n\\Ingred_RawEbony_01.NIF",
+    "icon": "n\\Tx_RawEbony.tga",
+    "data": {
+      "weight": 10.0,
+      "value": 200,
+      "effects": [
+        "DrainAttribute",
+        "CurePoison",
+        "FrostShield",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "None",
+        "None",
+        "Block"
+      ],
+      "attributes": [
+        "Agility",
+        "None",
+        "None",
+        "Speed"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_Dae_cursed_ruby_01",
+    "name": "Rubí",
+    "script": "BILL_MarksDaedraSummon",
+    "mesh": "n\\Ingred_ruby_01.NIF",
+    "icon": "n\\Tx_ruby.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 200,
+      "effects": [
+        "DrainHealth",
+        "Feather",
+        "RestoreAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "Intelligence",
+        "Agility"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_alit_hide_01",
+    "name": "Piel de Alit",
+    "script": "",
+    "mesh": "n\\Ingred_Alit_Hide_01.nif",
+    "icon": "n\\Tx_alit_hide_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 5,
+      "effects": [
+        "DrainAttribute",
+        "ResistPoison",
+        "Telekinesis",
+        "DetectAnimal"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Intelligence",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_ash_salts_01",
+    "name": "Sales de Ceniza",
+    "script": "",
+    "mesh": "n\\Ingred_ash_salts_01.NIF",
+    "icon": "n\\Tx_ashsalts_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 25,
+      "effects": [
+        "DrainAttribute",
+        "ResistMagicka",
+        "CureBlightDisease",
+        "ResistMagicka"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Agility",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_ash_yam_01",
+    "name": "Batata de Ceniza",
+    "script": "",
+    "mesh": "n\\Ingred_ash_yam_01.nif",
+    "icon": "n\\Tx_ashyam_01.tga",
+    "data": {
+      "weight": 0.5,
+      "value": 1,
+      "effects": [
+        "FortifyAttribute",
+        "FortifyAttribute",
+        "ResistCommonDisease",
+        "DetectKey"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Intelligence",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bc_ampoule_pod",
+    "name": "Vaina de Ampolla",
+    "script": "",
+    "mesh": "n\\Ingred_BC_Ampoule_Pod.NIF",
+    "icon": "n\\Ingred_BC_Ampoule_Pod.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 2,
+      "effects": [
+        "WaterWalking",
+        "Paralyze",
+        "DetectAnimal",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Willpower"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bc_bungler's_bane",
+    "name": "Champiñón Traicionero",
+    "script": "",
+    "mesh": "n\\Ingred_BC_Bungler's_Bane.NIF",
+    "icon": "n\\Ingred_BC_Bungler's_Bane.tga",
+    "data": {
+      "weight": 0.5,
+      "value": 1,
+      "effects": [
+        "DrainAttribute",
+        "DrainAttribute",
+        "Dispel",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Speed",
+        "Endurance",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bc_coda_flower",
+    "name": "Flor de Coda",
+    "script": "",
+    "mesh": "n\\Ingred_BC_Coda_Flower.NIF",
+    "icon": "n\\Ingred_BC_Coda_Flower.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 23,
+      "effects": [
+        "DrainAttribute",
+        "Levitate",
+        "DrainAttribute",
+        "DrainHealth"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Personality",
+        "Strength",
+        "Intelligence",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bc_hypha_facia",
+    "name": "Hypha Facia",
+    "script": "",
+    "mesh": "n\\Ingred_BC_Hypha_Facia.NIF",
+    "icon": "n\\Ingred_BC_Hypha_Facia.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "DrainAttribute",
+        "DrainAttribute",
+        "DrainFatigue",
+        "DetectEnchantment"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Luck",
+        "Agility",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bc_spore_pod",
+    "name": "Vaina de Esporas",
+    "script": "",
+    "mesh": "n\\Ingred_BC_Spore_Pod.NIF",
+    "icon": "n\\Ingred_BC_Spore_Pod.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "DrainAttribute",
+        "DrainFatigue",
+        "DetectKey",
+        "Paralyze"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bittergreen_petals_01",
+    "name": "Pétalos de Verde-Amarga",
+    "script": "",
+    "mesh": "n\\Ingred_Bittergreen_01.nif",
+    "icon": "n\\Tx_bittergreen_petal_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "RestoreAttribute",
+        "Invisibility",
+        "DrainAttribute",
+        "DrainMagicka"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Intelligence",
+        "Strength",
+        "Endurance",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_black_anther_01",
+    "name": "Antera negra",
+    "script": "",
+    "mesh": "n\\Ingred_Black_Anther_01.nif",
+    "icon": "n\\Tx_black_anther_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 2,
+      "effects": [
+        "DrainAttribute",
+        "ResistFire",
+        "DrainAttribute",
+        "Light"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Agility",
+        "Strength",
+        "Endurance",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_black_lichen_01",
+    "name": "Liquen negro",
+    "script": "",
+    "mesh": "n\\Ingred_Black_Lichen_01.nif",
+    "icon": "n\\Tx_black_lichen_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 2,
+      "effects": [
+        "DrainAttribute",
+        "ResistFrost",
+        "DrainAttribute",
+        "CurePoison"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Speed",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bloat_01",
+    "name": "Pulpa",
+    "script": "",
+    "mesh": "n\\Ingred_ash_salts_01.NIF",
+    "icon": "n\\Tx_ashsalts_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "DrainMagicka",
+        "FortifyAttribute",
+        "FortifyAttribute",
+        "DetectAnimal"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Intelligence",
+        "Willpower",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bonemeal_01",
+    "name": "Pasta de Hueso",
+    "script": "",
+    "mesh": "n\\Ingred_Blonemeal_01.nif",
+    "icon": "n\\Tx_bonemeal_01.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 2,
+      "effects": [
+        "RestoreAttribute",
+        "Telekinesis",
+        "DrainFatigue",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Agility",
+        "Strength",
+        "Strength",
+        "Personality"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bread_01",
+    "name": "Pan",
+    "script": "",
+    "mesh": "n\\Ingred_bread_01.NIF",
+    "icon": "m\\Tx_bread_01.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 1,
+      "effects": [
+        "RestoreFatigue",
+        "None",
+        "None",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "PERSISTENT",
+    "id": "ingred_bread_01_UNI2",
+    "name": "Pan",
+    "script": "",
+    "mesh": "n\\Ingred_bread_01.NIF",
+    "icon": "m\\Tx_bread_01.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 1,
+      "effects": [
+        "RestoreFatigue",
+        "None",
+        "None",
+        "None"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_bread_01_UNI3",
+    "name": "Panecillo",
+    "script": "",
+    "mesh": "n\\Ingred_bread_01.NIF",
+    "icon": "m\\Tx_bread_01.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 1,
+      "effects": [
+        "RestoreFatigue",
+        "None",
+        "None",
+        "None"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_chokeweed_01",
+    "name": "Malahierba",
+    "script": "",
+    "mesh": "n\\Ingred_Chokeweed_01.nif",
+    "icon": "n\\Tx_chokeweed_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "DrainAttribute",
+        "RestoreFatigue",
+        "CureCommonDisease",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Luck",
+        "Strength",
+        "Strength",
+        "Willpower"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_comberry_01",
+    "name": "Baya",
+    "script": "",
+    "mesh": "n\\Ingred_Comberry_01.nif",
+    "icon": "n\\Tx_comberry_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 2,
+      "effects": [
+        "DrainFatigue",
+        "RestoreMagicka",
+        "FireShield",
+        "Reflect"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_coprinus_01",
+    "name": "Coprinus Violeta",
+    "script": "",
+    "mesh": "n\\Ingred_coprinus_01.NIF",
+    "icon": "n\\Tx_coprinus_01.tga",
+    "data": {
+      "weight": 0.5,
+      "value": 1,
+      "effects": [
+        "WaterWalking",
+        "DrainFatigue",
+        "Poison",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_corkbulb_root_01",
+    "name": "Raíz de Bulbo de Corcho",
+    "script": "",
+    "mesh": "n\\Ingred_Corkbulb_Root_01.nif",
+    "icon": "n\\Tx_corkbulb_root_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "CureParalyzation",
+        "RestoreHealth",
+        "LightningShield",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Luck"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_corprus_weepings_01",
+    "name": "Lágrimas Corprus",
+    "script": "",
+    "mesh": "n\\Ingred_Corprus_weeping_01.NIF",
+    "icon": "n\\Tx_corprus_weep_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 50,
+      "effects": [
+        "DrainFatigue",
+        "FortifyAttribute",
+        "DrainAttribute",
+        "RestoreHealth"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Luck",
+        "Willpower",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_crab_meat_01",
+    "name": "Carne de cangrejo",
+    "script": "",
+    "mesh": "n\\Ingred_crabmeat_01.NIF",
+    "icon": "n\\Tx_crabmeat_01.tga",
+    "data": {
+      "weight": 0.5,
+      "value": 1,
+      "effects": [
+        "RestoreFatigue",
+        "ResistShock",
+        "LightningShield",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Luck"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_cursed_daedras_heart_01",
+    "name": "Corazón de Daedra",
+    "script": "BILL_MarksDaedraSummon",
+    "mesh": "n\\Ingred_Daedra_heart_01.NIF",
+    "icon": "n\\Tx_daedra_heart_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 200,
+      "effects": [
+        "RestoreMagicka",
+        "FortifyAttribute",
+        "DrainAttribute",
+        "NightEye"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "Block",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Endurance",
+        "Agility",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_daedra_skin_01",
+    "name": "Piel de Daedra",
+    "script": "",
+    "mesh": "n\\Ingred_Daedra_skin_01.NIF",
+    "icon": "n\\Tx_daedra_skin_01.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 200,
+      "effects": [
+        "FortifyAttribute",
+        "CureCommonDisease",
+        "Paralyze",
+        "SwiftSwim"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_daedras_heart_01",
+    "name": "Corazón de Daedra",
+    "script": "",
+    "mesh": "n\\Ingred_Daedra_heart_01.NIF",
+    "icon": "n\\Tx_daedra_heart_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 200,
+      "effects": [
+        "RestoreMagicka",
+        "FortifyAttribute",
+        "DrainAttribute",
+        "NightEye"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Endurance",
+        "Agility",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_diamond_01",
+    "name": "Diamante",
+    "script": "",
+    "mesh": "n\\Ingred_diamond_01.NIF",
+    "icon": "n\\Tx_diamond.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 250,
+      "effects": [
+        "DrainAttribute",
+        "Invisibility",
+        "Reflect",
+        "DetectKey"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Agility",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_dreugh_wax_01",
+    "name": "Cerumen de Dreugh",
+    "script": "",
+    "mesh": "n\\Ingred_Dreugh_wax_01.NIF",
+    "icon": "n\\Tx_dreugh_wax_01.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "effects": [
+        "FortifyAttribute",
+        "RestoreAttribute",
+        "DrainAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Luck",
+        "Willpower"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_ectoplasm_01",
+    "name": "Ectoplasma",
+    "script": "",
+    "mesh": "n\\Ingred_Ectoplasm_01.nif",
+    "icon": "n\\Tx_ectoplasm_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 10,
+      "effects": [
+        "FortifyAttribute",
+        "DetectAnimal",
+        "DrainAttribute",
+        "DrainHealth"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Agility",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_emerald_01",
+    "name": "Esmeralda",
+    "script": "",
+    "mesh": "n\\Ingred_emerald_01.NIF",
+    "icon": "n\\Tx_emerald.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "effects": [
+        "FortifyMagicka",
+        "RestoreHealth",
+        "DrainAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Agility",
+        "Endurance"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_fire_petal_01",
+    "name": "Pétalos de Helecho de Fuego",
+    "script": "",
+    "mesh": "n\\Ingred_Fire_Petal_01.nif",
+    "icon": "n\\Tx_firepetal_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 2,
+      "effects": [
+        "ResistFire",
+        "DrainHealth",
+        "SpellAbsorption",
+        "Paralyze"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_fire_salts_01",
+    "name": "Sales de Fuego",
+    "script": "",
+    "mesh": "n\\Ingred_Fire_Salts_01.nif",
+    "icon": "n\\Tx_firesalt_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 100,
+      "effects": [
+        "DrainHealth",
+        "FortifyAttribute",
+        "ResistFrost",
+        "FireShield"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Agility",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_frost_salts_01",
+    "name": "Sales de Hielo",
+    "script": "",
+    "mesh": "n\\Ingred_Frost_Salts_01.nif",
+    "icon": "n\\Tx_frostsalt_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 75,
+      "effects": [
+        "DrainAttribute",
+        "RestoreMagicka",
+        "FrostShield",
+        "ResistFire"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Speed",
+        "Strength",
+        "Luck",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_ghoul_heart_01",
+    "name": "Corazón de Ghoul",
+    "script": "",
+    "mesh": "n\\Ingred_Ghoul_heart_01.nif",
+    "icon": "n\\Tx_ghoul_heart_01.tga",
+    "data": {
+      "weight": 0.5,
+      "value": 150,
+      "effects": [
+        "Paralyze",
+        "CurePoison",
+        "FortifyAttackBonus",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Personality",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_gold_kanet_01",
+    "name": "Kanet Dorada",
+    "script": "",
+    "mesh": "n\\Ingred_Gold_Kanet_01.nif",
+    "icon": "n\\Tx_goldkanet_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "DrainHealth",
+        "Burden",
+        "DrainAttribute",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Luck",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "PERSISTENT",
+    "id": "ingred_gold_kanet_unique",
+    "name": "Lágrima de Roland",
+    "script": "",
+    "mesh": "n\\Ingred_Gold_Kanet_01.nif",
+    "icon": "n\\Tx_goldkanet_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 5,
+      "effects": [
+        "DrainHealth",
+        "Burden",
+        "DrainAttribute",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "Luck",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_gravedust_01",
+    "name": "Polvo de Sepulcro",
+    "script": "",
+    "mesh": "n\\Ingred_Gravedust_01.nif",
+    "icon": "n\\Tx_gravedust_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "DrainAttribute",
+        "CureCommonDisease",
+        "DrainMagicka",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Intelligence",
+        "Strength",
+        "Strength",
+        "Endurance"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_green_lichen_01",
+    "name": "Liquen verde",
+    "script": "",
+    "mesh": "n\\Ingred_Green_Lichen_01.nif",
+    "icon": "n\\Tx_greenlichen_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "FortifyAttribute",
+        "CureCommonDisease",
+        "DrainAttribute",
+        "DrainHealth"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Personality",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_guar_hide_01",
+    "name": "Piel de Guar",
+    "script": "",
+    "mesh": "n\\Ingred_Guar_Hide_01.nif",
+    "icon": "n\\Tx_guarhide_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 5,
+      "effects": [
+        "DrainFatigue",
+        "FortifyAttribute",
+        "RestoreAttribute",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Endurance",
+        "Personality",
+        "Luck"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_guar_hide_girith",
+    "name": "Piel del Guar de Girith",
+    "script": "",
+    "mesh": "n\\Ingred_Guar_Hide_01.nif",
+    "icon": "n\\Tx_guarhide_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 5,
+      "effects": [
+        "DrainFatigue",
+        "FortifyAttribute",
+        "RestoreAttribute",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Endurance",
+        "Personality",
+        "Luck"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_guar_hide_marsus",
+    "name": "Piel del Guar de Marsus",
+    "script": "",
+    "mesh": "n\\Ingred_Guar_Hide_01.nif",
+    "icon": "n\\Tx_guarhide_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 5,
+      "effects": [
+        "DrainFatigue",
+        "FortifyAttribute",
+        "RestoreAttribute",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Endurance",
+        "Personality",
+        "Luck"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_hackle-lo_leaf_01",
+    "name": "Hoja de Palma-Lo",
+    "script": "",
+    "mesh": "n\\Ingred_Hackle-Lo_01.nif",
+    "icon": "n\\Tx_hackle-lo_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 30,
+      "effects": [
+        "RestoreFatigue",
+        "Paralyze",
+        "WaterBreathing",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Luck"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_heather_01",
+    "name": "Brezo",
+    "script": "",
+    "mesh": "n\\Ingred_Heather_01.nif",
+    "icon": "n\\Tx_heather_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "RestoreAttribute",
+        "Feather",
+        "DrainAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Personality",
+        "Strength",
+        "Speed",
+        "Personality"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_hound_meat_01",
+    "name": "Carne de Sabueso",
+    "script": "",
+    "mesh": "n\\Ingred_Hound_Meat_01.nif",
+    "icon": "n\\Tx_houndmeat_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 2,
+      "effects": [
+        "RestoreFatigue",
+        "FortifyFatigue",
+        "Reflect",
+        "DetectEnchantment"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_human_meat_01",
+    "name": "Carne humana",
+    "script": "",
+    "mesh": "n\\Ingred_Rat_Meat_01.nif",
+    "icon": "n\\Tx_rat_meat_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "FortifyHealth",
+        "DrainAttribute",
+        "DrainAttribute",
+        "None"
+      ],
+      "skills": [
+        "None",
+        "Block",
+        "Block",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "Intelligence",
+        "Personality",
+        "None"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_kagouti_hide_01",
+    "name": "Piel de Kagouti",
+    "script": "",
+    "mesh": "n\\Ingred_Kagouti_Hide_01.nif",
+    "icon": "n\\Tx_kagouti_hide_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 2,
+      "effects": [
+        "DrainFatigue",
+        "FortifyAttribute",
+        "ResistCommonDisease",
+        "NightEye"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Speed",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_kresh_fiber_01",
+    "name": "Fibra de Jaramago",
+    "script": "",
+    "mesh": "n\\Ingred_Kresh_Fiber_01.nif",
+    "icon": "n\\Tx_kresh_fiber_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "RestoreAttribute",
+        "FortifyAttribute",
+        "DrainMagicka",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Luck",
+        "Personality",
+        "Strength",
+        "Speed"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_kwama_cuttle_01",
+    "name": "Saliva de Kwama",
+    "script": "",
+    "mesh": "n\\Ingred_kwama_cuttle_01.nif",
+    "icon": "n\\Tx_kwama_cuttle.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 2,
+      "effects": [
+        "ResistPoison",
+        "DrainFatigue",
+        "WaterWalking",
+        "WaterBreathing"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_marshmerrow_01",
+    "name": "Malvavisco",
+    "script": "",
+    "mesh": "n\\Ingred_marshmerrow_01.NIF",
+    "icon": "n\\TX_Ing_marshmerrow.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "RestoreHealth",
+        "DetectEnchantment",
+        "DrainAttribute",
+        "DrainFatigue"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Willpower",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_moon_sugar_01",
+    "name": "Azúcar Lunar",
+    "script": "",
+    "mesh": "n\\Ingred_Moon_Sugar_01.nif",
+    "icon": "n\\Tx_moon_sugar_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 50,
+      "effects": [
+        "FortifyAttribute",
+        "Dispel",
+        "DrainAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Speed",
+        "Strength",
+        "Endurance",
+        "Luck"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_muck_01",
+    "name": "Cieno",
+    "script": "",
+    "mesh": "n\\Ingred_Muck_01.nif",
+    "icon": "n\\Tx_muck_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "DrainAttribute",
+        "DetectKey",
+        "DrainAttribute",
+        "CureCommonDisease"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Intelligence",
+        "Strength",
+        "Personality",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_netch_leather_01",
+    "name": "Cuero de Netch",
+    "script": "",
+    "mesh": "n\\Ingred_Netch_Leather_01.nif",
+    "icon": "n\\Tx_netch_leather_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "FortifyAttribute",
+        "FortifyAttribute",
+        "DrainAttribute",
+        "CureParalyzation"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Endurance",
+        "Intelligence",
+        "Personality",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_pearl_01",
+    "name": "Perla",
+    "script": "",
+    "mesh": "n\\Ingred_pearl_01.NIF",
+    "icon": "n\\Tx_pearl.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "effects": [
+        "DrainAttribute",
+        "Dispel",
+        "WaterBreathing",
+        "ResistCommonDisease"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Agility",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_racer_plumes_01",
+    "name": "Plumas de Guñazú",
+    "script": "",
+    "mesh": "n\\Ingred_Racer_Plumes_01.nif",
+    "icon": "n\\Tx_racer_plumes_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 20,
+      "effects": [
+        "DrainAttribute",
+        "Levitate",
+        "None",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Willpower",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_rat_meat_01",
+    "name": "Carne de Rata",
+    "script": "",
+    "mesh": "n\\Ingred_Rat_Meat_01.nif",
+    "icon": "n\\Tx_rat_meat_01.tga",
+    "data": {
+      "weight": 1.0,
+      "value": 1,
+      "effects": [
+        "DrainMagicka",
+        "Paralyze",
+        "CurePoison",
+        "ResistPoison"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_raw_ebony_01",
+    "name": "Ébano",
+    "script": "",
+    "mesh": "n\\Ingred_RawEbony_01.NIF",
+    "icon": "n\\Tx_RawEbony.tga",
+    "data": {
+      "weight": 10.0,
+      "value": 200,
+      "effects": [
+        "DrainAttribute",
+        "CurePoison",
+        "FrostShield",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Agility",
+        "Strength",
+        "Strength",
+        "Speed"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_raw_glass_01",
+    "name": "Vidrio en Bruto",
+    "script": "",
+    "mesh": "n\\Ingred_Raw_Glass_01.nif",
+    "icon": "n\\Tx_RawGlass.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 200,
+      "effects": [
+        "DrainAttribute",
+        "DrainAttribute",
+        "DrainAttribute",
+        "FireShield"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Intelligence",
+        "Strength",
+        "Speed",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_raw_glass_tinos",
+    "name": "Vidrio en Bruto",
+    "script": "",
+    "mesh": "n\\Ingred_Raw_Glass_01.nif",
+    "icon": "n\\Tx_RawGlass.tga",
+    "data": {
+      "weight": 2.0,
+      "value": 200,
+      "effects": [
+        "DrainAttribute",
+        "DrainAttribute",
+        "DrainAttribute",
+        "FireShield"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Intelligence",
+        "Strength",
+        "Speed",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_red_lichen_01",
+    "name": "Liquen Rojo",
+    "script": "",
+    "mesh": "n\\Ingred_Red_Lichen_01.nif",
+    "icon": "n\\Tx_red_lichen_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 25,
+      "effects": [
+        "DrainAttribute",
+        "Light",
+        "CureCommonDisease",
+        "DrainMagicka"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Speed",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_resin_01",
+    "name": "Resina",
+    "script": "",
+    "mesh": "n\\Ingred_resin_01.nif",
+    "icon": "n\\Tx_resin_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 10,
+      "effects": [
+        "RestoreHealth",
+        "RestoreAttribute",
+        "Burden",
+        "ResistCommonDisease"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Speed",
+        "Strength",
+        "Speed"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_roobrush_01",
+    "name": "Rastrojo",
+    "script": "",
+    "mesh": "n\\Ingred_Roobrush_01.nif",
+    "icon": "n\\Tx_roobrush_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "DrainAttribute",
+        "FortifyAttribute",
+        "DrainHealth",
+        "CurePoison"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Willpower",
+        "Agility",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_ruby_01",
+    "name": "Rubí",
+    "script": "",
+    "mesh": "n\\Ingred_ruby_01.NIF",
+    "icon": "n\\Tx_ruby.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 200,
+      "effects": [
+        "DrainHealth",
+        "Feather",
+        "RestoreAttribute",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Intelligence",
+        "Agility"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_russula_01",
+    "name": "Russula Luminosa",
+    "script": "",
+    "mesh": "n\\Ingred_russula_01.NIF",
+    "icon": "n\\Tx_russula_01.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 1,
+      "effects": [
+        "WaterBreathing",
+        "DrainFatigue",
+        "Poison",
+        "None"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_saltrice_01",
+    "name": "Arroz Salado",
+    "script": "",
+    "mesh": "n\\Ingred_saltrice_01.NIF",
+    "icon": "n\\Tx_saltrice_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "RestoreFatigue",
+        "FortifyMagicka",
+        "DrainAttribute",
+        "RestoreHealth"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_scales_01",
+    "name": "Escamas",
+    "script": "",
+    "mesh": "n\\Ingred_Scales_01.nif",
+    "icon": "n\\Tx_scales_01.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 2,
+      "effects": [
+        "DrainAttribute",
+        "WaterWalking",
+        "RestoreAttribute",
+        "SwiftSwim"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Personality",
+        "Strength",
+        "Endurance",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_scamp_skin_01",
+    "name": "Piel de Bribón",
+    "script": "",
+    "mesh": "n\\Ingred_Scamp_Skin_01.nif",
+    "icon": "n\\Tx_scamp_skin_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 10,
+      "effects": [
+        "DrainMagicka",
+        "CureParalyzation",
+        "RestoreAttribute",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Personality",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_scathecraw_01",
+    "name": "Úlcera",
+    "script": "",
+    "mesh": "n\\Ingred_Scathecraw_01.nif",
+    "icon": "n\\Tx_scathecraw_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 2,
+      "effects": [
+        "DrainAttribute",
+        "CurePoison",
+        "DrainHealth",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Willpower"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_scrap_metal_01",
+    "name": "Chatarra Metálica",
+    "script": "",
+    "mesh": "n\\Ingred_Scrap_Metal_01.nif",
+    "icon": "n\\Tx_scrapmetal_01.tga",
+    "data": {
+      "weight": 10.0,
+      "value": 20,
+      "effects": [
+        "DrainHealth",
+        "LightningShield",
+        "ResistShock",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Intelligence"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_scrib_jelly_01",
+    "name": "Jalea de Scrib",
+    "script": "",
+    "mesh": "n\\Ingred_Scrib_Jelly_01.nif",
+    "icon": "n\\Tx_scrib_jelly_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 10,
+      "effects": [
+        "FortifyAttribute",
+        "CurePoison",
+        "CureBlightDisease",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Willpower",
+        "Strength",
+        "Strength",
+        "Willpower"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_scrib_jelly_02",
+    "name": "Lodo de Meteoro",
+    "script": "",
+    "mesh": "n\\Ingred_Scrib_Jelly_01.nif",
+    "icon": "n\\Tx_scrib_jelly_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 10,
+      "effects": [
+        "FortifyAttribute",
+        "CurePoison",
+        "CureBlightDisease",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "None",
+        "None",
+        "Block"
+      ],
+      "attributes": [
+        "Willpower",
+        "None",
+        "None",
+        "Willpower"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_scrib_jerky_01",
+    "name": "Cecina de Scrib",
+    "script": "",
+    "mesh": "n\\Ingred_Scrib_Jerky_01.nif",
+    "icon": "n\\Tx_scrib_jerky_01.tga",
+    "data": {
+      "weight": 0.2,
+      "value": 5,
+      "effects": [
+        "RestoreFatigue",
+        "FortifyFatigue",
+        "Burden",
+        "SwiftSwim"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_scuttle_01",
+    "name": "Barrena",
+    "script": "",
+    "mesh": "n\\Ingred_Scuttle_01.nif",
+    "icon": "n\\Tx_scuttle_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 10,
+      "effects": [
+        "RestoreFatigue",
+        "FortifyFatigue",
+        "Feather",
+        "Telekinesis"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_shalk_resin_01",
+    "name": "Resina de Shalk",
+    "script": "",
+    "mesh": "n\\Ingred_Shalk_Resin_01.nif",
+    "icon": "n\\Tx_shalk_resin_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 50,
+      "effects": [
+        "DrainFatigue",
+        "FortifyHealth",
+        "DrainAttribute",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Personality",
+        "Speed"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_sload_soap_01",
+    "name": "Jabón Sload",
+    "script": "",
+    "mesh": "n\\Ingred_Sload_Soap_01.nif",
+    "icon": "n\\Tx_sload_soap_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 50,
+      "effects": [
+        "DrainAttribute",
+        "FortifyAttribute",
+        "FireShield",
+        "RestoreAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Personality",
+        "Agility",
+        "Strength",
+        "Agility"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_stoneflower_petals_01",
+    "name": "Pétalos de Flor de Piedra",
+    "script": "",
+    "mesh": "n\\Ingred_Stoneflower_01.nif",
+    "icon": "n\\Tx_stoneflower_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "RestoreAttribute",
+        "FortifyMagicka",
+        "DrainAttribute",
+        "FortifyAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Luck",
+        "Personality"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_trama_root_01",
+    "name": "Raíz de Trama",
+    "script": "",
+    "mesh": "n\\Ingred_Trama_Root_01.nif",
+    "icon": "n\\Tx_trama_root_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 10,
+      "effects": [
+        "RestoreAttribute",
+        "Levitate",
+        "DrainMagicka",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Willpower",
+        "Strength",
+        "Strength",
+        "Speed"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_treated_bittergreen_uniq",
+    "name": "Pétalos de Verdeamarga Tratados",
+    "script": "",
+    "mesh": "n\\Ingred_Bittergreen_01.nif",
+    "icon": "n\\Tx_bittergreen_petal_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 10,
+      "effects": [
+        "RestoreAttribute",
+        "DrainMagicka",
+        "DrainAttribute",
+        "Invisibility"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Intelligence",
+        "Strength",
+        "Endurance",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_vampire_dust_01",
+    "name": "Cenizas de Vampiro",
+    "script": "",
+    "mesh": "n\\Ingred_Vampire_Dust_01.nif",
+    "icon": "n\\Tx_vampire_dust_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 500,
+      "effects": [
+        "FortifyHealth",
+        "FortifyAttribute",
+        "SpellAbsorption",
+        "Vampirism"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Personality"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_void_salts_01",
+    "name": "Sales Vacuas",
+    "script": "",
+    "mesh": "n\\Ingred_Void_Salts_01.nif",
+    "icon": "n\\Tx_void_salts_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 100,
+      "effects": [
+        "RestoreMagicka",
+        "SpellAbsorption",
+        "Paralyze",
+        "DrainAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Strength",
+        "Strength",
+        "Strength",
+        "Endurance"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_wickwheat_01",
+    "name": "Maíz torcido",
+    "script": "",
+    "mesh": "n\\Ingred_Whickwheat_01.nif",
+    "icon": "n\\Tx_whickwheat_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "effects": [
+        "RestoreHealth",
+        "FortifyAttribute",
+        "Paralyze",
+        "DamageAttribute"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Agility",
+        "Willpower",
+        "Strength",
+        "Intelligence"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "ingred_willow_anther_01",
+    "name": "Antera de Sauce",
+    "script": "",
+    "mesh": "n\\Ingred_Willow_Anther_01.nif",
+    "icon": "n\\Tx_willow_anther_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 10,
+      "effects": [
+        "DrainAttribute",
+        "FrostShield",
+        "CureCommonDisease",
+        "CureParalyzation"
+      ],
+      "skills": [
+        "Block",
+        "Block",
+        "Block",
+        "Block"
+      ],
+      "attributes": [
+        "Personality",
+        "Strength",
+        "Strength",
+        "Strength"
+      ]
+    }
+  },
+  {
+    "type": "Ingredient",
+    "flags": "",
+    "id": "poison_goop00",
+    "name": "Ponzoña",
+    "script": "",
+    "mesh": "n\\Ingred_Corprus_weeping_01.NIF",
+    "icon": "n\\Tx_corprus_weep_01.tga",
+    "data": {
+      "weight": 0.1,
+      "value": 0,
+      "effects": [
+        "WeaknessToPoison",
+        "DamageHealth",
+        "DamageFatigue",
+        "Poison"
+      ],
+      "skills": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      "attributes": [
+        "None",
+        "None",
+        "None",
+        "None"
+      ]
+    }
+  }
+]

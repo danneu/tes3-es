@@ -1,0 +1,2199 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Gnisis, Cabaña de Abelmawia",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3096653,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        65,
+        65,
+        65,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        77,
+        64,
+        47,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 67363,
+        "id": "hetman abelmawia",
+        "temporary": false,
+        "translation": [
+          35.59262,
+          245.17249,
+          -255.66745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67364,
+        "id": "in_redoran_hut_door_01",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -87658.56,
+            92783.65,
+            1102.099
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.3561945
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67365,
+        "id": "light_de_paper_lantern_01",
+        "temporary": true,
+        "translation": [
+          -234.04192,
+          317.3538,
+          -113.84738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67366,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -287.87738,
+          275.28314,
+          -204.5291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0125856
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67367,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -177.1971,
+          444.2916,
+          -193.85548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67368,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -294.65082,
+          314.27032,
+          -203.90408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67369,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -149.65909,
+          450.93945,
+          -194.45068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67370,
+        "id": "misc_de_muck_shovel_01",
+        "temporary": true,
+        "translation": [
+          273.38617,
+          -150.4535,
+          -218.25546
+        ],
+        "rotation": [
+          0.0,
+          0.7330383,
+          3.9828413
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67371,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -289.8631,
+          162.24275,
+          -191.63855
+        ],
+        "rotation": [
+          0.7250005,
+          6.1331854,
+          0.57499987
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67372,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          -264.36588,
+          188.25536,
+          -193.12227
+        ],
+        "rotation": [
+          0.52500004,
+          0.0,
+          2.8
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67373,
+        "id": "misc_de_bowl_white_01",
+        "temporary": true,
+        "translation": [
+          -29.281675,
+          510.96924,
+          -207.26466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.86,
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67374,
+        "id": "active_de_p_bed_04",
+        "temporary": true,
+        "translation": [
+          166.60767,
+          410.54486,
+          -224.2786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999654
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67375,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          -258.58984,
+          241.1013,
+          -196.80376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67376,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -60.94625,
+          4.8924932,
+          -194.27638
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083185
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67377,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -13.059046,
+          26.454134,
+          -196.15224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67378,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          44.0251,
+          9.090331,
+          -194.53235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67379,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          286.9267,
+          199.07347,
+          -150.68042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67380,
+        "id": "misc_de_pot_mottled_01",
+        "temporary": true,
+        "translation": [
+          285.20425,
+          220.22403,
+          -150.68231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67381,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          301.49988,
+          231.99245,
+          -151.62172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67382,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          287.03726,
+          262.1908,
+          -145.45688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67383,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          297.6466,
+          261.02225,
+          -145.45688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67384,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          303.3901,
+          250.1289,
+          -145.45688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67385,
+        "id": "misc_de_goblet_06",
+        "temporary": true,
+        "translation": [
+          289.87234,
+          249.9374,
+          -145.45688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67386,
+        "id": "misc_com_redware_bowl_01",
+        "temporary": true,
+        "translation": [
+          25.11547,
+          173.32979,
+          -202.41573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67387,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          45.788094,
+          157.62239,
+          -200.145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67388,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -252.88019,
+          299.8945,
+          -201.9299
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831858
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67389,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -253.88382,
+          279.1042,
+          -202.60172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831864
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67390,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -250.19067,
+          282.6183,
+          -202.35153
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831858
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67391,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          292.19693,
+          297.1677,
+          -148.605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3002703
+        ],
+        "scale": 0.90000004,
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67392,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -265.32028,
+          -93.92975,
+          -118.36551
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6500001
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67393,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -203.24463,
+          -110.81684,
+          -234.00972
+        ],
+        "rotation": [
+          6.1837015,
+          0.0,
+          1.9006635
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67394,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -232.60153,
+          -22.287685,
+          -230.85675
+        ],
+        "rotation": [
+          1.5707964,
+          0.6831884,
+          4.612388
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67395,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -232.05179,
+          -77.98498,
+          -227.88956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999997
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67396,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -202.2572,
+          -58.755337,
+          -244.50766
+        ],
+        "rotation": [
+          1.5707964,
+          3.9831877,
+          4.712388
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67397,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -256.63312,
+          31.016273,
+          -236.01208
+        ],
+        "rotation": [
+          0.20000002,
+          0.3,
+          1.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67398,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          225.491,
+          376.446,
+          -198.364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "scale": 1.1600001,
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67399,
+        "id": "in_redoran_hut_jamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67400,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -295.4595,
+          249.16837,
+          -37.10097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67401,
+        "id": "furn_de_roped_pole_01",
+        "temporary": true,
+        "translation": [
+          -208.16373,
+          396.67786,
+          -32.886543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67402,
+        "id": "furn_de_rope1_01",
+        "temporary": true,
+        "translation": [
+          -240.22911,
+          314.39743,
+          -53.657265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67403,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -279.58978,
+          182.20691,
+          -197.61775
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67404,
+        "id": "furn_de_cushion_square_06",
+        "temporary": true,
+        "translation": [
+          -25.937595,
+          410.69995,
+          -256.167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.30019662
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67405,
+        "id": "in_redoran_hut_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67406,
+        "id": "furn_redoran_hearth_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67407,
+        "id": "furn_redoran_shelf1_01",
+        "temporary": true,
+        "translation": [
+          316.37473,
+          237.58783,
+          -158.94751
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.168584
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67408,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          -296.812,
+          138.856,
+          -239.15337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67409,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -159.47464,
+          442.63913,
+          -224.93654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67410,
+        "id": "furn_de_p_table_04",
+        "temporary": true,
+        "translation": [
+          -283.16553,
+          242.16891,
+          -236.25157
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67411,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          263.69116,
+          295.92563,
+          -236.27617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67412,
+        "id": "furn_de_p_bench_03",
+        "temporary": true,
+        "translation": [
+          309.31918,
+          -62.21657,
+          -233.2611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831847
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67413,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          -269.9508,
+          345.33255,
+          -239.15337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67414,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          0.9086627,
+          -134.07576,
+          -259.044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581873
+        ],
+        "scale": 1.4200001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67415,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          -35.76304,
+          -35.224297,
+          -238.73355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7249997
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67416,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          488.9693,
+          -254.19241,
+          -172.45627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67417,
+        "id": "p_restore_health_b",
+        "temporary": true,
+        "translation": [
+          307.117,
+          173.042,
+          -137.249
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67418,
+        "id": "de_p_chest_02_pos3",
+        "temporary": true,
+        "translation": [
+          316.391,
+          256.004,
+          -238.512
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.399754
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67419,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          330.7172,
+          179.88757,
+          -227.49435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67420,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          325.83282,
+          180.1178,
+          -249.04121
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4831867
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67421,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          332.07678,
+          180.40659,
+          -238.63397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67422,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          206.06248,
+          -237.2747,
+          -206.79027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000003
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67423,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          178.55632,
+          -281.259,
+          -211.84892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67424,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          134.19402,
+          -315.16498,
+          -206.79028
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67425,
+        "id": "com_sack_03_chpfood5",
+        "temporary": true,
+        "translation": [
+          98.516045,
+          -297.86673,
+          -221.69205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ],
+        "scale": 1.23,
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67426,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          164.55063,
+          -249.55525,
+          -238.30487
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.31681317
+        ],
+        "scale": 0.76000005,
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67427,
+        "id": "light_de_lamp_02",
+        "temporary": true,
+        "translation": [
+          222.51286,
+          -159.21153,
+          -124.326706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67428,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          -192.69157,
+          -195.11177,
+          -124.3267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67429,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -31.89308,
+          18.720152,
+          -178.04149
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67430,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          135.95831,
+          -272.05884,
+          -231.46811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67431,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          176.7115,
+          -197.44913,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.76000005,
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67432,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          195.47296,
+          -199.61328,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67433,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          188.78198,
+          -212.32732,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.88000005,
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67434,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -267.823,
+          -76.18,
+          -180.304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2007865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67435,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -237.24274,
+          -16.065868,
+          -249.23071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67436,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -270.6625,
+          -62.319256,
+          -249.45541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67437,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          -281.813,
+          -23.783,
+          -168.555
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67438,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -264.11526,
+          -52.468277,
+          -169.43283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67439,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -282.15,
+          -53.877,
+          -169.45435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67440,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -272.74005,
+          -65.28244,
+          -169.74173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000003
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67441,
+        "id": "light_de_lamp_02",
+        "temporary": true,
+        "translation": [
+          280.9623,
+          355.06183,
+          -124.326706
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67442,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -292.25662,
+          184.63216,
+          -196.09636
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67443,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -261.36557,
+          168.15001,
+          -193.26482
+        ],
+        "rotation": [
+          0.75000024,
+          5.8831854,
+          6.124999
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67444,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          -276.86874,
+          176.1446,
+          -195.26364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67445,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -281.67093,
+          200.5236,
+          -194.03687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7249997
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67446,
+        "id": "misc_com_bottle_13",
+        "temporary": true,
+        "translation": [
+          -249.09302,
+          -139.4196,
+          -154.06128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67447,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          -259.5591,
+          -125.717354,
+          -153.86722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67448,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -264.37564,
+          -111.643425,
+          -152.9735
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67449,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -245.4706,
+          -109.375015,
+          -153.98402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3750001
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67450,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -258.8949,
+          -81.61358,
+          -152.79057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.575
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67451,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -259.03012,
+          -99.80312,
+          -152.79057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67452,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          -269.002,
+          -95.28763,
+          -152.79057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.575
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67453,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -256.89847,
+          -128.92084,
+          -214.7033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.433185
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67454,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -233.65872,
+          -144.27736,
+          -214.7033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67455,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -251.85542,
+          -143.85645,
+          -214.7033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67456,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -242.33855,
+          -133.06271,
+          -214.7033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.433185
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67457,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -281.35434,
+          -68.76097,
+          -214.22345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67458,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -267.37103,
+          -111.33059,
+          -213.02388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67459,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -257.29025,
+          -83.64356,
+          -213.15283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67460,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -281.44662,
+          -34.816296,
+          -214.10077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67461,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -268.91165,
+          -66.54256,
+          -237.6801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67462,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -287.88687,
+          -26.280937,
+          -118.36551
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67463,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          14.290625,
+          13.171134,
+          -195.8366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67464,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          -218.17448,
+          220.7149,
+          -239.15337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67465,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          -44.10298,
+          -44.925694,
+          -229.46992
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67466,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          58.72665,
+          -29.333513,
+          -238.73355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4081855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67467,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          54.465782,
+          459.20654,
+          -238.20816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67468,
+        "id": "misc_rollingpin_01",
+        "temporary": true,
+        "translation": [
+          15.318654,
+          511.54803,
+          -212.3776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "scale": 1.8000001,
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67469,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          47.462296,
+          525.01184,
+          -214.66997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 2.0,
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67470,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          -31.905373,
+          521.8817,
+          -204.40234
+        ],
+        "rotation": [
+          5.083187,
+          0.3,
+          0.7
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67471,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -32.872158,
+          509.88156,
+          -210.66336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831855
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67472,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          51.7793,
+          529.0435,
+          -210.73984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.1000004
+        ],
+        "scale": 1.12,
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67473,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          46.398228,
+          516.9,
+          -210.73984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67474,
+        "id": "pot_01",
+        "temporary": true,
+        "translation": [
+          0.7517224,
+          103.14814,
+          -173.53658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831873
+        ],
+        "scale": 1.11,
+        "owner": "hetman abelmawia",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 67475,
+        "id": "furn_hook_01",
+        "temporary": true,
+        "translation": [
+          2.278285,
+          99.61808,
+          -144.19621
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1000004
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Gnisis, Cabaña de Abelmawia",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 256,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -106,
+          -140,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -163,
+          -1,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          13,
+          -298,
+          -252
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -140,
+          305,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          181,
+          -68,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          188,
+          220,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -28,
+          383,
+          -242
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYfQEA6BIAAAABAAAAAgAAAAQAAwAEBQAAAAYCAwYFAAAABwAgy1T5ZmYG8vuZBRjYAJQ="
+  }
+]

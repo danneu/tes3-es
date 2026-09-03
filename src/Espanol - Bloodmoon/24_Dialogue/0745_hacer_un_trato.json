@@ -1,0 +1,199 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "hacer un trato",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "232621290837805983",
+    "prev_id": "",
+    "next_id": "1145411048235055519",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gualtierus spurius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Pensaba que Lusius te daría mejor consejo. Lo siento. No puedo permitir que arruines mis planes. Tendrás que matarme a mi y al resto de mis amigos. Si dejas a uno, él continuará. Ahora es tiempo de que mueras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal BM_Smugglers 95\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1145411048235055519",
+    "prev_id": "232621290837805983",
+    "next_id": "1633412874322069379",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gualtierus spurius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Suena bien. No te arrepentirás. Me iré tan pronto como sea posible. Toma esto. Lo encontré mientras viajaba por la isla. Le pedí a un amigo mío que lanzara un pequeño encantamiento sobre él. Y, oye, coge lo que quieras de este escondite. Nuestro secreto... queda entre tú y yo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal BM_Smugglers 93\r\nset fightmod to 1\r\nPlayer->AddItem \"BM nordic silver axe_spurius\" 1\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1633412874322069379",
+    "prev_id": "1145411048235055519",
+    "next_id": "264973265616113876",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gualtierus spurius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, tú me dejas marchar, y nadie volverá a verme nunca. Las armas se quedan aquí. Y yo te doy esta hacha. Creo que es muy valiosa. ¿Qué te parece, %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": "Choice \"Puedes irte. No vuelvas.\" 1 \"No puedo permitir que lo hagas.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "264973265616113876",
+    "prev_id": "1633412874322069379",
+    "next_id": "19620303641004023165",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gualtierus spurius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me marcharé de la isla. Dejaré las armas aquí. Déjame marchar tranquilamente y no causes ningún problema con Carius, y me largaré para siempre. Y, mira, te daré esta bonita hacha como regalo si no abres la boca. Carius nunca me echará en falta, y yo simplemente desapareceré. Pregunta a Lusius sobre esto. Seguro que te dará un buen consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal BM_Smugglers 90\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19620303641004023165",
+    "prev_id": "264973265616113876",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Interesante. Bueno, supongo que podrías dejarlo marchar. Conozco a Spurius, y aunque no era el mejor soldado, tampoco era el peor. Sé que tiene una familia que alimentar. Aún así, ha robado material de la legión, y ese delito se castiga con la muerte. Me temo que la decisión es tuya, mi amigo. Decidas lo que decidas, te apoyaré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

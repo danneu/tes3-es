@@ -1,0 +1,8891 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Biblioteca de Vivec",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1255228,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        67,
+        61,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        77,
+        51,
+        26,
+        0
+      ],
+      "fog_color": [
+        60,
+        39,
+        19,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 8559,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          446.6719,
+          483.9841,
+          -89.61108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8560,
+        "id": "balver sarethan",
+        "temporary": false,
+        "translation": [
+          -288.5206,
+          113.15794,
+          -98.755486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8561,
+        "id": "velms sadryon",
+        "temporary": false,
+        "translation": [
+          268.16235,
+          65.10806,
+          -100.30612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8562,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          -439.93018,
+          455.23828,
+          -69.716194
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8563,
+        "id": "mehra milo",
+        "temporary": false,
+        "translation": [
+          -3.2470434,
+          489.2078,
+          -94.51062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8564,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -576.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            4742.879,
+            4031.1155,
+            13013.464
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Sala de la Sabiduría"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8565,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          448.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            5770.4204,
+            4025.5437,
+            13031.393
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Sala de la Sabiduría"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8566,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          192.0,
+          640.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            5493.8896,
+            5052.7812,
+            13011.397
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Sala de la Sabiduría"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8567,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -320.0,
+          640.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            4990.4175,
+            5055.1416,
+            13013.863
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Sala de la Sabiduría"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8568,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            5247.5703,
+            4026.9048,
+            13017.041
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Sala de la Sabiduría"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8569,
+        "id": "bk_progressoftruth",
+        "temporary": true,
+        "translation": [
+          -363.93814,
+          254.81964,
+          22.008892
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8570,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -514.97015,
+          252.04141,
+          -81.56651
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8571,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -515.16156,
+          258.3242,
+          17.761335
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8572,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          -397.818,
+          259.462,
+          -35.029
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8573,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -370.67834,
+          255.1886,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8574,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -363.559,
+          259.58514,
+          -33.52946
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8575,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -526.41394,
+          256.65408,
+          15.390905
+        ],
+        "rotation": [
+          4.7683716e-07,
+          5.012389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8576,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -382.60654,
+          255.76013,
+          -33.52944
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8577,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -420.46515,
+          266.15366,
+          7.261865
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8578,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -376.73572,
+          257.37775,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8579,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -322.96918,
+          -64.11409,
+          -49.028942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8580,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -322.96918,
+          -64.11409,
+          -43.028942
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8581,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -322.07657,
+          -61.826553,
+          -37.019096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8582,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -444.70056,
+          261.61487,
+          16.761366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8583,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -450.67926,
+          259.90643,
+          16.761366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8584,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -508.95218,
+          261.07977,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8585,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -450.77997,
+          255.35068,
+          -34.55792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8586,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -478.25217,
+          258.22385,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8587,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -484.228,
+          262.34656,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8588,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -490.43677,
+          259.8636,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8589,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -496.6869,
+          260.11426,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8590,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -502.76154,
+          259.38934,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8591,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -319.9562,
+          -62.282497,
+          -31.00857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4707959
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8592,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -410.2199,
+          260.17072,
+          -35.029465
+        ],
+        "rotation": [
+          4.7683716e-07,
+          4.7123895,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8593,
+        "id": "bk_BiographyBarenziah1",
+        "temporary": true,
+        "translation": [
+          -519.10364,
+          259.8924,
+          -32.529488
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8594,
+        "id": "bk_BiographyBarenziah1",
+        "temporary": true,
+        "translation": [
+          -531.71454,
+          258.1437,
+          -32.529488
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8595,
+        "id": "bk_BiographyBarenziah1",
+        "temporary": true,
+        "translation": [
+          -525.4247,
+          258.08078,
+          -32.529472
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8596,
+        "id": "bk_BiographyBarenziah2",
+        "temporary": true,
+        "translation": [
+          -500.5698,
+          256.0283,
+          -32.529472
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8597,
+        "id": "bk_BiographyBarenziah2",
+        "temporary": true,
+        "translation": [
+          -512.9814,
+          255.53749,
+          -32.529472
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8598,
+        "id": "bk_BiographyBarenziah2",
+        "temporary": true,
+        "translation": [
+          -506.80582,
+          256.09354,
+          -32.529472
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8599,
+        "id": "bk_BiographyBarenziah3",
+        "temporary": true,
+        "translation": [
+          -482.33224,
+          258.55502,
+          -32.529488
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8600,
+        "id": "bk_BiographyBarenziah3",
+        "temporary": true,
+        "translation": [
+          -494.391,
+          258.04575,
+          -32.529472
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8601,
+        "id": "bk_BiographyBarenziah3",
+        "temporary": true,
+        "translation": [
+          -488.66965,
+          257.3524,
+          -32.529472
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8602,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -455.12268,
+          256.07852,
+          -40.566914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8603,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -397.2107,
+          258.1377,
+          -88.5934
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5123887
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8604,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -472.2736,
+          260.1739,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8605,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -404.1046,
+          257.20688,
+          -35.029434
+        ],
+        "rotation": [
+          4.7683716e-07,
+          4.7123895,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8606,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -428.56995,
+          258.01102,
+          -35.029434
+        ],
+        "rotation": [
+          4.7683716e-07,
+          4.7123895,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8607,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -422.28958,
+          255.95895,
+          -35.029434
+        ],
+        "rotation": [
+          4.7683716e-07,
+          4.7123895,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8608,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -416.28708,
+          258.16055,
+          -35.029434
+        ],
+        "rotation": [
+          4.7683716e-07,
+          4.7123895,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8609,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          -391.6868,
+          259.52252,
+          -35.029465
+        ],
+        "rotation": [
+          4.7683716e-07,
+          4.7123895,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8610,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          -480.92657,
+          252.03435,
+          -82.600914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883185
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8611,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          -477.30927,
+          248.5872,
+          -97.06172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8612,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -455.15005,
+          258.3981,
+          -49.024654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8613,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          -393.21075,
+          258.41815,
+          -97.06172
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8614,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -466.22787,
+          260.29688,
+          16.761366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8615,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -533.10583,
+          255.57228,
+          -81.56651
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8616,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -527.3793,
+          253.82755,
+          -81.56651
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8617,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          -520.96014,
+          256.06485,
+          -81.56651
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8618,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          -484.3791,
+          251.79228,
+          -91.05801
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831853
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8619,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -395.0844,
+          261.15063,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8620,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -420.1201,
+          260.40854,
+          1.2618656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8621,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          126.90357,
+          1811.8082,
+          22.008907
+        ],
+        "rotation": [
+          4.7123876,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8622,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          126.927956,
+          1739.2736,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8623,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          360.7474,
+          1758.2722,
+          14.361435
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8624,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          369.07907,
+          1665.4633,
+          -35.929417
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8625,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          369.4211,
+          1721.4021,
+          17.761374
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8626,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          366.7123,
+          1783.2094,
+          14.361443
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8627,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          366.08945,
+          1808.4083,
+          14.361443
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8628,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          368.056,
+          1802.0807,
+          14.361443
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8629,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          367.1207,
+          1795.6713,
+          14.361443
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8630,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          368.51907,
+          1789.2344,
+          14.361443
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8631,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          361.66666,
+          1777.0278,
+          14.361435
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8632,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          360.2836,
+          1770.6887,
+          14.361435
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8633,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          362.44235,
+          1764.6366,
+          14.361435
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8634,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          356.07614,
+          1752.128,
+          14.361435
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8635,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          368.86734,
+          1746.067,
+          17.761374
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8636,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          367.69058,
+          1739.9861,
+          17.761374
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8637,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          369.13876,
+          1733.7761,
+          17.761374
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8638,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          367.9539,
+          1727.6727,
+          17.761374
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8639,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          367.57004,
+          1640.4266,
+          -35.929417
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8640,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          369.81833,
+          1646.9581,
+          -35.929417
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8641,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          367.85428,
+          1653.2562,
+          -35.929417
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8642,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          370.0956,
+          1659.4558,
+          -35.929417
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8643,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          371.14926,
+          1703.0428,
+          -32.52944
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8644,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          370.47452,
+          1671.5214,
+          -32.52944
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8645,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          369.25204,
+          1677.9568,
+          -32.52944
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8646,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          367.9883,
+          1684.3378,
+          -32.52944
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8647,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          369.829,
+          1690.3833,
+          -32.52944
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8648,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          367.20932,
+          1696.5002,
+          -32.52944
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8649,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          371.87915,
+          1668.9723,
+          2.473257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.91,
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8650,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          128.55838,
+          1775.5394,
+          22.008907
+        ],
+        "rotation": [
+          4.7123876,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8651,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          126.305534,
+          1805.8195,
+          22.008907
+        ],
+        "rotation": [
+          4.7123876,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8652,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          127.58929,
+          1799.8295,
+          22.008907
+        ],
+        "rotation": [
+          4.7123876,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8653,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          126.632195,
+          1793.7614,
+          22.008907
+        ],
+        "rotation": [
+          4.7123876,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8654,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          128.23274,
+          1787.7233,
+          22.008907
+        ],
+        "rotation": [
+          4.7123876,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8655,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          127.59256,
+          1781.6001,
+          22.008907
+        ],
+        "rotation": [
+          4.7123876,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8656,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          125.96352,
+          1769.5104,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8657,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          128.173,
+          1763.3363,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8658,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          126.140396,
+          1757.0859,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8659,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          131.34045,
+          1750.8854,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8660,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          124.98094,
+          1745.1558,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8661,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          124.99448,
+          1703.2804,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8662,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          124.89359,
+          1733.372,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8663,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          126.60437,
+          1727.388,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8664,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          122.33185,
+          1721.5819,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8665,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          125.988,
+          1715.615,
+          22.009
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8666,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          122.73703,
+          1709.4587,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8667,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          125.37811,
+          1648.217,
+          21.299164
+        ],
+        "rotation": [
+          4.3123894,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8668,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          126.623184,
+          1697.2911,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8669,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          124.80708,
+          1691.3851,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8670,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          128.25514,
+          1685.5532,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8671,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          123.44017,
+          1679.5831,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8672,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          126.11239,
+          1673.5245,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8673,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          124.21486,
+          1667.4426,
+          22.008904
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8674,
+        "id": "bk_BrothersOfDarkness",
+        "temporary": true,
+        "translation": [
+          126.894455,
+          1788.2343,
+          -38.542416
+        ],
+        "rotation": [
+          6.2831855,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8675,
+        "id": "bk_BrothersOfDarkness",
+        "temporary": true,
+        "translation": [
+          126.894455,
+          1788.2343,
+          -49.02465
+        ],
+        "rotation": [
+          6.2831855,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8676,
+        "id": "bk_BrothersOfDarkness",
+        "temporary": true,
+        "translation": [
+          126.894455,
+          1788.2343,
+          -43.78353
+        ],
+        "rotation": [
+          6.2831855,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8677,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          126.27149,
+          1719.5183,
+          -33.52945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8678,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          126.8938,
+          1761.3832,
+          -33.52945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8679,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          126.34014,
+          1755.4397,
+          -33.52945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8680,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          128.15132,
+          1749.3589,
+          -33.52945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8681,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          127.18552,
+          1743.4741,
+          -33.52945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8682,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          128.4266,
+          1737.674,
+          -33.52945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8683,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          126.86831,
+          1731.6104,
+          -33.52945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8684,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          128.68556,
+          1725.5958,
+          -33.52945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8685,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          125.84565,
+          1644.9683,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8686,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          128.28105,
+          1713.2778,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8687,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          128.64206,
+          1707.1633,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8688,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          127.14754,
+          1701.1039,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8689,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          129.038,
+          1695.2625,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8690,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          128.6677,
+          1688.9922,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8691,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          128.2367,
+          1682.6077,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8692,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          128.46864,
+          1676.6165,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8693,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          130.7434,
+          1670.611,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8694,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          127.21376,
+          1657.7789,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8695,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          126.55029,
+          1651.5802,
+          -35.02945
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8696,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          126.20732,
+          1764.8154,
+          -83.96651
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8697,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          125.400215,
+          1813.8693,
+          -83.96651
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8698,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          124.23386,
+          1807.8424,
+          -83.96651
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8699,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          126.17711,
+          1801.5651,
+          -83.96651
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8700,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          124.751526,
+          1795.4548,
+          -83.96651
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8701,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          127.321,
+          1789.1442,
+          -83.96651
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8702,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          125.21401,
+          1782.9668,
+          -83.96651
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8703,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          127.19138,
+          1776.804,
+          -83.96651
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8704,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          125.734985,
+          1770.7651,
+          -83.96651
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8705,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          -132.235,
+          1681.043,
+          14.361
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8706,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          -131.20288,
+          1644.9369,
+          14.361399
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8707,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          -129.423,
+          1650.995,
+          14.361
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8708,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          -130.60553,
+          1656.9597,
+          14.361399
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8709,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          -130.4565,
+          1662.8713,
+          14.361399
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8710,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          -133.041,
+          1669.092,
+          14.361
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8711,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          -130.863,
+          1675.187,
+          14.361
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8712,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -129.65714,
+          1723.9863,
+          14.261398
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8713,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -128.44267,
+          1687.448,
+          14.261398
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8714,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -128.49739,
+          1693.3915,
+          14.261398
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8715,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -130.85649,
+          1699.8048,
+          14.261398
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8716,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -128.59474,
+          1705.3713,
+          14.261398
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8717,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -131.90723,
+          1711.3324,
+          14.261398
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8718,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -127.2794,
+          1717.4697,
+          14.261398
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8719,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -126.89196,
+          1811.9601,
+          14.2613945
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8720,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -127.46821,
+          1773.3623,
+          13.164661
+        ],
+        "rotation": [
+          2.1707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8721,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -127.42479,
+          1788.0548,
+          14.2613945
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8722,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -128.95003,
+          1793.8009,
+          14.2613945
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8723,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -127.571304,
+          1799.7085,
+          14.2613945
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8724,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -129.56262,
+          1805.8928,
+          14.2613945
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8725,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          -132.487,
+          1744.337,
+          1.900493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8726,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -120.136986,
+          1680.6985,
+          -35.929394
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8727,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -121.75558,
+          1643.7693,
+          -35.929394
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8728,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -120.81947,
+          1649.7937,
+          -35.929394
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8729,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -121.91162,
+          1655.9772,
+          -35.929394
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8730,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -120.50454,
+          1662.0905,
+          -35.929394
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8731,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -121.77838,
+          1668.4563,
+          -35.929394
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8732,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -118.55041,
+          1674.6525,
+          -35.929394
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8733,
+        "id": "bk_darkestdarkness",
+        "temporary": true,
+        "translation": [
+          -131.45981,
+          1675.6079,
+          -95.43344
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8734,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -123.153694,
+          1725.4379,
+          -32.52946
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8735,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -124.69168,
+          1687.0702,
+          -32.52946
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8736,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -125.540184,
+          1693.2622,
+          -32.52946
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8737,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -122.53046,
+          1699.4828,
+          -32.52946
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8738,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -125.45274,
+          1705.4781,
+          -32.52946
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8739,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -124.25711,
+          1711.2512,
+          -32.52946
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8740,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -117.65564,
+          1772.2404,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8741,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -118.86706,
+          1730.6083,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8742,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -117.70936,
+          1736.6505,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8743,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -119.07572,
+          1742.4556,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8744,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -114.55657,
+          1748.7563,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8745,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -120.13525,
+          1754.1111,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8746,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -112.991,
+          1759.842,
+          -35.929
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8747,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -116.96419,
+          1766.1965,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8748,
+        "id": "bk_fivesongsofkingwulfharth",
+        "temporary": true,
+        "translation": [
+          -125.14147,
+          1755.7074,
+          -97.06169
+        ],
+        "rotation": [
+          6.2831855,
+          6.2831855,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8749,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          -118.56803,
+          1808.9662,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8750,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          -119.403404,
+          1778.5272,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8751,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          -118.188324,
+          1784.4303,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8752,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          -119.24031,
+          1790.7902,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8753,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          -119.45355,
+          1796.9581,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8754,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          -118.712234,
+          1802.9076,
+          -35.92939
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8755,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          376.16333,
+          1806.031,
+          -35.029
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8756,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          375.2499,
+          1811.9833,
+          -35.02942
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8757,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          371.78168,
+          1775.9019,
+          -35.02942
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8758,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          375.93573,
+          1799.9954,
+          -35.02942
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8759,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          373.96445,
+          1793.964,
+          -35.02942
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8760,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          373.62204,
+          1787.7927,
+          -35.02942
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8761,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          372.8267,
+          1781.8401,
+          -35.02942
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8762,
+        "id": "bk_HouseOfTroubles_o",
+        "temporary": true,
+        "translation": [
+          -344.53668,
+          1651.2375,
+          -66.54741
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8763,
+        "id": "bk_BookDawnAndDusk",
+        "temporary": true,
+        "translation": [
+          -384.51102,
+          1745.5978,
+          -66.36091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8764,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -320.604,
+          -64.558,
+          22.009
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8765,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -339.33984,
+          -61.049675,
+          22.008911
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8766,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -332.9206,
+          -61.328197,
+          22.008911
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8767,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -326.8781,
+          -61.881577,
+          22.008911
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8768,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -314.40897,
+          -63.22849,
+          22.008911
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8769,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -295.6754,
+          -50.707474,
+          14.361422
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8770,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -307.77115,
+          -49.761646,
+          14.361422
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8771,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -301.52112,
+          -51.61844,
+          14.361422
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8772,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -270.83704,
+          -60.379646,
+          22.008911
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8773,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -276.8784,
+          -62.26192,
+          22.008911
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8774,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -283.1807,
+          -60.971428,
+          22.008911
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8775,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -289.8121,
+          -61.007492,
+          22.008911
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8776,
+        "id": "bookskill_speechcraft5",
+        "temporary": true,
+        "translation": [
+          -264.90054,
+          -63.846615,
+          15.261385
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8777,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -181.81702,
+          -65.602425,
+          16.173584
+        ],
+        "rotation": [
+          0.0,
+          0.9853982,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8778,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -223.82208,
+          -59.75145,
+          17.761354
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8779,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -217.95622,
+          -58.233486,
+          17.761354
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8780,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -211.56952,
+          -58.4789,
+          17.761354
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8781,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -205.16208,
+          -61.669533,
+          17.761354
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8782,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -198.83713,
+          -58.31345,
+          17.761354
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8783,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -267.16092,
+          -61.937935,
+          -43.016716
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999998
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8784,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -262.92102,
+          -60.128826,
+          -49.024647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999998
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8785,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -370.0048,
+          259.98035,
+          -33.52946
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8786,
+        "id": "bk_AncestorsAndTheDunmer",
+        "temporary": true,
+        "translation": [
+          -376.16074,
+          255.36491,
+          -33.52944
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8787,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -383.37146,
+          256.37576,
+          15.261
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8788,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -389.55267,
+          258.83435,
+          15.261366
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.7123895
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8789,
+        "id": "bk_RealBarenziah1",
+        "temporary": true,
+        "translation": [
+          394.50873,
+          254.37106,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8790,
+        "id": "bk_RealBarenziah1",
+        "temporary": true,
+        "translation": [
+          364.2313,
+          254.33798,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8791,
+        "id": "bk_RealBarenziah1",
+        "temporary": true,
+        "translation": [
+          370.3209,
+          256.16653,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8792,
+        "id": "bk_RealBarenziah1",
+        "temporary": true,
+        "translation": [
+          376.29913,
+          254.79964,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8793,
+        "id": "bk_RealBarenziah1",
+        "temporary": true,
+        "translation": [
+          382.41458,
+          256.63336,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8794,
+        "id": "bk_RealBarenziah1",
+        "temporary": true,
+        "translation": [
+          388.32767,
+          256.09647,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8795,
+        "id": "bk_realbarenziah2",
+        "temporary": true,
+        "translation": [
+          430.73264,
+          255.66965,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8796,
+        "id": "bk_realbarenziah2",
+        "temporary": true,
+        "translation": [
+          400.541,
+          255.852,
+          22.009
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8797,
+        "id": "bk_realbarenziah2",
+        "temporary": true,
+        "translation": [
+          406.867,
+          254.80107,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8798,
+        "id": "bk_realbarenziah2",
+        "temporary": true,
+        "translation": [
+          412.9644,
+          257.0379,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8799,
+        "id": "bk_realbarenziah2",
+        "temporary": true,
+        "translation": [
+          418.88226,
+          255.42076,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8800,
+        "id": "bk_realbarenziah2",
+        "temporary": true,
+        "translation": [
+          424.88718,
+          256.1318,
+          22.0089
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8801,
+        "id": "bk_realbarenziah3",
+        "temporary": true,
+        "translation": [
+          386.22916,
+          255.60674,
+          -37.02465
+        ],
+        "rotation": [
+          0.0,
+          6.2831855,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8802,
+        "id": "bk_realbarenziah3",
+        "temporary": true,
+        "translation": [
+          386.22916,
+          255.60674,
+          -49.02465
+        ],
+        "rotation": [
+          0.0,
+          6.2831855,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8803,
+        "id": "bk_realbarenziah3",
+        "temporary": true,
+        "translation": [
+          386.22916,
+          255.60674,
+          -43.02465
+        ],
+        "rotation": [
+          0.0,
+          6.2831855,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8804,
+        "id": "bk_realbarenziah4",
+        "temporary": true,
+        "translation": [
+          436.45148,
+          254.30887,
+          -38.546738
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8805,
+        "id": "bk_realbarenziah4",
+        "temporary": true,
+        "translation": [
+          436.45148,
+          254.30887,
+          -49.02897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8806,
+        "id": "bk_realbarenziah4",
+        "temporary": true,
+        "translation": [
+          436.45148,
+          254.30887,
+          -43.787853
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8807,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          467.31244,
+          256.66003,
+          16.761374
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8808,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          436.74286,
+          256.79587,
+          16.761374
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8809,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          442.694,
+          256.677,
+          16.761
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8810,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          449.3666,
+          257.8557,
+          16.761374
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8811,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          455.33347,
+          256.40512,
+          16.761374
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8812,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          461.3638,
+          258.2812,
+          16.761374
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8813,
+        "id": "bk_MixedUnitTactics",
+        "temporary": true,
+        "translation": [
+          515.0551,
+          250.19055,
+          11.768822
+        ],
+        "rotation": [
+          0.0,
+          5.4977875,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8814,
+        "id": "bk_MixedUnitTactics",
+        "temporary": true,
+        "translation": [
+          474.14395,
+          250.31172,
+          14.36141
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8815,
+        "id": "bk_MixedUnitTactics",
+        "temporary": true,
+        "translation": [
+          479.9969,
+          249.6665,
+          14.36141
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8816,
+        "id": "bk_MixedUnitTactics",
+        "temporary": true,
+        "translation": [
+          485.95828,
+          250.77939,
+          14.36141
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8817,
+        "id": "bk_MixedUnitTactics",
+        "temporary": true,
+        "translation": [
+          492.04123,
+          248.63579,
+          14.36141
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8818,
+        "id": "bk_MixedUnitTactics",
+        "temporary": true,
+        "translation": [
+          498.45694,
+          251.23714,
+          14.36141
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8819,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          483.223,
+          252.491,
+          -33.529
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8820,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          463.63638,
+          254.35394,
+          -33.52945
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8821,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          470.5263,
+          252.73755,
+          -33.52945
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8822,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          477.05417,
+          254.00398,
+          -33.52945
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8823,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          489.62436,
+          253.05989,
+          -33.52945
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8824,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8825,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8826,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8827,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8828,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8829,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8830,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8831,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8832,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8833,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8834,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8835,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8836,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8837,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8838,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          512.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8839,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          512.0,
+          768.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8840,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8841,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8842,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          0.0,
+          768.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8843,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          768.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8844,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1024.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8845,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8846,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8847,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8848,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8849,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8850,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1536.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8851,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          1536.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8852,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1536.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8853,
+        "id": "in_v_s_int_center_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          1536.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8854,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1536.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8855,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          1792.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8856,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          1792.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8857,
+        "id": "in_v_s_int_wall_03",
+        "temporary": true,
+        "translation": [
+          128.0,
+          1792.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8858,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1792.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8859,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8860,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8861,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          640.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8862,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8863,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          640.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8864,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8865,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          384.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8866,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8867,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8868,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8869,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1280.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8870,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          1728.0,
+          -47.63183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8871,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          128.0,
+          1728.0,
+          -47.631847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8872,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          371.5982,
+          1728.0,
+          -47.63182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8873,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -448.0,
+          256.0,
+          -47.63185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8874,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -64.0,
+          -47.63184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8875,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          448.0,
+          256.0,
+          -47.63185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8876,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -55.53259,
+          -47.631836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8877,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          544.0,
+          352.0,
+          -84.408844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8878,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -178.1319,
+          194.29887,
+          -81.328064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8879,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -544.0,
+          352.0,
+          -84.40886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8880,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          209.76256,
+          179.55066,
+          -83.47524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9561945
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8881,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          159.99997,
+          1216.0032,
+          -84.408875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8882,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          208.82114,
+          328.6218,
+          -81.91844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8883,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -188.07373,
+          332.5277,
+          -83.000946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.997788
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8884,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -160.54521,
+          1218.1545,
+          -84.40885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8885,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          295.99103,
+          1220.6206,
+          -105.78246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8886,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -295.14432,
+          1698.3427,
+          -105.60254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8887,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          576.8046,
+          1713.2998,
+          -105.78247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8888,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -285.62146,
+          1222.8027,
+          -105.78247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8889,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          896.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8890,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          0.0,
+          885.1399,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8891,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          512.0,
+          896.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8892,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          299.88318,
+          1724.6217,
+          -131.02368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8893,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          1117.9551,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8894,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          669.9555,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8895,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          893.9554,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8896,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          608.0,
+          867.6815,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8897,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          608.0,
+          643.68164,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8898,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          608.0,
+          1091.6814,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8899,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          0.0,
+          1888.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8900,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          608.0,
+          204.6429,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8901,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          448.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8902,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -253.83237,
+          -94.62242,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8903,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          223.32506,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8904,
+        "id": "furn_de_r_table_07",
+        "temporary": true,
+        "translation": [
+          -367.4779,
+          1709.9661,
+          -98.82553
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8905,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -570.8939,
+          1718.1869,
+          -105.60254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8906,
+        "id": "furn_de_r_bench_01",
+        "temporary": true,
+        "translation": [
+          -442.5635,
+          1705.0547,
+          -105.60254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8907,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          252.29523,
+          927.56464,
+          28.529755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8908,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -450.84464,
+          247.10695,
+          -131.38396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8909,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -264.08414,
+          1729.182,
+          -131.02368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8910,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -566.7048,
+          102.4131,
+          0.35899806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8911,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -184.6184,
+          267.43716,
+          2.7841218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081835
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8912,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          554.5182,
+          93.77449,
+          0.35899806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8913,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          307.73956,
+          1541.6627,
+          0.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5082593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8914,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          187.01083,
+          264.16776,
+          2.7841218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081835
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8915,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -123.907005,
+          572.7731,
+          0.49014592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081835
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8916,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -550.06946,
+          454.11044,
+          0.49014592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081835
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8917,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -523.7995,
+          1800.5876,
+          0.49014592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081835
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8918,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -241.06645,
+          1834.472,
+          0.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8919,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          502.336,
+          1834.472,
+          0.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5082593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8920,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          503.10123,
+          1888.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8921,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          257.9635,
+          1888.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8922,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          257.19785,
+          1834.472,
+          0.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5082593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8923,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -501.3638,
+          1888.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8924,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -559.3662,
+          1312.2871,
+          0.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5082593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8925,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          553.1252,
+          440.10098,
+          0.49014592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081835
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8926,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          125.13857,
+          564.9294,
+          0.49014592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5081835
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8927,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -307.358,
+          1534.863,
+          0.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5082593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8928,
+        "id": "bk_indreledeed",
+        "temporary": true,
+        "translation": [
+          -123.66865,
+          1700.3771,
+          -100.17581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8929,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          453.16187,
+          258.0235,
+          -131.38396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8930,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -5.8430805,
+          258.0235,
+          -131.38396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8931,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          299.88318,
+          1338.0978,
+          -131.02368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8932,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -264.08414,
+          1342.6581,
+          -131.02368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8933,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -244.1257,
+          1888.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8934,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          -170.81113,
+          -62.773903,
+          -81.60871
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8935,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          -176.91422,
+          -61.553814,
+          -81.60871
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8936,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          -183.11295,
+          -62.78968,
+          -81.60871
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8937,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          -189.33017,
+          -62.067757,
+          -81.60871
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8938,
+        "id": "bk_BookOfDaedra",
+        "temporary": true,
+        "translation": [
+          -195.47116,
+          -62.94584,
+          -81.60871
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8939,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -306.3202,
+          -63.188244,
+          -83.066505
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8940,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -312.46973,
+          -65.313896,
+          -83.066505
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8941,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -318.81097,
+          -62.380352,
+          -83.066505
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8942,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -324.85522,
+          -63.914413,
+          -83.066505
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8943,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -331.08032,
+          -62.169266,
+          -83.066505
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8944,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          -341.25702,
+          -64.78533,
+          -82.85114
+        ],
+        "rotation": [
+          0.0,
+          1.6707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8945,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          321.86356,
+          -58.10859,
+          -1.9729729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8946,
+        "id": "flora_bc_fern_04",
+        "temporary": true,
+        "translation": [
+          322.05814,
+          -56.325733,
+          33.310616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8947,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          340.7783,
+          -56.84447,
+          -33.895557
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8948,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          334.6456,
+          -53.261326,
+          -33.895557
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8949,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          328.5508,
+          -53.45566,
+          -33.895557
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8950,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          322.09146,
+          -53.74265,
+          -33.895557
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8951,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          315.71396,
+          -56.58617,
+          -33.895557
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8952,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          171.70418,
+          -55.119625,
+          -35.929432
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8953,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          177.63441,
+          -56.721928,
+          -32.529465
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8954,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          183.55891,
+          -58.159935,
+          -32.529465
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8955,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          189.49011,
+          -57.15175,
+          -32.529465
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8956,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          195.60474,
+          -58.45498,
+          -32.529465
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8957,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          201.27014,
+          -59.36038,
+          -32.529465
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8958,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          282.9059,
+          -54.893055,
+          -47.76253
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8959,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          282.9059,
+          -54.893055,
+          -38.50603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8960,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          227.22612,
+          -56.25742,
+          14.599955
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8961,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          221.26738,
+          -58.174866,
+          14.599955
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8962,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          215.04436,
+          -57.0698,
+          14.599955
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8963,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          208.67859,
+          -58.578156,
+          15.261389
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8964,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          202.83417,
+          -57.247406,
+          15.261389
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          3.1415927
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8965,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          248.2068,
+          -49.716255,
+          14.337773
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8966,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          254.27457,
+          -50.662148,
+          14.337773
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8967,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          260.4097,
+          -50.59104,
+          14.337773
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8968,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          266.53976,
+          -49.501778,
+          14.337773
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8969,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          276.3726,
+          -59.049854,
+          -1.7418714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831862
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8970,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          192.75056,
+          -58.207485,
+          -1.7418714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831853
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8971,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          237.62074,
+          -60.226406,
+          -1.7418714
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8972,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -200.24475,
+          -56.305923,
+          -52.0327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8973,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -199.75087,
+          -55.04852,
+          -27.226704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8974,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -199.75087,
+          -55.04852,
+          -27.226704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8975,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          310.63556,
+          -56.992012,
+          -86.73631
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4707963
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8976,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          310.63556,
+          -56.992012,
+          -95.99281
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8977,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          216.20506,
+          -57.261726,
+          -95.43346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6707964
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8978,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          1326.3627,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8979,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          1536.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8980,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          1735.1848,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8981,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -608.0,
+          0.94771194,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8982,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          608.0,
+          1760.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8983,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          608.0,
+          1536.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8984,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          608.0,
+          428.20306,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8985,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          608.0,
+          -15.0224,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8986,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          251.24901,
+          -94.62242,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8987,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          -0.7656486,
+          1834.472,
+          0.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5082593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8988,
+        "id": "light_de_lamp_01_128",
+        "temporary": true,
+        "translation": [
+          553.3268,
+          1312.2871,
+          0.49
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5082593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8989,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          608.0,
+          1312.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8990,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          253.73506,
+          1184.5212,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8991,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -251.48119,
+          1184.5212,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8992,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -94.91552,
+          892.421,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8993,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -94.91553,
+          736.5724,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8994,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -94.91551,
+          1055.9171,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8995,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -418.08273,
+          1053.3679,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8996,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -418.08273,
+          897.5192,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8997,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          -418.08273,
+          734.02313,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8998,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          95.41117,
+          1053.3679,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 8999,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          95.41117,
+          897.5192,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9000,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          95.41117,
+          734.02313,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9001,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          417.19522,
+          1055.9171,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9002,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          417.19522,
+          892.421,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9003,
+        "id": "furn_de_tapestry_12",
+        "temporary": true,
+        "translation": [
+          417.19522,
+          736.5724,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9004,
+        "id": "furn_de_lecturn",
+        "temporary": true,
+        "translation": [
+          554.0958,
+          1533.0037,
+          -72.78309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9005,
+        "id": "bk_BookDawnAndDusk",
+        "temporary": true,
+        "translation": [
+          557.9988,
+          1532.7518,
+          -22.950165
+        ],
+        "rotation": [
+          0.0,
+          0.3647738,
+          1.5707964
+        ],
+        "scale": 0.92,
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9006,
+        "id": "furn_de_lecturn",
+        "temporary": true,
+        "translation": [
+          -559.021,
+          1539.7885,
+          -72.06043
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9007,
+        "id": "bk_CantatasOfVivec",
+        "temporary": true,
+        "translation": [
+          -558.85315,
+          1539.5,
+          -24.125132
+        ],
+        "rotation": [
+          0.0,
+          5.935865,
+          4.712389
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9008,
+        "id": "flora_corkbulb",
+        "temporary": true,
+        "translation": [
+          -5.969199,
+          308.72928,
+          -106.76354
+        ],
+        "rotation": [
+          4.7683716e-07,
+          0.0,
+          4.668584
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9009,
+        "id": "ex_vivec_g_r_01",
+        "temporary": true,
+        "translation": [
+          -0.06335138,
+          259.1838,
+          -108.94216
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9010,
+        "id": "flora_corkbulb",
+        "temporary": true,
+        "translation": [
+          -0.5702083,
+          202.48824,
+          -107.32262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9011,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -20.97575,
+          265.0678,
+          -86.345314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5999994
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9012,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          3.9868827,
+          230.12257,
+          -97.36538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1749992
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9013,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          9.081244,
+          257.06992,
+          -100.08221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3750005
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9014,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          14.556295,
+          240.51512,
+          -92.5297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6749991
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9015,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          15.982496,
+          299.7237,
+          -100.1296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9016,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          9.458707,
+          281.71548,
+          -88.72898
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9499999
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9017,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -3.4406948,
+          247.20168,
+          -89.48913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9018,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          -24.957705,
+          217.25009,
+          -82.4784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9019,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          19.060324,
+          261.9015,
+          -86.526405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1250001
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9020,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          -8.433612,
+          247.41478,
+          -84.70831
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000002
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9021,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          18.379656,
+          212.86833,
+          -88.58238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9022,
+        "id": "bc mushroom 64",
+        "temporary": true,
+        "translation": [
+          -10.157856,
+          253.98378,
+          -51.015846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9023,
+        "id": "light_de_lantern_04",
+        "temporary": true,
+        "translation": [
+          -2.5920725,
+          -1.1401029,
+          104.90534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9024,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -0.3744166,
+          -3.417784,
+          125.48408
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 9025,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          -205.72208,
+          -63.53008,
+          -100.06976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831853
+        ],
+        "owner": "ordinator wander",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Biblioteca de Vivec",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 42
+    },
+    "points": [
+      {
+        "location": [
+          -8,
+          30,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -259,
+          98,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -270,
+          540,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -511,
+          564,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -497,
+          -12,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          263,
+          80,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          486,
+          -30,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          256,
+          436,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -257,
+          439,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          522,
+          569,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          282,
+          551,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          512,
+          881,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          503,
+          1204,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -9,
+          884,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3,
+          1232,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -509,
+          894,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -485,
+          1224,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -236,
+          1364,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -4,
+          1753,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -5,
+          1455,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          236,
+          1430,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          494,
+          1603,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          234,
+          1736,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -227,
+          1752,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -485,
+          1539,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -232,
+          1539,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -455,
+          342,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          454,
+          334,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          461,
+          180,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -1,
+          428,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 7
+      },
+      {
+        "location": [
+          439,
+          1417,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -454,
+          160,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -2,
+          633,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          487,
+          1734,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -100,
+          393,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -93,
+          176,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          107,
+          185,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          110,
+          384,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -422,
+          1412,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -514,
+          1649,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          150,
+          65,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -131,
+          65,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBY9QYA0ooZHVBnZw4wMzMzMzMzVcyPHzNW4I/8JotaSYEWWKtT1zYKU7is9qaHTJc4bDESZgkweFcV/AJ41CycrvpDHXp+QI+eOHbn0q/mzEMo1sFd4MwPf4nhA4UrjGc/bn35IzhyhB98u/aEMSBAAmKURHfDNNDd+zzRvPcgEt/Ju43B+f4kGWurMjMabe8sd5k7G3Z1Fktl3SqzO7I83z6zCbLcne93ZtOM+JD1I7Ox/F7ze2X55TtldjsLsn5mvUnW7fN485tn5OcbkNnFLK98D847mO9C1nNZPzWsZ3MM"
+  }
+]
